@@ -41,7 +41,12 @@ export async function HomeView() {
       <Pricing />
       <Faq />
       <ResourceLinks locale={locale as Locale} context="home" />
-      <StudioClosing title={cta('title')} label={t('intro.primaryCta')} href="#try" />
+      <StudioClosing
+        title={cta('title')}
+        label={t('intro.primaryCta')}
+        href="#try"
+        placement="closing"
+      />
       <StudioShelf />
     </StudioShell>
   );

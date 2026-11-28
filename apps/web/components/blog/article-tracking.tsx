@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { articleMetrics } from '@/lib/analytics/browser';
 import type { ArticleCta } from '@/lib/analytics/editorial';
+import { captureTryCta, isTryHref } from '@/lib/analytics/funnel';
 
 /** Observe the actual buttons, so CSS-hidden mobile/desktop copies do not inflate impressions. */
 export function ArticleTracking({
@@ -58,7 +59,10 @@ export function ArticleTracking({
       if (event instanceof MouseEvent && event.button > 1) return;
       const link = event.target.closest('a[data-article-cta]');
       const cta = link && links.get(link);
-      if (cta) articleMetrics.click(cta);
+      if (!cta) return;
+      articleMetrics.click(cta);
+      // The same click, counted with every other way into the try flow.
+      if (isTryHref(cta.cta_destination)) captureTryCta('article');
     };
     root.addEventListener('click', click);
     root.addEventListener('auxclick', click);

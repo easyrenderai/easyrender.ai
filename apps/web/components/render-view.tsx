@@ -54,7 +54,8 @@ import { UpscaleAction } from '@/components/upscale/upscale-action';
 import { latestUpscale, useUpscales } from '@/components/upscale/use-upscales';
 import { isLocale } from '@/i18n/config';
 import { useActivationError } from '@/lib/activation-errors';
-import { captureBrowser, observeRender } from '@/lib/analytics/browser';
+import { captureBrowser, observeGate, observeRender } from '@/lib/analytics/browser';
+import { captureBuildBlocked, captureGateDialog, captureTryCta } from '@/lib/analytics/funnel';
 import { localizedAuthPath } from '@/lib/app-locale';
 import { newRenderHref } from '@/lib/new-render-href';
 import { startRenderPolling } from '@/lib/render-polling';
@@ -171,10 +172,21 @@ export function RenderView({
     );
   }, [render.id, render.status, router]);
 
+  // A visitor without an account sees their sheet only after signing up: until then the server
+  // sends a blurred, downscaled image, and this card asks for the account.
+  const isGated = !signedIn && owner && render.status === 'preview_ready' && render.hasPreview;
+
   // use-effect-audit: ignore reports the render state to analytics, an external system
   useEffect(() => {
     if (owner) observeRender(render);
-  }, [render, owner]);
+    if (isGated) observeGate(render.id);
+  }, [render, owner, isGated]);
+
+  // Saving and building a locked preview both need an account: either opens the sign-up panel.
+  function openSavePanel(trigger: 'save' | 'build') {
+    setIsSavePanelOpen(true);
+    captureGateDialog(render.id, trigger);
+  }
 
   async function build(isUsingFreeModel = false) {
     setStarting(true);
@@ -362,9 +374,6 @@ export function RenderView({
     );
 
   const isFixable = owner && signedIn && render.status === 'preview_ready' && render.hasSheet;
-  // A visitor without an account sees their sheet only after signing up: until then the server
-  // sends a blurred, downscaled image, and this card asks for the account.
-  const isGated = !signedIn && owner && render.status === 'preview_ready' && render.hasPreview;
   const sheet = render.hasPreview ? (
     <div className="relative">
       <AngleSheet
@@ -543,7 +552,7 @@ export function RenderView({
         <Button
           size="lg"
           className="h-auto min-h-11 w-full whitespace-normal"
-          onClick={() => setIsSavePanelOpen(true)}
+          onClick={() => openSavePanel('build')}
         >
           <Box />
           {t('render3d', { credits: format.number(owed) })}
@@ -574,7 +583,10 @@ export function RenderView({
                 className="h-auto min-h-11 w-full whitespace-normal"
                 aria-expanded={isPacksOpen}
                 aria-controls="build-packs"
-                onClick={() => setIsPacksOpen((isOpen) => !isOpen)}
+                onClick={() => {
+                  if (!isPacksOpen) captureBuildBlocked(render.id, owed, balance);
+                  setIsPacksOpen(!isPacksOpen);
+                }}
               >
                 <Box />
                 {t('addCreditsToBuild')}
@@ -582,7 +594,12 @@ export function RenderView({
             </>
           ) : (
             <Button size="lg" className="h-auto min-h-11 w-full whitespace-normal" asChild>
-              <Link href={`/credits?next=${next}`}>{t('buyToRender')}</Link>
+              <Link
+                href={`/credits?next=${next}`}
+                onClick={() => captureBuildBlocked(render.id, owed, balance)}
+              >
+                {t('buyToRender')}
+              </Link>
             </Button>
           )}
         </>
@@ -607,7 +624,7 @@ export function RenderView({
       <Button
         size="lg"
         className="h-auto min-h-11 w-full whitespace-normal"
-        onClick={() => setIsSavePanelOpen(true)}
+        onClick={() => openSavePanel('save')}
       >
         <Save />
         {t('gate.save')}
@@ -615,7 +632,7 @@ export function RenderView({
       <Button
         variant="outline"
         className="h-auto min-h-11 w-full whitespace-normal"
-        onClick={() => setIsSavePanelOpen(true)}
+        onClick={() => openSavePanel('build')}
       >
         <Box />
         {t('render3d', { credits: format.number(owed) })}
@@ -732,7 +749,10 @@ export function RenderView({
   ) : (
     <>
       <Button className="w-full" asChild>
-        <SiteLink href={newHref}>
+        <SiteLink
+          href={newHref}
+          onClick={signedIn ? undefined : () => captureTryCta('render_page')}
+        >
           <Sparkles />
           {t('makeYourOwn')}
         </SiteLink>

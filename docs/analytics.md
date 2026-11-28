@@ -244,6 +244,30 @@ a paid database record. The browser deduplicates purchase transaction IDs across
 the tab session. GA receives no application user ID. Amount and currency come from the paid
 Purchase snapshot; analytics does not change checkout prices or convert the charged currency.
 
+## Funnel events between preview and payment (#409)
+
+Browser events sent through `captureBrowser` (`apps/web/lib/analytics/funnel.ts`), so they follow
+the same consent, cookieless and pricing-variant rules as every other browser event, and send
+nothing without PostHog permission. Properties are ids, numbers and closed vocabularies: no
+emails, names or file names. They are not in the admin funnel, which counts database facts
+(signups, sheets, models, purchases); read them in PostHog.
+
+| Event                                | Where                                                                                                                      | Properties                               | Purpose                                                                                                   |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `try_cta_clicked`                    | A link into the try flow (`components/try-link.tsx`, header links, article CTAs)                                           | `placement`                              | Which entry point starts the free preview                                                                 |
+| `gate_viewed`                        | Render page, an anonymous owner's locked preview (`observeGate` in `browser.ts`)                                           | `render_id`                              | Visitors who reached the sign-up gate; once per render per tab, sent late if consent comes after the page |
+| `gate_dialog_opened`                 | Render page, the sign-up panel opened from the gate                                                                        | `render_id`, `trigger` (`save`, `build`) | Gate views that turn into a sign-up attempt, and which button                                             |
+| `build_blocked_insufficient_credits` | Render page "Add credits to build" (or the Credits link when packs are unavailable), library tile "Buy credits"            | `render_id`, `owed`, `balance`           | Signed-in owners who want a model and are short of credits                                                |
+| `ar_opened`                          | AR page "View in your room" and the viewer's own AR button (`ar_page`); the render page viewer's AR button (`render_page`) | `source`                                 | AR actually launched                                                                                      |
+| `ar_unavailable`                     | AR page, the button pressed where the browser cannot open AR                                                               | `device` (`ios`, `android`, `other`)     | Phones that miss AR                                                                                       |
+
+`placement` values: `hero` and `header` open `/try`; `header_nav` and `header_mobile` are the
+"Try" nav item on desktop and in the phone menu (also `/try`). `intro`, `closing`, `pricing`
+(pricing page and home pricing section), `ecommerce`, `article` and `render_page` (a public model,
+"Make your own") go to the home upload anchor (`#try`), whose hero button then opens `/try`, so one
+visitor can send two clicks: count users, not clicks, when chaining them. The page is in
+`$current_url`. The footer, hub, gallery and viewer tool links are not tracked.
+
 ## Export (read only)
 
 With an explicitly selected database URL in the environment:
