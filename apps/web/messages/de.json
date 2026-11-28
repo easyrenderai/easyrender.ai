@@ -3440,6 +3440,8 @@
     "ready": "Erfolgreich",
     "failed": "Fehlgeschlagen",
     "statusFilter": "Nach Status filtern",
+    "firstModelFilter": "Pilot: Gratis-Modell",
+    "firstModelBadge": "Gratis-Modell · Pilot",
     "previewAlt": "Render-Vorschau",
     "noPreview": "Keine Vorschau verfügbar",
     "imageError": "Vorschau nicht verfügbar oder Link abgelaufen",
