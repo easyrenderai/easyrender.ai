@@ -250,11 +250,12 @@ export async function setVisibility(id: string, actor: Actor, isPublic: boolean)
   return db().render.update({ where: { id }, data: { isPublic } });
 }
 
-export function listPublicRenders(take = 12) {
+// The gallery is curated: it shows the renders easyrender picked, and only while their owner keeps
+// them public and finished. Being public alone never lists a render in the gallery.
+export function listPublicRendersByIds(ids: readonly string[]) {
+  if (ids.length === 0) return Promise.resolve([]);
   return db().render.findMany({
-    where: { isPublic: true, status: 'ready', glbKey: { not: null } },
-    orderBy: { createdAt: 'desc' },
-    take,
+    where: { id: { in: [...ids] }, isPublic: true, status: 'ready', glbKey: { not: null } },
   });
 }
 

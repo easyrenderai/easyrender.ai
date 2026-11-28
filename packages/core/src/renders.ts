@@ -9,7 +9,7 @@ export {
   getRenderQuality,
   listEdits,
   listLibrary,
-  listPublicRenders,
+  listPublicRendersByIds,
   listRenderPage,
   listRenders,
   type RenderPageInput,
