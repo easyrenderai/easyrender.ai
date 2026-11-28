@@ -65,6 +65,15 @@ export function evaluatePricingFlag(
   return 'control';
 }
 
+// The proxy asks for the flag in front of every priced page a new visitor opens, so each server
+// instance would call PostHog every few seconds. Since v0.4.4 that alone used up the whole monthly
+// feature-flag allowance (about 275,000 requests a day), while the flag did not even exist.
+// While no experiment runs (no flag, an inactive one, or PostHog unreachable) the answer is
+// control, so it is kept for five minutes: starting an experiment may take that long to apply.
+// A live flag is kept for 30 seconds only, so switching a running experiment off still applies
+// within 30 seconds.
+export const PRICING_FLAG_IDLE_CACHE_MS = 5 * 60_000;
+export const PRICING_FLAG_LIVE_CACHE_MS = 30_000;
 let cached: { until: number; flag: PricingFlag | null } | undefined;
 let pending: Promise<PricingFlag | null> | undefined;
 export function isPricingExperimentConfigured() {
@@ -102,7 +111,11 @@ export async function pricingFlag(): Promise<PricingFlag | null> {
     } catch {
       /* Missing, malformed or unavailable flags always mean control. Never reuse stale flags. */
     }
-    cached = { until: Date.now() + 30_000, flag };
+    const isLive = Boolean(flag?.active && !flag.deleted);
+    cached = {
+      until: Date.now() + (isLive ? PRICING_FLAG_LIVE_CACHE_MS : PRICING_FLAG_IDLE_CACHE_MS),
+      flag,
+    };
     return flag;
   })();
   try {
