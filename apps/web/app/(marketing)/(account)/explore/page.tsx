@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ExplorePage() {
-  const [items, t] = await Promise.all([getGallery(48), getTranslations('Explore')]);
+  const [items, t] = await Promise.all([getGallery(), getTranslations('Explore')]);
   const nextT = await getTranslations('LandingIntent');
   const locale = (await getLocale()) as Locale;
   return (
