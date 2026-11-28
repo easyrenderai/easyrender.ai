@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Easy Render | De la photo à la 3D",
-    "description": "Transformez toute photo de produit en modèle 3D"
+    "description": "Transformez une photo de produit en modèle 3D pour votre boutique, vos rendus ou votre jeu. Aperçu gratuit sans carte bancaire, export en GLB et USDZ."
   },
   "LocaleSwitcher": {
     "switchTo": "Passer en {language}",
@@ -89,11 +89,11 @@
     },
     "try": {
       "title": "Transforme une photo en 3D, ici même",
-      "description": "Importez une photo de produit pour obtenir un aperçu gratuit sous différents angles. Aucun compte ni carte bancaire requis."
+      "description": "Importez une photo de produit pour obtenir un aperçu gratuit sous différents angles. Un compte gratuit suffit, sans carte bancaire."
     },
     "meta": {
       "title": "Easy Render | De la photo à la 3D",
-      "description": "Transformez toute photo de produit en modèle 3D"
+      "description": "Transformez une photo de produit en modèle 3D pour votre boutique, vos rendus ou votre jeu. Aperçu gratuit sans carte bancaire, export en GLB et USDZ."
     },
     "intro": {
       "eyebrow": "Image vers 3D",
@@ -193,7 +193,7 @@
         "audience": "Pour les grands catalogues avec accompagnement."
       },
       "tryFree": "Essayer l’aperçu gratuit",
-      "noCard": "Aucun compte ni carte bancaire requis pour l’aperçu."
+      "noCard": "Aperçu gratuit avec un compte gratuit. Aucune carte bancaire requise."
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -220,7 +220,7 @@
         },
         "freePreview": {
           "q": "Que comprend l’aperçu gratuit ?",
-          "a": "Plusieurs vues du produit sous différents angles. Examinez-les avant de créer le modèle 3D téléchargeable. L’aperçu est accessible sans compte ni carte bancaire, dans la limite quotidienne."
+          "a": "Plusieurs vues du produit sous différents angles. Examinez-les avant de créer le modèle 3D téléchargeable. L’aperçu est gratuit : un compte gratuit suffit, sans carte bancaire, dans la limite quotidienne."
         },
         "failed": {
           "q": "Et si un rendu échoue ?",
@@ -240,7 +240,7 @@
         },
         "formats": {
           "q": "Quels formats puis-je télécharger ?",
-          "a": "Deux : un GLB texturé, pour le web et la plupart des logiciels 3D, et un USDZ, pour les appareils Apple. Le modèle conserve sa forme et ses matières, mais pas les mesures réelles ni l'échelle."
+          "a": "Deux : un GLB texturé, pour le web et la plupart des logiciels 3D, et un USDZ, pour les appareils Apple. Le modèle conserve sa forme et ses matières. Si vous indiquez la largeur, la profondeur ou la hauteur réelles, les deux fichiers et l’AR utilisent cette taille réelle."
         },
         "ar": {
           "q": "Puis-je voir le modèle chez moi ?",
@@ -339,7 +339,7 @@
     "downloadAngles": "Télécharger la planche d’angles",
     "gate": {
       "locked": "Aperçu prêt",
-      "save": "Enregistrer ce modèle",
+      "save": "Enregistrer votre aperçu",
       "panelDescription": "Continuez avec Google ou votre e-mail.",
       "signIn": "Se connecter"
     },
@@ -543,7 +543,7 @@
           },
           "use": {
             "title": "Adaptez-le à la scène",
-            "body": "Vérifiez orientation, matériaux et échelle. Le modèle généré ne conserve pas les dimensions réelles."
+            "body": "Vérifiez l’orientation et les matériaux. Sans dimensions réelles, la taille est approximative : ajoutez-les dans l’onglet Taille pour exporter en taille réelle."
           }
         }
       },
@@ -630,10 +630,10 @@
     "uploadingReal": "Envoi de la photo…",
     "uploadingHint": "Nous préparerons l’aperçu dès que votre photo sera importée.",
     "previewNote": "Consultez les vues gratuitement. La création du modèle 3D téléchargeable coûte des crédits.",
-    "guestNote": "Aperçu gratuit dans la limite quotidienne. Sans compte ni carte.",
+    "guestNote": "Aperçu gratuit dans la limite quotidienne. Compte gratuit, sans carte.",
     "seeExample": "Ou explorez un exemple terminé :",
     "startPreview": "Importer une photo",
-    "compactNote": "Aperçu gratuit, sans compte ni carte. La création du modèle 3D téléchargeable coûte des crédits.",
+    "compactNote": "Aperçu gratuit, sans carte. La création du modèle 3D téléchargeable coûte des crédits.",
     "tryNote": "Aperçu gratuit. Vous créez un compte gratuit pour voir le résultat."
   },
   "Library": {
@@ -1123,7 +1123,7 @@
       "step": "Étape {number}",
       "preview": {
         "title": "Examinez l’aperçu gratuit",
-        "body": "Importez une photo et examinez gratuitement le produit sous différents angles, sans compte ni carte bancaire. Une limite quotidienne s’applique."
+        "body": "Importez une photo et examinez gratuitement le produit sous différents angles, avec un compte gratuit et sans carte bancaire. Une limite quotidienne s’applique."
       },
       "build": {
         "title": "Créez le modèle pour {credits} crédits",
@@ -1143,7 +1143,7 @@
         },
         "freePreview": {
           "q": "Que comprend l’aperçu gratuit ?",
-          "a": "Plusieurs vues du produit sous différents angles, à examiner sans compte ni carte bancaire dans la limite quotidienne. La création du modèle 3D téléchargeable se fait ensuite, séparément."
+          "a": "Plusieurs vues du produit sous différents angles, à examiner avec un compte gratuit et sans carte bancaire, dans la limite quotidienne. La création du modèle 3D téléchargeable se fait ensuite, séparément."
         },
         "plans": {
           "q": "À l’usage ou Pro ?",
@@ -2906,7 +2906,7 @@
         },
         "accuracy": {
           "q": "How close is the model to the real product?",
-          "a": "The model is generated from one photo, so the sides the photo does not show are estimated. Check each model before you rely on it, and treat sizes as approximate."
+          "a": "Le modèle part d’une seule photo et estime les faces qu’elle ne montre pas. Vérifiez chaque modèle avant de le montrer à vos clients. Les dimensions sont approximatives jusqu’à ce que vous saisissiez les vraies ; l’AR affiche alors l’objet en taille réelle."
         },
         "remove": {
           "q": "What happens if I uninstall it?",
