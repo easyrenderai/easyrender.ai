@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { PlanCards } from '@/components/pricing/plan-cards';
 import { PricingExposure } from '@/components/pricing-exposure';
 import { SiteLink as Link } from '@/components/site-link';
+import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { FAQ_KEYS } from '@/lib/faq';
@@ -68,7 +69,9 @@ export async function Pricing() {
       <PricingExposure variant={pricing.variant} currency={pricing.currency} />
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <Button asChild>
-          <Link href={`${ROUTES.home.paths[locale as Locale]}#try`}>{t('tryFree')}</Link>
+          <TryLink href={`${ROUTES.home.paths[locale as Locale]}#try`} placement="pricing">
+            {t('tryFree')}
+          </TryLink>
         </Button>
         <p className="text-sm text-muted-foreground">{t('noCard')}</p>
       </div>

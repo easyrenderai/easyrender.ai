@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { isArButtonClick } from '@/lib/ar-device';
 import { cn } from '@/lib/utils';
 import { hasWebGL } from '@/lib/webgl';
 
@@ -62,6 +63,8 @@ type Props = {
   autoRotate?: boolean;
   /** Called once the model has loaded and is drawn, with the <model-viewer> element. */
   onLoad?: (element: HTMLElement) => void;
+  /** Called when the viewer's own AR button is pressed, which opens the phone's AR. */
+  onArOpen?: () => void;
 };
 
 // Google's <model-viewer>, loaded on the client only, and only once its box comes near the
@@ -85,6 +88,7 @@ function ModelViewerInstance({
   cameraOrbit,
   autoRotate = true,
   onLoad,
+  onArOpen,
 }: Props) {
   const t = useTranslations('Render');
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
@@ -94,6 +98,8 @@ function ModelViewerInstance({
   // Read through a ref so a new callback on every render does not re-attach the listener.
   const onLoadRef = useRef(onLoad);
   onLoadRef.current = onLoad;
+  const onArOpenRef = useRef(onArOpen);
+  onArOpenRef.current = onArOpen;
   // use-effect-audit: ignore loads the model-viewer web component when the box nears the viewport (IntersectionObserver)
   useEffect(() => {
     const element = box.current;
@@ -128,13 +134,19 @@ function ModelViewerInstance({
       onLoadRef.current?.(element);
     };
     const handleError = () => setStatus('error');
+    // The AR button lives in the element's shadow root; its click reaches the host composed.
+    const handleClick = (event: Event) => {
+      if (isArButtonClick(event.composedPath())) onArOpenRef.current?.();
+    };
     element.addEventListener('load', handleLoad);
     element.addEventListener('error', handleError);
+    element.addEventListener('click', handleClick);
     // Cached models can finish before the effect attaches its listeners.
     if ('loaded' in element && element.loaded === true) handleLoad();
     return () => {
       element.removeEventListener('load', handleLoad);
       element.removeEventListener('error', handleError);
+      element.removeEventListener('click', handleClick);
     };
   }, [ready]);
 

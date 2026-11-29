@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectArDevice } from './ar-device';
+import { arPlatform, detectArDevice, isArButtonClick } from './ar-device';
 
 const IPHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
@@ -27,5 +27,33 @@ describe('detectArDevice', () => {
 
   it('flags an iPhone browser that cannot open Quick Look', () => {
     expect(detectArDevice({ userAgent: IPHONE, maxTouchPoints: 5 }, false)).toBe('ios-no-ar');
+  });
+});
+
+describe('arPlatform', () => {
+  it('names the phone system that would open AR, and nothing else', () => {
+    expect(arPlatform({ userAgent: IPHONE, maxTouchPoints: 5 })).toBe('ios');
+    expect(arPlatform({ userAgent: MAC, maxTouchPoints: 5 })).toBe('ios');
+    expect(arPlatform({ userAgent: ANDROID, maxTouchPoints: 5 })).toBe('android');
+    expect(arPlatform({ userAgent: WINDOWS, maxTouchPoints: 10 })).toBe('other');
+  });
+});
+
+describe('isArButtonClick', () => {
+  const node = (...classes: string[]) =>
+    ({
+      classList: { contains: (name: string) => classes.includes(name) },
+    }) as unknown as EventTarget;
+
+  it('is true for a click through the enabled AR button in the viewer', () => {
+    expect(isArButtonClick([node('button'), node('slot', 'ar-button', 'enabled'), node()])).toBe(
+      true,
+    );
+  });
+
+  it('is false for a drag on the model or an AR button that cannot open AR', () => {
+    expect(isArButtonClick([node('userInput'), node()])).toBe(false);
+    expect(isArButtonClick([node('slot', 'ar-button')])).toBe(false);
+    expect(isArButtonClick([{} as EventTarget])).toBe(false);
   });
 });

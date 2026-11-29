@@ -217,7 +217,10 @@ export async function setBrowserTools(
   }
   syncPosthogIdentity();
   isPosthogAllowed = allowPosthog;
-  if (!allowPosthog) articleMetrics.clear();
+  if (!allowPosthog) {
+    articleMetrics.clear();
+    gatesInView.clear();
+  }
   isGaAllowed = allowGa && Boolean(gaId);
   const wasAdvertisingAllowed = isAdvertisingAllowed;
   isAdvertisingAllowed = isGaAllowed && allowAdvertising && !hasWithdrawal;
@@ -371,6 +374,7 @@ export async function setBrowserTools(
     posthog = instance;
   }
   capturePricingView();
+  captureGateViews();
   articleMetrics.flush();
   if (!hasLanding) {
     hasLanding = true;
@@ -454,6 +458,24 @@ function capturePricingView() {
     pricing_variant: visiblePricing,
     [`$feature/${PRICING_FLAG}`]: visiblePricing,
   });
+}
+
+// Locked previews an anonymous owner has looked at, waiting for PostHog, and those already sent.
+const gatesInView = new Set<string>();
+const gateViews = new Set<string>();
+/** Reports `gate_viewed` once per render, also when consent or the SDK arrive after the page. */
+export function observeGate(renderId: string) {
+  if (gateViews.has(renderId)) return;
+  gatesInView.add(renderId);
+  captureGateViews();
+}
+function captureGateViews() {
+  if (!isPosthogAllowed || !posthog) return;
+  for (const renderId of gatesInView) {
+    gatesInView.delete(renderId);
+    if (!gateViews.has(renderId) && captureBrowser('gate_viewed', { render_id: renderId }))
+      gateViews.add(renderId);
+  }
 }
 
 function browserPricingSubject(): string | null {
