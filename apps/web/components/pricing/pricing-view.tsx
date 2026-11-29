@@ -6,6 +6,7 @@ import { PlanCards } from '@/components/pricing/plan-cards';
 import { SubscriberTopup } from '@/components/pricing/subscriber-topup';
 import { PricingExposure } from '@/components/pricing-exposure';
 import { SiteLink as Link } from '@/components/site-link';
+import { TryLink } from '@/components/try-link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -116,7 +117,9 @@ export async function PricingView({ locale }: { locale: Locale }) {
           {t('description', { credits: RENDER_CREDITS })}
         </p>
         <Button size="lg" asChild>
-          <Link href={`${ROUTES.home.paths[locale]}#try`}>{tPlans('tryFree')}</Link>
+          <TryLink href={`${ROUTES.home.paths[locale]}#try`} placement="pricing">
+            {tPlans('tryFree')}
+          </TryLink>
         </Button>
         <p className="text-sm text-muted-foreground">{tPlans('noCard')}</p>
       </header>

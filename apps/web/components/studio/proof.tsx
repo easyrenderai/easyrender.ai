@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { SiteLink as Link } from '@/components/site-link';
+import { TryLink } from '@/components/try-link';
+import type { TryCtaPlacement } from '@/lib/analytics/funnel';
 
 // Formats the models ship in, and tools that open them.
 const WORKS_WITH = ['GLB', 'USDZ', 'Blender', 'SketchUp', 'three.js', 'Shopify', 'ARKit', 'ARCore'];
@@ -30,19 +32,28 @@ export function StudioClosing({
   title,
   label,
   href,
+  placement,
 }: {
   title: string;
   label: string;
   href: string;
+  /** Set when the bar leads into the try flow: the click is reported with this placement. */
+  placement?: TryCtaPlacement;
 }) {
   return (
     <section className="cta" aria-labelledby="studio-cta-title">
       <h2 className="cta__title reveal" id="studio-cta-title">
         {title}
       </h2>
-      <Link className="cta__bar" href={href}>
-        <span>{label}</span>
-      </Link>
+      {placement ? (
+        <TryLink className="cta__bar" href={href} placement={placement}>
+          <span>{label}</span>
+        </TryLink>
+      ) : (
+        <Link className="cta__bar" href={href}>
+          <span>{label}</span>
+        </Link>
+      )}
     </section>
   );
 }

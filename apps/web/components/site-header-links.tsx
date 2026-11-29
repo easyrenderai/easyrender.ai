@@ -5,7 +5,8 @@ import { SiteLink as Link } from '@/components/site-link';
 import { Button } from '@/components/ui/button';
 import { useViewer } from '@/components/use-viewer';
 import type { Locale } from '@/i18n/config';
-import { headerPrimaryAction, headerSectionHref } from '@/lib/site-navigation';
+import { captureTryCta } from '@/lib/analytics/funnel';
+import { headerPrimaryAction, headerSectionHref, TRY_HREF } from '@/lib/site-navigation';
 import { useSitePathname } from '@/lib/use-site-pathname';
 
 // Layouts persist across client navigation. Resolve section links from the live pathname.
@@ -33,6 +34,11 @@ export function HeaderNavItem({
       <Link
         href={hash ? headerSectionHref(locale, path, hash) : href}
         className="text-muted-foreground"
+        onClick={
+          href === TRY_HREF
+            ? () => captureTryCta(isMobile ? 'header_mobile' : 'header_nav')
+            : undefined
+        }
       >
         {children}
       </Link>
@@ -61,7 +67,10 @@ export function HeaderConnect({
   const label = { api: apiLabel, upload: uploadLabel, mcp: connect }[action.kind];
   return (
     <Button size="sm" asChild>
-      <Link href={action.href}>
+      <Link
+        href={action.href}
+        onClick={action.kind === 'upload' ? () => captureTryCta('header') : undefined}
+      >
         <span>
           {label}
           {action.kind === 'mcp' && suffix ? (

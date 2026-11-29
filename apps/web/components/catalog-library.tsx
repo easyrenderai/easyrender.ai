@@ -41,6 +41,7 @@ import {
   captureBrowser,
   observeRender,
 } from '@/lib/analytics/browser';
+import { captureBuildBlocked } from '@/lib/analytics/funnel';
 import { prepare } from '@/lib/prepare-image';
 import { cn } from '@/lib/utils';
 
@@ -742,6 +743,11 @@ export function CatalogLibrary({
                     sheetCredits={sheetCredits}
                     onBuild={() => build([item])}
                     onSheet={() => makeSheet(item)}
+                    onBuyCredits={
+                      balance < owed(item)
+                        ? () => captureBuildBlocked(item.id, owed(item), balance)
+                        : undefined
+                    }
                   />
                 }
               />
@@ -1006,6 +1012,7 @@ function ModelPane({
   sheetCredits,
   onBuild,
   onSheet,
+  onBuyCredits,
 }: {
   item: RenderView;
   viewerReady: boolean;
@@ -1015,6 +1022,8 @@ function ModelPane({
   sheetCredits: number;
   onBuild: () => void;
   onSheet: () => void;
+  /** Set when the balance is short for this build: reports the block when Buy credits is pressed. */
+  onBuyCredits?: () => void;
 }) {
   const t = useTranslations('Library');
   if (item.hasModel) {
@@ -1045,7 +1054,9 @@ function ModelPane({
       const buy = !canBuild && !(canSheet && !item.hasSheet);
       const build = buy ? (
         <Button size="sm" asChild>
-          <Link href="/credits">{t('buyCredits')}</Link>
+          <Link href="/credits" onClick={onBuyCredits}>
+            {t('buyCredits')}
+          </Link>
         </Button>
       ) : (
         <Button size="sm" variant="outline" disabled={!canBuild} onClick={onBuild}>

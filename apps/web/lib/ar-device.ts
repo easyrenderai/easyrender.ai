@@ -7,16 +7,36 @@ import { useSyncExternalStore } from 'react';
 //   ios-no-ar   an iPhone or iPad whose browser cannot open AR Quick Look (an in-app view, say)
 export type ArDevice = 'unknown' | 'desktop' | 'phone' | 'ios-no-ar';
 
+/** The phone's system, for analytics: which native AR viewer it would have opened. */
+export type ArPlatform = 'ios' | 'android' | 'other';
+
+export function arPlatform(nav: Pick<Navigator, 'userAgent' | 'maxTouchPoints'>): ArPlatform {
+  const ua = nav.userAgent;
+  // iPadOS asks for the desktop site by default and reports a Mac, but it has a touch screen.
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1)) return 'ios';
+  return /Android/.test(ua) ? 'android' : 'other';
+}
+
 export function detectArDevice(
   nav: Pick<Navigator, 'userAgent' | 'maxTouchPoints'>,
   hasQuickLook: boolean,
 ): Exclude<ArDevice, 'unknown'> {
-  const ua = nav.userAgent;
-  // iPadOS asks for the desktop site by default and reports a Mac, but it has a touch screen.
-  const isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1);
-  if (isIos) return hasQuickLook ? 'phone' : 'ios-no-ar';
-  if (/Android/.test(ua)) return 'phone';
-  return 'desktop';
+  const platform = arPlatform(nav);
+  if (platform === 'ios') return hasQuickLook ? 'phone' : 'ios-no-ar';
+  return platform === 'android' ? 'phone' : 'desktop';
+}
+
+/**
+ * Whether a click on a <model-viewer> went through its own AR button, which sits in the element's
+ * shadow root (`.ar-button`, shown only once AR can be opened) and opens AR itself.
+ */
+export function isArButtonClick(path: readonly EventTarget[]) {
+  return path.some(
+    (node) =>
+      typeof (node as Element).classList?.contains === 'function' &&
+      (node as Element).classList.contains('ar-button') &&
+      (node as Element).classList.contains('enabled'),
+  );
 }
 
 function readArDevice(): ArDevice {

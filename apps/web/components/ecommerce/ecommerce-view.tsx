@@ -34,6 +34,7 @@ import { Section } from '@/components/landing';
 import { SiteLink as Link } from '@/components/site-link';
 import { StudioClosing } from '@/components/studio/proof';
 import { StudioShell } from '@/components/studio/shell';
+import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { localizedAuthPath } from '@/lib/app-locale';
@@ -216,7 +217,12 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
       variant={isPrimary ? 'default' : 'outline'}
       className="h-auto min-h-10 max-w-full py-2 text-center whitespace-normal"
     >
-      {href.startsWith('/') ? (
+      {href === previewHref ? (
+        <TryLink href={href} placement="ecommerce">
+          {label}
+          {isPrimary && <ArrowRight aria-hidden="true" />}
+        </TryLink>
+      ) : href.startsWith('/') ? (
         <Link href={href}>
           {label}
           {isPrimary && <ArrowRight aria-hidden="true" />}
@@ -351,7 +357,12 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
       </Section>
 
       <FaqSection title={t('faq.title')} items={items} />
-      <StudioClosing title={t('closing.title')} label={t('closing.cta')} href={previewHref} />
+      <StudioClosing
+        title={t('closing.title')}
+        label={t('closing.cta')}
+        href={previewHref}
+        placement="closing"
+      />
     </StudioShell>
   );
 }

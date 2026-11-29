@@ -10,6 +10,7 @@ import { SizePanel } from '@/components/size-panel';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { captureBrowser } from '@/lib/analytics/browser';
+import { captureArOpened } from '@/lib/analytics/funnel';
 
 function save(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -159,6 +160,7 @@ export function ModelView({
           ar={isArEnabled}
           lazy={false}
           onLoad={setViewer}
+          onArOpen={isArEnabled ? () => captureArOpened('render_page') : undefined}
         />
       </div>
       {downloads}

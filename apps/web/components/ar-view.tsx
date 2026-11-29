@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ModelViewer } from '@/components/model-viewer';
 import { Button } from '@/components/ui/button';
-import { useArDevice } from '@/lib/ar-device';
+import { captureArOpened, captureArUnavailable } from '@/lib/analytics/funnel';
+import { arPlatform, useArDevice } from '@/lib/ar-device';
 
 type ArElement = HTMLElement & { canActivateAR?: boolean; activateAR?: () => Promise<void> };
 
@@ -23,8 +24,11 @@ export function ArView({ src, name, qrUrl }: { src: string; name: string; qrUrl:
   async function openAr() {
     if (!viewer?.canActivateAR || !viewer.activateAR) {
       setIsUnavailable(true);
+      captureArUnavailable(arPlatform(navigator));
       return;
     }
+    // Before the call: Scene Viewer and Quick Look can take the page away as they open.
+    captureArOpened('ar_page');
     await viewer.activateAR();
   }
 
@@ -48,6 +52,7 @@ export function ArView({ src, name, qrUrl }: { src: string; name: string; qrUrl:
             ar
             lazy={false}
             onLoad={(element) => setViewer(element as ArElement)}
+            onArOpen={() => captureArOpened('ar_page')}
           />
         </div>
         {device === 'phone' ? (
