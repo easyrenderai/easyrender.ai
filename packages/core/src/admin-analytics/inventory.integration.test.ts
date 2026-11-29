@@ -19,6 +19,12 @@ it('normalizes pagination and filters instead of passing untrusted values into P
   expect(renderFilters('NaN', 'ready')).toEqual({ page: 1, status: 'ready' });
   expect(renderFilters('2', 'failed')).toEqual({ page: 2, status: 'failed' });
   expect(renderFilters('1.5')).toEqual({ page: 1, status: undefined });
+  expect(renderFilters('1', 'ready', 'first-model')).toEqual({
+    page: 1,
+    status: 'ready',
+    grant: 'first-model',
+  });
+  expect(renderFilters('1', undefined, 'anything').grant).toBeUndefined();
 });
 
 describe.skipIf(!scratch)('admin inventory on scratch Postgres', () => {

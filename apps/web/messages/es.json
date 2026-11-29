@@ -3817,6 +3817,8 @@
     "ready": "Completado",
     "failed": "Fallido",
     "statusFilter": "Filtrar por estado",
+    "firstModelFilter": "Piloto de modelo gratis",
+    "firstModelBadge": "Modelo gratis · piloto",
     "previewAlt": "Vista previa del render",
     "noPreview": "Sin vista previa",
     "imageError": "Vista previa no disponible o enlace caducado",

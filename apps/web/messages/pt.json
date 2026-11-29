@@ -3440,6 +3440,8 @@
     "ready": "Concluído",
     "failed": "Falhou",
     "statusFilter": "Filtrar por estado",
+    "firstModelFilter": "Piloto de modelo grátis",
+    "firstModelBadge": "Modelo grátis · piloto",
     "previewAlt": "Pré-visualização do render",
     "noPreview": "Sem pré-visualização",
     "imageError": "Pré-visualização indisponível ou ligação expirada",

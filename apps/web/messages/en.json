@@ -3817,6 +3817,8 @@
     "ready": "Succeeded",
     "failed": "Failed",
     "statusFilter": "Filter by status",
+    "firstModelFilter": "Free model pilot",
+    "firstModelBadge": "Free model · pilot",
     "previewAlt": "Render preview",
     "noPreview": "No preview available",
     "imageError": "Preview unavailable or link expired",

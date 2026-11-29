@@ -68,9 +68,12 @@ export function AdminRenderCard({
       </div>
       <CardContent className="space-y-3 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Badge variant={render.status === 'failed' ? 'destructive' : 'secondary'}>
-            {statusLabel}
-          </Badge>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant={render.status === 'failed' ? 'destructive' : 'secondary'}>
+              {statusLabel}
+            </Badge>
+            {render.isFirstModelGrant && <Badge variant="outline">{t('firstModelBadge')}</Badge>}
+          </div>
           <span className="text-xs tabular-nums text-muted-foreground">
             {t('charged', { credits: render.credits })}
           </span>

@@ -3440,6 +3440,8 @@
     "ready": "Réussi",
     "failed": "Échec",
     "statusFilter": "Filtrer par statut",
+    "firstModelFilter": "Pilote modèle gratuit",
+    "firstModelBadge": "Modèle gratuit · pilote",
     "previewAlt": "Aperçu du rendu",
     "noPreview": "Aucun aperçu disponible",
     "imageError": "Aperçu indisponible ou lien expiré",

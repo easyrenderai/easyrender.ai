@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { db } from '@easyrender/db';
 import { RENDER_CREDITS } from '@easyrender/harness';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { loadAdminRenders } from './admin-analytics/renders';
 import { spendCreditsInTransaction } from './credits';
 import {
   bindFirstModelEnrollment,
@@ -185,6 +186,32 @@ describe.skipIf(!url)('first model pilot (real Postgres)', () => {
     expect(await db().creditLedger.count({ where: { userId, reason: 'first_model_trial' } })).toBe(
       1,
     );
+  });
+  it('lists only pilot-granted renders in the admin gallery filter and flags them everywhere', async () => {
+    const { actor, render } = await treatment();
+    const userId = await member(actor.anonId);
+    await startBuild(render.id, { ...actor, userId, isUsingFreeModel: true, maxCredits: 0 });
+    const paid = await visitor();
+    // Far-future dates keep both fixtures on page 1 of the unfiltered gallery.
+    await db().render.update({
+      where: { id: render.id },
+      data: { createdAt: new Date('2300-01-02') },
+    });
+    await db().render.update({
+      where: { id: paid.render.id },
+      data: { createdAt: new Date('2300-01-01'), status: 'ready', credits: RENDER_CREDITS },
+    });
+    const filtered = await loadAdminRenders('1', undefined, 'first-model');
+    expect(filtered).toMatchObject({ grant: 'first-model', total: 1 });
+    expect(filtered.renders.map((row) => [row.id, row.isFirstModelGrant])).toEqual([
+      [render.id, true],
+    ]);
+    expect((await loadAdminRenders('1', 'ready', 'first-model')).renders).toEqual([]);
+    const all = await loadAdminRenders('1');
+    expect(all.renders.slice(0, 2).map((row) => [row.id, row.isFirstModelGrant])).toEqual([
+      [render.id, true],
+      [paid.render.id, false],
+    ]);
   });
   it('refunds a failed free build through the existing ledger without issuing another welcome grant', async () => {
     const { actor, render } = await treatment();

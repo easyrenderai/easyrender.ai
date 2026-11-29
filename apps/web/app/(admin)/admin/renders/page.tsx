@@ -22,9 +22,14 @@ export default async function AdminRendersPage({
   const data = await rendersData(
     typeof search.page === 'string' ? search.page : undefined,
     typeof search.status === 'string' ? search.status : undefined,
+    typeof search.grant === 'string' ? search.grant : undefined,
   );
-  const href = (page: number, status = data.status ?? '') =>
-    `/admin/renders?${new URLSearchParams({ page: String(page), ...(status ? { status } : {}) })}`;
+  const href = (page: number, status = data.status ?? '', grant = data.grant ?? '') =>
+    `/admin/renders?${new URLSearchParams({
+      page: String(page),
+      ...(status ? { status } : {}),
+      ...(grant ? { grant } : {}),
+    })}`;
   return (
     <div className="space-y-6">
       <header className="space-y-2">
@@ -50,6 +55,14 @@ export default async function AdminRendersPage({
             </Button>
           ),
         )}
+        <Button asChild size="sm" variant={data.grant ? 'secondary' : 'outline'}>
+          <Link
+            href={href(1, data.status ?? '', data.grant ? '' : 'first-model')}
+            aria-current={data.grant ? 'true' : undefined}
+          >
+            {t('firstModelFilter')}
+          </Link>
+        </Button>
       </nav>
       <p className="text-xs tabular-nums text-muted-foreground">
         {t('renderCount', { total: data.total })}
