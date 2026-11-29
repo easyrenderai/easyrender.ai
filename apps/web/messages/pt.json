@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Easy Render | De fotografia a 3D",
-    "description": "Transforma qualquer fotografia de produto num modelo 3D"
+    "description": "Transforma uma fotografia de produto num modelo 3D para a tua loja, os teus renders ou o teu jogo. Pré-visualização grátis, sem cartão. GLB e USDZ."
   },
   "LocaleSwitcher": {
     "switchTo": "Mudar para {language}",
@@ -89,11 +89,11 @@
     },
     "try": {
       "title": "Experimenta aqui com uma fotografia",
-      "description": "Carrega uma fotografia do produto para veres uma pré-visualização grátis de vários ângulos. Não precisas de conta nem de cartão."
+      "description": "Carrega uma fotografia do produto para veres uma pré-visualização grátis de vários ângulos. Só precisas de uma conta grátis, sem cartão."
     },
     "meta": {
       "title": "Easy Render | De fotografia a 3D",
-      "description": "Transforma qualquer fotografia de produto num modelo 3D"
+      "description": "Transforma uma fotografia de produto num modelo 3D para a tua loja, os teus renders ou o teu jogo. Pré-visualização grátis, sem cartão. GLB e USDZ."
     },
     "intro": {
       "eyebrow": "Foto em 3D",
@@ -193,7 +193,7 @@
         "audience": "Para catálogos grandes com arranque acompanhado."
       },
       "tryFree": "Experimentar a pré-visualização grátis",
-      "noCard": "Não precisas de conta nem de cartão para a pré-visualização."
+      "noCard": "Pré-visualização grátis com uma conta grátis. Sem cartão."
     },
     "faq": {
       "title": "Perguntas frequentes",
@@ -220,7 +220,7 @@
         },
         "freePreview": {
           "q": "O que inclui a pré-visualização grátis?",
-          "a": "Várias vistas do produto de diferentes ângulos. Revê-as antes de criares o modelo 3D para descarregar. A pré-visualização não precisa de conta nem de cartão e tem um limite diário."
+          "a": "Várias vistas do produto de diferentes ângulos. Revê-as antes de criares o modelo 3D para descarregar. A pré-visualização é grátis: precisas de uma conta grátis, sem cartão, e tem um limite diário."
         },
         "failed": {
           "q": "E se um render falhar?",
@@ -240,7 +240,7 @@
         },
         "formats": {
           "q": "Em que formatos posso descarregar?",
-          "a": "Em dois: GLB com texturas, para a web e para a maioria dos programas 3D, e USDZ, para dispositivos Apple. O modelo mantém a forma e os materiais, não as medidas reais."
+          "a": "Em dois: GLB com texturas, para a web e para a maioria dos programas 3D, e USDZ, para dispositivos Apple. O modelo mantém a forma e os materiais. Se indicares a largura, a profundidade ou a altura reais, os dois ficheiros e o AR usam esse tamanho real."
         },
         "ar": {
           "q": "Posso ver o modelo na minha casa?",
@@ -339,7 +339,7 @@
     "downloadAngles": "Descarregar folha de ângulos",
     "gate": {
       "locked": "Pré-visualização pronta",
-      "save": "Guardar este modelo",
+      "save": "Guardar a tua pré-visualização",
       "panelDescription": "Continue com o Google ou com o e-mail.",
       "signIn": "Iniciar sessão"
     },
@@ -543,7 +543,7 @@
           },
           "use": {
             "title": "Ajuste-o à cena",
-            "body": "Verifique orientação, materiais e escala. O modelo gerado não preserva as medidas reais."
+            "body": "Verifica a orientação e os materiais. Sem medidas reais o tamanho é aproximado: adiciona-as no separador Tamanho para exportar em tamanho real."
           }
         }
       },
@@ -630,10 +630,10 @@
     "uploadingReal": "A carregar a foto…",
     "uploadingHint": "Vamos preparar a pré-visualização assim que a fotografia estiver carregada.",
     "previewNote": "Vê as imagens de vários ângulos gratuitamente. Criar o modelo 3D para descarregar custa créditos.",
-    "guestNote": "Pré-visualização gratuita, com limite diário. Sem conta nem cartão.",
+    "guestNote": "Pré-visualização gratuita, com limite diário. Conta grátis, sem cartão.",
     "seeExample": "Ou explora um exemplo concluído:",
     "startPreview": "Carregar uma foto",
-    "compactNote": "Pré-visualização gratuita, sem conta nem cartão. Criar o modelo 3D para descarregar custa créditos.",
+    "compactNote": "Pré-visualização gratuita, sem cartão. Criar o modelo 3D para descarregar custa créditos.",
     "tryNote": "Pré-visualização grátis. Cria uma conta grátis para ver o resultado."
   },
   "Library": {
@@ -1123,7 +1123,7 @@
       "step": "Passo {number}",
       "preview": {
         "title": "As pré-visualizações não custam nada",
-        "body": "Carrega uma fotografia e revê gratuitamente as vistas do produto de vários ângulos. Não precisas de conta nem de cartão. Aplica-se um limite diário."
+        "body": "Carrega uma fotografia e revê gratuitamente as vistas do produto de vários ângulos. Só precisas de uma conta grátis, sem cartão. Aplica-se um limite diário."
       },
       "build": {
         "title": "Um modelo 3D custa {credits} créditos",
@@ -1143,7 +1143,7 @@
         },
         "freePreview": {
           "q": "O que inclui a pré-visualização grátis?",
-          "a": "Várias imagens do produto de diferentes ângulos. Podes revê-las sem conta nem cartão dentro do limite diário. A criação do modelo 3D para descarregar é um passo separado."
+          "a": "Várias imagens do produto de diferentes ângulos. Podes revê-las com uma conta grátis e sem cartão, dentro do limite diário. A criação do modelo 3D para descarregar é um passo separado."
         },
         "plans": {
           "q": "Pagamento por utilização ou Pro?",
@@ -2906,7 +2906,7 @@
         },
         "accuracy": {
           "q": "How close is the model to the real product?",
-          "a": "The model is generated from one photo, so the sides the photo does not show are estimated. Check each model before you rely on it, and treat sizes as approximate."
+          "a": "O modelo parte de uma só fotografia e estima os lados que não se veem. Revê cada modelo antes de o mostrares aos clientes. As medidas são aproximadas até indicares as reais; aí o AR mostra a peça em tamanho real."
         },
         "remove": {
           "q": "What happens if I uninstall it?",

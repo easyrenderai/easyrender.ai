@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Easy Render | Da foto a 3D",
-    "description": "Trasforma qualsiasi foto di prodotto in un modello 3D"
+    "description": "Trasforma una foto di prodotto in un modello 3D per il tuo negozio, i tuoi render o il tuo gioco. Anteprima gratuita senza carta, download in GLB e USDZ."
   },
   "LocaleSwitcher": {
     "switchTo": "Passa a {language}",
@@ -89,11 +89,11 @@
     },
     "try": {
       "title": "Prova qui con una foto",
-      "description": "Carica una foto del prodotto per ottenere un’anteprima gratuita da più angolazioni. Non servono account né carta."
+      "description": "Carica una foto del prodotto per ottenere un’anteprima gratuita da più angolazioni. Basta un account gratuito, senza carta."
     },
     "meta": {
       "title": "Easy Render | Da foto a 3D",
-      "description": "Trasforma qualsiasi foto di prodotto in un modello 3D"
+      "description": "Trasforma una foto di prodotto in un modello 3D per il tuo negozio, i tuoi render o il tuo gioco. Anteprima gratuita senza carta, download in GLB e USDZ."
     },
     "intro": {
       "eyebrow": "Da foto a 3D",
@@ -193,7 +193,7 @@
         "audience": "Per grandi cataloghi con avvio assistito."
       },
       "tryFree": "Prova l’anteprima gratuita",
-      "noCard": "Per l’anteprima non servono account né carta di credito."
+      "noCard": "Anteprima gratuita con un account gratuito. Nessuna carta di credito."
     },
     "faq": {
       "title": "Domande frequenti",
@@ -220,7 +220,7 @@
         },
         "freePreview": {
           "q": "Cosa include l’anteprima gratuita?",
-          "a": "Più immagini del prodotto da diverse angolazioni. Controllale prima di creare il modello 3D da scaricare. L’anteprima non richiede account né carta e ha un limite giornaliero."
+          "a": "Più immagini del prodotto da diverse angolazioni. Controllale prima di creare il modello 3D da scaricare. L’anteprima è gratuita: basta un account gratuito, senza carta, e ha un limite giornaliero."
         },
         "failed": {
           "q": "E se il render non va a buon fine?",
@@ -240,7 +240,7 @@
         },
         "formats": {
           "q": "In quali formati posso scaricarlo?",
-          "a": "Due: GLB con texture, per il web e la maggior parte dei programmi 3D, e USDZ, per i dispositivi Apple. Il modello conserva forma e materiali, non le misure reali né la scala."
+          "a": "Due: GLB con texture, per il web e la maggior parte dei programmi 3D, e USDZ, per i dispositivi Apple. Il modello conserva forma e materiali. Se aggiungi larghezza, profondità o altezza reali, entrambi i file e l’AR usano quella grandezza reale."
         },
         "ar": {
           "q": "Posso vedere il modello a casa mia?",
@@ -339,7 +339,7 @@
     "downloadAngles": "Scarica la tavola degli angoli",
     "gate": {
       "locked": "Anteprima pronta",
-      "save": "Salva questo modello",
+      "save": "Salva la tua anteprima",
       "panelDescription": "Continua con Google o con l'e-mail.",
       "signIn": "Accedi"
     },
@@ -543,7 +543,7 @@
           },
           "use": {
             "title": "Adattalo alla scena",
-            "body": "Controlla orientamento, materiali e scala. Il modello generato non conserva le misure reali."
+            "body": "Controlla orientamento e materiali. Senza misure reali la grandezza è approssimativa: aggiungile nella scheda Dimensioni per esportare a grandezza reale."
           }
         }
       },
@@ -630,10 +630,10 @@
     "uploadingReal": "Caricamento della foto…",
     "uploadingHint": "Inizieremo a creare l’anteprima non appena la foto sarà caricata.",
     "previewNote": "Guarda le viste gratis. Per creare il modello 3D scaricabile servono crediti.",
-    "guestNote": "Anteprima gratuita entro il limite giornaliero. Non servono account o carta.",
+    "guestNote": "Anteprima gratuita entro il limite giornaliero. Account gratuito, senza carta.",
     "seeExample": "Oppure esplora un esempio finito:",
     "startPreview": "Carica una foto",
-    "compactNote": "Anteprima gratuita, senza account né carta. Il modello 3D scaricabile richiede crediti.",
+    "compactNote": "Anteprima gratuita, senza carta. Il modello 3D scaricabile richiede crediti.",
     "tryNote": "Anteprima gratuita. Crei un account gratuito per vedere il risultato."
   },
   "Library": {
@@ -1123,7 +1123,7 @@
       "step": "Passaggio {number}",
       "preview": {
         "title": "Le anteprime non costano nulla",
-        "body": "Carica una foto e controlla l’anteprima da più angolazioni. Non servono account né carta. Si applica un limite giornaliero."
+        "body": "Carica una foto e controlla l’anteprima da più angolazioni. Basta un account gratuito, senza carta. Si applica un limite giornaliero."
       },
       "build": {
         "title": "Un modello 3D costa {credits} crediti",
@@ -1143,7 +1143,7 @@
         },
         "freePreview": {
           "q": "Cosa include l’anteprima gratuita?",
-          "a": "Immagini del prodotto da più angolazioni, da controllare senza account né carta entro il limite giornaliero. Il modello 3D da scaricare si crea in un passaggio separato."
+          "a": "Immagini del prodotto da più angolazioni, da controllare con un account gratuito e senza carta entro il limite giornaliero. Il modello 3D da scaricare si crea in un passaggio separato."
         },
         "plans": {
           "q": "A consumo o Pro?",
@@ -2906,7 +2906,7 @@
         },
         "accuracy": {
           "q": "How close is the model to the real product?",
-          "a": "The model is generated from one photo, so the sides the photo does not show are estimated. Check each model before you rely on it, and treat sizes as approximate."
+          "a": "Il modello parte da una sola foto e stima i lati che non si vedono. Controlla ogni modello prima di mostrarlo ai clienti. Le misure sono approssimative finché non inserisci quelle reali; a quel punto l’AR mostra il pezzo a grandezza reale."
         },
         "remove": {
           "q": "What happens if I uninstall it?",

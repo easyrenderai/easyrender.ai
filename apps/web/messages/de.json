@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Easy Render | Vom Foto zu 3D",
-    "description": "Verwandle jedes Produktfoto in ein 3D-Modell"
+    "description": "Verwandle ein Produktfoto in ein 3D-Modell für deinen Shop, deine Renderings oder dein Spiel. Kostenlose Vorschau ohne Kreditkarte, Download als GLB und USDZ."
   },
   "LocaleSwitcher": {
     "switchTo": "Auf {language} umstellen",
@@ -89,11 +89,11 @@
     },
     "try": {
       "title": "Probier es hier direkt mit einem Foto aus",
-      "description": "Lade ein Produktfoto für eine kostenlose Vorschau aus mehreren Blickwinkeln hoch. Du brauchst weder ein Konto noch eine Kreditkarte."
+      "description": "Lade ein Produktfoto für eine kostenlose Vorschau aus mehreren Blickwinkeln hoch. Du brauchst nur ein kostenloses Konto, keine Kreditkarte."
     },
     "meta": {
       "title": "Easy Render | Vom Foto zu 3D",
-      "description": "Verwandle jedes Produktfoto in ein 3D-Modell"
+      "description": "Verwandle ein Produktfoto in ein 3D-Modell für deinen Shop, deine Renderings oder dein Spiel. Kostenlose Vorschau ohne Kreditkarte, Download als GLB und USDZ."
     },
     "intro": {
       "eyebrow": "Vom Foto zu 3D",
@@ -193,7 +193,7 @@
         "audience": "Für große Kataloge mit persönlicher Einführung."
       },
       "tryFree": "Kostenlose Vorschau testen",
-      "noCard": "Für die Vorschau brauchst du kein Konto und keine Kreditkarte."
+      "noCard": "Kostenlose Vorschau mit einem kostenlosen Konto. Keine Kreditkarte nötig."
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -220,7 +220,7 @@
         },
         "freePreview": {
           "q": "Was enthält die kostenlose Vorschau?",
-          "a": "Mehrere Ansichten deines Produkts. Prüfe sie, bevor du das 3D-Modell zum Download erstellst. Für die Vorschau brauchst du kein Konto und keine Kreditkarte. Es gilt ein Tageslimit."
+          "a": "Mehrere Ansichten deines Produkts. Prüfe sie, bevor du das 3D-Modell zum Download erstellst. Die Vorschau ist kostenlos: Du brauchst ein kostenloses Konto, keine Kreditkarte. Es gilt ein Tageslimit."
         },
         "failed": {
           "q": "Was passiert, wenn ein Rendering fehlschlägt?",
@@ -240,7 +240,7 @@
         },
         "formats": {
           "q": "In welchen Formaten kann ich das Modell herunterladen?",
-          "a": "In zwei Formaten: als texturierte GLB-Datei für das Web und die meisten 3D-Programme und als USDZ-Datei für Apple-Geräte. Das Modell übernimmt Form und Materialien, aber keine echten Maße und keinen Maßstab."
+          "a": "In zwei Formaten: als texturierte GLB-Datei für das Web und die meisten 3D-Programme und als USDZ-Datei für Apple-Geräte. Das Modell übernimmt Form und Materialien. Gibst du die echte Breite, Tiefe oder Höhe an, nutzen beide Dateien und AR diese Originalgröße."
         },
         "ar": {
           "q": "Kann ich mir das Modell bei mir zu Hause ansehen?",
@@ -339,7 +339,7 @@
     "downloadAngles": "Winkelblatt herunterladen",
     "gate": {
       "locked": "Vorschau bereit",
-      "save": "Dieses Modell speichern",
+      "save": "Vorschau speichern",
       "panelDescription": "Weiter mit Google oder E-Mail.",
       "signIn": "Anmelden"
     },
@@ -543,7 +543,7 @@
           },
           "use": {
             "title": "An die Szene anpassen",
-            "body": "Prüfe Ausrichtung, Materialien und Maßstab. Das generierte Modell übernimmt keine realen Maße."
+            "body": "Prüfe Ausrichtung und Materialien. Ohne echte Maße ist die Größe nur ungefähr: Trage sie im Tab Größe ein, um in Originalgröße zu exportieren."
           }
         }
       },
@@ -630,10 +630,10 @@
     "uploadingReal": "Foto wird hochgeladen…",
     "uploadingHint": "Sobald dein Foto hochgeladen ist, erstellen wir die Vorschau.",
     "previewNote": "Sieh dir die Ansichten kostenlos an. Das 3D-Modell zum Herunterladen kostet Credits.",
-    "guestNote": "Kostenlose Vorschau mit Tageslimit. Kein Konto und keine Karte nötig.",
+    "guestNote": "Kostenlose Vorschau mit Tageslimit. Kostenloses Konto, keine Karte nötig.",
     "seeExample": "Oder ein fertiges Beispiel ansehen:",
     "startPreview": "Foto hochladen",
-    "compactNote": "Kostenlose Vorschau ohne Konto oder Karte. Das 3D-Modell zum Herunterladen kostet Credits.",
+    "compactNote": "Kostenlose Vorschau ohne Karte. Das 3D-Modell zum Herunterladen kostet Credits.",
     "tryNote": "Kostenlose Vorschau. Für das Ergebnis erstellst du ein kostenloses Konto."
   },
   "Library": {
@@ -1123,7 +1123,7 @@
       "step": "Schritt {number}",
       "preview": {
         "title": "Vorschauen kosten nichts",
-        "body": "Lade ein Foto hoch und prüfe die kostenlose Vorschau aus mehreren Blickwinkeln. Du brauchst weder ein Konto noch eine Kreditkarte. Es gilt ein Tageslimit."
+        "body": "Lade ein Foto hoch und prüfe die kostenlose Vorschau aus mehreren Blickwinkeln. Du brauchst nur ein kostenloses Konto, keine Kreditkarte. Es gilt ein Tageslimit."
       },
       "build": {
         "title": "Ein 3D-Modell kostet {credits} Credits",
@@ -1143,7 +1143,7 @@
         },
         "freePreview": {
           "q": "Was enthält die kostenlose Vorschau?",
-          "a": "Bilder deines Produkts aus mehreren Blickwinkeln. Im Rahmen deines Tageslimits kannst du sie ohne Konto oder Kreditkarte prüfen. Das 3D-Modell zum Download erstellst du in einem separaten Schritt."
+          "a": "Bilder deines Produkts aus mehreren Blickwinkeln. Im Rahmen deines Tageslimits prüfst du sie mit einem kostenlosen Konto, ohne Kreditkarte. Das 3D-Modell zum Download erstellst du in einem separaten Schritt."
         },
         "plans": {
           "q": "Nach Verbrauch oder Pro?",
@@ -2906,7 +2906,7 @@
         },
         "accuracy": {
           "q": "How close is the model to the real product?",
-          "a": "The model is generated from one photo, so the sides the photo does not show are estimated. Check each model before you rely on it, and treat sizes as approximate."
+          "a": "Das Modell entsteht aus einem einzigen Foto, die nicht sichtbaren Seiten werden geschätzt. Prüfe jedes Modell, bevor du es Kunden zeigst. Die Maße sind ungefähr, bis du die echten einträgst; dann zeigt AR das Stück in Originalgröße."
         },
         "remove": {
           "q": "What happens if I uninstall it?",

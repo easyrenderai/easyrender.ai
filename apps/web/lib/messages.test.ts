@@ -39,7 +39,7 @@ describe('QA home metadata and navigation', () => {
   it('uses the requested English title and tagline', () => {
     expect(en.Home.meta.title).toBe('Easy Render | Photo to 3D');
     expect(en.Home.meta.description).toBe(
-      'Turn a product photo into a 3D model for your store, your renders or your game. Free preview, no account or card. Download as GLB and USDZ.',
+      'Turn a product photo into a 3D model for your store, your renders or your game. Free preview, no card needed. Download as GLB and USDZ.',
     );
   });
 

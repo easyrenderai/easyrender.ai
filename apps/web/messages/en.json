@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Easy Render | Photo to 3D",
-    "description": "Turn a product photo into a 3D model for your store, your renders or your game. Free preview, no account or card. Download as GLB and USDZ."
+    "description": "Turn a product photo into a 3D model for your store, your renders or your game. Free preview, no card needed. Download as GLB and USDZ."
   },
   "LocaleSwitcher": {
     "switchTo": "Switch to {language}",
@@ -33,7 +33,7 @@
     "upload": "Try it free"
   },
   "Footer": {
-    "tagline": "Turn any Product Photo into a 3D model",
+    "tagline": "Turn any product photo into a 3D model",
     "product": "Product",
     "developers": "Developers",
     "account": "Account",
@@ -89,11 +89,11 @@
     },
     "try": {
       "title": "Try it with one photo, right here",
-      "description": "Upload a product photo to get a free preview from multiple angles. No account or card is required."
+      "description": "Upload a product photo to get a free preview from multiple angles. A free account is all you need, no card."
     },
     "meta": {
       "title": "Easy Render | Photo to 3D",
-      "description": "Turn a product photo into a 3D model for your store, your renders or your game. Free preview, no account or card. Download as GLB and USDZ."
+      "description": "Turn a product photo into a 3D model for your store, your renders or your game. Free preview, no card needed. Download as GLB and USDZ."
     },
     "intro": {
       "eyebrow": "Photo to 3D",
@@ -193,7 +193,7 @@
         "audience": "For large catalogs and assisted onboarding."
       },
       "tryFree": "Try a free preview",
-      "noCard": "No account or credit card required for the preview."
+      "noCard": "Free preview with a free account. No credit card required."
     },
     "faq": {
       "title": "Questions, answered",
@@ -220,7 +220,7 @@
         },
         "freePreview": {
           "q": "What does the free preview include?",
-          "a": "A set of views of your product from several angles. Review it before creating the downloadable 3D model. The preview needs no account or card and is subject to a daily limit."
+          "a": "A set of views of your product from several angles. Review it before creating the downloadable 3D model. The preview is free: you need a free account, no card, and a daily limit applies."
         },
         "failed": {
           "q": "What if a render fails?",
@@ -240,7 +240,7 @@
         },
         "formats": {
           "q": "Which file formats can I download?",
-          "a": "Two: a textured GLB, for the web and most 3D tools, and a USDZ, for Apple devices. The model keeps its shape and materials, not real-world measurements or scale."
+          "a": "Two: a textured GLB, for the web and most 3D tools, and a USDZ, for Apple devices. The model keeps its shape and materials. Add the real width, depth or height and both files, and AR, use that true size."
         },
         "ar": {
           "q": "Can I see the model in my room?",
@@ -339,7 +339,7 @@
     "downloadAngles": "Download angle sheet",
     "gate": {
       "locked": "Preview ready",
-      "save": "Save this model",
+      "save": "Save your preview",
       "panelDescription": "Continue with Google or email.",
       "signIn": "Sign in"
     },
@@ -543,7 +543,7 @@
           },
           "use": {
             "title": "Fit it to your scene",
-            "body": "Check orientation, materials and scale. The generated model does not preserve real-world measurements."
+            "body": "Check orientation and materials. Without real dimensions the size is approximate: add them in the Size tab to export at true size."
           }
         }
       },
@@ -630,10 +630,10 @@
     "uploadingReal": "Uploading photo…",
     "uploadingHint": "We’ll start the preview as soon as your photo is uploaded.",
     "previewNote": "View the angles for free. Creating the downloadable 3D model uses credits.",
-    "guestNote": "Free preview within daily limits. No account or card needed.",
+    "guestNote": "Free preview within daily limits. Free account, no card needed.",
     "seeExample": "Or explore a finished example:",
     "startPreview": "Upload a photo",
-    "compactNote": "Free preview, no account or card. Creating the downloadable 3D model uses credits.",
+    "compactNote": "Free preview, no card. Creating the downloadable 3D model uses credits.",
     "tryNote": "Free preview. You create a free account to see the result."
   },
   "Library": {
@@ -1123,7 +1123,7 @@
       "step": "Step {number}",
       "preview": {
         "title": "Previews cost nothing",
-        "body": "Upload a photo and review the free preview from several angles. No account or card is needed. Daily limits apply."
+        "body": "Upload a photo and review the free preview from several angles. You only need a free account, no card. Daily limits apply."
       },
       "build": {
         "title": "A 3D model costs {credits} credits",
@@ -1143,7 +1143,7 @@
         },
         "freePreview": {
           "q": "What does the free preview include?",
-          "a": "A set of images showing the product from several angles. You can check it without an account or card, within your daily limit. Creating the downloadable 3D model is a separate step."
+          "a": "A set of images showing the product from several angles. You can check it with a free account and no card, within your daily limit. Creating the downloadable 3D model is a separate step."
         },
         "plans": {
           "q": "Pay as you go or a monthly plan?",
@@ -3371,7 +3371,7 @@
         },
         "accuracy": {
           "q": "How close is the model to the real product?",
-          "a": "The model uses one product photo and estimates the sides it cannot see. Check the finished model before showing it to shoppers. Dimensions are approximate."
+          "a": "The model uses one product photo and estimates the sides it cannot see. Check the finished model before showing it to shoppers. Sizes are approximate until you add the real dimensions; then AR shows the piece at true size."
         },
         "remove": {
           "q": "What happens if I uninstall it?",
