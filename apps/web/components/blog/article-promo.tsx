@@ -36,7 +36,11 @@ export function ArticlePromo({
       <PromoVideo label={copy.visual} play={copy.play} pause={copy.pause} />
       <div className="space-y-3 p-4">
         <p className="text-sm leading-snug font-medium">{copy.solution}</p>
-        <Button asChild className="h-auto min-h-9 w-full whitespace-normal text-center">
+        <Button
+          asChild
+          variant="outline"
+          className="h-auto min-h-9 w-full whitespace-normal text-center"
+        >
           <Link
             href={href ?? `${ROUTES.home.paths[locale]}#try`}
             data-cta="article-sidebar"
