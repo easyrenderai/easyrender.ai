@@ -31,7 +31,7 @@ on:
         default: "armchair,bedside-table,clay-vase,coffee-table,swivel-chair,vase"
         type: string
       photo_dir:
-        description: "models3d only: folder of <name>.jpg photos, with the names in photos (empty: the showcase photos; e.g. packages/harness/scripts/fixtures/sculptures)"
+        description: "Folder of <name>.jpg photos, with the names in photos (empty: the showcase photos; e.g. packages/harness/scripts/fixtures/sculptures)"
         required: false
         default: ""
         type: string
@@ -68,8 +68,8 @@ jobs:
           BUILD: ${{ inputs.build }}
         run: |
           flags="--spend --candidates=$CANDIDATES --photos=$PHOTOS"
+          if [ -n "$PHOTO_DIR" ]; then flags="$flags --photo-dir=$PHOTO_DIR"; fi
           if [ "$KIND" = "models3d" ]; then
-            if [ -n "$PHOTO_DIR" ]; then flags="$flags --photo-dir=$PHOTO_DIR"; fi
             bun packages/harness/scripts/model3d-bakeoff.ts $flags
           else
             if [ "$BUILD" = "true" ]; then flags="$flags --build"; fi

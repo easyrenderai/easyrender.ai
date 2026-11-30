@@ -4,12 +4,13 @@
 //
 // Usage: REPLICATE_API_TOKEN=... bun packages/harness/scripts/sheet-bakeoff.ts --spend [--build]
 //          [--candidates=lite-1k,nb2-2k] [--photos=armchair,vase] [--out=bakeoff-out]
+//          [--photo-dir=packages/harness/scripts/fixtures/sculptures]
 //
 // It spends money on Replicate, so it refuses to run without --spend. It writes every sheet and
 // model, results.json, summary.md and a strip per photo (photo, then each candidate's sheet).
 // Shape and material are judged by a person looking at the strips; the script only reports what
 // code can check: guardrails, size, time and cost.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp, { type OverlayOptions } from 'sharp';
 import {
   buildCostUsd,
@@ -142,7 +143,15 @@ const wantBuild = process.argv.includes('--build');
 const wantedCandidates = list(arg('candidates'));
 const wantedPhotos = list(arg('photos'));
 const candidates = CANDIDATES.filter((c) => !wantedCandidates || wantedCandidates.includes(c.id));
-const photos = PHOTOS.filter((p) => !wantedPhotos || wantedPhotos.includes(p));
+const photoDir = arg('photo-dir') ?? 'apps/web/public/showcase';
+const availablePhotos =
+  photoDir === 'apps/web/public/showcase'
+    ? [...PHOTOS]
+    : readdirSync(photoDir)
+        .filter((file) => file.endsWith('.jpg'))
+        .map((file) => file.slice(0, -'.jpg'.length))
+        .sort();
+const photos = availablePhotos.filter((p) => !wantedPhotos || wantedPhotos.includes(p));
 if (candidates.length === 0 || photos.length === 0) throw new Error('Nothing selected to run.');
 
 // The client enforces a 45 s budget for its whole lifetime (it is made for one serverless request),
@@ -212,7 +221,7 @@ async function runOne(photo: string, candidate: Candidate, accepted: Set<string>
     sheet: { ok: false, note: '', costUsd: candidate.costUsd },
   };
   try {
-    const source = new Uint8Array(readFileSync(`apps/web/public/showcase/${photo}.jpg`));
+    const source = new Uint8Array(readFileSync(`${photoDir}/${photo}.jpg`));
     const sourceUrl = await client.upload(source, `${photo}.jpg`, 'image/jpeg');
     const input: Record<string, unknown> = {
       ...candidate.input,
@@ -274,7 +283,7 @@ async function strip(photo: string, ids: string[]) {
   const tiles: OverlayOptions[] = [];
   const names = ['photo', ...ids];
   const files = [
-    `apps/web/public/showcase/${photo}.jpg`,
+    `${photoDir}/${photo}.jpg`,
     ...ids.map((id) => `${out}/${photo}/${id}.png`),
   ];
   let x = 0;
