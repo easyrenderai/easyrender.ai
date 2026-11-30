@@ -30,6 +30,11 @@ on:
         required: true
         default: "armchair,bedside-table,clay-vase,coffee-table,swivel-chair,vase"
         type: string
+      photo_dir:
+        description: "models3d only: folder of <name>.jpg photos, with the names in photos (empty: the showcase photos; e.g. packages/harness/scripts/fixtures/sculptures)"
+        required: false
+        default: ""
+        type: string
       build:
         description: "Also build the 3D model from each sheet with TRELLIS"
         required: true
@@ -59,10 +64,12 @@ jobs:
           KIND: ${{ inputs.kind }}
           CANDIDATES: ${{ inputs.candidates }}
           PHOTOS: ${{ inputs.photos }}
+          PHOTO_DIR: ${{ inputs.photo_dir }}
           BUILD: ${{ inputs.build }}
         run: |
           flags="--spend --candidates=$CANDIDATES --photos=$PHOTOS"
           if [ "$KIND" = "models3d" ]; then
+            if [ -n "$PHOTO_DIR" ]; then flags="$flags --photo-dir=$PHOTO_DIR"; fi
             bun packages/harness/scripts/model3d-bakeoff.ts $flags
           else
             if [ "$BUILD" = "true" ]; then flags="$flags --build"; fi
