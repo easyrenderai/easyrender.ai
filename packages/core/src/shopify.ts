@@ -7,6 +7,7 @@ import {
   timingSafeEqual,
 } from 'node:crypto';
 import { db } from '@easyrender/db';
+import { grantCreditsInTransaction, reclaimCreditsInTransaction } from './credits';
 import { AppError } from './errors';
 
 // Shopify app plumbing: session-token and webhook verification, token exchange, an encrypted
@@ -146,16 +147,50 @@ export async function exchangeSessionToken(
   return { accessToken: data.access_token, scope: data.scope ?? '' };
 }
 
-// The shop's stored token, exchanging the session token for one the first time the app opens.
+// The account the app makes for a shop, so a merchant can use the app with their Shopify login
+// alone: an App Store app may not make them sign up somewhere else. Credits bought through Shopify
+// land on it. It is found again by the shop's domain, so a reinstall keeps its credits and models.
+// Its address is random and on a reserved domain (.invalid): no mail reaches it, it has no password
+// and nobody can sign in to it.
+async function shopAccount(shop: string): Promise<string> {
+  const user = await db().user.upsert({
+    where: { shopifyShop: shop },
+    create: {
+      id: `shop_${randomBytes(12).toString('hex')}`,
+      name: shop,
+      email: `shop-${randomBytes(12).toString('hex')}@shopify.easyrender.invalid`,
+      shopifyShop: shop,
+    },
+    update: {},
+    select: { id: true },
+  });
+  return user.id;
+}
+
+// The shop's stored token, exchanging the session token for one the first time the app opens. A shop
+// is never without a paying account: the one it was linked to, or its own.
 export async function ensureShop(shop: string, sessionToken: string, fetchImpl: Fetch = fetch) {
   const existing = await db().shopifyShop.findUnique({ where: { shop } });
-  if (existing) return existing;
+  if (existing?.userId) return existing;
+  if (existing) {
+    return db().shopifyShop.update({
+      where: { shop },
+      data: { userId: await shopAccount(shop) },
+    });
+  }
   const { accessToken, scope } = await exchangeSessionToken(shop, sessionToken, fetchImpl);
+  const userId = await shopAccount(shop);
   return db().shopifyShop.upsert({
     where: { shop },
-    create: { shop, accessToken: encryptToken(accessToken), scope },
+    create: { shop, userId, accessToken: encryptToken(accessToken), scope },
     update: { accessToken: encryptToken(accessToken), scope },
   });
+}
+
+// True when the shop pays with the account the app made for it, not one a merchant connected.
+export async function isShopAccount(shop: string, userId: string): Promise<boolean> {
+  const user = await db().user.findUnique({ where: { id: userId }, select: { shopifyShop: true } });
+  return user?.shopifyShop === shop;
 }
 
 // --- Linking a shop to an easyrender account -----------------------------------------------------
@@ -186,12 +221,62 @@ export function verifyLinkState(state: string | null | undefined, now = Date.now
   }
 }
 
+const IN_FLIGHT = ['queued', 'drafting', 'building', 'needs_credits'];
+const MOVE_REASON = 'shopify_account_moved';
+
+// An existing easyrender customer connects their account: it pays for the shop's models from now
+// on. Leaving the shop's own account, its unspent credits (bought through Shopify) move to the
+// connected account through the ledger, and so do its packs: one still waiting for Shopify is
+// credited there, and an admin refund takes the credits back from where they now are.
+// Models the shop already has stay on its products. While models are being made the move is
+// refused, because their 3D builds are paid from the shop's own account.
 export async function linkShop(shop: string, userId: string) {
-  const { count } = await db().shopifyShop.updateMany({ where: { shop }, data: { userId } });
-  if (count === 0) throw new AppError('Open the app in Shopify first', 404, 'shop_not_installed');
+  await db().$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT shop FROM "ShopifyShop" WHERE shop = ${shop} FOR UPDATE`;
+    const row = await tx.shopifyShop.findUnique({ where: { shop } });
+    if (!row) throw new AppError('Open the app in Shopify first', 404, 'shop_not_installed');
+    if (row.userId === userId) return;
+    const from = row.userId
+      ? await tx.user.findUnique({
+          where: { id: row.userId },
+          select: { id: true, shopifyShop: true },
+        })
+      : null;
+    if (from?.shopifyShop === shop) {
+      const busy = await tx.catalogItem.count({
+        where: { userId: from.id, platform: 'shopify', store: shop, state: { in: IN_FLIGHT } },
+      });
+      if (busy > 0) {
+        throw new AppError(
+          'Models for this store are still being made. Connect your account once they are done.',
+          409,
+          'shop_busy',
+        );
+      }
+      const key = `shopify:move:${shop}:${randomBytes(8).toString('hex')}`;
+      // Everything the wallet holds once it is locked, so a grant that lands meanwhile moves too.
+      const moved = await reclaimCreditsInTransaction(tx, {
+        userId: from.id,
+        amount: Number.MAX_SAFE_INTEGER,
+        key: `${key}:out`,
+        reason: MOVE_REASON,
+      });
+      if (moved > 0) {
+        await grantCreditsInTransaction(tx, {
+          userId,
+          amount: moved,
+          key: `${key}:in`,
+          reason: MOVE_REASON,
+        });
+      }
+      await tx.shopifyPurchase.updateMany({ where: { shop, userId: from.id }, data: { userId } });
+    }
+    await tx.shopifyShop.update({ where: { shop }, data: { userId } });
+  });
 }
 
-// The app was uninstalled: forget the token. The shop's renders stay with the account.
+// The app was uninstalled: forget the token and the link to a connected account. The shop's own
+// account, with its credits and renders, is kept for a reinstall.
 export async function removeShop(shop: string) {
   await db().shopifyShop.deleteMany({ where: { shop } });
   await db().catalogItem.deleteMany({ where: { platform: 'shopify', store: shop } });
