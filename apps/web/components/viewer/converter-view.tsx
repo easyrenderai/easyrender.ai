@@ -3,6 +3,7 @@ import { TopicGuides } from '@/components/blog/topic-guides';
 import { FileConverter } from '@/components/viewer/file-converter';
 import { ToolIntro, ToolPage } from '@/components/viewer/tool-page';
 import type { Locale } from '@/i18n/config';
+import { postsOnTopics } from '@/lib/blog/posts';
 import { ROUTES } from '@/lib/seo/routes';
 import { EXPORT_FORMATS } from '@/lib/viewer/formats';
 
@@ -20,13 +21,20 @@ export async function converterFaqItems(locale: Locale) {
 
 /** The free 3D converter of one language: the same stage as the viewer, read as a converter. */
 export async function ConverterView({ locale }: { locale: Locale }) {
-  const [t, faq] = await Promise.all([
+  const [t, faq, blog] = await Promise.all([
     getTranslations({ locale, namespace: 'Converter' }),
     converterFaqItems(locale),
+    getTranslations({ locale, namespace: 'Blog' }),
   ]);
   return (
     <ToolPage
-      guides={<TopicGuides locale={locale} topics={['formats']} headingId="converter-guides" />}
+      guides={
+        <TopicGuides
+          posts={postsOnTopics(locale, ['formats'])}
+          title={blog('topicGuides.title')}
+          headingId="converter-guides"
+        />
+      }
       copy={{
         formats: {
           title: t('formats.title'),

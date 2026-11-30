@@ -5,7 +5,7 @@ topic: automation
 title: "Créer une fiche produit avec n8n : texte, images et 3D"
 description: "Créez un brouillon de fiche produit dans n8n avec un texte vérifié, des visuels et un modèle 3D. Gardez la main sur les dépenses et la publication."
 date: 2026-11-18
-updated: 2026-11-22
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "fiche produit n8n"
@@ -14,7 +14,7 @@ cta: "Importez une photo de votre produit et vérifiez l’aperçu gratuit avant
 
 Pour créer une fiche produit avec n8n, partez d’un catalogue vérifié. Préparez le texte d’un côté, les visuels et le modèle 3D de l’autre, puis réunissez-les par référence produit et version des données. Enregistrez la fiche en brouillon et faites approuver séparément le coût des vues, le coût du modèle 3D et la mise en ligne.
 
-![Lampe de table dont la moitié droite laisse apparaître le maillage 3D](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Illustration éditoriale réalisée dans Blender.")
+![Illustration d’une lampe de table à l’abat-jour pêche et au pied en terre cuite, la moitié gauche en couleur et la moitié droite en argile grise mate sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Illustration, pas un résultat Easy Render : une lampe de table dessinée moitié en couleur, moitié en argile avec un maillage filaire.")
 
 > **Commencez avec un seul article.** À la fin, vérifiez que le texte, les images et le modèle correspondent à la même variante avant de transmettre le brouillon pour validation.
 
@@ -39,7 +39,7 @@ Vérifiez que les cinq champs sont présents et que les deux listes sont bien de
 
 ## À quoi ressemble le dossier à valider ?
 
-Ce vase de la galerie Easy Render permet de comparer la photo, la planche de vues et le modèle exporté. Ouvrez le [modèle du vase](/showcase/vase.glb) à part pour comparer sa silhouette et sa finition à celles de la photo. Le GLB est la variante binaire du [format glTF](https://www.khronos.org/gltf/).
+Ce vase de la galerie Easy Render permet de comparer la photo, la planche de vues et le modèle exporté. Ouvrez le [modèle du vase](/showcase/vase.glb) à part pour comparer sa silhouette et sa finition à celles de la photo. Le GLB est la variante binaire du [format glTF](https://www.khronos.org/gltf/) ; le [guide du fichier GLB](/fr/guides/fichier-glb) détaille son contenu et les contrôles à faire avant l’import en boutique.
 
 ![Photo d’origine du vase, vues générées et image fixe du modèle 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Exemple Easy Render. Les vues générées sont au centre et l’image fixe du modèle se trouve à droite.")
 
@@ -57,7 +57,7 @@ Dans n8n 2.48.5, nous avons changé l’ordre de réception des fichiers pour tr
 | `TABLE-DEMO-01` | `v3`                      | Brouillon avec un GLB de 326 872 octets |
 | `CHAIR-DEMO-01` | Données `v3`, modèle `v2` | À contrôler manuellement                |
 
-Le test local utilise des fichiers existants. La génération d’images, la création payante du modèle et la mise en ligne restent à tester séparément. [Importer le workflow d’exemple](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) ou [consulter le résultat](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
+Ce test vérifie l’assemblage des branches et le contrôle des fichiers avant toute dépense de crédits. [Importez le workflow d’exemple](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) dans votre instance et comparez votre exécution au [résultat enregistré du test](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
 
 ## Comment générer et récupérer les visuels ?
 
@@ -94,7 +94,7 @@ n8n peut relier la génération du texte et des visuels à la création d’un b
 
 ### Les vues et le modèle 3D sont-ils gratuits ?
 
-L’aperçu à partir d’une photo est gratuit. La création d’un lot de vues consomme des crédits et la génération du modèle 3D donne lieu à une autre dépense. Vérifiez le coût avant chacune de ces deux étapes et prévoyez les éventuels frais du service de rédaction et de l’hébergement n8n.
+L’aperçu à partir d’une photo est gratuit. Les tarifs en crédits à jour figurent sur la [page des tarifs d’Easy Render](/fr/tarifs). La création d’un lot de vues consomme des crédits et la génération du modèle 3D donne lieu à une autre dépense. Vérifiez le coût avant chacune de ces deux étapes et prévoyez les éventuels frais du service de rédaction et de l’hébergement n8n.
 
 ### Faut-il un nœud Easy Render spécifique dans n8n ?
 

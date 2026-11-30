@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache';
 import { publishRefresh } from '@/lib/blog/publish';
-import { absoluteUrl } from '@/lib/seo/site';
 import { handle } from '@/lib/http';
+import { absoluteUrl } from '@/lib/seo/site';
 
 export const maxDuration = 60;
 

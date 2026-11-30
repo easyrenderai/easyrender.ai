@@ -5,7 +5,7 @@ topic: making
 title: "How to make a 3D model: five ways, with or without skills"
 description: "How to make a 3D model five ways, from Blender to one photo: what each method needs, how long it takes, where it fails, and how to pick one."
 date: 2026-11-16
-updated: 2026-11-11
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: how to make a 3d model
@@ -124,7 +124,7 @@ Freelance marketplaces such as Fiverr and Upwork list product modellers. Ask for
 
 Free software costs time. An artist quotes per model, by complexity. Scanning apps and AI tools charge per model or by subscription, often after a free tier or a free preview.
 
-On Easy Render, credits cost {{creditPrice}} each and are pay as you go, from {{paygMinCredits}} credits. The Pro plan is {{proPrice}} a month for {{proCredits}} credits, and credits never expire.
+On Easy Render, credits cost {{creditPrice}} each and are pay as you go, from {{paygMinCredits}} credits. The Pro plan is {{proPrice}} a month for {{proCredits}} credits, and credits never expire. Both options, and what a model costs in credits, are on the [Easy Render pricing page](/pricing).
 
 ## How do you check a finished model?
 
@@ -136,7 +136,7 @@ Whatever the method, open the model in a viewer and look underneath and behind, 
 4. Read the triangle count and file size, and compare them with the budget above.
 5. Open it on a phone over mobile data, and try AR on an iPhone and on an Android phone.
 
-For product pages you usually need two files: GLB for the web and Android, USDZ for AR on Apple devices. [What a GLB file is](/learn/glb-file) covers opening, checking and compressing one, and [what a USDZ file is](/learn/usdz-file) covers the Apple side.
+For a first look, drop the GLB into the [Easy Render 3D viewer](/3d-viewer) in your browser. Product pages usually need two files: GLB for the web and Android, USDZ for AR on Apple devices. [What a GLB file is](/learn/glb-file) covers opening, checking and compressing one, and [what a USDZ file is](/learn/usdz-file) covers the Apple side.
 
 ## An example: one floor lamp, three ways
 
@@ -185,7 +185,7 @@ Yes, with an image-to-3D tool that starts from one photo, so the sides the camer
 
 ### Is this the same as making a model for 3D printing?
 
-No: models for screens and AR need to look right, while models for printing need exact measurements and a closed, printable shape. Image-to-3D and most scans give you the first kind. Easy Render, for one, exports GLB and USDZ for the web and AR, not STL. For a printed part, use CAD software and real measurements.
+No: models for screens and AR need to look right, while models for printing need exact measurements and a closed, printable shape. Image-to-3D and most scans give you the first kind, and Easy Render, for one, exports GLB and USDZ for the web and AR, not STL. For a printed part, use CAD software and real measurements.
 
 ### How many triangles should a 3D model have?
 

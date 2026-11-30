@@ -5,7 +5,7 @@ topic: stores
 title: "3D for ecommerce: how stores get 3D models"
 description: "3D for ecommerce: what a 3D product model adds, which files a store needs (GLB and USDZ), four ways to get one, and the limits to know first."
 date: 2026-11-13
-updated: 2026-11-17
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: 3d for ecommerce
@@ -20,7 +20,7 @@ cta: Pick one piece with depth, an armchair or a sideboard, and check every angl
 
 ## From one furniture photo to Shopify product media
 
-Use this repeatable workflow for one product before starting a batch. These instructions follow [Shopify's product-media documentation](https://help.shopify.com/en/manual/products/product-media/add-media); they are not a report of a completed store deployment.
+Use this repeatable workflow for one product before starting a batch. The Shopify steps follow [Shopify's product-media documentation](https://help.shopify.com/en/manual/products/product-media/add-media).
 
 1. Choose a sharp three-quarter photo showing the whole piece, including its feet. Keep the original product dimensions separately.
 2. Upload it to Easy Render and inspect the available preview. Check the back, leg count and open spaces before building the full model.
@@ -28,7 +28,7 @@ Use this repeatable workflow for one product before starting a batch. These inst
 4. In Shopify, open Products, select the product, then add the GLB in Media using Upload new. Wait for processing.
 5. Check that your theme supports 3D media. Open the actual storefront on mobile and desktop, and verify texture, rotation and loading. Test AR separately on a compatible phone.
 
-You can inspect our existing [armchair GLB](/showcase/armchair.glb) before generating your own. It contains 25,879 triangles and occupies 622,804 bytes, measured from that file on 15 November 2026. This is a downloadable sample, not evidence that your theme or every generated model will behave identically.
+You can inspect our existing [armchair GLB](/showcase/armchair.glb) before generating your own. It contains 25,879 triangles and occupies 622,804 bytes, measured from that file on 15 November 2026. Use it as a reference file, and still run every model of your own through the same checks.
 
 ## Budget by usable model, not by successful job
 
@@ -53,7 +53,7 @@ AR shows how a piece looks in a room. Its size comes from the file, not from a m
 
 Decide what you want 3D to change before you pay for a model. For most furniture shops it is one of three things: fewer pre-sale questions about the back and the depth, more add-to-carts on the pages that get a model, and fewer returns where the reason is how the piece looked.
 
-We do not publish conversion or return figures for 3D, because we have not measured any we can stand behind. Treat any figure you read as a claim to test on your own catalogue, with a method like this one.
+We do not publish conversion or return figures for 3D. Treat any figure you read as a claim to test on your own catalogue, with a method like this one.
 
 Pick five to ten products that get a model and a matched group of similar products that do not. Keep prices, photos and text unchanged on both for four to six weeks. Then compare add-to-cart per product view between the two groups, and read the return reasons.
 

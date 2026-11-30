@@ -5,7 +5,7 @@ topic: formats
 title: "O que é um ficheiro USDZ? O AR Quick Look no iPhone"
 description: "Um ficheiro USDZ é o formato 3D que o iPhone e o iPad abrem em RA: o que tem dentro, como o abrir e criar, e porque pode surgir com o tamanho errado."
 date: 2026-11-17
-updated: 2026-11-15
+updated: 2026-11-30
 keyword: ficheiro usdz
 author: Jorge Rodríguez
 authorType: person
@@ -28,13 +28,18 @@ Depende do aparelho:
 - Mac: selecione-o no Finder e carregue na barra de espaços para uma pré-visualização Quick Look.
 - Windows e Android: não há visualizador integrado. O [Blender 3.5 e versões posteriores](https://developer.blender.org/docs/release_notes/3.5/pipeline_assets_io/) importam USDZ, por isso pode abri-lo aí.
 
-Se precisar do mesmo modelo no Android ou num navegador, use a versão GLB. [O que é um ficheiro GLB](/pt/guias/ficheiro-glb) trata desse lado.
-
-<!-- IMAGE PENDING: uma captura real de iPhone com um USDZ do easyrender (por exemplo, a poltrona em bouclé) aberto na vista de objeto do Quick Look, sem retoques. Não a vista de RA enquanto a RA não for testada no aparelho (REQ-00). De preferência com o iPhone em português. -->
+Se precisar do mesmo modelo no Android ou num navegador, use a versão GLB. Quando entregar essa versão como ficheiro único ou como glTF separado é o tema de [GLB ou glTF para entregar um modelo 3D](/pt/guias/glb-vs-gltf).
 
 ## Como funciona o AR Quick Look numa página web?
 
 A página liga ao USDZ com `rel="ar"` à volta de uma imagem de pré-visualização, e o Safari junta a essa imagem um pequeno ícone de RA. O [guia do WebKit](https://webkit.org/blog/8421/viewing-augmented-reality-assets-in-safari-for-ios/) mostra o código. Ao tocar na imagem, o modelo abre-se na divisão, sem instalar nenhuma aplicação.
+
+A montagem tem quatro pormenores, e basta faltar um para deixar de funcionar:
+
+1. Sirva o USDZ por HTTPS com o tipo de conteúdo `model/vnd.usdz+zip`, que é o que o Safari procura.
+2. Envolva uma imagem de pré-visualização numa ligação ao ficheiro: `<a rel="ar" href="mesa.usdz"><img src="mesa.jpg"></a>`.
+3. Deixe dentro da ligação um único elemento, um `img` ou um `picture`, e mais nada.
+4. Verifique o suporte com `a.relList.supports("ar")` e, onde der falso, mostre uma ligação de descarga normal.
 
 O componente open source [model-viewer](https://modelviewer.dev/), da Google, trata dos dois sistemas com um só excerto de código: mostra um GLB na página e entrega ao iPhone um USDZ para o Quick Look.
 
@@ -46,7 +51,9 @@ O Reality Converter da Apple, uma aplicação gratuita para Mac, [converte fiche
 
 Se partir de uma fotografia, algumas ferramentas de image-to-3D exportam o USDZ juntamente com o GLB, dispensando a conversão. Os passos estão em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias).
 
-O Easy Render entrega os dois ficheiros em cada modelo pronto. A realidade aumentada está incluída: pode abrir a peça no telemóvel e vê-la na sua casa. O modelo mostra a forma e os materiais, não as dimensões reais.
+O Easy Render entrega os dois ficheiros em cada modelo pronto. A pré-visualização dos ângulos não custa nada com uma conta gratuita, e o modelo final custa créditos, como indicam os [preços do Easy Render](/pt/precos).
+
+A realidade aumentada está incluída: pode abrir a peça no telemóvel e vê-la na sua casa. O modelo mostra a forma e os materiais, por isso as medidas da peça devem constar da ficha do produto.
 
 ## Um exemplo: uma mesa de apoio em carvalho num iPhone
 

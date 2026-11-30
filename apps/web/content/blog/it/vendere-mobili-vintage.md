@@ -5,6 +5,7 @@ topic: stores
 title: "Vendere mobili vintage online: piattaforme, foto, spedizione"
 description: "Vendere mobili vintage online: dove pubblicarli, come dare il prezzo partendo dal venduto, come fotografare i difetti, cosa scrivere e come spedire."
 date: 2026-11-15
+updated: 2026-11-30
 keyword: vendere mobili vintage
 author: Jorge Rodríguez
 authorType: person
@@ -66,7 +67,7 @@ Scatta alla luce del giorno, contro un muro liscio, con la fotocamera a metà al
 
 Poi fotografa da vicino ogni difetto: un alone d'acqua sul piano, una scheggiatura nell'impiallacciatura, una giunzione che si muove. Chi compra vintage si aspetta l'usura. Quello che non accetta è l'usura che non gli hai mostrato.
 
-<!-- IMAGE PENDING: lo schema del post EN con la serie completa in ordine (1 fronte, 2 tre quarti, 3 fianco, 4 retro, 5 interno di ogni cassetto, 6 etichetta o timbro del produttore, 7 giunzioni e riparazioni, 8 ogni difetto da vicino; «Lo scatto 8 è quello che previene una contestazione dopo la consegna»), con i testi in italiano. Didascalia: «La serie completa, nell'ordine in cui scattarla. Disegnato per questa guida.» -->
+![Otto scatti per un pezzo unico disegnati come riquadri: fronte, tre quarti, fianco, retro, interno dei cassetti, etichetta del produttore, giunzioni e riparazioni, e ogni difetto da vicino, evidenziato](diagram:vintage-shot-list "La serie completa, nell'ordine in cui scattarla. Schema disegnato per questa guida.")
 
 I graffi si vedono meglio con luce radente. Gira il pezzo in modo che la luce della finestra sfiori il piano con un angolo basso, e ogni graffio e ogni alone farà la sua piccola ombra. Indica il difetto con la punta di una matita, così chi compra lo ritrova sul pezzo.
 
@@ -76,7 +77,7 @@ Tieni le foto in un ordine fisso e numerale. La descrizione potrà dire «schegg
 
 Comincia con le parole che digitano gli acquirenti: produttore, stile, materiale e oggetto. «Sedia Superleggera Cassina di Gio Ponti, frassino, anni Sessanta» è più facile da trovare nelle ricerche di «Bellissima sedia antica».
 
-<!-- IMAGE PENDING: lo schema del post EN (titolo che si trova: produttore, materiale, stile, oggetto, epoca; titolo che non si trova: «Bellissima sedia antica», senza produttore, materiale, stile né epoca), con l'esempio italiano «Sedia Superleggera Cassina di Gio Ponti, frassino, anni Sessanta». Didascalia: «Ogni parola del primo titolo è qualcosa che chi compra digita nella ricerca. Il secondo non ha niente da far corrispondere.» -->
+![Il titolo «Sedia Superleggera Cassina di Gio Ponti, frassino, anni Sessanta» diviso in parti con la loro etichetta, oggetto, modello, produttore, designer, materiale ed epoca, sopra il titolo «Bellissima sedia antica», che non ne ha nessuna](diagram:listing-title "Ogni parola del primo titolo è qualcosa che chi compra digita nella ricerca. Il secondo non ha niente da far corrispondere.")
 
 La descrizione funziona meglio con un ordine fisso, uguale per ogni pezzo:
 
@@ -126,11 +127,13 @@ Nell'annuncio foto e modello hanno ruoli diversi. Il modello mostra una ricostru
 
 Quindi usa il modello per forma e proporzioni, e i primi piani come prova dello stato. Per un pezzo vintage, il modello sta accanto ai primi piani dei difetti, mai al loro posto.
 
-I marketplace hanno regole proprie per i file 3D, quindi in pratica mandi un link quando qualcuno chiede più angolazioni, oppure aggiungi il GLB al tuo negozio Shopify come contenuto del prodotto. Le strade per un modello sono in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d), e cosa ci fa un negozio in [modelli 3D per l'ecommerce](/it/guide/modelli-3d-ecommerce).
+I marketplace hanno regole proprie per i file 3D, quindi in pratica mandi un link quando qualcuno chiede più angolazioni, oppure aggiungi il GLB al tuo negozio Shopify come contenuto del prodotto. Le strade per un modello sono in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d), e come si carica su una scheda prodotto in [aggiungere modelli 3D a Shopify](/it/guide/modelli-3d-shopify).
 
 Se conviene incaricare un modellatore o partire da una foto è il tema di [modellatore 3D o IA](/it/confronti/modellatore-3d-o-ai).
 
 I modelli sono privati per impostazione predefinita. Se pubblichi un modello completato nella galleria di Easy Render, puoi condividere il link alla sua pagina. Mettilo nella risposta a chi compra, accanto ai primi piani e alle misure prese con il metro, che restano nell'annuncio.
+
+L'anteprima delle angolazioni è gratuita con un account gratuito, così vedi se la forma regge prima di spendere qualcosa. Un modello completato costa {{renderCredits}} crediti, come riportano i [prezzi di Easy Render](/it/prezzi). Tienilo per i pezzi per cui chi compra continua a chiedere altre angolazioni.
 
 ## Come capisci se un annuncio funziona?
 

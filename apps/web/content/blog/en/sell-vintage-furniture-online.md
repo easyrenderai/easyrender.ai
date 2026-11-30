@@ -5,7 +5,7 @@ topic: stores
 title: "Sell vintage furniture online: platforms, photos, shipping"
 description: "Sell vintage furniture online: where to list it, how to price it from sold listings, how to photograph flaws, what to write and how to ship it."
 date: 2026-11-14
-updated: 2026-11-11
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: sell vintage furniture online
@@ -71,8 +71,6 @@ Then photograph every flaw close up: a water ring on the top, a chip in the vene
 
 ![Eight shots for a one-off piece drawn as tiles: front, three-quarter, side, back, inside every drawer, the maker's label, joints and repairs, and each flaw close up, which is highlighted](diagram:vintage-shot-list "The full set, in the order to shoot it. Drawn for this guide.")
 
-<!-- IMAGE PENDING: a real close-up of a flaw on a real vintage piece (a water ring or a veneer chip), shot by the team in daylight. Do not use a stock photo. -->
-
 Scratches show best in raking light. Turn the piece so the window light skims across the top at a low angle, and every scratch and ring casts its own small shadow. Point at the flaw with a pencil tip, so the buyer can find it on the piece.
 
 Keep the photos in a fixed order and number them. The description can then say "chip on the back left leg, photo 7", which is the line that settles a dispute before it starts. The light and the setup are covered in [product photography for ecommerce](/learn/product-photography-for-ecommerce).
@@ -135,7 +133,9 @@ Marketplaces set their own rules for 3D files, so in practice you send a link wh
 
 Whether to hire a modeler or start from one photo is in [hire a 3D modeler or use AI](/compare/3d-modeler-vs-ai).
 
-Easy Render gives each finished model in its public gallery a page you can share by link. Put that link in your reply to a buyer, next to the close-ups and your tape measurements, which stay in the listing.
+Your models are private by default. Publish a finished model to the Easy Render gallery and you can share the link to its page. Put that link in your reply to a buyer, next to the close-ups and your tape measurements, which stay in the listing.
+
+The angle preview is free with a free account, so you can see whether the shape holds before you spend anything. A finished model costs {{renderCredits}} credits, as the [Easy Render pricing page](/pricing) lists, so keep it for the pieces whose buyers keep asking for more angles.
 
 ## How do you know a listing is working?
 

@@ -5,6 +5,7 @@ topic: formats
 title: "Cos'è un file USDZ e come funziona AR Quick Look su iPhone"
 description: "Un file USDZ è il formato 3D che iPhone e iPad aprono in AR: cosa contiene, come aprirlo e crearlo, e quali limiti considerare quando lo usi."
 date: 2026-11-17
+updated: 2026-11-30
 keyword: file usdz
 author: Jorge Rodríguez
 authorType: person
@@ -27,13 +28,18 @@ Dipende dal dispositivo:
 - Mac: selezionalo nel Finder e premi la barra spaziatrice per l'anteprima di Quick Look.
 - Windows e Android: non c'è un visualizzatore integrato. Su un computer puoi usare [Blender dalla versione 3.5](https://developer.blender.org/docs/release_notes/3.5/pipeline_assets_io/) per importare i file USDZ.
 
-Se ti serve lo stesso modello su Android o in un browser, usa la sua versione GLB. [Cos'è un file GLB](/it/guide/file-glb) spiega come usare questo formato.
-
-<!-- IMAGE PENDING: uno screenshot reale da iPhone di uno USDZ di easyrender (per esempio la poltrona in bouclé) aperto nella vista Oggetto di Quick Look, senza ritocchi. Non la vista AR finché l'AR non è provata su dispositivo (REQ-00). -->
+Se ti serve lo stesso modello su Android o in un browser, usa la sua versione GLB. Quando consegnarla come file unico e quando come glTF separato lo spiega [GLB o glTF per consegnare un modello 3D](/it/guide/glb-vs-gltf).
 
 ## Come funziona AR Quick Look in una pagina web?
 
 Una pagina usa un collegamento con l'attributo `rel="ar"`, contenente un'immagine di anteprima, per aprire lo USDZ, e Safari aggiunge a quell'immagine un piccolo simbolo AR. La [guida di WebKit](https://webkit.org/blog/8421/viewing-augmented-reality-assets-in-safari-for-ios/) mostra il codice. Toccando l'immagine il modello si apre nella stanza, senza app da installare.
+
+Il meccanismo ha quattro dettagli, e se ne manca uno smette di funzionare:
+
+1. Pubblica lo USDZ in HTTPS con il tipo di contenuto `model/vnd.usdz+zip`, quello che Safari cerca.
+2. Racchiudi un'immagine di anteprima in un collegamento al file: `<a rel="ar" href="tavolino.usdz"><img src="tavolino.jpg"></a>`.
+3. Lascia nel collegamento un solo elemento figlio, un `img` o un `picture`, e nient'altro.
+4. Verifica il supporto con `a.relList.supports("ar")` e, dove risulta falso, mostra un normale link per scaricare il file.
 
 Il componente open source [model-viewer](https://modelviewer.dev/) di Google gestisce entrambi i sistemi con un solo frammento di codice: mostra un GLB nella pagina e passa agli iPhone uno USDZ per Quick Look.
 
@@ -45,7 +51,9 @@ Reality Converter di Apple, un'app gratuita per Mac, [converte in USDZ file come
 
 Se parti da una foto, alcuni strumenti da immagine a 3D esportano lo USDZ accanto al GLB, così salti la conversione. I passi sono in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto).
 
-Easy Render ti dà entrambi i file per ogni modello finito. La realtà aumentata arriverà presto: potrai aprire il pezzo sul telefono e vederlo nella tua stanza. Il modello mostra forma e materiali. Le dimensioni del prodotto vanno riportate separatamente nella scheda.
+Easy Render ti dà entrambi i file per ogni modello finito. L'anteprima delle angolazioni non costa nulla con un account gratuito, mentre il modello finito costa crediti, come indicano i [prezzi di Easy Render](/it/prezzi).
+
+La realtà aumentata è inclusa: apri il pezzo sul telefono e guardalo nella tua stanza. Il modello mostra forma e materiali, quindi le dimensioni del prodotto vanno riportate a parte nella scheda.
 
 ## Un esempio: un tavolino in rovere su iPhone
 
@@ -61,7 +69,7 @@ Poi controlla come appare la venatura sotto la luce della tua lampada, più cald
 
 Sì, se il modello va in una scheda prodotto. Il GLB serve per il web e Android, lo USDZ per la realtà aumentata sui dispositivi Apple. Shopify, per esempio, accetta entrambi come contenuti multimediali del prodotto.
 
-La [guida su come creare un modello 3D](/it/guide/come-creare-un-modello-3d) spiega da dove arrivano i due file, qualunque metodo tu usi. Per un negozio, [modelli 3D per l'ecommerce](/it/guide/modelli-3d-ecommerce) spiega per quali prodotti ne vale la pena.
+La [guida su come creare un modello 3D](/it/guide/come-creare-un-modello-3d) spiega da dove arrivano i due file, qualunque metodo tu usi. Se vendi su Shopify, [modelli 3D su Shopify](/it/guide/modelli-3d-shopify) spiega come portare i due file nella scheda prodotto.
 
 ## FAQ
 

@@ -3,34 +3,32 @@
 group: "product-photography-angles"
 topic: photography
 title: "Product photography angles for a useful gallery"
-description: "Choose a main view and secondary views that answer questions about fit, construction and use."
+description: "Product photography angles that answer buyer questions: which view leads, which follow, how many to shoot, and which angle gives a 3D model the most."
 date: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "product photography angles"
-cta: "Try an angle preview from a product photo."
+cta: "Upload your three-quarter lead photo and see the back, sides and top in the free angle sheet."
 ---
 
-Choose each product photo to answer a question. Start with a view that explains the shape, then add the angles that show how the product fits together or works. A rear view, a close-up or a shot with the product open often answers more than another nearly identical front angle.
+Choose each product photography angle to answer one question a buyer would ask in a shop. Lead with a three-quarter view that shows shape and depth, then add the front, side, back and the details that explain how the product is built or used. A new angle earns its place only when it shows something the others do not.
 
-![Editorial rendering: backpack, half solid and half wireframe](/blog/illustrations/product-photography-angles/hero.webp "Editorial illustration made in Blender.")
+![Illustration of a backpack, one half in its real fabric and the other half in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/product-photography-angles/hero.webp "Illustration, not an Easy Render result: a backpack drawn half in its real material, half as a clay-and-wireframe mesh.")
 
 ## Which angle should come first?
 
-Start with three quarters for an object whose depth matters, such as a bag or a chair. Use the front when the face, shape or printed information identifies the item quickest. Check the crop at thumbnail size.
+Start with a three-quarter view for any object whose depth matters, such as a chair, a bag or a lamp. It shows the front and one side in a single frame, so the shape reads even at thumbnail size.
 
-For a Merchant Center listing, use the [main image field](https://support.google.com/merchants/answer/6324350) for the primary view.
+To get it, turn the product, not the camera. Rotate it about 30 to 45 degrees away from the lens, so one side is clearly visible but the front still leads. Keep the camera level at the middle height of the product.
 
-Leave enough room around the product for the site’s crop. Keep the lead angle and framing consistent across variants, and add detail images where materials or hardware actually differ.
+Use a straight front instead when the face identifies the item fastest: a boxed product, a book, a framed print or a label that has to be legible. A diagonal shot foreshortens printed text, and a buyer scanning a grid needs to read it in one glance.
 
-## Which gaps should the next photos solve?
+Whatever you choose, use the same lead angle for every product in a collection. Shopify advises one aspect ratio for all main images in its [product media guide](https://help.shopify.com/en/manual/products/product-media/product-media-types), and the same logic applies to the angle: a grid of mixed views looks ragged.
 
-Write the questions a buyer would ask without handling the item and assign a view to each. For a bag, show the back, opening and strap attachment. For a shoe, show the sole, and for furniture add a rear or underside view if the exposed construction matters.
+## Which views make up a complete set?
 
-Place the answers in order of importance. A close-up is more useful when a wider shot tells the reader where the detail sits.
-
-## What should you check before publishing?
+Retailers and brands that exchange catalogue images often follow the [GS1 product image specification](https://ref.gs1.org/standards/product-image-specification/4.4.0/), which names standard views such as front, back, left, right, top and bottom. Using the same names in your shot list means a supplier, a photographer and a marketplace mean the same picture.
 
 | View                             | Question it answers                                                                     |
 | -------------------------------- | --------------------------------------------------------------------------------------- |
@@ -41,19 +39,39 @@ Place the answers in order of importance. A close-up is more useful when a wider
 | Beside a familiar object         | How can I picture the item in use? Check the actual measurements in the specifications. |
 | Same front angle on two variants | What changes when I select a different finish?                                          |
 
-![Generated rear three-quarter view of an armchair](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Crop from an Easy Render angle sheet. The view is a generated planning reference. Photograph the real rear or frame when the customer needs to verify those details.")
+Not every product needs every row. A ceramic mug needs the handle side and the inside; a sofa needs the back and the leg detail; a backpack needs the open top and the straps.
 
-## Select the detail that changes the decision
+## How do you pick the next photos after the lead?
 
-In the generated armchair view, the back and bent tubing are visible together. Use that as a shooting prompt. If the real chair has a fastening that the view cannot verify, take a physical photograph of the back before completing the listing.
+Write down the questions a buyer would ask without handling the item, then assign one view to each. Put the answers in order of importance, so the second photo answers the biggest doubt.
 
 | Product                        | Useful second angle | What it explains             |
 | ------------------------------ | ------------------- | ---------------------------- |
 | Chair with a contrasting frame | Rear three-quarter  | How the frame meets the back |
 | Backpack with external pockets | Open top            | The pocket layout and access |
 | Shoe with a patterned outsole  | Underside           | Tread layout and heel shape  |
+| Floor lamp with a dimmer       | Detail of the base  | Where the switch sits        |
+| Sideboard with sliding doors   | One door open       | Shelves and inner depth      |
 
-## Check the gallery at listing size
+A close-up is more useful when a wider shot has already shown where the detail sits. Place the joint detail after the side view of the same chair, not before it.
+
+## How does a camera circle help you plan angles?
+
+Picture the camera walking around the product in 45-degree steps. That gives eight positions: front, front-right three-quarter, right side, back-right three-quarter, back, back-left three-quarter, left side and front-left three-quarter, plus a view from above.
+
+That circle is how the Easy Render angle sheet is laid out. It shows nine cells of the same product from one photo, and we use it as a planning tool: it shows which sides carry information before you set up the shoot.
+
+![Generated rear three-quarter view of an armchair](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Crop from an Easy Render angle sheet. The view is a generated planning reference. Photograph the real rear or frame when the customer needs to verify those details.")
+
+In this generated armchair view, the back and the bent tubing show together. That tells you the rear three-quarter is worth a real photo. If the real chair has a fastening that a generated view cannot verify, photograph the back before you finish the listing.
+
+## How many photos should a product page have?
+
+Enough to answer the questions, and no more. Google Merchant Center accepts up to 10 additional images per product through the [additional image link](https://support.google.com/merchants/answer/6324370) attribute, on top of the main image.
+
+For most furniture and home products we land on five to seven: the three-quarter lead, front, side, back, one or two details and a room shot. Drop any view that repeats the information of the one before it.
+
+Check the gallery at listing size, on a phone, before you publish.
 
 | Check           | Action                                                                |
 | --------------- | --------------------------------------------------------------------- |
@@ -61,7 +79,7 @@ In the generated armchair view, the back and bent tubing are visible together. U
 | Adjacent images | Drop a view when it repeats the previous picture's information        |
 | Variants        | Repeat the same main angle and show the actual difference in a detail |
 
-## Fix the views that leave a question open
+## Which angle problems should you fix before publishing?
 
 | What you see                            | Likely cause                                        | Fix                                              |
 | --------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
@@ -72,22 +90,30 @@ In the generated armchair view, the back and bent tubing are visible together. U
 | A fastening disappears on mobile        | The thumbnail crops the edge                        | Leave margin and test the crop before export     |
 | Two finishes are hard to tell apart     | Angle or lighting changes between variants          | Repeat the setup and show their material details |
 
-**Source** [Shopify · product photography](https://help.shopify.com/en/manual/products/product-media/product-photography), [Google Merchant Center · image link](https://support.google.com/merchants/answer/6324350), [GS1 · product image specification](https://ref.gs1.org/standards/product-image-specification/4.4.0/).
+## Which angle gives a 3D model the most to work with?
 
-[Related guide](/learn/product-photography-for-ecommerce)
+The three-quarter lead. Image-to-3D tools read one photo, and every side the photo shows is real surface instead of something the tool has to work out. A three-quarter view gives the front and one side; a straight front gives only one face and hides the depth.
 
-[How to make a 3D model](/learn/how-to-make-a-3d-model)
+Keep the whole product in the frame, with a little margin, at the middle height of the piece. A cropped leg or a top seen from far above leaves the tool guessing at the part that is missing.
+
+Easy Render turns that photo into the free angle sheet first, so you can check the back and sides before spending credits. The steps are in [how to make a 3D model from photos](/learn/how-to-make-a-3d-model-from-photos), the other routes are in [how to make a 3D model](/learn/how-to-make-a-3d-model), and the cost of a finished model is on [Easy Render pricing](/pricing).
+
+For the rest of the gallery, [product photography for ecommerce](/learn/product-photography-for-ecommerce) covers the setup and [product photography lighting](/learn/product-photography-lighting) covers each surface.
 
 ## FAQ
 
 ### How many photos should I use?
 
-Start with a lead view and add other angles when they answer a different question. For a chair, add the side, back or one detail according to what shoppers still need to see. Remove near duplicates and check the photo requirements for each place you list the product.
+Start with a lead view and add other angles only when they answer a different question. For a chair, add the side, back or one detail according to what shoppers still need to see. Remove near duplicates, then check the image rules of each place where you list the product, such as Google Merchant Center.
 
 ### When is a straight front view better?
 
-Use a straight front view when the item’s face, shape, or printed details identify it most quickly. Take a front shot with clear label and consistent background for easy recognition. Check the thumbnail crop to ensure the product’s key features are visible and not cut off.
+Use a straight front view when the face, the shape or the printed details identify the item fastest, such as a boxed product or a framed print. Keep the camera level and centred so the text is not foreshortened. Then check the thumbnail crop to make sure the identifying detail is not cut off.
 
-### Can a 3D model replace the back photo?
+### Can a generated view replace the back photo?
 
-A 3D model cannot replace the back photo if it contains features the buyer needs to verify. Use both when the real photo confirms details and the model offers context. Check that the back photo shows all key features clearly and is taken under consistent lighting.
+Not when the back has features the buyer needs to verify, such as a fastening, a label or a repair. A generated view is useful to plan which sides deserve a real photo. Photograph the real back whenever it carries information, and use the same light as the rest of the gallery.
+
+### Which angle should I upload to make a 3D model?
+
+A sharp three-quarter photo of the product alone, at its middle height, on a plain background. It shows the front and one side, which gives the tool more real surface than a straight front. Keep the whole product in the frame and the image at least 800 pixels on its shortest side.

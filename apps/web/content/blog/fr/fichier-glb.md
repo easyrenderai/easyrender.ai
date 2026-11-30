@@ -5,7 +5,7 @@ topic: formats
 title: "Fichier GLB : l’ouvrir, le vérifier, l’alléger"
 description: "Un fichier GLB est un modèle 3D au format glTF 2.0 binaire : ce qu’il contient, comment l’ouvrir sur tout appareil, comment l’alléger et où il sert."
 date: 2026-11-14
-updated: 2026-11-14
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: fichier glb
@@ -111,13 +111,13 @@ Notre verdict selon la destination :
 
 Dans Blender, passe par Fichier, Exporter, glTF 2.0 et choisis le format glTF binaire (.glb), pour que les textures soient incluses dans le fichier. Coche Normales et UV dans la section Maillage, et choisis JPEG pour les images, sauf si le modèle a besoin de transparence. Les applications de scan et les outils d’IA proposent en général le GLB au téléchargement.
 
-Les façons d’obtenir un modèle au départ, de la modélisation à une seule photo, sont comparées dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d). Pour un catalogue de boutique, [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce) explique quelle voie convient à quel produit.
+Pour un catalogue de boutique, [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce) compare les façons d’obtenir un modèle, de la modélisation à une seule photo, et la voie qui convient à chaque produit.
 
-Easy Render, par exemple, te remet un GLB et un USDZ pour chaque modèle terminé qu’il construit à partir d’une photo, selon les étapes de [comment créer un modèle 3D à partir d’une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos). Le modèle conserve la forme et les matières, pas les dimensions.
+Easy Render, par exemple, te remet un GLB et un USDZ pour chaque modèle terminé qu’il construit à partir d’une photo, prise selon les règles de [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce). L’aperçu des angles ne coûte rien avec un compte gratuit, et le modèle terminé se paie en crédits, selon les [tarifs d’Easy Render](/fr/tarifs). Le modèle conserve la forme et les matières, pas les dimensions.
 
 ## Du GLB à l’USDZ : faut-il les deux ?
 
-Pour la réalité augmentée sur iPhone et iPad, oui. Reality Converter, une application Mac gratuite d’Apple, transforme un GLB en USDZ, et les versions récentes de Blender exportent directement en USDZ. [Qu’est-ce qu’un fichier USDZ](/fr/guides/fichier-usdz) couvre le côté Apple, y compris pourquoi un USDZ peut peser plus que le GLB dont il est issu.
+Pour la réalité augmentée sur iPhone et iPad, oui. Reality Converter, une application Mac gratuite d’Apple, transforme un GLB en USDZ, et les versions récentes de Blender exportent directement en USDZ. Côté Apple, un USDZ peut peser plus que le GLB dont il est issu, parce que l’archive USDZ est stockée sans compression.
 
 | Fichier | Contenu                                                                  | S’ouvre sur                                              | À utiliser pour                                    |
 | ------- | ------------------------------------------------------------------------ | -------------------------------------------------------- | -------------------------------------------------- |

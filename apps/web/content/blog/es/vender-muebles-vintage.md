@@ -5,6 +5,7 @@ topic: stores
 title: "Vender muebles vintage online: dónde y cómo"
 description: Vender muebles vintage online: dónde anunciarlos, cómo ponerles precio con ventas reales, cómo fotografiar los defectos, qué escribir y cómo enviarlos.
 date: 2026-11-15
+updated: 2026-11-30
 keyword: vender muebles vintage
 author: Jorge Rodríguez
 authorType: person
@@ -13,9 +14,9 @@ cta: Haz una foto de la pieza de día, de tres cuartos, y mira cómo se conviert
 
 Para vender muebles vintage online, elige una plataforma que encaje con el valor de la pieza, ponle precio a partir de ventas reales, fotografíala de día por todos los lados, defectos incluidos, y escribe un anuncio con fabricante, época, material y medidas tomadas por ti.
 
-Las plataformas especializadas encajan con las piezas de diseño; Wallapop, Milanuncios y eBay, con la venta local y de menor precio.
+![Ilustración de un aparador de teca de mediados de siglo con puertas correderas y patas cónicas, con el lado izquierdo en madera real que se funde a la derecha en arcilla gris mate con una malla blanca, sobre fondo oscuro](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Ilustración, no un resultado de Easy Render: un aparador dibujado en teca por un lado y como malla de arcilla por el otro.")
 
-<!-- IMAGE PENDING: ilustración EN del aparador (mitad teca, mitad malla 3D). Pie: «Ilustración, no es un resultado de easyrender». -->
+Las plataformas especializadas encajan con las piezas de diseño; Wallapop, Milanuncios y eBay, con la venta local y de menor precio.
 
 > **Resuelve las dudas antes de negociar el precio.** Muestra medidas, estado y defectos, y explica la recogida o el envío. Elige la plataforma según la pieza y su comprador.
 
@@ -70,7 +71,7 @@ Dispara de día, contra una pared lisa, con la cámara a media altura de la piez
 
 Después fotografía de cerca cada defecto: el cerco de un vaso en el tablero, un desconchón en la chapa, una unión que baila. Quien compra vintage cuenta con el desgaste. Lo que no acepta es un desgaste que no le enseñaste.
 
-<!-- IMAGE PENDING: esquema EN de las 8 tomas traducido (1 Frente, 2 Tres cuartos, 3 Perfil, 4 Parte de atrás, 5 Interior de cada cajón, 6 Etiqueta o sello del fabricante, 7 Uniones y reparaciones, 8 Cada defecto de cerca). Pie: «La serie completa, en el orden en que conviene hacerla. La toma 8 es la que evita una discusión tras la entrega. Dibujo hecho para esta guía». -->
+![Ocho tomas para una pieza única dibujadas como fichas: frente, tres cuartos, perfil, parte de atrás, interior de cada cajón, etiqueta del fabricante, uniones y reparaciones, y cada defecto de cerca, que va destacado](diagram:vintage-shot-list "La serie completa, en el orden en que conviene hacerla. Esquema dibujado para esta guía.")
 
 Los arañazos se ven mejor con luz rasante. Gira la pieza para que la luz de la ventana roce el tablero a poca altura, y cada arañazo y cada cerco proyectarán su propia sombra. Señala el defecto con la punta de un lápiz, para que el comprador lo encuentre en la pieza.
 
@@ -80,7 +81,7 @@ Mantén las fotos en un orden fijo y numéralas. Así la descripción puede deci
 
 Empieza por las palabras que escribe el comprador: fabricante, estilo, material y objeto. «Silla Thonet de madera curvada, años 60» encuentra más compradores que «Silla antigua preciosa».
 
-<!-- IMAGE PENDING: gráfico EN «Found / Missed» adaptado con el título en español (Thonet = fabricante, madera curvada = material, silla = objeto, años 60 = época) frente a «Silla antigua preciosa». Pie: «Cada palabra del primer título es algo que el comprador escribe en el buscador. El segundo no tiene nada que coincida». -->
+![El título «Silla Thonet de madera curvada, años 60» dividido en partes con su etiqueta, objeto, fabricante, material y época, sobre el título «Silla antigua preciosa», que no tiene ninguna](diagram:listing-title "Cada palabra del primer título es algo que el comprador escribe en el buscador. El segundo no tiene nada que coincida.")
 
 La descripción funciona mejor con un orden fijo, el mismo para todas las piezas:
 
@@ -107,7 +108,7 @@ Si va por agencia, prepara la pieza en este orden:
 5. Cierra cajones y puertas con cinta por encima de las mantas.
 6. Fotografíala antes de envolverla y otra vez justo antes de que salga, por si hay una reclamación por daños.
 
-<!-- IMAGE PENDING: ilustración EN del embalaje (mantas, patas quitadas, tornillos en bolsa dentro de un cajón). Pie: «Ilustración, no es una foto ni un resultado de easyrender». -->
+![Ilustración de una cómoda vintage de pino preparada para la agencia de transporte: cubierta con una manta de mudanza, con las patas quitadas y envueltas, y una bolsa de tornillos en el cajón de arriba](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "Ilustración, no una foto ni un resultado de Easy Render: mantas puestas, patas fuera y tornillos en una bolsa etiquetada dentro de un cajón.")
 
 ## ¿Qué cambia al vender muebles antiguos?
 
@@ -123,19 +124,22 @@ Una pieza vintage no tiene sesión de catálogo ni una segunda unidad. La fotogr
 
 Un modelo 3D hecho a partir de una buena foto le deja girar la pieza en la pantalla. Lo probamos con una mesita de noche de madera maciza, fotografiada una sola vez de frente.
 
-<!-- IMAGE PENDING: par EN foto de la mesita + visor con su modelo. Pies: «La foto de una mesita de noche de madera maciza» / «El modelo que easyrender generó a partir de ella. Gíralo para ver los costados y la profundidad que la foto de frente no enseñaba». -->
+![Una mesita de noche de madera maciza con dos cajones, fotografiada de frente sobre fondo blanco](/showcase/bedside-table.jpg "La foto de una mesita de noche de madera maciza.")
+![El modelo 3D generado a partir de esa foto, una mesita de noche de madera vista de tres cuartos en un visor](/showcase/bedside-table.glb "El modelo que Easy Render generó a partir de ella. Gíralo para ver los costados y la profundidad que la foto de frente no enseñaba.")
 
 Cada uno hace un trabajo distinto en el anuncio. El modelo responde a preguntas de forma: el fondo del tablero, cómo se abren las patas, cómo son los costados. El estado es cosa de las fotos: el desgaste, las reparaciones, un nudo en la veta o un tirador cambiado, cada uno de cerca y con luz de día.
 
 Así que usa el modelo para la forma y las proporciones, y los primeros planos como prueba del estado. En una pieza vintage, el modelo va junto a los primeros planos de los defectos, nunca en su lugar.
 
-Cada marketplace pone sus propias normas para los archivos 3D, así que en la práctica mandas un enlace cuando alguien te pide más ángulos (en Easy Render, puedes compartir la página de un modelo terminado que hayas publicado), o añades el GLB a tu tienda Shopify como contenido multimedia del producto.
+Cada marketplace pone sus propias normas para los archivos 3D, así que en la práctica mandas un enlace cuando alguien te pide más ángulos, o añades el GLB a tu tienda Shopify como contenido multimedia del producto.
 
 Las vías para conseguir un modelo están en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d), y lo que hace una tienda con él, en [modelos 3D para ecommerce](/es/guias/modelos-3d-para-ecommerce).
 
 Si dudas entre encargarlo o partir de una foto, lee [contratar a un modelador 3D o usar IA](/es/comparativas/modelador-3d-o-ia).
 
-Tus modelos son privados por defecto. Si publicas un modelo terminado en la galería de Easy Render, puedes compartir el enlace a su página. Pon el enlace en tu respuesta al comprador, junto a los primeros planos y tus medidas, que se quedan en el anuncio.
+Tus modelos son privados por defecto. Si publicas un modelo terminado en la galería de Easy Render, puedes compartir el enlace a su página. Pon ese enlace en tu respuesta al comprador, junto a los primeros planos y tus medidas, que se quedan en el anuncio.
+
+La vista previa de ángulos es gratis con una cuenta gratuita, así que ves si la forma se sostiene antes de gastar nada. Un modelo terminado cuesta {{renderCredits}} créditos, como recoge la [página de precios de Easy Render](/es/precios), así que resérvalo para las piezas en las que los compradores no dejan de pedir más ángulos.
 
 ## ¿Cómo sabes si un anuncio funciona?
 
@@ -162,7 +166,7 @@ Casi todos los anuncios que no funcionan fallan por unos pocos motivos. Esta es 
 
 ### ¿Cuál es el mejor sitio para vender muebles vintage?
 
-Depende de la pieza. Las de diseño y las firmadas funcionan mejor en plataformas especializadas como Pamono o 1stDibs, donde el comprador espera pagar la procedencia. Los muebles vintage más corrientes, como una cómoda de pino, se vende antes en Wallapop, Milanuncios o eBay. Los objetos pequeños que viajan por agencia encajan bien en Etsy.
+Depende de la pieza. Las de diseño y las firmadas funcionan mejor en plataformas especializadas como Pamono o 1stDibs, donde el comprador espera pagar la procedencia. Los muebles vintage más corrientes, como una cómoda de pino, se venden antes en Wallapop, Milanuncios o eBay. Los objetos pequeños que viajan por agencia encajan bien en Etsy.
 
 ### ¿Cuántos años tiene que tener un mueble para ser vintage o antiguo?
 

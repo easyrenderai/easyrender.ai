@@ -5,14 +5,16 @@ topic: photography
 title: Fotografia de produto para ecommerce numa loja pequena
 description: Fotografia de produto para ecommerce com pouco orçamento: uma luz suave, um fundo liso, uma lista de disparos fixa e o que pedem a Amazon e a Shopify.
 date: 2026-11-12
-updated: 2026-11-15
+updated: 2026-11-30
 keyword: fotografia de produto
 author: Jorge Rodríguez
 authorType: person
-cta: Carrega a fotografia principal de um produto e analisa gratuitamente as vistas geradas de outros ângulos.
+cta: Carregue a fotografia principal de um produto e veja gratuitamente as vistas geradas de outros ângulos.
 ---
 
 Uma boa fotografia de produto para ecommerce exige condições que se possam repetir: luz suave, fundo liso, câmara num tripé a meia altura do produto e a mesma lista de fotografias para cada artigo. Para a maioria das lojas pequenas, uma janela, uma placa branca e um telemóvel são suficientes, sem flashes de estúdio.
+
+![Ilustração de uma chaleira de bico de cisne, metade em esmalte preto com pega e pomo de cobre e a outra metade, com o bico, em argila cinzenta mate com uma malha branca, sobre fundo escuro](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Ilustração, não é um resultado do Easy Render: uma chaleira desenhada metade no seu acabamento real e metade como malha de argila.")
 
 ## Que equipamento é preciso?
 
@@ -20,7 +22,7 @@ O tripé conta mais do que a câmara. Mantém a câmara à mesma altura e no mes
 
 Um telemóvel atual chega para as fotografias das fichas. Use a objetiva de 2x ou 3x e afaste-se. A grande angular de 1x, usada de perto, estica o que está mais próximo, e as pernas da frente de uma mesa de apoio parecem mais compridas do que as de trás.
 
-<!-- IMAGE PENDING: versão pt-PT da figura desenhada para este guia (componente do site). Pie: «Porque deve afastar-se e aproximar com o zoom: quanto mais perto a objetiva, mais crescem as partes mais próximas. Desenho feito para este guia.» -->
+![A mesma mesa de apoio desenhada duas vezes: com a objetiva de 1x de perto, as pernas da frente parecem muito mais compridas do que as de trás e o tampo estreita; com 2x ou 3x de mais longe, as pernas parecem iguais](diagram:lens-distance "Porque deve afastar-se e aproximar com o zoom: quanto mais perto a objetiva, mais crescem as partes mais próximas. Desenho feito para este guia.")
 
 O resto do material custa pouco:
 
@@ -49,7 +51,7 @@ Use uma só fonte, grande e suave. Uma janela sem sol direto, num dia claro e en
 
 Coloque o produto de modo que a luz da janela incida a cerca de 45 graus da sua frente. Ponha a placa branca do lado oposto e apague as luzes do teto. Se misturar lâmpadas quentes com luz do dia, um sofá branco fica azul de um lado e amarelo do outro.
 
-<!-- IMAGE PENDING: versão pt-PT do esquema visto de cima (componente do site). Pie: «A montagem vista de cima, desenhada para este guia. A placa ilumina o lado da sombra e, com as luzes do teto apagadas, todas as superfícies recebem a mesma luz do dia.» -->
+![Planta vista de cima de uma montagem com uma janela: a janela a cerca de 45 graus da frente do produto, uma placa branca do lado oposto que devolve luz à sombra, o telemóvel no tripé à frente e a luz do teto apagada](diagram:window-light-setup "A montagem vista de cima, desenhada para este guia. A placa ilumina o lado da sombra e, com as luzes do teto apagadas, todas as superfícies recebem a mesma luz do dia.")
 
 Para controlar a sombra, mexa na placa, não no produto. Mais perto, o lado em sombra fica mais iluminado e a peça parece mais plana. Mais longe, a sombra fica mais marcada e o volume percebe-se melhor.
 
@@ -107,7 +109,7 @@ Um sofá não cabe num rolo de papel. Fotografe-o contra uma parede lisa, com o 
 
 Ponha a câmara mais ou menos a meia altura da peça, à altura do assento no caso de uma cadeira. Se fotografar de pé, de cima para baixo, um aparador parece baixo e atarracado.
 
-<!-- IMAGE PENDING: versão pt-PT da figura (componente do site). Pie: «À altura do meio da peça, as proporções mantêm-se. À altura dos olhos, a câmara vê o tampo e a frente encolhe. Desenho feito para este guia.» -->
+![Vista lateral de um aparador e duas posições da câmara: uma a meia altura da peça, nivelada, e outra à altura dos olhos de pé, a olhar o tampo de cima](diagram:camera-height "À altura do meio da peça, as proporções mantêm-se. À altura dos olhos, a câmara vê o tampo e a frente encolhe. Desenho feito para este guia.")
 
 As peças compridas obrigam a recuar. Afaste-se até o aparador inteiro caber com margem a 2x, em vez de passar para 1x para o meter no enquadramento, para reduzir a distorção na ponta mais distante.
 
@@ -132,6 +134,8 @@ A exportação de 2048 píxeis de que falámos chega bem. O Easy Render rejeita 
 Uma rotação 360 é outra coisa: um conjunto de fotografias tiradas num prato giratório, que o cliente percorre. Um modelo 3D é um único ficheiro que o cliente roda à vontade. [Fotografia 360 ou modelo 3D](/pt/comparacoes/360-vs-3d) explica como se faz cada um, quanto custa e quando escolher qual.
 
 O Easy Render constrói um modelo a partir de uma dessas fotografias e mostra primeiro uma pré-visualização grátis de todos os ângulos. Funciona com peças soltas, como um candeeiro de pé ou uma poltrona, por isso dê-lhe a peça sozinha e não uma divisão decorada. [Carregar uma fotografia](/pt#try)
+
+Quantos créditos custa um modelo terminado está na página de [preços do Easy Render](/pt/precos).
 
 ## Quais são os erros mais comuns?
 

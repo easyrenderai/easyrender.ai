@@ -3,67 +3,111 @@
 group: "white-background-product-photography"
 topic: photography
 title: "Fotografias de produto com fundo branco"
-description: "Ilumine um fundo branco sem perder o contorno de produtos claros, a textura do material ou a sombra junto à base."
+description: "Fotografia de produto com fundo branco: contornos claros, textura e sombra suave intactos, o branco puro que a Amazon pede e uma imagem útil para 3D."
 date: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "fotografia de produto fundo branco"
-cta: "Carregue uma fotografia do produto para ver gratuitamente a pré-visualização de vários ângulos."
+cta: "Fotografe o produto sobre branco sem perder os contornos e depois veja cada lado na pré-visualização gratuita."
 ---
 
-Para fotografar um produto com fundo branco, mantenha a câmara, a peça e as luzes em posições fixas para poder repetir a fotografia. Ilumine o produto e o fundo em separado sempre que possível. Ajuste primeiro a exposição do produto e reveja os contornos claros, a textura e a sombra junto à base antes de exportar.
+Para uma fotografia de produto com fundo branco, ilumine o produto e o fundo em separado. Exponha primeiro para o produto, para que o material mais claro mantenha a textura, e depois aclare o fundo até ao branco puro sem que invada os contornos. Mantenha uma sombra suave junto à base e verifique o contorno a 100%.
 
-![Frasco com tampa e a malha à vista numa das metades](/blog/illustrations/white-background-product-photography/hero.webp "Ilustração editorial criada no Blender.")
+![Ilustração de um frasco com tampa, metade no seu acabamento real de cerâmica e metade em argila cinzenta mate com uma malha branca, sobre fundo escuro](/blog/illustrations/white-background-product-photography/hero.webp "Ilustração, não é um resultado do Easy Render: um frasco com tampa desenhado metade no seu acabamento real, metade como argila com malha.")
+
+## Porque é que as lojas usam fundo branco?
+
+Um fundo branco mantém o catálogo coerente e não põe nada entre o cliente e o produto. A Amazon pede para a imagem principal um branco puro, RGB 255, 255, 255, com o produto a ocupar pelo menos 85% do enquadramento, segundo o seu [guia de fotografias de produto](https://sell.amazon.com/blog/product-photos).
+
+A sua própria loja não tem essa regra, mas a grelha ganha na mesma. A Shopify aconselha um estilo único para todas as imagens principais no seu [guia de multimédia de produtos](https://help.shopify.com/pt-PT/manual/products/product-media/product-media-types), para que as páginas de coleção fiquem alinhadas. O branco é o estilo mais fácil de repetir num ano inteiro de novidades.
+
+O Google Merchant Center impõe outro limite: a imagem principal tem de mostrar o produto com clareza, sem texto promocional nem marcas de água, como explicam as [regras do link da imagem](https://support.google.com/merchants/answer/6324350?hl=pt-PT). Uma fotografia limpa sobre branco cumpre as três.
 
 ## Como montar o fundo branco?
 
-Coloque uma folha branca debaixo do produto e faça-a subir em curva atrás da peça. Assim elimina a linha entre a mesa e o fundo. Coloque uma fonte de luz ampla e difusa de um lado e use cartolina branca para aclarar as sombras do outro. O [guia de fotografia da Shopify](https://help.shopify.com/en/manual/products/product-media/product-photography) mostra onde colocar o refletor.
+Faça subir um rolo de papel branco em curva atrás da peça, para eliminar a linha do horizonte. Num móvel, uma parede branca com o chão limpo à frente faz o mesmo trabalho. Depois afaste o produto cerca de 1 a 1,5 m do fundo.
 
-Para fotografar uma peça clara, coloque cartolina preta imediatamente fora do enquadramento, junto ao contorno que se perde no branco. Mantenha a câmara e o produto no lugar. Altere apenas um ajuste de cada vez e compare as fotografias no tamanho original.
+Essa distância faz quase todo o trabalho. A luz diminui com o quadrado da distância, como descreve a [lei do inverso do quadrado](https://pt.wikipedia.org/wiki/Lei_do_inverso_do_quadrado): a luz apontada ao fundo quase não chega a um produto bem afastado dele. O produto mantém a sua exposição e os contornos ficam nítidos.
 
-| O que vê                           | Primeiro ajuste                                                                                                   |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Uma pega clara desaparece no fundo | Coloque cartolina preta do lado da sombra, fora do enquadramento, e verifique se as zonas claras perderam detalhe |
-| O fundo parece cinzento            | Ilumine o fundo em separado                                                                                       |
-| A peça parece flutuar              | Mantenha uma sombra suave junto à base                                                                            |
+Coloque uma fonte grande e difusa de um lado do produto e uma placa branca do outro, para suavizar a sombra. Ilumine o fundo com um segundo candeeiro ou com a janela atrás dele. Se tiver apenas uma luz, oriente-a para que parte caia no fundo e aclare o resto na edição.
 
-## O que deve verificar ao retocar a fotografia?
+## Que luminosidade deve ter o fundo?
 
-Corrija a cor e remova o pó antes de ajustar o ponto branco. Se usar uma máscara de recorte, veja o contorno sobre fundo cinzento. Assim é mais fácil encontrar um halo branco.
+Procure um fundo cerca de um stop mais luminoso do que o produto, ou seja, com o dobro da luz. Em regra chega para o branco puro sem que o brilho envolva os contornos. Acima disso, uma caneca branca ou um abajur cor de creme começam a desfazer-se no fundo.
 
-![Contorno e textura de um vaso claro de grés sobre fundo branco](/blog/figures/white-background-product-photography/vase-edge.jpg "Recorte sem retoque da fotografia de referência. O contorno esquerdo distingue-se do fundo e o grão da superfície continua visível.")
+Confirme com valores e não a olho. Com o conta-gotas ou o histograma, o fundo deve ler 255, 255, 255 e a zona mais clara do produto deve ficar abaixo, para manter a textura.
 
-| Problema                             | Causa provável                                             | Ajuste                                                                           |
-| ------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Cantos cinzentos                     | Fundo iluminado de forma irregular                         | Volte a apontar a fonte de luz para o fundo                                      |
-| Contorno claro funde-se com o branco | A iluminação do fundo atinge o produto                     | Afaste a peça da parte vertical do fundo ou bloqueie a luz que chega ao contorno |
-| Sombra dura atrás da peça            | A fonte de luz é demasiado pequena ou está demasiado longe | Aproxime o difusor da peça ou use um difusor maior e compare as sombras          |
-| Halo branco após o recorte           | O ajuste aclarou uma zona demasiado larga                  | Limite o retoque ao contorno afetado                                             |
-| Textura esbatida                     | Zonas claras sobre-expostas                                | Reduza a exposição do produto                                                    |
+Num produto claro, coloque uma cartolina preta imediatamente fora do enquadramento de cada lado. Chama-se preenchimento negativo: escurece ligeiramente os contornos e separa a silhueta do branco.
 
-## Como exportar para a loja e para o marketplace?
+Até onde ir depende do produto. Estes são os nossos pontos de partida, ajustados depois da primeira fotografia.
 
-Confirme as regras do canal, como os [requisitos de imagem do Google Merchant Center](https://support.google.com/merchants/answer/6324350?hl=pt) ou a [especificação da GS1](https://ref.gs1.org/standards/product-image-specification/4.4.0/) quando se aplica ao seu catálogo. Exporte um ficheiro com as dimensões finais e compare-o com as outras fotografias da gama. Guarde o original e as notas sobre a luz e o enquadramento para repetir a fotografia.
+| Produto                               | Fundo                                | Luz no produto                                   |
+| ------------------------------------- | ------------------------------------ | ------------------------------------------------ |
+| Caneca branca ou abajur cor de creme  | Cerca de um stop acima, não mais     | Luz lateral, cartolinas pretas para os contornos |
+| Coluna de som preta ou cadeira escura | Um a dois stops acima                | Fonte grande, placa branca para mostrar a forma  |
+| Garrafa de vidro transparente         | Iluminado por trás, através do vidro | Duas faixas finas de luz nos lados               |
+| Cadeira ou sofá em carvalho           | Parede e chão, limpos na edição      | Janela a cerca de 45 graus, placa do outro lado  |
 
-| Destino                     | O que verificar no ficheiro                                              |
-| --------------------------- | ------------------------------------------------------------------------ |
-| Marketplace                 | Fundo, espaço que o produto ocupa na imagem e margens pedidas pelo canal |
-| Loja online                 | Contorno legível na miniatura e detalhe na imagem ampliada               |
-| Feed de produtos partilhado | Original guardado e exportação própria para cada canal                   |
+## Onde acaba o produto?
 
-Consulte o [guia de fotografia de produto para lojas online](/pt/guias/fotografia-de-produto-para-ecommerce) para escolher as outras imagens da galeria. Se tenciona usar a mesma fotografia para 3D, veja [como criar um modelo 3D a partir de fotografias](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias).
+Use uma peça clara no teste, para ver se a exposição preserva o contorno. O recorte abaixo mantém a borda do vaso e o grão da superfície sobre o branco.
 
-## FAQ
+![Contorno e textura de um vaso claro de grés sobre fundo branco](/blog/figures/white-background-product-photography/vase-edge.jpg "Recorte sem retoque da fotografia de referência do vaso claro. A borda esquerda continua visível sobre o branco e a superfície mantém o grão.")
 
-### Posso fotografar com uma única fonte de luz?
+Amplie a 100% ao longo de todo o contorno e por baixo da base antes de mudar outra coisa. Ajuste a luz do fundo separadamente da luz do produto, um controlo de cada vez.
 
-Uma janela ampla ou uma lâmpada com difusor é muitas vezes suficiente. Afaste a peça do fundo e use cartolina branca para aclarar o lado que fica na sombra. Antes de exportar, reveja as zonas claras e a sombra junto à base, e faça ajustes locais se o fundo ainda estiver cinzento.
+| O que vê no ecrã                     | Verifique primeiro                      | Ajuste                                       |
+| ------------------------------------ | --------------------------------------- | -------------------------------------------- |
+| Cantos cinzentos à volta da peça     | Luz irregular no fundo                  | Mudar ou reforçar a luz do fundo             |
+| Contorno claro funde-se com o branco | A luz do fundo invade o produto         | Avançar o produto e juntar cartolinas pretas |
+| Sombra dura atrás da peça            | A fonte parece pequena vista do produto | Difundi-la e comparar de novo                |
+| Halo branco depois do retoque        | A máscara aclarou uma zona larga demais | Reduzir o aclaramento junto ao contorno      |
+| Textura desbotada                    | Altas luzes queimadas no produto        | Baixar a exposição do produto                |
+| A peça parece flutuar                | Foi removida toda a sombra de contacto  | Manter ou suavizar a sombra original         |
 
-### O fundo deve ser sempre branco puro?
+## Quanto deve retocar?
 
-Depende das regras do canal onde a fotografia vai aparecer. Se o marketplace exigir branco puro, siga essa indicação. Na sua loja, verifique também se o contorno continua percetível na miniatura e se é possível distinguir o acabamento e a textura nas zonas mais claras da peça.
+Corrija a cor e remova o pó antes de mexer no ponto branco. Depois aclare apenas o fundo, com uma máscara ou uma ferramenta de fundo, e nunca a imagem inteira, ou o produto perde a textura juntamente com o cinzento.
 
-### Como evito um halo branco junto ao contorno?
+Reveja cada máscara sobre uma camada cinzenta média ou escura, em tamanho real. Um halo invisível sobre branco salta à vista sobre cinzento, e vai notar-se em qualquer página colorida ou loja com tema escuro.
 
-Veja o recorte a 100% sobre um fundo cinzento ou escuro. Se o retoque tiver deixado uma faixa clara, reduza a luminosidade nessa zona e ajuste a máscara apenas ao longo do halo. Alterne entre fundos branco e escuro e, depois de redimensionar a imagem, volte a verificar o contorno.
+Mantenha uma sombra de contacto suave junto à base, a não ser que um canal peça outra coisa. Sem ela, uma cadeira sobre branco puro parece colada, e o cliente deixa de ver onde as pernas tocam no chão.
+
+## Como exportar para cada canal?
+
+Guarde o original sem retoque com as notas de luz e enquadramento, e exporte a partir dele uma cópia por canal. Um JPEG quadrado de 2048 píxeis de lado, em sRGB, segue a recomendação da Shopify e ultrapassa o limite de zoom da Amazon, de mais de 1000 píxeis.
+
+| Destino                                  | O que rever na exportação                     |
+| ---------------------------------------- | --------------------------------------------- |
+| Marketplace com regras próprias de fundo | Seguir a especificação de imagem do canal     |
+| A sua loja                               | Ver a miniatura e a imagem completa           |
+| Feed de produtos partilhado              | Guardar o original e uma exportação por canal |
+
+## Porque é que uma fotografia limpa sobre branco conta também para um modelo 3D?
+
+Uma fotografia sobre fundo branco está perto do que as ferramentas de imagem para 3D precisam: um só produto, um fundo liso e um contorno claro. A ferramenta tem de separar o objeto do fundo antes de construir o que quer que seja, por isso tudo começa no contorno.
+
+É por isso que os produtos claros pedem mais cuidado. Um vaso branco cuja borda se desfez no fundo não dá contorno para seguir nesse ponto, e um halo deixado por uma máscara apressada pode ser lido como parte do objeto. Acerte o contorno na fotografia e retoque menos.
+
+O Easy Render verifica cada fotografia antes de gastar qualquer crédito e recusa imagens com menos de 400 píxeis no lado menor. A folha de ângulos que desenha a partir da sua fotografia também está sobre branco, por isso pode comparar cada lado com o seu packshot na pré-visualização gratuita.
+
+Os passos estão em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias), e os outros caminhos em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d). O custo de um modelo concluído está na página de [preços do Easy Render](/pt/precos). Para a galeria completa, leia [fotografia de produto para ecommerce](/pt/guias/fotografia-de-produto-para-ecommerce).
+
+## Perguntas frequentes
+
+### É possível fotografar sobre fundo branco com uma só luz?
+
+Sim, com uma fonte grande e difusa ou uma janela de um lado, uma placa branca do outro e o produto bem afastado do fundo. Exponha para o produto e depois aclare o fundo localmente na edição, com uma máscara. Verifique os contornos sobre uma camada cinzenta, porque com uma só luz fica mais retoque por fazer.
+
+### O branco puro é sempre obrigatório?
+
+Só quando um canal o exige, como a imagem principal da Amazon em RGB 255, 255, 255. Na sua própria loja, um branco-sujo ou um cinzento claro constante também funciona. Em qualquer caso, confirme que o contorno se lê na miniatura e que os materiais claros mantêm a textura.
+
+### Como evitar um halo branco à volta do produto?
+
+Reveja a máscara sobre uma camada mais escura em tamanho real e anule qualquer aclaramento que passe do contorno. Estreite a máscara na zona afetada e compare de novo. Alterne entre camada branca e camada escura para ver que píxeis pertencem ao objeto, e amplie outra vez depois do redimensionamento final.
+
+### O fundo branco ajuda a criar um modelo 3D?
+
+Sim, desde que o contorno sobreviva. Um fundo branco liso facilita separar o produto do fundo, que é a primeira coisa que uma ferramenta de imagem para 3D faz. Mantenha os contornos claros visíveis, conserve uma sombra de contacto suave e evite máscaras grosseiras que deixem um halo à volta do produto.

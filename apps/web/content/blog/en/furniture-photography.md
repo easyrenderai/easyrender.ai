@@ -3,78 +3,123 @@
 group: "furniture-photography"
 topic: photography
 title: "Furniture photography for online stores"
-description: "Plan and shoot a furniture gallery that shows the shape, materials and construction buyers need to see."
+description: "Furniture photography for a store gallery: light, camera height and shot list that show shape, finish and construction, plus a photo ready for 3D."
 date: 2026-11-19
-updated: 2026-11-19
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "furniture photography"
-cta: "Try an angle preview from a product photo."
+cta: "Upload the three-quarter photo of your sideboard or chair and check every side in the free angle preview."
 ---
 
-Start with a three-quarter photo that shows the front and depth of the furniture. Add a straight front view, a side or back and close-ups of the finish and hardware. Use the same setup across variants so shoppers can tell when the wood, upholstery or construction actually changes.
+Good furniture photography starts with a level three-quarter photo that shows the front and the depth of the piece in one frame. Add a straight front, a side, the back and close-ups of the finish and hardware. Shoot every variant from the same marks so buyers can tell when the wood, upholstery or construction really changes.
 
-![Editorial rendering: sideboard, half solid and half wireframe](/blog/illustrations/furniture-photography/hero.webp "Editorial illustration made in Blender.")
+![Illustration of a sideboard, one half in its real wood finish and the other half in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/furniture-photography/hero.webp "Illustration, not an Easy Render result: a sideboard drawn half in its real finish, half as a clay-and-wireframe mesh.")
+
+## What does a furniture gallery need to show?
+
+A shopper cannot sit on the sofa or open the drawer, so each photo has to answer one question they would settle in a showroom. The table below is the order we use for a single piece, from the lead image to the room shot.
+
+| Position | Shot                     | Question it answers                           |
+| -------- | ------------------------ | --------------------------------------------- |
+| 1        | Three-quarter, level     | What shape is it, and how deep?               |
+| 2        | Straight front           | How is the front laid out?                    |
+| 3        | Side profile             | How thick is the top, how do the legs sit?    |
+| 4        | Back                     | Can it stand away from a wall?                |
+| 5        | Material close-up        | What do the grain, weave or veneer look like? |
+| 6        | Joint or hardware detail | How is it built and how does it open?         |
+| 7        | Open or in use           | What fits inside, how does it fold?           |
+| 8        | Room shot                | How could it look in a home?                  |
+
+Interior designers who send options to a client need the same set, minus the room shot. A level three-quarter view of each candidate, taken against a plain wall, lets the client compare silhouettes side by side without the styling getting in the way.
 
 ## How do you light a large piece of furniture?
 
-Put a window or a large diffused light on one side, a little forward of the piece. Turn off room lights if their colour is different. Use a white board opposite the light to lift the shadows and keep the grain visible, as in [Shopify’s product photography setup](https://www.shopify.com/blog/product-photography).
+Use one big, soft source: a window with no direct sun, or a large diffused light, a little in front of the piece and to one side. Put a white foam board on the opposite side to lift the shadows so the grain stays visible.
 
-Place your camera far enough back to see the whole piece, then adjust its height until the vertical edges look straight. Mark the tripod and furniture position on the floor. Use those marks for each colour or fabric.
+Watch the distance on long pieces. Light from a small source falls off with the square of the distance, as the [inverse-square law](https://en.wikipedia.org/wiki/Inverse-square_law) describes, so the arm of a sofa twice as far from the light gets a quarter of it. A wide window falls off more gently, but the near end still reads brighter.
 
-## Which photos should you take before moving the setup?
+The fix is to move the light back and widen it, or to turn the sofa so both arms sit at a similar distance from the window. Then check the far end in the first frame before you shoot the rest.
 
-Use the main image to show the silhouette. A straight-on view explains the front, and a side view shows depth and the shape of legs or arms. Photograph doors and drawers open when they change what a buyer can use.
+Switch off the room lights. Household bulbs are often around 2700 K, while daylight sits nearer 5500 to 6500 K on the [colour temperature scale](https://en.wikipedia.org/wiki/Color_temperature). Mixed together, they make oak look yellow on one side and grey on the other.
 
-Take the hardware and material close-ups after the full views. Photograph a seam or join as well as the fabric or grain. Put measured dimensions in a labeled diagram or the specifications.
+## Where should the camera stand?
+
+Put the camera at roughly the middle height of the piece and keep it level. For a dining chair that is near seat height, for a tall bookcase it is around the middle shelf. Shooting down from standing height makes a sideboard look short and its top too wide.
+
+Step back and use the 2x lens on a phone, or a focal length around 50 mm on a camera. The wide 1x lens used close stretches whatever is nearest, so the front legs of a table look longer than the back ones. A level camera also keeps the vertical edges of a wardrobe straight instead of leaning inwards.
+
+Leave space on every side of the piece. Shopify recommends square images of [2048 by 2048 pixels](https://help.shopify.com/en/manual/products/product-media/product-media-types) for most stores, and a margin lets you crop the same photo to a square, tall or wide format later without cutting a leg.
+
+## How do you photograph one piece? A worked example
+
+Take the coffee table in our reference photo. The three-quarter view shows the round top and the supports below it in one frame, which is why it leads the gallery.
+
+![Original three-quarter photograph of a coffee table, cropped for inspection](/blog/figures/furniture-photography/table-source.jpg "Crop from the Easy Render reference photograph. Check the visible rim and whether you can separate the supports from the background.")
+
+Before moving anything, zoom in on two places. The rim of the top should show a clean edge against the wall, and every support should separate from the background. If one leg blends into the wall, move the table forward or add a little light from the side.
+
+| Shot          | Question to answer   | What to keep in the frame                    |
+| ------------- | -------------------- | -------------------------------------------- |
+| Three-quarter | What shape is it?    | Full top, base and legs, with margin         |
+| Side          | How deep is it?      | The thickness of the top and the whole base  |
+| Joint detail  | How is it assembled? | The connection between the top and the frame |
+
+Shoot the full views first and the close-ups last, while the light is still the same. A detail of the joint only makes sense when the reader has already seen where it sits on the whole table.
+
+## How do you keep every variant consistent?
+
+Mark the tripod feet and the corners of the piece on the floor with masking tape. Swap the walnut table for the oak one on the same marks, and the two photos line up in the gallery.
+
+Shoot a sheet of plain white paper in the first frame of each series. In editing, set the white balance on that paper and copy the correction to the rest of the series. Name the files by product, variant and position, such as `oak-table-01-main.jpg`, so the order survives any upload screen.
+
+| Record                            | When to check it                         |
+| --------------------------------- | ---------------------------------------- |
+| Tripod marks, height and lens     | Before switching to another piece        |
+| White balance and reference frame | After the light or the location changes  |
+| Product and variant identifier    | Before exporting images to the catalogue |
 
 ## What should you check before publishing?
+
+Open the gallery on a phone at grid size, where most shoppers first see it. Then go through the problems we see most often on furniture listings.
 
 | Problem                                 | Fix                                                                  |
 | --------------------------------------- | -------------------------------------------------------------------- |
 | The top looks wider than the base       | Move the camera back and keep it level                               |
 | Oak looks yellow in the side photo      | Turn off mixed lighting and lock white balance                       |
-| The rear appears only in a room shot    | Add a full, unobstructed rear view                                   |
+| The back appears only in a room shot    | Add a full, unobstructed rear view                                   |
 | Drawer fronts show a white hotspot      | Diffuse the light and change its angle                               |
 | A leg blends into the background        | Move the backdrop or add fill from the side                          |
 | Two finishes look like the same variant | Repeat the lead shot at the same settings and add material close-ups |
 
-![Original three-quarter photograph of a coffee table, cropped for inspection](/blog/figures/furniture-photography/table-source.jpg "Crop from the Easy Render reference photograph. Check the visible rim and whether you can separate the supports from the background.")
+Marketplaces add their own rules. Amazon asks for a pure white main image with the product filling 85% or more of the frame, according to its [guide to product photos](https://sell.amazon.com/blog/product-photos). The [white background product photography](/learn/white-background-product-photography) guide covers how to get there without losing the edge of a pale chair.
 
-## Build a shot list for one piece
+## Why does a good furniture photo matter for the 3D model too?
 
-For the table in the reference photo, the three-quarter view shows the top and the structure below it in one frame. Add a straight profile when shoppers need to see the thickness of the top and the shape of its supports. Use a detail to show where the parts meet.
+The same three-quarter photo can become a 3D model that shoppers turn on screen and place in their room with AR on a phone. Any image-to-3D tool reads the shape from the pixels it gets, so it has to work out the sides your camera did not see.
 
-| Shot          | Question to answer   | What to keep in the frame                    |
-| ------------- | -------------------- | -------------------------------------------- |
-| Three-quarter | What shape is it?    | Full top, base and legs                      |
-| Side          | How deep is it?      | The thickness of the top and the whole base  |
-| Joint detail  | How is it assembled? | The connection between the top and the frame |
+A level three-quarter view gives it the front and one side as real surface. Even light keeps the grain readable, and a clean edge against the wall tells it where the piece ends. A blown highlight or a leg lost in the background leaves nothing to read in that spot.
 
-## Keep a record of your setup
+Easy Render checks the photo before any credits are spent: it rejects images under 400 pixels on the shortest side and warns under 800. The angle preview is free with a free account, so you see every side before you decide.
 
-| Record                            | When to check it                         |
-| --------------------------------- | ---------------------------------------- |
-| Tripod position and lens setting  | Before switching to another piece        |
-| White balance and reference frame | After changing the light or location     |
-| Product and variant identifier    | Before exporting images to the catalogue |
+[How to make a 3D model of furniture from a photo](/learn/furniture-model-from-photo) shows that step, and [how to make a 3D model](/learn/how-to-make-a-3d-model) compares it with scanning or hiring an artist.
 
-**Source** [Shopify · product photography](https://help.shopify.com/en/manual/products/product-media/product-photography), [Google Merchant Center · image link](https://support.google.com/merchants/answer/6324350), [GS1 · product image specification](https://ref.gs1.org/standards/product-image-specification/4.4.0/).
-
-[Related guide](/learn/product-photography-for-ecommerce)
-
-[How to make a 3D model](/learn/how-to-make-a-3d-model)
+For a store, the [3D models for ecommerce](/ecommerce) page shows the setup for Shopify, WooCommerce and PrestaShop once a model is finished. The gallery itself is covered in [product photography for ecommerce](/learn/product-photography-for-ecommerce) and [product photography angles](/learn/product-photography-angles).
 
 ## FAQ
 
 ### Can I photograph furniture with a phone?
 
-Yes, you can photograph furniture with a phone using the main lens in good light and support the phone to repeat the angle. Back up before switching to an ultra-wide lens, then check the first picture enlarged for stretched corners and blurred texture. Use a tripod or stable surface to maintain consistency.
+Yes. Use the main lens or the 2x setting in good light, and put the phone on a tripod at the middle height of the piece so you can repeat the angle. Avoid the ultra-wide lens close up, then check the first picture enlarged for stretched corners and lost texture before shooting the rest.
 
 ### Should I show the room around the furniture?
 
-Use a room photo to show a possible setting and keep a separate product shot where the outline, base and finish are clear. Use neutral light and decor so the finish matches the plain-background photo. Put verified measurements in the specifications, where the shopper can find them quickly.
+Use a room photo to show a possible setting, and keep a separate product shot where the outline, base and finish are clear. Use neutral light and decor so the finish matches the plain-background photo. Put verified measurements in the specifications, where the shopper can find them quickly.
 
 ### Do all variants need the same gallery?
 
-Repeat the main angle when the finish or construction changes, using the same framing across versions. Reuse a detail only when the photographed part is identical. Label the colour or assembly you show so customers can connect each image to the variant they select.
+Repeat the main angle when the finish or construction changes, using the same marks on the floor and the same white balance. Reuse a detail only when the photographed part is identical. Label the colour or fabric you show, so customers can connect each image to the variant they select.
+
+### Which furniture photo works best for a 3D model?
+
+A sharp, level three-quarter photo of the piece alone, against a plain wall, in even light. It shows the front and one side, so the tool has real surface for both. Avoid room shots, cropped legs and hard reflections, and keep the image at least 800 pixels on its shortest side.

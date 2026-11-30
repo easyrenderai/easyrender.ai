@@ -20,6 +20,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { Locale } from '@/i18n/config';
+import { postsOnTopics } from '@/lib/blog/posts';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
@@ -66,10 +67,11 @@ export async function pricingFaqItems(locale: Locale) {
  * variant); the purchase itself happens on /credits, behind sign-up.
  */
 export async function PricingView({ locale }: { locale: Locale }) {
-  const [t, pricing, items] = await Promise.all([
+  const [t, pricing, items, blog] = await Promise.all([
     getTranslations({ locale, namespace: 'Pricing' }),
     currentPricing(),
     pricingFaqItems(locale),
+    getTranslations({ locale, namespace: 'Blog' }),
   ]);
   const tPlans = await getTranslations({ locale, namespace: 'Landing.pricing' });
   const usd = dollars(locale, pricing.currency);
@@ -200,7 +202,11 @@ export async function PricingView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <TopicGuides locale={locale} topics={['making']} headingId="pricing-guides" />
+      <TopicGuides
+        posts={postsOnTopics(locale, ['making'])}
+        title={blog('topicGuides.title')}
+        headingId="pricing-guides"
+      />
 
       <section id="faq" className="mx-auto mt-16 max-w-3xl space-y-2" aria-labelledby="pricing-faq">
         <h2 id="pricing-faq" className="text-2xl font-semibold tracking-tight">

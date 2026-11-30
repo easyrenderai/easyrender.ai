@@ -5,7 +5,7 @@ topic: automation
 title: "Schede prodotto con n8n: testi, immagini e 3D"
 description: "Crea bozze di schede prodotto con n8n, unendo dati di catalogo verificati, immagini e un modello 3D. Approva separatamente spese e pubblicazione."
 date: 2026-11-18
-updated: 2026-11-22
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "schede prodotto con n8n"
@@ -14,7 +14,7 @@ cta: "Carica la foto di un prodotto e controlla l’anteprima gratuita prima di 
 
 Per creare una scheda prodotto con n8n, prepara il testo a partire dai dati verificati del catalogo e affida le immagini e il modello 3D a un ramo separato. Riunisci i risultati per SKU e versione dei dati, poi salva la bozza nello shop. Approva separatamente le spese per immagini e 3D e la pubblicazione.
 
-![Lampada da tavolo, metà in ceramica e metà con il reticolo 3D in vista](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Illustrazione editoriale realizzata in Blender.")
+![Illustrazione di una lampada da tavolo con paralume color pesca e base in terracotta, la metà sinistra a colori e la destra in argilla grigia opaca sotto un reticolo bianco, su sfondo scuro](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Illustrazione, non un risultato di Easy Render: una lampada da tavolo disegnata metà a colori, metà come superficie in argilla con reticolo.")
 
 > **Prova con un solo prodotto.** Il testo, le immagini e il modello devono corrispondere alla stessa variante prima che la scheda venga sottoposta ad approvazione.
 
@@ -57,7 +57,7 @@ Con n8n 2.48.5 abbiamo cambiato l’ordine di arrivo dei file di tre articoli di
 | `TABLE-DEMO-01` | `v3`                    | Bozza con GLB da 326.872 byte |
 | `CHAIR-DEMO-01` | Dati `v3`, modello `v2` | Da controllare                |
 
-Il test locale usa file esistenti. Per la generazione delle immagini, la creazione a pagamento del modello e la pubblicazione sullo shop servono prove separate. Puoi [importare il flusso di esempio](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) e [consultare il risultato](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
+Questo test verifica come si uniscono i rami e come vengono controllati i file prima di spendere qualsiasi credito. Puoi [importare il flusso di esempio](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) nella tua istanza e confrontare la tua esecuzione con il [risultato registrato del test](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
 
 ## Come generi e recuperi immagini e modello?
 
@@ -86,7 +86,7 @@ La [guida Shopify per i media](https://shopify.dev/docs/apps/build/product-merch
 | Il file è ancora in elaborazione                | Controlla lo stato tramite l’identificativo del media  |
 | Variante, testo e file corrispondono            | Invia la bozza a chi deve autorizzare la pubblicazione |
 
-Per scegliere la foto di partenza, consulta la [guida ai modelli 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Per capire se conviene estendere il flusso a più SKU, misura sul primo articolo il tempo di revisione, le correzioni manuali e i crediti consumati.
+Per scegliere la foto di partenza, consulta la [guida ai modelli 3D da foto](/it/guide/creare-un-modello-3d-da-foto). La [guida su come creare un modello 3D](/it/guide/come-creare-un-modello-3d) spiega invece l’intero processo, dalla foto al file. Per capire se conviene estendere il flusso a più SKU, misura sul primo articolo il tempo di revisione, le correzioni manuali e i crediti consumati.
 
 ## FAQ
 
@@ -96,7 +96,7 @@ n8n può collegare i servizi che preparano il testo, le immagini e il modello e 
 
 ### Le immagini e il modello 3D sono gratuiti?
 
-L’anteprima da una foto è gratuita. La generazione di un set di viste consuma crediti, e la successiva creazione del modello 3D ha un costo separato. Controlla il costo prima di approvare ciascun passaggio e considera anche eventuali costi del servizio di scrittura e dell’hosting di n8n.
+L’anteprima da una foto è gratuita. I prezzi aggiornati in crediti sono nella [pagina dei prezzi di Easy Render](/it/prezzi). La generazione di un set di viste consuma crediti, e la successiva creazione del modello 3D ha un costo separato. Controlla il costo prima di approvare ciascun passaggio e considera anche eventuali costi del servizio di scrittura e dell’hosting di n8n.
 
 ### Serve un nodo Easy Render dedicato in n8n?
 

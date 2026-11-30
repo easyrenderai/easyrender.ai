@@ -5,17 +5,16 @@ topic: photography
 title: Fotografía de producto para ecommerce
 description: Fotografía de producto para ecommerce con poco presupuesto: una luz suave, un fondo liso, una lista fija de tomas y lo que piden Amazon y Shopify.
 date: 2026-11-15
+updated: 2026-11-30
 keyword: fotografia de producto para ecommerce
 author: Jorge Rodríguez
 authorType: person
 cta: Sube la foto principal de tu producto y revisa gratis las vistas generadas desde otros ángulos.
 ---
 
-La buena fotografía de producto para ecommerce sale de un montaje que puedes repetir: una luz grande y suave, un fondo liso, la cámara en un trípode a media altura del producto y la misma lista de tomas para cada artículo. No hacen falta flashes de estudio.
+La buena fotografía de producto para ecommerce sale de un montaje que puedes repetir: una luz grande y suave, un fondo liso, la cámara en un trípode a media altura del producto y la misma lista de tomas para cada artículo. No hacen falta flashes de estudio: una ventana, un cartón pluma blanco y un móvil bastan en la mayoría de las tiendas pequeñas.
 
-Una ventana, un cartón pluma blanco y un móvil bastan en la mayoría de las tiendas pequeñas.
-
-<!-- IMAGE PENDING: ilustración EN del hervidor (mitad acabado real, mitad malla 3D). Pie: «Ilustración, no es un resultado de easyrender: un hervidor, mitad acabado real y mitad malla 3D». -->
+![Ilustración de un hervidor de cuello de cisne, una mitad en esmalte negro con asa y pomo de cobre y la otra mitad, con el pitorro, en arcilla gris mate con una malla blanca, sobre fondo oscuro](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Ilustración, no es un resultado de Easy Render: un hervidor dibujado mitad con su acabado real y mitad como malla de arcilla.")
 
 > **Prepara la toma antes de editar.** Muestra el producto entero, estabiliza la cámara y usa luz suave y uniforme. Una foto nítida con bordes claros sirve mejor para el anuncio y para partir hacia el 3D.
 
@@ -25,7 +24,7 @@ El trípode importa más que la cámara. Mantiene cada producto a la misma altur
 
 Para las fotos del anuncio basta un móvil actual. Usa el objetivo 2x o 3x y aléjate un poco. El gran angular 1x, usado de cerca, agranda lo que tiene más cerca, y las patas delanteras de una mesita parecen más largas que las de atrás.
 
-<!-- IMAGE PENDING: diagrama EN «why to step back and zoom in» traducido. Pie: «Por qué conviene alejarse y usar el 2x: cuanto más cerca está el objetivo, más crecen las partes cercanas. Dibujo hecho para esta guía». -->
+![La misma mesita dibujada dos veces: con el objetivo 1x de cerca, las patas delanteras parecen mucho más largas que las traseras y el tablero se estrecha; con el 2x o el 3x desde más lejos, las patas se ven iguales](diagram:lens-distance "Por qué conviene alejarse y usar el 2x: cuanto más cerca está el objetivo, más crecen las partes cercanas. Dibujo hecho para esta guía.")
 
 El resto del equipo es barato:
 
@@ -54,7 +53,7 @@ Usa una sola fuente, grande y suave. Una ventana sin sol directo, en un día nub
 
 Pon la ventana a unos 45 grados del frente del producto y el cartón blanco en el lado contrario. Después apaga las luces del techo. Si mezclas bombillas cálidas con luz de día, un sofá blanco sale azulado por un lado y amarillento por el otro.
 
-<!-- IMAGE PENDING: plano cenital EN del montaje (ventana, producto, cartón) traducido. Pie: «El montaje visto desde arriba. El cartón rellena el lado en sombra y, con las luces del techo apagadas, toda la pieza recibe la misma luz de día». -->
+![Plano visto desde arriba de un montaje con una ventana: la ventana a unos 45 grados del frente del producto, un cartón pluma blanco en el lado contrario que devuelve luz a la sombra, el móvil en el trípode delante y la luz del techo apagada](diagram:window-light-setup "El montaje visto desde arriba, dibujado para esta guía. El cartón rellena el lado en sombra y, con las luces del techo apagadas, toda la pieza recibe la misma luz de día.")
 
 Para controlar la sombra, mueve el cartón, no el producto. Si lo acercas, el lado en sombra se aclara y la pieza parece más plana. Si lo alejas, la sombra se hace más profunda y la forma se lee mejor.
 
@@ -83,7 +82,8 @@ Sigue el mismo orden con todos. El comprador aprende dónde mirar, y tú dejas d
 
 La imagen principal de tres cuartos muestra más información de un vistazo. Enseña el frente y un lateral a la vez, y el comprador entiende la forma desde la miniatura.
 
-<!-- IMAGE PENDING: par EN frente / tres cuartos de la misma butaca (casillas de una hoja de ángulos). Pie: «De frente se leen los cojines, pero no la profundidad: úsala como imagen 2. De tres cuartos se ven frente, lateral y profundidad: es la imagen principal. Las dos son casillas de la hoja de ángulos que easyrender dibujó a partir de una foto de catálogo, no fotos». -->
+![Una butaca lounge de bouclé mostaza con estructura de acero vista de frente: se leen los cojines, pero no la profundidad del asiento](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "De frente se leen los cojines, pero no la profundidad: déjala como imagen 2.")
+![La misma butaca de tres cuartos, con el frente, un lateral de la estructura de acero y la profundidad del asiento](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "De tres cuartos se ven frente, lateral y profundidad: es la imagen principal. Las dos son casillas de la hoja de ángulos que Easy Render dibujó a partir de una foto de catálogo, no fotos.")
 
 Para una vista de tres cuartos, gira el producto, no la cámara. Rótalo entre 30 y 45 grados respecto al objetivo, para que un lateral se vea bien y el frente siga mandando.
 
@@ -111,7 +111,7 @@ Un sofá no cabe en un rollo de papel. Fotografíalo contra una pared lisa, con 
 
 Pon la cámara más o menos a media altura de la pieza, a la altura del asiento si es una silla. Disparar desde la altura de quien está de pie hace que un aparador parezca bajo y achaparrado.
 
-<!-- IMAGE PENDING: diagrama EN de altura de cámara traducido. Pie: «A media altura de la pieza, las proporciones se mantienen. Desde la altura de los ojos, la cámara ve el tablero y el frente encoge. Dibujo hecho para esta guía». -->
+![Vista lateral de un aparador y dos posiciones de cámara: una a media altura de la pieza, mirando recto, y otra a la altura de los ojos de pie, mirando el tablero desde arriba](diagram:camera-height "A media altura de la pieza, las proporciones se mantienen. Desde la altura de los ojos, la cámara ve el tablero y el frente encoge. Dibujo hecho para esta guía.")
 
 Las piezas largas te obligan a retroceder. Aléjate hasta que el aparador entero quepa con margen en 2x, en lugar de pasar a 1x para que entre, y el extremo lejano no encogerá.
 
@@ -138,6 +138,8 @@ Un giro 360 es otra cosa: una serie de fotos hechas sobre una base giratoria, qu
 Un modelo 3D es un solo archivo que el comprador gira libremente y, en el móvil, puede ver en su casa con realidad aumentada. [Fotografía de producto 360 o 3D](/es/comparativas/360-vs-3d) explica cómo se hace cada uno, cuánto cuesta y cuándo elegirlo.
 
 Easy Render construye un modelo a partir de una de esas fotos y antes te enseña gratis todos los ángulos. Funciona con piezas sueltas, como una lámpara de pie o un sillón, así que dale la pieza sola y no un salón decorado. [Sube una foto](/es#try)
+
+Cuando el modelo esté terminado, la página de [modelos 3D para tu tienda online](/es/ecommerce) explica cómo añadirlo a Shopify, WooCommerce o PrestaShop.
 
 ## ¿Cuáles son los errores más habituales?
 

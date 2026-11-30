@@ -5,7 +5,7 @@ topic: formats
 title: What is a USDZ file? AR Quick Look on iPhone, explained
 description: "A USDZ file is the 3D format iPhone and iPad open in AR: what is inside it, how to open and make one, and why it can look the wrong size."
 date: 2026-11-17
-updated: 2026-11-11
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: usdz file
@@ -61,8 +61,6 @@ The device you are on decides how:
 
 [Apple's Quick Look page](https://developer.apple.com/augmented-reality/quick-look/) lists Safari, Messages, Mail, News and Notes among the apps that open USDZ, on iOS 12 or iPadOS 12 and later. If you need the same model on Android or in a browser, use its GLB version instead. [What a GLB file is](/learn/glb-file) covers that side.
 
-<!-- IMAGE PENDING: a real iPhone screenshot of an easyrender USDZ (for example the bouclé armchair) open in Quick Look's Object view, unretouched. Not the AR view until AR is tested on device (REQ-00). -->
-
 ## How does AR Quick Look work on a web page?
 
 A page links to the USDZ with `rel="ar"` around a preview image, and Safari adds a small AR badge to that image. [WebKit's guide](https://webkit.org/blog/8421/viewing-augmented-reality-assets-in-safari-for-ios/) shows the markup. Tapping the image opens the model in the room, with no app to install.
@@ -94,6 +92,8 @@ There are four common ways, and they differ in where they run and what they are 
 Reality Converter [converts files such as OBJ, glTF, FBX and USD](https://developer.apple.com/videos/play/wwdc2022/10141/) to USDZ. In Blender, use File, Export, Universal Scene Description and give the file a .usdz extension.
 
 Our verdict: if you edit models, export from Blender and check the result in Quick Look on a Mac. If you sell on Shopify, upload the GLB and let it make the USDZ. If you build your own site, an in-browser export keeps one source file, so check its size against the GLB.
+
+To try the in-browser route without writing code, the free [Easy Render 3D converter](/3d-converter) reads a GLB, writes a USDZ and downloads it. The file is converted on your device and never uploaded.
 
 If you start from a photo, some image-to-3D tools export USDZ next to the GLB, so you skip the conversion. The steps are in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
 

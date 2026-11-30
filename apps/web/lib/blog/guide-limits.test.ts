@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { type Locale, ROUTABLE_LOCALES } from '@/i18n/config';
 import { postTitle } from '@/lib/seo/pages';
-import { isPublished, ROUTE_KEYS, ROUTES } from '@/lib/seo/routes';
+import { isPublished, ROUTES } from '@/lib/seo/routes';
 import { parseImage } from './images';
 import { readPosts, TOPICS } from './posts';
 
@@ -20,12 +20,48 @@ const DESCRIPTION = { min: 120, max: 155 };
 /** Link words that tell the reader and a search engine nothing about the page behind them. */
 const GENERIC_ANCHORS = new Set(
   [
-    'related guide', 'this guide', 'guide', 'here', 'click here', 'read more', 'learn more', 'link',
-    'guía relacionada', 'esta guía', 'guía', 'aquí', 'haz clic aquí', 'leer más', 'más información', 'enlace',
-    'verwandter ratgeber', 'dieser ratgeber', 'ratgeber', 'hier', 'mehr erfahren', 'weiterlesen',
-    'guide associé', 'ce guide', 'ici', 'cliquez ici', 'en savoir plus', 'lire la suite',
-    'guida correlata', 'questa guida', 'guida', 'qui', 'clicca qui', 'scopri di più', 'leggi di più',
-    'guia relacionado', 'este guia', 'guia', 'aqui', 'clique aqui', 'saiba mais', 'ler mais',
+    'related guide',
+    'this guide',
+    'guide',
+    'here',
+    'click here',
+    'read more',
+    'learn more',
+    'link',
+    'guía relacionada',
+    'esta guía',
+    'guía',
+    'aquí',
+    'haz clic aquí',
+    'leer más',
+    'más información',
+    'enlace',
+    'verwandter ratgeber',
+    'dieser ratgeber',
+    'ratgeber',
+    'hier',
+    'mehr erfahren',
+    'weiterlesen',
+    'guide associé',
+    'ce guide',
+    'ici',
+    'cliquez ici',
+    'en savoir plus',
+    'lire la suite',
+    'guida correlata',
+    'questa guida',
+    'guida',
+    'qui',
+    'clicca qui',
+    'scopri di più',
+    'leggi di più',
+    'guia relacionado',
+    'este guia',
+    'guia',
+    'aqui',
+    'clique aqui',
+    'saiba mais',
+    'ler mais',
   ].map((anchor) => anchor.toLowerCase()),
 );
 
@@ -43,7 +79,16 @@ const INTERNAL = [
   /\bfalta probar\b/i,
 ];
 
-const PRODUCT_KEYS = ['pricing', 'mcp', 'api', 'ecommerce', 'viewer', 'converter', 'models', 'compare'] as const;
+const PRODUCT_KEYS = [
+  'pricing',
+  'mcp',
+  'api',
+  'ecommerce',
+  'viewer',
+  'converter',
+  'models',
+  'compare',
+] as const;
 
 const raw = (locale: Locale, slug: string) =>
   readFileSync(join(process.cwd(), 'content', 'blog', locale, `${slug}.md`), 'utf8');
@@ -83,66 +128,76 @@ for (const locale of ROUTABLE_LOCALES) {
   const ctaCount = new Map<string, number>();
   for (const post of posts) if (post.cta) ctaCount.set(post.cta, (ctaCount.get(post.cta) ?? 0) + 1);
 
-  describe.each(posts.map((post) => [`${locale}/${post.slug}`, post] as const))('guide %s', (_, post) => {
-    it('has a topic', () => {
-      expect(TOPICS).toContain(post.topic);
-    });
-
-    it(`is a full guide: at least ${MIN_WORDS} words of prose`, () => {
-      expect(proseWords(post.body)).toBeGreaterThanOrEqual(MIN_WORDS);
-    });
-
-    it(`fits a search result: title at most ${TITLE_MAX}, description ${DESCRIPTION.min} to ${DESCRIPTION.max}`, () => {
-      expect(post.title.length).toBeLessThanOrEqual(TITLE_MAX);
-      expect(postTitle(post.title).length).toBeLessThanOrEqual(TITLE_MAX);
-      expect(post.description.length).toBeGreaterThanOrEqual(DESCRIPTION.min);
-      expect(post.description.length).toBeLessThanOrEqual(DESCRIPTION.max);
-    });
-
-    it('links to two other guides and one product page, with words that name them', () => {
-      const all = links(post.body);
-      const guides = new Set(all.filter((link) => guidePaths.has(link.href) && link.href !== post.path).map((link) => link.href));
-      expect(guides.size, 'links to other guides').toBeGreaterThanOrEqual(2);
-      expect(all.some((link) => productPaths.has(link.href)), 'link to a product page').toBe(true);
-      for (const link of all) {
-        expect(GENERIC_ANCHORS.has(link.text.toLowerCase()), `anchor "${link.text}"`).toBe(false);
-        expect(/^https?:\/\//.test(link.text), `bare URL anchor "${link.text}"`).toBe(false);
-      }
-    });
-
-    it('only links to guides of its language that exist', () => {
-      const prefix = `${ROUTES.blog.paths[locale]}/`;
-      for (const link of links(post.body)) {
-        if (link.href.startsWith(prefix)) expect(guidePaths.has(link.href), link.href).toBe(true);
-      }
-    });
-
-    it('shows at least one real picture, and every illustration caption says what it shows', () => {
-      const media = post.body.split('\n').flatMap((line) => {
-        const image = parseImage(line);
-        return image?.size ? [image] : [];
+  describe.each(posts.map((post) => [`${locale}/${post.slug}`, post] as const))(
+    'guide %s',
+    (_, post) => {
+      it('has a topic', () => {
+        expect(TOPICS).toContain(post.topic);
       });
-      expect(media.length).toBeGreaterThan(0);
-      for (const item of media) {
-        expect(item.caption, item.src).toBeTruthy();
-        expect(BARE_CAPTION.test(item.caption ?? ''), `caption of ${item.src}`).toBe(false);
-      }
-    });
 
-    it('closes with its own sentence, not one shared with another guide', () => {
-      expect(post.cta).toBeTruthy();
-      expect(ctaCount.get(post.cta ?? '')).toBe(1);
-    });
+      it(`is a full guide: at least ${MIN_WORDS} words of prose`, () => {
+        expect(proseWords(post.body)).toBeGreaterThanOrEqual(MIN_WORDS);
+      });
 
-    it('publishes no internal notes, test runs or missing assets', () => {
-      const source = raw(locale, post.slug);
-      for (const pattern of INTERNAL) expect(source, String(pattern)).not.toMatch(pattern);
-    });
+      it(`fits a search result: title at most ${TITLE_MAX}, description ${DESCRIPTION.min} to ${DESCRIPTION.max}`, () => {
+        expect(post.title.length).toBeLessThanOrEqual(TITLE_MAX);
+        expect(postTitle(post.title).length).toBeLessThanOrEqual(TITLE_MAX);
+        expect(post.description.length).toBeGreaterThanOrEqual(DESCRIPTION.min);
+        expect(post.description.length).toBeLessThanOrEqual(DESCRIPTION.max);
+      });
 
-    it('writes the brand as Easy Render', () => {
-      const text = prose(post.body);
-      expect(text).not.toMatch(/EasyRender/);
-      expect(text).not.toMatch(/(?<![\w./@-])easyrender(?![\w./-])/i);
-    });
-  });
+      it('links to two other guides and one product page, with words that name them', () => {
+        const all = links(post.body);
+        const guides = new Set(
+          all
+            .filter((link) => guidePaths.has(link.href) && link.href !== post.path)
+            .map((link) => link.href),
+        );
+        expect(guides.size, 'links to other guides').toBeGreaterThanOrEqual(2);
+        expect(
+          all.some((link) => productPaths.has(link.href)),
+          'link to a product page',
+        ).toBe(true);
+        for (const link of all) {
+          expect(GENERIC_ANCHORS.has(link.text.toLowerCase()), `anchor "${link.text}"`).toBe(false);
+          expect(/^https?:\/\//.test(link.text), `bare URL anchor "${link.text}"`).toBe(false);
+        }
+      });
+
+      it('only links to guides of its language that exist', () => {
+        const prefix = `${ROUTES.blog.paths[locale]}/`;
+        for (const link of links(post.body)) {
+          if (link.href.startsWith(prefix)) expect(guidePaths.has(link.href), link.href).toBe(true);
+        }
+      });
+
+      it('shows at least one real picture, and every illustration caption says what it shows', () => {
+        const media = post.body.split('\n').flatMap((line) => {
+          const image = parseImage(line);
+          return image?.size ? [image] : [];
+        });
+        expect(media.length).toBeGreaterThan(0);
+        for (const item of media) {
+          expect(item.caption, item.src).toBeTruthy();
+          expect(BARE_CAPTION.test(item.caption ?? ''), `caption of ${item.src}`).toBe(false);
+        }
+      });
+
+      it('closes with its own sentence, not one shared with another guide', () => {
+        expect(post.cta).toBeTruthy();
+        expect(ctaCount.get(post.cta ?? '')).toBe(1);
+      });
+
+      it('publishes no internal notes, test runs or missing assets', () => {
+        const source = raw(locale, post.slug);
+        for (const pattern of INTERNAL) expect(source, String(pattern)).not.toMatch(pattern);
+      });
+
+      it('writes the brand as Easy Render', () => {
+        const text = prose(post.body);
+        expect(text).not.toMatch(/EasyRender/);
+        expect(text).not.toMatch(/(?<![\w./@-])easyrender(?![\w./-])/i);
+      });
+    },
+  );
 }

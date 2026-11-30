@@ -16,6 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { Locale } from '@/i18n/config';
+import { postsOnTopics } from '@/lib/blog/posts';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
@@ -28,6 +29,7 @@ const modelId = (path: string) => path.replace('/models/', '').replace('/predict
 export async function ModelsView({ locale }: { locale: Locale }) {
   const t = await getTranslations('Models');
   const quality = await getTranslations('LandingIntent');
+  const blog = await getTranslations({ locale, namespace: 'Blog' });
   const qualityCopy = {
     title: quality('qualityTitle'),
     body: quality('qualityBody'),
@@ -128,8 +130,8 @@ export async function ModelsView({ locale }: { locale: Locale }) {
       </section>
 
       <TopicGuides
-        locale={locale}
-        topics={['making', 'formats']}
+        posts={postsOnTopics(locale, ['making', 'formats'])}
+        title={blog('topicGuides.title')}
         headingId="models-guides"
         className="mt-12 space-y-6"
       />

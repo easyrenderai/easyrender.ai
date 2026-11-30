@@ -5,7 +5,7 @@ topic: stores
 title: "3D-Modelle für Onlineshops: So erstellst du sie"
 description: "Was ein 3D-Produktmodell bringt, welche Dateien ein Shop braucht (GLB und USDZ), vier Wege zum Modell und die Grenzen, die du vorher kennen solltest."
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: 3d modell für onlineshop
@@ -31,7 +31,7 @@ AR zeigt, wie ein Stück im Raum wirkt. Ein aus einem Foto erzeugtes Modell lief
 
 Leg fest, was 3D ändern soll, bevor du für ein Modell bezahlst. Für Möbelshops sind etwa Fragen zu Rückseite und Form sowie die Nutzung des Viewers interessant. Ob sich die Warenkorbrate verändert, musst du an deinem eigenen Katalog prüfen.
 
-Wir veröffentlichen keine Zahlen zu Konversion oder Retouren durch 3D, weil wir keine gemessen haben, für die wir geradestehen können. Behandle jede Zahl, die du liest, als Behauptung, die du an deinem eigenen Katalog testest, etwa mit dieser Methode.
+Wir veröffentlichen keine Zahlen zu Konversion oder Retouren durch 3D. Behandle jede Zahl, die du liest, als Behauptung, die du an deinem eigenen Katalog testest, etwa mit dieser Methode.
 
 Wähl fünf bis zehn Produkte, die ein Modell bekommen, und eine passende Gruppe ähnlicher Produkte ohne Modell. Lass Preise, Fotos und Texte bei beiden vier bis sechs Wochen unverändert. Vergleich dann die Warenkorbrate pro Produktaufruf zwischen den beiden Gruppen und lies die Retourengründe.
 
@@ -166,7 +166,7 @@ Klein genug für ein Handy mit mobilen Daten. Googles Scene Viewer empfiehlt hö
 
 ### Was kostet ein 3D-Modell für den Onlineshop?
 
-Das hängt vom Weg ab. Artists rechnen pro Modell nach Komplexität ab, Scan-Apps meist per Abo, KI-Werkzeuge pro Modell oder pro Monat. Bei Easy Render ist die Vorschau kostenlos, ein fertiges Modell kostet {{renderCredits}} Credits ({{renderPrice}}). Credits kaufst du nach Bedarf oder im Pro-Abo mit {{proCredits}} Credits im Monat für {{proPrice}}.
+Das hängt vom Weg ab. Artists rechnen pro Modell nach Komplexität ab, Scan-Apps meist per Abo, KI-Werkzeuge pro Modell oder pro Monat. Bei Easy Render ist die Vorschau kostenlos, ein fertiges Modell kostet {{renderCredits}} Credits ({{renderPrice}}). Credits kaufst du nach Bedarf oder im Pro-Abo mit {{proCredits}} Credits im Monat für {{proPrice}}, wie die [Easy-Render-Preisseite](/de/preise) zeigt.
 
 ### Können Käufer ein 3D-Produkt in AR sehen, und stimmt dann die Größe?
 

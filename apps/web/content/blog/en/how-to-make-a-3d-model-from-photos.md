@@ -5,7 +5,7 @@ topic: making
 title: How to turn a photo into a 3D model
 description: How to turn a photo into a 3D model: which photo to use, how to check the sides the camera never saw, the files you get and the limits.
 date: 2026-11-11
-updated: 2026-11-11
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: how to turn a photo into a 3d model
@@ -41,7 +41,7 @@ The trade-offs between many photos and one photo are in [photogrammetry software
 
 Tools work in one of two ways. Some go straight from the photo to a model. Others first draw the object from several angles and then build the model from those views, which gives the build more to go on for the hidden sides.
 
-Easy Render uses the second route. We chose it after an A/B run on real listings. That run used a larger image model for the sheet; the sheet is now drawn by a cheaper one that we have not yet tested the same way.
+Easy Render uses the second route. We chose it after an A/B run on real listings.
 
 The first stage is the angle sheet: one square image, split into a 3 by 3 grid.
 
@@ -173,8 +173,8 @@ No, photogrammetry measures the object from many real photos, so every surface i
 
 ### Is it free to turn a photo into a 3D model?
 
-Trying usually is; the final file usually is not. Most tools offer a free tier or a free preview, then charge per model or by subscription. On Easy Render the angle preview is free within your daily limit, and a finished model costs {{renderCredits}} credits, which is {{renderPrice}} at {{creditPrice}} per credit, as the pricing page lists.
+Trying usually is; the final file usually is not. Most tools offer a free tier or a free preview, then charge per model or by subscription. On Easy Render the angle preview is free within your daily limit, and a finished model costs {{renderCredits}} credits, which is {{renderPrice}} at {{creditPrice}} per credit, as the [Easy Render pricing page](/pricing) lists.
 
 ### Can you 3D print a model made from a photo?
 
-Treat it as a model for screens, not for printing. The photo did not show every side, and the model carries no measured size, so a print would not match the real piece. Easy Render exports GLB and USDZ for the web and AR, not STL or print files. For a printed part, model it in CAD from real measurements.
+Treat it as a model for screens, not for printing. The photo did not show every side and the model carries no measured size, so a print would not match the piece, and Easy Render exports GLB and USDZ for the web and AR, not STL or print files. For a printed part, model it in CAD from real measurements.

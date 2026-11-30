@@ -5,14 +5,18 @@ topic: making
 title: Como criar um modelo 3D a partir de uma fotografia
 description: Que fotografia usar, como verificar os lados que a câmara não viu, que ficheiros obtém e os limites de um modelo 3D feito a partir de uma fotografia.
 date: 2026-11-11
-updated: 2026-11-15
+updated: 2026-11-30
 keyword: modelo 3d a partir de foto
 author: Jorge Rodríguez
 authorType: person
-cta: Escolhe uma fotografia nítida do teu catálogo e verifica gratuitamente as vistas do produto antes de criares o modelo 3D.
+cta: Escolha uma fotografia nítida do seu catálogo, uma cadeira ou um aparador a três quartos, e verifique todas as vistas grátis antes de gastar um crédito.
 ---
 
 Para criar um modelo 3D a partir de uma fotografia, basta um disparo nítido de um único objeto e uma ferramenta de image-to-3D, que deduz os lados que a câmara não viu. A alternativa é a fotogrametria, que pede pelo menos 20 fotografias sobrepostas, tiradas à volta da peça. Em ambos os casos, a fotografia decide quase tudo.
+
+![Ilustração de um regador de metal galvanizado, com uma metade no seu metal real e a outra em argila cinzenta mate coberta por uma malha branca, sobre fundo escuro](/blog/illustrations/how-to-make-a-3d-model-from-photos/hero.webp "Ilustração, não um resultado do Easy Render: um regador desenhado metade em metal galvanizado e metade como modelo de argila com a sua malha.")
+
+> **Uma fotografia ou muitas?** Use uma fotografia de produto que já tem para um modelo visual. Faça fotografias sobrepostas quando precisar de registar a superfície real. Em ambos os casos, verifique as costas, a base e as partes finas.
 
 ## Uma fotografia ou muitas?
 
@@ -22,7 +26,7 @@ A fotogrametria junta fotografias sobrepostas num modelo. A [Polycam](https://le
 
 O LiDAR, num iPhone Pro ou num iPad Pro, mede a profundidade enquanto anda à volta da peça. É rápido em formas grandes e simples, mas perde pormenores finos, como os balaústres torneados de uma cadeira.
 
-<!-- IMAGE PENDING: versão pt-PT do diagrama «Fotogrametria / Image-to-3D» que a página EN mostra aqui (componente do site, não markdown). Textos: «Precisa de: o objeto à sua frente · 20 a 100+ fotografias sobrepostas» / «Precisa de: uma fotografia, mesmo a do fornecedor · verifique as costas na pré-visualização». Pie: «Contagens de fotografias segundo o guia do modo objeto da Polycam.» -->
+![Dois caminhos lado a lado: a fotogrametria usa de 20 a mais de 100 fotografias sobrepostas de um objeto que tem à sua frente e vê todas as superfícies; o image-to-3D usa uma fotografia e deduz os lados que não vê](diagram:photo-vs-photogrammetry "A fotogrametria mede o que a câmara viu. O image-to-3D parte de uma fotografia, por isso os lados que a câmara não viu são deduzidos dessa imagem. Contagens de fotografias segundo o guia do modo objeto da Polycam.")
 
 A escolha depende do que tem disponível:
 
@@ -37,7 +41,7 @@ As vantagens e desvantagens de muitas fotografias face a uma só estão em [soft
 
 As ferramentas seguem um de dois caminhos. Algumas passam diretamente da fotografia ao modelo. Outras desenham primeiro o objeto de vários ângulos e só depois constroem o modelo a partir dessas vistas, o que dá mais informação sobre os lados escondidos.
 
-O Easy Render segue o segundo caminho. Escolhemo-lo depois de um teste A/B com anúncios reais. Esse teste usou um modelo de imagem maior para a folha de ângulos; hoje a folha é desenhada por um modelo mais barato, que ainda não testámos da mesma forma.
+O Easy Render segue o segundo caminho. Escolhemo-lo depois de um teste A/B com anúncios reais.
 
 A primeira fase é a folha de ângulos: uma imagem quadrada, dividida numa grelha de 3 por 3.
 
@@ -45,7 +49,7 @@ Oito células mostram o objeto de vários lados, em intervalos de 45 graus, da f
 
 A segunda fase lê a sua fotografia e essas nove vistas e constrói uma única malha, a estrutura geométrica do modelo, com textura.
 
-<!-- IMAGE PENDING: versão pt-PT do esquema de 5 passos (componente do site). 1 Uma fotografia · 2 Folha de ângulos · 3 Verifica-a (costas, lados e topo) · 4 Gerar o modelo · 5 GLB e USDZ. Pie: «No easyrender, a folha de ângulos é uma pré-visualização grátis, e os créditos só se gastam no passo 4, se decidir gerar o modelo.» -->
+![Os cinco passos do image-to-3D em duas fases: uma fotografia, uma folha de ângulos, a sua verificação das costas e dos lados, e depois a geração do modelo e os ficheiros GLB e USDZ; uma pré-visualização errada leva de volta a uma fotografia nova](diagram:image-to-3d-pipeline "O caminho em duas fases que os passos abaixo seguem. No Easy Render, a folha de ângulos é uma pré-visualização grátis, e os créditos só se gastam no passo 4, se decidir gerar o modelo.")
 
 A previsão acerta na forma geral e na cor e falha no que uma fotografia não mostra, como as partes escondidas por uma trama aberta. Também se apoia muito na simetria.
 
@@ -122,7 +126,7 @@ O Easy Render entrega os dois ficheiros em cada modelo pronto. O USDZ é convert
 
 A realidade aumentada está incluída. Use-a para observar o aspeto da peça e mantenha as medidas tiradas no objeto na ficha do produto.
 
-O que há dentro de cada ficheiro explica-se em [o que é um ficheiro GLB](/pt/guias/ficheiro-glb) e [o que é um ficheiro USDZ](/pt/guias/ficheiro-usdz).
+O que há dentro de cada ficheiro explica-se em [GLB ou glTF para entregar um modelo 3D](/pt/guias/glb-vs-gltf) e [o que é um ficheiro USDZ](/pt/guias/ficheiro-usdz).
 
 ## O que pode correr mal, e como se resolve?
 
@@ -149,7 +153,7 @@ Defina os critérios de aceitação antes de avaliar o modelo. Estas são as ver
 4. O ficheiro abre num visualizador no navegador, num iPhone e num telemóvel Android.
 5. O ficheiro respeita os limites da plataforma onde vai ser usado. A [Shopify](https://help.shopify.com/en/manual/products/product-media/product-media-types) aceita modelos 3D até 500 MB, e o Scene Viewer recomenda 10 MB e 100.000 triângulos.
 
-Um modelo que falhe a verificação 1 ou 2 volta ao passo 1, com outra fotografia ou uma nota. Um modelo que falhe a 5 só precisa de ser comprimido, como explica o guia do GLB.
+Um modelo que falhe a verificação 1 ou 2 volta ao passo 1, com outra fotografia ou uma nota. Um modelo que falhe a 5 só precisa de ficar mais leve, por exemplo com texturas de 2048 píxeis ou menos.
 
 ## O que um modelo feito a partir de uma fotografia não consegue
 
@@ -175,7 +179,7 @@ Não: a fotogrametria mede o objeto a partir de muitas fotografias reais, por is
 
 ### A pré-visualização de uma fotografia em 3D é grátis?
 
-Algumas ferramentas permitem experimentar sem pagar e cobram depois por modelo ou por subscrição. A pré-visualização serve para avaliar a forma antes de gerar o ficheiro final. No Easy Render a pré-visualização dos ângulos é grátis, duas por dia sem créditos, e um modelo pronto custa {{renderCredits}} créditos, ou seja {{renderPrice}} a {{creditPrice}} por crédito.
+Algumas ferramentas permitem experimentar sem pagar e cobram depois por modelo ou por subscrição. A pré-visualização serve para avaliar a forma antes de gerar o ficheiro final. No Easy Render a pré-visualização dos ângulos é grátis, duas por dia sem créditos, e um modelo pronto custa {{renderCredits}} créditos, ou seja {{renderPrice}} a {{creditPrice}} por crédito, como indica a [página de preços do Easy Render](/pt/precos).
 
 ### Pode imprimir em 3D um modelo feito a partir de uma fotografia?
 

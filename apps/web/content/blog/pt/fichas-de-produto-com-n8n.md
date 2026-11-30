@@ -5,7 +5,7 @@ topic: automation
 title: "Fichas de produto com n8n: texto, imagens e 3D"
 description: "Crie rascunhos de fichas de produto com n8n, dados de catálogo verificados, imagens e um modelo 3D. Aprove cada despesa e a publicação em separado."
 date: 2026-11-18
-updated: 2026-11-22
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "fichas de produto com n8n"
@@ -14,7 +14,7 @@ cta: "Carregue uma fotografia do produto e veja a pré-visualização gratuita a
 
 Para criar uma ficha de produto com n8n, prepare o texto a partir de dados confirmados do catálogo e trate das imagens e do modelo 3D num ramo separado. Junte os resultados pela referência do artigo e pela versão dos dados e guarde um rascunho na loja. Aprove separadamente as vistas pagas, a criação do modelo 3D e a publicação.
 
-![Candeeiro de mesa com metade da malha 3D visível](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Ilustração editorial criada no Blender.")
+![Ilustração de um candeeiro de mesa com abajur cor de pêssego e base em terracota, a metade esquerda a cores e a direita em argila cinzenta mate sob uma malha de arame branca, sobre fundo escuro](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Ilustração, não um resultado da Easy Render: um candeeiro de mesa desenhado metade a cores, metade como modelo de argila com a sua malha.")
 
 > **Comece por um único artigo.** Confirme que o texto, as imagens e o modelo correspondem à mesma variante antes de enviar o rascunho para aprovação.
 
@@ -57,7 +57,7 @@ No n8n 2.48.5, alterámos a ordem de chegada dos ficheiros de três artigos de t
 | `TABLE-DEMO-01` | `v3`                    | Rascunho com um GLB de 326 872 bytes |
 | `CHAIR-DEMO-01` | Dados `v3`, modelo `v2` | A aguardar revisão                   |
 
-O teste local usa ficheiros existentes. A geração de imagens, a criação paga do modelo e a publicação na loja requerem testes próprios. Pode [importar o fluxo de exemplo](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) e [consultar o resultado](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
+Este teste verifica como os ramos se juntam e como os ficheiros são validados antes de gastar qualquer crédito. Pode [importar o fluxo de exemplo](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) na sua instância e comparar a sua execução com o [resultado registado do teste](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
 
 ## Como gerar e descarregar as imagens e o modelo?
 
@@ -96,7 +96,7 @@ O n8n consegue ligar os serviços que preparam o texto, as imagens e o modelo e 
 
 ### As imagens e o modelo 3D são gratuitos?
 
-A pré-visualização a partir de uma fotografia é gratuita. Criar um conjunto de vistas consome créditos e a geração do modelo 3D tem um custo separado. Verifique o custo antes de aprovar cada operação e conte também com eventuais despesas do serviço de redação e do alojamento do n8n.
+A pré-visualização a partir de uma fotografia é gratuita. Os preços atualizados em créditos estão na [página de preços da Easy Render](/pt/precos). Criar um conjunto de vistas consome créditos e a geração do modelo 3D tem um custo separado. Verifique o custo antes de aprovar cada operação e conte também com eventuais despesas do serviço de redação e do alojamento do n8n.
 
 ### Preciso de um nó Easy Render próprio no n8n?
 

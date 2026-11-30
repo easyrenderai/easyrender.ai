@@ -5,7 +5,7 @@ topic: photography
 title: "Produktfotografie im Onlineshop: Aufbau für kleine Shops"
 description: "Produktfotografie mit kleinem Budget: ein weiches Licht, ein schlichter Hintergrund, eine feste Aufnahmeliste und die Bildregeln von Amazon und Shopify."
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: produktfotografie
@@ -53,7 +53,6 @@ Stell das Produkt so auf, dass das Fenster etwa im 45-Grad-Winkel zur Front lieg
 
 ![Grundriss eines Aufbaus mit einem Fenster: das Fenster etwa 45 Grad zur Produktfront, gegenüber eine weiße Styroporplatte, die Licht in den Schatten zurückwirft, davor das Handy auf dem Stativ, die Deckenlampe ausgeschaltet](diagram:window-light-setup "Der Aufbau von oben, für diesen Ratgeber gezeichnet. Die Platte hellt die Schattenseite auf, und bei ausgeschalteter Deckenlampe bekommt jede Fläche dasselbe Tageslicht.")
 
-<!-- IMAGE PENDING: ein echtes Foto dieses Aufbaus im Raum des easyrender-Teams (Fenster in 45 Grad, gegenüber die weiße Platte, Handy auf Stativ). Kein Stockfoto. -->
 
 Beweg die Platte, nicht das Produkt, um den Schatten zu steuern. Näher am Produkt hellt sich die Schattenseite auf und das Stück wirkt flacher. Weiter weg wird der Schatten tiefer und die Form kommt stärker heraus.
 
@@ -129,7 +128,7 @@ Um ein neues Shooting zu testen, änderst du nur die Fotos. Lass Preis, Titel un
 
 ## Können dieselben Fotos ein 3D-Modell werden?
 
-Ja, wenn sie denselben Regeln folgen. Ein scharfes Hauptbild in Drei-Viertel-Ansicht vor schlichtem Hintergrund kommt dem nahe, was Bild-zu-3D-Werkzeuge brauchen. Die Schritte stehen in [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen), alle anderen Wege in [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
+Ja, wenn sie denselben Regeln folgen. Ein scharfes Hauptbild in Drei-Viertel-Ansicht vor schlichtem Hintergrund kommt dem nahe, was Bild-zu-3D-Werkzeuge brauchen. Wie du aus einem Foto ein Modell machst und welche Wege es sonst gibt, steht in [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen). Was ein Modell im Shop leistet, erklärt [3D-Modelle für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops).
 
 Der Export mit 2048 Pixeln von oben reicht dafür aus. Easy Render lehnt Fotos unter 400 Pixeln auf der kürzeren Seite ab und warnt unter 800. Das Risiko ist also ein Vorschaubild vom Lieferanten, nicht deine eigene Kamera.
 
@@ -137,9 +136,9 @@ Ein 360-Grad-Spin ist etwas anderes: eine Fotoserie vom Drehteller, durch die de
 
 Easy Render baut aus einem dieser Fotos ein Modell und zeigt dir vorher kostenlos eine Vorschau aller Ansichten. Das funktioniert mit einzelnen Stücken wie einer Stehlampe oder einem Sessel. Gib ihm also das Stück allein, keinen gestylten Raum. [Foto hochladen](/de#try)
 
-## Welche Fehler passieren am häufigsten?
+Was ein fertiges Modell in Credits kostet, steht auf der Seite [Easy-Render-Preise](/de/preise).
 
-<!-- IMAGE PENDING: ein echtes Fotopaar des Teams vom selben Stück, einmal bei Mischlicht (Fenster plus warme Deckenlampen), einmal nur bei Fensterlicht, um den Farbstich zu zeigen. Kein Stockfoto. -->
+## Welche Fehler passieren am häufigsten?
 
 Die meisten entstehen, weil das Handy etwas selbst entscheidet oder weil zwei Lichtquellen im Raum sind. Das ist die Liste, mit der wir eine Serie prüfen, vom Symptom zur Lösung.
 

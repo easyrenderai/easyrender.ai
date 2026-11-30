@@ -5,7 +5,7 @@ topic: stores
 title: "Vintage-Möbel verkaufen: Plattformen, Fotos, Versand"
 description: "Vintage-Möbel online verkaufen: wo du sie anbietest, wie du den Preis aus Verkäufen ableitest, Mängel fotografierst, das Inserat schreibst und versendest."
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: vintage möbel verkaufen
@@ -67,8 +67,6 @@ Fotografiere bei Tageslicht vor einer schlichten Wand, die Kamera auf halber Hö
 Dann fotografierst du jeden Mangel aus der Nähe: einen Wasserrand auf der Platte, eine Absplitterung im Furnier, eine Verbindung, die wackelt. Vintage-Käufer rechnen mit Gebrauchsspuren. Was sie stört, sind Spuren, die man ihnen nicht gezeigt hat.
 
 ![Acht Aufnahmen für ein Einzelstück als Kacheln gezeichnet: Front, schräg von vorn, Seite, Rückseite, das Innere jeder Schublade, das Herstelleretikett, Verbindungen und Reparaturen sowie jeder Mangel in Nahaufnahme, der hervorgehoben ist](diagram:vintage-shot-list "Der volle Satz in der Reihenfolge, in der du fotografierst. Für diesen Ratgeber gezeichnet.")
-
-<!-- IMAGE PENDING: eine echte Nahaufnahme eines Mangels an einem echten Vintage-Stück (Wasserrand oder Furnierabsplitterung), vom Team bei Tageslicht fotografiert. Kein Stockfoto. -->
 
 Kratzer zeigen sich am besten im Streiflicht. Dreh das Stück so, dass das Fensterlicht flach über die Platte streicht, dann wirft jeder Kratzer und jeder Rand einen kleinen Schatten. Zeig mit einer Bleistiftspitze auf den Mangel, damit der Käufer ihn am Stück wiederfindet.
 
@@ -133,6 +131,8 @@ Marktplätze haben eigene Regeln für 3D-Dateien. In der Praxis schickst du eine
 Ob du einen Modellierer beauftragst oder mit einem Foto startest, vergleicht [3D-Modellierer oder KI](/de/vergleich/vergleich-3d-modellierer-oder-ki).
 
 Deine Modelle sind zunächst privat. Veröffentlichst du ein fertiges Modell in der Galerie, kannst du seine Seite per Link teilen. Schick ihn in deiner Antwort an den Käufer mit, neben den Nahaufnahmen und deinen gemessenen Maßen, die im Inserat bleiben.
+
+Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, du siehst also, ob die Form stimmt, bevor du etwas ausgibst. Ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen. Heb es dir für die Stücke auf, bei denen Käufer immer wieder nach mehr Ansichten fragen.
 
 ## Woran erkennst du, dass ein Inserat funktioniert?
 

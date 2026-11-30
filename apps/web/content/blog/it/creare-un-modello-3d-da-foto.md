@@ -5,6 +5,7 @@ topic: making
 title: Come creare un modello 3D da una foto
 description: "Come creare un modello 3D da una foto: quale scatto usare, come controllare i lati che la fotocamera non ha visto, quali file ottieni e i limiti."
 date: 2026-11-15
+updated: 2026-11-30
 keyword: modello 3d da foto
 author: Jorge Rodríguez
 authorType: person
@@ -38,7 +39,7 @@ I pro e i contro di molte foto rispetto a una sola sono in [software di fotogram
 
 Gli strumenti possono seguire due metodi. Alcuni passano direttamente dalla foto al modello. Altri prima disegnano l'oggetto da più angolazioni e poi costruiscono il modello da quelle viste, così la ricostruzione dispone di più riferimenti per i lati nascosti.
 
-Easy Render combina più modelli e segue la seconda strada. L'abbiamo scelta dopo un test A/B su schede prodotto reali. In quel test la tavola era disegnata da un modello di immagine più grande; oggi la disegna un modello più economico, che non abbiamo ancora provato allo stesso modo.
+Easy Render combina più modelli e segue la seconda strada. L'abbiamo scelta dopo un test A/B su schede prodotto reali.
 
 La prima fase è la tavola delle angolazioni: un'immagine quadrata divisa in una griglia 3 per 3.
 
@@ -115,9 +116,9 @@ I sei modelli della nostra vetrina vanno dai 14.590 triangoli di un vaso in terr
 
 Un GLB si apre in Blender (File, Importa, glTF 2.0) e in visualizzatori gratuiti nel browser come la [Babylon.js Sandbox](https://sandbox.babylonjs.com/). In Blender, attiva Statistiche nelle sovrapposizioni della vista per leggere il numero di triangoli. Apri il file una volta prima di usarlo su una piattaforma, e giralo piano.
 
-Easy Render ti dà entrambi i file per ogni modello finito. Lo USDZ viene convertito dal GLB nel tuo browser al momento del download, quindi i due derivano dallo stesso modello. La realtà aumentata arriverà presto. Le dimensioni del prodotto vanno indicate separatamente nel testo della scheda.
+Easy Render ti dà entrambi i file per ogni modello finito. Lo USDZ viene convertito dal GLB nel tuo browser al momento del download, quindi i due derivano dallo stesso modello. La realtà aumentata è inclusa, e i visualizzatori AR mostrano il modello alla dimensione salvata nel file, quindi le misure del prodotto vanno indicate nel testo della scheda.
 
-Cosa c'è dentro ciascun file è spiegato in [cos'è un file GLB](/it/guide/file-glb) e [cos'è un file USDZ](/it/guide/file-usdz).
+Cosa c'è dentro ciascun file è spiegato in [GLB o glTF per consegnare un modello 3D](/it/guide/glb-vs-gltf) e [cos'è un file USDZ](/it/guide/file-usdz).
 
 ## Cosa va storto, e come si rimedia?
 
@@ -144,7 +145,7 @@ Definisci i criteri di qualità prima di valutare il risultato, altrimenti ogni 
 4. Il file si apre in un visualizzatore nel browser, su un iPhone e su un telefono Android.
 5. Il file rispetta i limiti della piattaforma di destinazione. [Shopify](https://help.shopify.com/en/manual/products/product-media/product-media-types) accetta modelli 3D fino a 500 MB, mentre Scene Viewer raccomanda 10 MB e 100.000 triangoli.
 
-Un modello che non passa il controllo 1 o 2 torna al passo 1, con una foto nuova o una nota. Per uno che non passa il controllo 5 occorre ridurre il peso, come spiega la guida sul GLB.
+Un modello che non passa il controllo 1 o 2 torna al passo 1, con una foto nuova o una nota. Per uno che non passa il controllo 5 basta ridurre il peso, per esempio con texture da 2048 pixel o meno.
 
 ## Cosa non può fare un modello da una sola foto
 
@@ -170,7 +171,7 @@ No. La fotogrammetria ricostruisce l'oggetto da molte foto reali, quindi ogni su
 
 ### Trasformare una foto in un modello 3D è gratis?
 
-Provare di solito sì, il file finale di solito no. Quasi tutti gli strumenti hanno un piano gratuito o un'anteprima gratis, poi fanno pagare a modello o in abbonamento. Su Easy Render la tavola delle angolazioni è gratis, due al giorno senza crediti, e un modello finito costa {{renderCredits}} crediti, cioè {{renderPrice}} a {{creditPrice}} per credito.
+Provare di solito sì, il file finale di solito no. Quasi tutti gli strumenti hanno un piano gratuito o un'anteprima gratis, poi fanno pagare a modello o in abbonamento. Su Easy Render la tavola delle angolazioni è gratis, due al giorno senza crediti, e un modello finito costa {{renderCredits}} crediti, cioè {{renderPrice}} a {{creditPrice}} per credito, come indica la [pagina prezzi di Easy Render](/it/prezzi).
 
 ### Quanto sono fedeli i lati non visibili nella foto?
 

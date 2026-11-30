@@ -5,7 +5,7 @@ topic: making
 title: "3D-Modell erstellen: fünf Wege, mit oder ohne Vorwissen"
 description: "3D-Modell erstellen auf fünf Wegen, von Blender bis zum einzelnen Foto: was jede Methode braucht, wie lange sie dauert, wo sie scheitert, wie du wählst."
 date: 2026-11-16
-updated: 2026-11-15
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: 3d modell erstellen
@@ -87,7 +87,7 @@ Geh langsam, mit gleichbleibendem Abstand, und sorg für gutes Licht im Raum: Di
 
 KI-Werkzeuge erzeugen ein Modell aus einem Foto, das heißt Bild-zu-3D, oder aus einer Textbeschreibung, das heißt Text-zu-3D. Bild-zu-3D orientiert sich am Aussehen eines echten Produkts. Text-zu-3D erzeugt einen Entwurf, der sich nicht als Abbild eines konkreten Verkaufsartikels eignet.
 
-Das Grundprinzip ist bei diesen Werkzeugen ähnlich: ein scharfes Foto des ganzen Objekts vor schlichtem Hintergrund, dann die Prüfung der verdeckten Seiten, bevor du das Ergebnis behältst. Jeder Schritt steht in [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen).
+Das Grundprinzip ist bei diesen Werkzeugen ähnlich: ein scharfes Foto des ganzen Objekts vor schlichtem Hintergrund, dann die Prüfung der verdeckten Seiten, bevor du das Ergebnis behältst. Wie du so ein Foto machst, mit Licht, Hintergrund und Blickwinkel, steht in [Produktfotografie im Onlineshop](/de/ratgeber/produktfotografie-onlineshop).
 
 ![Eine matte Steinzeugvase auf ihrem Katalogfoto, frontal vor weißem Hintergrund](/showcase/vase.jpg "Das eine Foto.")
 ![Das 3D-Modell, das Easy Render aus diesem Foto gebaut hat, eine helle Steinzeugvase in einem Viewer, die sich drehen lässt](/showcase/vase.glb "Das Modell, das Easy Render daraus gebaut hat, über ein kostenloses Ansichtsblatt, Texturen für diese Seite komprimiert: 16.708 Dreiecke. Dreh es und prüf die Rückseite, die das Foto nie gezeigt hat.")
@@ -122,7 +122,7 @@ Auf Freelance-Plattformen wie Fiverr und Upwork findest du Modellierer für Prod
 
 Kostenlose Software kostet Zeit. Ein Artist macht pro Modell ein Angebot, je nach Komplexität. Scan-Apps und KI-Werkzeuge rechnen pro Modell oder per Abo ab, oft nach einem kostenlosen Kontingent oder einer kostenlosen Vorschau.
 
-Bei Easy Render kostet ein Credit {{creditPrice}}, du kaufst nach Bedarf ab {{paygMinCredits}} Credits. Das Pro-Abo kostet {{proPrice}} im Monat für {{proCredits}} Credits, und Credits verfallen nicht.
+Bei Easy Render kostet ein Credit {{creditPrice}}, du kaufst nach Bedarf ab {{paygMinCredits}} Credits. Das Pro-Abo kostet {{proPrice}} im Monat für {{proCredits}} Credits, und Credits verfallen nicht. Beide Varianten und was ein Modell in Credits kostet, findest du auf der [Easy-Render-Preisseite](/de/preise).
 
 ## Wie prüfst du ein fertiges Modell?
 
@@ -134,7 +134,7 @@ Egal welche Methode: Öffne das Modell in einem Viewer und schau darunter und da
 4. Lies Dreieckszahl und Dateigröße ab und vergleich sie mit dem Budget oben.
 5. Öffne es am Handy über mobile Daten und probier AR auf einem iPhone und einem Android-Handy aus.
 
-Für Produktseiten brauchst du meist zwei Dateien: GLB für Web und Android, USDZ für AR auf Apple-Geräten. [Was ist eine GLB-Datei?](/de/ratgeber/glb-datei) erklärt Öffnen, Prüfen und Komprimieren, [Was ist eine USDZ-Datei?](/de/ratgeber/usdz-datei) die Apple-Seite.
+Für Produktseiten brauchst du meist zwei Dateien: GLB für Web und Android, USDZ für AR auf Apple-Geräten. [GLB oder glTF](/de/ratgeber/glb-vs-gltf) erklärt, welche Variante wohin gehört, [Was ist eine USDZ-Datei?](/de/ratgeber/usdz-datei) die Apple-Seite.
 
 ## Ein Beispiel: eine Stehlampe, drei Wege
 

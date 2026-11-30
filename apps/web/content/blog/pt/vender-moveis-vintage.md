@@ -5,14 +5,16 @@ topic: stores
 title: "Vender móveis vintage online: plataformas, fotos e envio"
 description: "Vender móveis vintage online: onde anunciar, como fixar o preço com vendas reais, como fotografar os defeitos, o que escrever e como enviar a peça."
 date: 2026-11-14
-updated: 2026-11-15
+updated: 2026-11-30
 keyword: vender móveis vintage
 author: Jorge Rodríguez
 authorType: person
-cta: Fotografa a peça à luz do dia, de frente e ligeiramente de lado. Experimenta a pré-visualização gratuita para veres como o produto fica em 3D.
+cta: Fotografe a peça à luz do dia, a três quartos, e veja como se transforma num modelo que o comprador pode rodar no ecrã.
 ---
 
 Para vender móveis vintage online, escolha a plataforma pelo valor da peça, fixe o preço com vendas reais, fotografe-a de dia de todos os lados, defeitos incluídos, e indique fabricante, época, material e medidas. O 1stDibs serve peças de design assinadas; o OLX e o Facebook Marketplace servem vendas locais e preços mais baixos.
+
+![Ilustração de um aparador de teca de meados do século com portas de correr e pernas cónicas, com o lado esquerdo em madeira verdadeira que passa, à direita, a argila cinzenta mate com uma malha branca, sobre fundo escuro](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Ilustração, não um resultado do Easy Render: um aparador desenhado em teca de um lado e como malha de argila do outro.")
 
 ## Onde vender móveis vintage online?
 
@@ -66,7 +68,7 @@ Fotografe à luz do dia, contra uma parede lisa, com a câmara a meia altura da 
 
 Depois fotografe cada defeito de perto: uma marca de copo no tampo, uma lasca no folheado, uma junta que abana. Quem compra vintage conta com desgaste. O que não aceita é desgaste que não lhe mostraram.
 
-<!-- IMAGE PENDING: versão pt-PT da figura «a série completa, pela ordem» (componente do site). 1 Frente · 2 Três quartos · 3 Lado · 4 Costas · 5 Interior de cada gaveta · 6 Etiqueta ou carimbo do fabricante · 7 Juntas e reparações · 8 Cada defeito, de perto. Nota: «A fotografia 8 é a que evita uma disputa depois da entrega.» Pie: «A série completa, pela ordem em que se fotografa. Desenho feito para este guia.» -->
+![Oito fotografias para uma peça única desenhadas como fichas: frente, três quartos, lado, costas, interior das gavetas, etiqueta do fabricante, juntas e reparações, e cada defeito de perto, em destaque](diagram:vintage-shot-list "A série completa, pela ordem em que se fotografa. Esquema desenhado para este guia.")
 
 Os riscos veem-se melhor com luz rasante. Rode a peça de modo que a luz da janela passe de raspão pelo tampo, e cada risco e cada marca fazem a sua pequena sombra. Aponte o defeito com a ponta de um lápis, para o comprador o encontrar na peça.
 
@@ -76,7 +78,7 @@ Mantenha as fotografias numa ordem fixa e numere-as. A descrição pode então d
 
 Comece pelas palavras que os compradores escrevem: fabricante, estilo, material e objeto. «Cadeira Olaio em faia com assento de palhinha, anos 60» encontra mais compradores do que «Cadeira antiga muito bonita».
 
-<!-- IMAGE PENDING: versão pt-PT da figura «Encontrado / Perdido» (componente do site). Encontrado: «Cadeira» (objeto) «Olaio» (fabricante) «em faia» (material) «com assento de palhinha» (estilo) «anos 60» (época). Perdido: «Cadeira antiga muito bonita». Nota: «Sem fabricante, material, estilo nem época: nada que um comprador pesquise.» Pie: «Cada palavra do primeiro título é algo que um comprador escreve na pesquisa. O segundo não tem nada que coincida.» -->
+![O título «Cadeira Olaio em faia com assento de palhinha, anos 60» dividido em partes identificadas, objeto, fabricante, material, estilo e época, por cima do título «Cadeira antiga muito bonita», que não tem nenhuma](diagram:listing-title "Cada palavra do primeiro título é algo que um comprador escreve na pesquisa. O segundo não tem nada que coincida.")
 
 A descrição funciona melhor numa ordem fixa, igual para todas as peças:
 
@@ -103,7 +105,7 @@ Para uma transportadora, prepare a peça por esta ordem:
 5. Feche gavetas e portas com fita por cima das mantas.
 6. Fotografe a peça antes de a embrulhar e outra vez mesmo antes de sair, para o caso de uma reclamação por danos.
 
-<!-- IMAGE PENDING: confirmar se /blog/illustrations/sell-vintage-furniture-online/courier-prep.webp está na lista de imagens permitidas para pt. Alt pt: «Ilustração de uma cómoda de pinho vintage a ser preparada para a transportadora: coberta com uma manta de mudanças, pernas retiradas e embrulhadas, e um saco de parafusos na gaveta de cima». Pie: «Uma ilustração, não uma fotografia nem um resultado do easyrender: mantas postas, pernas retiradas, parafusos num saco identificado dentro de uma gaveta.» -->
+![Ilustração de uma cómoda de pinho vintage a ser preparada para a transportadora: coberta com uma manta de mudanças, pernas retiradas e embrulhadas, e um saco de parafusos na gaveta de cima](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "Uma ilustração, não uma fotografia nem um resultado do Easy Render: mantas postas, pernas retiradas, parafusos num saco identificado dentro de uma gaveta.")
 
 ## Como vender móveis antigos: o que muda?
 
@@ -130,7 +132,9 @@ Os marketplaces têm regras próprias para ficheiros 3D, por isso, na prática, 
 
 Contratar um modelador ou partir de uma fotografia compara-se em [contratar um modelador 3D ou usar IA](/pt/comparacoes/modelador-3d-ou-ia).
 
-Os teus modelos são privados por predefinição. Se publicares um modelo concluído na galeria Easy Render, podes partilhar a ligação para a respetiva página. Envia-a ao comprador junto com as fotografias de pormenor e mantém no anúncio as medidas que tiraste.
+Os modelos são privados por predefinição. Se publicar um modelo concluído na galeria Easy Render, pode partilhar a ligação para a respetiva página. Envie-a ao comprador junto com as fotografias de pormenor e mantenha no anúncio as medidas que tirou.
+
+A pré-visualização dos ângulos é gratuita com uma conta gratuita, por isso vê se a forma se aguenta antes de gastar alguma coisa. Um modelo concluído custa {{renderCredits}} créditos, como indicam os [preços do Easy Render](/pt/precos). Guarde-o para as peças em que os compradores pedem sempre mais ângulos.
 
 ## Como sabe se um anúncio está a resultar?
 

@@ -45,6 +45,65 @@ export const methodDecisionTree = defineDiagram(
         photogrammetry: { title: 'Photogrammetrie', note: '20 bis über 100 Fotos' },
       },
     },
+    es: {
+      questions: [
+        '¿El objeto ya existe?',
+        '¿Lo tienes delante?',
+        '¿Grande y sencillo, o con detalle?',
+      ],
+      no: 'No',
+      yes: 'Sí',
+      onlyPhoto: 'No, solo una foto',
+      large: 'Grande, sencillo',
+      detailed: 'Superficie con detalle',
+      methods: {
+        software: { title: 'Modélalo en un programa', note: 'O encárgaselo a un artista 3D' },
+        ai: {
+          title: 'IA a partir de una foto',
+          note: 'Revisa la trasera. Un artista, si debe ser exacto',
+        },
+        lidar: { title: 'LiDAR del móvil', note: 'Un sofá, un armario' },
+        photogrammetry: { title: 'Fotogrametría', note: 'De 20 a más de 100 fotos' },
+      },
+    },
+    it: {
+      questions: [
+        'L’oggetto esiste già?',
+        'Ce l’hai davanti?',
+        'Grande e semplice, o dettagliato?',
+      ],
+      no: 'No',
+      yes: 'Sì',
+      onlyPhoto: 'No, solo una foto',
+      large: 'Grande, semplice',
+      detailed: 'Superficie dettagliata',
+      methods: {
+        software: { title: 'Modellalo in un programma', note: 'Oppure affidalo a un artista 3D' },
+        ai: {
+          title: 'IA da una foto',
+          note: 'Controlla il retro. Un artista, se deve essere esatto',
+        },
+        lidar: { title: 'LiDAR sullo smartphone', note: 'Un divano, un mobile' },
+        photogrammetry: { title: 'Fotogrammetria', note: 'Da 20 a oltre 100 foto' },
+      },
+    },
+    pt: {
+      questions: ['O objeto já existe?', 'Está à sua frente?', 'Grande e simples, ou com detalhe?'],
+      no: 'Não',
+      yes: 'Sim',
+      onlyPhoto: 'Não, só uma fotografia',
+      large: 'Grande, simples',
+      detailed: 'Superfície com detalhe',
+      methods: {
+        software: { title: 'Modelar num programa', note: 'Ou encomendar a um artista 3D' },
+        ai: {
+          title: 'IA a partir de uma fotografia',
+          note: 'Verifique a traseira. Um artista, se tiver de ser exato',
+        },
+        lidar: { title: 'LiDAR no telemóvel', note: 'Um sofá, um armário' },
+        photogrammetry: { title: 'Fotogrametria', note: 'De 20 a mais de 100 fotografias' },
+      },
+    },
   },
   function MethodDecisionTree({ t }) {
     // A ladder: each question has one answer that ends at a method (left) and one that leads on
@@ -99,6 +158,18 @@ export const photogrammetryRings = defineDiagram(
     de: {
       rings: ['Oben', 'Mitte', 'Unten'],
       overlap: ['Nächstes Foto: etwa 70 %', 'der Ansicht überlappen sich'],
+    },
+    es: {
+      rings: ['Alto', 'Medio', 'Bajo'],
+      overlap: ['Foto siguiente: comparte', 'cerca del 70 % del encuadre'],
+    },
+    it: {
+      rings: ['Alto', 'Medio', 'Basso'],
+      overlap: ['Foto successiva: condivide', 'circa il 70% dell’inquadratura'],
+    },
+    pt: {
+      rings: ['Alto', 'Médio', 'Baixo'],
+      overlap: ['Fotografia seguinte: partilha', 'cerca de 70% do enquadramento'],
     },
   },
   function PhotogrammetryRings({ t }) {
@@ -180,6 +251,27 @@ export const blockoutSideTable = defineDiagram(
         ['Blockout', 'Kästen, Zylinder'],
         ['Kanten', 'abrunden'],
         ['Materialien,', 'GLB exportieren'],
+      ],
+    },
+    es: {
+      stages: [
+        ['Encaje', 'cajas, cilindros'],
+        ['Biselar', 'los cantos'],
+        ['Materiales,', 'exportar GLB'],
+      ],
+    },
+    it: {
+      stages: [
+        ['Volumi', 'cubi, cilindri'],
+        ['Smussa', 'gli spigoli'],
+        ['Materiali,', 'esporta GLB'],
+      ],
+    },
+    pt: {
+      stages: [
+        ['Volumes', 'caixas, cilindros'],
+        ['Chanfrar', 'as arestas'],
+        ['Materiais,', 'exportar GLB'],
       ],
     },
   },

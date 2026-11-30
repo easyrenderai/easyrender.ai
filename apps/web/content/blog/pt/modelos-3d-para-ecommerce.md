@@ -5,14 +5,18 @@ topic: stores
 title: "Modelos 3D para ecommerce: como as lojas os obtêm"
 description: "Modelos 3D para ecommerce: o que acrescentam à ficha, de que ficheiros a loja precisa (GLB e USDZ), quatro formas de os obter e os limites a conhecer."
 date: 2026-11-13
-updated: 2026-11-15
+updated: 2026-11-30
 keyword: modelos 3d para ecommerce
 author: Jorge Rodríguez
 authorType: person
-cta: Experimenta com uma poltrona ou um aparador. Revê as vistas geradas antes de decidires se o modelo 3D compensa para a tua loja.
+cta: Experimente com uma peça com profundidade, uma poltrona ou um aparador, e reveja todos os ângulos antes de decidir se o 3D compensa na sua loja.
 ---
 
 Um modelo 3D para ecommerce é um ficheiro, em geral GLB ou USDZ, que o cliente roda no ecrã e, no telemóvel, coloca na sala com realidade aumentada. As lojas obtêm-no de quatro formas: com um artista 3D, com os ficheiros CAD do fabricante, com uma digitalização do produto ou com IA a partir de uma só fotografia.
+
+![Ilustração de um mocassim de pele castanha ao lado da sua caixa, com a biqueira em pele verdadeira e o calcanhar em argila cinzenta mate com uma malha branca, sobre fundo escuro](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Ilustração, não um resultado do Easy Render: um mocassim desenhado metade em pele e metade como modelo de argila com a sua malha, ao lado da caixa.")
+
+> **Valide um produto antes de alargar o catálogo.** Verifique o modelo na sua loja, no telemóvel e no computador. Faça as contas por modelo aceite, incluindo tentativas rejeitadas e correções.
 
 ## O que acrescenta um modelo 3D a uma ficha de produto?
 
@@ -29,7 +33,7 @@ A realidade aumentada mostra o aspeto de uma peça numa divisão. Um modelo gera
 
 Decida o que quer que o 3D mude antes de pagar um modelo. Pode avaliar as perguntas antes da compra sobre as costas e a profundidade, a interação com o visualizador e as adições ao carrinho nas fichas com modelo.
 
-Não publicamos resultados de conversão nem de devoluções associados ao 3D, porque não dispomos de medições que os sustentem. Trate qualquer número que leia como uma afirmação a testar no seu próprio catálogo, com um método como este.
+Não publicamos resultados de conversão nem de devoluções associados ao 3D. Trate qualquer número que leia como uma afirmação a testar no seu próprio catálogo, com um método como este.
 
 Escolha cinco a dez produtos que vão ter modelo e um grupo equivalente de produtos parecidos que não vão ter. Mantenha preços, fotografias e textos iguais nos dois grupos durante quatro a seis semanas. Depois compare as adições ao carrinho por visualização de produto entre os dois grupos e analise a interação com o visualizador.
 
@@ -39,11 +43,11 @@ No seu próprio sítio, o [model-viewer](https://github.com/google/model-viewer/
 
 GLB para a web e para Android, USDZ para realidade aumentada nos aparelhos Apple. Quase todas as plataformas com suporte para 3D aceitam um dos dois, ou ambos.
 
-<!-- IMAGE PENDING: versão pt-PT do esquema «Um modelo de produto» (componente do site). GLB: ficha de produto em qualquer browser, num visualizador como o model-viewer; RA no Android, Scene Viewer da Google. USDZ: RA no iPhone e no iPad, AR Quick Look da Apple. A Shopify aceita os dois ficheiros como multimédia do produto. Pie: «Um modelo, dois ficheiros, três sítios onde o cliente o encontra. Num sítio feito por si, o model-viewer serve os dois.» -->
+![Um modelo de produto dividido em dois ficheiros: o GLB abre-se numa página de produto em qualquer navegador e em RA no Android através do Scene Viewer; o USDZ abre-se no AR Quick Look no iPhone e no iPad](diagram:store-files "Um modelo, dois ficheiros, três sítios onde o cliente o encontra. Num sítio feito por si, o model-viewer serve os dois.")
 
 ### Modelos 3D na Shopify
 
-A [Shopify aceita modelos 3D como multimédia do produto](https://help.shopify.com/en/manual/products/product-media/product-media-types), em GLB ou USDZ, até 500 MB, no mesmo sítio onde se acrescentam as fotografias. Um ficheiro com mais de 15 MB tem a geometria e as texturas otimizadas no carregamento. A Shopify converte cada modelo para que existam sempre uma versão GLB e uma USDZ.
+A [Shopify aceita modelos 3D como multimédia do produto](https://help.shopify.com/en/manual/products/product-media/product-media-types), em GLB ou USDZ, até 500 MB, no mesmo sítio onde se acrescentam as fotografias. Um ficheiro com mais de 15 MB tem a geometria e as texturas otimizadas no carregamento. A Shopify converte cada modelo para que existam sempre uma versão GLB e uma USDZ. Cada passo, do carregamento à RA no tema, está em [como adicionar modelos 3D a produtos na Shopify](/pt/guias/modelos-3d-shopify).
 
 ### WooCommerce e sítios à medida
 
@@ -120,7 +124,7 @@ Esta é a ordem que seguiríamos num primeiro lote:
 
 Considere uma loja com três fotografias de fornecedor de um aparador em nogueira: frente, três quartos e um pormenor dos puxadores em latão. A fotografia a três quartos é a que deve usar no image-to-3D, porque mostra a profundidade e um painel lateral.
 
-<!-- IMAGE PENDING: versão pt-PT do desenho do exemplo (componente do site). Pie: «Das três fotografias do fornecedor, só a de três quartos mostra o painel lateral, por isso a ferramenta tem menos profundidade para adivinhar. Desenho para este exemplo, não um anúncio real.» -->
+![Três fotografias de fornecedor de um aparador desenhadas como molduras: uma vista de frente sem profundidade, uma a três quartos que mostra a frente e um painel lateral, assinalada como a que deve usar, e um pormenor de um puxador](diagram:sideboard-photo-pick "Das três fotografias do fornecedor, só a de três quartos mostra o painel lateral, por isso a ferramenta tem menos profundidade para deduzir. Desenho para este exemplo, não um anúncio real.")
 
 Verifique se as portas, as pernas e o veio da madeira foram bem reproduzidos. Confira os puxadores em latão com a fotografia de pormenor, porque as ferragens pequenas são o primeiro sítio onde qualquer método perde pormenor, e olhe de perto para as costas, que a ferramenta nunca viu.
 
@@ -164,7 +168,7 @@ O suficiente para um telemóvel com dados móveis. O Scene Viewer da Google reco
 
 ### Quanto custa um modelo 3D para ecommerce?
 
-Depende do caminho. Os artistas orçamentam por modelo, segundo a complexidade, as aplicações de digitalização costumam cobrar uma subscrição e as ferramentas de IA cobram por modelo ou por mês. No Easy Render a pré-visualização é grátis e um modelo pronto custa {{renderCredits}} créditos ({{renderPrice}}); os créditos compram-se conforme as necessidades ou vêm no Pro, {{proCredits}} por mês por {{proPrice}}.
+Depende do caminho. Os artistas orçamentam por modelo, segundo a complexidade, as aplicações de digitalização costumam cobrar uma subscrição e as ferramentas de IA cobram por modelo ou por mês. No Easy Render a pré-visualização é grátis e um modelo pronto custa {{renderCredits}} créditos ({{renderPrice}}); os créditos compram-se conforme as necessidades ou vêm no Pro, {{proCredits}} por mês por {{proPrice}}, como indica a [página de preços do Easy Render](/pt/precos).
 
 ### O cliente pode ver um produto 3D em RA?
 

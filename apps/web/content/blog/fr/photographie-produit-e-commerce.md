@@ -2,10 +2,10 @@
 
 group: product-photography-for-ecommerce
 topic: photography
-title: "Photographie de produit pour l’e-commerce : s’équiper à petit budget"
+title: "Photographie produit e-commerce : le set à petit budget"
 description: "Photographie produit pour l’e-commerce à petit budget : lumière douce, fond uni, liste de vues fixe, et ce que demandent Amazon et Shopify."
 date: 2026-11-12
-updated: 2026-11-12
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: photographie produit
@@ -53,7 +53,6 @@ Place la fenêtre à environ 45 degrés de la face du produit et le carton plum
 
 ![Plan vu de dessus d’un dispositif à une fenêtre : la fenêtre à environ 45 degrés de la face du produit, un carton plume blanc du côté opposé qui renvoie la lumière dans l’ombre, le téléphone sur trépied devant, et le plafonnier éteint](diagram:window-light-setup "Le dispositif vu de dessus, dessiné pour ce guide. Le carton éclaircit le côté de l’ombre et, plafonniers éteints, chaque surface reçoit la même lumière du jour.")
 
-<!-- IMAGE PENDING: a real photo of this setup in the easyrender team’s space (window at 45 degrees, white foam board opposite, phone on a tripod). Do not use a stock photo. -->
 
 Pour régler l’ombre, déplace le carton, pas le produit. Plus il est proche, plus le côté ombragé s’éclaircit et plus le meuble paraît plat. Plus il est loin, plus l’ombre se creuse et mieux la forme se lit.
 
@@ -129,7 +128,7 @@ Pour tester une nouvelle séance, ne change que les photos. Laisse le prix, le t
 
 ## Ces mêmes photos peuvent-elles devenir un modèle 3D ?
 
-Oui, si elles suivent les mêmes règles. Une image principale nette, de trois-quarts, sur fond uni, est proche de ce dont ont besoin les outils d’image vers 3D. Les étapes sont dans [comment créer un modèle 3D à partir d’une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos), et toutes les autres voies dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
+Oui, si elles suivent les mêmes règles. Une image principale nette, de trois-quarts, sur fond uni, est proche de ce dont ont besoin les outils d’image vers 3D. Les façons d’obtenir un modèle à partir de tes photos sont comparées dans [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce), et le fichier que tu reçois est expliqué dans [fichier GLB](/fr/guides/fichier-glb).
 
 L’export en 2 048 pixels ci-dessus suffit largement. Easy Render refuse les photos de moins de 400 pixels sur le petit côté et avertit en dessous de 800 : le risque, c’est la vignette d’un fournisseur, pas ton propre appareil.
 
@@ -137,9 +136,9 @@ Une photo 360 est autre chose : une série de photos prises sur un plateau tour
 
 Easy Render construit un modèle à partir d’une de ces photos et montre d’abord un aperçu gratuit de tous les angles. Il travaille sur des pièces isolées, comme un lampadaire ou un fauteuil : donne-lui le meuble seul, pas une pièce mise en scène. [Envoyer une photo](/fr#try)
 
-## Quelles sont les erreurs fréquentes ?
+Le coût d’un modèle terminé, en crédits, figure sur la page [tarifs d’Easy Render](/fr/tarifs).
 
-<!-- IMAGE PENDING: a real pair shot by the team of the same piece, once under mixed light (window plus warm ceiling bulbs) and once in window light only, to show the colour cast. Do not use a stock photo. -->
+## Quelles sont les erreurs fréquentes ?
 
 La plupart viennent du téléphone qui décide seul, ou de deux sources de lumière dans la même pièce. Voici les points à vérifier sur chaque série, du symptôme à la solution.
 

@@ -5,7 +5,7 @@ topic: photography
 title: "Product photography for ecommerce: a small shop setup"
 description: "Product photography for ecommerce on a small budget: one soft light, a plain background, a fixed shot list, and what Amazon and Shopify ask for."
 date: 2026-11-12
-updated: 2026-11-11
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: product photography for ecommerce
@@ -55,7 +55,6 @@ Put the window at about 45 degrees to the front of the product and the white boa
 
 ![Plan from above of a one-window setup: the window at about 45 degrees to the front of the product, a white foam board on the far side bouncing light back into the shadow, the phone on a tripod in front, and the ceiling light switched off](diagram:window-light-setup "The setup from above, drawn for this guide. The board fills the shadow side, and with the ceiling lights off every surface gets the same daylight.")
 
-<!-- IMAGE PENDING: a real photo of this setup in the easyrender team's space (window at 45 degrees, white foam board opposite, phone on a tripod). Do not use a stock photo. -->
 
 Move the board, not the product, to control the shadow. Closer to the product, the shadow side opens up and the piece looks flatter. Further away, the shadow deepens and the shape reads more.
 
@@ -139,9 +138,9 @@ A 360 spin is a different thing: a set of photos taken on a turntable, which the
 
 Easy Render builds a model from one of those photos and shows a free preview of every angle first. It works on single pieces like a floor lamp or an armchair, so give it the piece alone rather than a styled room. [Upload a photo](/#try)
 
-## What are the common mistakes?
+When the model is finished, the [3D models for ecommerce](/ecommerce) page shows how to add it to Shopify, WooCommerce or PrestaShop.
 
-<!-- IMAGE PENDING: a real pair shot by the team of the same piece, once under mixed light (window plus warm ceiling bulbs) and once in window light only, to show the colour cast. Do not use a stock photo. -->
+## What are the common mistakes?
 
 Most of them come from the phone deciding something on its own, or from two light sources in one room. This is the list we check a series against, from symptom to fix.
 
