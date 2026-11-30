@@ -3180,6 +3180,26 @@
       "action": "Review my project",
       "lang": "en",
       "footerReason": "An update about your easyrender account or project. Need help? Reply to this email."
+    },
+    "preview_followup": {
+      "subject": "What stopped you from building your 3D model?",
+      "title": "Your views are still saved",
+      "preheader": "A quick question: what was missing before you built the model?",
+      "body": "Hi, I'm Jorge from easyrender.\n\n{seen} I'd like to know why, straight up:\n\n· Did the views not look enough like your product?\n· The price?\n· Weren't you sure what to do with the model afterwards?\n\nReply to this email with one line. I read every reply myself.\n\n{category}\n\nYour views are still in your account, so you can build the model whenever you like.\n\nJorge",
+      "seen": "I saw you uploaded a photo and got as far as your product's angle views, but didn't build the 3D model.",
+      "seenPiece": "I saw you uploaded a photo {piece} and got as far as its angle views, but didn't build the 3D model.",
+      "action": "Back to my views",
+      "lang": "en",
+      "footerReason": "I'm writing once because you started this project. You won't get more emails like this one.",
+      "categories": {
+        "general": "What works best is a sharp photo with the whole piece in frame, good light and a plain background.",
+        "furniture": "For furniture, this is what sells: with the real dimensions, your customers see the piece in their own room, at true size, from their phone.",
+        "jewelry": "Jewellery and watches are the hardest, because polished metal reflects whatever surrounds it in the photo. Soft, diffuse light helps a lot.",
+        "apparel": "For clothing and shoes, a three-quarter photo of the whole piece usually works better than a straight-on one.",
+        "bags": "For bags, a three-quarter photo that shows the gusset and handles usually works better than a straight-on one.",
+        "electronics": "For electronics, if the views showed a button, port or logo your product doesn't have, tell me: that's exactly what we watch most closely.",
+        "glass": "Transparent things like glass and bottles are the hardest for any tool like this. If the views didn't convince you, tell me and I'll say honestly whether it's worth it."
+      }
     }
   },
   "LandingIntent": {

@@ -3071,6 +3071,26 @@
       "action": "Mein Projekt ansehen",
       "lang": "de",
       "footerReason": "Eine Nachricht zu deinem Easy Render-Konto oder Projekt. Wenn du Hilfe brauchst, antworte auf diese E-Mail."
+    },
+    "preview_followup": {
+      "subject": "Was hat dich beim 3D-Modell aufgehalten?",
+      "title": "Deine Ansichten sind noch gespeichert",
+      "preheader": "Eine kurze Frage: Was hat dir gefehlt, um das Modell zu erstellen?",
+      "body": "Hallo, ich bin Jorge von easyrender.\n\n{seen} Ich würde gern ehrlich wissen, warum:\n\n· Sahen die Ansichten deinem Produkt nicht ähnlich genug?\n· Der Preis?\n· Wusstest du nicht genau, was du danach mit dem Modell machen sollst?\n\nAntworte einfach mit einer Zeile auf diese E-Mail. Ich lese jede Antwort selbst.\n\n{category}\n\nDeine Ansichten sind weiterhin in deinem Konto: Du kannst das Modell jederzeit erstellen.\n\nJorge",
+      "seen": "Ich habe gesehen, dass du ein Foto hochgeladen und die Ansichten deines Produkts angeschaut, aber das 3D-Modell nicht erstellt hast.",
+      "seenPiece": "Ich habe gesehen, dass du ein Foto {piece} hochgeladen und die Ansichten angeschaut, aber das 3D-Modell nicht erstellt hast.",
+      "action": "Zurück zu meinen Ansichten",
+      "lang": "de",
+      "footerReason": "Ich schreibe dir nur einmal, weil du dieses Projekt begonnen hast. Weitere E-Mails dieser Art bekommst du nicht.",
+      "categories": {
+        "general": "Am besten funktioniert ein scharfes Foto mit dem ganzen Stück, gutem Licht und einfarbigem Hintergrund.",
+        "furniture": "Bei Möbeln verkauft genau das: Mit den echten Maßen sehen deine Kunden das Stück in Originalgröße in ihrem Wohnzimmer, direkt auf dem Handy.",
+        "jewelry": "Schmuck und Uhren sind am anspruchsvollsten, weil poliertes Metall alles spiegelt, was auf dem Foto drumherum ist. Weiches, diffuses Licht hilft sehr.",
+        "apparel": "Bei Kleidung und Schuhen bringt ein Foto im Dreiviertelprofil mit dem ganzen Stück meist ein besseres Ergebnis als eines von vorn.",
+        "bags": "Bei Taschen bringt ein Foto im Dreiviertelprofil, auf dem Seitenteil und Henkel zu sehen sind, meist ein besseres Ergebnis als eines von vorn.",
+        "electronics": "Wenn bei Elektronik in den Ansichten ein Knopf, Anschluss oder Logo auftauchte, das dein Produkt nicht hat, sag mir Bescheid: Genau darauf achten wir am meisten.",
+        "glass": "Transparentes wie Glas oder Flaschen ist für jedes Tool dieser Art am schwierigsten. Wenn dich die Ansichten nicht überzeugt haben, schreib mir, und ich sage dir ehrlich, ob es sich lohnt."
+      }
     }
   },
   "ActivationErrors": {

@@ -5,6 +5,7 @@ import { Webhook } from 'svix';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   handleServiceEmailWebhook,
+  queuePreviewFollowup,
   queueRenderServiceEmail,
   queueServiceEmail,
   runServiceEmails,
@@ -16,7 +17,9 @@ const provider = vi.hoisted(() => ({
   get: vi.fn(),
   getFileStream: vi.fn(),
   hasQueueFailure: false,
+  label: vi.fn(async () => null as { photoOf: string | null; category: string } | null),
 }));
+vi.mock('./mailing/piece-label', () => ({ labelPiece: provider.label }));
 vi.mock('./service-email', async (original) => {
   const real = await original<typeof import('./service-email')>();
   return {
@@ -57,9 +60,16 @@ const copy = {
   body: 'You requested this account action.',
   action: 'Continue',
 };
+const followup = {
+  ...copy,
+  body: '{seen} What stopped you?\n\n{category}\n\nYour views are saved.',
+  seen: 'You saw your views.',
+  seenPiece: 'You saw the views of a photo {piece}.',
+  categories: { general: 'General photo advice.', furniture: 'Furniture at true size.' },
+};
 const texts: ServiceEmailTexts = {
-  en: { render_ready: copy, render_failed: copy },
-  es: { render_ready: copy, render_failed: copy },
+  en: { render_ready: copy, render_failed: copy, preview_followup: followup },
+  es: { render_ready: copy, render_failed: copy, preview_followup: followup },
 };
 const ids: string[] = [];
 const receipts: string[] = [];
@@ -131,6 +141,7 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
   afterEach(async () => {
     provider.hasQueueFailure = false;
     provider.getFileStream.mockReset();
+    provider.label.mockReset().mockResolvedValue(null);
     vi.restoreAllMocks();
     await db().emailProviderEvent.deleteMany({ where: { id: { in: receipts.splice(0) } } });
     await db().serviceEmailSuppression.deleteMany({
@@ -320,6 +331,7 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
     );
     provider.hasQueueFailure = false;
     provider.getFileStream.mockReset();
+    provider.label.mockReset().mockResolvedValue(null);
     await advance(render.id);
     expect((await db().render.findUniqueOrThrow({ where: { id: render.id } })).status).toBe(
       'ready',
@@ -425,6 +437,7 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
         fr: {
           render_ready: { ...copy, lang: 'fr', subject: 'Votre modèle est prêt' },
           render_failed: copy,
+          preview_followup: followup,
         },
       },
       fake,
@@ -527,6 +540,7 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
           previewAlt: 'Vista previa de tu modelo 3D',
         },
         render_failed: copy,
+        preview_followup: followup,
       },
     };
     vi.mocked(fake).mockImplementationOnce(async () => new Response(null, { status: 503 }));
@@ -585,6 +599,7 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
         en: {
           render_ready: { ...copy, previewAlt: 'Preview of your 3D model' },
           render_failed: copy,
+          preview_followup: followup,
         },
       },
       fake,
@@ -603,6 +618,7 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
       en: {
         render_ready: { ...copy, previewAlt: 'Preview of your 3D model' },
         render_failed: copy,
+        preview_followup: followup,
       },
     };
     for (const mode of ['ownership', 'status', 'verification']) {
@@ -768,6 +784,128 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
         where: { email: { equals: u.email, mode: 'insensitive' } },
       }),
     ).toBe(3);
+    expect(fake).not.toHaveBeenCalled();
+  });
+
+  const preview = (userId: string | null, name = 'Oak chair') =>
+    db().render.create({
+      data: {
+        userId,
+        name,
+        status: 'preview_ready',
+        sourceKey: 'private/source',
+        sheetKey: 'private/sheet.png',
+        previewCompletedAt: now,
+      },
+    });
+  const sentText = (call = 0) =>
+    JSON.parse(String(vi.mocked(fake).mock.calls[call][1]?.body)).text as string;
+
+  it('sends one follow-up per account a day after its first angle views, with the line for its product', async () => {
+    const u = await users();
+    const first = await preview(u.id);
+    await queuePreviewFollowup(first.id);
+    await queuePreviewFollowup((await preview(u.id, 'Second photo')).id);
+    expect(await db().serviceEmailDelivery.count({ where: { userId: u.id } })).toBe(1);
+
+    await runServiceEmails(texts, fake);
+    expect(fake).not.toHaveBeenCalled();
+
+    vi.setSystemTime(new Date(+now + 24 * 3600000 + 1000));
+    await runServiceEmails(texts, fake);
+    expect(fake).toHaveBeenCalledTimes(1);
+    const text = sentText();
+    expect(text).toContain(
+      'You saw your views. What stopped you?\n\nFurniture at true size.\n\nYour views are saved.',
+    );
+    expect(text).not.toContain('{seen}');
+    expect(text).not.toContain('{category}');
+    expect(text).toContain(`next=${encodeURIComponent(`/r/${first.id}`)}`);
+  });
+
+  it('uses the general line for an unknown product and plans nothing for a visitor without an account', async () => {
+    const anonymous = await preview(null);
+    await queuePreviewFollowup(anonymous.id);
+    expect(await db().serviceEmailDelivery.count({ where: { renderId: anonymous.id } })).toBe(0);
+    await db().render.delete({ where: { id: anonymous.id } });
+
+    const u = await users();
+    await queuePreviewFollowup((await preview(u.id, 'IMG_2034.jpg')).id);
+    vi.setSystemTime(new Date(+now + 25 * 3600000));
+    await runServiceEmails(texts, fake);
+    expect(sentText()).toContain('You saw your views. What stopped you?\n\nGeneral photo advice.');
+  });
+
+  it('names the piece from its photo and takes the category from it over the file name', async () => {
+    provider.label.mockResolvedValue({ photoOf: 'of your oak chair', category: 'furniture' });
+    const u = await users();
+    const r = await preview(u.id, 'IMG_2034.jpg');
+    await queuePreviewFollowup(r.id);
+    vi.setSystemTime(new Date(+now + 25 * 3600000));
+    await runServiceEmails(texts, fake);
+    expect(provider.label).toHaveBeenCalledWith('private/source', 'en');
+    expect(sentText()).toContain(
+      'You saw the views of a photo of your oak chair. What stopped you?\n\nFurniture at true size.',
+    );
+  });
+
+  it('does not read the photo for a follow-up that will be cancelled', async () => {
+    provider.label.mockResolvedValue({ photoOf: 'of your oak chair', category: 'furniture' });
+    const u = await users();
+    await queuePreviewFollowup((await preview(u.id)).id);
+    await db().render.create({
+      data: { userId: u.id, status: 'ready', sourceKey: 'x', glbKey: 'y', completedAt: now },
+    });
+    vi.setSystemTime(new Date(+now + 25 * 3600000));
+    await runServiceEmails(texts, fake);
+    expect(provider.label).not.toHaveBeenCalled();
+    expect(fake).not.toHaveBeenCalled();
+  });
+
+  it('cancels the follow-up once the account builds a model, pays or leaves the educational emails', async () => {
+    for (const mode of ['built', 'paid', 'unsubscribed']) {
+      const u = await users();
+      await queuePreviewFollowup((await preview(u.id)).id);
+      if (mode === 'built')
+        await db().render.create({
+          data: { userId: u.id, status: 'ready', sourceKey: 'x', glbKey: 'y', completedAt: now },
+        });
+      if (mode === 'paid')
+        await db().purchase.create({
+          data: {
+            userId: u.id,
+            stripeSessionId: `cs_${randomUUID()}`,
+            packId: 'payg',
+            credits: 500,
+            amountCents: 500,
+            status: 'paid',
+            paidAt: now,
+          },
+        });
+      if (mode === 'unsubscribed')
+        await db().emailSubscription.create({
+          data: {
+            userId: u.id,
+            email: u.email,
+            locale: 'en',
+            timezone: 'Europe/Madrid',
+            route: 'general',
+            consentVersion: 'test',
+            requestedAt: now,
+            confirmExpiresAt: now,
+            status: 'unsubscribed',
+            consentNonce: randomUUID(),
+            unsubscribeNonce: randomUUID(),
+            expiresAt: now,
+          },
+        });
+      vi.setSystemTime(new Date(+now + 25 * 3600000));
+      await runServiceEmails(texts, fake);
+      expect(
+        (await db().serviceEmailDelivery.findFirstOrThrow({ where: { userId: u.id } })).status,
+      ).toBe('cancelled');
+      vi.setSystemTime(now);
+    }
     expect(fake).not.toHaveBeenCalled();
   });
 });
