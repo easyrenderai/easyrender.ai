@@ -1,6 +1,7 @@
 ---
 
 group: "woocommerce-3d-models"
+topic: stores
 title: "How to add a 3D product viewer to WooCommerce"
 description: "Add a 3D viewer to WooCommerce using an existing GLB, or create a model from a product photo. Test both setups on one product before rolling them out."
 date: 2026-11-29
@@ -23,7 +24,7 @@ Add a 3D viewer to one WooCommerce product on a staging store. If you have a GLB
 | ------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------ |
 | An existing GLB and an admin-managed viewer | A WooCommerce viewer extension    | Upload support and where the viewer appears                              |
 | An existing GLB and a template you maintain | A web viewer such as model-viewer | Public asset URLs, mobile layout and loading                             |
-| A photo and a catalog that needs models     | The EasyRender connector          | The quoted products and credits, followed by the external 3D and AR link |
+| A photo and a catalog that needs models     | The Easy Render connector         | The quoted products and credits, followed by the external 3D and AR link |
 
 [Arty’s WooCommerce documentation](https://woocommerce.com/document/arty-3dmodelviewer/) gives one example of an extension that accepts GLB and allows the viewer position and height to be configured. It requires an Arty account and subscription. Check the exact extension you plan to install, especially if the product has multiple variants.
 
@@ -43,10 +44,10 @@ For the model itself, see our guide to [making a 3D model](/learn/how-to-make-a-
 
 ## If you need to create models from photos
 
-The [EasyRender WooCommerce connector](/ecommerce?platform=woocommerce) uses the store’s product photos to generate models. A completed product gets a button and a QR code that open its separate 3D and AR page. Choose the template or extension route above if you need rotation directly inside the WooCommerce gallery.
+The [Easy Render WooCommerce connector](/ecommerce?platform=woocommerce) uses the store’s product photos to generate models. A completed product gets a button and a QR code that open its separate 3D and AR page. Choose the template or extension route above if you need rotation directly inside the WooCommerce gallery.
 
-1. On a staging store, follow the [WordPress ZIP installation steps](https://wordpress.org/documentation/article/manage-plugins/) after preparing the ZIP from the source linked on the EasyRender connector page.
-2. Open **WooCommerce → 3D & AR** and enter an EasyRender API key. Put only the intended published test products with HTTPS images on that staging catalog. The connector works on eligible products in a batch.
+1. On a staging store, follow the [WordPress ZIP installation steps](https://wordpress.org/documentation/article/manage-plugins/) after preparing the ZIP from the source linked on the Easy Render connector page.
+2. Open **WooCommerce → 3D & AR** and enter an Easy Render API key. Put only the intended published test products with HTTPS images on that staging catalog. The connector works on eligible products in a batch.
 3. Review the product count and credit quote before confirming any generation. When the list reports that a product is ready, open its storefront page and check the button and QR destination.
 
 ![WooCommerce Storefront test product with the original photo, cart controls, AR button and QR code](/blog/figures/woocommerce-3d-models/storefront-test.webp "Cropped browser capture of our WooCommerce test store. The catalog API returned simulated results, and the QR points to the test environment.")

@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model-from-photos
+topic: making
 title: How to turn a photo into a 3D model
 description: How to turn a photo into a 3D model: which photo to use, how to check the sides the camera never saw, the files you get and the limits.
 date: 2026-11-11
@@ -13,7 +14,7 @@ cta: Pick one sharp catalogue photo, a chair or a sideboard shot from three-quar
 
 To turn a photo into a 3D model, take one sharp, evenly lit photo of a single object and give it to an image-to-3D tool, which predicts the sides the camera did not see. Photogrammetry is the other route: it needs at least 20 overlapping photos taken all the way round. Either way, the photo decides most of the result.
 
-![Illustration of a galvanised metal watering can, one half in its real metal and the other half in matte grey clay covered by a white wireframe mesh, on a dark background](/blog/illustrations/how-to-make-a-3d-model-from-photos/hero.webp "Illustration, not an easyrender result: a watering can drawn half as galvanised metal, half as a clay-and-wireframe mesh.")
+![Illustration of a galvanised metal watering can, one half in its real metal and the other half in matte grey clay covered by a white wireframe mesh, on a dark background](/blog/illustrations/how-to-make-a-3d-model-from-photos/hero.webp "Illustration, not an Easy Render result: a watering can drawn half as galvanised metal, half as a clay-and-wireframe mesh.")
 
 > **One photo or many?** Use an existing product photo for a visual model. Capture overlapping photographs when you need to record the real surface. In both cases, inspect the back, base and thin parts.
 
@@ -40,13 +41,13 @@ The trade-offs between many photos and one photo are in [photogrammetry software
 
 Tools work in one of two ways. Some go straight from the photo to a model. Others first draw the object from several angles and then build the model from those views, which gives the build more to go on for the hidden sides.
 
-easyrender uses the second route. We chose it after an A/B run on real listings. That run used a larger image model for the sheet; the sheet is now drawn by a cheaper one that we have not yet tested the same way.
+Easy Render uses the second route. We chose it after an A/B run on real listings. That run used a larger image model for the sheet; the sheet is now drawn by a cheaper one that we have not yet tested the same way.
 
 The first stage is the angle sheet: one square image, split into a 3 by 3 grid.
 
 Eight cells circle the object in 45-degree steps, from the front round to front-left, and the ninth looks straight down. Every cell is on plain white, in soft light, with the whole object centred. The second stage reads your photo and those nine views and builds one textured mesh.
 
-![Five steps of image-to-3D in two stages: one photo, an angle sheet, your check of the back and sides, then the model build and the GLB and USDZ files, with a wrong preview sending you back to a new photo](diagram:image-to-3d-pipeline "The two-stage route the steps below follow. On easyrender the angle sheet is a free preview, and credits are only spent at step 4, if you decide to build.")
+![Five steps of image-to-3D in two stages: one photo, an angle sheet, your check of the back and sides, then the model build and the GLB and USDZ files, with a wrong preview sending you back to a new photo](diagram:image-to-3d-pipeline "The two-stage route the steps below follow. On Easy Render the angle sheet is a free preview, and credits are only spent at step 4, if you decide to build.")
 
 The prediction is good at overall shape and colour and weak at what one photo cannot show, like what sits behind an open weave. It also leans on symmetry. Our default instructions tell the model to infer a hidden side conservatively from the visible construction, and never to invent logos, text or decoration.
 
@@ -93,7 +94,7 @@ Read the sheet like a contact sheet. Count legs, doors and drawers in every cell
 
 The top-down cell catches what the others hide. A round lampshade that turns oval from above, or a table top that is wider at one end, shows up there first.
 
-![Nine views of the same bouclé armchair, front, sides, back and top, drawn from the single photo above](/showcase/armchair-angles.jpg "The free angle sheet easyrender drew from that one photo, unretouched. The back and the top view are predictions.")
+![Nine views of the same bouclé armchair, front, sides, back and top, drawn from the single photo above](/showcase/armchair-angles.jpg "The free angle sheet Easy Render drew from that one photo, unretouched. The back and the top view are predictions.")
 
 Some failures are caught before you see them. Our checks reject a sheet smaller than 768 pixels, one with the object missing from more than two cells, and one where more than three of the eight turnaround views are near copies of each other.
 
@@ -101,7 +102,7 @@ That last check came from testing. On small greyscale copies, two truly differen
 
 Counting is the check that needs a person. Count the doors, drawers and legs in every cell against the real piece before you build. If the preview is wrong, change the photo or add a note to it rather than trying again with the same input.
 
-easyrender takes a short note with each photo, for facts the photo hides: "four doors", "open back", "brass handles". The sheet above is real easyrender output from the photo in step 1, the preview is free, two a day without credits, and you only spend credits if you build the model.
+Easy Render takes a short note with each photo, for facts the photo hides: "four doors", "open back", "brass handles". The sheet above is real Easy Render output from the photo in step 1, the preview is free, two a day without credits, and you only spend credits if you build the model.
 
 The sheet above is a finished example. Free previews have a watermark. [Upload a photo](/#try)
 
@@ -113,11 +114,11 @@ Our build asks for a 2048-pixel texture and returns one mesh with one material, 
 
 The six models on our showcase run from 14,590 triangles for a clay vase to 69,910 for a bedside table with drawers. All six sit under the 100,000 triangles that [Google's Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) recommends as a maximum.
 
-![The bouclé lounge armchair as a textured 3D model, built from the photo in step 1 and shown in a 3D viewer](/showcase/armchair.glb "The model easyrender built from that photo and its angle sheet, upholstery and steel matched locally to the source photo and textures compressed for this page: 25,879 triangles, 608 KB. Drag to turn it and check the back, then look at the fabric under neutral light before you publish.")
+![The bouclé lounge armchair as a textured 3D model, built from the photo in step 1 and shown in a 3D viewer](/showcase/armchair.glb "The model Easy Render built from that photo and its angle sheet, upholstery and steel matched locally to the source photo and textures compressed for this page: 25,879 triangles, 608 KB. Drag to turn it and check the back, then look at the fabric under neutral light before you publish.")
 
 A GLB opens in Blender (File, Import, glTF 2.0) and in free browser viewers such as the [Babylon.js Sandbox](https://sandbox.babylonjs.com/). In Blender, turn on Statistics in the viewport overlays to read the triangle count. Open the file once before you use it anywhere, and spin it slowly.
 
-easyrender gives you both files for every finished model. The USDZ is converted from the GLB in your browser when you download it, so the two always match. AR is included, and AR viewers place a model at the size stored in its file, so keep the real dimensions in the listing.
+Easy Render gives you both files for every finished model. The USDZ is converted from the GLB in your browser when you download it, so the two always match. AR is included, and AR viewers place a model at the size stored in its file, so keep the real dimensions in the listing.
 
 What is inside each file is explained in [what a GLB file is](/learn/glb-file) and [what a USDZ file is](/learn/usdz-file).
 
@@ -164,7 +165,7 @@ One, for AI image-to-3D, which predicts the sides it cannot see. Photogrammetry 
 
 ### What resolution should the photo be?
 
-At least 800 pixels on the shortest side, and more if you have it. easyrender rejects photos under 400 pixels, warns below 800 and checks every upload for blur. Past that, sharpness matters more than size: zoom to 100% on an edge, and if the grain or weave is not visible there, the model will not show it.
+At least 800 pixels on the shortest side, and more if you have it. Easy Render rejects photos under 400 pixels, warns below 800 and checks every upload for blur. Past that, sharpness matters more than size: zoom to 100% on an edge, and if the grain or weave is not visible there, the model will not show it.
 
 ### Is image-to-3D the same as photogrammetry?
 
@@ -172,8 +173,8 @@ No, photogrammetry measures the object from many real photos, so every surface i
 
 ### Is it free to turn a photo into a 3D model?
 
-Trying usually is; the final file usually is not. Most tools offer a free tier or a free preview, then charge per model or by subscription. On easyrender the angle preview is free within your daily limit, and a finished model costs {{renderCredits}} credits, which is {{renderPrice}} at {{creditPrice}} per credit, as the pricing page lists.
+Trying usually is; the final file usually is not. Most tools offer a free tier or a free preview, then charge per model or by subscription. On Easy Render the angle preview is free within your daily limit, and a finished model costs {{renderCredits}} credits, which is {{renderPrice}} at {{creditPrice}} per credit, as the pricing page lists.
 
 ### Can you 3D print a model made from a photo?
 
-Treat it as a model for screens, not for printing. The photo did not show every side, and the model carries no measured size, so a print would not match the real piece. easyrender exports GLB and USDZ for the web and AR, not STL or print files. For a printed part, model it in CAD from real measurements.
+Treat it as a model for screens, not for printing. The photo did not show every side, and the model carries no measured size, so a print would not match the real piece. Easy Render exports GLB and USDZ for the web and AR, not STL or print files. For a printed part, model it in CAD from real measurements.

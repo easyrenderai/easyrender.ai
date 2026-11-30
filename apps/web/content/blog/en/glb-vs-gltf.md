@@ -1,6 +1,7 @@
 ---
 
 group: "glb-vs-gltf"
+topic: formats
 title: "GLB vs glTF: which package should you use?"
 description: "Compare the same model as GLB and separate glTF files, including packaging, external textures and deployment."
 date: 2026-11-25

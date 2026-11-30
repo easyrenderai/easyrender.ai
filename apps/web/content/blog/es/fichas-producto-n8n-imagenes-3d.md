@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Fichas de producto con n8n: imágenes, texto y 3D"
 description: "Prepara fichas de producto con n8n: datos verificados, imágenes, un modelo 3D revisado y un borrador en tu tienda, con aprobación antes de gastar."
 date: 2026-11-18
@@ -35,9 +36,9 @@ La [plantilla de n8n para crear fichas en Shopify](https://n8n.io/workflows/1169
 
 ## Así queda una ficha antes de pasar por n8n
 
-Usa un producto conocido para revisar la salida que quieres obtener. En este ejemplo, la foto y el GLB públicos del jarrón permiten comprobar el tipo de archivo que llegará a la ficha. Lo que sigue es una muestra de revisión de medios, con una hoja de ángulos y un modelo existentes de easyrender.
+Usa un producto conocido para revisar la salida que quieres obtener. En este ejemplo, la foto y el GLB públicos del jarrón permiten comprobar el tipo de archivo que llegará a la ficha. Lo que sigue es una muestra de revisión de medios, con una hoja de ángulos y un modelo existentes de Easy Render.
 
-![Foto original del jarrón, hoja de ángulos y captura del modelo 3D, de izquierda a derecha](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Activos de ejemplo de easyrender. La hoja contiene vistas generadas. La imagen de la derecha es una captura del modelo.")
+![Foto original del jarrón, hoja de ángulos y captura del modelo 3D, de izquierda a derecha](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Activos de ejemplo de Easy Render. La hoja contiene vistas generadas. La imagen de la derecha es una captura del modelo.")
 
 | Campo a revisar           | Muestra                                               |
 | ------------------------- | ----------------------------------------------------- |
@@ -123,7 +124,7 @@ No presentes las vistas generadas como nuevas fotografías de la lámpara físic
 
 ## ¿Cómo llegan los archivos a Shopify u otra tienda?
 
-Un endpoint privado del modelo no es una URL pública de contenido multimedia. Descarga el archivo desde n8n con autenticación y súbelo después mediante el flujo admitido por la plataforma. La credencial de easyrender debe quedarse en sus propias peticiones, nunca en el escaparate, el nombre del archivo o una petición a Shopify.
+Un endpoint privado del modelo no es una URL pública de contenido multimedia. Descarga el archivo desde n8n con autenticación y súbelo después mediante el flujo admitido por la plataforma. La credencial de Easy Render debe quedarse en sus propias peticiones, nunca en el escaparate, el nombre del archivo o una petición a Shopify.
 
 La [documentación multimedia de Shopify](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) separa subida, procesamiento y asociación al producto. Sigue esa secuencia para la versión de API de tu tienda. Guarda los identificadores devueltos y confirma que el procesamiento ha terminado antes de marcar la entrega como completada.
 
@@ -159,9 +160,9 @@ Puede coordinar el trabajo, pero una foto no verifica las especificaciones del p
 
 La previsualización gratuita y el conjunto de imágenes de pago son rutas distintas. Las vistas de producto consumen créditos y la construcción 3D posterior tiene su propio cargo pendiente. Consulta el presupuesto de la cuenta antes de cada operación e incluye los costes del modelo de lenguaje y del alojamiento de n8n.
 
-### ¿Necesito un nodo nativo de easyrender en n8n?
+### ¿Necesito un nodo nativo de Easy Render en n8n?
 
-Puedes empezar con los nodos HTTP Request incluidos en n8n y el contrato REST publicado por easyrender. Configura el método, los encabezados y la respuesta de cada petición. Después valora un nodo específico según las operaciones que necesites y su disponibilidad en tu entorno.
+Puedes empezar con los nodos HTTP Request incluidos en n8n y el contrato REST publicado por Easy Render. Configura el método, los encabezados y la respuesta de cada petición. Después valora un nodo específico según las operaciones que necesites y su disponibilidad en tu entorno.
 
 ### ¿El flujo publicará los productos automáticamente?
 

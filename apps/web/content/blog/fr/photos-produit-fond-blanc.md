@@ -1,6 +1,7 @@
 ---
 
 group: "white-background-product-photography"
+topic: photography
 title: "Photographier un produit sur fond blanc"
 description: "Éclairez un fond blanc sans faire disparaître le contour d’un produit clair, sa texture ou son ombre au sol."
 date: 2026-11-24

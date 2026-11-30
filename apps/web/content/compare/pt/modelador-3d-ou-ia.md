@@ -33,7 +33,7 @@ Os estúdios costumam reunir estes passos num serviço. A [Omi](https://help.omi
 Não há briefing nem orçamento. Dá à ferramenta uma fotografia e ela deduz os lados que a câmara não viu.
 
 1. Escolha uma fotografia nítida da peça inteira, de preferência a três quartos e sobre fundo liso. [Como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias) explica que fotografia resulta.
-2. Carregue-a. No easyrender recebe primeiro uma folha de ângulos grátis: nove vistas, oito à volta do objeto e uma de cima.
+2. Carregue-a. No Easy Render recebe primeiro uma folha de ângulos grátis: nove vistas, oito à volta do objeto e uma de cima.
 3. Confira as costas, as pernas e os puxadores nessa folha. Se algo estiver mal, experimente outra fotografia. Ainda não gastou nada.
 4. Se o resultado estiver correto, gere o modelo por {{renderCredits}} créditos ({{renderPrice}}) e descarregue o GLB e o USDZ.
 5. Acrescente o GLB à sua loja com as ferramentas da própria plataforma. A [Shopify aceita GLB e USDZ](https://help.shopify.com/en/manual/products/product-media/product-media-types) como multimédia do produto, até 500 MB.
@@ -44,11 +44,11 @@ Para um catálogo, pode carregar em lote a partir da sua biblioteca. Se uma gera
 
 Os preços dos freelancers definem-se peça a peça, por isso a resposta honesta é um intervalo, e os intervalos mudam. Estes são os valores publicados que conseguimos ler, de novembro de 2026 salvo indicação em contrário.
 
-| Caminho                                    | O que fornece                             | Como paga                                                      | Um preço publicado                                                                                                 | Revisões                                         |
-| ------------------------------------------ | ----------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| Freelancer num marketplace                 | Briefing, fotografias, desenhos se houver | À hora ou preço fixo por peça, mais uma comissão da plataforma | Perfis de 10 a 30 dólares por hora na página de modelação 3D do Freelancer.com; comissão de 3 % para quem contrata | O que combinar no contrato                       |
-| Estúdio ou serviço de modelação            | Fotografias ou o produto, referências     | Por modelo, com orçamento                                      | Modelos à medida da Modelry (CGTrader) desde 60 dólares cada                                                       | Definidas pelo estúdio; a Omi inclui duas rondas |
-| IA a partir de uma fotografia (easyrender) | Uma fotografia                            | Créditos, só pelos modelos com que fica                        | {{renderPrice}} por modelo; a pré-visualização é grátis                                                            | Experimente outra fotografia antes de pagar      |
+| Caminho                                     | O que fornece                             | Como paga                                                      | Um preço publicado                                                                                                 | Revisões                                         |
+| ------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Freelancer num marketplace                  | Briefing, fotografias, desenhos se houver | À hora ou preço fixo por peça, mais uma comissão da plataforma | Perfis de 10 a 30 dólares por hora na página de modelação 3D do Freelancer.com; comissão de 3 % para quem contrata | O que combinar no contrato                       |
+| Estúdio ou serviço de modelação             | Fotografias ou o produto, referências     | Por modelo, com orçamento                                      | Modelos à medida da Modelry (CGTrader) desde 60 dólares cada                                                       | Definidas pelo estúdio; a Omi inclui duas rondas |
+| IA a partir de uma fotografia (Easy Render) | Uma fotografia                            | Créditos, só pelos modelos com que fica                        | {{renderPrice}} por modelo; a pré-visualização é grátis                                                            | Experimente outra fotografia antes de pagar      |
 
 As tarifas do Freelancer.com são os primeiros perfis listados na sua [página de modeladores 3D](https://www.freelancer.com/hire/3d-modelling) a 11 de novembro de 2026, não uma tabela de preços.
 
@@ -58,7 +58,7 @@ Para perceber como a complexidade mexe num orçamento, a [Sketchfab publicou est
 
 Um sofá de design ficou entre 300 e 350 dólares e cerca de 16 horas. São preços de 2020: servem para comparar a complexidade dos trabalhos, não como orçamento atual.
 
-Seja qual for o caminho, conte o custo total por artigo: o orçamento, a comissão da plataforma e as suas horas no briefing e nas revisões. No easyrender, os créditos custam {{creditPrice}} cada, a partir de {{paygMinCredits}}, ou {{proCredits}} por mês no Pro por {{proPrice}}, e nunca expiram. A [página de preços](/pt/precos) mostra todas as opções.
+Seja qual for o caminho, conte o custo total por artigo: o orçamento, a comissão da plataforma e as suas horas no briefing e nas revisões. No Easy Render, os créditos custam {{creditPrice}} cada, a partir de {{paygMinCredits}}, ou {{proCredits}} por mês no Pro por {{proPrice}}, e nunca expiram. A [página de preços](/pt/precos) mostra todas as opções.
 
 ## Quanto tempo demora cada um?
 
@@ -87,7 +87,7 @@ Há trabalhos que precisam de uma pessoa, porque o modelo é construído segundo
 - **Animação.** Gavetas a abrir, um mecanismo dobrável, uma vista explodida para um anúncio.
 - **Recursos 3D prontos para jogos.** Modelos preparados para animação, com níveis de pormenor (LOD) e configuração própria para Unity ou Unreal.
 - **Produtos que ainda não existem.** Um protótipo que quer mostrar antes de haver a primeira unidade não tem fotografia de onde partir.
-- **Produtos por lançar, sob acordo de confidencialidade.** Os modelos do easyrender aparecem por predefinição na galeria pública, por isso um contrato com um modelador serve melhor um lançamento que ainda não pode mostrar.
+- **Produtos por lançar, sob acordo de confidencialidade.** Os modelos do Easy Render aparecem por predefinição na galeria pública, por isso um contrato com um modelador serve melhor um lançamento que ainda não pode mostrar.
 - **Uma única peça de destaque.** Se uma campanha inteira assenta numa cadeira, pagar materiais afinados à mão pode justificar o investimento.
 
 ## Quando é que a IA a partir de uma fotografia é a decisão certa?

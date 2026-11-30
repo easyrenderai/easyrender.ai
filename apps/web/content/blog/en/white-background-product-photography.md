@@ -1,6 +1,7 @@
 ---
 
 group: "white-background-product-photography"
+topic: photography
 title: "White background product photography"
 description: "Light a white backdrop and keep the product’s edges, texture and contact shadow readable."
 date: 2026-11-24

@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-ai-agent-3d-mcp"
+topic: automation
 title: "Build an n8n AI agent for 3D models with MCP"
 description: "Connect an n8n AI agent to 3D tools through MCP. Select tools, review previews and keep paid builds behind explicit approval and credit limits."
 date: 2026-12-02

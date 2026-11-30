@@ -1,6 +1,7 @@
 ---
 
 group: "furniture-model-from-photo"
+topic: making
 title: "Cómo crear un modelo 3D de un mueble desde una foto"
 description: "Prepara la foto, revisa las vistas generadas y comprueba el modelo 3D antes de añadirlo al catálogo."
 date: 2026-11-27
@@ -21,7 +22,7 @@ Usa una vista en tres cuartos con el mueble aislado. Deja espacio bajo las patas
 
 Ajusta la exposición para conservar tanto el tablero claro como los tiradores oscuros. Guarda otras fotos reales como referencia.
 
-![Foto de referencia y vista del modelo 3D de la mesa de centro](/blog/figures/furniture-model-from-photo/coffee-table-photo-model.jpg "A la izquierda, la foto. A la derecha, una captura del modelo 3D de EasyRender.")
+![Foto de referencia y vista del modelo 3D de la mesa de centro](/blog/figures/furniture-model-from-photo/coffee-table-photo-model.jpg "A la izquierda, la foto. A la derecha, una captura del modelo 3D de Easy Render.")
 
 ## ¿Cuándo das por bueno el modelo?
 

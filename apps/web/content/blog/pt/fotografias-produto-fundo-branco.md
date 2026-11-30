@@ -1,6 +1,7 @@
 ---
 
 group: "white-background-product-photography"
+topic: photography
 title: "Fotografias de produto com fundo branco"
 description: "Ilumine um fundo branco sem perder o contorno de produtos claros, a textura do material ou a sombra junto à base."
 date: 2026-11-24

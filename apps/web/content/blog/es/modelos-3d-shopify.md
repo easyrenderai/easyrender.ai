@@ -1,6 +1,7 @@
 ---
 
 group: "shopify-3d-models"
+topic: stores
 title: "Cómo añadir modelos 3D a productos de Shopify"
 description: "Sube un modelo 3D a Shopify y comprueba el tema, el visor de producto y la experiencia móvil."
 date: 2026-11-20
@@ -40,7 +41,7 @@ Si se abre en el administrador y falta en la ficha, revisa la sección de medios
 | El material cambia al abrir el modelo               | Compara el archivo original con el procesado bajo una luz similar |
 | El modelo tarda en el móvil                         | Anota el peso de descarga y cuándo se puede girar                 |
 
-![Archivo GLB de un sillón giratorio de EasyRender abierto en Blender](/blog/figures/shopify-3d-models/chair-inspection.webp "Reabrimos el GLB en Blender antes de la subida. Comprueba por separado el procesamiento y la galería en la vista previa del tema de tu tienda.")
+![Archivo GLB de un sillón giratorio de Easy Render abierto en Blender](/blog/figures/shopify-3d-models/chair-inspection.webp "Reabrimos el GLB en Blender antes de la subida. Comprueba por separado el procesamiento y la galería en la vista previa del tema de tu tienda.")
 
 ## Comprueba los archivos admitidos
 

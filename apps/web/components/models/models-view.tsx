@@ -2,6 +2,7 @@ import { BUILD_MODEL, RENDER_CREDITS, SHEET_MODEL } from '@easyrender/harness';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { QualityEvidence } from '@/components/quality-evidence';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -125,6 +126,13 @@ export async function ModelsView({ locale }: { locale: Locale }) {
           {t('pricing.note', { unit: formatMoney(locale, creditPrice, currency) })}
         </p>
       </section>
+
+      <TopicGuides
+        locale={locale}
+        topics={['making', 'formats']}
+        headingId="models-guides"
+        className="mt-12 space-y-6"
+      />
 
       <section className="mt-12 space-y-2" aria-labelledby="models-change">
         <h2 id="models-change" className="text-2xl font-semibold tracking-tight">

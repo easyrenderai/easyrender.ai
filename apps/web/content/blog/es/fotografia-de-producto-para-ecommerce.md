@@ -1,6 +1,7 @@
 ---
 
 group: product-photography-for-ecommerce
+topic: photography
 title: Fotografía de producto para ecommerce
 description: Fotografía de producto para ecommerce con poco presupuesto: una luz suave, un fondo liso, una lista fija de tomas y lo que piden Amazon y Shopify.
 date: 2026-11-15
@@ -130,13 +131,13 @@ Para probar una nueva sesión, cambia solo las fotos. No toques el precio, el t�
 
 Sí, si siguen las mismas reglas. Una imagen principal nítida, de tres cuartos y sobre fondo liso, se parece mucho a lo que piden las herramientas de imagen a 3D. Los pasos están en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos), y las demás vías, en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 
-La exportación de 2048 píxeles es de sobra. easyrender rechaza las fotos de menos de 400 píxeles en el lado corto y avisa por debajo de 800, así que el riesgo es la miniatura de un proveedor, no tu cámara.
+La exportación de 2048 píxeles es de sobra. Easy Render rechaza las fotos de menos de 400 píxeles en el lado corto y avisa por debajo de 800, así que el riesgo es la miniatura de un proveedor, no tu cámara.
 
 Un giro 360 es otra cosa: una serie de fotos hechas sobre una base giratoria, que el comprador va pasando.
 
 Un modelo 3D es un solo archivo que el comprador gira libremente y, en el móvil, puede ver en su casa con realidad aumentada. [Fotografía de producto 360 o 3D](/es/comparativas/360-vs-3d) explica cómo se hace cada uno, cuánto cuesta y cuándo elegirlo.
 
-easyrender construye un modelo a partir de una de esas fotos y antes te enseña gratis todos los ángulos. Funciona con piezas sueltas, como una lámpara de pie o un sillón, así que dale la pieza sola y no un salón decorado. [Sube una foto](/es#try)
+Easy Render construye un modelo a partir de una de esas fotos y antes te enseña gratis todos los ángulos. Funciona con piezas sueltas, como una lámpara de pie o un sillón, así que dale la pieza sola y no un salón decorado. [Sube una foto](/es#try)
 
 ## ¿Cuáles son los errores más habituales?
 

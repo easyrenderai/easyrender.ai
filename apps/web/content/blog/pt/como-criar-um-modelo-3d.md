@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model
+topic: making
 title: "Como criar um modelo 3D: cinco formas, com ou sem prática"
 description: "Cinco formas de criar um modelo 3D, do Blender a uma só fotografia: o que cada método pede, quanto tempo leva, onde falha e como escolher."
 date: 2026-11-16
@@ -61,9 +62,9 @@ As ferramentas de IA fazem um modelo a partir de uma fotografia, o chamado image
 
 O método é o mesmo em todas as ferramentas: uma fotografia nítida do objeto inteiro sobre fundo simples e, depois, uma verificação dos lados escondidos antes de ficar com o resultado. Cada passo está em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias).
 
-![Nove vistas de uma poltrona em bouclé com estrutura de aço: frente, lados, costas e topo](/showcase/armchair-angles.jpg "Uma folha de ângulos grátis que o easyrender desenhou a partir de uma fotografia de catálogo desta poltrona, sem retoques. Confira as costas e o topo antes de gerar o modelo.")
+![Nove vistas de uma poltrona em bouclé com estrutura de aço: frente, lados, costas e topo](/showcase/armchair-angles.jpg "Uma folha de ângulos grátis que o Easy Render desenhou a partir de uma fotografia de catálogo desta poltrona, sem retoques. Confira as costas e o topo antes de gerar o modelo.")
 
-O easyrender é uma destas ferramentas. Mostra uma pré-visualização grátis de todos os ângulos, e um modelo pronto custa {{renderCredits}} créditos ({{renderPrice}}). Modela objetos isolados, como mobiliário, decoração e fachadas de edifícios, não divisões inteiras, e os logótipos pequenos podem ficar pouco nítidos. [Carregar uma fotografia](/pt#try)
+O Easy Render é uma destas ferramentas. Mostra uma pré-visualização grátis de todos os ângulos, e um modelo pronto custa {{renderCredits}} créditos ({{renderPrice}}). Modela objetos isolados, como mobiliário, decoração e fachadas de edifícios, não divisões inteiras, e os logótipos pequenos podem ficar pouco nítidos. [Carregar uma fotografia](/pt#try)
 
 O Meshy e o Tripo também transformam imagens em modelos 3D e incluem a geração a partir de texto, ou text-to-3D, cada um com os seus preços. Experimente a mesma fotografia em duas ferramentas antes de escolher uma para um catálogo.
 
@@ -79,9 +80,9 @@ Marketplaces de freelancers como o Fiverr e o Upwork têm modeladores de produto
 
 O software gratuito custa tempo. Um artista orçamenta por modelo, segundo a complexidade.
 
-As aplicações de digitalização e as ferramentas de IA cobram por modelo ou por subscrição. Muitas permitem experimentar antes de pagar; no easyrender, só a pré-visualização é grátis.
+As aplicações de digitalização e as ferramentas de IA cobram por modelo ou por subscrição. Muitas permitem experimentar antes de pagar; no Easy Render, só a pré-visualização é grátis.
 
-No easyrender, cada crédito custa {{creditPrice}}. Pode comprar créditos conforme as necessidades, a partir de {{paygMinCredits}} créditos. O plano Pro custa {{proPrice}} por mês com {{proCredits}} créditos, e os créditos nunca expiram.
+No Easy Render, cada crédito custa {{creditPrice}}. Pode comprar créditos conforme as necessidades, a partir de {{paygMinCredits}} créditos. O plano Pro custa {{proPrice}} por mês com {{proCredits}} créditos, e os créditos nunca expiram.
 
 ## Como se verifica um modelo pronto?
 
@@ -119,7 +120,7 @@ Sim, com uma ferramenta de image-to-3D, que deduz os lados que a câmara não vi
 
 ### É o mesmo que fazer um modelo para impressão 3D?
 
-Não: os modelos para ecrãs e RA têm de parecer certos, e os de impressão precisam de medidas exatas e de uma forma fechada e imprimível. O image-to-3D e a maioria das digitalizações produzem o primeiro tipo; o easyrender, por exemplo, exporta GLB e USDZ para a web e para RA, não STL. Para imprimir, use CAD e medidas reais.
+Não: os modelos para ecrãs e RA têm de parecer certos, e os de impressão precisam de medidas exatas e de uma forma fechada e imprimível. O image-to-3D e a maioria das digitalizações produzem o primeiro tipo; o Easy Render, por exemplo, exporta GLB e USDZ para a web e para RA, não STL. Para imprimir, use CAD e medidas reais.
 
 ### Em que formato deve estar um modelo 3D?
 

@@ -200,7 +200,7 @@
       "items": {
         "connect": {
           "q": "Was heißt „Agenten verbinden“?",
-          "a": "easyrender ist ein MCP-Server. Füge ihn mit deinem API-Schlüssel zu Claude Code, Claude Desktop, Cursor, VS Code oder einem anderen MCP-Client hinzu. Danach macht dein Agent selbstständig aus Fotos 3D-Modelle. Alles, was er erstellt, siehst du in deinem Web-Dashboard."
+          "a": "Easy Render ist ein MCP-Server. Füge ihn mit deinem API-Schlüssel zu Claude Code, Claude Desktop, Cursor, VS Code oder einem anderen MCP-Client hinzu. Danach macht dein Agent selbstständig aus Fotos 3D-Modelle. Alles, was er erstellt, siehst du in deinem Web-Dashboard."
         },
         "needAgent": {
           "q": "Brauche ich dafür einen Agenten?",
@@ -235,8 +235,8 @@
           "a": "Die Vorschau ist kostenlos. Ein fertiges 3D-Modell kostet {credits} Credits. Ein Credit kostet {unit}. Credits verfallen nicht. Alle Pakete findest du auf der Preisseite."
         },
         "what": {
-          "q": "Was ist easyrender?",
-          "a": "easyrender ist eine Web-App, die aus dem Foto eines Objekts ein 3D-Modell macht. Du lädst das Foto hoch, prüfst kostenlos eine Übersicht mit allen Ansichten und setzt nur dann Credits ein, wenn du das fertige Modell haben willst. Das lädst du als GLB und USDZ herunter."
+          "q": "Was ist Easy Render?",
+          "a": "Easy Render ist eine Web-App, die aus dem Foto eines Objekts ein 3D-Modell macht. Du lädst das Foto hoch, prüfst kostenlos eine Übersicht mit allen Ansichten und setzt nur dann Credits ein, wenn du das fertige Modell haben willst. Das lädst du als GLB und USDZ herunter."
         },
         "formats": {
           "q": "In welchen Formaten kann ich das Modell herunterladen?",
@@ -250,7 +250,7 @@
     }
   },
   "AgentDemo": {
-    "window": "Your agent · easyrender MCP",
+    "window": "Your agent · Easy Render MCP",
     "illustration": "Illustrative conversation and tool sequence. No request runs on this page.",
     "ask": "Turn this table photo into a 3D model. Show me the preview, then wait for my approval before building.",
     "approval": "In this example, you instruct your agent to wait for approval. Configure that behavior in your client; the paid tool itself does not enforce a confirmation dialog.",
@@ -271,13 +271,13 @@
     "claudeAi": {
       "one": "Öffne claude.ai → Settings → Connectors → Add custom connector.",
       "two": "Füge diese URL als Connector-URL ein.",
-      "three": "Klick auf Connect, melde dich bei easyrender an und erlaube den Zugriff. Einen Schlüssel brauchst du nicht.",
+      "three": "Klick auf Connect, melde dich bei Easy Render an und erlaube den Zugriff. Einen Schlüssel brauchst du nicht.",
       "note": "Dieselbe Anmeldung funktioniert mit jedem MCP-Client, der OAuth unterstützt. Jede Verbindung erzeugt einen Schlüssel, den du unten widerrufen kannst."
     },
-    "wallet": "Web-App, API und MCP nutzen dasselbe Kontoguthaben. Kostenpflichtige Vorgänge verbrauchen diese Credits; die Verbindung und Guthabenabfragen kosten keine easyrender-Credits. Dein KI-Client kann eigene Gebühren erheben.",
-    "codexOauth": "Diese Befehle öffnen die OAuth-Anmeldung im Browser. Verwende dasselbe easyrender-Konto wie in diesem Dashboard; du musst keinen API-Schlüssel einfügen.",
+    "wallet": "Web-App, API und MCP nutzen dasselbe Kontoguthaben. Kostenpflichtige Vorgänge verbrauchen diese Credits; die Verbindung und Guthabenabfragen kosten keine Easy-Render-Credits. Dein KI-Client kann eigene Gebühren erheben.",
+    "codexOauth": "Diese Befehle öffnen die OAuth-Anmeldung im Browser. Verwende dasselbe Easy-Render-Konto wie in diesem Dashboard; du musst keinen API-Schlüssel einfügen.",
     "firstPromptTitle": "Dein erster Prompt",
-    "firstPrompt": "Prüfe mit easyrender mein Credit-Guthaben und die aktuellen Kosten der Vorgänge. Generiere noch nichts und verbrauche keine Credits.",
+    "firstPrompt": "Prüfe mit Easy Render mein Credit-Guthaben und die aktuellen Kosten der Vorgänge. Generiere noch nichts und verbrauche keine Credits.",
     "firstPromptNote": "Füge dies in deinen verbundenen Client ein. Ein erfolgreicher get_credits-Aufruf bestätigt, dass der Client auf dein Konto zugreifen kann."
   },
   "Gallery": {
@@ -1099,7 +1099,7 @@
     "backToPhotos": "Zurück zu deinen Produktfotos"
   },
   "Pricing": {
-    "metaTitle": "Preise: pro 3D-Modell bezahlen · easyrender",
+    "metaTitle": "Preise: pro 3D-Modell bezahlen · Easy Render",
     "metaDescription": "Vorschauen sind kostenlos. Ein fertiges 3D-Modell kostet {credits} Credits ({price}). Credits verfallen nie. Nach Verbrauch bezahlen oder Pro mit {proCredits} Credits pro Monat wählen.",
     "home": "Startseite",
     "breadcrumb": "Preise",
@@ -1566,7 +1566,7 @@
   "Blog": {
     "index": {
       "metaTitle": "Ratgeber: Fotos in 3D-Modelle umwandeln · Easy Render",
-      "metaDescription": "So wird aus einem Foto ein 3D-Modell: passende Bilder, Dateiformate und Grenzen. Ratgeber vom easyrender-Team.",
+      "metaDescription": "So wird aus einem Foto ein 3D-Modell: passende Bilder, Dateiformate und Grenzen. Ratgeber vom Easy-Render-Team.",
       "title": "Ratgeber",
       "headline": "Ratgeber: 3D-Modelle aus Fotos erstellen und nutzen",
       "description": "So wird aus einem Foto ein 3D-Modell. Welche Dateien du erhältst und was Easy Render modellieren kann.",
@@ -1628,6 +1628,9 @@
         "tools": "Werkzeuge vergleichen",
         "methods": "Methoden vergleichen"
       }
+    },
+    "topicGuides": {
+      "title": "Passende Ratgeber"
     }
   },
   "Models": {
@@ -1781,8 +1784,8 @@
     "loading": "Wird geladen…",
     "notInShopify": "Öffnen Sie diese Seite im Shopify-Admin.",
     "error": "Etwas ist schiefgelaufen: {message}",
-    "connectBody": "Verbinden Sie Ihr easyrender-Konto. Die Modelle dieses Shops werden mit Guthaben dieses Kontos bezahlt.",
-    "connectButton": "easyrender-Konto verbinden",
+    "connectBody": "Verbinden Sie Ihr Easy-Render-Konto. Die Modelle dieses Shops werden mit Guthaben dieses Kontos bezahlt.",
+    "connectButton": "Easy-Render-Konto verbinden",
     "connectWaiting": "Fertig? Diese Seite aktualisiert sich selbst.",
     "generate": "3D für {count} Produkte erstellen ({credits} Credits)",
     "starting": "Produkte werden gesendet… {count} gesendet",
@@ -1831,7 +1834,7 @@
   },
   "ShopifyConnect": {
     "title": "{shop} mit Easy Render verbinden",
-    "body": "Die Modelle dieses Shops werden mit Guthaben Ihres easyrender-Kontos bezahlt.",
+    "body": "Die Modelle dieses Shops werden mit Guthaben Ihres Easy-Render-Kontos bezahlt.",
     "signIn": "Zum Fortfahren anmelden",
     "button": "Shop verbinden",
     "done": "Verbunden. Gehen Sie zurück zu Shopify und öffnen Sie die App.",
@@ -1873,7 +1876,7 @@
     "copied": "Kopiert",
     "copyError": "Wähle den Link aus und kopiere ihn manuell.",
     "invalid_campaign": "Gib einen Kampagnennamen mit höchstens 120 Zeichen ein.",
-    "offer": "Du hast {credits, number} Credits, um EasyRender auszuprobieren",
+    "offer": "Du hast {credits, number} Credits, um Easy Render auszuprobieren",
     "offerDescription": "Erstelle ein Konto mit der E-Mail-Adresse deiner Wahl. Bestätige sie, um deine Credits einzulösen.",
     "signUp": "Konto erstellen",
     "signIn": "Anmelden",
@@ -2231,7 +2234,7 @@
   "McpLanding": {
     "meta": {
       "title": "Image to 3D MCP server for AI agents · Easy Render",
-      "description": "Connect Claude, Cursor or VS Code to easyrender. Turn product photos into 3D models through MCP: review the free preview and download the GLB when ready."
+      "description": "Connect Claude, Cursor or VS Code to Easy Render. Turn product photos into 3D models through MCP: review the free preview and download the GLB when ready."
     },
     "hero": {
       "title": "Product photos to 3D. From your agent.",
@@ -2330,11 +2333,11 @@
     "skill": {
       "cta": "Install agent skill",
       "title": "Give your agent the photo-to-3D workflow.",
-      "description": "Add the easyrender skill to guide your agent from the first photo to an approved GLB build.",
+      "description": "Add the Easy Render skill to guide your agent from the first photo to an approved GLB build.",
       "body": "MCP connects the tools. The skill explains when to preview, how to check the current cost, how to work within your approved budget and how to resume a render after a timeout.",
       "steps": {
         "install": "Run the install command from your project and choose a compatible agent.",
-        "connect": "Connect your easyrender account using the MCP setup above.",
+        "connect": "Connect your Easy Render account using the MCP setup above.",
         "ask": "Attach a product photo and tell your agent what to create and when it may spend credits."
       },
       "source": "Read the skill on GitHub",
@@ -2344,7 +2347,7 @@
       "copyError": "Could not copy. Select and copy the command manually.",
       "requirement": "Requires Node.js/npm for the installer and an Agent Skills-compatible client. Installation adds instructions; it does not connect your account or start a render. You can also copy the skill folder from GitHub.",
       "exampleLabel": "Try this with your photo",
-      "example": "Use the easyrender-image-to-3d skill to turn this product photo into a GLB. Show me the preview and cost before spending any credits.",
+      "example": "Use the Easy Render-image-to-3d skill to turn this product photo into a GLB. Show me the preview and cost before spending any credits.",
       "cost": "The skill is open source under the MIT license. Check the current cost with your agent before approving a build; your AI client may charge separately. Instructions are in English, and the agent can respond in your language."
     }
   },
@@ -2517,7 +2520,7 @@
       },
       "evidence": {
         "title": "Was du prüfen kannst",
-        "provenance": "Diese Dateien sind unveränderte Kopien eines vorhandenen öffentlichen easyrender-Renderings eines Tisches. Originalfoto, Ansichtenblatt und GLB gehören zum selben Rendering. Dies ist ein bereits generiertes Beispiel, keine Live-Aufzeichnung der API oder des MCP.",
+        "provenance": "Diese Dateien sind unveränderte Kopien eines vorhandenen öffentlichen Easy-Render-Renderings eines Tisches. Originalfoto, Ansichtenblatt und GLB gehören zum selben Rendering. Dies ist ein bereits generiertes Beispiel, keine Live-Aufzeichnung der API oder des MCP.",
         "measurementTitle": "Generierungsstatus",
         "measurement": "Für dieses vorhandene Beispiel liegt keine verifizierte Gesamtdauer vor. Verfolge den Status deines Renderings, um zu sehen, wann die Dateien bereit sind."
       }
@@ -2706,7 +2709,7 @@
   },
   "Author": {
     "metaTitle": "Jorge Rodríguez | Autor bei Easy Render",
-    "bio": "Jorge Rodríguez schreibt easyrender-Ratgeber über Produktfotos, 3D-Dateien und E-Commerce-Workflows.",
+    "bio": "Jorge Rodríguez schreibt Easy-Render-Ratgeber über Produktfotos, 3D-Dateien und E-Commerce-Workflows.",
     "methodTitle": "Unsere Arbeitsweise",
     "method": "Technische Aussagen verlinken auf ihre Quellen. Dokumentierte Funktionen und praktische Testergebnisse werden getrennt gekennzeichnet. Reproduzierbare Vergleiche nennen Eingabebild, Modellversion, Einstellungen, Datum und Grenzen.",
     "disclosure": "Diese Inhalte veröffentlicht Easy Render, der Anbieter des beschriebenen Produkts. Vergleiche sind keine unabhängige Empfehlung. Preise und Verfügbarkeit können sich ändern; prüfe vor dem Kauf die verlinkte Anbieterwebsite.",
@@ -2814,7 +2817,7 @@
           "three": "Generate the catalogue",
           "four": "The button appears by itself"
         },
-        "path": "Modules › Module Manager › easyrender 3D & AR › Configure",
+        "path": "Modules › Module Manager › Easy Render 3D & AR › Configure",
         "cta": "Get the PrestaShop module",
         "secondary": "Create your API key",
         "note": "A zip you upload; not in PrestaShop Addons yet. PrestaShop 1.7.7+ or 8.x, photos over https."
@@ -2924,6 +2927,9 @@
       "model": "Per 3D model · {credits} credits",
       "catalogue": "A catalogue of {count} products",
       "note": "The total is on the button before you click. A model that fails is refunded."
+    },
+    "guides": {
+      "title": "Ratgeber für Shops"
     }
   },
   "FirstModel": {
@@ -3035,7 +3041,7 @@
   },
   "ServiceEmails": {
     "verify_email": {
-      "subject": "Bestätige deine E-Mail-Adresse · easyrender",
+      "subject": "Bestätige deine E-Mail-Adresse · Easy Render",
       "title": "Bestätige deine E-Mail-Adresse",
       "preheader": "Bestätige deine Adresse, um dein Easy Render-Konto einzurichten.",
       "body": "Bestätige deine E-Mail-Adresse, damit du deine Projekte mit Easy Render speichern und wieder öffnen kannst.",
@@ -3045,7 +3051,7 @@
       "footerReason": "Eine Nachricht zu deinem Easy Render-Konto oder Projekt. Wenn du Hilfe brauchst, antworte auf diese E-Mail."
     },
     "reset_password": {
-      "subject": "Setze dein Passwort zurück · easyrender",
+      "subject": "Setze dein Passwort zurück · Easy Render",
       "title": "Setze dein Passwort zurück",
       "preheader": "Wähle ein neues Passwort für dein Konto.",
       "body": "Du hast ein neues Passwort für Easy Render angefordert. Öffne den Link und wähle dein neues Passwort.",
@@ -3055,7 +3061,7 @@
       "footerReason": "Eine Nachricht zu deinem Easy Render-Konto oder Projekt. Wenn du Hilfe brauchst, antworte auf diese E-Mail."
     },
     "render_ready": {
-      "subject": "Dein 3D-Modell ist fertig · easyrender",
+      "subject": "Dein 3D-Modell ist fertig · Easy Render",
       "title": "Dein 3D-Modell ist fertig",
       "preheader": "Vergleiche dein Modell mit deinem Produktfoto.",
       "body": "Öffne dein 3D-Modell und vergleiche die Form, Proportionen und Oberflächen mit deinem Originalfoto.",
@@ -3065,7 +3071,7 @@
       "footerReason": "Eine Nachricht zu deinem Easy Render-Konto oder Projekt. Wenn du Hilfe brauchst, antworte auf diese E-Mail."
     },
     "render_failed": {
-      "subject": "Wir konnten dein 3D-Modell nicht erstellen · easyrender",
+      "subject": "Wir konnten dein 3D-Modell nicht erstellen · Easy Render",
       "title": "Wir konnten dein 3D-Modell nicht erstellen",
       "preheader": "Öffne dein Projekt, um den Status und die nächsten Schritte zu sehen.",
       "body": "Wir konnten dein 3D-Modell nicht fertigstellen. Öffne dein Projekt, um zu sehen, wie du weitermachen kannst.",

@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Build product pages with n8n: images, copy and 3D"
 description: "Build a product-page workflow in n8n: verified facts, image generation, a reviewed 3D model and a CMS draft, with approval before spending."
 date: 2026-11-18
@@ -35,9 +36,9 @@ The [n8n image-to-Shopify template](https://n8n.io/workflows/11695-generate-prod
 
 ## What should the listing package look like?
 
-Start with a familiar object so you can verify the kind of file each stage should deliver. This vase from the easyrender gallery shows the original image, generated angle sheet and the exported model. Use these files as a reference when setting up the workflow.
+Start with a familiar object so you can verify the kind of file each stage should deliver. This vase from the Easy Render gallery shows the original image, generated angle sheet and the exported model. Use these files as a reference when setting up the workflow.
 
-![Original product photo, generated angle sheet and a view of the same vase model](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Existing easyrender sample assets. The center shows generated views and the right shows a still of the model.")
+![Original product photo, generated angle sheet and a view of the same vase model](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Existing Easy Render sample assets. The center shows generated views and the right shows a still of the model.")
 
 | Field to review       | Sample entry                                                |
 | --------------------- | ----------------------------------------------------------- |
@@ -123,7 +124,7 @@ Do not describe generated views as additional photographs of the physical lamp. 
 
 ## How do the files reach Shopify or another CMS?
 
-Download the private model through authenticated n8n, then upload the file through the platform’s supported media flow. Keep the easyrender credential on the download request and use the store’s own credential for uploads.
+Download the private model through authenticated n8n, then upload the file through the platform’s supported media flow. Keep the Easy Render credential on the download request and use the store’s own credential for uploads.
 
 [Shopify's media guide](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) separates upload, processing and attachment to a product. Follow that sequence for the API version used by your store. Save the returned file and product identifiers, and confirm processing has finished before marking the package delivered.
 
@@ -159,9 +160,9 @@ It can coordinate the work, but the photo is not enough to verify product specif
 
 The free preview route and the paid image-set route are different. A product-view set consumes credits, and the subsequent 3D build has its own remaining charge. Read the account quote before approving each operation, and include any language-model or n8n hosting costs in your workflow budget.
 
-### Do I need a native easyrender node in n8n?
+### Do I need a native Easy Render node in n8n?
 
-No, you don’t need a native EasyRender node in n8n. The HTTP Request node uses built-in functionality and the published REST contract. Start with the built-in node, then evaluate a dedicated EasyRender node for your exact operations and current installation availability.
+No, you don’t need a native Easy Render node in n8n. The HTTP Request node uses built-in functionality and the published REST contract. Start with the built-in node, then evaluate a dedicated Easy Render node for your exact operations and current installation availability.
 
 ### Will the workflow publish products automatically?
 

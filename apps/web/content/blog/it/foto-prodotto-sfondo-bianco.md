@@ -1,6 +1,7 @@
 ---
 
 group: "white-background-product-photography"
+topic: photography
 title: "Come fare foto di prodotto con sfondo bianco"
 description: "Illumina lo sfondo bianco conservando i contorni, la trama dei materiali e l’ombra di contatto alla base del prodotto."
 date: 2026-11-24

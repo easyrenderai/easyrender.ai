@@ -1,6 +1,7 @@
 ---
 
 group: "blender-export-glb"
+topic: formats
 title: "Cómo exportar un GLB desde Blender con texturas"
 description: "Exporta un GLB con texturas desde Blender, ábrelo en una escena nueva y detecta problemas de color, mapas de normales, UV u objetos."
 date: 2026-12-04
@@ -38,7 +39,7 @@ La [especificación de GLB](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0
 
 ## ¿Por qué se abre el modelo pero no se ve la textura de color?
 
-En Blender 5.2.3 LTS exportamos dos veces una silla de EasyRender. En la segunda exportación desconectamos solo la imagen del color base en una copia del material.
+En Blender 5.2.3 LTS exportamos dos veces una silla de Easy Render. En la segunda exportación desconectamos solo la imagen del color base en una copia del material.
 
 Los dos archivos se abrieron por separado con 24.268 polígonos. El segundo seguía incluyendo una imagen, pero el material había perdido la referencia a la textura de color base.
 

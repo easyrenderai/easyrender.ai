@@ -1,6 +1,7 @@
 ---
 
 group: "augmented-reality-furniture"
+topic: stores
 title: "Realidad aumentada para muebles: qué comprobar"
 description: "Prueba un mueble en realidad aumentada desde iPhone y Android. Comprueba el QR, la orientación, el apoyo en el suelo y la vuelta a la tienda."
 date: 2026-12-01
@@ -21,11 +22,11 @@ Usa la realidad aumentada para que el comprador pueda ver el mueble en una habit
 
 Abre la página del modelo en un ordenador y comprueba que la foto o el visor, el nombre y el QR corresponden a la ficha. Escanea el código con un móvil y verifica qué producto se abre. Si hay variantes, elige otro color o acabado en la tienda y repite.
 
-![Visor de escritorio con el modelo de una mesa de madera y un código QR](/blog/figures/augmented-reality-furniture/desktop-es.webp "Ejemplo público de EasyRender en navegador de escritorio. El QR lleva el mismo modelo a un móvil.")
+![Visor de escritorio con el modelo de una mesa de madera y un código QR](/blog/figures/augmented-reality-furniture/desktop-es.webp "Ejemplo público de Easy Render en navegador de escritorio. El QR lleva el mismo modelo a un móvil.")
 
-Comprobamos la misma mesa de EasyRender en escritorio y en un navegador con tamaño de móvil. El GLB cargó en ambas vistas y el QR de escritorio apuntaba a la misma página del modelo. Para probar la cámara y el apoyo en el suelo hace falta un teléfono físico.
+Comprobamos la misma mesa de Easy Render en escritorio y en un navegador con tamaño de móvil. El GLB cargó en ambas vistas y el QR de escritorio apuntaba a la misma página del modelo. Para probar la cámara y el apoyo en el suelo hace falta un teléfono físico.
 
-![La misma mesa de madera en un visor 3D con tamaño de móvil](/blog/figures/augmented-reality-furniture/phone-es.webp "Modelo público de EasyRender en un navegador con tamaño de móvil antes de abrir la sesión de realidad aumentada.")
+![La misma mesa de madera en un visor 3D con tamaño de móvil](/blog/figures/augmented-reality-furniture/phone-es.webp "Modelo público de Easy Render en un navegador con tamaño de móvil antes de abrir la sesión de realidad aumentada.")
 
 | Desde dónde llega el cliente       | Resultado esperado                                   | Qué mirar si falla                                              |
 | ---------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------- |

@@ -11,7 +11,7 @@ cta: Before you write the brief, put one sharp photo of the piece through the fr
 
 Hire a 3D modeler when the model must match CAD drawings, move, or run in a game engine. A freelancer or studio builds it by hand from your references, for a quoted price and agreed revisions. If the product exists and you have a good photo, AI from a photo gives you a model to check before you pay.
 
-![Illustration of a cobalt glazed vase, one half in its real glossy blue glaze and the other half in matte grey clay covered by a white wireframe mesh, on a dark background](/compare/illustrations/3d-modeler-vs-ai/hero.webp "Illustration, not an easyrender result: a vase drawn half as cobalt glaze, half as a clay-and-wireframe mesh.")
+![Illustration of a cobalt glazed vase, one half in its real glossy blue glaze and the other half in matte grey clay covered by a white wireframe mesh, on a dark background](/compare/illustrations/3d-modeler-vs-ai/hero.webp "Illustration, not an Easy Render result: a vase drawn half as cobalt glaze, half as a clay-and-wireframe mesh.")
 
 ## How does hiring a 3D modeler work?
 
@@ -31,7 +31,7 @@ Studios package the same steps. [Omi](https://help.omi.so/en/articles/8443767-ch
 There is no brief and no quote. You give the tool one photo and it predicts the sides the camera did not see.
 
 1. Pick one sharp photo of the whole piece, ideally from three-quarters on a plain background. [How to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos) covers which shot works.
-2. Upload it. On easyrender you get a free angle sheet first: nine views, eight round the object and one from above.
+2. Upload it. On Easy Render you get a free angle sheet first: nine views, eight round the object and one from above.
 3. Check the back, the legs and the handles in that sheet. If something is off, try a different photo. Nothing has been spent.
 4. If it looks right, build the model for {{renderCredits}} credits ({{renderPrice}}) and download the GLB and the USDZ.
 5. Add the GLB to your store with your platform's own tools. [Shopify accepts GLB and USDZ](https://help.shopify.com/en/manual/products/product-media/product-media-types) as product media, up to 500 MB.
@@ -42,17 +42,17 @@ For a catalogue, you can upload in bulk from your library. If a build ever fails
 
 Freelance prices are set piece by piece, so the honest answer is a range, and the ranges move. These are the published figures we could read, as of November 2026 unless dated otherwise.
 
-| Route                        | What you provide                  | How you pay                                    | A published price point                                                                | Revisions                                  |
-| ---------------------------- | --------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------ |
-| Freelancer on a marketplace  | Brief, photos, drawings if any    | Hourly or fixed per piece, plus a platform fee | Profiles at $10 to $30 an hour on Freelancer.com's 3D modeling page; a 3% employer fee | Whatever you agree in the contract         |
-| Studio or modeling service   | Photos or the product, references | Per model, quoted                              | Modelry (CGTrader) custom models from $60 each                                         | Set by the studio; Omi includes two rounds |
-| AI from a photo (easyrender) | One photo                         | Credits, only for a model you keep             | {{renderPrice}} per model; the preview is free                                         | Try another photo before you pay           |
+| Route                         | What you provide                  | How you pay                                    | A published price point                                                                | Revisions                                  |
+| ----------------------------- | --------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Freelancer on a marketplace   | Brief, photos, drawings if any    | Hourly or fixed per piece, plus a platform fee | Profiles at $10 to $30 an hour on Freelancer.com's 3D modeling page; a 3% employer fee | Whatever you agree in the contract         |
+| Studio or modeling service    | Photos or the product, references | Per model, quoted                              | Modelry (CGTrader) custom models from $60 each                                         | Set by the studio; Omi includes two rounds |
+| AI from a photo (Easy Render) | One photo                         | Credits, only for a model you keep             | {{renderPrice}} per model; the preview is free                                         | Try another photo before you pay           |
 
 The Freelancer.com rates are the first profiles listed on its [3D modellers page](https://www.freelancer.com/hire/3d-modelling) on 11 November 2026, not a rate guide. Its [fee page](https://www.freelancer.com/feesandcharges) charges employers 3% or $3, whichever is greater, on fixed-price projects. [Modelry's pricing FAQ](https://www.modelry.ai/faq-category/plans-pricing) says its from-$60 price includes consultation and quality checks.
 
 For a sense of how complexity moves a quote, [Sketchfab published estimates in October 2020](https://sketchfab.com/blogs/enterprise/create-3d-models-cost) from its partner inVRsion: $40 to $200 for a simple model, $200 to $1,000 for a complex one. A designer sofa came in at $300 to $350 and about 16 hours. Those are 2020 prices, so treat them as proportions, not a quote.
 
-Whatever the route, count the whole cost per SKU: the quote, the platform fee, and your own hours on the brief and the reviews. On easyrender, credits are {{creditPrice}} each from {{paygMinCredits}}, or {{proCredits}} a month on Pro for {{proPrice}}, and they never expire. The [credits page](/credits) lists every option.
+Whatever the route, count the whole cost per SKU: the quote, the platform fee, and your own hours on the brief and the reviews. On Easy Render, credits are {{creditPrice}} each from {{paygMinCredits}}, or {{proCredits}} a month on Pro for {{proPrice}}, and they never expire. The [credits page](/credits) lists every option.
 
 ## How long does each one take?
 
@@ -81,7 +81,7 @@ Some jobs need a person, because the model is built to a specification no photo 
 - **Animation.** Opening drawers, a folding mechanism, an exploded view for an ad.
 - **Game-ready assets.** Rigged models, levels of detail and engine-specific setup for Unity or Unreal.
 - **Products that do not exist yet.** A prototype you want to show before the first unit is made has no photo to start from.
-- **Unreleased products under NDA.** easyrender models appear in the public gallery by default, so a contract with a modeler suits a launch you cannot show yet.
+- **Unreleased products under NDA.** Easy Render models appear in the public gallery by default, so a contract with a modeler suits a launch you cannot show yet.
 - **A single hero piece.** If a whole campaign is built on one chair, paying for hand-tuned materials is a fair trade.
 
 ## When is AI from a photo the right call?

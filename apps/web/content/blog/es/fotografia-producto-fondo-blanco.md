@@ -1,6 +1,7 @@
 ---
 
 group: "white-background-product-photography"
+topic: photography
 title: "Cómo fotografiar un producto sobre fondo blanco"
 description: "Ilumina un fondo blanco sin perder el contorno, el detalle ni la sombra de contacto del producto."
 date: 2026-11-24

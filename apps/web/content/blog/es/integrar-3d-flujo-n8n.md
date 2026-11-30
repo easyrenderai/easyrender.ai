@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-image-to-3d-workflow"
+topic: automation
 title: "Cómo integrar 3D en n8n con una API de imagen a 3D"
 description: "Conecta n8n a una API de imagen a 3D: crea la previsualización, guarda el ID, aprueba el modelo y descarga el GLB sin duplicar peticiones de pago."
 date: 2026-11-26
@@ -29,7 +30,7 @@ Utiliza REST cuando la secuencia esté definida. Añade un agente cuando necesit
 | Nodo comunitario                  | Operaciones admitidas con menos configuración       | Disponibilidad de instalación y acciones incluidas                |
 | Cliente MCP conectado a un agente | Peticiones que requieren elegir herramientas        | Transporte compatible, herramientas permitidas y control de gasto |
 
-Esta guía utiliza [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) y el [contrato REST de easyrender](/es/api-imagen-a-3d). No necesita una publicación en el marketplace. Para peticiones conversacionales, consulta la [guía de agentes n8n con MCP](/es/mcp).
+Esta guía utiliza [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) y el [contrato REST de Easy Render](/es/api-imagen-a-3d). No necesita una publicación en el marketplace. Para peticiones conversacionales, consulta la [guía de agentes n8n con MCP](/es/mcp).
 
 ## ¿Qué necesitas antes de añadir el primer nodo?
 

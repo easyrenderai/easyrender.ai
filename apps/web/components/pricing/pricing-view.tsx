@@ -1,6 +1,7 @@
 import { PUBLIC_PLAN_IDS, RENDER_CREDITS, rendersFor } from '@easyrender/harness';
 import { ChevronDown } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { CatalogCalculator } from '@/components/pricing/catalog-calculator';
 import { PlanCards } from '@/components/pricing/plan-cards';
 import { SubscriberTopup } from '@/components/pricing/subscriber-topup';
@@ -198,6 +199,8 @@ export async function PricingView({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      <TopicGuides locale={locale} topics={['making']} headingId="pricing-guides" />
 
       <section id="faq" className="mx-auto mt-16 max-w-3xl space-y-2" aria-labelledby="pricing-faq">
         <h2 id="pricing-faq" className="text-2xl font-semibold tracking-tight">

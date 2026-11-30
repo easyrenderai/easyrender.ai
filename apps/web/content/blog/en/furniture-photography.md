@@ -1,6 +1,7 @@
 ---
 
 group: "furniture-photography"
+topic: photography
 title: "Furniture photography for online stores"
 description: "Plan and shoot a furniture gallery that shows the shape, materials and construction buyers need to see."
 date: 2026-11-19
@@ -38,7 +39,7 @@ Take the hardware and material close-ups after the full views. Photograph a seam
 | A leg blends into the background        | Move the backdrop or add fill from the side                          |
 | Two finishes look like the same variant | Repeat the lead shot at the same settings and add material close-ups |
 
-![Original three-quarter photograph of a coffee table, cropped for inspection](/blog/figures/furniture-photography/table-source.jpg "Crop from the EasyRender reference photograph. Check the visible rim and whether you can separate the supports from the background.")
+![Original three-quarter photograph of a coffee table, cropped for inspection](/blog/figures/furniture-photography/table-source.jpg "Crop from the Easy Render reference photograph. Check the visible rim and whether you can separate the supports from the background.")
 
 ## Build a shot list for one piece
 

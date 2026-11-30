@@ -1,6 +1,7 @@
 ---
 
 group: "compress-glb"
+topic: formats
 title: "How to compress a GLB and preserve useful detail"
 description: "Find what makes your GLB large, reduce geometry or textures and compare the result in the same viewer."
 date: 2026-11-28

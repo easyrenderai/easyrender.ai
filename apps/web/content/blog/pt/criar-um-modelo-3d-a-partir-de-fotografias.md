@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model-from-photos
+topic: making
 title: Como criar um modelo 3D a partir de uma fotografia
 description: Que fotografia usar, como verificar os lados que a câmara não viu, que ficheiros obtém e os limites de um modelo 3D feito a partir de uma fotografia.
 date: 2026-11-11
@@ -36,7 +37,7 @@ As vantagens e desvantagens de muitas fotografias face a uma só estão em [soft
 
 As ferramentas seguem um de dois caminhos. Algumas passam diretamente da fotografia ao modelo. Outras desenham primeiro o objeto de vários ângulos e só depois constroem o modelo a partir dessas vistas, o que dá mais informação sobre os lados escondidos.
 
-O easyrender segue o segundo caminho. Escolhemo-lo depois de um teste A/B com anúncios reais. Esse teste usou um modelo de imagem maior para a folha de ângulos; hoje a folha é desenhada por um modelo mais barato, que ainda não testámos da mesma forma.
+O Easy Render segue o segundo caminho. Escolhemo-lo depois de um teste A/B com anúncios reais. Esse teste usou um modelo de imagem maior para a folha de ângulos; hoje a folha é desenhada por um modelo mais barato, que ainda não testámos da mesma forma.
 
 A primeira fase é a folha de ângulos: uma imagem quadrada, dividida numa grelha de 3 por 3.
 
@@ -93,7 +94,7 @@ Leia a folha como uma prova de contacto. Conte as pernas, as portas e as gavetas
 
 A vista de cima permite detetar falhas que as outras vistas escondem. Uma cúpula redonda que de cima fica oval, ou um tampo mais largo numa ponta, são mais fáceis de identificar nessa vista.
 
-![Nove vistas da mesma poltrona em bouclé, de frente, de lado, de trás e de cima, desenhadas a partir da fotografia anterior](/showcase/armchair-angles.jpg "A folha de ângulos grátis que o easyrender desenhou a partir dessa fotografia, sem retoques. As costas e a vista de cima são previsões.")
+![Nove vistas da mesma poltrona em bouclé, de frente, de lado, de trás e de cima, desenhadas a partir da fotografia anterior](/showcase/armchair-angles.jpg "A folha de ângulos grátis que o Easy Render desenhou a partir dessa fotografia, sem retoques. As costas e a vista de cima são previsões.")
 
 Algumas falhas são detetadas automaticamente. As nossas verificações rejeitam uma folha com menos de 768 píxeis, uma folha em que o objeto falta em mais de duas células e outra em que mais de três das oito vistas à volta são quase cópias umas das outras.
 
@@ -101,7 +102,7 @@ Esta última verificação nasceu dos testes. Em cópias pequenas a preto e bran
 
 A contagem dos elementos precisa de uma verificação humana. Conte as portas, as gavetas e as pernas em cada célula e compare com a peça real antes de gerar o modelo. Se a pré-visualização estiver errada, mude de fotografia ou acrescente uma nota, em vez de repetir com a mesma imagem.
 
-O easyrender aceita uma nota curta com cada fotografia, para o que a imagem esconde: «quatro portas», «costas abertas», «puxadores em latão». A folha acima é um resultado real do easyrender a partir da fotografia do passo 1. A pré-visualização é grátis, duas por dia sem créditos, e só gasta créditos se gerar o modelo.
+O Easy Render aceita uma nota curta com cada fotografia, para o que a imagem esconde: «quatro portas», «costas abertas», «puxadores em latão». A folha acima é um resultado real do Easy Render a partir da fotografia do passo 1. A pré-visualização é grátis, duas por dia sem créditos, e só gasta créditos se gerar o modelo.
 
 A imagem acima é um exemplo final. A pré-visualização gratuita tem uma marca de água. [Carregar uma fotografia](/pt#try)
 
@@ -113,11 +114,11 @@ O nosso processo pede uma textura de 2048 píxeis e devolve uma só malha com um
 
 Os seis modelos da nossa montra vão de 14.590 triângulos, num vaso de barro, a 69.910, numa mesa de cabeceira com gavetas. Todos ficam abaixo dos 100.000 triângulos que o [Scene Viewer da Google](https://developers.google.com/ar/develop/scene-viewer) recomenda como máximo.
 
-![A poltrona em bouclé como modelo 3D com textura, construída a partir da fotografia do passo 1 e mostrada num visualizador 3D](/showcase/armchair.glb "O modelo que o easyrender construiu a partir dessa fotografia e da folha de ângulos, com o estofo e o aço ajustados à fotografia original e as texturas comprimidas para esta página: 25.879 triângulos, 608 KB. Arraste para o rodar e verificar as costas, e veja o tecido com luz neutra antes de publicar.")
+![A poltrona em bouclé como modelo 3D com textura, construída a partir da fotografia do passo 1 e mostrada num visualizador 3D](/showcase/armchair.glb "O modelo que o Easy Render construiu a partir dessa fotografia e da folha de ângulos, com o estofo e o aço ajustados à fotografia original e as texturas comprimidas para esta página: 25.879 triângulos, 608 KB. Arraste para o rodar e verificar as costas, e veja o tecido com luz neutra antes de publicar.")
 
 Um GLB abre-se no Blender (Ficheiro, Importar, glTF 2.0) e em visualizadores gratuitos no navegador, como a [Babylon.js Sandbox](https://sandbox.babylonjs.com/). No Blender, ative as Estatísticas nas sobreposições da vista para ler o número de triângulos. Abra o ficheiro uma vez antes de o usar e rode-o devagar.
 
-O easyrender entrega os dois ficheiros em cada modelo pronto. O USDZ é convertido a partir do GLB no seu navegador, ao descarregar, por isso os dois representam o mesmo modelo.
+O Easy Render entrega os dois ficheiros em cada modelo pronto. O USDZ é convertido a partir do GLB no seu navegador, ao descarregar, por isso os dois representam o mesmo modelo.
 
 A realidade aumentada está incluída. Use-a para observar o aspeto da peça e mantenha as medidas tiradas no objeto na ficha do produto.
 
@@ -166,7 +167,7 @@ Uma, para o image-to-3D com inteligência artificial, que deduz os lados que nã
 
 ### Que resolução deve ter a fotografia?
 
-Pelo menos 800 píxeis no lado mais curto, e mais se os tiver. O easyrender rejeita fotografias com menos de 400 píxeis, avisa abaixo de 800 e verifica a desfocagem. Daí para cima, a nitidez conta mais: amplie a 100 % num rebordo e, se não vir o veio ou a trama, o modelo também não os terá.
+Pelo menos 800 píxeis no lado mais curto, e mais se os tiver. O Easy Render rejeita fotografias com menos de 400 píxeis, avisa abaixo de 800 e verifica a desfocagem. Daí para cima, a nitidez conta mais: amplie a 100 % num rebordo e, se não vir o veio ou a trama, o modelo também não os terá.
 
 ### O image-to-3D é o mesmo que a fotogrametria?
 
@@ -174,8 +175,8 @@ Não: a fotogrametria mede o objeto a partir de muitas fotografias reais, por is
 
 ### A pré-visualização de uma fotografia em 3D é grátis?
 
-Algumas ferramentas permitem experimentar sem pagar e cobram depois por modelo ou por subscrição. A pré-visualização serve para avaliar a forma antes de gerar o ficheiro final. No easyrender a pré-visualização dos ângulos é grátis, duas por dia sem créditos, e um modelo pronto custa {{renderCredits}} créditos, ou seja {{renderPrice}} a {{creditPrice}} por crédito.
+Algumas ferramentas permitem experimentar sem pagar e cobram depois por modelo ou por subscrição. A pré-visualização serve para avaliar a forma antes de gerar o ficheiro final. No Easy Render a pré-visualização dos ângulos é grátis, duas por dia sem créditos, e um modelo pronto custa {{renderCredits}} créditos, ou seja {{renderPrice}} a {{creditPrice}} por crédito.
 
 ### Pode imprimir em 3D um modelo feito a partir de uma fotografia?
 
-Trate-o como um modelo para ecrãs, não para impressão: a fotografia não mostrou todos os lados e o modelo não guarda medidas, por isso a impressão não corresponderia à peça real. O easyrender exporta GLB e USDZ para a web e para RA, não STL. Para uma peça impressa, modele-a em CAD a partir de medidas reais.
+Trate-o como um modelo para ecrãs, não para impressão: a fotografia não mostrou todos os lados e o modelo não guarda medidas, por isso a impressão não corresponderia à peça real. O Easy Render exporta GLB e USDZ para a web e para RA, não STL. Para uma peça impressa, modele-a em CAD a partir de medidas reais.

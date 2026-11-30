@@ -1,6 +1,7 @@
 ---
 
 group: "white-background-product-photography"
+topic: photography
 title: "Produktfotos mit weißem Hintergrund"
 description: "So beleuchtest du einen weißen Hintergrund, ohne dass helle Produktkanten, feine Texturen oder der Schatten unter dem Produkt verloren gehen."
 date: 2026-11-24

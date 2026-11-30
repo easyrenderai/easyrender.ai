@@ -1,6 +1,7 @@
 ---
 
 group: "3d-file-formats"
+topic: formats
 title: "3D file formats for web, AR and editing"
 description: "Choose a 3D file format for a web viewer, augmented reality or editing, and check which textures and animations survive the handoff."
 date: 2026-11-22
@@ -43,7 +44,7 @@ Open the result in the receiving app without access to your working folder. Rota
 | A motion clip is missing           | Confirm the sender used a format with animation support and exported the clip   |
 | Material is flat after exchange    | Inspect which property maps the original exporter and the receiving app support |
 
-![An exported vase GLB reopened in Blender](/blog/figures/3d-file-formats/blender-reopen.jpg "We reopened a GLB exported from the EasyRender vase on a clean Blender scene and rendered this inspection view.")
+![An exported vase GLB reopened in Blender](/blog/figures/3d-file-formats/blender-reopen.jpg "We reopened a GLB exported from the Easy Render vase on a clean Blender scene and rendered this inspection view.")
 
 ## What changed when we removed a file?
 

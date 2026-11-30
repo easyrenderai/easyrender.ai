@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Produktseiten mit n8n: Texte, Bilder und 3D"
 description: "Erstelle Produktseiten als Shop-Entwurf. So verknüpfst du in n8n geprüfte Katalogdaten, Bilder und 3D-Modelle und gibst die Kosten separat frei."
 date: 2026-11-18
@@ -40,7 +41,7 @@ Prüfe in n8n, ob alle Felder vorhanden sind und beide Listen als Arrays vorlieg
 
 Das Vasenbeispiel zeigt, was du pro Artikel ablegen kannst: das Ausgangsfoto, die ausgewählten Ansichten und das Modell. Das interaktive Modell liegt als GLB-Datei vor, der binären Variante des [glTF-Formats](https://www.khronos.org/gltf/). Öffne sie separat und vergleiche die sichtbare Form und Oberfläche mit dem Foto.
 
-![Ausgangsfoto der Vase, generierte Ansichten und ein Standbild des 3D-Modells](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "EasyRender-Beispiel. In der Mitte stehen die generierten Ansichten, rechts ein Standbild des Modells.")
+![Ausgangsfoto der Vase, generierte Ansichten und ein Standbild des 3D-Modells](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Easy-Render-Beispiel. In der Mitte stehen die generierten Ansichten, rechts ein Standbild des Modells.")
 
 | Datei        | Beispiel                                      |
 | ------------ | --------------------------------------------- |
@@ -75,7 +76,7 @@ Die [API-Referenz](https://easyrender.ai/api/openapi.json) enthält die Felder u
 
 Führe Text und Medien nach `sku` und `source_version` zusammen. Speichere Bildserien-ID, Render-ID, Textversion und Shop-Medien-IDs beim Datensatz. Wenn bei einem kostenpflichtigen Aufruf die Antwort ausbleibt, kläre zuerst, ob der Auftrag schon existiert.
 
-[Der Leitfaden für 3D im Onlineshop erklärt](/de/ratgeber/3d-modelle-fuer-onlineshops), wie du die Medien im Shop prüfst. Die [Shopify-API-Dokumentation](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) beschreibt Upload, Verarbeitung und Zuordnung zur Produktseite. Lade die private GLB-Datei mit dem EasyRender-Schlüssel herunter und verwende für den Upload die Zugangsdaten des Shops.
+[Der Leitfaden für 3D im Onlineshop erklärt](/de/ratgeber/3d-modelle-fuer-onlineshops), wie du die Medien im Shop prüfst. Die [Shopify-API-Dokumentation](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) beschreibt Upload, Verarbeitung und Zuordnung zur Produktseite. Lade die private GLB-Datei mit dem Easy-Render-Schlüssel herunter und verwende für den Upload die Zugangsdaten des Shops.
 
 | Prüfergebnis                                                  | Nächste Aktion                                    |
 | ------------------------------------------------------------- | ------------------------------------------------- |
@@ -95,9 +96,9 @@ n8n kann die Dienste zur Text-, Bild- und Modellerstellung verbinden und den Sho
 
 Die Vorschau zu einem Produktfoto ist kostenlos. Für eine Bildserie aus der API und für den anschließenden 3D-Build fallen separat Credits an. Prüfe den Preis für die Bildserie und den Restbetrag für den konkreten Render vor der jeweiligen Freigabe. Plane Textdienst und n8n-Betrieb gesondert ein.
 
-### Brauche ich einen eigenen EasyRender-Knoten für n8n?
+### Brauche ich einen eigenen Easy-Render-Knoten für n8n?
 
-Der mitgelieferte HTTP-Request-Knoten reicht für den beschriebenen Ablauf aus. Trage den EasyRender-Schlüssel einmal in den Zugangsdaten ein und verwende diesen Eintrag in den API-Knoten für Auftrag, Status und Download. Speichere die jeweiligen IDs, damit du die Statusabfrage später fortsetzen kannst, falls der Workflow seine Frist erreicht.
+Der mitgelieferte HTTP-Request-Knoten reicht für den beschriebenen Ablauf aus. Trage den Easy-Render-Schlüssel einmal in den Zugangsdaten ein und verwende diesen Eintrag in den API-Knoten für Auftrag, Status und Download. Speichere die jeweiligen IDs, damit du die Statusabfrage später fortsetzen kannst, falls der Workflow seine Frist erreicht.
 
 ### Veröffentlicht der Workflow die Produktseite automatisch?
 

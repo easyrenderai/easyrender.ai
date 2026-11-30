@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model
+topic: making
 title: "Come creare un modello 3D: cinque metodi, anche da una foto"
 description: "Come creare un modello 3D in cinque modi, da Blender a una sola foto: cosa serve a ciascun metodo, quanto tempo chiede, dove fallisce e come scegliere."
 date: 2026-11-16
@@ -60,9 +61,9 @@ Gli strumenti di IA creano un modello da una foto, il cosiddetto image-to-3D, o 
 
 Il metodo è lo stesso in ogni strumento: una foto nitida dell'oggetto intero su uno sfondo semplice, poi il controllo dei lati nascosti prima di tenere il risultato. Ogni passo è in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto).
 
-![Nove viste di una poltrona lounge in bouclé con struttura in acciaio: fronte, fianchi, retro e alto](/showcase/armchair-angles.jpg "Un'anteprima gratuita con più angolazioni che easyrender ha disegnato da una sola foto di catalogo di questa poltrona, senza ritocchi. Controlla il retro e la vista dall'alto prima di generare il modello.")
+![Nove viste di una poltrona lounge in bouclé con struttura in acciaio: fronte, fianchi, retro e alto](/showcase/armchair-angles.jpg "Un'anteprima gratuita con più angolazioni che Easy Render ha disegnato da una sola foto di catalogo di questa poltrona, senza ritocchi. Controlla il retro e la vista dall'alto prima di generare il modello.")
 
-easyrender è uno di questi strumenti. Mostra un'anteprima gratis di ogni angolazione, e un modello finito costa {{renderCredits}} crediti ({{renderPrice}}). Modella oggetti singoli, come mobili, complementi d'arredo e facciate di edifici, non stanze intere, e i loghi piccoli risultano poco nitidi. [Carica una foto](/it#try)
+Easy Render è uno di questi strumenti. Mostra un'anteprima gratis di ogni angolazione, e un modello finito costa {{renderCredits}} crediti ({{renderPrice}}). Modella oggetti singoli, come mobili, complementi d'arredo e facciate di edifici, non stanze intere, e i loghi piccoli risultano poco nitidi. [Carica una foto](/it#try)
 
 Anche Meshy e Tripo trasformano immagini in modelli 3D e aggiungono il text-to-3D, ognuno con i suoi prezzi. Prova la stessa foto in due strumenti prima di sceglierne uno per un catalogo.
 
@@ -76,7 +77,7 @@ Prepara un buon brief: foto da ogni lato, primi piani di ogni materiale, formato
 
 Anche con un software gratuito devi mettere in conto il tempo di lavoro. Un artista fa un preventivo a modello, in base alla complessità. App di scansione e strumenti di IA fanno pagare a modello o in abbonamento, spesso dopo un piano gratuito o un'anteprima gratis.
 
-Su easyrender i crediti costano {{creditPrice}} l'uno e si comprano a consumo, da {{paygMinCredits}} crediti. Il piano Pro costa {{proPrice}} al mese per {{proCredits}} crediti, e i crediti non scadono.
+Su Easy Render i crediti costano {{creditPrice}} l'uno e si comprano a consumo, da {{paygMinCredits}} crediti. Il piano Pro costa {{proPrice}} al mese per {{proCredits}} crediti, e i crediti non scadono.
 
 ## Come si controlla un modello finito?
 
@@ -116,7 +117,7 @@ Sì, con uno strumento da immagine a 3D, che stima i lati che la fotocamera non 
 
 ### A cosa serve un modello creato da una foto?
 
-Serve a mostrare l'aspetto di un oggetto sullo schermo: puoi ruotarlo, guardare i fianchi e controllare il retro. easyrender esporta GLB e USDZ per il web e la realtà aumentata. Le parti non visibili nella foto restano stime da confrontare con il prodotto.
+Serve a mostrare l'aspetto di un oggetto sullo schermo: puoi ruotarlo, guardare i fianchi e controllare il retro. Easy Render esporta GLB e USDZ per il web e la realtà aumentata. Le parti non visibili nella foto restano stime da confrontare con il prodotto.
 
 ### In che formato deve essere un modello 3D?
 

@@ -1,6 +1,7 @@
 ---
 
 group: "shopify-3d-models"
+topic: stores
 title: "How to add 3D models to Shopify products"
 description: "Upload a product model in Shopify, check your theme and test how shoppers see it on web and mobile."
 date: 2026-11-20
@@ -38,7 +39,7 @@ If the model works in the admin but not the storefront, inspect the theme’s pr
 | The model opens but the finish changed       | Compare the processed model with the source under similar lighting |
 | Model is slow on a phone                     | Compare transfer size and time to first usable interaction         |
 
-![EasyRender swivel chair GLB opened locally in Blender](/blog/figures/shopify-3d-models/chair-inspection.webp "We reopened the source GLB in Blender to inspect it before upload. Check Shopify processing and the gallery independently using your own store’s preview.")
+![Easy Render swivel chair GLB opened locally in Blender](/blog/figures/shopify-3d-models/chair-inspection.webp "We reopened the source GLB in Blender to inspect it before upload. Check Shopify processing and the gallery independently using your own store’s preview.")
 
 ## Check what Shopify accepts
 

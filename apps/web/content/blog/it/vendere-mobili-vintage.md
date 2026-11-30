@@ -1,6 +1,7 @@
 ---
 
 group: sell-vintage-furniture-online
+topic: stores
 title: "Vendere mobili vintage online: piattaforme, foto, spedizione"
 description: "Vendere mobili vintage online: dove pubblicarli, come dare il prezzo partendo dal venduto, come fotografare i difetti, cosa scrivere e come spedire."
 date: 2026-11-15
@@ -12,7 +13,7 @@ cta: Scatta una foto del pezzo alla luce del giorno, a tre quarti, e guarda come
 
 Per vendere mobili vintage online scegli una piattaforma adatta al valore del pezzo, stabilisci il prezzo confrontando le vendite concluse, fotografalo alla luce del giorno da ogni lato, difetti compresi, e scrivi un annuncio con produttore, epoca, materiale e misure prese da te. Subito e Facebook Marketplace vanno bene per le vendite locali, 1stDibs per il design firmato.
 
-![Illustrazione di una credenza modernista in teak con ante scorrevoli e gambe affusolate, il lato sinistro in legno vero che sfuma a destra in argilla grigia opaca con un reticolo bianco, su fondo scuro](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Illustrazione, non un risultato di easyrender: una credenza disegnata in teak da un lato e come superficie in argilla con reticolo dall'altro.")
+![Illustrazione di una credenza modernista in teak con ante scorrevoli e gambe affusolate, il lato sinistro in legno vero che sfuma a destra in argilla grigia opaca con un reticolo bianco, su fondo scuro](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Illustrazione, non un risultato di Easy Render: una credenza disegnata in teak da un lato e come superficie in argilla con reticolo dall'altro.")
 
 ## Dove vendere mobili vintage online?
 
@@ -102,7 +103,7 @@ Per un corriere, prepara il pezzo in quest'ordine:
 5. Chiudi cassetti e ante con il nastro, sopra le coperte.
 6. Fotografalo prima di imballarlo e di nuovo appena prima che parta, in caso di reclamo per danni.
 
-![Illustrazione di una cassettiera vintage in pino preparata per il corriere: coperta da una coperta da trasloco, gambe smontate e avvolte, e un sacchetto di viti nel primo cassetto](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "Un'illustrazione, non una foto né un risultato di easyrender: avvolta nelle coperte, gambe smontate, viti nel sacchetto con l'etichetta dentro un cassetto.")
+![Illustrazione di una cassettiera vintage in pino preparata per il corriere: coperta da una coperta da trasloco, gambe smontate e avvolte, e un sacchetto di viti nel primo cassetto](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "Un'illustrazione, non una foto né un risultato di Easy Render: avvolta nelle coperte, gambe smontate, viti nel sacchetto con l'etichetta dentro un cassetto.")
 
 ## Come vendere mobili antichi: cosa cambia?
 
@@ -119,7 +120,7 @@ Un pezzo vintage non ha un servizio fotografico di catalogo né un secondo esemp
 Un modello 3D fatto da una buona foto permette a quell'acquirente di girare il pezzo sullo schermo. L'abbiamo provato con un comodino in legno massello, fotografato una sola volta di fronte.
 
 ![Un comodino in legno massello con due cassetti, fotografato dritto di fronte su fondo bianco](/showcase/bedside-table.jpg "La foto di un comodino in legno massello.")
-![Il modello 3D costruito da quella foto, un comodino in legno visto a tre quarti in un visualizzatore](/showcase/bedside-table.glb "Il modello che easyrender ne ha ricavato. Giralo per vedere i fianchi e la profondità che la foto frontale non poteva mostrare.")
+![Il modello 3D costruito da quella foto, un comodino in legno visto a tre quarti in un visualizzatore](/showcase/bedside-table.glb "Il modello che Easy Render ne ha ricavato. Giralo per vedere i fianchi e la profondità che la foto frontale non poteva mostrare.")
 
 Nell'annuncio foto e modello hanno ruoli diversi. Il modello mostra una ricostruzione della forma: il profilo del piano, l'inclinazione delle gambe, l'aspetto dei fianchi. I lati non visibili nella foto sono stime da controllare. Lo stato è compito delle fotografie: usura, riparazioni, un nodo nella venatura o una maniglia sostituita, ognuno ripreso da vicino alla luce del giorno.
 

@@ -1,6 +1,7 @@
 ---
 
 group: product-photography-for-ecommerce
+topic: photography
 title: Fotografia de produto para ecommerce numa loja pequena
 description: Fotografia de produto para ecommerce com pouco orçamento: uma luz suave, um fundo liso, uma lista de disparos fixa e o que pedem a Amazon e a Shopify.
 date: 2026-11-12
@@ -78,7 +79,7 @@ Mantenha a mesma ordem para todos os produtos. Quem compra aprende onde olhar, e
 A imagem principal a três quartos mostra a frente e um lado ao mesmo tempo. Quem compra percebe a forma logo na miniatura.
 
 ![Poltrona em bouclé mostarda com estrutura de aço, vista a direito de frente: veem-se as almofadas, mas não a profundidade do assento](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "De frente: veem-se as almofadas, não a profundidade. Fica como imagem 2.")
-![A mesma poltrona a três quartos, com a frente, um lado da estrutura de aço e a profundidade do assento](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "A três quartos: frente, lado e profundidade no mesmo enquadramento. Esta é a imagem principal. As duas vistas são células da folha de ângulos que o easyrender desenhou a partir de uma fotografia de catálogo, não fotografias.")
+![A mesma poltrona a três quartos, com a frente, um lado da estrutura de aço e a profundidade do assento](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "A três quartos: frente, lado e profundidade no mesmo enquadramento. Esta é a imagem principal. As duas vistas são células da folha de ângulos que o Easy Render desenhou a partir de uma fotografia de catálogo, não fotografias.")
 
 Para uma vista a três quartos, rode o produto, não a câmara. Rode-o entre 30 e 45 graus em relação à objetiva, de modo que um lado se veja bem mas a frente continue em destaque.
 
@@ -126,11 +127,11 @@ Para testar uma nova sessão, mude só as fotografias. Mantenha o preço, o tít
 
 Sim, se seguirem as mesmas regras. Uma imagem principal nítida, a três quartos e sobre fundo liso, está perto do que as ferramentas de image-to-3D precisam. Os passos estão em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias), e os outros caminhos em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 
-A exportação de 2048 píxeis de que falámos chega bem. O easyrender rejeita fotografias com menos de 400 píxeis no lado mais curto e avisa abaixo de 800, por isso o risco é uma miniatura do fornecedor, não a sua câmara.
+A exportação de 2048 píxeis de que falámos chega bem. O Easy Render rejeita fotografias com menos de 400 píxeis no lado mais curto e avisa abaixo de 800, por isso o risco é uma miniatura do fornecedor, não a sua câmara.
 
 Uma rotação 360 é outra coisa: um conjunto de fotografias tiradas num prato giratório, que o cliente percorre. Um modelo 3D é um único ficheiro que o cliente roda à vontade. [Fotografia 360 ou modelo 3D](/pt/comparacoes/360-vs-3d) explica como se faz cada um, quanto custa e quando escolher qual.
 
-O easyrender constrói um modelo a partir de uma dessas fotografias e mostra primeiro uma pré-visualização grátis de todos os ângulos. Funciona com peças soltas, como um candeeiro de pé ou uma poltrona, por isso dê-lhe a peça sozinha e não uma divisão decorada. [Carregar uma fotografia](/pt#try)
+O Easy Render constrói um modelo a partir de uma dessas fotografias e mostra primeiro uma pré-visualização grátis de todos os ângulos. Funciona com peças soltas, como um candeeiro de pé ou uma poltrona, por isso dê-lhe a peça sozinha e não uma divisão decorada. [Carregar uma fotografia](/pt#try)
 
 ## Quais são os erros mais comuns?
 

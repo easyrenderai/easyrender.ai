@@ -1,6 +1,7 @@
 ---
 
 group: "furniture-photography"
+topic: photography
 title: "Cómo fotografiar muebles para venderlos online"
 description: "Organiza la luz y las vistas de un mueble para que se entiendan su forma, acabado y construcción."
 date: 2026-11-19
@@ -38,7 +39,7 @@ Haz los primeros planos al terminar las vistas generales. Enseña una unión o c
 | Una pata se confunde con el fondo             | Mueve el fondo o añade luz de relleno lateral      |
 | Dos acabados parecen la misma variante        | Repite el encuadre y añade detalles del material   |
 
-![Fotografía original de una mesa de centro en tres cuartos](/blog/figures/furniture-photography/table-source.jpg "Recorte de la foto de referencia de EasyRender. Sigue el borde de la tapa circular y comprueba que los apoyos se distinguen del fondo.")
+![Fotografía original de una mesa de centro en tres cuartos](/blog/figures/furniture-photography/table-source.jpg "Recorte de la foto de referencia de Easy Render. Sigue el borde de la tapa circular y comprueba que los apoyos se distinguen del fondo.")
 
 ## Prepara la lista de fotos para una pieza
 

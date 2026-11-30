@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Créer une fiche produit avec n8n : texte, images et 3D"
 description: "Créez un brouillon de fiche produit dans n8n avec un texte vérifié, des visuels et un modèle 3D. Gardez la main sur les dépenses et la publication."
 date: 2026-11-18
@@ -38,9 +39,9 @@ Vérifiez que les cinq champs sont présents et que les deux listes sont bien de
 
 ## À quoi ressemble le dossier à valider ?
 
-Ce vase de la galerie EasyRender permet de comparer la photo, la planche de vues et le modèle exporté. Ouvrez le [modèle du vase](/showcase/vase.glb) à part pour comparer sa silhouette et sa finition à celles de la photo. Le GLB est la variante binaire du [format glTF](https://www.khronos.org/gltf/).
+Ce vase de la galerie Easy Render permet de comparer la photo, la planche de vues et le modèle exporté. Ouvrez le [modèle du vase](/showcase/vase.glb) à part pour comparer sa silhouette et sa finition à celles de la photo. Le GLB est la variante binaire du [format glTF](https://www.khronos.org/gltf/).
 
-![Photo d’origine du vase, vues générées et image fixe du modèle 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Exemple EasyRender. Les vues générées sont au centre et l’image fixe du modèle se trouve à droite.")
+![Photo d’origine du vase, vues générées et image fixe du modèle 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Exemple Easy Render. Les vues générées sont au centre et l’image fixe du modèle se trouve à droite.")
 
 | Fichier            | Exemple                                                |
 | ------------------ | ------------------------------------------------------ |
@@ -75,7 +76,7 @@ Consultez le [schéma de l’API](https://easyrender.ai/api/openapi.json) pour l
 
 Réunissez le texte et les visuels sur `sku` et `source_version`. Enregistrez aussi les identifiants du lot de vues, du rendu et des médias dans la boutique. Si une requête payante ne répond pas, vérifiez que le service n’a pas déjà créé la tâche avant de la relancer.
 
-Le [guide des médias Shopify](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) détaille l’importation, le traitement du fichier et son rattachement au produit. Téléchargez le GLB privé avec la clé EasyRender, puis utilisez les identifiants de la boutique pour l’importer. Vérifiez le traitement du média avant de contrôler la fiche dans le thème.
+Le [guide des médias Shopify](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) détaille l’importation, le traitement du fichier et son rattachement au produit. Téléchargez le GLB privé avec la clé Easy Render, puis utilisez les identifiants de la boutique pour l’importer. Vérifiez le traitement du média avant de contrôler la fiche dans le thème.
 
 | Situation                                         | Action                                                                    |
 | ------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -95,9 +96,9 @@ n8n peut relier la génération du texte et des visuels à la création d’un b
 
 L’aperçu à partir d’une photo est gratuit. La création d’un lot de vues consomme des crédits et la génération du modèle 3D donne lieu à une autre dépense. Vérifiez le coût avant chacune de ces deux étapes et prévoyez les éventuels frais du service de rédaction et de l’hébergement n8n.
 
-### Faut-il un nœud EasyRender spécifique dans n8n ?
+### Faut-il un nœud Easy Render spécifique dans n8n ?
 
-Le nœud HTTP Request intégré suffit pour ce workflow. Configurez les identifiants EasyRender une fois, puis réutilisez-les pour créer la tâche, vérifier son état et télécharger le fichier. Conservez les identifiants des tâches pour pouvoir reprendre les vérifications si le workflow atteint son délai maximum.
+Le nœud HTTP Request intégré suffit pour ce workflow. Configurez les identifiants Easy Render une fois, puis réutilisez-les pour créer la tâche, vérifier son état et télécharger le fichier. Conservez les identifiants des tâches pour pouvoir reprendre les vérifications si le workflow atteint son délai maximum.
 
 ### Le workflow met-il automatiquement les produits en ligne ?
 

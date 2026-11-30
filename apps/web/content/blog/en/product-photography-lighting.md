@@ -1,6 +1,7 @@
 ---
 
 group: "product-photography-lighting"
+topic: photography
 title: "Product photography lighting: three simple setups"
 description: "Light matte, glossy and textured products with one source. See what a reflector, a larger light and a change in angle do before your next catalog shoot."
 date: 2026-11-30

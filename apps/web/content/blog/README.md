@@ -32,7 +32,7 @@ Body in markdown. Supported: `##`/`###`/`####` headings, paragraphs, `-` and `1.
   from `@easyrender/harness`, the same source as the pricing page.
 - **Images**: `![Alt text that describes the picture](/showcase/armchair.jpg "Optional caption")`
   on a line of its own. Only paths listed in `lib/blog/images.ts` render (with `next/image`, their
-  real width and height, lazy loading; the hero is preloaded). Only real easyrender output, real
+  real width and height, lazy loading; the hero is preloaded). Only real Easy Render output, real
   screenshots, crops of them and drawn illustrations captioned as such go in that list. Any other
   path shows as text and fails `content.test.ts`.
 - **3D models**: the same syntax with a GLB, `![Alt text](/showcase/armchair.glb "Caption")`. Only
@@ -57,7 +57,7 @@ Body in markdown. Supported: `##`/`###`/`####` headings, paragraphs, `-` and `1.
   object, never one of the home demo objects (the armchair), and no image is reused across guides.
   It is at least 1200 pixels wide, registered in `BLOG_IMAGES`, and it is also the guide's
   BlogPosting and Open Graph image. Other illustrations live in the same folder, and every one
-  says in its caption that it is an illustration, never an easyrender result; an illustration is
+  says in its caption that it is an illustration, never an Easy Render result; an illustration is
   never presented as product output.
 - **Crops**: a second picture of an object already shown in another guide is its own file under
   `public/blog/figures/{slug}/`, cropped from the real asset and registered in `BLOG_IMAGES`, with
@@ -73,7 +73,7 @@ Body in markdown. Supported: `##`/`###`/`####` headings, paragraphs, `-` and `1.
 - **Missing images**: leave `<!-- IMAGE PENDING: what the picture must show -->`. Comments are
   stripped before rendering, structured data and llms-full.txt. A drawn illustration that is still
   to be generated is `<!-- ILLUSTRATION PENDING: target path, ratio, what it shows -->`; its caption
-  has to say it is an illustration, never an easyrender result, and it is only added once the file
+  has to say it is an illustration, never an Easy Render result, and it is only added once the file
   exists.
 - **FAQ**: a `## FAQ` section with one `### Question?` per item. It always renders as an accordion
   (the shadcn `Accordion`), with every answer mounted in the server HTML while closed and shown

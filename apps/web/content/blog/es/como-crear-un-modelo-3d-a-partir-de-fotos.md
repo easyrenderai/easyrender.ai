@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model-from-photos
+topic: making
 title: Cómo generar un modelo 3D a partir de fotos
 description: Qué foto usar, cómo revisar los lados que la cámara no vio, qué archivos obtienes y qué no puede hacer un modelo hecho a partir de una sola foto.
 date: 2026-11-15
@@ -41,7 +42,7 @@ Las ventajas e inconvenientes de cada vía están en [software de fotogrametría
 
 Las herramientas siguen uno de dos caminos. Unas pasan directamente de la foto al modelo. Otras dibujan primero el objeto desde varios ángulos y luego construyen el modelo a partir de esas vistas, lo que les da más información sobre los lados ocultos.
 
-easyrender sigue el segundo camino y combina varios modelos de IA: uno dibuja las vistas y otro construye la malla. Lo elegimos tras una prueba A/B con fichas reales. Aquella prueba usó un modelo de imagen más grande para la hoja de ángulos; hoy la dibuja uno más barato que aún no hemos probado de la misma forma.
+Easy Render sigue el segundo camino y combina varios modelos de IA: uno dibuja las vistas y otro construye la malla. Lo elegimos tras una prueba A/B con fichas reales. Aquella prueba usó un modelo de imagen más grande para la hoja de ángulos; hoy la dibuja uno más barato que aún no hemos probado de la misma forma.
 
 La primera fase es la hoja de ángulos: una imagen cuadrada dividida en una cuadrícula de 3 × 3. Ocho casillas rodean el objeto en pasos de 45 grados, y la novena lo mira desde arriba. Todas van sobre blanco, con luz suave y el objeto entero centrado.
 
@@ -102,7 +103,7 @@ Ese último control salió de las pruebas. En copias pequeñas en escala de gris
 
 La comprobación del número de piezas requiere una revisión humana. Cuenta puertas, cajones y patas en cada casilla frente a la pieza real antes de generar el modelo. Si la previsualización está mal, cambia la foto o añádele una nota en lugar de repetir con lo mismo.
 
-easyrender acepta una nota corta con cada foto para lo que la foto esconde: «cuatro puertas», «trasera abierta», «tiradores de latón». La vista previa de ángulos es gratuita dentro de tu cupo diario. Puedes revisarla antes de decidir si generas el modelo 3D. La vista previa lleva una marca de agua; arriba se muestra un ejemplo finalizado. [Sube una foto](/es#try)
+Easy Render acepta una nota corta con cada foto para lo que la foto esconde: «cuatro puertas», «trasera abierta», «tiradores de latón». La vista previa de ángulos es gratuita dentro de tu cupo diario. Puedes revisarla antes de decidir si generas el modelo 3D. La vista previa lleva una marca de agua; arriba se muestra un ejemplo finalizado. [Sube una foto](/es#try)
 
 ## Paso 4: genera el modelo y descarga los archivos
 
@@ -116,7 +117,7 @@ Los seis modelos de nuestro escaparate van de 14.590 triángulos en un jarrón d
 
 Un GLB se abre en Blender (Archivo, Importar, glTF 2.0) y en visores gratuitos del navegador, como el [Babylon.js Sandbox](https://sandbox.babylonjs.com/). En Blender, activa Estadísticas en las superposiciones del visor para ver los triángulos. Ábrelo una vez antes de usarlo en ningún sitio y gíralo despacio.
 
-easyrender te da los dos archivos con cada modelo terminado. El USDZ se convierte a partir del GLB en tu navegador al descargarlo, así que los dos siempre coinciden. La realidad aumentada está incluida, y los visores de RA colocan el modelo con el tamaño guardado en el archivo, así que deja las medidas reales en el anuncio.
+Easy Render te da los dos archivos con cada modelo terminado. El USDZ se convierte a partir del GLB en tu navegador al descargarlo, así que los dos siempre coinciden. La realidad aumentada está incluida, y los visores de RA colocan el modelo con el tamaño guardado en el archivo, así que deja las medidas reales en el anuncio.
 
 Qué hay dentro de cada archivo lo explican [qué es un archivo GLB](/es/guias/archivo-glb) y [qué es un archivo USDZ](/es/guias/archivo-usdz).
 
@@ -163,7 +164,7 @@ Una, para la imagen a 3D con IA, que deduce los lados que no ve. La fotogrametr�
 
 ### ¿Qué resolución debe tener la foto?
 
-Al menos 800 píxeles en el lado más corto, y más si los tienes. easyrender rechaza las fotos de menos de 400, avisa por debajo de 800 y revisa el desenfoque. A partir de ahí manda la nitidez: amplía un borde al 100 % y, si no se ve la veta o el trenzado, el modelo tampoco lo enseñará.
+Al menos 800 píxeles en el lado más corto, y más si los tienes. Easy Render rechaza las fotos de menos de 400, avisa por debajo de 800 y revisa el desenfoque. A partir de ahí manda la nitidez: amplía un borde al 100 % y, si no se ve la veta o el trenzado, el modelo tampoco lo enseñará.
 
 ### ¿La imagen a 3D es lo mismo que la fotogrametría?
 
@@ -171,8 +172,8 @@ No. La fotogrametría mide el objeto a partir de muchas fotos reales, así que c
 
 ### ¿Es gratis convertir una foto en un modelo 3D?
 
-Conviene distinguir la previsualización del archivo final. La mayoría de las herramientas tiene un plan gratuito o una previsualización gratis y luego cobra por modelo o por suscripción. En easyrender la previsualización es gratis, dos al día sin créditos, y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}), a {{creditPrice}} el crédito.
+Conviene distinguir la previsualización del archivo final. La mayoría de las herramientas tiene un plan gratuito o una previsualización gratis y luego cobra por modelo o por suscripción. En Easy Render la previsualización es gratis, dos al día sin créditos, y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}), a {{creditPrice}} el crédito.
 
 ### ¿Se puede imprimir en 3D un modelo hecho a partir de una foto?
 
-Tómalo como un modelo para pantallas, no para imprimir. La foto no enseñaba todos los lados y el modelo no trae un tamaño medido, así que la pieza impresa no coincidiría con la real. easyrender exporta GLB y USDZ para la web y la RA, no archivos de impresión. Para ese uso necesitas un modelo preparado específicamente para impresión.
+Tómalo como un modelo para pantallas, no para imprimir. La foto no enseñaba todos los lados y el modelo no trae un tamaño medido, así que la pieza impresa no coincidiría con la real. Easy Render exporta GLB y USDZ para la web y la RA, no archivos de impresión. Para ese uso necesitas un modelo preparado específicamente para impresión.

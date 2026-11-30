@@ -1,6 +1,7 @@
 ---
 
 group: "3d-file-formats"
+topic: formats
 title: "Qué formato 3D elegir para web, RA o edición"
 description: "Elige un formato 3D para visor web, realidad aumentada o edición y comprueba qué texturas y animaciones se conservan."
 date: 2026-11-22
@@ -43,7 +44,7 @@ Reabre el resultado en la aplicación de destino desde una carpeta limpia. Gira 
 | Falta una secuencia           | Comprueba el formato y qué animaciones se incluyeron al exportar     |
 | El material pierde relieve    | Comprueba qué mapas admiten el exportador y la aplicación de destino |
 
-![GLB del jarrón reabierto en Blender](/blog/figures/3d-file-formats/blender-reopen.jpg "Reabrimos una exportación del jarrón de EasyRender en una escena limpia de Blender y renderizamos esta vista de comprobación.")
+![GLB del jarrón reabierto en Blender](/blog/figures/3d-file-formats/blender-reopen.jpg "Reabrimos una exportación del jarrón de Easy Render en una escena limpia de Blender y renderizamos esta vista de comprobación.")
 
 ## ¿Qué pasó al quitar un archivo?
 

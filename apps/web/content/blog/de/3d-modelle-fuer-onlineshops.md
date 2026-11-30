@@ -1,6 +1,7 @@
 ---
 
 group: 3d-models-for-ecommerce
+topic: stores
 title: "3D-Modelle für Onlineshops: So erstellst du sie"
 description: "Was ein 3D-Produktmodell bringt, welche Dateien ein Shop braucht (GLB und USDZ), vier Wege zum Modell und die Grenzen, die du vorher kennen solltest."
 date: 2026-11-15
@@ -13,14 +14,14 @@ cta: Nimm ein Stück mit Tiefe, einen Sessel oder ein Sideboard, und prüf jede 
 
 Ein 3D-Modell für den Onlineshop ist eine Datei, meist GLB oder USDZ, mit der Käufer ein Produkt am Bildschirm drehen und es am Handy per AR in ihren Raum stellen können. Shops kommen auf vier Wegen an solche Modelle: über einen 3D-Artist, über die CAD-Daten des Herstellers, durch Scannen des Produkts oder mit KI aus einem einzigen Foto.
 
-![Illustration eines braunen Leder-Loafers neben seinem Schuhkarton, die Spitze aus echtem Leder, die Ferse aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustration, kein Ergebnis von easyrender: ein Loafer, halb aus Leder, halb als Ton- und Drahtgittermodell gezeichnet, neben seinem Karton.")
+![Illustration eines braunen Leder-Loafers neben seinem Schuhkarton, die Spitze aus echtem Leder, die Ferse aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustration, kein Ergebnis von Easy Render: ein Loafer, halb aus Leder, halb als Ton- und Drahtgittermodell gezeichnet, neben seinem Karton.")
 
 ## Was bringt ein 3D-Modell auf der Produktseite?
 
 Ein Foto zeigt die Ansicht, die du gewählt hast. Bei einem 3D-Modell wählt der Käufer: die Rückseite eines Bücherregals, die Unterseite eines Couchtischs, die Form des Polsters eines Loungesessels.
 
 ![Ein grau gepolsterter Drehsessel auf seinem Katalogfoto, schräg von hinten gesehen](/showcase/swivel-chair.jpg "Das Katalogfoto: eine Ansicht, von hinten, vom Fotografen gewählt.")
-![Derselbe graue Drehsessel als 3D-Modell in einem Viewer, den der Käufer drehen kann, um Front und Sitzfläche zu sehen](/showcase/swivel-chair.glb "Das Modell, das easyrender aus diesem Foto gebaut hat: Der Käufer wählt die Ansicht. Die Front ist abgeleitet, denn das Foto zeigt nur die Rückseite.")
+![Derselbe graue Drehsessel als 3D-Modell in einem Viewer, den der Käufer drehen kann, um Front und Sitzfläche zu sehen](/showcase/swivel-chair.glb "Das Modell, das Easy Render aus diesem Foto gebaut hat: Der Käufer wählt die Ansicht. Die Front ist abgeleitet, denn das Foto zeigt nur die Rückseite.")
 
 Auf iPhone und iPad öffnet sich eine USDZ-Datei in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) und stellt das Objekt über die Kamera in den Raum. Auf Android macht Googles [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) dasselbe mit einer GLB-Datei.
 
@@ -87,9 +88,9 @@ Fazit: gut geeignet für Stücke mit Struktur, die in deinem Lager stehen, etwa 
 
 ### Mit KI aus einem Foto erzeugen
 
-Bild-zu-3D-Werkzeuge wie Meshy, Tripo und easyrender starten mit einem einzigen Bild. Das ist der einzige Weg, wenn du ein Lieferantenfoto hast und nicht an das Stück herankommst. Das Foto zeigt nur eine Seite, deshalb prüfst du die Rückseite in der Vorschau, bevor du das Modell behältst.
+Bild-zu-3D-Werkzeuge wie Meshy, Tripo und Easy Render starten mit einem einzigen Bild. Das ist der einzige Weg, wenn du ein Lieferantenfoto hast und nicht an das Stück herankommst. Das Foto zeigt nur eine Seite, deshalb prüfst du die Rückseite in der Vorschau, bevor du das Modell behältst.
 
-![Neun Ansichten einer matten Steinzeugvase, gezeichnet aus einem Produktfoto](/showcase/vase-angles.jpg "Ein Ansichtsblatt, das easyrender aus einem Foto einer Steinzeugvase gezeichnet hat, unbearbeitet. Runde, matte Objekte wie dieses sind der einfache Fall.")
+![Neun Ansichten einer matten Steinzeugvase, gezeichnet aus einem Produktfoto](/showcase/vase-angles.jpg "Ein Ansichtsblatt, das Easy Render aus einem Foto einer Steinzeugvase gezeichnet hat, unbearbeitet. Runde, matte Objekte wie dieses sind der einfache Fall.")
 
 Fazit: der Weg für einen Katalog aus Lieferantenfotos. Feine Logos, offenes Geflecht und eine Seite, die das Foto nie gezeigt hat, lassen sich aus einem Bild schwerer ablesen. Jeden Weg mit seinen Voraussetzungen und Schwächen beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
@@ -165,7 +166,7 @@ Klein genug für ein Handy mit mobilen Daten. Googles Scene Viewer empfiehlt hö
 
 ### Was kostet ein 3D-Modell für den Onlineshop?
 
-Das hängt vom Weg ab. Artists rechnen pro Modell nach Komplexität ab, Scan-Apps meist per Abo, KI-Werkzeuge pro Modell oder pro Monat. Bei easyrender ist die Vorschau kostenlos, ein fertiges Modell kostet {{renderCredits}} Credits ({{renderPrice}}). Credits kaufst du nach Bedarf oder im Pro-Abo mit {{proCredits}} Credits im Monat für {{proPrice}}.
+Das hängt vom Weg ab. Artists rechnen pro Modell nach Komplexität ab, Scan-Apps meist per Abo, KI-Werkzeuge pro Modell oder pro Monat. Bei Easy Render ist die Vorschau kostenlos, ein fertiges Modell kostet {{renderCredits}} Credits ({{renderPrice}}). Credits kaufst du nach Bedarf oder im Pro-Abo mit {{proCredits}} Credits im Monat für {{proPrice}}.
 
 ### Können Käufer ein 3D-Produkt in AR sehen, und stimmt dann die Größe?
 

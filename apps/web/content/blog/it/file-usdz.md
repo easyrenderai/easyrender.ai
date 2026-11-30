@@ -1,6 +1,7 @@
 ---
 
 group: usdz-file
+topic: formats
 title: "Cos'è un file USDZ e come funziona AR Quick Look su iPhone"
 description: "Un file USDZ è il formato 3D che iPhone e iPad aprono in AR: cosa contiene, come aprirlo e crearlo, e quali limiti considerare quando lo usi."
 date: 2026-11-17
@@ -44,7 +45,7 @@ Reality Converter di Apple, un'app gratuita per Mac, [converte in USDZ file come
 
 Se parti da una foto, alcuni strumenti da immagine a 3D esportano lo USDZ accanto al GLB, così salti la conversione. I passi sono in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto).
 
-easyrender ti dà entrambi i file per ogni modello finito. La realtà aumentata arriverà presto: potrai aprire il pezzo sul telefono e vederlo nella tua stanza. Il modello mostra forma e materiali. Le dimensioni del prodotto vanno riportate separatamente nella scheda.
+Easy Render ti dà entrambi i file per ogni modello finito. La realtà aumentata arriverà presto: potrai aprire il pezzo sul telefono e vederlo nella tua stanza. Il modello mostra forma e materiali. Le dimensioni del prodotto vanno riportate separatamente nella scheda.
 
 ## Un esempio: un tavolino in rovere su iPhone
 
@@ -52,7 +53,7 @@ Inviati con Messaggi lo USDZ di un tavolino in rovere e toccalo. Quick Look apre
 
 Giraci intorno e guarda dove le gambe toccano il pavimento. Un modello con la base un po' fuori posto sembrerà sospeso.
 
-![Un tavolino rotondo in legno massello come modello 3D in un visualizzatore, da girare per controllare le gambe da ogni lato](/showcase/coffee-table.glb "Un tavolino rotondo in legno massello che easyrender ha modellato da una sola foto, mostrato qui dal suo GLB. easyrender crea il download USDZ da questo stesso GLB, nel tuo browser. Giralo e guarda dove le gambe toccano terra.")
+![Un tavolino rotondo in legno massello come modello 3D in un visualizzatore, da girare per controllare le gambe da ogni lato](/showcase/coffee-table.glb "Un tavolino rotondo in legno massello che Easy Render ha modellato da una sola foto, mostrato qui dal suo GLB. Easy Render crea il download USDZ da questo stesso GLB, nel tuo browser. Giralo e guarda dove le gambe toccano terra.")
 
 Poi controlla come appare la venatura sotto la luce della tua lampada, più calda di quella da studio della foto originale.
 

@@ -1,6 +1,7 @@
 ---
 
 group: "product-photography-angles"
+topic: photography
 title: "Qué ángulos mostrar en las fotos de un producto"
 description: "Elige una foto principal y vistas que expliquen la forma, los materiales y el uso de cada producto."
 date: 2026-11-21
@@ -38,7 +39,7 @@ Ordena las fotos por la importancia de la respuesta. Un primer plano funciona me
 | Junto a un objeto conocido     | ¿Cómo se vería en uso? Las medidas se consultan en la ficha técnica. |
 | Mismo frontal en dos variantes | ¿Qué cambia si elijo otro acabado?                                   |
 
-![Vista generada de un sillón desde tres cuartos traseros](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Recorte de una hoja de vistas de EasyRender para planificar la toma. Fotografía la trasera real si el comprador necesita comprobar cómo se une el respaldo a la estructura.")
+![Vista generada de un sillón desde tres cuartos traseros](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Recorte de una hoja de vistas de Easy Render para planificar la toma. Fotografía la trasera real si el comprador necesita comprobar cómo se une el respaldo a la estructura.")
 
 ## Elige el detalle que cambia la decisión
 

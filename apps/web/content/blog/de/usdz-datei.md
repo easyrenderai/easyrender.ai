@@ -1,6 +1,7 @@
 ---
 
 group: usdz-file
+topic: formats
 title: "Was ist eine USDZ-Datei? AR Quick Look am iPhone erklärt"
 description: "Eine USDZ-Datei ist das 3D-Format, das iPhone und iPad in AR öffnen: was drin steckt, wie du sie öffnest und erstellst, warum sie falsch groß wirken kann."
 date: 2026-11-17
@@ -13,7 +14,7 @@ cta: Nimm ein scharfes Foto eines einzelnen Stücks, etwa eines Beistelltischs a
 
 Eine USDZ-Datei ist ein 3D-Modell im Format Universal Scene Description (USD) von Pixar, verpackt in einem unkomprimierten ZIP-Archiv. Apple nutzt sie für AR Quick Look: iPhone und iPad öffnen eine USDZ aus Safari, Dateien, Mail oder Nachrichten und stellen das Objekt über die Kamera in den Raum. Android öffnet USDZ nicht.
 
-![Illustration einer leuchtenden Pilz-Tischlampe neben einem flach liegenden Handy, die linke Hälfte der Lampe warm beleuchtet, die rechte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/usdz-file/hero.webp "Illustration, kein Ergebnis von easyrender: eine Lampe, halb beleuchtet, halb als Ton- und Drahtgittermodell gezeichnet, neben einem Handy.")
+![Illustration einer leuchtenden Pilz-Tischlampe neben einem flach liegenden Handy, die linke Hälfte der Lampe warm beleuchtet, die rechte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/usdz-file/hero.webp "Illustration, kein Ergebnis von Easy Render: eine Lampe, halb beleuchtet, halb als Ton- und Drahtgittermodell gezeichnet, neben einem Handy.")
 
 ## Was steckt in einer USDZ-Datei?
 
@@ -94,7 +95,7 @@ Unser Fazit: Bearbeitest du Modelle, exportier aus Blender und prüf das Ergebni
 
 Startest du mit einem Foto, exportieren manche Bild-zu-3D-Werkzeuge die USDZ gleich neben der GLB, dann sparst du dir die Umwandlung. Die Schritte stehen in [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen).
 
-easyrender liefert zu jedem fertigen Modell beide Dateien. AR ist dabei: Du kannst das Stück am Handy öffnen und in deinem Raum sehen. Schreib die am echten Produkt gemessenen Maße in den Produkttext. Ein Modell aus einem Foto liefert keine verlässlichen Abmessungen.
+Easy Render liefert zu jedem fertigen Modell beide Dateien. AR ist dabei: Du kannst das Stück am Handy öffnen und in deinem Raum sehen. Schreib die am echten Produkt gemessenen Maße in den Produkttext. Ein Modell aus einem Foto liefert keine verlässlichen Abmessungen.
 
 ## Ein Beispiel: ein Beistelltisch aus Eiche am iPhone
 
@@ -102,7 +103,7 @@ Schick dir die USDZ eines Beistelltischs aus Eiche per Nachrichten und tipp sie 
 
 Geh um ihn herum und schau dir an, wo die Beine den Boden berühren. Ein Modell, dessen Fuß leicht versetzt sitzt, scheint zu schweben.
 
-![Ein runder Massivholztisch als 3D-Modell in einem Viewer, der sich drehen lässt, um die Beine von allen Seiten zu prüfen](/showcase/coffee-table.glb "Ein runder Massivholztisch, den easyrender aus einem Foto modelliert hat, hier aus seiner GLB: 16.228 Dreiecke. Seine USDZ entsteht aus derselben GLB, deshalb stimmen beide immer überein. Dreh ihn und schau, wo die Beine den Boden berühren.")
+![Ein runder Massivholztisch als 3D-Modell in einem Viewer, der sich drehen lässt, um die Beine von allen Seiten zu prüfen](/showcase/coffee-table.glb "Ein runder Massivholztisch, den Easy Render aus einem Foto modelliert hat, hier aus seiner GLB: 16.228 Dreiecke. Seine USDZ entsteht aus derselben GLB, deshalb stimmen beide immer überein. Dreh ihn und schau, wo die Beine den Boden berühren.")
 
 Prüf dann die Maserung unter deiner eigenen Lampe, die wärmer ist als das Studiolicht im Originalfoto.
 

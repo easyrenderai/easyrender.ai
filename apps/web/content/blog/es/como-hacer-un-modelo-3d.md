@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model
+topic: making
 title: "Cómo hacer un modelo 3D: cinco métodos"
 description: Cinco formas de hacer un modelo 3D, de Blender a una sola foto. Qué necesita cada una, cuánto cuesta aprenderla, dónde falla y cómo elegir.
 date: 2026-11-15
@@ -63,7 +64,7 @@ Las herramientas de IA hacen un modelo a partir de una foto, lo que se llama ima
 
 El método es el mismo en todas las herramientas: una foto nítida del objeto entero sobre un fondo liso, y una revisión de los lados ocultos antes de quedarte el resultado. Cada paso está en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
 
-easyrender es una de estas herramientas. Muestra una previsualización gratis de todos los ángulos, y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}), según la [página de precios](/es/precios). Modela objetos sueltos, como muebles, decoración y fachadas, no habitaciones enteras, y los logos pequeños pierden definición.
+Easy Render es una de estas herramientas. Muestra una previsualización gratis de todos los ángulos, y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}), según la [página de precios](/es/precios). Modela objetos sueltos, como muebles, decoración y fachadas, no habitaciones enteras, y los logos pequeños pierden definición.
 
 [Sube una foto](/es#try)
 
@@ -95,7 +96,7 @@ La imagen a 3D, a partir de una foto de catálogo limpia, acierta la forma gener
 
 Los modelos hechos a partir de una foto no traen un tamaño medido. Los escaneos omiten lo que la cámara no pudo ver, como la parte de abajo de un sofá que apoya plano en el suelo. Los que construyes tú piden tiempo de aprendizaje, y los de un artista, tiempo de encargo.
 
-Aquí nos centramos en piezas sueltas. Los modelos de easyrender no cubren habitaciones amuebladas enteras. Para vender muebles y decoración, [modelos 3D para ecommerce](/es/guias/modelos-3d-para-ecommerce) compara las vías para un catálogo, y [cómo vender muebles vintage online](/es/guias/vender-muebles-vintage) cubre las piezas únicas.
+Aquí nos centramos en piezas sueltas. Los modelos de Easy Render no cubren habitaciones amuebladas enteras. Para vender muebles y decoración, [modelos 3D para ecommerce](/es/guias/modelos-3d-para-ecommerce) compara las vías para un catálogo, y [cómo vender muebles vintage online](/es/guias/vender-muebles-vintage) cubre las piezas únicas.
 
 ## Preguntas frecuentes
 

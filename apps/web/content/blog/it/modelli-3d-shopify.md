@@ -1,6 +1,7 @@
 ---
 
 group: "shopify-3d-models"
+topic: stores
 title: "Come aggiungere modelli 3D ai prodotti Shopify"
 description: "Carica un file GLB o USDZ su Shopify e verifica come si apre nella galleria del tuo tema da computer e da smartphone."
 date: 2026-11-20
@@ -21,7 +22,7 @@ Inizia da un prodotto di cui hai già buone foto. Apri il modello in un visualiz
 
 I [requisiti di Shopify per i media dei prodotti](https://help.shopify.com/it/manual/products/product-media/product-media-types) indicano che puoi caricare file GLB e USDZ fino a 500 MB. Shopify ottimizza automaticamente i modelli che superano i 15 MB. La [specifica glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) descrive la struttura del file GLB.
 
-![Modello GLB di una poltrona girevole di EasyRender aperto in Blender](/blog/figures/shopify-3d-models/chair-inspection.webp "Abbiamo aperto il GLB di partenza in Blender. Controlla separatamente l’elaborazione su Shopify e la galleria nell’anteprima del tuo negozio.")
+![Modello GLB di una poltrona girevole di Easy Render aperto in Blender](/blog/figures/shopify-3d-models/chair-inspection.webp "Abbiamo aperto il GLB di partenza in Blender. Controlla separatamente l’elaborazione su Shopify e la galleria nell’anteprima del tuo negozio.")
 
 | Cosa controllare                              | Dove verificare                                     |
 | --------------------------------------------- | --------------------------------------------------- |

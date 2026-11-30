@@ -1,6 +1,7 @@
 ---
 
 group: usdz-file
+topic: formats
 title: "O que é um ficheiro USDZ? O AR Quick Look no iPhone"
 description: "Um ficheiro USDZ é o formato 3D que o iPhone e o iPad abrem em RA: o que tem dentro, como o abrir e criar, e porque pode surgir com o tamanho errado."
 date: 2026-11-17
@@ -45,7 +46,7 @@ O Reality Converter da Apple, uma aplicação gratuita para Mac, [converte fiche
 
 Se partir de uma fotografia, algumas ferramentas de image-to-3D exportam o USDZ juntamente com o GLB, dispensando a conversão. Os passos estão em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias).
 
-O easyrender entrega os dois ficheiros em cada modelo pronto. A realidade aumentada está incluída: pode abrir a peça no telemóvel e vê-la na sua casa. O modelo mostra a forma e os materiais, não as dimensões reais.
+O Easy Render entrega os dois ficheiros em cada modelo pronto. A realidade aumentada está incluída: pode abrir a peça no telemóvel e vê-la na sua casa. O modelo mostra a forma e os materiais, não as dimensões reais.
 
 ## Um exemplo: uma mesa de apoio em carvalho num iPhone
 
@@ -53,7 +54,7 @@ Envie a si próprio, pelas Mensagens, o USDZ de uma mesa de apoio em carvalho e 
 
 Ande à volta dela e repare onde as pernas tocam no chão. Um modelo com a base ligeiramente desalinhada parece flutuar.
 
-![Mesa redonda de madeira maciça como modelo 3D num visualizador, que pode ser rodada para conferir as pernas de todos os lados](/showcase/coffee-table.glb "Uma mesa redonda de madeira maciça que o easyrender modelou a partir de uma fotografia, mostrada aqui a partir do GLB. O easyrender cria o USDZ para descarregar a partir deste mesmo GLB, no seu navegador. Rode-a e veja onde as pernas tocam no chão.")
+![Mesa redonda de madeira maciça como modelo 3D num visualizador, que pode ser rodada para conferir as pernas de todos os lados](/showcase/coffee-table.glb "Uma mesa redonda de madeira maciça que o Easy Render modelou a partir de uma fotografia, mostrada aqui a partir do GLB. O Easy Render cria o USDZ para descarregar a partir deste mesmo GLB, no seu navegador. Rode-a e veja onde as pernas tocam no chão.")
 
 Depois confira o aspeto do veio da madeira sob a luz mais quente de um candeeiro, diferente da luz de estúdio da fotografia original.
 

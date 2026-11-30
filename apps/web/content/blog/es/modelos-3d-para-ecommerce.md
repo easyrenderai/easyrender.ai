@@ -1,6 +1,7 @@
 ---
 
 group: 3d-models-for-ecommerce
+topic: stores
 title: "Modelos 3D para ecommerce: cómo conseguirlos"
 description: Qué aporta un modelo 3D de producto, qué archivos necesita una tienda (GLB y USDZ), cuatro formas de conseguirlo y los límites que conviene saber antes.
 date: 2026-11-15
@@ -24,7 +25,7 @@ Las tiendas los consiguen de cuatro maneras: con un artista 3D, a partir de los 
 Prueba el flujo con un producto antes de procesar un catálogo. Estos pasos siguen la [documentación de archivos de producto de Shopify](https://help.shopify.com/en/manual/products/product-media/add-media); no describen una publicación que hayamos probado en una tienda real.
 
 1. Elige una foto nítida de tres cuartos con la pieza entera, incluidas las patas. Conserva por separado las medidas reales del producto.
-2. Súbela a easyrender y revisa la preview disponible. Comprueba la parte trasera, las patas y los huecos antes de generar el modelo completo.
+2. Súbela a Easy Render y revisa la preview disponible. Comprueba la parte trasera, las patas y los huecos antes de generar el modelo completo.
 3. Descarga el GLB. Gíralo y compara los detalles visibles con la foto original; descarta un modelo incorrecto aunque la generación haya terminado sin errores.
 4. En Shopify, entra en Productos, selecciona el producto y añade el GLB en Multimedia con la opción de subir un archivo nuevo. Espera a que termine el procesamiento.
 5. Comprueba que el tema admite contenido 3D. Abre la tienda en móvil y escritorio y revisa textura, giro y carga. Prueba la realidad aumentada por separado en un teléfono compatible.
@@ -110,7 +111,7 @@ Veredicto: la mejor vía para piezas con textura que tienes en el almacén, como
 
 ### Generarlo con IA a partir de una foto
 
-Las herramientas de imagen a 3D, como Meshy, Tripo y easyrender, parten de una sola imagen. Es la única vía cuando tienes la foto del proveedor y no tienes acceso a la pieza. La foto solo enseña un lado, así que revisas la parte de atrás en la previsualización antes de quedarte el modelo.
+Las herramientas de imagen a 3D, como Meshy, Tripo y Easy Render, parten de una sola imagen. Es la única vía cuando tienes la foto del proveedor y no tienes acceso a la pieza. La foto solo enseña un lado, así que revisas la parte de atrás en la previsualización antes de quedarte el modelo.
 
 <!-- IMAGE PENDING: hoja de ángulos EN del jarrón de gres, sin retocar. Pie: «Una hoja de ángulos que easyrender dibujó a partir de una foto de un jarrón de gres, sin retocar. Los objetos redondos y mates como este son el caso fácil». -->
 
@@ -126,7 +127,7 @@ Empieza por los cinco que más puntúen. Suele tocar un sillón, un aparador o u
 
 Después prueba antes de comprometerte. Pasa un mismo producto por dos vías, por ejemplo un escaneo con el móvil y un modelo de imagen a 3D de la misma lámpara de mesa, y compáralos en un teléfono. Eso te dice más que cualquier lista de funciones.
 
-Para un catálogo grande, mira las opciones por lotes y el precio por modelo. easyrender te deja subir un conjunto de fotos de catálogo a una biblioteca, revisar la previsualización gratis de cada una y generar solo las que te convenzan.
+Para un catálogo grande, mira las opciones por lotes y el precio por modelo. Easy Render te deja subir un conjunto de fotos de catálogo a una biblioteca, revisar la previsualización gratis de cada una y generar solo las que te convenzan.
 
 ## ¿Cómo se añade el 3D a una tienda, paso a paso?
 
@@ -188,7 +189,7 @@ Lo bastante poco para un móvil con datos. Scene Viewer de Google recomienda com
 
 ### ¿Cuánto cuesta un modelo 3D para ecommerce?
 
-Depende de la vía. Los artistas presupuestan por modelo según la complejidad, las aplicaciones de escaneo suelen cobrar una suscripción y las de IA cobran por modelo o por mes. En easyrender la previsualización es gratis y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). Los créditos se compran sueltos o con el plan Pro: {{proCredits}} al mes por {{proPrice}}.
+Depende de la vía. Los artistas presupuestan por modelo según la complejidad, las aplicaciones de escaneo suelen cobrar una suscripción y las de IA cobran por modelo o por mes. En Easy Render la previsualización es gratis y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). Los créditos se compran sueltos o con el plan Pro: {{proCredits}} al mes por {{proPrice}}.
 
 ### ¿Qué puede comprobar el comprador al ver un producto en RA?
 

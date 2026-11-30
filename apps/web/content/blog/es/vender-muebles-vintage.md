@@ -1,6 +1,7 @@
 ---
 
 group: sell-vintage-furniture-online
+topic: stores
 title: "Vender muebles vintage online: dónde y cómo"
 description: Vender muebles vintage online: dónde anunciarlos, cómo ponerles precio con ventas reales, cómo fotografiar los defectos, qué escribir y cómo enviarlos.
 date: 2026-11-15

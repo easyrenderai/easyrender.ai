@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Schede prodotto con n8n: testi, immagini e 3D"
 description: "Crea bozze di schede prodotto con n8n, unendo dati di catalogo verificati, immagini e un modello 3D. Approva separatamente spese e pubblicazione."
 date: 2026-11-18
@@ -38,9 +39,9 @@ Controlla che siano presenti tutti e cinque i campi e che i due elenchi siano ar
 
 ## Quali file vanno controllati?
 
-Il vaso della galleria EasyRender mostra la foto originale, le viste generate e il modello esportato. Il modello interattivo è un file GLB, la versione binaria del [formato glTF di Khronos](https://www.khronos.org/gltf/). Aprilo a parte e confronta la sagoma e la resa della superficie con la foto.
+Il vaso della galleria Easy Render mostra la foto originale, le viste generate e il modello esportato. Il modello interattivo è un file GLB, la versione binaria del [formato glTF di Khronos](https://www.khronos.org/gltf/). Aprilo a parte e confronta la sagoma e la resa della superficie con la foto.
 
-![Foto originale del vaso, viste generate e immagine del modello 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Esempio EasyRender. Al centro ci sono le viste generate, a destra un’immagine statica del modello.")
+![Foto originale del vaso, viste generate e immagine del modello 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Esempio Easy Render. Al centro ci sono le viste generate, a destra un’immagine statica del modello.")
 
 | File                 | Esempio                                                 |
 | -------------------- | ------------------------------------------------------- |
@@ -77,7 +78,7 @@ Riunisci il testo e i file tramite `sku` e `source_version`. Salva nello stesso 
 
 Per ogni SKU e versione, registra separatamente il costo approvato per le viste, quello per il modello 3D e il via libera alla pubblicazione.
 
-La [guida Shopify per i media](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) descrive il caricamento, l’elaborazione del file e l’associazione al prodotto. Scarica il GLB privato con la chiave EasyRender e usa le credenziali dello shop per il caricamento. Aspetta che Shopify completi l’elaborazione prima di controllare il risultato nel tema.
+La [guida Shopify per i media](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) descrive il caricamento, l’elaborazione del file e l’associazione al prodotto. Scarica il GLB privato con la chiave Easy Render e usa le credenziali dello shop per il caricamento. Aspetta che Shopify completi l’elaborazione prima di controllare il risultato nel tema.
 
 | Situazione                                      | Azione                                                 |
 | ----------------------------------------------- | ------------------------------------------------------ |
@@ -97,9 +98,9 @@ n8n può collegare i servizi che preparano il testo, le immagini e il modello e 
 
 L’anteprima da una foto è gratuita. La generazione di un set di viste consuma crediti, e la successiva creazione del modello 3D ha un costo separato. Controlla il costo prima di approvare ciascun passaggio e considera anche eventuali costi del servizio di scrittura e dell’hosting di n8n.
 
-### Serve un nodo EasyRender dedicato in n8n?
+### Serve un nodo Easy Render dedicato in n8n?
 
-Per questo flusso è sufficiente il nodo HTTP Request già disponibile in n8n. Configura le credenziali EasyRender e riutilizzale per avviare l’operazione, controllare lo stato e scaricare il file. Salva gli identificativi delle operazioni per riprendere i controlli se l’esecuzione raggiunge il limite di tempo previsto.
+Per questo flusso è sufficiente il nodo HTTP Request già disponibile in n8n. Configura le credenziali Easy Render e riutilizzale per avviare l’operazione, controllare lo stato e scaricare il file. Salva gli identificativi delle operazioni per riprendere i controlli se l’esecuzione raggiunge il limite di tempo previsto.
 
 ### Il flusso pubblica automaticamente le schede?
 

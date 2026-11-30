@@ -61,7 +61,7 @@ A Polycam é uma opção acessível para começar se quiser digitalizar com o te
 
 O image-to-3D parte de uma única fotografia e deduz os lados que a câmara não viu. Não emparelha pontos entre fotografias, por isso não precisa de sobreposição, anéis nem prato giratório. Precisa de um disparo nítido, com luz uniforme, do objeto inteiro sobre fundo simples.
 
-O easyrender trabalha assim, em duas fases. Primeiro desenha uma folha de ângulos grátis: nove vistas do objeto, oito à volta em passos de 45 graus e uma de cima. Confere essa folha e só gasta créditos quando estiver certa.
+O Easy Render trabalha assim, em duas fases. Primeiro desenha uma folha de ângulos grátis: nove vistas do objeto, oito à volta em passos de 45 graus e uma de cima. Confere essa folha e só gasta créditos quando estiver certa.
 
 A geração lê depois essas nove vistas e cria um modelo com textura, que se descarrega em GLB e USDZ. Um modelo custa {{renderCredits}} créditos, ou seja {{renderPrice}}, e a [página de preços](/pt/precos) mostra os pacotes. [Carregar uma fotografia](/pt#try) para ver a folha de ângulos grátis.
 

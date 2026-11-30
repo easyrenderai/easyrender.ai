@@ -1,6 +1,7 @@
 ---
 
 group: product-photography-for-ecommerce
+topic: photography
 title: "Produktfotografie im Onlineshop: Aufbau für kleine Shops"
 description: "Produktfotografie mit kleinem Budget: ein weiches Licht, ein schlichter Hintergrund, eine feste Aufnahmeliste und die Bildregeln von Amazon und Shopify."
 date: 2026-11-15
@@ -13,7 +14,7 @@ cta: Lade das Hauptfoto deines Produkts hoch und prüfe die erzeugten Ansichten 
 
 Gute Produktfotografie für den Onlineshop entsteht mit einem Aufbau, den du wiederholen kannst: eine große, weiche Lichtquelle, ein schlichter Hintergrund, die Kamera auf einem Stativ auf halber Produkthöhe und dieselbe Aufnahmeliste für jedes Stück. Studioblitze brauchst du nicht. Ein Fenster, eine weiße Styroporplatte und ein Handy reichen für die meisten kleinen Shops.
 
-![Illustration eines Schwanenhals-Wasserkessels, zur Hälfte aus schwarzer Emaille mit Kupfergriff und -knauf, die andere Hälfte samt Ausguss aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustration, kein Ergebnis von easyrender: ein Wasserkessel, halb mit emaillierter Oberfläche, halb als Ton- und Drahtgittermodell gezeichnet.")
+![Illustration eines Schwanenhals-Wasserkessels, zur Hälfte aus schwarzer Emaille mit Kupfergriff und -knauf, die andere Hälfte samt Ausguss aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustration, kein Ergebnis von Easy Render: ein Wasserkessel, halb mit emaillierter Oberfläche, halb als Ton- und Drahtgittermodell gezeichnet.")
 
 ## Welche Ausrüstung brauchst du für Produktfotos?
 
@@ -82,7 +83,7 @@ Halt bei jedem Produkt dieselbe Reihenfolge ein. Käufer lernen, wohin sie schau
 Das Hauptbild in Drei-Viertel-Ansicht leistet die meiste Arbeit. Es zeigt Front und eine Seite zugleich, so erkennt der Käufer die Form schon im Vorschaubild.
 
 ![Ein senfgelber Bouclé-Loungesessel mit Stahlgestell, gerade von vorn: Die Kissen sind zu erkennen, die Tiefe der Sitzfläche nicht](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Gerade von vorn: Die Kissen sind zu erkennen, die Tiefe nicht. Behalte es als Bild 2.")
-![Derselbe Sessel in Drei-Viertel-Ansicht, mit Front, einer Seite des Stahlgestells und der Tiefe der Sitzfläche](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Drei-Viertel-Ansicht: Front, Seite und Tiefe in einem Bild. Das ist das Hauptbild. Beide Ansichten sind Felder des Ansichtsblatts, das easyrender aus einem Katalogfoto gezeichnet hat, keine Fotos. So lassen sich beide Blickwinkel am selben Sessel vergleichen.")
+![Derselbe Sessel in Drei-Viertel-Ansicht, mit Front, einer Seite des Stahlgestells und der Tiefe der Sitzfläche](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Drei-Viertel-Ansicht: Front, Seite und Tiefe in einem Bild. Das ist das Hauptbild. Beide Ansichten sind Felder des Ansichtsblatts, das Easy Render aus einem Katalogfoto gezeichnet hat, keine Fotos. So lassen sich beide Blickwinkel am selben Sessel vergleichen.")
 
 Für die Drei-Viertel-Ansicht drehst du das Produkt, nicht die Kamera. Dreh es etwa 30 bis 45 Grad vom Objektiv weg, sodass eine Seite gut zu sehen ist, die Front aber im Vordergrund bleibt.
 
@@ -130,11 +131,11 @@ Um ein neues Shooting zu testen, änderst du nur die Fotos. Lass Preis, Titel un
 
 Ja, wenn sie denselben Regeln folgen. Ein scharfes Hauptbild in Drei-Viertel-Ansicht vor schlichtem Hintergrund kommt dem nahe, was Bild-zu-3D-Werkzeuge brauchen. Die Schritte stehen in [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen), alle anderen Wege in [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
-Der Export mit 2048 Pixeln von oben reicht dafür aus. easyrender lehnt Fotos unter 400 Pixeln auf der kürzeren Seite ab und warnt unter 800. Das Risiko ist also ein Vorschaubild vom Lieferanten, nicht deine eigene Kamera.
+Der Export mit 2048 Pixeln von oben reicht dafür aus. Easy Render lehnt Fotos unter 400 Pixeln auf der kürzeren Seite ab und warnt unter 800. Das Risiko ist also ein Vorschaubild vom Lieferanten, nicht deine eigene Kamera.
 
 Ein 360-Grad-Spin ist etwas anderes: eine Fotoserie vom Drehteller, durch die der Käufer klickt oder wischt. Ein 3D-Modell ist eine einzige Datei, die der Käufer frei drehen und am Handy in den Raum stellen kann. [360-Grad-Produktfotografie oder 3D-Modell](/de/vergleich/vergleich-360-vs-3d) zeigt, wie beides entsteht, was es kostet und wann sich was lohnt.
 
-easyrender baut aus einem dieser Fotos ein Modell und zeigt dir vorher kostenlos eine Vorschau aller Ansichten. Das funktioniert mit einzelnen Stücken wie einer Stehlampe oder einem Sessel. Gib ihm also das Stück allein, keinen gestylten Raum. [Foto hochladen](/de#try)
+Easy Render baut aus einem dieser Fotos ein Modell und zeigt dir vorher kostenlos eine Vorschau aller Ansichten. Das funktioniert mit einzelnen Stücken wie einer Stehlampe oder einem Sessel. Gib ihm also das Stück allein, keinen gestylten Raum. [Foto hochladen](/de#try)
 
 ## Welche Fehler passieren am häufigsten?
 

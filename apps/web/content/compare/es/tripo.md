@@ -11,19 +11,19 @@ authorType: person
 cta: Parte de la foto de producto que ya tienes y revisa gratis la hoja de ángulos antes de gastar un crédito.
 ---
 
-¿Buscas alternativas a Tripo para convertir fotos de tus productos en 3D? En easyrender partes de una foto de un mueble o un objeto de decoración, revisas las vistas generadas del producto y decides si generar el modelo con créditos de pago. La vista previa es gratis; el archivo 3D no. [Prueba tu foto de producto](/es#try) o compara abajo las descargas, el coste y los límites de cada opción.
+¿Buscas alternativas a Tripo para convertir fotos de tus productos en 3D? En Easy Render partes de una foto de un mueble o un objeto de decoración, revisas las vistas generadas del producto y decides si generar el modelo con créditos de pago. La vista previa es gratis; el archivo 3D no. [Prueba tu foto de producto](/es#try) o compara abajo las descargas, el coste y los límites de cada opción.
 
 ## Qué elegir según lo que te está frenando
 
 | Herramienta         | Cuándo elegirla                                | Precio publicado                                       | Límite gratis                                     |
 | ------------------- | ---------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------- |
-| **easyrender**      | Una foto de producto; revisar antes de pagar   | {{renderPrice}} por modelo; {{renderCredits}} créditos | Hoja de ángulos gratis; modelo de pago            |
+| **Easy Render**     | Una foto de producto; revisar antes de pagar   | {{renderPrice}} por modelo; {{renderCredits}} créditos | Hoja de ángulos gratis; modelo de pago            |
 | **Meshy**           | Texto, varias fotos y animación                | Pro: £16/mes (GBP), pago mensual                       | 100 créditos/mes; confirma acceso a descarga      |
 | **Rodin (Hyper3D)** | Varias fotos y control de materiales           | Creator: US$30/mes, pago mensual                       | Exportaciones limitadas a modelos anteriores      |
 | **Sloyd**           | Generación frecuente y plantillas editables    | Plus: US$15/mes, pago mensual                          | 1 generación/día; exporta modelos de la comunidad |
 | **Tripo**           | Varias vistas, segmentación y control de malla | Pro: US$20/mes, US$240 facturados al año               | 200 créditos/mes; uso no comercial                |
 
-Precios y condiciones consultados el 16 de noviembre de 2026: [easyrender](/es/precios), [Meshy](https://www.meshy.ai/pricing), [Tripo](https://www.tripo3d.ai/pricing), [Rodin](https://hyper3d.ai/pricing) y [Sloyd](https://www.sloyd.ai/pricing). Conservamos la moneda y la facturación que muestra cada web; no son costes equivalentes por modelo. Los créditos de unas plataformas no equivalen a los de otras. Las tarifas de API se consultan aparte.
+Precios y condiciones consultados el 16 de noviembre de 2026: [Easy Render](/es/precios), [Meshy](https://www.meshy.ai/pricing), [Tripo](https://www.tripo3d.ai/pricing), [Rodin](https://hyper3d.ai/pricing) y [Sloyd](https://www.sloyd.ai/pricing). Conservamos la moneda y la facturación que muestra cada web; no son costes equivalentes por modelo. Los créditos de unas plataformas no equivalen a los de otras. Las tarifas de API se consultan aparte.
 
 > **Antes de elegir.** Generar, descargar y usar comercialmente son tres permisos distintos. Comprueba los tres antes de pagar.
 
@@ -31,19 +31,19 @@ Precios y condiciones consultados el 16 de noviembre de 2026: [easyrender](/es/p
 
 ## ¿El problema es la exportación, el peso o los detalles?
 
-| Tu problema                              | Qué probar                                                   | Qué comprobar antes de cambiar                                                                 |
-| ---------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| La exportación de H3.1 te pide otro plan | easyrender, Meshy o un plan de Tripo con esa exportación     | Tripo gratis lista 15 exportaciones de H2.5; no de todos sus modelos                           |
-| El GLB pesa demasiado para la ficha      | Controles de malla de Meshy, Rodin o Tripo                   | Mide peso y carga con tus texturas, no solo polígonos                                          |
-| Cambian patas, tiradores o la trasera    | Hoja de ángulos de easyrender; varias fotos en Meshy o Rodin | Cuenta piezas y revisa lados ocultos antes de aceptar el resultado                             |
-| Generas muchos objetos cada semana       | Sloyd Plus o planes de volumen                               | Sloyd incluye generación básica ilimitada con uso razonable; otras funciones consumen créditos |
+| Tu problema                              | Qué probar                                                    | Qué comprobar antes de cambiar                                                                 |
+| ---------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| La exportación de H3.1 te pide otro plan | Easy Render, Meshy o un plan de Tripo con esa exportación     | Tripo gratis lista 15 exportaciones de H2.5; no de todos sus modelos                           |
+| El GLB pesa demasiado para la ficha      | Controles de malla de Meshy, Rodin o Tripo                    | Mide peso y carga con tus texturas, no solo polígonos                                          |
+| Cambian patas, tiradores o la trasera    | Hoja de ángulos de Easy Render; varias fotos en Meshy o Rodin | Cuenta piezas y revisa lados ocultos antes de aceptar el resultado                             |
+| Generas muchos objetos cada semana       | Sloyd Plus o planes de volumen                                | Sloyd incluye generación básica ilimitada con uso razonable; otras funciones consumen créditos |
 
 ## La misma foto: qué pudimos ver y descargar
 
-Esta es la foto que enviamos a Meshy y Tripo el 15 de noviembre de 2026. A su lado, la hoja de ángulos de nuestra muestra de easyrender: son vistas generadas a partir de una foto, no nueve fotografías del objeto.
+Esta es la foto que enviamos a Meshy y Tripo el 15 de noviembre de 2026. A su lado, la hoja de ángulos de nuestra muestra de Easy Render: son vistas generadas a partir de una foto, no nueve fotografías del objeto.
 
 ![Foto original del sillón amarillo con estructura metálica](/showcase/armchair.jpg "Entrada de las dos pruebas: una sola foto del sillón, no varias vistas reales.")
-![Hoja de nueve ángulos del sillón generada por easyrender](/showcase/armchair-angles.jpg "Muestra de easyrender: revisa la forma y las piezas antes de generar el 3D.")
+![Hoja de nueve ángulos del sillón generada por Easy Render](/showcase/armchair-angles.jpg "Muestra de Easy Render: revisa la forma y las piezas antes de generar el 3D.")
 
 ![Modelo de Meshy 7 del sillón en el visor externo](/benchmarks/2026-11-15/meshy-viewer.jpg "Meshy 7 vía Higgsfield: GLB real, 2,82 MB; PBR desactivado en esta prueba.")
 ![Modelo de Tripo H3.1 del sillón en el visor externo](/benchmarks/2026-11-15/tripo-viewer.jpg "Tripo H3.1 vía Higgsfield: GLB real, 3,85 MB; PBR activado en esta prueba.")
@@ -62,7 +62,7 @@ En las pruebas directas de Meshy Workspace y Tripo Studio, esas cuentas pidieron
 
 ## Qué ganas y qué cedes con cada alternativa
 
-### easyrender: revisar un producto antes de gastar créditos
+### Easy Render: revisar un producto antes de gastar créditos
 
 **Encaja si vendes muebles o decoración y partes de una foto.** Revisa la hoja de nueve ángulos, cuenta las piezas y genera solo cuando te convenza. El modelo cuesta {{renderCredits}} créditos ({{renderPrice}}), con salida GLB y USDZ. La vista previa es gratis; el archivo 3D no lo es.
 
@@ -90,13 +90,13 @@ Guest permite una generación diaria, pero sus exportaciones se limitan a modelo
 
 ## Entradas y formatos: ¿encaja en tu trabajo?
 
-| Herramienta    | Entrada                                | Formatos relevantes        |
-| -------------- | -------------------------------------- | -------------------------- |
-| **easyrender** | Una foto y nota opcional               | GLB, USDZ                  |
-| **Meshy**      | Texto o 1–4 fotos                      | GLB, FBX, OBJ, USDZ, BLEND |
-| **Tripo**      | Texto, una foto o 2–4 vistas           | GLB; FBX, OBJ, USDZ        |
-| **Rodin**      | Texto o hasta 5 imágenes en la API     | GLB, USDZ, FBX, OBJ        |
-| **Sloyd**      | Texto, imagen, multimagen y plantillas | GLB, FBX, OBJ, BLEND, USDZ |
+| Herramienta     | Entrada                                | Formatos relevantes        |
+| --------------- | -------------------------------------- | -------------------------- |
+| **Easy Render** | Una foto y nota opcional               | GLB, USDZ                  |
+| **Meshy**       | Texto o 1–4 fotos                      | GLB, FBX, OBJ, USDZ, BLEND |
+| **Tripo**       | Texto, una foto o 2–4 vistas           | GLB; FBX, OBJ, USDZ        |
+| **Rodin**       | Texto o hasta 5 imágenes en la API     | GLB, USDZ, FBX, OBJ        |
+| **Sloyd**       | Texto, imagen, multimagen y plantillas | GLB, FBX, OBJ, BLEND, USDZ |
 
 Son formatos documentados, no una promesa de descarga gratuita en cualquier plan. Tripo ofrece parte de ellos mediante [conversión](https://developers.tripo3d.com/en/docs/models-convert). Prueba una exportación completa en tu herramienta de destino antes de comprometer un catálogo.
 
@@ -114,7 +114,7 @@ El 15 de noviembre de 2026 subimos la [foto pública de nuestro sillón](/showca
 
 El modelo apareció en el visor de Studio, que indicó 1.836.704 caras triangulares y 998.795 vértices. Al intentar exportar en GLB con la textura actual de 4K, esta cuenta recibió una petición de pasar a un plan de pago. No descargamos el archivo ni medimos su peso, compatibilidad externa o carga en móvil.
 
-Esta prueba corresponde a Studio, no a los precios de API. No generamos simultáneamente un modelo con el flujo actual de easyrender, por lo que no es una comparación controlada de calidad o velocidad. El [sillón de muestra de easyrender](/showcase/armchair.glb) es un resultado histórico con otros ajustes.
+Esta prueba corresponde a Studio, no a los precios de API. No generamos simultáneamente un modelo con el flujo actual de Easy Render, por lo que no es una comparación controlada de calidad o velocidad. El [sillón de muestra de Easy Render](/showcase/armchair.glb) es un resultado histórico con otros ajustes.
 
 Antes de elegir un flujo gratuito, comprueba el acceso a las exportaciones además de los créditos de generación. Una prueba no permite concluir qué herramienta produce mejores muebles. La comparación completa necesita archivos descargables, versiones y ajustes registrados, repeticiones y el mismo criterio de aceptación para ambas herramientas.
 
@@ -135,21 +135,21 @@ La advertencia corresponde a un material con mapa de normales sin tangentes guar
 El comando tardó unos 431 segundos, incluyendo envío, procesamiento y consultas de estado cada 10 segundos; la imagen de entrada ya estaba subida. Es una espera observada, no el tiempo de ejecución del proveedor ni una clasificación de velocidad. No hemos probado este archivo en Shopify, en un móvil físico ni en realidad aumentada.
 
 
-El [registro de mediciones](/benchmarks/2026-11-15/measurements.json) incluye las huellas SHA-256 de entrada y salida, los ajustes y el informe de validación. La [prueba de Meshy](/es/comparativas/meshy) usó la misma foto con otros ajustes de materiales. Nuestra muestra de easyrender es histórica y tiene texturas WebP comprimidas. Ninguna de estas pruebas aisladas demuestra qué producto actual es mejor, más rápido o más barato por modelo aprovechable.
+El [registro de mediciones](/benchmarks/2026-11-15/measurements.json) incluye las huellas SHA-256 de entrada y salida, los ajustes y el informe de validación. La [prueba de Meshy](/es/comparativas/meshy) usó la misma foto con otros ajustes de materiales. Nuestra muestra de Easy Render es histórica y tiene texturas WebP comprimidas. Ninguna de estas pruebas aisladas demuestra qué producto actual es mejor, más rápido o más barato por modelo aprovechable.
 
 ## Preguntas frecuentes
 
 ### ¿Cuál es la mejor alternativa a Tripo para una tienda?
 
-Si tienes una foto y quieres revisar antes de pagar, empieza por easyrender. Si necesitas aprovechar varias fotos reales, compara Meshy, Tripo y Rodin. No hemos demostrado que una herramienta conserve mejor todos los productos: compruébalo con una pieza representativa.
+Si tienes una foto y quieres revisar antes de pagar, empieza por Easy Render. Si necesitas aprovechar varias fotos reales, compara Meshy, Tripo y Rodin. No hemos demostrado que una herramienta conserve mejor todos los productos: compruébalo con una pieza representativa.
 
 ### ¿Hay una alternativa completamente gratis?
 
-Distingue vista previa, generación, exportación y licencia comercial. La vista previa de easyrender es gratis; su modelo es de pago. Meshy usa CC BY 4.0 en el plan gratuito, con límites de descarga. Tripo gratis es no comercial y Sloyd limita las exportaciones Guest a la comunidad.
+Distingue vista previa, generación, exportación y licencia comercial. La vista previa de Easy Render es gratis; su modelo es de pago. Meshy usa CC BY 4.0 en el plan gratuito, con límites de descarga. Tripo gratis es no comercial y Sloyd limita las exportaciones Guest a la comunidad.
 
 ### ¿Se han probado todas con la misma foto?
 
-Probamos Meshy y Tripo con la misma foto del sillón. Las capturas son de GLB generados en Higgsfield. La hoja de easyrender es una muestra existente con otros ajustes; Rodin y Sloyd se revisaron en fuentes oficiales. No es un benchmark controlado de las cinco herramientas.
+Probamos Meshy y Tripo con la misma foto del sillón. Las capturas son de GLB generados en Higgsfield. La hoja de Easy Render es una muestra existente con otros ajustes; Rodin y Sloyd se revisaron en fuentes oficiales. No es un benchmark controlado de las cinco herramientas.
 
 ### ¿Qué hago si necesito medidas exactas o piezas editables?
 

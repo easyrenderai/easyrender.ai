@@ -1,6 +1,7 @@
 ---
 
 group: 3d-models-for-ecommerce
+topic: stores
 title: "Modelos 3D para ecommerce: como as lojas os obtêm"
 description: "Modelos 3D para ecommerce: o que acrescentam à ficha, de que ficheiros a loja precisa (GLB e USDZ), quatro formas de os obter e os limites a conhecer."
 date: 2026-11-13
@@ -18,7 +19,7 @@ Um modelo 3D para ecommerce é um ficheiro, em geral GLB ou USDZ, que o cliente 
 Uma fotografia mostra a vista que alguém escolheu. Um modelo 3D deixa o cliente escolher: as costas de uma estante, a parte de baixo de uma mesa de centro, o volume da almofada de uma poltrona.
 
 ![Poltrona giratória estofada em cinzento, na fotografia de catálogo, vista de trás a três quartos](/showcase/swivel-chair.jpg "A fotografia de catálogo: uma só vista, de trás, escolhida pelo fotógrafo.")
-![A mesma poltrona giratória cinzenta como modelo 3D num visualizador, que o cliente pode rodar para ver a frente e o assento](/showcase/swivel-chair.glb "O modelo que o easyrender construiu a partir dessa fotografia: é o cliente que escolhe a vista. A frente é uma previsão, porque a fotografia só mostra as costas.")
+![A mesma poltrona giratória cinzenta como modelo 3D num visualizador, que o cliente pode rodar para ver a frente e o assento](/showcase/swivel-chair.glb "O modelo que o Easy Render construiu a partir dessa fotografia: é o cliente que escolhe a vista. A frente é uma previsão, porque a fotografia só mostra as costas.")
 
 No iPhone e no iPad, um ficheiro USDZ abre-se no [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e coloca o objeto na divisão através da câmara. No Android, o [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) da Google faz o mesmo com um GLB.
 
@@ -85,9 +86,9 @@ Veredicto: uma opção adequada para peças com textura que tem no armazém, com
 
 ### Gerá-lo com IA a partir de uma fotografia
 
-Ferramentas de image-to-3D como o Meshy, o Tripo e o easyrender partem de uma única imagem. É o único caminho quando tem a fotografia do fornecedor e não tem acesso à peça. A fotografia só mostra um lado, por isso confira as costas na pré-visualização antes de ficar com o modelo.
+Ferramentas de image-to-3D como o Meshy, o Tripo e o Easy Render partem de uma única imagem. É o único caminho quando tem a fotografia do fornecedor e não tem acesso à peça. A fotografia só mostra um lado, por isso confira as costas na pré-visualização antes de ficar com o modelo.
 
-![Nove vistas de um vaso de grés mate, desenhadas a partir de uma fotografia de produto](/showcase/vase-angles.jpg "Uma folha de ângulos que o easyrender desenhou a partir de uma fotografia de um vaso de grés, sem retoques. Objetos redondos e mate como este são o caso fácil.")
+![Nove vistas de um vaso de grés mate, desenhadas a partir de uma fotografia de produto](/showcase/vase-angles.jpg "Uma folha de ângulos que o Easy Render desenhou a partir de uma fotografia de um vaso de grés, sem retoques. Objetos redondos e mate como este são o caso fácil.")
 
 Veredicto: o caminho para um catálogo feito de fotografias de fornecedores. Logótipos finos, tramas abertas e um lado que a fotografia nunca mostrou são mais difíceis de ler numa só imagem. Cada caminho, com o que precisa e onde falha, está em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 
@@ -101,7 +102,7 @@ Comece pelos cinco em que mais respostas forem afirmativas. Em geral são uma po
 
 Depois teste os caminhos antes de se comprometer. Passe um produto por dois deles, por exemplo uma digitalização com o telemóvel e um modelo de image-to-3D do mesmo candeeiro de mesa, e compare-os num telemóvel. Isso diz mais do que qualquer lista de funcionalidades.
 
-Para um catálogo grande, veja as opções em lote e o preço por modelo. O easyrender permite carregar um conjunto de fotografias de catálogo na sua biblioteca, ver uma pré-visualização grátis de cada uma e gerar só as que estão certas.
+Para um catálogo grande, veja as opções em lote e o preço por modelo. O Easy Render permite carregar um conjunto de fotografias de catálogo na sua biblioteca, ver uma pré-visualização grátis de cada uma e gerar só as que estão certas.
 
 ## Como acrescentar 3D a uma loja, passo a passo?
 
@@ -163,7 +164,7 @@ O suficiente para um telemóvel com dados móveis. O Scene Viewer da Google reco
 
 ### Quanto custa um modelo 3D para ecommerce?
 
-Depende do caminho. Os artistas orçamentam por modelo, segundo a complexidade, as aplicações de digitalização costumam cobrar uma subscrição e as ferramentas de IA cobram por modelo ou por mês. No easyrender a pré-visualização é grátis e um modelo pronto custa {{renderCredits}} créditos ({{renderPrice}}); os créditos compram-se conforme as necessidades ou vêm no Pro, {{proCredits}} por mês por {{proPrice}}.
+Depende do caminho. Os artistas orçamentam por modelo, segundo a complexidade, as aplicações de digitalização costumam cobrar uma subscrição e as ferramentas de IA cobram por modelo ou por mês. No Easy Render a pré-visualização é grátis e um modelo pronto custa {{renderCredits}} créditos ({{renderPrice}}); os créditos compram-se conforme as necessidades ou vêm no Pro, {{proCredits}} por mês por {{proPrice}}.
 
 ### O cliente pode ver um produto 3D em RA?
 

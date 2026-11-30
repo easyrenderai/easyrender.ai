@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-ai-agent-3d-mcp"
+topic: automation
 title: "Agente de IA en n8n para crear modelos 3D con MCP"
 description: "Conecta un agente de n8n a herramientas 3D mediante MCP. Selecciona sus permisos, revisa la previsualización y aprueba el gasto antes de construir."
 date: 2026-12-02

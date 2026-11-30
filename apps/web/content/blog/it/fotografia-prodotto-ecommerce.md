@@ -1,6 +1,7 @@
 ---
 
 group: product-photography-for-ecommerce
+topic: photography
 title: "Fotografia di prodotto per l’e-commerce: come allestire il set"
 description: "Fotografia prodotto per l'ecommerce con poco budget: una luce morbida, uno sfondo semplice, una lista di scatti fissa e cosa chiedono Amazon e Shopify."
 date: 2026-11-15
@@ -12,7 +13,7 @@ cta: Carica la foto principale del prodotto e guarda gratuitamente le viste gene
 
 Una buona fotografia di prodotto per l'ecommerce nasce da uno schema ripetibile: una luce grande e morbida, uno sfondo semplice, la fotocamera sul treppiede a metà altezza del prodotto e gli stessi scatti per ogni articolo. Ai piccoli negozi possono bastare una finestra, un pannello bianco e un telefono, senza flash da studio.
 
-![Illustrazione di un bollitore a collo d'oca, metà in smalto nero con manico e pomolo in rame, l'altra metà e il beccuccio in argilla grigia opaca con un reticolo bianco, su fondo scuro](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustrazione, non un risultato di easyrender: un bollitore disegnato metà nella sua finitura reale, metà come superficie in argilla con reticolo.")
+![Illustrazione di un bollitore a collo d'oca, metà in smalto nero con manico e pomolo in rame, l'altra metà e il beccuccio in argilla grigia opaca con un reticolo bianco, su fondo scuro](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustrazione, non un risultato di Easy Render: un bollitore disegnato metà nella sua finitura reale, metà come superficie in argilla con reticolo.")
 
 ## Che attrezzatura serve per la fotografia prodotto?
 
@@ -79,7 +80,7 @@ Tieni lo stesso ordine per ogni prodotto. Chi compra impara dove guardare, e tu 
 L'immagine principale a tre quarti fa il lavoro più importante. Mostra insieme il fronte e un fianco, così chi guarda capisce la forma già dalla miniatura.
 
 ![Una poltrona lounge in bouclé senape con struttura in acciaio vista dritta di fronte: si leggono i cuscini, non la profondità della seduta](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Vista frontale: si leggono i cuscini, non la profondità. Tienila come immagine 2.")
-![La stessa poltrona a tre quarti, con il fronte, un fianco della struttura in acciaio e la profondità della seduta](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Tre quarti: fronte, fianco e profondità in un solo scatto. Questa è l'immagine principale. Le due viste sono riquadri della tavola delle angolazioni che easyrender ha disegnato da una foto di catalogo, non fotografie: per questo puoi confrontare due angolazioni dello stesso oggetto.")
+![La stessa poltrona a tre quarti, con il fronte, un fianco della struttura in acciaio e la profondità della seduta](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Tre quarti: fronte, fianco e profondità in un solo scatto. Questa è l'immagine principale. Le due viste sono riquadri della tavola delle angolazioni che Easy Render ha disegnato da una foto di catalogo, non fotografie: per questo puoi confrontare due angolazioni dello stesso oggetto.")
 
 Per una vista a tre quarti ruota il prodotto, non la fotocamera. Giralo di 30-45 gradi rispetto all'obiettivo, così un fianco si vede bene ma il fronte resta in primo piano.
 
@@ -127,11 +128,11 @@ Per provare un nuovo servizio fotografico, cambia solo le foto. Lascia invariati
 
 Sì, se seguono le stesse regole. Un'immagine principale nitida, a tre quarti e su sfondo semplice, è vicina a ciò che serve agli strumenti da immagine a 3D. I passi sono in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto), e tutte le altre strade in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
-L'esportazione da 2048 pixel qui sopra è più che sufficiente. easyrender rifiuta le foto con il lato corto sotto i 400 pixel e avvisa sotto gli 800, quindi il rischio è la miniatura di un fornitore, non la tua fotocamera.
+L'esportazione da 2048 pixel qui sopra è più che sufficiente. Easy Render rifiuta le foto con il lato corto sotto i 400 pixel e avvisa sotto gli 800, quindi il rischio è la miniatura di un fornitore, non la tua fotocamera.
 
 Un giro a 360 gradi è un'altra cosa: una serie di foto scattate su una base rotante, che chi compra scorre. Un modello 3D è un solo file che chi compra gira liberamente. [Fotografia a 360 gradi o modello 3D](/it/confronti/360-o-3d) spiega come si fa ciascuno, quanto costa e quando sceglierlo.
 
-easyrender costruisce un modello da una di quelle foto e prima ti mostra un'anteprima gratis di ogni angolazione. Funziona su pezzi singoli, come una lampada da terra o una poltrona, quindi carica la foto del pezzo da solo e non una stanza allestita. [Carica una foto](/it#try)
+Easy Render costruisce un modello da una di quelle foto e prima ti mostra un'anteprima gratis di ogni angolazione. Funziona su pezzi singoli, come una lampada da terra o una poltrona, quindi carica la foto del pezzo da solo e non una stanza allestita. [Carica una foto](/it#try)
 
 ## Quali sono gli errori più comuni?
 

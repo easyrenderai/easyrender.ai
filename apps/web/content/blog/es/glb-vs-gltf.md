@@ -1,6 +1,7 @@
 ---
 
 group: "glb-vs-gltf"
+topic: formats
 title: "GLB frente a glTF: cuándo elegir cada uno"
 description: "Compara el mismo modelo en GLB y glTF separado para decidir cómo entregar geometría y texturas."
 date: 2026-11-25

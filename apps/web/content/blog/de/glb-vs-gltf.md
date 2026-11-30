@@ -1,6 +1,7 @@
 ---
 
 group: "glb-vs-gltf"
+topic: formats
 title: "GLB oder glTF: Welches Format passt zu deinem Modell?"
 description: "Dasselbe 3D-Modell als GLB und als separate glTF-Dateien. Vergleiche Dateigröße, Texturen und die Übergabe an deinen Viewer."
 date: 2026-11-25

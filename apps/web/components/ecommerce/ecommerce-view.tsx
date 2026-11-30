@@ -25,6 +25,7 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import QRCode from 'qrcode';
 import type { ReactNode } from 'react';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { ByViewer } from '@/components/by-viewer';
 import { CodeSnippet } from '@/components/code-snippet';
 import { PrestaShopMark, ShopifyMark, WooMark } from '@/components/ecommerce/platform-logos';
@@ -354,6 +355,15 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
           ))}
         </dl>
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t('cost.note')}</p>
+      </Section>
+
+      <Section id="guides" title={t('guides.title')}>
+        <TopicGuides
+          locale={locale}
+          topics={['stores']}
+          headingId="ecommerce-guides"
+          className="space-y-6 [&>h2]:sr-only"
+        />
       </Section>
 
       <FaqSection title={t('faq.title')} items={items} />

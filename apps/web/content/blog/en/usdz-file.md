@@ -1,6 +1,7 @@
 ---
 
 group: usdz-file
+topic: formats
 title: What is a USDZ file? AR Quick Look on iPhone, explained
 description: "A USDZ file is the 3D format iPhone and iPad open in AR: what is inside it, how to open and make one, and why it can look the wrong size."
 date: 2026-11-17
@@ -13,7 +14,7 @@ cta: Pick a sharp photo of one piece, an oak side table or a floor lamp, and che
 
 A USDZ file is a 3D model packed in Pixar's Universal Scene Description format, USD, inside an uncompressed zip archive. Apple uses it for AR Quick Look, so an iPhone or iPad can open a USDZ from Safari, Files, Mail or Messages and place the object in the room through the camera. Android does not open USDZ.
 
-![Illustration of a glowing mushroom table lamp beside a phone lying flat, the lamp's left half lit warm and its right half in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/usdz-file/hero.webp "Illustration, not an easyrender result: a lamp drawn half lit, half as a clay-and-wireframe mesh, beside a phone.")
+![Illustration of a glowing mushroom table lamp beside a phone lying flat, the lamp's left half lit warm and its right half in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/usdz-file/hero.webp "Illustration, not an Easy Render result: a lamp drawn half lit, half as a clay-and-wireframe mesh, beside a phone.")
 
 > **Choose the format for the device.** Use USDZ for Apple Quick Look and keep a GLB version for the web and Android. Test the exported file on the actual phone.
 
@@ -96,7 +97,7 @@ Our verdict: if you edit models, export from Blender and check the result in Qui
 
 If you start from a photo, some image-to-3D tools export USDZ next to the GLB, so you skip the conversion. The steps are in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
 
-easyrender gives you both files for every finished model. AR is included: open the piece on your phone and see it in your room. Keep the real dimensions in the product text, since AR shows a model at the size stored in its file.
+Easy Render gives you both files for every finished model. AR is included: open the piece on your phone and see it in your room. Keep the real dimensions in the product text, since AR shows a model at the size stored in its file.
 
 ## An example: an oak side table on an iPhone
 
@@ -104,7 +105,7 @@ Send yourself the USDZ of an oak side table by Messages and tap it. Quick Look o
 
 Walk round it and look where the legs meet the floor. A model whose base sits slightly off will appear to float.
 
-![A round solid wood table as a 3D model in a viewer, that can be turned to check the legs from every side](/showcase/coffee-table.glb "A round solid wood table easyrender modelled from one photo, shown here from its GLB: 16,228 triangles. Its USDZ is made from this same GLB, so the two always match. Turn it and look where the legs meet the ground.")
+![A round solid wood table as a 3D model in a viewer, that can be turned to check the legs from every side](/showcase/coffee-table.glb "A round solid wood table Easy Render modelled from one photo, shown here from its GLB: 16,228 triangles. Its USDZ is made from this same GLB, so the two always match. Turn it and look where the legs meet the ground.")
 
 Then check the grain under your own lamp, which is warmer than the studio light in the original photo.
 

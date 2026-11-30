@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model
+topic: making
 title: "How to make a 3D model: five ways, with or without skills"
 description: "How to make a 3D model five ways, from Blender to one photo: what each method needs, how long it takes, where it fails, and how to pick one."
 date: 2026-11-16
@@ -13,7 +14,7 @@ cta: If you have a sharp photo of a chair, a lamp or a sideboard, you can see it
 
 You can make a 3D model in five ways: build it in software like Blender, scan the object with photogrammetry, scan it with a phone's LiDAR sensor, generate it with AI from a photo, or hire a 3D artist. Which one fits depends on whether the object exists, whether you have it in hand, and how much time you have.
 
-![Illustration of a walnut chess knight, its face and front in real carved wood and its back in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/how-to-make-a-3d-model/hero.webp "Illustration, not an easyrender result: a chess knight drawn half as walnut, half as a clay-and-wireframe mesh.")
+![Illustration of a walnut chess knight, its face and front in real carved wood and its back in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/how-to-make-a-3d-model/hero.webp "Illustration, not an Easy Render result: a chess knight drawn half as walnut, half as a clay-and-wireframe mesh.")
 
 > **Start with what you have.** A photo points to image-to-3D; an object you can walk around points to scanning. Use measured modeling when dimensions and hidden geometry must be exact.
 
@@ -91,9 +92,9 @@ AI tools make a model from a photo, called image-to-3D, or from a written descri
 The method is the same in every tool: one sharp photo of the whole object on a plain background, then a check of the hidden sides before you keep the result. Each step is in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
 
 ![A matte stoneware vase in its catalogue photo, straight on against a white background](/showcase/vase.jpg "The one photo.")
-![The 3D model easyrender built from that photo, a pale stoneware vase in a viewer that can be turned](/showcase/vase.glb "The model easyrender built from it, by way of a free angle sheet, textures compressed for this page: 16,708 triangles. Turn it and check the back, which the photo never showed.")
+![The 3D model Easy Render built from that photo, a pale stoneware vase in a viewer that can be turned](/showcase/vase.glb "The model Easy Render built from it, by way of a free angle sheet, textures compressed for this page: 16,708 triangles. Turn it and check the back, which the photo never showed.")
 
-easyrender is one of these tools. It first draws a free sheet of nine views, eight round the object in 45-degree steps and one from above, then builds the model from those views. A finished model costs {{renderCredits}} credits ({{renderPrice}}). [Upload a photo](/#try)
+Easy Render is one of these tools. It first draws a free sheet of nine views, eight round the object in 45-degree steps and one from above, then builds the model from those views. A finished model costs {{renderCredits}} credits ({{renderPrice}}). [Upload a photo](/#try)
 
 It models one object at a time, such as furniture, decor and building exteriors. Meshy and Tripo also turn images into 3D models and add text-to-3D, each with its own pricing. A closer look is in [Meshy alternative for product photos](/compare/meshy) and [Tripo alternative for product photos](/compare/tripo).
 
@@ -123,7 +124,7 @@ Freelance marketplaces such as Fiverr and Upwork list product modellers. Ask for
 
 Free software costs time. An artist quotes per model, by complexity. Scanning apps and AI tools charge per model or by subscription, often after a free tier or a free preview.
 
-On easyrender, credits cost {{creditPrice}} each and are pay as you go, from {{paygMinCredits}} credits. The Pro plan is {{proPrice}} a month for {{proCredits}} credits, and credits never expire.
+On Easy Render, credits cost {{creditPrice}} each and are pay as you go, from {{paygMinCredits}} credits. The Pro plan is {{proPrice}} a month for {{proCredits}} credits, and credits never expire.
 
 ## How do you check a finished model?
 
@@ -184,7 +185,7 @@ Yes, with an image-to-3D tool that starts from one photo, so the sides the camer
 
 ### Is this the same as making a model for 3D printing?
 
-No: models for screens and AR need to look right, while models for printing need exact measurements and a closed, printable shape. Image-to-3D and most scans give you the first kind. easyrender, for one, exports GLB and USDZ for the web and AR, not STL. For a printed part, use CAD software and real measurements.
+No: models for screens and AR need to look right, while models for printing need exact measurements and a closed, printable shape. Image-to-3D and most scans give you the first kind. Easy Render, for one, exports GLB and USDZ for the web and AR, not STL. For a printed part, use CAD software and real measurements.
 
 ### How many triangles should a 3D model have?
 

@@ -1,6 +1,7 @@
 ---
 
 group: "3d-modeling-cost"
+topic: making
 title: "Cuánto cuesta crear un modelo 3D de producto"
 description: "Calcula el coste por modelo 3D aprobado. Incluye fotos, intentos, tiempo de revisión, correcciones y el archivo que necesita tu tienda."
 date: 2026-12-03
@@ -41,13 +42,13 @@ Multiplica las horas que dedicó tu equipo a las fotos, la revisión y los retoq
 
 El cálculo es 160 dividido entre tres. Si lo divides entre los cuatro modelos intentados, da 40 y desaparece del cálculo el problema del modelo rechazado. Las cifras ilustran el cálculo y son hipotéticas.
 
-Al comparar herramientas, comprueba si los créditos cubren texturas, revisiones y descargas en el plan que usarías. Por ejemplo, Meshy documenta por separado los [créditos por tarea](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) y el [acceso a descargas](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Consulta la referencia estándar en [precios de EasyRender](/es/precios) y comprueba el coste de la calidad seleccionada antes de autorizar la generación.
+Al comparar herramientas, comprueba si los créditos cubren texturas, revisiones y descargas en el plan que usarías. Por ejemplo, Meshy documenta por separado los [créditos por tarea](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) y el [acceso a descargas](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Consulta la referencia estándar en [precios de Easy Render](/es/precios) y comprueba el coste de la calidad seleccionada antes de autorizar la generación.
 
 ## Cuándo dar un modelo por aprobado
 
 Decídelo antes del piloto. En una mesilla, el comprador debería reconocer los dos cajones, las juntas entre ellos y el acabado de la madera. Abre el archivo exportado en el visor real de la tienda antes de aprobar la entrega.
 
-![Foto de una mesilla con dos cajones y vista en tres cuartos del archivo GLB correspondiente](/blog/figures/3d-modeling-cost/source-and-review.webp "Foto de referencia de EasyRender a la izquierda y vista nueva en Blender del GLB existente a la derecha. La imagen ilustra la revisión visual, sin medir el coste ni el tiempo de generación.")
+![Foto de una mesilla con dos cajones y vista en tres cuartos del archivo GLB correspondiente](/blog/figures/3d-modeling-cost/source-and-review.webp "Foto de referencia de Easy Render a la izquierda y vista nueva en Blender del GLB existente a la derecha. La imagen ilustra la revisión visual, sin medir el coste ni el tiempo de generación.")
 
 En el modelo se distinguen los dos cajones. Como la foto y la captura tienen distinta iluminación, compara de nuevo el acabado en condiciones similares antes de aceptarlo. La [especificación de glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) explica qué puede incluir el archivo.
 

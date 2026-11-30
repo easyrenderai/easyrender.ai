@@ -1,6 +1,7 @@
 ---
 
 group: product-photography-for-ecommerce
+topic: photography
 title: "Product photography for ecommerce: a small shop setup"
 description: "Product photography for ecommerce on a small budget: one soft light, a plain background, a fixed shot list, and what Amazon and Shopify ask for."
 date: 2026-11-12
@@ -13,7 +14,7 @@ cta: When your next three-quarter main image is ready, run it through image-to-3
 
 Good product photography for ecommerce comes from a setup you can repeat: one large soft light, a plain background, a camera on a tripod at the product's middle height, and the same shot list for every item. You do not need studio flashes. A window, a white foam board and a phone cover most small shops.
 
-![Illustration of a gooseneck kettle, one half in black enamel with a copper handle and knob, the other half and the spout in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustration, not an easyrender result: a kettle drawn half in its real finish, half as a clay-and-wireframe mesh.")
+![Illustration of a gooseneck kettle, one half in black enamel with a copper handle and knob, the other half and the spout in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustration, not an Easy Render result: a kettle drawn half in its real finish, half as a clay-and-wireframe mesh.")
 
 > **Fix the capture before the edit.** Keep the whole product visible, stabilize the camera and use soft, consistent light. A sharp image with clear edges gives you a stronger starting point for both the listing and 3D.
 
@@ -84,7 +85,7 @@ Keep one order for every product. Buyers learn where to look, and you stop forge
 The three-quarter main image does the most work. It shows the front and one side at once, so the shopper reads the shape from a thumbnail.
 
 ![A mustard bouclé lounge armchair with a steel frame seen straight from the front: the cushions read, but not how deep the seat is](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Straight front: the cushions read, the depth does not. Keep it as image 2.")
-![The same armchair from three-quarters, showing the front, one side of the steel frame and the depth of the seat](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Three-quarter: front, side and depth in one frame. This is the main image. Both views are cells of the angle sheet easyrender drew from one catalogue photo, not photos, which is how one chair shows both ways.")
+![The same armchair from three-quarters, showing the front, one side of the steel frame and the depth of the seat](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Three-quarter: front, side and depth in one frame. This is the main image. Both views are cells of the angle sheet Easy Render drew from one catalogue photo, not photos, which is how one chair shows both ways.")
 
 For a three-quarter view, turn the product, not the camera. Rotate it about 30 to 45 degrees from the lens, so one side is clearly visible but the front still leads.
 
@@ -132,11 +133,11 @@ To test a reshoot, change only the photos. Leave the price, the title and the te
 
 Yes, if they follow the same rules. A sharp three-quarter main image on a plain background is close to what image-to-3D tools need. The steps are in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos), and every other route is in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
-The 2048-pixel export above is plenty. easyrender rejects photos under 400 pixels on the shortest side and warns below 800, so the risk is a supplier thumbnail, not your own camera.
+The 2048-pixel export above is plenty. Easy Render rejects photos under 400 pixels on the shortest side and warns below 800, so the risk is a supplier thumbnail, not your own camera.
 
 A 360 spin is a different thing: a set of photos taken on a turntable, which the shopper scrubs through. A 3D model is one file the shopper can turn freely and, on a phone, place in the room. [360 product photography or a 3D model](/compare/360-vs-3d) sets out how each is made, what it costs and when to pick one.
 
-easyrender builds a model from one of those photos and shows a free preview of every angle first. It works on single pieces like a floor lamp or an armchair, so give it the piece alone rather than a styled room. [Upload a photo](/#try)
+Easy Render builds a model from one of those photos and shows a free preview of every angle first. It works on single pieces like a floor lamp or an armchair, so give it the piece alone rather than a styled room. [Upload a photo](/#try)
 
 ## What are the common mistakes?
 

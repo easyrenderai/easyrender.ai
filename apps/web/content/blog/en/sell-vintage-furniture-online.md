@@ -1,6 +1,7 @@
 ---
 
 group: sell-vintage-furniture-online
+topic: stores
 title: "Sell vintage furniture online: platforms, photos, shipping"
 description: "Sell vintage furniture online: where to list it, how to price it from sold listings, how to photograph flaws, what to write and how to ship it."
 date: 2026-11-14
@@ -13,7 +14,7 @@ cta: Take one daylight photo of the piece from three-quarters and see how it tur
 
 To sell vintage furniture online, pick a platform that fits the piece's value, price it from sold listings, photograph it in daylight from every side including its flaws, and write a listing with maker, era, material and measured size. Curated sites like Chairish suit designer pieces. Facebook Marketplace and eBay suit local and lower-priced sales.
 
-![Illustration of a teak mid-century sideboard with sliding doors and tapered legs, its left side in real wood fading into matte grey clay with a white wireframe mesh on the right, on a dark background](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Illustration, not an easyrender result: a sideboard drawn as teak on one side and as a clay-and-wireframe mesh on the other.")
+![Illustration of a teak mid-century sideboard with sliding doors and tapered legs, its left side in real wood fading into matte grey clay with a white wireframe mesh on the right, on a dark background](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Illustration, not an Easy Render result: a sideboard drawn as teak on one side and as a clay-and-wireframe mesh on the other.")
 
 > **Remove uncertainty before discussing price.** Show dimensions, condition and defects clearly, then explain collection or delivery. Choose the marketplace for the piece and its buyer.
 
@@ -107,7 +108,7 @@ For a courier, prepare the piece in this order:
 5. Tape the drawers and doors shut through the blankets.
 6. Photograph it before you wrap it and again just before it leaves, in case of a damage claim.
 
-![Illustration of a vintage pine chest of drawers being prepared for a courier: draped in a moving blanket, legs removed and wrapped, and a bag of screws in the top drawer](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "An illustration, not a photo or an easyrender result: blankets on, legs off, screws bagged and labelled inside a drawer.")
+![Illustration of a vintage pine chest of drawers being prepared for a courier: draped in a moving blanket, legs removed and wrapped, and a bag of screws in the top drawer](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "An illustration, not a photo or an Easy Render result: blankets on, legs off, screws bagged and labelled inside a drawer.")
 
 ## How to sell antique furniture: what changes?
 
@@ -124,7 +125,7 @@ A vintage piece has no catalogue shoot and no second unit. You photograph it onc
 A 3D model made from one good photo lets that buyer turn the piece round on screen. We tried it on a solid wood bedside table, photographed once from the front.
 
 ![A solid wood bedside table with two drawers, photographed straight from the front on a white background](/showcase/bedside-table.jpg "The photo of a solid wood bedside table.")
-![The 3D model built from that photo, a wooden bedside table shown from three-quarters in a viewer](/showcase/bedside-table.glb "The model easyrender built from it. Turn it to see the sides and the depth that the front photo could not show.")
+![The 3D model built from that photo, a wooden bedside table shown from three-quarters in a viewer](/showcase/bedside-table.glb "The model Easy Render built from it. Turn it to see the sides and the depth that the front photo could not show.")
 
 Each does a different job in the listing. The model answers questions about shape: how deep the top is, how the legs splay, what the sides look like. Condition is a job for photographs: wear, repairs, a knot in the grain or a replaced handle, each shot close up in daylight.
 
@@ -134,7 +135,7 @@ Marketplaces set their own rules for 3D files, so in practice you send a link wh
 
 Whether to hire a modeler or start from one photo is in [hire a 3D modeler or use AI](/compare/3d-modeler-vs-ai).
 
-easyrender gives each finished model in its public gallery a page you can share by link. Put that link in your reply to a buyer, next to the close-ups and your tape measurements, which stay in the listing.
+Easy Render gives each finished model in its public gallery a page you can share by link. Put that link in your reply to a buyer, next to the close-ups and your tape measurements, which stay in the listing.
 
 ## How do you know a listing is working?
 

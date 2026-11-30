@@ -1,6 +1,7 @@
 ---
 
 group: "glb-vs-gltf"
+topic: formats
 title: "GLB o glTF per consegnare un modello 3D?"
 description: "Confronta lo stesso modello in GLB e in glTF con file separati. Verifica peso complessivo, texture e apertura nel visualizzatore."
 date: 2026-11-25

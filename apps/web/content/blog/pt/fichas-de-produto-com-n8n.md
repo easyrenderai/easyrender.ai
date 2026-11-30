@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Fichas de produto com n8n: texto, imagens e 3D"
 description: "Crie rascunhos de fichas de produto com n8n, dados de catálogo verificados, imagens e um modelo 3D. Aprove cada despesa e a publicação em separado."
 date: 2026-11-18
@@ -38,9 +39,9 @@ Confirme que a resposta inclui os cinco campos e que `bullets` e `missing_facts`
 
 ## Que ficheiros deve verificar?
 
-Este vaso da galeria da EasyRender mostra a fotografia de origem, a folha de vistas e o modelo exportado. O modelo interativo está em GLB, a variante binária do [formato glTF da Khronos](https://www.khronos.org/gltf/). Abra o modelo à parte e compare a silhueta e o acabamento com a fotografia.
+Este vaso da galeria da Easy Render mostra a fotografia de origem, a folha de vistas e o modelo exportado. O modelo interativo está em GLB, a variante binária do [formato glTF da Khronos](https://www.khronos.org/gltf/). Abra o modelo à parte e compare a silhueta e o acabamento com a fotografia.
 
-![Fotografia de origem do vaso, vistas geradas e imagem do modelo 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Exemplo da EasyRender. As vistas geradas estão ao centro e a imagem do modelo à direita.")
+![Fotografia de origem do vaso, vistas geradas e imagem do modelo 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Exemplo da Easy Render. As vistas geradas estão ao centro e a imagem do modelo à direita.")
 
 | Ficheiro                 | Exemplo                                              |
 | ------------------------ | ---------------------------------------------------- |
@@ -75,7 +76,7 @@ Consulte o [esquema da API](https://easyrender.ai/api/openapi.json) para ver os 
 
 Junte o texto e os ficheiros através de `sku` e `source_version`. Guarde no mesmo registo os identificadores do conjunto de vistas, do modelo e dos ficheiros na loja. Se um pedido pago ficar sem resposta, verifique se a tarefa foi criada antes de o repetir.
 
-O [guia de ficheiros multimédia do Shopify](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) descreve o carregamento, o processamento e a associação ao artigo. Descarregue o GLB privado com a chave da EasyRender e use as credenciais da loja para o carregar. Confirme que o ficheiro foi processado antes de verificar a ficha no tema. O [guia de modelos 3D para lojas online](/pt/guias/modelos-3d-para-ecommerce) explica o que verificar.
+O [guia de ficheiros multimédia do Shopify](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) descreve o carregamento, o processamento e a associação ao artigo. Descarregue o GLB privado com a chave da Easy Render e use as credenciais da loja para o carregar. Confirme que o ficheiro foi processado antes de verificar a ficha no tema. O [guia de modelos 3D para lojas online](/pt/guias/modelos-3d-para-ecommerce) explica o que verificar.
 
 | Situação                                             | Ação                                                   |
 | ---------------------------------------------------- | ------------------------------------------------------ |
@@ -97,9 +98,9 @@ O n8n consegue ligar os serviços que preparam o texto, as imagens e o modelo e 
 
 A pré-visualização a partir de uma fotografia é gratuita. Criar um conjunto de vistas consome créditos e a geração do modelo 3D tem um custo separado. Verifique o custo antes de aprovar cada operação e conte também com eventuais despesas do serviço de redação e do alojamento do n8n.
 
-### Preciso de um nó EasyRender próprio no n8n?
+### Preciso de um nó Easy Render próprio no n8n?
 
-O nó HTTP Request incluído no n8n é suficiente para este fluxo. Configure as credenciais da EasyRender e use-as para iniciar o pedido, consultar o estado e descarregar o ficheiro. Guarde os identificadores das tarefas para retomar a verificação se o fluxo atingir o tempo limite.
+O nó HTTP Request incluído no n8n é suficiente para este fluxo. Configure as credenciais da Easy Render e use-as para iniciar o pedido, consultar o estado e descarregar o ficheiro. Guarde os identificadores das tarefas para retomar a verificação se o fluxo atingir o tempo limite.
 
 ### O fluxo publica as fichas automaticamente?
 

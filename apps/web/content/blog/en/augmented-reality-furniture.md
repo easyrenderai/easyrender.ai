@@ -1,6 +1,7 @@
 ---
 
 group: "augmented-reality-furniture"
+topic: stores
 title: "Augmented reality for furniture: what to test"
 description: "Test a furniture model on iPhone and Android before opening AR to shoppers. Check the QR link, orientation, floor placement and the return to your store."
 date: 2026-12-01
@@ -21,11 +22,11 @@ Use augmented reality to give shoppers another way to see a piece of furniture. 
 
 Open the model page from a computer and verify that the photo or browser model, product name and QR code match the listing. Scan the QR with a phone and check the item that opens. If the product has variants, change the color or finish in the shop and repeat.
 
-![Desktop browser with a wooden table model and a QR code beside it](/blog/figures/augmented-reality-furniture/desktop-en.webp "Public EasyRender example in a desktop browser. The model opens in 3D and the QR takes the same example to a phone.")
+![Desktop browser with a wooden table model and a QR code beside it](/blog/figures/augmented-reality-furniture/desktop-en.webp "Public Easy Render example in a desktop browser. The model opens in 3D and the QR takes the same example to a phone.")
 
-We checked the same EasyRender table page on desktop and in a mobile-sized browser. The GLB loaded in both views and the desktop QR decoded to the same model page. The camera and floor placement require a test on a physical phone.
+We checked the same Easy Render table page on desktop and in a mobile-sized browser. The GLB loaded in both views and the desktop QR decoded to the same model page. The camera and floor placement require a test on a physical phone.
 
-![The same table rendered in a narrow mobile-size 3D preview](/blog/figures/augmented-reality-furniture/phone-en.webp "Public EasyRender model in a phone-sized browser before the native AR session opens.")
+![The same table rendered in a narrow mobile-size 3D preview](/blog/figures/augmented-reality-furniture/phone-en.webp "Public Easy Render model in a phone-sized browser before the native AR session opens.")
 
 | Starting point                        | Expected result                                     | If it fails                                                         |
 | ------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------- |

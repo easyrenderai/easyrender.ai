@@ -1,6 +1,7 @@
 ---
 
 group: "woocommerce-3d-models"
+topic: stores
 title: "Cómo añadir un visor 3D a WooCommerce"
 description: "Añade un visor 3D a WooCommerce con un GLB propio o crea el modelo desde una foto. Prueba la primera ficha antes de extenderlo al catálogo."
 date: 2026-11-29
@@ -23,7 +24,7 @@ Añade el visor 3D a un producto de WooCommerce en una tienda de pruebas. Si ya 
 | ------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------- |
 | Ya tienes un GLB y quieres gestionar el visor desde WordPress | Una extensión de WooCommerce   | Qué archivos admite y dónde aparece el visor                            |
 | Ya tienes un GLB y controlas la plantilla                     | Un visor web como model-viewer | Las URL públicas, la carga y la disposición en móvil                    |
-| Tienes fotos y necesitas crear modelos para el catálogo       | El conector de EasyRender      | Qué productos incluye el presupuesto y adónde lleva el botón de 3D y RA |
+| Tienes fotos y necesitas crear modelos para el catálogo       | El conector de Easy Render     | Qué productos incluye el presupuesto y adónde lleva el botón de 3D y RA |
 
 [Arty 3D Viewer](https://woocommerce.com/document/arty-3dmodelviewer/) es un ejemplo documentado de extensión que admite GLB y permite configurar la posición y la altura del visor. Requiere una cuenta y una suscripción de Arty. Revisa las características de la extensión que elijas, sobre todo si las variantes tienen modelos distintos.
 
@@ -43,10 +44,10 @@ Si te falta revisar el archivo, consulta la guía sobre [cómo crear un modelo 3
 
 ## Si necesitas generar modelos desde fotos
 
-El [conector de EasyRender para WooCommerce](/es/ecommerce?platform=woocommerce) genera modelos desde las fotos del catálogo. Cuando un producto está listo, aparece un botón y un QR para abrir su página de 3D y realidad aumentada. Para girar el modelo dentro de la galería de WooCommerce, usa una extensión de visor o intégralo en la plantilla.
+El [conector de Easy Render para WooCommerce](/es/ecommerce?platform=woocommerce) genera modelos desde las fotos del catálogo. Cuando un producto está listo, aparece un botón y un QR para abrir su página de 3D y realidad aumentada. Para girar el modelo dentro de la galería de WooCommerce, usa una extensión de visor o intégralo en la plantilla.
 
-1. En una tienda de pruebas, prepara el ZIP siguiendo las instrucciones del conector de EasyRender e instálalo con los [pasos de instalación de WordPress](https://wordpress.org/documentation/article/manage-plugins/).
-2. Abre **WooCommerce → 3D y RA** e introduce una clave de la API de EasyRender. Deja en ese catálogo de pruebas los productos publicados con foto HTTPS que quieras usar. El conector agrupa los productos aptos.
+1. En una tienda de pruebas, prepara el ZIP siguiendo las instrucciones del conector de Easy Render e instálalo con los [pasos de instalación de WordPress](https://wordpress.org/documentation/article/manage-plugins/).
+2. Abre **WooCommerce → 3D y RA** e introduce una clave de la API de Easy Render. Deja en ese catálogo de pruebas los productos publicados con foto HTTPS que quieras usar. El conector agrupa los productos aptos.
 3. Revisa el número de productos y los créditos antes de confirmar la generación. Cuando el producto esté listo, abre la ficha en la tienda y comprueba el botón y el destino del QR.
 
 ![Ficha de prueba de WooCommerce con foto, carrito, botón de realidad aumentada y código QR](/blog/figures/woocommerce-3d-models/storefront-test.webp "Recorte de la prueba en navegador del tema Storefront. La API de catálogo usó respuestas simuladas y el QR apunta al entorno de pruebas.")

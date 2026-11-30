@@ -1,6 +1,7 @@
 ---
 
 group: "3d-modeling-cost"
+topic: making
 title: "How much does a product 3D model cost?"
 description: "Calculate your cost per approved 3D model. Allow for product photos, repeat attempts, human review, corrections and the file your store can use."
 date: 2026-12-03
@@ -41,13 +42,13 @@ Multiply your team’s hours for capture, review and corrections by its internal
 
 The calculation is 160 divided by three. Dividing by the four attempted models gives 40 and hides the rejected item. The example uses invented accounting units to illustrate the calculation.
 
-When comparing apps, check whether credits cover textures, revisions and downloads on the plan you would use. For example, Meshy documents [task credits](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) separately from [download access](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Use [EasyRender pricing](/pricing) for the standard-build reference, then check the quote for your chosen quality before approving the build.
+When comparing apps, check whether credits cover textures, revisions and downloads on the plan you would use. For example, Meshy documents [task credits](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) separately from [download access](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Use [Easy Render pricing](/pricing) for the standard-build reference, then check the quote for your chosen quality before approving the build.
 
 ## What should count as approved?
 
 Decide before the pilot. For a bedside table, the buyer should be able to recognize the two drawers, the gaps around their fronts and the wood finish. Open the exported GLB in the actual storefront viewer before approving the final deliverable.
 
-![Reference photo of a two-drawer bedside table and a three-quarter view of the corresponding GLB](/blog/figures/3d-modeling-cost/source-and-review.webp "EasyRender reference photo on the left and a new Blender view of the existing GLB on the right. This illustrates visual review, without measuring generation costs or time.")
+![Reference photo of a two-drawer bedside table and a three-quarter view of the corresponding GLB](/blog/figures/3d-modeling-cost/source-and-review.webp "Easy Render reference photo on the left and a new Blender view of the existing GLB on the right. This illustrates visual review, without measuring generation costs or time.")
 
 The model shows both drawer fronts. The photo and the render use different lighting, so compare the timber finish again under similar conditions before accepting it. The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) explains what is packaged in the delivery format.
 

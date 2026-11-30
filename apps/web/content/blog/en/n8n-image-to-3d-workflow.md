@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-image-to-3d-workflow"
+topic: automation
 title: "Image to 3D in n8n: build a workflow with the API"
 description: "Connect n8n to an image-to-3D API. Create a preview, save the job ID, approve the build and download the GLB with bounded polling and safe retries."
 date: 2026-11-26
@@ -29,7 +30,7 @@ Use REST when the sequence is fixed. Use an agent when someone needs to interpre
 | Community node                  | Supported operations with simpler setup           | Installation availability and operation coverage       |
 | MCP client attached to an agent | Requests that need tool selection                 | Transport support, allowed tools and spending controls |
 
-This guide uses the [HTTP Request node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) and easyrender's [REST contract](/image-to-3d-api). It does not require a marketplace listing. For conversational selection, use the separate [MCP guide](/mcp).
+This guide uses the [HTTP Request node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) and Easy Render's [REST contract](/image-to-3d-api). It does not require a marketplace listing. For conversational selection, use the separate [MCP guide](/mcp).
 
 ## What do you need before adding the first node?
 

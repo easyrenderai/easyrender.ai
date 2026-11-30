@@ -1,6 +1,7 @@
 ---
 
 group: "blender-export-glb"
+topic: formats
 title: "How to export GLB from Blender with textures"
 description: "Export a textured GLB from Blender, reopen it on its own and diagnose missing color, normal maps, UVs or objects."
 date: 2026-12-04
@@ -38,7 +39,7 @@ Read the [GLB container specification](https://registry.khronos.org/glTF/specs/2
 
 ## Why does the GLB open without its color texture?
 
-In Blender 5.2.3 LTS, we re-exported an existing EasyRender chair twice. We disconnected just the Base Color image in a copy of the material for the second export.
+In Blender 5.2.3 LTS, we re-exported an existing Easy Render chair twice. We disconnected just the Base Color image in a copy of the material for the second export.
 
 Both files reimported on their own with 24,268 polygons. The second file still embedded one image, but its material had no base-color texture reference.
 

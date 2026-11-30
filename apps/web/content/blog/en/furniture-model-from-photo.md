@@ -1,6 +1,7 @@
 ---
 
 group: "furniture-model-from-photo"
+topic: making
 title: "Make a 3D furniture model from a photo"
 description: "Prepare a furniture photo, check generated angles and inspect the model before using it in a catalogue."
 date: 2026-11-27
@@ -21,7 +22,7 @@ Use a three-quarter view with the furniture isolated. Leave space below the legs
 
 Lock the exposure so a light tabletop keeps detail and dark hardware stays visible. Keep real photographs of the other surfaces for review.
 
-![Source photo and 3D preview of the coffee table](/blog/figures/furniture-model-from-photo/coffee-table-photo-model.jpg "Reference photo at left and a still of the exported EasyRender model at right.")
+![Source photo and 3D preview of the coffee table](/blog/figures/furniture-model-from-photo/coffee-table-photo-model.jpg "Reference photo at left and a still of the exported Easy Render model at right.")
 
 ## How do you build the model?
 

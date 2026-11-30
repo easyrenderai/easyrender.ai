@@ -1,6 +1,7 @@
 ---
 
 group: "product-photography-lighting"
+topic: photography
 title: "Iluminación para fotografía de producto: 3 esquemas"
 description: "Ilumina productos mates, brillantes y con textura. Compara el efecto de un reflector, una fuente más grande y un cambio en la dirección de la luz."
 date: 2026-11-30

@@ -1,6 +1,7 @@
 ---
 
 group: product-photography-for-ecommerce
+topic: photography
 title: "Photographie de produit pour l’e-commerce : s’équiper à petit budget"
 description: "Photographie produit pour l’e-commerce à petit budget : lumière douce, fond uni, liste de vues fixe, et ce que demandent Amazon et Shopify."
 date: 2026-11-12
@@ -13,7 +14,7 @@ cta: Importe une photo de produit et regarde gratuitement les vues générées.
 
 Une bonne photographie produit pour l’e-commerce repose sur un dispositif répétable : une grande source de lumière douce, un fond uni, un appareil sur trépied à mi-hauteur du produit et la même liste de vues pour chaque référence. Pas besoin de flashes : une fenêtre, un carton plume blanc et un téléphone suffisent à la plupart des petites boutiques.
 
-![Illustration d’une bouilloire à col de cygne, une moitié en émail noir avec poignée et bouton en cuivre, l’autre moitié et le bec en argile grise mate sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustration, pas un résultat easyrender : une bouilloire dessinée moitié dans sa vraie finition, moitié en argile avec un maillage filaire.")
+![Illustration d’une bouilloire à col de cygne, une moitié en émail noir avec poignée et bouton en cuivre, l’autre moitié et le bec en argile grise mate sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustration, pas un résultat Easy Render : une bouilloire dessinée moitié dans sa vraie finition, moitié en argile avec un maillage filaire.")
 
 ## De quel matériel as-tu besoin pour la photo produit ?
 
@@ -82,7 +83,7 @@ Garde le même ordre pour chaque référence. Les acheteurs apprennent où regar
 L’image principale de trois-quarts fait le plus gros du travail. Elle montre la face et un côté à la fois, et l’acheteur lit la forme dès la vignette.
 
 ![Un fauteuil bas en bouclette moutarde sur structure en acier, vu strictement de face : on lit les coussins, pas la profondeur de l’assise](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Face stricte : on lit les coussins, pas la profondeur. Garde-la en image 2.")
-![Le même fauteuil de trois-quarts, qui montre la face, un côté de la structure en acier et la profondeur de l’assise](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Trois-quarts : face, côté et profondeur dans la même image. C’est l’image principale. Les deux vues sont des cases de la planche de vues qu’easyrender a dessinée à partir d’une seule photo de catalogue, pas des photos : c’est pour cela que le même fauteuil apparaît des deux façons.")
+![Le même fauteuil de trois-quarts, qui montre la face, un côté de la structure en acier et la profondeur de l’assise](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Trois-quarts : face, côté et profondeur dans la même image. C’est l’image principale. Les deux vues sont des cases de la planche de vues qu’Easy Render a dessinée à partir d’une seule photo de catalogue, pas des photos : c’est pour cela que le même fauteuil apparaît des deux façons.")
 
 Pour une vue de trois-quarts, tourne le produit, pas l’appareil. Faites-le pivoter d’environ 30 à 45 degrés par rapport à l’objectif : un côté se voit nettement, mais la face reste devant.
 
@@ -130,11 +131,11 @@ Pour tester une nouvelle séance, ne change que les photos. Laisse le prix, le t
 
 Oui, si elles suivent les mêmes règles. Une image principale nette, de trois-quarts, sur fond uni, est proche de ce dont ont besoin les outils d’image vers 3D. Les étapes sont dans [comment créer un modèle 3D à partir d’une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos), et toutes les autres voies dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 
-L’export en 2 048 pixels ci-dessus suffit largement. easyrender refuse les photos de moins de 400 pixels sur le petit côté et avertit en dessous de 800 : le risque, c’est la vignette d’un fournisseur, pas ton propre appareil.
+L’export en 2 048 pixels ci-dessus suffit largement. Easy Render refuse les photos de moins de 400 pixels sur le petit côté et avertit en dessous de 800 : le risque, c’est la vignette d’un fournisseur, pas ton propre appareil.
 
 Une photo 360 est autre chose : une série de photos prises sur un plateau tournant, que l’acheteur fait défiler. Un modèle 3D est un seul fichier que l’acheteur fait tourner librement et qu’il peut, sur un téléphone, placer dans sa pièce. [Photo 360 ou modèle 3D](/fr/comparatifs/360-ou-3d) explique comment chacun se fabrique, ce qu’il coûte et quand le choisir.
 
-easyrender construit un modèle à partir d’une de ces photos et montre d’abord un aperçu gratuit de tous les angles. Il travaille sur des pièces isolées, comme un lampadaire ou un fauteuil : donne-lui le meuble seul, pas une pièce mise en scène. [Envoyer une photo](/fr#try)
+Easy Render construit un modèle à partir d’une de ces photos et montre d’abord un aperçu gratuit de tous les angles. Il travaille sur des pièces isolées, comme un lampadaire ou un fauteuil : donne-lui le meuble seul, pas une pièce mise en scène. [Envoyer une photo](/fr#try)
 
 ## Quelles sont les erreurs fréquentes ?
 

@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { FileViewer } from '@/components/viewer/file-viewer';
 import { ToolIntro, ToolPage } from '@/components/viewer/tool-page';
 import type { Locale } from '@/i18n/config';
@@ -38,6 +39,7 @@ export async function ViewerView({ locale }: { locale: Locale }) {
   ]);
   return (
     <ToolPage
+      guides={<TopicGuides locale={locale} topics={['formats']} headingId="viewer-guides" />}
       copy={{
         formats: {
           title: t('formats.title'),

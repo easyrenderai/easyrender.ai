@@ -1,6 +1,7 @@
 ---
 
 group: 3d-models-for-ecommerce
+topic: stores
 title: "3D for ecommerce: how stores get 3D models"
 description: "3D for ecommerce: what a 3D product model adds, which files a store needs (GLB and USDZ), four ways to get one, and the limits to know first."
 date: 2026-11-13
@@ -13,7 +14,7 @@ cta: Pick one piece with depth, an armchair or a sideboard, and check every angl
 
 3D for ecommerce means giving a product a 3D model, usually a GLB or USDZ file, that shoppers can spin on screen and, on a phone, place in their room with AR. Stores get these models in four ways: from a 3D artist, from the manufacturer's CAD files, by scanning the product, or with AI from a single photo.
 
-![Illustration of a brown leather loafer beside its shoe box, the front of the loafer in real leather and the heel in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustration, not an easyrender result: a loafer drawn half as leather, half as a clay-and-wireframe mesh, next to its box.")
+![Illustration of a brown leather loafer beside its shoe box, the front of the loafer in real leather and the heel in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustration, not an Easy Render result: a loafer drawn half as leather, half as a clay-and-wireframe mesh, next to its box.")
 
 > **Validate one product before scaling the catalog.** Check the model in your storefront on mobile and desktop. Budget by accepted models, including rejected attempts and corrections.
 
@@ -22,7 +23,7 @@ cta: Pick one piece with depth, an armchair or a sideboard, and check every angl
 Use this repeatable workflow for one product before starting a batch. These instructions follow [Shopify's product-media documentation](https://help.shopify.com/en/manual/products/product-media/add-media); they are not a report of a completed store deployment.
 
 1. Choose a sharp three-quarter photo showing the whole piece, including its feet. Keep the original product dimensions separately.
-2. Upload it to easyrender and inspect the available preview. Check the back, leg count and open spaces before building the full model.
+2. Upload it to Easy Render and inspect the available preview. Check the back, leg count and open spaces before building the full model.
 3. Download the GLB. Rotate the finished file and compare visible details with your source photo; reject an incorrect model even if generation succeeded.
 4. In Shopify, open Products, select the product, then add the GLB in Media using Upload new. Wait for processing.
 5. Check that your theme supports 3D media. Open the actual storefront on mobile and desktop, and verify texture, rotation and loading. Test AR separately on a compatible phone.
@@ -42,7 +43,7 @@ For automation, the [REST API guide](/image-to-3d-api) includes executable Pytho
 A photo shows the view you chose. A 3D model lets the shopper choose: the back of a bookcase, the underside of a coffee table, how thick the cushion on a lounge chair really is.
 
 ![A grey upholstered swivel armchair in its catalogue photo, seen from behind at three-quarters](/showcase/swivel-chair.jpg "The catalogue photo: one view, from behind, chosen by the photographer.")
-![The same grey swivel armchair as a 3D model in a viewer, which the shopper can turn to see the front and the seat](/showcase/swivel-chair.glb "The model easyrender built from that photo: the shopper picks the view. The front is a prediction, because the photo only shows the back.")
+![The same grey swivel armchair as a 3D model in a viewer, which the shopper can turn to see the front and the seat](/showcase/swivel-chair.glb "The model Easy Render built from that photo: the shopper picks the view. The front is a prediction, because the photo only shows the back.")
 
 On iPhone and iPad, a USDZ file opens in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) and places the object in the room through the camera. On Android, Google's [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) does the same with a GLB.
 
@@ -109,9 +110,9 @@ Verdict: the best route for textured pieces you have in your stockroom, such as 
 
 ### Generate it from one photo with AI
 
-Image-to-3D tools such as Meshy, Tripo and easyrender start from a single picture. It is the only route when you have a supplier photo and no access to the item. The photo only shows one side, so you check the back in the preview before you keep the model.
+Image-to-3D tools such as Meshy, Tripo and Easy Render start from a single picture. It is the only route when you have a supplier photo and no access to the item. The photo only shows one side, so you check the back in the preview before you keep the model.
 
-![Nine views of a matte stoneware vase, drawn from one product photo](/showcase/vase-angles.jpg "An angle sheet easyrender drew from one photo of a stoneware vase, unretouched. Round, matte objects like this are the easy case.")
+![Nine views of a matte stoneware vase, drawn from one product photo](/showcase/vase-angles.jpg "An angle sheet Easy Render drew from one photo of a stoneware vase, unretouched. Round, matte objects like this are the easy case.")
 
 Verdict: the route for a catalogue built from supplier photos. Fine logos, open weaves and a side the photo never showed are harder to read from one picture. Each route, with what it needs and where it fails, is in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
@@ -187,7 +188,7 @@ Small enough for a phone on mobile data. Google's Scene Viewer recommends at mos
 
 ### How much does a 3D model for ecommerce cost?
 
-It depends on the route. Artists quote per model by complexity, scanning apps usually charge a subscription, and AI tools charge per model or per month. On easyrender the preview is free and a finished model costs {{renderCredits}} credits ({{renderPrice}}); credits are pay as you go, or {{proCredits}} a month on Pro for {{proPrice}}.
+It depends on the route. Artists quote per model by complexity, scanning apps usually charge a subscription, and AI tools charge per model or per month. On Easy Render the preview is free and a finished model costs {{renderCredits}} credits ({{renderPrice}}); credits are pay as you go, or {{proCredits}} a month on Pro for {{proPrice}}.
 
 ### Can shoppers see a 3D product in AR at its real size?
 

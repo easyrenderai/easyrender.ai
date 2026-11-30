@@ -1,6 +1,7 @@
 ---
 
 group: sell-vintage-furniture-online
+topic: stores
 title: "Vender móveis vintage online: plataformas, fotos e envio"
 description: "Vender móveis vintage online: onde anunciar, como fixar o preço com vendas reais, como fotografar os defeitos, o que escrever e como enviar a peça."
 date: 2026-11-14
@@ -119,7 +120,7 @@ Uma peça vintage não tem sessão de catálogo nem segundo exemplar. Fotografa-
 Um modelo 3D feito a partir de uma boa fotografia deixa esse comprador rodar a peça no ecrã. Experimentámos com uma mesa de cabeceira em madeira maciça, fotografada uma única vez, de frente.
 
 ![Mesa de cabeceira em madeira maciça com duas gavetas, fotografada de frente sobre fundo branco](/showcase/bedside-table.jpg "A fotografia de uma mesa de cabeceira em madeira maciça.")
-![O modelo 3D construído a partir dessa fotografia, uma mesa de cabeceira de madeira vista a três quartos num visualizador](/showcase/bedside-table.glb "O modelo que o easyrender construiu a partir dela. Rode-o para ver os lados e o volume que a fotografia de frente não mostrava.")
+![O modelo 3D construído a partir dessa fotografia, uma mesa de cabeceira de madeira vista a três quartos num visualizador](/showcase/bedside-table.glb "O modelo que o Easy Render construiu a partir dela. Rode-o para ver os lados e o volume que a fotografia de frente não mostrava.")
 
 As fotografias e o modelo têm funções diferentes no anúncio. O modelo responde a perguntas sobre a forma: o formato do tampo, a disposição das pernas e o aspeto dos lados. O estado fica para as fotografias: desgaste, reparações, um nó no veio ou um puxador substituído, cada um fotografado de perto à luz do dia.
 

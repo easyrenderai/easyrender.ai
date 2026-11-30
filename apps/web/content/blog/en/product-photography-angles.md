@@ -1,6 +1,7 @@
 ---
 
 group: "product-photography-angles"
+topic: photography
 title: "Product photography angles for a useful gallery"
 description: "Choose a main view and secondary views that answer questions about fit, construction and use."
 date: 2026-11-21
@@ -40,7 +41,7 @@ Place the answers in order of importance. A close-up is more useful when a wider
 | Beside a familiar object         | How can I picture the item in use? Check the actual measurements in the specifications. |
 | Same front angle on two variants | What changes when I select a different finish?                                          |
 
-![Generated rear three-quarter view of an armchair](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Crop from an EasyRender angle sheet. The view is a generated planning reference. Photograph the real rear or frame when the customer needs to verify those details.")
+![Generated rear three-quarter view of an armchair](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Crop from an Easy Render angle sheet. The view is a generated planning reference. Photograph the real rear or frame when the customer needs to verify those details.")
 
 ## Select the detail that changes the decision
 

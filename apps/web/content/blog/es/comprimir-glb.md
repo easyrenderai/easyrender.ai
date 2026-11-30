@@ -1,6 +1,7 @@
 ---
 
 group: "compress-glb"
+topic: formats
 title: "Cómo comprimir un GLB y conservar el detalle"
 description: "Localiza qué pesa dentro del GLB, reduce geometría o texturas y compara las dos versiones en el mismo visor."
 date: 2026-11-28
