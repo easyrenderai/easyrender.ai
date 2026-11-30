@@ -5,8 +5,9 @@ sculpture photos (`packages/harness/scripts/fixtures/sculptures/`, sources and l
 README) went through production TRELLIS v1 (Low), TRELLIS.2 Medium and TRELLIS.2 High. One Hunyuan
 3.1 probe ran on David.
 
-**Result:** TRELLIS.2 Medium is the best cost-to-detail point for sculptures. TRELLIS v1 comes out
-dark and faceted on all three. High adds finer surface detail (ear and brow on the Thinker, hair
+**Result:** TRELLIS.2 Medium is the best cost-to-detail point for sculptures. TRELLIS v1 fed the
+photo alone comes out dark and faceted on all three (see the real Low section: with the angle sheet
+it is far better). High adds finer surface detail (ear and brow on the Thinker, hair
 strands on Venus) for roughly 2x to 3x the Medium cost. Hunyuan 3.1 could not be judged: Replicate
 returned `ResourceInsufficient` on both tries, as on every earlier attempt.
 
@@ -52,3 +53,28 @@ are normally not billed, so the total is $2.41, at most $3.41.
   Medium is very close. Low is faceted and dark, but its silhouette is acceptable.
 - No holes, see-through surfaces or fused limbs on Medium or High. `checkGlb` only catches broken
   files, so these are visual judgements.
+
+## Real Low (production path: sheet, then TRELLIS v1)
+
+The first table fed TRELLIS v1 the photo alone, which is not what the Low tier does. Production
+Low draws a 1K angle sheet with Nano Banana 2.1, then builds from the photo plus the 9 cells. Run
+[46512056196](https://github.com/easyrenderai/easyrender.ai/actions/runs/46512056196), branch
+`chore/sculpture-low-real`, same three photos (`kind=sheets`, candidate `nb21-1k`, builds on).
+
+| photo   | sheet guardrails | sheet cost | build cost | total  |
+| ------- | ---------------- | ---------- | ---------- | ------ |
+| David   | pass             | $0.034     | $0.070     | $0.104 |
+| Thinker | pass             | $0.034     | $0.070     | $0.104 |
+| Venus   | pass             | $0.034     | $0.072     | $0.106 |
+
+Spend: about $0.31 in all. Images: `images/2026-11-30-sculptures/low-real-*` (sheet strips and a
+two-angle viewer grid).
+
+By eye (software-rendered viewer, so a rough read):
+
+- **Real Low is a clear step up from photo-only Low.** Smooth, correctly coloured, no faceting at
+  normal viewing size. Venus is the best of the three (face, hair, drapery read well).
+- **Weak spots:** David's plinth and stump are dark and muddy, and his face is soft. The Thinker
+  comes out dark teal-green (plausible for a patinated bronze, but dim). Fine detail (face, hands)
+  is softer than Medium or High.
+- Not compared side by side with Medium and High on the same viewer; use the earlier grids.
