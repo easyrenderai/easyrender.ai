@@ -45,6 +45,34 @@ What the workflow does, in order. A failure before step 5 leaves production as i
 The release is not tagged unless it reached production. The crons in `vercel.json` run from the
 production deployment, so they switch with the promote.
 
+## Daily release
+
+`release-daily.yml` ships `main` every night at 03:00 Paris time, after a person approves. It never
+runs a minor or major bump: those stay a normal PR.
+
+1. **Check**: if `main` has nothing new since the last tag (version bumps do not count), the run
+   ends and nothing is asked of anyone.
+2. **Approve**: the run waits on the `release-approval` environment. Its required reviewer taps
+   Approve (the GitHub app or the run page). Until then nothing is bumped or deployed. A newer
+   night replaces a run that is still waiting.
+3. **Ship**: it opens a patch-bump PR, runs CI on it, merges it, then dispatches **Release** with
+   the new tag. Release verifies, stages, smokes and promotes as above. If CI on the bump PR fails
+   the run stops and production is untouched.
+
+If a person already merged a version bump, the daily run ships that version as it is.
+
+Setup, once (the schedule does nothing until `DAILY_RELEASE` is `on`):
+
+```bash
+gh api -X PUT repos/easyrenderai/easyrender.ai/environments/release-approval \
+  --input - <<< '{"reviewers":[{"type":"User","id":1998775}],"prevent_self_review":false}'
+gh variable set DAILY_RELEASE --body on --repo easyrenderai/easyrender.ai
+```
+
+Also turn on Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
+Try it without deploying: `gh workflow run release-daily.yml --repo easyrenderai/easyrender.ai --ref main -f dry_run=true`.
+Skip a night by leaving the approval waiting; stop the schedule with `gh variable set DAILY_RELEASE --body off`.
+
 ## Roll back
 
 GitHub Actions, **Rollback**, enter a reason. Empty `target_tag` means the release before the
