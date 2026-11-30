@@ -1,4 +1,5 @@
 ---
+
 name: daily-release
 description: Releases ship nightly at 03:00 Paris after Vincent approves; patch bumps only
 type: project
