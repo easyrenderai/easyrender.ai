@@ -8,9 +8,16 @@ import {
   resourceMetadataUrl,
 } from '@easyrender/core';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { isJSONRPCRequest } from '@modelcontextprotocol/sdk/types.js';
+import {
+  ErrorCode,
+  InitializeRequestSchema,
+  isJSONRPCRequest,
+} from '@modelcontextprotocol/sdk/types.js';
 import { createMcpServer } from './index';
 import { MCP_UNAUTHORIZED_MESSAGE } from './protocol';
+
+const INVALID_INITIALIZE_MESSAGE =
+  'Invalid params: initialize needs params.protocolVersion, params.capabilities and params.clientInfo';
 
 // Fail closed for new methods. Resources/prompts are not currently implemented.
 const ANONYMOUS_METHODS = new Set([
@@ -98,32 +105,62 @@ export async function serveMcpRequest(
       maxRequestBodySize: 4 * 1024 * 1024,
     });
     await server.connect(transport);
+    // The transport reports every request it refuses with a 4xx (invalid JSON, a wrong content
+    // type or Accept header, an oversized body) on `onerror`, which error telemetry instruments.
+    // Those are the client's mistakes, so hold them until the status is known and pass on only
+    // the ones that came with a server failure.
+    const reportTransportError = transport.onerror;
+    const transportErrors: Error[] = [];
+    transport.onerror = (error) => {
+      transportErrors.push(error);
+    };
     let hasUnauthorizedRequest = false;
-    if (!actor) {
-      // Let the SDK bound/validate the body first. Gate each message, including batches,
-      // before dispatch so no present or future private method can run anonymously.
-      const dispatch = transport.onmessage;
-      transport.onmessage = (message, extra) => {
-        if ('method' in message && ANONYMOUS_METHODS.has(message.method)) {
-          dispatch?.(message, extra);
-        } else if (isJSONRPCRequest(message)) {
-          hasUnauthorizedRequest = true;
-          void transport
-            .send({
-              jsonrpc: '2.0',
-              id: message.id,
-              error: {
-                code: -32000,
-                message: MCP_UNAUTHORIZED_MESSAGE,
-                data: { code: 'unauthorized', status: 401, retryable: false },
-              },
-            })
-            .catch((error: unknown) => reportError(error, { stage: 'mcp-auth', requestId }));
-        }
-        // Non-discovery notifications/responses are ignored, never dispatched.
-      };
-    }
+    // Let the SDK bound/validate the body first, then check each message, including batches,
+    // before dispatch.
+    const dispatch = transport.onmessage;
+    transport.onmessage = (message, extra) => {
+      // An `initialize` without its protocol fields is the caller's mistake. The SDK would answer
+      // it as an internal error (-32603); answer invalid params (-32602) for that request id.
+      if (
+        isJSONRPCRequest(message) &&
+        message.method === 'initialize' &&
+        !InitializeRequestSchema.safeParse(message).success
+      ) {
+        void transport
+          .send({
+            jsonrpc: '2.0',
+            id: message.id,
+            error: { code: ErrorCode.InvalidParams, message: INVALID_INITIALIZE_MESSAGE },
+          })
+          .catch((error: unknown) => reportError(error, { stage: 'mcp-initialize', requestId }));
+        return;
+      }
+      if (actor) {
+        dispatch?.(message, extra);
+        return;
+      }
+      // Gate anonymous messages so no present or future private method can run without a key.
+      // Non-discovery notifications and responses are ignored, never dispatched.
+      if ('method' in message && ANONYMOUS_METHODS.has(message.method)) {
+        dispatch?.(message, extra);
+      } else if (isJSONRPCRequest(message)) {
+        hasUnauthorizedRequest = true;
+        void transport
+          .send({
+            jsonrpc: '2.0',
+            id: message.id,
+            error: {
+              code: -32000,
+              message: MCP_UNAUTHORIZED_MESSAGE,
+              data: { code: 'unauthorized', status: 401, retryable: false },
+            },
+          })
+          .catch((error: unknown) => reportError(error, { stage: 'mcp-auth', requestId }));
+      }
+    };
     const response = await transport.handleRequest(request);
+    transport.onerror = reportTransportError;
+    if (response.status >= 500) for (const error of transportErrors) reportTransportError?.(error);
     const headers = new Headers(response.headers);
     for (const [key, value] of Object.entries({ ...CORS, ...requestHeaders }))
       headers.set(key, value);

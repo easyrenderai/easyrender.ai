@@ -1,4 +1,7 @@
-import { expect, it, vi } from 'vitest';
+import { reportError } from '@easyrender/core';
+import { Protocol } from '@modelcontextprotocol/sdk/shared/protocol.js';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ResolveMcpActor } from './http';
 
 vi.mock('@easyrender/core', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@easyrender/core')>()),
@@ -88,6 +91,86 @@ it('returns rate-limit retry information and a generated request identifier', as
   expect(response.headers.get('x-request-id')).toMatch(/^[0-9a-f-]{36}$/);
   expect(await response.json()).toMatchObject({
     error: { data: { code: 'rate_limit', status: 429, retryable: true } },
+  });
+});
+
+describe('a malformed MCP request is the client’s error, not ours', () => {
+  // Everything the transport and the server report on their error channel reaches `_onerror`,
+  // which is where error telemetry (Sentry's MCP integration) listens.
+  const serverErrors = vi.spyOn(
+    Protocol.prototype as unknown as { _onerror: (error: Error) => void },
+    '_onerror',
+  );
+  const post = (
+    body: string,
+    headers: Record<string, string> = {},
+    resolve: ResolveMcpActor = actor,
+  ) =>
+    serveMcpRequest(
+      new Request('https://easyrender.ai/api/mcp', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          ...headers,
+        },
+        body,
+      }),
+      resolve,
+    );
+  beforeEach(() => {
+    serverErrors.mockClear();
+    vi.mocked(reportError).mockClear();
+  });
+
+  it.each([
+    ['empty params', {}],
+    ['no params', undefined],
+  ])('answers an initialize with %s as invalid params for its request id', async (_, params) => {
+    for (const resolve of [actor, async () => null]) {
+      const response = await post(
+        JSON.stringify({ jsonrpc: '2.0', id: 7, method: 'initialize', params }),
+        {},
+        resolve,
+      );
+      expect(response.status).toBe(200);
+      const body = await response.json();
+      expect(body).toMatchObject({ jsonrpc: '2.0', id: 7, error: { code: -32602 } });
+      expect(body.error.message).toContain('protocolVersion');
+    }
+    expect(serverErrors).not.toHaveBeenCalled();
+    expect(reportError).not.toHaveBeenCalled();
+  });
+
+  it('answers invalid JSON with the protocol parse error and reports nothing', async () => {
+    const response = await post('{"jsonrpc": "2.0", "id": ');
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ error: { code: -32700 } });
+    expect(serverErrors).not.toHaveBeenCalled();
+    expect(reportError).not.toHaveBeenCalled();
+  });
+
+  it('answers an unsupported content type with 415 and reports nothing', async () => {
+    const response = await post('jsonrpc=2.0', { 'content-type': 'text/plain' });
+    expect(response.status).toBe(415);
+    expect(response.headers.get('x-request-id')).toBeTruthy();
+    expect(serverErrors).not.toHaveBeenCalled();
+    expect(reportError).not.toHaveBeenCalled();
+  });
+
+  it('still reports a genuine internal failure', async () => {
+    const response = await post(
+      JSON.stringify({ jsonrpc: '2.0', id: 8, method: 'tools/list' }),
+      {},
+      async () => {
+        throw new Error('database unreachable');
+      },
+    );
+    expect(response.status).toBe(500);
+    expect(reportError).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'database unreachable' }),
+      expect.objectContaining({ stage: 'mcp-http' }),
+    );
   });
 });
 
