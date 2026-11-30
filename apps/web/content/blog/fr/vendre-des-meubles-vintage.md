@@ -62,7 +62,7 @@ Si rien n’est marqué, dis-le. « Sans marque, de style danois des années 6
 
 ## Comment photographier un meuble vintage ?
 
-Photographie à la lumière du jour, contre un mur uni, avec l’appareil à mi-hauteur du meuble. Faites la série complète : face, trois-quarts, profil, arrière, et l’intérieur de chaque tiroir et de chaque placard.
+Photographie à la lumière du jour, contre un mur uni, avec l’appareil à mi-hauteur du meuble. Fais la série complète : face, trois-quarts, profil, arrière, et l’intérieur de chaque tiroir et de chaque placard.
 
 Photographie ensuite chaque défaut de près : une auréole sur le plateau, un éclat dans le placage, un assemblage qui joue. Les acheteurs de vintage s’attendent à de l’usure. Ce qu’ils reprochent, c’est l’usure qu’on ne leur a pas montrée.
 

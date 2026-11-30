@@ -111,7 +111,7 @@ Pour un grand catalogue, compare les options de traitement par lots et le prix p
 Voici l’ordre que nous suivrions pour un premier lot :
 
 1. Choisis cinq produits avec les quatre questions ci-dessus.
-2. Faites chaque modèle par la voie qui lui convient.
+2. Fais chaque modèle par la voie qui lui convient.
 3. Contrôle chaque modèle : le nombre de pieds et de portes, l’arrière, la texture en plein écran.
 4. Adapte chaque fichier aux limites de la visionneuse : textures de 2 048 pixels ou moins, géométrie compressée si ta visionneuse le permet.
 5. Importe avec les outils de la plateforme, comme les médias produit de Shopify.

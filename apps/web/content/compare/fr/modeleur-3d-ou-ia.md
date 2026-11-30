@@ -22,7 +22,7 @@ Tu décris la pièce, quelqu’un te fait un devis, tu valides des versions inte
 1. Rédige le brief : des photos sous toutes les faces, des gros plans de chaque matière, les plans techniques ou les fichiers CAO s’ils existent, les formats voulus, et l’usage du modèle (fiche produit, réalité augmentée, publicité).
 2. Publie-le sur une plateforme ou envoie-le à un studio. Sur [Freelancer.com](https://www.freelancer.com/hire/3d-modelling), la publication est gratuite et tu compares offres, notes et portfolios avant de choisir. En France, Malt est une autre plateforme de freelances où chercher des profils.
 3. Retiens deux ou trois modeleurs dont le portfolio couvre ta catégorie. Un bon modeleur de lampes n’est pas toujours un bon modeleur de canapés.
-4. Faites un pilote payant sur une ou deux pièces avant d’engager tout un catalogue.
+4. Fais un pilote payant sur une ou deux pièces avant d’engager tout un catalogue.
 5. Compare les versions à tes photos, liste toutes les modifications dans un seul message, et tiens-toi au nombre de tours convenu.
 6. Contrôle le fichier livré dans la visionneuse de ta plateforme, sur un téléphone, avant de valider.
 

@@ -165,7 +165,7 @@ export const sideboardPhotoPick = defineDiagram(
     pt: {
       shots: [
         { title: 'De frente', note: ['Sem', 'profundidade', 'na fotografia'] },
-        { title: 'Três quartos', note: ['Frente e', 'lateral:', 'use esta'] },
+        { title: 'Três quartos', note: ['Frente e', 'lateral:', 'usa esta'] },
         { title: 'Pormenor', note: ['Um puxador,', 'não a', 'peça inteira'] },
       ],
     },

@@ -84,7 +84,7 @@ L’image principale de trois-quarts fait le plus gros du travail. Elle montre l
 ![Un fauteuil bas en bouclette moutarde sur structure en acier, vu strictement de face : on lit les coussins, pas la profondeur de l’assise](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Face stricte : on lit les coussins, pas la profondeur. Garde-la en image 2.")
 ![Le même fauteuil de trois-quarts, qui montre la face, un côté de la structure en acier et la profondeur de l’assise](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Trois-quarts : face, côté et profondeur dans la même image. C’est l’image principale. Les deux vues sont des cases de la planche de vues qu’Easy Render a dessinée à partir d’une seule photo de catalogue, pas des photos : c’est pour cela que le même fauteuil apparaît des deux façons.")
 
-Pour une vue de trois-quarts, tourne le produit, pas l’appareil. Faites-le pivoter d’environ 30 à 45 degrés par rapport à l’objectif : un côté se voit nettement, mais la face reste devant.
+Pour une vue de trois-quarts, tourne le produit, pas l’appareil. Fais-le pivoter d’environ 30 à 45 degrés par rapport à l’objectif : un côté se voit nettement, mais la face reste devant.
 
 ## Que demandent Amazon et Shopify ?
 

@@ -140,7 +140,7 @@ export const photoVsPhotogrammetry = defineDiagram(
       lanes: [
         {
           heading: 'Fotogrametria',
-          input: 'O objeto à sua frente',
+          input: 'O objeto à tua frente',
           steps: [
             {
               title: 'De 20 a mais de 100 fotografias sobrepostas',
@@ -160,16 +160,16 @@ export const photoVsPhotogrammetry = defineDiagram(
             { title: '1 fotografia de um lado', note: 'Nítida, fundo liso' },
             {
               title: 'Os lados ausentes deduzem-se da fotografia',
-              note: 'Verifique-os na pré-visualização',
+              note: 'Verifica-os na pré-visualização',
             },
             {
-              title: 'Verifique a traseira na pré-visualização',
+              title: 'Verifica a traseira na pré-visualização',
               note: 'A fotografia não mostrava esse lado',
             },
           ],
         },
       ],
-      needs: 'Precisa de',
+      needs: 'Precisas de',
     },
   },
   function PhotoVsPhotogrammetry({ t }) {
@@ -292,7 +292,7 @@ export const imageTo3dPipeline = defineDiagram(
       ],
       preview: 'Pré-visualização',
       build: 'Modelo',
-      loop: 'Se falhar no passo 3: mude a fotografia, não as definições.',
+      loop: 'Se falhar no passo 3: muda a fotografia, não as definições.',
     },
   },
   function ImageTo3dPipeline({ t }) {

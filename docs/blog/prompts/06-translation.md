@@ -9,8 +9,8 @@ passed the depth gate and the technical checks. Work in `{worktree}`, branch `{b
 
 ## Read first
 
-The final English file, its brief, the tone guide sections 3 (register: ES tú, DE du, FR vous,
-IT tu, pt-PT third person formal without "você") and 6 (localise, do not translate), `claims.md`,
+The final English file, its brief, the tone guide sections 3 (register: "tu" in every language,
+Jorge 30-nov-2026: ES tú, DE du, FR tu, IT tu, pt-PT tu, never "você") and 6 (localise, do not translate), `claims.md`,
 the content README, and `apps/web/components/blog/diagrams/` for every diagram the guide uses.
 
 ## Write

@@ -25,7 +25,7 @@ Tu cherches des alternatives à Tripo parce que des détails changent ou que l�
 
 Prix et conditions vérifiés le 16 novembre 2026 : [Easy Render](/fr/tarifs), [Meshy](https://www.meshy.ai/pricing), [Tripo](https://www.tripo3d.ai/pricing), [Rodin](https://hyper3d.ai/pricing) et [Sloyd](https://www.sloyd.ai/pricing). Devises et périodes de facturation reprises des sites, sans équivalence de coût par modèle. Les crédits diffèrent entre services ; les tarifs API sont séparés.
 
-> **Avant de choisir.** Générer, télécharger et utiliser commercialement sont trois autorisations différentes. Vérifiez les trois avant de payer.
+> **Avant de choisir.** Générer, télécharger et utiliser commercialement sont trois autorisations différentes. Vérifie les trois avant de payer.
 
 ![Illustration d’un tabouret en rotin à l’assise ovale tressée et aux pieds courbés, une moitié en rotin et l’autre en argile grise mate sous un maillage filaire blanc, sur fond sombre](/compare/illustrations/tripo/hero.webp "Illustration, pas un résultat Easy Render : un tabouret en rotin dessiné moitié en canne tressée, moitié en argile avec un maillage filaire.")
 

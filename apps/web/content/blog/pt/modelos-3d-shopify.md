@@ -9,16 +9,16 @@ updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "modelos 3D Shopify"
-cta: "Carregue a fotografia de um produto, veja gratuitamente a pré-visualização dos ângulos e junte depois o GLB a um produto Shopify em rascunho."
+cta: "Carrega a fotografia de um produto, vê gratuitamente a pré-visualização dos ângulos e junta depois o GLB a um produto Shopify em rascunho."
 ---
 
-Para adicionar um modelo 3D a um produto na Shopify, carregue um ficheiro GLB ou USDZ na secção de multimédia do produto, no painel de administração. A Shopify aceita ficheiros até 500 MB e otimiza automaticamente qualquer modelo acima de 15 MB. O tema tem de suportar multimédia 3D, e uma fotografia nítida deve continuar em primeiro lugar na galeria.
+Para adicionar um modelo 3D a um produto na Shopify, carrega um ficheiro GLB ou USDZ na secção de multimédia do produto, no painel de administração. A Shopify aceita ficheiros até 500 MB e otimiza automaticamente qualquer modelo acima de 15 MB. O tema tem de suportar multimédia 3D, e uma fotografia nítida deve continuar em primeiro lugar na galeria.
 
 ![Uma caixa de envio aberta desenhada metade em cartão verde e metade em argila cinzenta mate com uma malha branca, sobre fundo escuro](/blog/illustrations/shopify-3d-models/hero.webp "Ilustração, não um resultado do Easy Render: uma caixa de envio aberta, desenhada em cartão verde de um lado e como malha de argila do outro.")
 
 ## O que aceita a Shopify para modelos 3D?
 
-As regras estão na página da Shopify sobre os [tipos de multimédia de produto](https://help.shopify.com/en/manual/products/product-media/product-media-types), que verificámos a 30 de novembro de 2026. Cabem numa tabela, por isso tenha-a à mão enquanto prepara os ficheiros.
+As regras estão na página da Shopify sobre os [tipos de multimédia de produto](https://help.shopify.com/en/manual/products/product-media/product-media-types), que verificámos a 30 de novembro de 2026. Cabem numa tabela, por isso tem-na à mão enquanto preparas os ficheiros.
 
 | Multimédia | Formatos                                   | Limite por ficheiro                        | Nota                                                         |
 | ---------- | ------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------ |
@@ -32,15 +32,15 @@ A [documentação para programadores da Shopify sobre multimédia de produto](ht
 
 ## O que verificar antes de carregar o ficheiro?
 
-Escolha um produto existente com fotografias nítidas e um modelo que já tenha aberto. Abra o GLB num visualizador independente e rode-o até ver as costas e a base. Verifique a orientação, as superfícies e as texturas, e anote o tamanho do ficheiro.
+Escolhe um produto existente com fotografias nítidas e um modelo que já tenhas aberto. Abre o GLB num visualizador independente e roda-o até veres as costas e a base. Verifica a orientação, as superfícies e as texturas, e anota o tamanho do ficheiro.
 
 A orientação é a surpresa mais comum. A [especificação glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) define +Y como cima e põe a frente do modelo virada para +Z, por isso um ficheiro exportado com outra convenção aparece deitado no visualizador.
 
 ![O GLB da poltrona giratória construído pelo Easy Render, reaberto no Blender numa vista cinzenta neutra](/blog/figures/shopify-3d-models/chair-inspection.webp "O GLB da poltrona giratória construído pelo Easy Render, reaberto no Blender numa vista cinzenta neutra para verificar a forma e a orientação antes de o carregar.")
 
-O tamanho decide quanto tempo o cliente espera. A Shopify otimiza tudo o que passe de 15 MB, mas, se reduzir o ficheiro antes, escolhe o que muda. A diferença entre um GLB e a versão em vários ficheiros está em [GLB ou glTF](/pt/guias/glb-vs-gltf).
+O tamanho decide quanto tempo o cliente espera. A Shopify otimiza tudo o que passe de 15 MB, mas, se reduzires o ficheiro antes, escolhes tu o que muda. A diferença entre um GLB e a versão em vários ficheiros está em [GLB ou glTF](/pt/guias/glb-vs-gltf).
 
-| O que verifica                              | Onde verifica                               |
+| O que verificas                             | Onde verificas                              |
 | ------------------------------------------- | ------------------------------------------- |
 | Orientação e texturas do GLB original       | Visualizador independente antes de carregar |
 | Tamanho do ficheiro face ao limite de 15 MB | Gestor de ficheiros antes de carregar       |
@@ -49,34 +49,34 @@ O tamanho decide quanto tempo o cliente espera. A Shopify otimiza tudo o que pas
 
 ## Como adicionar o modelo no painel da Shopify?
 
-1. No painel de administração da Shopify, abra **Produtos** e escolha um produto. Para o primeiro teste, mude o estado para **Rascunho**, para que os clientes ainda não o vejam.
-2. Na secção de multimédia, carregue o ficheiro GLB ou USDZ com o botão de carregamento ou arraste-o para a secção. Na aplicação móvel da Shopify, o ícone + da mesma secção adiciona multimédia.
-3. Espere que o processamento termine e guarde o produto.
-4. Arraste uma fotografia nítida para a primeira posição. Esse elemento em destaque aparece nas coleções, no carrinho e no checkout, onde um modelo que roda não ajuda.
-5. Abra a pré-visualização do produto, selecione o modelo na galeria e rode-o até às costas e à base.
+1. No painel de administração da Shopify, abre **Produtos** e escolhe um produto. Para o primeiro teste, muda o estado para **Rascunho**, para que os clientes ainda não o vejam.
+2. Na secção de multimédia, carrega o ficheiro GLB ou USDZ com o botão de carregamento ou arrasta-o para a secção. Na aplicação móvel da Shopify, o ícone + da mesma secção adiciona multimédia.
+3. Espera que o processamento termine e guarda o produto.
+4. Arrasta uma fotografia nítida para a primeira posição. Esse elemento em destaque aparece nas coleções, no carrinho e no checkout, onde um modelo que roda não ajuda.
+5. Abre a pré-visualização do produto, seleciona o modelo na galeria e roda-o até às costas e à base.
 
-Se a Shopify recusar o carregamento, compare primeiro o formato e o tamanho com a tabela acima. Depois volte a abrir o ficheiro no visualizador, porque um GLB que não abre aí também não será processado pela Shopify.
+Se a Shopify recusar o carregamento, compara primeiro o formato e o tamanho com a tabela acima. Depois volta a abrir o ficheiro no visualizador, porque um GLB que não abre aí também não será processado pela Shopify.
 
-## O seu tema mostra modelos 3D?
+## O teu tema mostra modelos 3D?
 
 O carregamento pode correr bem e a loja continuar sem mostrar nada. A [página da Shopify sobre multimédia de produto](https://help.shopify.com/en/manual/products/product-media) diz que é preciso um tema que suporte modelos 3D e vídeos, e que as versões antigas de alguns temas têm de ser atualizadas.
 
-Procure «multimédia de produto» ou «modelos 3D» nas funcionalidades do tema antes de culpar o ficheiro. Um modelo de página de produto personalizado ou muito alterado pode mostrar só imagens, por isso teste esse modelo e não o modelo predefinido do tema.
+Procura «multimédia de produto» ou «modelos 3D» nas funcionalidades do tema antes de culpar o ficheiro. Um modelo de página de produto personalizado ou muito alterado pode mostrar só imagens, por isso testa esse modelo e não o modelo predefinido do tema.
 
 | O que acontece                                              | Onde ver                                                        |
 | ----------------------------------------------------------- | --------------------------------------------------------------- |
 | O carregamento é recusado                                   | Formato e limites do ficheiro                                   |
-| Abre no painel mas não aparece na loja                      | Suporte do tema para multimédia 3D e a sua versão               |
+| Abre no painel mas não aparece na loja                      | Suporte do tema para multimédia 3D e a versão dele              |
 | O visualizador funciona, mas a realidade aumentada não abre | O dispositivo, o navegador e o ficheiro processado              |
 | O modelo aparece antes da fotografia principal              | A ordem na secção de multimédia                                 |
-| O acabamento muda ao abrir o modelo                         | Compare o original com o ficheiro processado sob luz semelhante |
+| O acabamento muda ao abrir o modelo                         | Compara o original com o ficheiro processado sob luz semelhante |
 | O modelo é lento no telemóvel                               | O tamanho transferido e o tempo até se conseguir rodar          |
 
 ## Como abre o cliente o modelo em realidade aumentada?
 
 No iPhone e no iPad, um tema compatível passa o modelo ao [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), o visualizador da Apple para USDZ. No Android, a realidade aumentada passa pelo Scene Viewer da Google, quando o tema a oferece.
 
-Teste o percurso completo, não só a abertura. Quem abre a realidade aumentada deve voltar à ficha com a variante que escolheu, sem recarregar a página.
+Testa o percurso completo, não só a abertura. Quem abre a realidade aumentada deve voltar à ficha com a variante que escolheu, sem recarregar a página.
 
 | Sessão                                    | Resultado esperado                                                       |
 | ----------------------------------------- | ------------------------------------------------------------------------ |
@@ -84,7 +84,7 @@ Teste o percurso completo, não só a abertura. Quem abre a realidade aumentada 
 | Telemóvel, sessão nova                    | O modelo carrega quando é selecionado e é possível voltar às fotografias |
 | Dispositivo Apple compatível              | O Quick Look abre onde estiver ativo e volta à ficha                     |
 
-## E se tiver fotografias mas não tiver modelo?
+## E se tiveres fotografias mas não tiveres modelo?
 
 Quase todos os catálogos começam só com fotografias. [Como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara os caminhos, de um artista 3D à fotogrametria e a um modelo criado a partir de uma única fotografia de produto.
 
@@ -102,12 +102,12 @@ A Shopify aceita GLB e USDZ para modelos 3D, até 500 MB por ficheiro, e otimiza
 
 ### Todos os temas da Shopify mostram 3D?
 
-Não. A Shopify exige um tema que suporte modelos 3D e vídeos, e algumas versões antigas têm de ser atualizadas primeiro. Um modelo de página de produto personalizado também pode mostrar só imagens, por isso abra um rascunho no telemóvel e confirme que o modelo abre a partir da galeria e que consegue voltar às fotografias.
+Não. A Shopify exige um tema que suporte modelos 3D e vídeos, e algumas versões antigas têm de ser atualizadas primeiro. Um modelo de página de produto personalizado também pode mostrar só imagens, por isso abre um rascunho no telemóvel e confirma que o modelo abre a partir da galeria e que consegues voltar às fotografias.
 
 ### Devo substituir a fotografia principal pelo modelo?
 
-Não. Mantenha uma fotografia nítida em primeiro lugar e coloque o modelo depois das imagens que explicam o produto mais depressa. O primeiro elemento aparece também nas coleções, no carrinho e no checkout. No telemóvel, selecione o modelo, rode-o e confirme que volta às fotografias sem recarregar a página.
+Não. Mantém uma fotografia nítida em primeiro lugar e coloca o modelo depois das imagens que explicam o produto mais depressa. O primeiro elemento aparece também nas coleções, no carrinho e no checkout. No telemóvel, seleciona o modelo, roda-o e confirma que voltas às fotografias sem recarregar a página.
 
 ### Porque é que o modelo parece diferente depois de carregado?
 
-A Shopify otimiza a geometria e as texturas dos ficheiros acima de 15 MB, procurando manter o seu aspeto. Compare o modelo processado com o original sob uma luz semelhante. Se algo mudou, reduza o ficheiro abaixo de 15 MB, para decidir o que é simplificado, e volte a carregá-lo.
+A Shopify otimiza a geometria e as texturas dos ficheiros acima de 15 MB, procurando manter o aspeto. Compara o modelo processado com o original sob uma luz semelhante. Se algo mudou, reduz o ficheiro abaixo de 15 MB, para decidires o que é simplificado, e volta a carregá-lo.

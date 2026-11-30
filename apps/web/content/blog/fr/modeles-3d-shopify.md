@@ -3,22 +3,22 @@
 group: "shopify-3d-models"
 topic: stores
 title: "Ajouter des modèles 3D aux produits Shopify"
-description: "Modèles 3D dans Shopify : formats et tailles acceptés, étapes d’import, vérification du thème et ouverture du modèle en réalité augmentée par vos clients."
+description: "Modèles 3D dans Shopify : formats et tailles acceptés, étapes d’import, vérification du thème et ouverture du modèle en réalité augmentée par tes clients."
 date: 2026-11-20
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "modèles 3D Shopify"
-cta: "Importez une photo produit, vérifiez gratuitement l’aperçu des angles, puis ajoutez le GLB à un produit Shopify en brouillon."
+cta: "Importe une photo produit, vérifie gratuitement l’aperçu des angles, puis ajoute le GLB à un produit Shopify en brouillon."
 ---
 
-Pour ajouter un modèle 3D à un produit Shopify, importez un fichier GLB ou USDZ dans la section des médias du produit, dans l’interface administrateur. Shopify accepte des fichiers jusqu’à 500 Mo et optimise tout modèle de plus de 15 Mo. Votre thème doit prendre en charge les médias 3D, et une photo claire doit rester en tête de la galerie.
+Pour ajouter un modèle 3D à un produit Shopify, importe un fichier GLB ou USDZ dans la section des médias du produit, dans l’interface administrateur. Shopify accepte des fichiers jusqu’à 500 Mo et optimise tout modèle de plus de 15 Mo. Ton thème doit prendre en charge les médias 3D, et une photo claire doit rester en tête de la galerie.
 
 ![Un carton d’expédition ouvert dessiné moitié en carton vert, moitié en argile grise mate sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/shopify-3d-models/hero.webp "Illustration, pas un résultat Easy Render : un carton d’expédition ouvert, dessiné en carton vert d’un côté et en argile avec un maillage filaire de l’autre.")
 
 ## Qu’accepte Shopify pour les modèles 3D ?
 
-Les règles figurent sur la page de Shopify consacrée aux [types de médias produit](https://help.shopify.com/fr/manual/products/product-media/product-media-types), que nous avons vérifiée le 30 novembre 2026. Elles tiennent dans un tableau : gardez-le sous la main pendant que vous préparez les fichiers.
+Les règles figurent sur la page de Shopify consacrée aux [types de médias produit](https://help.shopify.com/fr/manual/products/product-media/product-media-types), que nous avons vérifiée le 30 novembre 2026. Elles tiennent dans un tableau : garde-le sous la main pendant que tu prépares les fichiers.
 
 | Média     | Formats                                    | Limite par fichier                             | Remarque                                              |
 | --------- | ------------------------------------------ | ---------------------------------------------- | ----------------------------------------------------- |
@@ -32,15 +32,15 @@ La [documentation développeurs de Shopify sur les médias produit](https://shop
 
 ## Que vérifier avant l’import ?
 
-Choisissez un produit existant avec des photos claires et un modèle que vous avez déjà ouvert vous-même. Ouvrez le GLB dans une visionneuse autonome et faites-le tourner jusqu’à voir l’arrière et le dessous. Contrôlez l’orientation, les surfaces et les textures, puis notez le poids du fichier.
+Choisis un produit existant avec des photos claires et un modèle que tu as déjà ouvert toi-même. Ouvre le GLB dans une visionneuse autonome et fais-le tourner jusqu’à voir l’arrière et le dessous. Contrôle l’orientation, les surfaces et les textures, puis note le poids du fichier.
 
 L’orientation est la surprise habituelle. La [spécification glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) place +Y vers le haut et fait regarder l’avant du modèle vers +Z : un fichier exporté avec une autre convention apparaît couché dans la visionneuse.
 
 ![Le GLB du fauteuil pivotant construit par Easy Render, rouvert dans Blender dans une vue grise neutre](/blog/figures/shopify-3d-models/chair-inspection.webp "Le GLB du fauteuil pivotant construit par Easy Render, rouvert dans Blender dans une vue grise neutre pour vérifier sa forme et son orientation avant l’import.")
 
-Le poids décide du temps d’attente de vos clients. Shopify optimise tout ce qui dépasse 15 Mo, mais si vous allégez le fichier vous-même avant, vous choisissez ce qui change. La différence entre un GLB et sa version en plusieurs fichiers est expliquée dans [GLB ou glTF](/fr/guides/glb-vs-gltf).
+Le poids décide du temps d’attente de tes clients. Shopify optimise tout ce qui dépasse 15 Mo, mais si tu allèges le fichier toi-même avant, tu choisis ce qui change. La différence entre un GLB et sa version en plusieurs fichiers est expliquée dans [GLB ou glTF](/fr/guides/glb-vs-gltf).
 
-| Ce que vous vérifiez                           | Où le vérifier                             |
+| Ce que tu vérifies                             | Où le vérifier                             |
 | ---------------------------------------------- | ------------------------------------------ |
 | Orientation et textures du GLB source          | Visionneuse autonome avant l’import        |
 | Poids du fichier par rapport au seuil de 15 Mo | Gestionnaire de fichiers avant l’import    |
@@ -49,34 +49,34 @@ Le poids décide du temps d’attente de vos clients. Shopify optimise tout ce q
 
 ## Comment ajouter le modèle dans l’interface Shopify ?
 
-1. Dans l’interface administrateur Shopify, ouvrez **Produits** et choisissez un produit. Pour le premier essai, passez son statut en **Brouillon** afin que vos clients ne le voient pas encore.
-2. Dans la section des médias, importez le fichier GLB ou USDZ avec le bouton d’import ou glissez-le sur la section. Dans l’application mobile Shopify, l’icône + de la même section ajoute des médias.
-3. Attendez la fin du traitement, puis enregistrez le produit.
-4. Faites glisser une photo claire en première position. Ce média principal s’affiche dans les collections, le panier et le paiement, là où un modèle qui tourne n’aide pas.
-5. Ouvrez l’aperçu du produit, sélectionnez le modèle dans la galerie et faites-le tourner jusqu’à l’arrière et au dessous.
+1. Dans l’interface administrateur Shopify, ouvre **Produits** et choisis un produit. Pour le premier essai, passe son statut en **Brouillon** afin que tes clients ne le voient pas encore.
+2. Dans la section des médias, importe le fichier GLB ou USDZ avec le bouton d’import ou glisse-le sur la section. Dans l’application mobile Shopify, l’icône + de la même section ajoute des médias.
+3. Attends la fin du traitement, puis enregistre le produit.
+4. Fais glisser une photo claire en première position. Ce média principal s’affiche dans les collections, le panier et le paiement, là où un modèle qui tourne n’aide pas.
+5. Ouvre l’aperçu du produit, sélectionne le modèle dans la galerie et fais-le tourner jusqu’à l’arrière et au dessous.
 
-Si Shopify refuse l’import, comparez d’abord le format et le poids avec le tableau ci-dessus. Rouvrez ensuite le fichier dans votre visionneuse : un GLB qui ne s’y ouvre pas ne sera pas traité par Shopify non plus.
+Si Shopify refuse l’import, compare d’abord le format et le poids avec le tableau ci-dessus. Rouvre ensuite le fichier dans ta visionneuse : un GLB qui ne s’y ouvre pas ne sera pas traité par Shopify non plus.
 
-## Votre thème affiche-t-il les modèles 3D ?
+## Ton thème affiche-t-il les modèles 3D ?
 
 L’import peut réussir et la boutique ne rien montrer. La [page de Shopify sur les médias produit](https://help.shopify.com/fr/manual/products/product-media) précise qu’il faut un thème compatible avec les modèles 3D et les vidéos, et que les anciennes versions de certains thèmes doivent être mises à jour.
 
-Cherchez « médias produit » ou « modèles 3D » dans les fonctionnalités de votre thème avant d’accuser le fichier. Un modèle de page produit personnalisé ou très retouché peut n’afficher que des images : testez donc ce modèle-là, pas celui du thème par défaut.
+Cherche « médias produit » ou « modèles 3D » dans les fonctionnalités de ton thème avant d’accuser le fichier. Un modèle de page produit personnalisé ou très retouché peut n’afficher que des images : teste donc ce modèle-là, pas celui du thème par défaut.
 
-| Ce qui se passe                                                | Où regarder                                                              |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| L’import est refusé                                            | Format et limites du fichier                                             |
-| L’aperçu admin fonctionne mais la boutique ne montre rien      | Prise en charge des médias 3D par le thème et sa version                 |
-| La visionneuse marche mais la réalité augmentée ne s’ouvre pas | L’appareil, le navigateur et le fichier traité                           |
-| Le modèle passe avant la photo principale                      | L’ordre dans la section des médias                                       |
-| La finition change à l’ouverture du modèle                     | Comparez le fichier source et le fichier traité sous un éclairage proche |
-| Le modèle est lent sur mobile                                  | Le poids transféré et le délai avant de pouvoir le faire tourner         |
+| Ce qui se passe                                                | Où regarder                                                             |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| L’import est refusé                                            | Format et limites du fichier                                            |
+| L’aperçu admin fonctionne mais la boutique ne montre rien      | Prise en charge des médias 3D par le thème et sa version                |
+| La visionneuse marche mais la réalité augmentée ne s’ouvre pas | L’appareil, le navigateur et le fichier traité                          |
+| Le modèle passe avant la photo principale                      | L’ordre dans la section des médias                                      |
+| La finition change à l’ouverture du modèle                     | Compare le fichier source et le fichier traité sous un éclairage proche |
+| Le modèle est lent sur mobile                                  | Le poids transféré et le délai avant de pouvoir le faire tourner        |
 
-## Comment vos clients l’ouvrent-ils en réalité augmentée ?
+## Comment tes clients l’ouvrent-ils en réalité augmentée ?
 
 Sur iPhone ou iPad, un thème compatible transmet le modèle à [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), la visionneuse d’Apple pour l’USDZ. Sur Android, la réalité augmentée passe par Scene Viewer de Google lorsque le thème la propose.
 
-Testez l’aller-retour complet, pas seulement l’ouverture. Un client qui ouvre la réalité augmentée doit revenir sur la fiche produit avec la variante choisie, sans rechargement.
+Teste l’aller-retour complet, pas seulement l’ouverture. Un client qui ouvre la réalité augmentée doit revenir sur la fiche produit avec la variante choisie, sans rechargement.
 
 | Session                                 | Résultat attendu                                                         |
 | --------------------------------------- | ------------------------------------------------------------------------ |
@@ -84,13 +84,13 @@ Testez l’aller-retour complet, pas seulement l’ouverture. Un client qui ouvr
 | Mobile, nouvelle session                | Le modèle se charge une fois sélectionné et l’on peut revenir aux photos |
 | Appareil Apple compatible               | Quick Look s’ouvre là où il est activé et ramène à la fiche              |
 
-## Et si vous avez des photos mais pas de modèle ?
+## Et si tu as des photos mais pas de modèle ?
 
 La plupart des catalogues commencent avec des photos seulement. Easy Render construit un modèle à partir d’une seule photo produit. L’aperçu des angles est gratuit avec un compte gratuit, et un modèle terminé coûte {{renderCredits}} crédits, selon les [tarifs d’Easy Render](/fr/tarifs).
 
-Chaque modèle terminé se télécharge en GLB et en USDZ, donc l’un ou l’autre peut aller directement dans la section des médias. Avant l’import, ouvrez-le dans une visionneuse comme n’importe quel autre fichier.
+Chaque modèle terminé se télécharge en GLB et en USDZ, donc l’un ou l’autre peut aller directement dans la section des médias. Avant l’import, ouvre-le dans une visionneuse comme n’importe quel autre fichier.
 
-Pour un catalogue entier, l’application Easy Render pour Shopify fonctionne autrement : elle crée les modèles à partir de vos photos produit et ajoute, via un bloc de thème, un bouton « View in your room » et un QR code. L’accès se fait sur invitation et demande un thème Online Store 2.0.
+Pour un catalogue entier, l’application Easy Render pour Shopify fonctionne autrement : elle crée les modèles à partir de tes photos produit et ajoute, via un bloc de thème, un bouton « View in your room » et un QR code. L’accès se fait sur invitation et demande un thème Online Store 2.0.
 
 Ce que la 3D apporte à une fiche produit, et là où les photos font encore le travail, est détaillé dans [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce).
 
@@ -102,12 +102,12 @@ Shopify accepte le GLB et l’USDZ pour les modèles 3D, jusqu’à 500 Mo par f
 
 ### Tous les thèmes Shopify affichent-ils la 3D ?
 
-Non. Shopify demande un thème compatible avec les modèles 3D et les vidéos, et certaines anciennes versions doivent d’abord être mises à jour. Un modèle de page produit personnalisé peut aussi n’afficher que des images : ouvrez un brouillon sur mobile et vérifiez que le modèle s’ouvre depuis la galerie et que vous revenez aux photos.
+Non. Shopify demande un thème compatible avec les modèles 3D et les vidéos, et certaines anciennes versions doivent d’abord être mises à jour. Un modèle de page produit personnalisé peut aussi n’afficher que des images : ouvre un brouillon sur mobile et vérifie que le modèle s’ouvre depuis la galerie et que tu reviens aux photos.
 
 ### Faut-il remplacer la photo principale par le modèle ?
 
-Non. Gardez une photo claire en premier et placez le modèle après les images qui expliquent le produit le plus vite. Le premier média s’affiche aussi dans les collections, le panier et le paiement. Sur mobile, sélectionnez le modèle, faites-le tourner et vérifiez que vous revenez aux photos sans recharger la page.
+Non. Garde une photo claire en premier et place le modèle après les images qui expliquent le produit le plus vite. Le premier média s’affiche aussi dans les collections, le panier et le paiement. Sur mobile, sélectionne le modèle, fais-le tourner et vérifie que tu reviens aux photos sans recharger la page.
 
 ### Pourquoi mon modèle a-t-il changé après l’import ?
 
-Shopify optimise la géométrie et les textures des fichiers de plus de 15 Mo en cherchant à préserver leur rendu. Comparez le modèle traité avec le fichier source sous un éclairage proche. Si quelque chose a changé, allégez vous-même le fichier sous 15 Mo, pour décider de ce qui est simplifié, puis importez-le de nouveau.
+Shopify optimise la géométrie et les textures des fichiers de plus de 15 Mo en cherchant à préserver leur rendu. Compare le modèle traité avec le fichier source sous un éclairage proche. Si quelque chose a changé, allège toi-même le fichier sous 15 Mo, pour décider de ce qui est simplifié, puis importe-le de nouveau.

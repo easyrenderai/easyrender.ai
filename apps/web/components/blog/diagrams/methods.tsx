@@ -88,7 +88,7 @@ export const methodDecisionTree = defineDiagram(
       },
     },
     pt: {
-      questions: ['O objeto já existe?', 'Está à sua frente?', 'Grande e simples, ou com detalhe?'],
+      questions: ['O objeto já existe?', 'Está à tua frente?', 'Grande e simples, ou com detalhe?'],
       no: 'Não',
       yes: 'Sim',
       onlyPhoto: 'Não, só uma fotografia',
@@ -98,7 +98,7 @@ export const methodDecisionTree = defineDiagram(
         software: { title: 'Modelar num programa', note: 'Ou encomendar a um artista 3D' },
         ai: {
           title: 'IA a partir de uma fotografia',
-          note: 'Verifique a traseira. Um artista, se tiver de ser exato',
+          note: 'Verifica a traseira. Um artista, se tiver de ser exato',
         },
         lidar: { title: 'LiDAR no telemóvel', note: 'Um sofá, um armário' },
         photogrammetry: { title: 'Fotogrametria', note: 'De 20 a mais de 100 fotografias' },
