@@ -78,3 +78,10 @@ By eye (software-rendered viewer, so a rough read):
   comes out dark teal-green (plausible for a patinated bronze, but dim). Fine detail (face, hands)
   is softer than Medium or High.
 - Not compared side by side with Medium and High on the same viewer; use the earlier grids.
+
+## Decision (Vincent, 2026-11-30)
+
+Sculptures offer all three build tiers: Low (sheet, then TRELLIS v1) is the cheap draft, Medium
+(TRELLIS.2) is the preselected default for sculptures, High is for hero pieces. Credit values come
+from `packages/harness/src/pricing.ts`. Not implemented yet: the sculpture default needs a way to
+tell a sculpture from a product.
