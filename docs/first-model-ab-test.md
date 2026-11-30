@@ -1,7 +1,7 @@
 # First model pilot
 
-Status: implemented, **inactive until a verified administrator starts it** at
-`/admin/experiments`. No environment variable or PostHog flag is needed. Production schema
+Status: running since November 2026 (started at `/admin/experiments`). On 2026-11-30 Jorge asked
+to extend it by at least one more week; the deadline is extended from that page. No environment variable or PostHog flag is needed. Production schema
 creation is additive and runs through the normal Vercel deployment, never a laptop db push.
 
 ## Hypothesis and scope
@@ -27,9 +27,10 @@ chooses 100, 250 or 500 **people offered** a free model, not models per account.
 gets at most one grant. The total sample is twice that cap. Random pairs reserve one place
 for each arm, in random order, under a PostgreSQL transaction lock. An unfinished pair can
 differ by one. Assignment is persisted, never rerandomized on refresh, and no arm is extended
-after the other runs out. Enrollment closes at the cap or 14 days, whichever comes first.
+after the other runs out. Enrollment closes at the cap or the deadline (14 days from the start, extendable 7 days at a
+time by an administrator while the sample is incomplete), whichever comes first.
 Pausing only stops new assignments; existing offers remain redeemable. Resuming keeps the
-original cap and deadline. A follow-up experiment requires a new protocol, not resetting rows.
+original cap and the current deadline. A follow-up experiment requires a new protocol, not resetting rows.
 
 An assignment is recorded when the owned preview requests its offer. This is an intent-to-treat
 denominator, including people who do not register and responses that fail to reach the browser.

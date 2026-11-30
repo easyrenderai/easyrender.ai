@@ -9,7 +9,12 @@ export function FirstModelControls({
   unitCostUsd,
   copy,
 }: {
-  campaign: { isActive: boolean; maxOffers: number; hasEnded: boolean } | null;
+  campaign: {
+    isActive: boolean;
+    maxOffers: number;
+    hasEnded: boolean;
+    canExtend: boolean;
+  } | null;
   unitCostUsd: number;
   copy: typeof en.FirstModelAdmin;
 }) {
@@ -17,14 +22,14 @@ export function FirstModelControls({
   const [cap, setCap] = useState(String(campaign?.maxOffers ?? 250));
   const [isBusy, setIsBusy] = useState(false);
   const [hasError, setHasError] = useState(false);
-  async function configure() {
+  async function send(body: object) {
     setIsBusy(true);
     setHasError(false);
     try {
       const response = await fetch('/api/admin/experiments/first-model', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ isActive: !campaign?.isActive, maxOffers: Number(cap) }),
+        body: JSON.stringify(body),
       });
       if (!response.ok) {
         setHasError(true);
@@ -60,9 +65,25 @@ export function FirstModelControls({
         {copy.cost.replace('{amount}', (Number(cap) * unitCostUsd).toFixed(2))}
       </p>
       <p className="text-sm text-muted-foreground">{copy.rule}</p>
-      <Button onClick={configure} disabled={isBusy || campaign?.hasEnded}>
-        {isBusy ? copy.busy : !campaign ? copy.start : campaign.isActive ? copy.pause : copy.resume}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          onClick={() => send({ isActive: !campaign?.isActive, maxOffers: Number(cap) })}
+          disabled={isBusy || campaign?.hasEnded}
+        >
+          {isBusy
+            ? copy.busy
+            : !campaign
+              ? copy.start
+              : campaign.isActive
+                ? copy.pause
+                : copy.resume}
+        </Button>
+        {campaign?.canExtend && (
+          <Button variant="outline" onClick={() => send({ extendDays: 7 })} disabled={isBusy}>
+            {copy.extend}
+          </Button>
+        )}
+      </div>
       {hasError && (
         <p role="alert" className="text-sm text-destructive">
           {copy.error}
