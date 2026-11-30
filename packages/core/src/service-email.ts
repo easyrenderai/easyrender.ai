@@ -1,7 +1,9 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID } from 'node:crypto';
 import { db, type Prisma, type ServiceEmailDelivery } from '@easyrender/db';
+import { selectSkill } from '@easyrender/harness';
 import { Webhook } from 'svix';
 import { AppError } from './errors';
+import { labelPiece, type PieceLabel } from './mailing/piece-label';
 import { renderEmailPreview } from './mailing/result-preview';
 import { buildServiceMailPayload, type ServiceEmailCopy } from './mailing/service-template';
 import {
@@ -15,7 +17,19 @@ import { isServiceEmailLocale, type ServiceEmailLocale } from './service-email-l
 
 export type { ServiceEmailCopy } from './mailing/service-template';
 
-type RenderEmailCopy = Record<'render_ready' | 'render_failed', ServiceEmailCopy>;
+/**
+ * The one follow-up to an account that saw its angle views and built nothing. `body` holds a
+ * `{seen}` slot (`seenPiece` when the photo was named, with `{piece}` inside, else `seen`) and a
+ * `{category}` slot, filled with the line for the kind of product (a render skill id) or removed.
+ */
+type PreviewFollowupCopy = ServiceEmailCopy & {
+  seen: string;
+  seenPiece: string;
+  categories: Record<string, string>;
+};
+type RenderEmailCopy = Record<'render_ready' | 'render_failed', ServiceEmailCopy> & {
+  preview_followup: PreviewFollowupCopy;
+};
 export type ServiceEmailTexts = { en: RenderEmailCopy } & Partial<
   Record<Exclude<ServiceEmailLocale, 'en'>, RenderEmailCopy>
 >;
@@ -182,12 +196,7 @@ export async function queueRenderServiceEmail(
     return;
   if (await isSuppressed(tx, render.user.email)) return;
   const purpose = render.status === 'ready' ? 'render_ready' : 'render_failed';
-  const fromLanding = (render.landing_path ?? render.user.landing_path ?? '').split('/')[1];
-  const locale = isServiceEmailLocale(render.notificationLocale)
-    ? render.notificationLocale
-    : isServiceEmailLocale(fromLanding)
-      ? fromLanding
-      : 'en';
+  const locale = renderLocale(render, render.user);
   const dedupeKey = `render:${render.id}:${purpose}`;
   await tx.serviceEmailDelivery.upsert({
     where: { dedupeKey },
@@ -204,6 +213,102 @@ export async function queueRenderServiceEmail(
     },
   });
 }
+function renderLocale(
+  render: { notificationLocale: string | null; landing_path: string | null },
+  user: { landing_path: string | null },
+): ServiceEmailLocale {
+  const fromLanding = (render.landing_path ?? user.landing_path ?? '').split('/')[1];
+  return isServiceEmailLocale(render.notificationLocale)
+    ? render.notificationLocale
+    : isServiceEmailLocale(fromLanding)
+      ? fromLanding
+      : 'en';
+}
+
+const FOLLOWUP_DELAY = 24 * HOUR;
+
+/**
+ * Plans the single follow-up an account gets after its first angle views, a day later. Called when
+ * a preview completes for an owner and when a visitor's preview joins a new account. No backfill
+ * scan: previews from before this existed never get one. Whether it still applies is decided again
+ * at send time (`eligible`), so building, buying or unsubscribing in between cancels it.
+ */
+export async function queuePreviewFollowup(renderId: string): Promise<void> {
+  if (!serviceConfig()) return;
+  const render = await db().render.findUnique({ where: { id: renderId }, include: { user: true } });
+  if (!render?.user || render.status !== 'preview_ready' || !render.previewCompletedAt) return;
+  if (!resendRecipientAllowed(render.user.email)) return;
+  const sendAt = new Date(Math.max(Date.now(), +render.previewCompletedAt + FOLLOWUP_DELAY));
+  const dedupeKey = `preview_followup:${render.user.id}`;
+  await db().serviceEmailDelivery.upsert({
+    where: { dedupeKey },
+    update: {},
+    create: {
+      userId: render.user.id,
+      email: render.user.email,
+      purpose: 'preview_followup',
+      renderId,
+      locale: renderLocale(render, render.user),
+      dedupeKey,
+      nextAttemptAt: sendAt,
+      expiresAt: new Date(+sendAt + 2 * FOLLOWUP_DELAY),
+    },
+  });
+}
+
+/** The follow-up is not a requested notice, so an educational unsubscribe also stops it. */
+async function previewFollowupApplies(
+  tx: Prisma.TransactionClient,
+  entry: ServiceEmailDelivery,
+): Promise<boolean> {
+  // One query at a time: this also runs inside interactive transactions.
+  const userId = entry.userId;
+  const user = await tx.user.findUnique({
+    where: { id: userId },
+    select: { subscriptionStatus: true },
+  });
+  if (['active', 'trialing'].includes(user?.subscriptionStatus ?? '')) return false;
+  const render = await tx.render.findFirst({
+    where: { id: entry.renderId ?? '', userId, status: 'preview_ready' },
+    select: { id: true },
+  });
+  if (!render) return false;
+  const stops = [
+    await tx.emailSubscription.findFirst({
+      where: { userId, status: { in: ['unsubscribed', 'suppressed'] } },
+      select: { id: true },
+    }),
+    await tx.render.findFirst({
+      where: { userId, status: { in: ['rendering', 'ready'] } },
+      select: { id: true },
+    }),
+    await tx.purchase.findFirst({ where: { userId, status: 'paid' }, select: { id: true } }),
+    await tx.shopifyPurchase.findFirst({
+      where: { userId, status: 'active' },
+      select: { id: true },
+    }),
+  ];
+  return stops.every((stop) => !stop);
+}
+
+function previewFollowupCopy(
+  copy: PreviewFollowupCopy,
+  render: { name: string | null; prompt: string | null },
+  label: PieceLabel | null,
+): ServiceEmailCopy {
+  const { categories, seen, seenPiece, ...rest } = copy;
+  // The photo is the best evidence of what the piece is; the name and note are the fallback.
+  const category = label?.category ?? selectSkill(render.name, render.prompt).id;
+  const line = categories[category] ?? categories.general ?? '';
+  const intro = label?.photoOf ? seenPiece.replace('{piece}', label.photoOf) : seen;
+  const body = rest.body
+    .replace('{seen}', intro)
+    .replace('{category}', line)
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return { ...rest, body };
+}
+
 async function eligible(
   tx: Prisma.TransactionClient,
   entry: ServiceEmailDelivery,
@@ -215,6 +320,8 @@ async function eligible(
   if (entry.purpose === 'verify_email') return user.emailVerified ? null : {};
   if (entry.purpose === 'reset_password') return {};
   if (!user.emailVerified || !entry.renderId) return null;
+  if (entry.purpose === 'preview_followup')
+    return (await previewFollowupApplies(tx, entry)) ? {} : null;
   const render = await tx.render.findFirst({
     where: { id: entry.renderId, userId: user.id },
     select: { status: true, glbKey: true, quality: true },
@@ -340,6 +447,19 @@ async function claim(
       ? (await eligible(db(), row))?.comparisonKey
       : null;
   const preview = comparisonKey ? await renderEmailPreview(comparisonKey) : null;
+  // Name the piece from its photo, also outside the transaction, and only for a message that
+  // will go out. The copy's language may fall back to English, so the label follows the copy.
+  const followup =
+    row.purpose === 'preview_followup' && !row.payloadEncrypted && row.renderId
+      ? await db().render.findFirst({
+          where: { id: row.renderId, userId: row.userId },
+          select: { sourceKey: true },
+        })
+      : null;
+  const label =
+    followup && (await eligible(db(), row))
+      ? await labelPiece(followup.sourceKey, texts[locale] ? locale : 'en')
+      : null;
 
   return db().$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "ServiceEmailDelivery" WHERE id = ${id} FOR UPDATE`;
@@ -380,7 +500,9 @@ async function claim(
     let payloadEncrypted = entry.payloadEncrypted;
     if (!payloadEncrypted) {
       if (
-        (entry.purpose !== 'render_ready' && entry.purpose !== 'render_failed') ||
+        (entry.purpose !== 'render_ready' &&
+          entry.purpose !== 'render_failed' &&
+          entry.purpose !== 'preview_followup') ||
         !entry.renderId
       ) {
         await tx.serviceEmailDelivery.update({
@@ -392,11 +514,24 @@ async function claim(
       const url = new URL('/account', config.appUrl);
       url.searchParams.set('next', `/r/${entry.renderId}`);
       url.searchParams.set('locale', locale);
+      const piece =
+        entry.purpose === 'preview_followup'
+          ? await tx.render.findUnique({
+              where: { id: entry.renderId },
+              select: { name: true, prompt: true },
+            })
+          : null;
       payloadEncrypted = seal(
         buildServiceMailPayload(
           entry.email,
           url.href,
-          copy[entry.purpose],
+          entry.purpose === 'preview_followup'
+            ? previewFollowupCopy(
+                copy.preview_followup,
+                piece ?? { name: null, prompt: null },
+                label,
+              )
+            : copy[entry.purpose],
           config,
           entry.purpose === 'render_ready' && preview && comparisonKey === current.comparisonKey
             ? preview
@@ -490,7 +625,10 @@ export async function runServiceEmails(
   const renders =
     auth.length < limit
       ? await db().serviceEmailDelivery.findMany({
-          where: { ...where, purpose: { in: ['render_ready', 'render_failed'] } },
+          where: {
+            ...where,
+            purpose: { in: ['render_ready', 'render_failed', 'preview_followup'] },
+          },
           orderBy: { nextAttemptAt: 'asc' },
           take: limit - auth.length,
         })

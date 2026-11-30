@@ -3072,6 +3072,26 @@
       "action": "Voir mon projet",
       "lang": "fr",
       "footerReason": "Un message à propos de votre compte ou projet Easy Render. Pour obtenir de l’aide, répondez à cet e-mail."
+    },
+    "preview_followup": {
+      "subject": "Qu’est-ce qui vous a retenu pour votre modèle 3D ?",
+      "title": "Vos vues sont toujours enregistrées",
+      "preheader": "Une question rapide : que vous a-t-il manqué pour générer le modèle ?",
+      "body": "Bonjour, je suis Jorge, d’easyrender.\n\n{seen} J’aimerais savoir pourquoi, franchement :\n\n· Les vues ne ressemblaient-elles pas assez à votre produit ?\n· Le prix ?\n· Vous ne saviez pas trop quoi faire du modèle ensuite ?\n\nRépondez à cet e-mail en une ligne. Je lis chaque réponse moi-même.\n\n{category}\n\nVos vues sont toujours dans votre compte : vous pouvez générer le modèle quand vous voulez.\n\nJorge",
+      "seen": "J’ai vu que vous aviez importé une photo et consulté les vues de votre produit, sans générer le modèle 3D.",
+      "seenPiece": "J’ai vu que vous aviez importé une photo {piece} et consulté ses vues, sans générer le modèle 3D.",
+      "action": "Revenir à mes vues",
+      "lang": "fr",
+      "footerReason": "Je vous écris une seule fois, parce que vous avez commencé ce projet. Vous ne recevrez pas d’autre e-mail de ce type.",
+      "categories": {
+        "general": "Ce qui marche le mieux : une photo nette, avec la pièce entière, bien éclairée et sur un fond uni.",
+        "furniture": "Pour le mobilier, c’est ce qui fait vendre : avec les dimensions réelles, vos clients voient la pièce dans leur salon, à sa taille, depuis leur téléphone.",
+        "jewelry": "Les bijoux et les montres sont les plus exigeants, car le métal poli reflète tout ce qui l’entoure sur la photo. Une lumière douce et diffuse aide beaucoup.",
+        "apparel": "Pour les vêtements et les chaussures, une photo de trois quarts de la pièce entière donne en général un meilleur résultat qu’une photo de face.",
+        "bags": "Pour les sacs, une photo de trois quarts qui montre le soufflet et les anses donne en général un meilleur résultat qu’une photo de face.",
+        "electronics": "Pour l’électronique, si les vues montraient un bouton, un port ou un logo que votre produit n’a pas, dites-le-moi : c’est exactement ce que nous surveillons le plus.",
+        "glass": "Les objets transparents, comme le verre ou les bouteilles, sont les plus difficiles pour tout outil de ce type. Si les vues ne vous ont pas convaincu, dites-le-moi et je vous dirai honnêtement si cela vaut la peine."
+      }
     }
   },
   "ActivationErrors": {

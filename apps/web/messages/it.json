@@ -3072,6 +3072,26 @@
       "action": "Vedi il mio progetto",
       "lang": "it",
       "footerReason": "Una notifica sul tuo account o progetto Easy Render. Se ti serve aiuto, rispondi a questa email."
+    },
+    "preview_followup": {
+      "subject": "Cosa ti ha frenato con il tuo modello 3D?",
+      "title": "Le tue viste sono ancora salvate",
+      "preheader": "Una domanda veloce: cosa ti è mancato per generare il modello?",
+      "body": "Ciao, sono Jorge di easyrender.\n\n{seen} Vorrei sapere perché, senza giri di parole:\n\n· Le viste non somigliavano abbastanza al tuo prodotto?\n· Il prezzo?\n· Non sapevi bene cosa fare poi con il modello?\n\nRispondi a questa email con una riga. Leggo io ogni risposta.\n\n{category}\n\nLe tue viste sono ancora nel tuo account: puoi generare il modello quando vuoi.\n\nJorge",
+      "seen": "Ho visto che hai caricato una foto e sei arrivato a vedere le viste del tuo prodotto, ma non hai generato il modello 3D.",
+      "seenPiece": "Ho visto che hai caricato una foto {piece} e sei arrivato a vederne le viste, ma non hai generato il modello 3D.",
+      "action": "Torna alle mie viste",
+      "lang": "it",
+      "footerReason": "Ti scrivo una sola volta, perché hai iniziato questo progetto. Non riceverai altre email come questa.",
+      "categories": {
+        "general": "Funziona meglio una foto nitida, con il pezzo intero, ben illuminata e su uno sfondo uniforme.",
+        "furniture": "Nei mobili è ciò che aiuta di più a vendere: con le misure reali, il tuo cliente vede il pezzo nel suo salotto, a grandezza reale, dal telefono.",
+        "jewelry": "Gioielli e orologi sono i più difficili, perché il metallo lucido riflette ciò che lo circonda nella foto. Con una luce morbida e diffusa viene molto meglio.",
+        "apparel": "Per abbigliamento e scarpe, una foto di tre quarti con il pezzo intero di solito dà un risultato migliore di una frontale.",
+        "bags": "Per le borse, una foto di tre quarti che mostri il soffietto e i manici di solito dà un risultato migliore di una frontale.",
+        "electronics": "Nell’elettronica, se nelle viste è comparso un pulsante, una porta o un logo che il tuo prodotto non ha, dimmelo: è proprio ciò che controlliamo di più.",
+        "glass": "Le cose trasparenti, come vetro e bottiglie, sono le più difficili per qualsiasi strumento di questo tipo. Se le viste non ti hanno convinto, dimmelo e ti dirò sinceramente se ne vale la pena."
+      }
     }
   },
   "ActivationErrors": {

@@ -3180,6 +3180,26 @@
       "action": "Revisar mi proyecto",
       "lang": "es",
       "footerReason": "Un aviso sobre tu cuenta o tu proyecto en easyrender. ¿Necesitas ayuda? Responde a este correo."
+    },
+    "preview_followup": {
+      "subject": "¿Qué te frenó con tu modelo 3D?",
+      "title": "Tus vistas siguen guardadas",
+      "preheader": "Una pregunta rápida: ¿qué te faltó para generar el modelo?",
+      "body": "Hola, soy Jorge, de easyrender.\n\n{seen} Me gustaría saber por qué, sin rodeos:\n\n· ¿Las vistas no se parecían lo bastante a tu producto?\n· ¿El precio?\n· ¿No tenías claro qué hacer después con el modelo?\n\nResponde a este correo con una línea. Lo leo yo.\n\n{category}\n\nTus vistas siguen en tu cuenta: puedes generar el modelo cuando quieras.\n\nJorge",
+      "seen": "Vi que subiste una foto y llegaste a ver las vistas de tu producto, pero no generaste el modelo 3D.",
+      "seenPiece": "Vi que subiste una foto {piece} y llegaste a ver sus vistas, pero no generaste el modelo 3D.",
+      "action": "Volver a mis vistas",
+      "lang": "es",
+      "footerReason": "Te escribo una sola vez, porque empezaste este proyecto. No recibirás más correos como este.",
+      "categories": {
+        "general": "Lo que mejor funciona es una foto nítida, con la pieza entera, bien iluminada y sobre un fondo liso.",
+        "furniture": "En muebles es lo que más ayuda a vender: con las medidas reales, tu cliente ve la pieza en su salón, a su tamaño, desde el móvil.",
+        "jewelry": "Las joyas y los relojes son lo más exigente, porque el metal pulido refleja lo que hay alrededor en la foto. Con luz difusa sale bastante mejor.",
+        "apparel": "En ropa y calzado, una foto de tres cuartos con la pieza entera suele dar mejor resultado que una de frente.",
+        "bags": "En bolsos, una foto de tres cuartos que muestre el fuelle y las asas suele dar mejor resultado que una de frente.",
+        "electronics": "En electrónica, si en las vistas apareció algún botón, puerto o logotipo que tu producto no tiene, dímelo: es justo lo que más vigilamos.",
+        "glass": "Lo transparente, como el vidrio o las botellas, es lo más difícil para cualquier herramienta de este tipo. Si las vistas no te convencieron, cuéntamelo y te digo con sinceridad si merece la pena."
+      }
     }
   },
   "LandingIntent": {

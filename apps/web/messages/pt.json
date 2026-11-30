@@ -3072,6 +3072,26 @@
       "action": "Ver o meu projeto",
       "lang": "pt-PT",
       "footerReason": "Uma mensagem sobre a tua conta ou projeto Easy Render. Se precisares de ajuda, responde a este e-mail."
+    },
+    "preview_followup": {
+      "subject": "O que te travou com o teu modelo 3D?",
+      "title": "As tuas vistas continuam guardadas",
+      "preheader": "Uma pergunta rápida: o que te faltou para gerar o modelo?",
+      "body": "Olá, sou o Jorge, da easyrender.\n\n{seen} Gostava de saber porquê, sem rodeios:\n\n· As vistas não se pareciam o suficiente com o teu produto?\n· O preço?\n· Não sabias bem o que fazer depois com o modelo?\n\nResponde a este e-mail com uma linha. Sou eu que leio.\n\n{category}\n\nAs tuas vistas continuam na tua conta: podes gerar o modelo quando quiseres.\n\nJorge",
+      "seen": "Vi que carregaste uma foto e chegaste a ver as vistas do teu produto, mas não geraste o modelo 3D.",
+      "seenPiece": "Vi que carregaste uma foto {piece} e chegaste a ver as vistas, mas não geraste o modelo 3D.",
+      "action": "Voltar às minhas vistas",
+      "lang": "pt-PT",
+      "footerReason": "Escrevo-te só uma vez, porque começaste este projeto. Não vais receber mais e-mails como este.",
+      "categories": {
+        "general": "O que funciona melhor é uma foto nítida, com a peça inteira, bem iluminada e sobre um fundo liso.",
+        "furniture": "Em mobiliário é o que mais ajuda a vender: com as medidas reais, o teu cliente vê a peça na sala dele, em tamanho real, a partir do telemóvel.",
+        "jewelry": "As joias e os relógios são o mais exigente, porque o metal polido reflete o que está à volta na foto. Com luz difusa fica bastante melhor.",
+        "apparel": "Em roupa e calçado, uma foto a três quartos com a peça inteira costuma dar melhor resultado do que uma de frente.",
+        "bags": "Em malas, uma foto a três quartos que mostre o fole e as alças costuma dar melhor resultado do que uma de frente.",
+        "electronics": "Em eletrónica, se nas vistas apareceu algum botão, porta ou logótipo que o teu produto não tem, diz-me: é exatamente o que mais vigiamos.",
+        "glass": "O que é transparente, como vidro ou garrafas, é o mais difícil para qualquer ferramenta deste tipo. Se as vistas não te convenceram, diz-me e eu digo-te com sinceridade se vale a pena."
+      }
     }
   },
   "ActivationErrors": {

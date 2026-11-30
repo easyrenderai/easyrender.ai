@@ -20,7 +20,7 @@ import { fail, TerminalRenderError } from './renders-fail';
 import { DAY_MS, harness, isUncertainStart, renderStage, replicate } from './renders-shared';
 import { startSheetPrediction } from './renders-sheet';
 import { reportError } from './report';
-import { queueRenderServiceEmail } from './service-email';
+import { queuePreviewFollowup, queueRenderServiceEmail } from './service-email';
 import { putFile } from './storage';
 
 // A sheet takes ~1 minute and a 3D build ~2: anything still running after this has been lost.
@@ -121,6 +121,13 @@ export async function advance(id: string): Promise<Render | null> {
       if (count === 0) return db().render.findUnique({ where: { id } });
       // A redraw is not a new preview: it was never counted as one, nor does it use the allowance.
       const isRedraw = Boolean(render.sheetKey);
+      if (!isRedraw)
+        await queuePreviewFollowup(id).catch(() =>
+          reportError(new Error('Unable to plan the preview follow-up email'), {
+            renderId: id,
+            component: 'email',
+          }),
+        );
       const duration = Date.now() - render.createdAt.getTime();
       if (!isRedraw)
         try {
