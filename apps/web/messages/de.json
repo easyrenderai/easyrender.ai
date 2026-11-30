@@ -584,6 +584,7 @@
     "sheetLoadError": "Die Ansichten konnten nicht geladen werden. Lade die Seite erneut.",
     "repeatedViewsFailure": "Es konnten keine unterschiedlichen Ansichten erstellt werden. Versuche ein anderes Foto. Berechnete Credits wurden erstattet.",
     "inconsistentStructureFailure": "Die erzeugten Ansichten haben die Form deines Objekts verändert. Versuche ein anderes Foto. Berechnete Credits wurden erstattet.",
+    "contentRefusedFailure": "Der Inhaltsfilter des Bildmodells hat dieses Foto abgelehnt. Versuche ein anderes Foto. Berechnete Credits wurden erstattet.",
     "downloadGlb": "GLB herunterladen",
     "downloadUsdz": "USDZ für Apple",
     "rebuildStandard": "In Standard neu erstellen, {credits, number} Credits zurück",

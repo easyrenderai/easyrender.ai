@@ -1,6 +1,12 @@
 import sharp from 'sharp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createReplicate, download, ProviderRequestError, replicateBaseUrl } from './replicate';
+import {
+  createReplicate,
+  download,
+  isSafetyRefusal,
+  ProviderRequestError,
+  replicateBaseUrl,
+} from './replicate';
 
 afterEach(() => vi.useRealTimers());
 
@@ -64,6 +70,25 @@ it('puts what Replicate said in the error, so a server error can be diagnosed', 
   expect(error.message).toContain('model is cold');
   expect(error.status).toBe(500);
   expect(error.isAmbiguous).toBe(true);
+});
+
+it('tells a provider safety refusal apart from a provider failure', () => {
+  for (const message of [
+    'The input or output was flagged as sensitive. Please try again with different inputs. (E005)',
+    'Prediction failed: Async prediction failed: ModelError: The input or output was flagged as sensitive. Please try again with different inputs. (E005) (abc123): Prompt was flagged by safety filters (finishReason=IMAGE_SAFETY).',
+    'Prediction failed: Prompt was blocked by safety filters (blockReason=PROHIBITED_CONTENT).',
+  ])
+    expect(isSafetyRefusal(message)).toBe(true);
+  for (const message of [
+    'Prediction failed: Out of memory',
+    'Replicate POST /models/google/nano-banana/predictions: 500 - {"detail":"Internal server error"}',
+    'sheet rejected (sheet_repeated_views): the sheet repeats the same view',
+    'sheet failed',
+    '',
+    null,
+    undefined,
+  ])
+    expect(isSafetyRefusal(message)).toBe(false);
 });
 
 it.each([401, 402, 403])(

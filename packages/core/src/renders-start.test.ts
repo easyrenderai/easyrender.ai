@@ -479,6 +479,126 @@ describe('an angle sheet that repeats one view', () => {
   });
 });
 
+describe('a photo the provider content filter refuses', () => {
+  // As Replicate returns it for Nano Banana (Sentry EASYRENDERAI-N and P).
+  const refusal =
+    'Prediction failed: Async prediction failed: ModelError: The input or output was flagged as sensitive. Please try again with different inputs. (E005) (abc123): Prompt was flagged by safety filters (finishReason=IMAGE_SAFETY).';
+  const drafting = {
+    id: 'r1',
+    status: 'drafting',
+    sourceKey: 'local:sources/source.png',
+    sheetPredictionId: 'pred-1',
+    sheetKey: null,
+    credits: 8,
+    userId: 'u1',
+    source: 'web',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  } as Partial<Render>;
+
+  beforeEach(() => {
+    vi.mocked(reportError).mockClear();
+    vi.mocked(captureRender).mockClear();
+  });
+
+  it('ends the preview with a neutral refusal and refunds it once', async () => {
+    const stored = fakeDatabase(drafting);
+    getPrediction.mockResolvedValue({ id: 'pred-1', status: 'failed', error: refusal });
+    // A webhook and a poll racing on the same refusal settle it once.
+    await Promise.all([advance('r1'), advance('r1')]);
+    await advance('r1');
+
+    expect(stored().status).toBe('failed');
+    expect(stored().sheetKey).toBeNull();
+    expect(stored().error).not.toMatch(/E005|safety filters|abc123/);
+    const view = toView(stored());
+    expect(view).toMatchObject({
+      status: 'failed',
+      failureReason: 'content_refused',
+      hasPreview: false,
+      hasModel: false,
+      refundedCredits: 8,
+    });
+    expect(view.error).toContain('content filter');
+    expect(view.error).toContain('refunded');
+    expect(grantCreditsInTransaction).toHaveBeenCalledTimes(1);
+    expect(grantCreditsInTransaction).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        userId: 'u1',
+        amount: 8,
+        key: 'refund:r1',
+        reason: 'render_failed',
+      }),
+    );
+  });
+
+  it('is not sent to the error tracker, and analytics records it as a refusal', async () => {
+    fakeDatabase(drafting);
+    getPrediction.mockResolvedValue({ id: 'pred-1', status: 'failed', error: refusal });
+    await advance('r1');
+    expect(reportError).not.toHaveBeenCalled();
+    expect(captureRender).toHaveBeenCalledWith(
+      'preview_failed',
+      expect.anything(),
+      expect.objectContaining({ failure_reason: 'content_refused' }),
+    );
+  });
+
+  it('ends a refused 3D build the same way', async () => {
+    const stored = fakeDatabase({
+      ...drafting,
+      status: 'rendering',
+      sheetKey: 'local:sheets/sheet.png',
+      buildPredictionId: 'build-1',
+      credits: 35,
+    });
+    getPrediction.mockResolvedValue({
+      id: 'build-1',
+      status: 'failed',
+      error: 'Prompt was blocked by safety filters (blockReason=PROHIBITED_CONTENT).',
+    });
+    await advance('r1');
+    expect(toView(stored())).toMatchObject({
+      failureReason: 'content_refused',
+      failedStep: 'model',
+    });
+    expect(reportError).not.toHaveBeenCalled();
+    expect(grantCreditsInTransaction).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ amount: 35, reason: 'render_failed' }),
+    );
+    expect(captureRender).toHaveBeenCalledWith(
+      'render_failed',
+      expect.anything(),
+      expect.objectContaining({ failure_reason: 'content_refused' }),
+    );
+  });
+
+  it('keeps operational telemetry for a provider internal error', async () => {
+    const stored = fakeDatabase(drafting);
+    getPrediction.mockResolvedValue({
+      id: 'pred-1',
+      status: 'failed',
+      error: 'Prediction failed: CUDA out of memory',
+    });
+    await advance('r1');
+    expect(stored().status).toBe('failed');
+    expect(stored().error).toContain('CUDA out of memory');
+    expect(toView(stored()).failureReason).toBeUndefined();
+    expect(reportError).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Prediction failed: CUDA out of memory' }),
+      expect.objectContaining({ renderId: 'r1' }),
+      'warning',
+    );
+    expect(captureRender).toHaveBeenCalledWith(
+      'preview_failed',
+      expect.anything(),
+      expect.objectContaining({ failure_reason: 'generation_failed' }),
+    );
+  });
+});
+
 describe('new preview visibility', () => {
   it.each(['web', 'api', 'mcp'] as const)('defaults %s previews to private', async (source) => {
     const stored = fakeDatabase();

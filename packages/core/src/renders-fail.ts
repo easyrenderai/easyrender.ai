@@ -1,5 +1,5 @@
 import { db, type Render } from '@easyrender/db';
-import { SHEET_CREDITS } from '@easyrender/harness';
+import { isSafetyRefusal, SHEET_CREDITS } from '@easyrender/harness';
 import { captureRender } from './analytics';
 import { grantCreditsInTransaction } from './credits';
 import { withQuality } from './render-quality';
@@ -7,15 +7,26 @@ import { failureContext } from './renders-shared';
 import { reportError } from './report';
 import { queueRenderServiceEmail } from './service-email';
 
+// What a render keeps in `error` when the provider's content filter declined it. The provider's
+// own wording is not stored: it can quote the request.
+export const CONTENT_REFUSED_ERROR = 'content refused (provider_safety)';
+
 export async function fail(
   id: string,
   error: unknown,
   expected?: Pick<Render, 'status' | 'updatedAt'>,
 ) {
-  const message = error instanceof Error ? error.message : String(error);
-  // A render that timed out or never started is an expected lifecycle end: it is refunded and
-  // shown as failed, so it is a warning that names the stage, not an unhandled exception.
-  if (error instanceof TerminalRenderError) {
+  const providerMessage = error instanceof Error ? error.message : String(error);
+  // The provider's content filter declining the photo is a terminal outcome, not a fault: the
+  // render ends and refunds like any other failure, but the error tracker is not told. Analytics
+  // records it as `content_refused`.
+  const isRefused = isSafetyRefusal(providerMessage);
+  const message = isRefused ? CONTENT_REFUSED_ERROR : providerMessage;
+  if (isRefused) {
+    // No telemetry: see above.
+  } else if (error instanceof TerminalRenderError) {
+    // A render that timed out or never started is an expected lifecycle end: it is refunded and
+    // shown as failed, so it is a warning that names the stage, not an unhandled exception.
     reportError(
       error,
       { renderId: id, stage: error.stage ?? 'render_terminal', ...failureContext(error) },
@@ -73,7 +84,9 @@ export async function fail(
   if (!changed || (render.status === 'drafting' && render.sheetKey)) return;
   // A rejected sheet names its guard (`sheet rejected (sheet_repeated_views): ...`), so the rate of
   // each rejection can be read from analytics without sending it to the error tracker.
-  const failureReason = /^sheet rejected \((\w+)\)/.exec(message)?.[1] ?? 'generation_failed';
+  const failureReason = isRefused
+    ? 'content_refused'
+    : (/^sheet rejected \((\w+)\)/.exec(message)?.[1] ?? 'generation_failed');
   await captureRender(
     render.status === 'drafting' ? 'preview_failed' : 'render_failed',
     render,
@@ -86,7 +99,7 @@ export async function fail(
         }
       : {
           model_id: render.id,
-          failure_reason: 'generation_failed',
+          failure_reason: isRefused ? 'content_refused' : 'generation_failed',
           duration_ms: Date.now() - render.updatedAt.getTime(),
           credits_spent: render.credits,
           credits_refunded: render.userId ? render.credits : 0,

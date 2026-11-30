@@ -584,6 +584,7 @@
     "sheetLoadError": "The angle sheet could not load. Reload the page to try again.",
     "repeatedViewsFailure": "We could not generate distinct angles. Try another photo. Any credits charged were refunded.",
     "inconsistentStructureFailure": "The generated angles changed the shape of your object. Try another photo. Any credits charged were refunded.",
+    "contentRefusedFailure": "The image model’s content filter declined this photo. Try another photo. Any credits charged were refunded.",
     "downloadGlb": "Download GLB",
     "downloadUsdz": "USDZ for Apple",
     "rebuildStandard": "Rebuild in Standard, {credits, number} credits back",

@@ -177,6 +177,16 @@ export function createReplicate(token: string, fetchImpl: typeof fetch = fetch) 
   };
 }
 
+// A provider's content moderation declining a photo or prompt: Replicate's E005 ("flagged as
+// sensitive") and Gemini's IMAGE_SAFETY / PROHIBITED_CONTENT reasons, as they reach us in
+// `prediction.error`. It is the filter doing its job, not an outage: the job ends, no output is
+// shown, and the error tracker is not told. Any other failure keeps its operational telemetry.
+const SAFETY_REFUSAL =
+  /\(E005\)|flagged as sensitive|(?:flagged|blocked) by safety filters|IMAGE_SAFETY|PROHIBITED_CONTENT/;
+
+export const isSafetyRefusal = (message: string | null | undefined): boolean =>
+  Boolean(message && SAFETY_REFUSAL.test(message));
+
 export const isSettled = (status: PredictionStatus) =>
   status === 'succeeded' || status === 'failed' || status === 'canceled';
 

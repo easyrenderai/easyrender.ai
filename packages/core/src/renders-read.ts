@@ -11,6 +11,7 @@ import { AppError, notFound } from './errors';
 import { type RenderEditView, toEditView } from './render-edits';
 import { type RenderQuality, storedQuality } from './render-quality';
 import { advance } from './renders-advance';
+import { CONTENT_REFUSED_ERROR } from './renders-fail';
 import { type Actor, canAccess, canView, type RenderSource } from './renders-shared';
 
 // Reads a render and its lists. Only `getRender` moves a pipeline: it nudges a running render.
@@ -22,7 +23,7 @@ export type RenderView = {
   prompt: string | null;
   name: string | null;
   error: string | null;
-  failureReason?: 'repeated_views' | 'inconsistent_structure';
+  failureReason?: 'repeated_views' | 'inconsistent_structure' | 'content_refused';
   failedStep?: 'preview' | 'model';
   refundedCredits?: number;
   refundedCorrectionCredits?: number;
@@ -60,7 +61,9 @@ export function toView(render: Render): RenderView {
         ? 'repeated_views'
         : render.error?.includes('sheet_inconsistent_structure')
           ? 'inconsistent_structure'
-          : undefined
+          : render.error === CONTENT_REFUSED_ERROR
+            ? 'content_refused'
+            : undefined
       : undefined;
   const quality = storedQuality(render);
   const refundedCorrectionCredits =
@@ -76,7 +79,9 @@ export function toView(render: Render): RenderView {
           ? 'The generated angles changed the object structure. Try another photo. Credits, if any, were refunded.'
           : failureReason === 'repeated_views'
             ? 'We could not generate distinct angles. Try another photo. Credits, if any, were refunded.'
-            : 'Generation failed. Credits, if any, were refunded.'
+            : failureReason === 'content_refused'
+              ? "The image model's content filter declined this photo. Try another photo. Credits, if any, were refunded."
+              : 'Generation failed. Credits, if any, were refunded.'
         : null,
     ...(failureReason ? { failureReason } : {}),
     ...(render.status === 'failed' && quality.failedStep ? { failedStep: quality.failedStep } : {}),

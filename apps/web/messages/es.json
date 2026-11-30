@@ -584,6 +584,7 @@
     "sheetLoadError": "No se pudo cargar la hoja de ángulos. Recarga la página para volver a intentarlo.",
     "repeatedViewsFailure": "No hemos podido generar ángulos distintos. Prueba con otra foto. Los créditos cobrados se han devuelto.",
     "inconsistentStructureFailure": "Los ángulos generados cambiaron la forma de tu objeto. Prueba con otra foto. Los créditos cobrados se han devuelto.",
+    "contentRefusedFailure": "El filtro de contenido del modelo de imagen ha rechazado esta foto. Prueba con otra foto. Los créditos cobrados se han devuelto.",
     "downloadGlb": "Descargar GLB",
     "downloadUsdz": "USDZ para Apple",
     "rebuildStandard": "Rehacer en Estándar, te devolvemos {credits, number} créditos",

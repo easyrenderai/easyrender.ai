@@ -84,15 +84,25 @@ vi.mock('@easyrender/harness', async (importOriginal) => ({
       if (fake.readGate) await fake.readGate;
       if (fake.hasReadFailure) throw new Error('temporary provider outage');
       const plan = fake.plans.get(id) as Plan;
+      // 'refused' is the provider's content filter declining the request (Replicate E005).
       return {
         id,
-        status: plan.kind === 'build' ? 'processing' : plan.status,
+        status:
+          plan.kind === 'build' ? 'processing' : plan.status === 'refused' ? 'failed' : plan.status,
         output: `https://replicate.test/out/${id}`,
-        error: plan.status === 'failed' ? 'model error' : null,
+        error:
+          plan.status === 'failed'
+            ? 'model error'
+            : plan.status === 'refused'
+              ? 'The input or output was flagged as sensitive. Please try again with different inputs. (E005)'
+              : null,
       };
     },
   }),
 }));
+
+const reported = vi.hoisted(() => vi.fn());
+vi.mock('./report', () => ({ reportError: reported }));
 
 vi.mock('./storage', () => ({
   getFile: async (key: string) => fake.files.get(key) ?? new Uint8Array(),
@@ -538,6 +548,19 @@ run('product views (real database, scripted models)', { timeout: 15_000 }, () =>
     expect(failed.status).toBe('failed');
     expect(fake.starts.filter((s) => s.body.input?.resolution === '2K')).toHaveLength(2);
     expect(await balance(userId)).toBe(PRODUCT_VIEWS_CREDITS);
+  });
+
+  it('refunds a set the content filter refuses, without reporting or storing the refusal text', async () => {
+    const userId = await newUser(PRODUCT_VIEWS_CREDITS);
+    fake.next.sheet = ['refused', 'refused'];
+    reported.mockClear();
+    const set = await create(userId);
+    const failed = await settle(set.id, userId);
+    expect(failed.status).toBe('failed');
+    expect(await balance(userId)).toBe(PRODUCT_VIEWS_CREDITS);
+    const row = await db().viewSet.findUniqueOrThrow({ where: { id: set.id } });
+    expect(row.error).not.toContain('E005');
+    expect(reported).not.toHaveBeenCalled();
   });
 
   it('recovers from one failed sheet with the automatic retry', async () => {

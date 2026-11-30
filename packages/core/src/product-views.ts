@@ -19,6 +19,7 @@ import {
   FINAL_SHEET_MODEL,
   finishView,
   imageSide,
+  isSafetyRefusal,
   isSettled,
   isViewId,
   loadHarness,
@@ -51,6 +52,7 @@ import {
   lockRenderActor,
   MAX_UPLOAD_BYTES,
 } from './renders';
+import { CONTENT_REFUSED_ERROR } from './renders-fail';
 import { reportError } from './report';
 import { getFile, putFile } from './storage';
 import { advanceUpscale } from './upscale';
@@ -174,8 +176,12 @@ async function startSheet(set: ViewSet): Promise<void> {
 
 // A set that cannot get a sheet is refunded in full. Once the sheet exists nothing fails the set.
 async function failSet(id: string, error: unknown, expected?: Pick<ViewSet, 'updatedAt'>) {
-  const message = error instanceof Error ? error.message : String(error);
-  reportError(error, { viewSetId: id, stage: 'product_views' });
+  const providerMessage = error instanceof Error ? error.message : String(error);
+  // A content-filter refusal is the set's terminal outcome, not a fault (see `fail` in
+  // renders-fail): refunded like any failure, but not sent to the error tracker or stored verbatim.
+  const isRefused = isSafetyRefusal(providerMessage);
+  const message = isRefused ? CONTENT_REFUSED_ERROR : providerMessage;
+  if (!isRefused) reportError(error, { viewSetId: id, stage: 'product_views' });
   const set = await db().viewSet.findUnique({ where: { id } });
   if (!set) return;
   await db().$transaction(async (tx) => {
