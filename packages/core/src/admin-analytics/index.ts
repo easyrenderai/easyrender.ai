@@ -1,6 +1,7 @@
 export * from './ad-spend';
 export * from './buyers';
 export * from './database';
+export * from './emails';
 export * from './helpers';
 export * from './overview';
 export * from './render-assets';
