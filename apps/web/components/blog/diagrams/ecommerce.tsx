@@ -60,6 +60,34 @@ export const storeFiles = defineDiagram(
       ],
       shopify: 'Shopify accepte les deux fichiers comme médias produit.',
     },
+    it: {
+      model: 'Un modello 3D del prodotto',
+      files: [
+        {
+          name: 'GLB',
+          places: [
+            {
+              title: 'Pagina prodotto in ogni browser',
+              note: 'Per esempio, model-viewer',
+            },
+            {
+              title: 'AR su Android',
+              note: 'Google Scene Viewer',
+            },
+          ],
+        },
+        {
+          name: 'USDZ',
+          places: [
+            {
+              title: 'AR su iPhone e iPad',
+              note: 'Apple AR Quick Look',
+            },
+          ],
+        },
+      ],
+      shopify: 'Shopify accetta entrambi i file tra i contenuti del prodotto.',
+    },
   },
   function StoreFiles({ t }) {
     const icons = [[Globe, Smartphone], [Tablet]];
@@ -113,6 +141,22 @@ export const sideboardPhotoPick = defineDiagram(
         { title: 'Face', note: ['Aucune', 'profondeur', 'sur la photo'] },
         { title: 'Trois-quarts', note: ['Face et', 'côté :', 'prends celle-ci'] },
         { title: 'Gros plan', note: ['Une poignée,', 'pas le', 'meuble entier'] },
+      ],
+    },
+    it: {
+      shots: [
+        {
+          title: 'Fronte',
+          note: ['La foto', 'non mostra', 'la profondità'],
+        },
+        {
+          title: 'Tre quarti',
+          note: ['Fronte e', 'fianco:', 'scegli questa'],
+        },
+        {
+          title: 'Dettaglio',
+          note: ['Una maniglia,', 'non il', 'mobile intero'],
+        },
       ],
     },
   },
