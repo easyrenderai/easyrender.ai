@@ -67,22 +67,24 @@ export async function finishMaterialFidelity(
     artifacts.report.isFlagged ||= warnings.length > 0;
     const fidelity: StoredFidelity = { report: artifacts.report };
     try {
-      if (artifacts.comparison)
-        fidelity.comparisonKey = await putFile(
-          'quality/comparison.png',
-          artifacts.comparison,
-          'image/png',
-        );
-      fidelity.htmlKey = await putFile(
-        'quality/report.html',
-        new TextEncoder().encode(reportHtml(artifacts.report, artifacts.comparison)),
-        'text/html; charset=utf-8',
-      );
-      fidelity.reportKey = await putFile(
-        'quality/report.json',
-        new TextEncoder().encode(JSON.stringify(artifacts.report)),
-        'application/json',
-      );
+      const [comparisonKey, htmlKey, reportKey] = await Promise.all([
+        artifacts.comparison
+          ? putFile('quality/comparison.png', artifacts.comparison, 'image/png')
+          : undefined,
+        putFile(
+          'quality/report.html',
+          new TextEncoder().encode(reportHtml(artifacts.report, artifacts.comparison)),
+          'text/html; charset=utf-8',
+        ),
+        putFile(
+          'quality/report.json',
+          new TextEncoder().encode(JSON.stringify(artifacts.report)),
+          'application/json',
+        ),
+      ]);
+      if (comparisonKey) fidelity.comparisonKey = comparisonKey;
+      fidelity.htmlKey = htmlKey;
+      fidelity.reportKey = reportKey;
     } catch (error) {
       fidelity.report.isFlagged = true;
       fidelity.report.warnings.push('qa_artifact_storage_failed');

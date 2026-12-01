@@ -114,7 +114,7 @@ translation once it carries its illustration.
 `date` is a schedule, not a label. A post with a date in the future is invisible everywhere: not
 in the hub, not in the sitemap, and its own URL answers 404. On its day it appears by itself,
 with no deploy. The page is built ahead of time as a 404 and only rebuilt when someone asks for it,
-so a daily cron (`/api/cron/publish`, 00:05 UTC, `lib/blog/publish.ts`) marks that day's guides,
+so a daily cron (`/api/cron/publish`, 00:30 UTC, `lib/blog/publish.ts`) marks that day's guides,
 the other guides of their language, the hub, the sitemaps and `llms.txt` as stale and asks for the
 new pages, so the first crawler gets the guide and not the old 404.
 

@@ -91,7 +91,7 @@ must not trigger a duplicate paid submission.
 
 ## Upload and preview
 
-`POST /api/uploads` accepts authenticated multipart `image`: JPEG, PNG or WebP, at most **4 MiB**.
+`POST /api/uploads` accepts authenticated multipart `image`: JPEG, PNG, WebP or AVIF (AVIF is stored as JPEG), at most **4 MiB**.
 It returns HTTP 201 with `{id, contentType, size, expiresAt}`. The private upload ID is owner-scoped
 and expires after **one hour**. It can be used by REST or MCP; another account cannot consume it.
 Image quality checks still apply. A successful upload has not created a preview or paid render.
@@ -106,7 +106,7 @@ copies its source into that render's storage; expiring an upload does not delete
 
 `POST /api/renders` accepts exactly one multipart source (`image`, `upload_id`, or `image_url`), or JSON
 `{upload_id, prompt?, name?, isPublic?}` or `{image_url, prompt?, name?, isPublic?}`.
-Supply exactly one image source. `image_url` must be a public HTTPS JPEG, PNG or WebP
+Supply exactly one image source. `image_url` must be a public HTTPS JPEG, PNG, WebP or AVIF
 (up to **4 MiB**); the server applies the same DNS-pinned, private-network, redirect and
 timeout protections as MCP and never forwards the API key to the image host. Multipart
 also accepts `image_url` as its sole source. `/api/uploads` remains file-only.

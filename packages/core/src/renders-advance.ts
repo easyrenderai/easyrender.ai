@@ -8,6 +8,7 @@ import {
   download,
   findGlbUrl,
   isSettled,
+  type Prediction,
   SHEET_MODEL,
   sheetOutputUrl,
 } from '@easyrender/harness';
@@ -18,9 +19,9 @@ import { storedQuality, withQuality } from './render-quality';
 import { storeViewModel } from './render-view-model';
 import { fail, TerminalRenderError } from './renders-fail';
 import { DAY_MS, harness, isUncertainStart, renderStage, replicate } from './renders-shared';
-import { startSheetPrediction } from './renders-sheet';
+import { SHEET_HEDGE_MS, startSheetHedge, startSheetPrediction } from './renders-sheet';
 import { reportError } from './report';
-import { queueRenderServiceEmail } from './service-email';
+import { queuePreviewFollowup, queueRenderServiceEmail } from './service-email';
 import { putFile } from './storage';
 
 // A sheet takes ~1 minute and a 3D build ~2: anything still running after this has been lost.
@@ -29,6 +30,21 @@ const STALE_MS = 45 * 60 * 1000;
 // reached Replicate, so it fails and refunds instead of leaving the visitor waiting.
 const NEVER_STARTED_MS = 3 * 60 * 1000;
 const RECOVERY_BATCH = 20;
+
+// The sheet to use from the first draw and, when one was started, the second. The first one is
+// preferred when both are good; a finished second draw wins while the first is still running. A
+// first draw that failed is only the answer when no second draw can still deliver. `null` means
+// keep waiting.
+function chooseSheetPrediction(
+  first: Prediction,
+  second: Prediction | null,
+): { prediction: Prediction; other: Prediction | null } | null {
+  if (first.status === 'succeeded') return { prediction: first, other: second };
+  if (second?.status === 'succeeded') return { prediction: second, other: first };
+  if (!isSettled(first.status)) return null;
+  if (second && !isSettled(second.status)) return null;
+  return { prediction: first, other: second };
+}
 
 // Moves a render forward if its Replicate job finished. Called by polling and by the webhook;
 // it always re-reads the prediction from Replicate, so it is safe to call with any input.
@@ -63,11 +79,32 @@ export async function advance(id: string): Promise<Render | null> {
       throw new TerminalRenderError('3D render never started', 'build_never_started');
     }
     if (render.status === 'drafting' && render.sheetPredictionId) {
-      const prediction = await replicate().get(render.sheetPredictionId);
-      if (!isSettled(prediction.status)) {
+      const first = await replicate().get(render.sheetPredictionId);
+      // A reading failure of the second draw must never hold up the first.
+      const second = storedQuality(render).sheetHedgeId
+        ? await replicate()
+            .get(storedQuality(render).sheetHedgeId as string)
+            .catch(() => null)
+        : null;
+      const chosen = chooseSheetPrediction(first, second);
+      if (!chosen) {
+        // Still waiting. A slow first draw gets the faster model alongside it.
+        if (
+          !isSettled(first.status) &&
+          !storedQuality(render).sheetHedge &&
+          age > SHEET_HEDGE_MS &&
+          !stale
+        )
+          await startSheetHedge(render);
         if (stale) throw new TerminalRenderError('angle sheet timed out');
         return render;
       }
+      const { prediction, other } = chosen;
+      // The draw that lost is not needed any more. Best effort: it is only a saving.
+      if (other && !isSettled(other.status))
+        await replicate()
+          .cancel(other.id)
+          .catch(() => null);
       const url = prediction.status === 'succeeded' ? sheetOutputUrl(prediction.output) : null;
       if (!url) throw new TerminalRenderError(prediction.error ?? `sheet ${prediction.status}`);
       const sheet = await download(url);
@@ -85,7 +122,7 @@ export async function advance(id: string): Promise<Render | null> {
           where: renderStage(render),
           data: {
             sheetPredictionId: null,
-            quality: withQuality(render, { sheetRecoveryAttempts: 1 }),
+            quality: withQuality(render, { sheetRecoveryAttempts: 1, sheetHedgeId: undefined }),
             costUsd: { increment: SHEET_MODEL.costUsd },
           },
         });
@@ -121,6 +158,13 @@ export async function advance(id: string): Promise<Render | null> {
       if (count === 0) return db().render.findUnique({ where: { id } });
       // A redraw is not a new preview: it was never counted as one, nor does it use the allowance.
       const isRedraw = Boolean(render.sheetKey);
+      if (!isRedraw)
+        await queuePreviewFollowup(id).catch(() =>
+          reportError(new Error('Unable to plan the preview follow-up email'), {
+            renderId: id,
+            component: 'email',
+          }),
+        );
       const duration = Date.now() - render.createdAt.getTime();
       if (!isRedraw)
         try {
@@ -166,9 +210,13 @@ export async function advance(id: string): Promise<Render | null> {
       if (!quality.ok)
         throw new TerminalRenderError(`model rejected (${quality.code}): ${quality.message}`);
       const finished = await finishMaterialFidelity(glb, render);
-      const glbKey = await putFile('models/model.glb', finished.bytes, 'model/gltf-binary');
-      // The copy viewers load. A failure here leaves it null and the first view makes it.
-      const viewGlbKey = await storeViewModel(finished.bytes, glbKey);
+      // The upload of the original and the making of the copy viewers load are independent, so they
+      // run together. A failure making the copy leaves it null and the first view makes it.
+      const storing = putFile('models/model.glb', finished.bytes, 'model/gltf-binary');
+      const [glbKey, viewGlbKey] = await Promise.all([
+        storing,
+        storeViewModel(finished.bytes, storing),
+      ]);
       const completedAt = render.completedAt ?? new Date();
       const { count } = await db().$transaction(async (tx) => {
         const result = await tx.render.updateMany({

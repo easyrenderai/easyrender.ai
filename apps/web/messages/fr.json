@@ -597,7 +597,7 @@
       "prepare": "Préparation de ton aperçu 3D"
     },
     "errors": {
-      "type": "Ajoute une photo JPEG, PNG ou WebP.",
+      "type": "Ajoute une photo JPEG, PNG, WebP ou AVIF.",
       "noPhoto": "Ajoute d'abord une photo de l'objet ou du bâtiment.",
       "upload": "Nous n’avons pas pu importer la photo. Réessaie.",
       "unreadable": "Impossible de lire cette photo",
@@ -752,7 +752,7 @@
     "title": "Photos produit",
     "subtitle": "Crée neuf images produit sur fond blanc à partir d’une photo.",
     "choose": "Choisir une photo du produit",
-    "chooseHint": "JPEG, PNG ou WebP. Le produit doit être visible en entier.",
+    "chooseHint": "JPEG, PNG, WebP ou AVIF. Le produit doit être visible en entier.",
     "noteLabel": "Décrire le produit (facultatif)",
     "notePlaceholder": "Structure en métal noir mat, assise en chêne",
     "create": "Créer les photos produit · {credits} crédits",
@@ -887,11 +887,11 @@
   "AppHome": {
     "upload": "Importer une photo",
     "heading": "Crée un modèle 3D à partir d’une photo",
-    "hint": "JPG, PNG ou WebP, 4 Mo maximum. Tu peux aussi la coller.",
+    "hint": "JPG, PNG, WebP ou AVIF, 4 Mo maximum. Tu peux aussi la coller.",
     "dropOverlay": "Dépose la photo pour l’ajouter",
     "uploading": "Envoi en cours…",
     "errors": {
-      "type": "Utilise une photo JPG, PNG ou WebP.",
+      "type": "Utilise une photo JPG, PNG, WebP ou AVIF.",
       "upload": "L’envoi a échoué. Réessaie.",
       "unreadable": "Impossible de lire cette photo."
     },
@@ -3078,11 +3078,31 @@
       "action": "Voir mon projet",
       "lang": "fr",
       "footerReason": "Un message à propos de ton compte ou projet Easy Render. Pour obtenir de l’aide, réponds à cet e-mail."
+    },
+    "preview_followup": {
+      "subject": "Qu’est-ce qui t’a retenu pour ton modèle 3D ?",
+      "title": "Tes vues sont toujours enregistrées",
+      "preheader": "Une question rapide : que t’a-t-il manqué pour générer le modèle ?",
+      "body": "Bonjour, je suis Jorge, d’Easy Render.\n\n{seen} J’aimerais savoir pourquoi, franchement :\n\n· Les vues ne ressemblaient-elles pas assez à ton produit ?\n· Le prix ?\n· Tu ne savais pas trop quoi faire du modèle ensuite ?\n\nRéponds à cet e-mail en une ligne. Je lis chaque réponse moi-même.\n\n{category}\n\nTes vues sont toujours dans ton compte : tu peux générer le modèle quand tu veux.\n\nJorge",
+      "seen": "J’ai vu que tu avais importé une photo et consulté les vues de ton produit, sans générer le modèle 3D.",
+      "seenPiece": "J’ai vu que tu avais importé une photo {piece} et consulté ses vues, sans générer le modèle 3D.",
+      "action": "Revenir à mes vues",
+      "lang": "fr",
+      "footerReason": "Je t’écris une seule fois, parce que tu as commencé ce projet. Tu ne recevras pas d’autre e-mail de ce type.",
+      "categories": {
+        "general": "Ce qui marche le mieux : une photo nette, avec la pièce entière, bien éclairée et sur un fond uni.",
+        "furniture": "Pour le mobilier, c’est ce qui fait vendre : avec les dimensions réelles, tes clients voient la pièce dans leur salon, à sa taille, depuis leur téléphone.",
+        "jewelry": "Les bijoux et les montres sont les plus exigeants, car le métal poli reflète tout ce qui l’entoure sur la photo. Une lumière douce et diffuse aide beaucoup.",
+        "apparel": "Pour les vêtements et les chaussures, une photo de trois quarts de la pièce entière donne en général un meilleur résultat qu’une photo de face.",
+        "bags": "Pour les sacs, une photo de trois quarts qui montre le soufflet et les anses donne en général un meilleur résultat qu’une photo de face.",
+        "electronics": "Pour l’électronique, si les vues montraient un bouton, un port ou un logo que ton produit n’a pas, dis-le-moi : c’est exactement ce que nous surveillons le plus.",
+        "glass": "Les objets transparents, comme le verre ou les bouteilles, sont les plus difficiles pour tout outil de ce type. Si les vues ne t’ont pas convaincu, dis-le-moi et je te dirai honnêtement si cela vaut la peine."
+      }
     }
   },
   "ActivationErrors": {
     "unreadable": "Nous n’avons pas pu lire cette photo. Choisis un autre fichier.",
-    "photoType": "Choisis une photo au format JPEG, PNG ou WebP.",
+    "photoType": "Choisis une photo au format JPEG, PNG, WebP ou AVIF.",
     "large": "Choisis une photo plus petite et réessaie.",
     "small": "Utilise la photo originale en meilleure résolution.",
     "aspect": "Choisis une photo où le produit est visible en entier.",
@@ -3395,7 +3415,7 @@
       },
       "upload_failed": {
         "title": "La photo n’a pas été envoyée",
-        "body": "Utilise un JPEG, PNG ou WebP de moins de 4 Mo et réessaie."
+        "body": "Utilise un JPEG, PNG, WebP ou AVIF de moins de 4 Mo et réessaie."
       },
       "chat_full": {
         "title": "Cette discussion est pleine",
@@ -3469,6 +3489,38 @@
     "charged": "{credits} crédits débités",
     "renderCount": "{total} rendus",
     "pageCount": "Page {page} sur {pages}"
+  },
+  "AdminEmails": {
+    "emailDeliveries": "E-mails envoyés",
+    "emailDeliveriesNote": "E-mails créés sur la période. Les ouvertures et les clics ne sont pas mesurés. Le motif d’annulation de la relance est déduit ensuite à partir du compte.",
+    "emailFollowup": "Résultat de la relance",
+    "emailFollowupNote": "Modèles générés et achats dans les 14 jours. La référence regroupe les comptes ayant eu leur premier aperçu sur la période sans recevoir l’e-mail, mesurés à partir de 24 heures après cet aperçu. Ce n’est pas un test aléatoire.",
+    "emailPurpose": "E-mail",
+    "emailTotal": "Total",
+    "emailPending": "En attente",
+    "emailAccepted": "Envoyés, sans accusé",
+    "emailDelivered": "Livrés",
+    "emailUndelivered": "Rejetés ou en échec",
+    "emailCancelled": "Annulés",
+    "emailCancelledBought": "Annulés : achat",
+    "emailCancelledBuilt": "Annulés : modèle généré",
+    "emailCancelledUnsubscribed": "Annulés : désinscription",
+    "emailHeld": "Retenus",
+    "emailGroup": "Groupe",
+    "emailAccounts": "Comptes",
+    "emailOpenWindow": "Fenêtre ouverte",
+    "emailMature": "Fenêtre close",
+    "emailBuilt": "Générés",
+    "emailBuiltRate": "% générés",
+    "emailBought": "Achats",
+    "emailBoughtRate": "% achats",
+    "emailFollowupSent": "Ont reçu la relance",
+    "emailFollowupBaseline": "Référence, sans e-mail",
+    "verify_email": "Vérification de l’e-mail",
+    "reset_password": "Réinitialisation du mot de passe",
+    "render_ready": "Modèle prêt",
+    "render_failed": "Rendu en échec",
+    "preview_followup": "Relance après aperçu"
   },
   "ModelFeedback": {
     "title": "Que penses-tu de ton modèle 3D ?",

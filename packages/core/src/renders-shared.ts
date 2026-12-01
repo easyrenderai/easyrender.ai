@@ -4,6 +4,7 @@ import {
   type Check,
   createReplicate,
   loadHarness,
+  normalizePhoto,
   type Passed,
   ProviderRequestError,
 } from '@easyrender/harness';
@@ -45,9 +46,17 @@ export function assertAuthorizedCredits(amount: number, actor: Actor) {
 export type RenderSource = 'web' | 'mcp' | 'api';
 
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
-export const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+export const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const MAX_ACTIVE_RENDERS = 5;
+
+// Turns an accepted photo into a type the render models read (an AVIF becomes a JPEG), or refuses
+// it when the bytes cannot be decoded.
+export async function acceptPhoto(photo: { bytes: Uint8Array; contentType: string }) {
+  const normalized = await normalizePhoto(photo.bytes, photo.contentType);
+  if (!normalized) throw new AppError('That file could not be read as a photo.', 422, 'bad_image');
+  return normalized;
+}
 
 export const harness = () => loadHarness({ token: config.harnessToken() });
 export const replicate = () => createReplicate(config.replicateToken());

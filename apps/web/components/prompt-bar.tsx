@@ -19,7 +19,7 @@ import {
 import { TRY_ONE_EXAMPLES } from '@/lib/marketing-examples';
 import { prepare } from '@/lib/prepare-image';
 
-const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 
 export { prepare };
 

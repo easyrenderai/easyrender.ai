@@ -15,7 +15,8 @@ Decisions, not values. The models and prices are in `packages/harness/src/models
 - The paid build runs TRELLIS on the preview sheet. There is no 2K redraw.
 - The private harness repo cannot change the sheet model or resolution (`parseHarness` ignores
   `sheet`). A `sheet` key in `harness.json` does nothing.
-- The watermark is added when the preview is served. The stored sheet (`sheetKey`) is the clean
+- The watermark (the brand mark once in each of the nine views) is added when the preview is
+  served. The stored sheet (`sheetKey`) is the clean
   master that the build reads.
 - Bake-off results, scripts and how to re-run: `docs/benchmarks/README.md`.
 
@@ -53,3 +54,15 @@ panel say Low, Medium, High and never a model name. Tier model settings stay in 
 must be able to back out without paying the difference.
 **How to apply:** do not make Medium or High the default or an automatic fallback. Re-measure the tier
 costs before changing a price; the quality check for the see-through case is still open.
+
+**Slow free sheet is hedged with Lite (2026-12-01):** Nano Banana 2.1 drew a sheet in 31 to 54 s in
+the bake-off, Lite in about 6 s. If the 2.1 draw is still running after `SHEET_HEDGE_MS` (25 s), the
+next poll, webhook or recovery pass starts Lite on the same photo; the first sheet that comes back
+and passes the checks is used and the other draw is cancelled. A finished 2.1 sheet wins a tie. The
+claim is one conditional SQL update (`quality.sheetHedge`), the second prediction is
+`quality.sheetHedgeId`, and starting it never fails the render.
+**Why:** Vincent chose this over switching the free preview to Lite: it keeps the cleaner 2.1 sheet
+for the paid build but caps the wait.
+**How to apply:** do not widen it to the paid build. Cost is one extra Lite sheet only on slow
+draws; whether Replicate bills the cancelled draw is unverified. Tune `SHEET_HEDGE_MS` only from
+real durations (the admin duration chart), not from the bake-off.

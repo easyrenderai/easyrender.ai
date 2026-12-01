@@ -42,7 +42,7 @@ render objects. Input arguments use snake_case as listed; core views retain came
 
 ### Photo input
 
-JPEG, PNG and WebP are supported. URL/upload inputs allow at most **4 MiB** (4 × 1024 × 1024 bytes).
+JPEG, PNG, WebP and AVIF are supported (AVIF is converted to JPEG on the server). URL/upload inputs allow at most **4 MiB** (4 × 1024 × 1024 bytes).
 Inline raw base64 is limited to **3 MiB minus 16 KiB decoded** to fit the MCP JSON envelope. It must
 be canonical base64, without a data-URL prefix, with the matching `content_type`. Exactly one source
 is required; submitting multiple sources is an error, not a precedence rule.

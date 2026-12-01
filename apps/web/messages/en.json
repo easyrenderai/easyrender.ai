@@ -597,7 +597,7 @@
       "prepare": "Preparing your 3D preview"
     },
     "errors": {
-      "type": "Attach a JPEG, PNG or WebP photo.",
+      "type": "Attach a JPEG, PNG, WebP or AVIF photo.",
       "noPhoto": "Attach a photo of the object or building first.",
       "upload": "We couldn’t upload the photo. Try again.",
       "unreadable": "Could not read this photo",
@@ -752,7 +752,7 @@
     "title": "Product photos",
     "subtitle": "Turn one photo into nine product images on a white background.",
     "choose": "Choose a product photo",
-    "chooseHint": "JPEG, PNG or WebP. Show the whole product.",
+    "chooseHint": "JPEG, PNG, WebP or AVIF. Show the whole product.",
     "noteLabel": "Describe the product (optional)",
     "notePlaceholder": "Matte black metal frame, oak seat",
     "create": "Create product photos · {credits} credits",
@@ -887,11 +887,11 @@
   "AppHome": {
     "upload": "Upload a photo",
     "heading": "Create a 3D model from a photo",
-    "hint": "JPG, PNG or WebP, up to 4 MB. You can also paste.",
+    "hint": "JPG, PNG, WebP or AVIF, up to 4 MB. You can also paste.",
     "dropOverlay": "Drop photo to attach",
     "uploading": "Uploading…",
     "errors": {
-      "type": "Use a JPG, PNG or WebP photo.",
+      "type": "Use a JPG, PNG, WebP or AVIF photo.",
       "upload": "The upload failed. Try again.",
       "unreadable": "Could not read this photo."
     },
@@ -3183,6 +3183,26 @@
       "action": "Review my project",
       "lang": "en",
       "footerReason": "An update about your Easy Render account or project. Need help? Reply to this email."
+    },
+    "preview_followup": {
+      "subject": "What stopped you from building your 3D model?",
+      "title": "Your views are still saved",
+      "preheader": "A quick question: what was missing before you built the model?",
+      "body": "Hi, I'm Jorge from Easy Render.\n\n{seen} I'd like to know why, straight up:\n\n· Did the views not look enough like your product?\n· The price?\n· Weren't you sure what to do with the model afterwards?\n\nReply to this email with one line. I read every reply myself.\n\n{category}\n\nYour views are still in your account, so you can build the model whenever you like.\n\nJorge",
+      "seen": "I saw you uploaded a photo and got as far as your product's angle views, but didn't build the 3D model.",
+      "seenPiece": "I saw you uploaded a photo {piece} and got as far as its angle views, but didn't build the 3D model.",
+      "action": "Back to my views",
+      "lang": "en",
+      "footerReason": "I'm writing once because you started this project. You won't get more emails like this one.",
+      "categories": {
+        "general": "What works best is a sharp photo with the whole piece in frame, good light and a plain background.",
+        "furniture": "For furniture, this is what sells: with the real dimensions, your customers see the piece in their own room, at true size, from their phone.",
+        "jewelry": "Jewellery and watches are the hardest, because polished metal reflects whatever surrounds it in the photo. Soft, diffuse light helps a lot.",
+        "apparel": "For clothing and shoes, a three-quarter photo of the whole piece usually works better than a straight-on one.",
+        "bags": "For bags, a three-quarter photo that shows the gusset and handles usually works better than a straight-on one.",
+        "electronics": "For electronics, if the views showed a button, port or logo your product doesn't have, tell me: that's exactly what we watch most closely.",
+        "glass": "Transparent things like glass and bottles are the hardest for any tool like this. If the views didn't convince you, tell me and I'll say honestly whether it's worth it."
+      }
     }
   },
   "LandingIntent": {
@@ -3459,7 +3479,7 @@
   },
   "ActivationErrors": {
     "unreadable": "We couldn’t read this photo. Choose another file.",
-    "photoType": "Choose a JPEG, PNG or WebP photo.",
+    "photoType": "Choose a JPEG, PNG, WebP or AVIF photo.",
     "large": "Choose a smaller photo and try again.",
     "small": "Use the original photo at a higher resolution.",
     "aspect": "Choose a photo that shows the whole product.",
@@ -3772,7 +3792,7 @@
       },
       "upload_failed": {
         "title": "The photo did not upload",
-        "body": "Use a JPEG, PNG or WebP under 4 MB and try again."
+        "body": "Use a JPEG, PNG, WebP or AVIF under 4 MB and try again."
       },
       "chat_full": {
         "title": "This chat is full",
@@ -3846,6 +3866,38 @@
     "charged": "{credits} credits charged",
     "renderCount": "{total} renders",
     "pageCount": "Page {page} of {pages}"
+  },
+  "AdminEmails": {
+    "emailDeliveries": "Emails sent",
+    "emailDeliveriesNote": "Emails created in the range. Opens and clicks are not tracked. The cancellation reason for the follow-up is read from the account afterwards.",
+    "emailFollowup": "Follow-up outcome",
+    "emailFollowupNote": "Builds and purchases within 14 days. The baseline is accounts with a first preview in the range that did not get the email, measured from 24 hours after that preview. It is not a randomised test.",
+    "emailPurpose": "Email",
+    "emailTotal": "Total",
+    "emailPending": "Pending",
+    "emailAccepted": "Sent, no receipt",
+    "emailDelivered": "Delivered",
+    "emailUndelivered": "Bounced or failed",
+    "emailCancelled": "Cancelled",
+    "emailCancelledBought": "Cancelled: bought",
+    "emailCancelledBuilt": "Cancelled: built",
+    "emailCancelledUnsubscribed": "Cancelled: unsubscribed",
+    "emailHeld": "Held",
+    "emailGroup": "Group",
+    "emailAccounts": "Accounts",
+    "emailOpenWindow": "Window open",
+    "emailMature": "Window closed",
+    "emailBuilt": "Built",
+    "emailBuiltRate": "Built %",
+    "emailBought": "Bought",
+    "emailBoughtRate": "Bought %",
+    "emailFollowupSent": "Got the follow-up",
+    "emailFollowupBaseline": "Baseline, no email",
+    "verify_email": "Email verification",
+    "reset_password": "Password reset",
+    "render_ready": "Model ready",
+    "render_failed": "Render failed",
+    "preview_followup": "Preview follow-up"
   },
   "ModelFeedback": {
     "title": "How did your 3D model turn out?",

@@ -94,7 +94,7 @@ describe('the per-language sitemaps', () => {
     const paths = (locale: (typeof LOCALES)[number]) =>
       localeEntries(locale, FIRST_GUIDE_OUT).map((entry) => entry.path);
     expect(paths('en')).toContain('/learn/how-to-make-a-3d-model-from-photos');
-    expect(paths('de')).not.toContain('/de/ratgeber/3d-modell-aus-fotos-erstellen');
+    expect(paths('de')).toContain('/de/ratgeber/3d-modell-aus-fotos-erstellen');
     expect(paths('pt')).toContain('/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias');
     expect(paths('fr')).not.toContain('/fr/guides/photographie-produit-e-commerce');
   });

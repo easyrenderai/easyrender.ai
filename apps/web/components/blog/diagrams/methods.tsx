@@ -104,6 +104,36 @@ export const methodDecisionTree = defineDiagram(
         photogrammetry: { title: 'Fotogrametria', note: 'De 20 a mais de 100 fotografias' },
       },
     },
+    fr: {
+      questions: [
+        'L’objet existe-t-il déjà ?',
+        'Est-il devant toi ?',
+        'Forme simple ou surface détaillée ?',
+      ],
+      no: 'Non',
+      yes: 'Oui',
+      onlyPhoto: 'Non, juste une photo',
+      large: 'Grand, simple',
+      detailed: 'Surface détaillée',
+      methods: {
+        software: {
+          title: 'Modélise-le dans un logiciel',
+          note: 'Ou fais appel à un artiste 3D',
+        },
+        ai: {
+          title: 'IA à partir d’une photo',
+          note: 'Dos absent de la photo : vérifie-le. Modèle exact : artiste 3D.',
+        },
+        lidar: {
+          title: 'LiDAR sur téléphone',
+          note: 'Un canapé, une armoire',
+        },
+        photogrammetry: {
+          title: 'Photogrammétrie',
+          note: '20 à 100+ photos',
+        },
+      },
+    },
   },
   function MethodDecisionTree({ t }) {
     // A ladder: each question has one answer that ends at a method (left) and one that leads on
@@ -170,6 +200,10 @@ export const photogrammetryRings = defineDiagram(
     pt: {
       rings: ['Alto', 'Médio', 'Baixo'],
       overlap: ['Fotografia seguinte: partilha', 'cerca de 70% do enquadramento'],
+    },
+    fr: {
+      rings: ['Haut', 'Milieu', 'Bas'],
+      overlap: ['Environ 70 % en commun', 'entre deux photos voisines'],
     },
   },
   function PhotogrammetryRings({ t }) {
@@ -272,6 +306,13 @@ export const blockoutSideTable = defineDiagram(
         ['Volumes', 'caixas, cilindros'],
         ['Chanfrar', 'as arestas'],
         ['Materiais,', 'exportar GLB'],
+      ],
+    },
+    fr: {
+      stages: [
+        ['Volumes', 'cubes, cylindres'],
+        ['Biseaute', 'les arêtes'],
+        ['Matériaux,', 'export GLB'],
       ],
     },
   },
