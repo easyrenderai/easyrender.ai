@@ -9,8 +9,8 @@ const MARK = `<circle cx="24" cy="24" r="17" fill="none" stroke-width="2.4"/><pa
 // the middle cell left the other eight views clean to crop.
 const GRID = 3;
 const SIZE_RATIO = 0.4;
-const HALO_OPACITY = 0.7;
-const MARK_OPACITY = 0.32;
+const HALO_OPACITY = 0.85;
+const MARK_OPACITY = 0.6;
 
 // The free preview is the sheet, downscaled and stamped with the brand mark in every one of its
 // nine views, so no single view is good enough to feed a 3D model elsewhere. The mark has a light
