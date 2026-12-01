@@ -451,7 +451,9 @@
         "build": "3D-Build gestartet",
         "material": "Materialien geändert",
         "sheet_redraw_refund": "Credits für die Korrektur erstattet",
-        "rebuild_standard": "In Standard neu erstellt, Credits erstattet"
+        "rebuild_standard": "In Standard neu erstellt, Credits erstattet",
+        "sheet_tile": "Ansicht neu gezeichnet",
+        "sheet_tile_refund": "Neuzeichnen der Ansicht erstattet"
       },
       "credits": "{credits} Credits"
     },
@@ -489,6 +491,49 @@
       "back": "Anweisungen bearbeiten",
       "note": "Weitere Änderungen (optional)",
       "refunded": "Die Ansichten konnten nicht neu erstellt werden. Deine bisherige Vorschau bleibt erhalten. Wir haben {credits, number} Credits erstattet."
+    },
+    "tiles": {
+      "open": "Eine Ansicht korrigieren",
+      "title": "Eine Ansicht korrigieren",
+      "hint": "Klicke auf eine Stelle oder ziehe einen Rahmen und sag, was sich ändern soll. Nur die gewählten Ansichten werden neu gezeichnet.",
+      "views": {
+        "front": "Vorne",
+        "frontRight": "Vorne rechts",
+        "right": "Rechts",
+        "backRight": "Hinten rechts",
+        "back": "Hinten",
+        "backLeft": "Hinten links",
+        "left": "Links",
+        "frontLeft": "Vorne links",
+        "top": "Oben"
+      },
+      "comments": "Kommentare",
+      "empty": "Noch nichts markiert. Klicke auf eine Stelle in einer Ansicht.",
+      "placeholder": "Was soll sich hier ändern?",
+      "add": "Kommentar hinzufügen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "remove": "Entfernen",
+      "point": "Punkt",
+      "area": "Bereich",
+      "commentLabel": "Kommentar {number}",
+      "redrawTile": "Ansicht {view} neu zeichnen",
+      "pinTile": "Kommentar zur Ansicht {view} hinzufügen",
+      "drawAgain": "Diese Ansicht neu zeichnen",
+      "submit": "{count, plural, one {# Ansicht} other {# Ansichten}} neu zeichnen, {credits} Credits",
+      "buy": "Credits kaufen zum Neuzeichnen",
+      "drawing": "Wird neu gezeichnet",
+      "drawingCount": "{count, plural, one {# Ansicht wird} other {# Ansichten werden}} neu gezeichnet",
+      "failedTile": "Neuzeichnen fehlgeschlagen. Credits zurückerstattet.",
+      "dismiss": "Schließen",
+      "tooMany": "Eine Ansicht nimmt bis zu {max} Kommentare an.",
+      "errors": {
+        "start": "Das Neuzeichnen konnte nicht gestartet werden. Versuche es erneut.",
+        "startRefunded": "Das Neuzeichnen konnte nicht gestartet werden. Deine Credits wurden zurückerstattet.",
+        "busy": "Diese Ansicht wird gerade neu gezeichnet.",
+        "failed": "Eine Ansicht konnte nicht neu gezeichnet werden. Deine Credits wurden zurückerstattet und die alte Ansicht bleibt erhalten."
+      }
     },
     "nextSteps": {
       "choose": "Wo möchtest du es verwenden?",

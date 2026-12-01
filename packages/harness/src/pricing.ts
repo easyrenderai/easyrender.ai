@@ -15,6 +15,11 @@ export function creditsFor(costUsd: number): number {
 export const SHEET_COST_USD = 0.0336;
 export const SHEET_CREDITS = creditsFor(SHEET_COST_USD);
 
+// Redrawing one tile of the angle sheet: one 1K picture of one view, steered by the comments the
+// owner pinned on it. The model charges per picture, so a tile costs what a whole sheet does.
+export const TILE_REDRAW_COST_USD = SHEET_COST_USD;
+export const TILE_REDRAW_CREDITS = creditsFor(TILE_REDRAW_COST_USD);
+
 // A paid build runs TRELLIS on the preview sheet and does not draw the sheet again. 17 real
 // builds measured $0.07 to $0.13 (average $0.093) in the 2026-11-17 bake-off; Replicate lists
 // about $0.039 for a typical run. The figure is the measured average, not the list price.

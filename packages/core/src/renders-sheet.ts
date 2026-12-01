@@ -20,6 +20,7 @@ import {
   type Actor,
   assertAuthorizedCredits,
   assertGenerationConcurrency,
+  assertNoTilesDrawing,
   canAccess,
   enforce,
   extension,
@@ -250,6 +251,7 @@ export async function redrawSheet(id: string, actor: Actor, note: string): Promi
     const current = await tx.render.findUnique({ where: { id } });
     if (current?.status !== 'preview_ready') return null;
     await assertGenerationConcurrency(actor, tx);
+    await assertNoTilesDrawing(tx, id);
     const { count } = await tx.render.updateMany({
       where: {
         id,

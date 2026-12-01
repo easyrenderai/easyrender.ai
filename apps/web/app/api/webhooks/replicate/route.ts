@@ -1,5 +1,6 @@
 import {
   advance,
+  advanceSheetTiles,
   advanceUpscale,
   advanceViewSet,
   reportError,
@@ -10,7 +11,7 @@ import { NextResponse } from 'next/server';
 export const maxDuration = 60;
 
 // The payload is not trusted: advance() re-reads the prediction from Replicate itself. A
-// `render` id moves a 3D render on; a `views` id moves a product views set on; an `upscale` id moves an enlargement on.
+// `render` id moves a 3D render on; a `views` id moves a product views set on; a `tiles` id moves the redrawn tiles of a sheet on; an `upscale` id moves an enlargement on.
 export async function POST(request: Request) {
   const params = new URL(request.url).searchParams;
   const viewSetId = params.get('views');
@@ -29,6 +30,16 @@ export async function POST(request: Request) {
       await advanceUpscale(upscaleId);
     } catch (error) {
       reportError(error, { upscaleId, stage: 'replicate-webhook' });
+      return NextResponse.json({ ok: false }, { status: 500 });
+    }
+    return NextResponse.json({ ok: true });
+  }
+  const tilesRenderId = params.get('tiles');
+  if (tilesRenderId) {
+    try {
+      await advanceSheetTiles(tilesRenderId);
+    } catch (error) {
+      reportError(error, { renderId: tilesRenderId, stage: 'replicate-webhook' });
       return NextResponse.json({ ok: false }, { status: 500 });
     }
     return NextResponse.json({ ok: true });

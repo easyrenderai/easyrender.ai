@@ -261,6 +261,7 @@ model Render {
   completedAt       DateTime?
   previewCompletedAt DateTime?
   edits             RenderEdit[]
+  sheetTiles        SheetTile[]
   feedback          ModelFeedback?
   // The library folder the owner filed this render in. Null is unfiled; deleting a folder unfiles.
   folderId          String?
@@ -311,7 +312,7 @@ model RenderEdit {
   id        String   @id @default(cuid())
   renderId  String
   render    Render   @relation(fields: [renderId], references: [id], onDelete: Cascade)
-  // sheet | sheet_redraw | build | material
+  // sheet | sheet_redraw | sheet_tile | build | material
   kind      String
   // The owner's words for a redraw; null for the rest.
   note      String?
@@ -320,6 +321,32 @@ model RenderEdit {
   createdAt DateTime @default(now())
 
   @@index([renderId, createdAt])
+}
+
+// One tile of the angle sheet drawn again, steered by comments the owner pinned on it. The sheet
+// stays as it is until the new tile has passed the checks and is pasted over the old one.
+enum SheetTileStatus {
+  drawing
+  done
+  failed
+}
+
+model SheetTile {
+  id           String          @id @default(cuid())
+  renderId     String
+  render       Render          @relation(fields: [renderId], references: [id], onDelete: Cascade)
+  // Reading order of the sheet's cells, 0 (front) to 8 (top).
+  tile         Int
+  status       SheetTileStatus @default(drawing)
+  // The owner's comments: [{ note, x, y, width?, height? }] with positions as shares of the tile.
+  comments     Json
+  predictionId String?         @unique
+  // What the redraw cost; returned in full when it fails.
+  credits      Int
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([renderId, status])
 }
 
 // Product views: one photo in, nine packshots out on white, with no 3D build. A set is paid for

@@ -34,3 +34,9 @@ export {
   type RenderSource,
 } from './renders-shared';
 export { redrawSheet, startSheet } from './renders-sheet';
+export {
+  advanceSheetTiles,
+  type RenderWithTiles,
+  redrawSheetTiles,
+  type TileRedrawInput,
+} from './renders-tiles';

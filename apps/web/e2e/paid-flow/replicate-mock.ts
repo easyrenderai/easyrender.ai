@@ -6,18 +6,20 @@ import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { MOCK_ORIGIN, MOCK_PORT, MOCK_TOKEN } from './endpoints';
 import { minimalGlb } from './glb';
-import { angleSheet } from './png';
+import { angleSheet, tilePicture } from './png';
 
 // A prediction reads "processing" for this long, so the app's polling is exercised.
 const DELAY_MS = 600;
+const TILE_DELAY_MS = 2500;
 
-type Kind = 'sheet' | 'build';
+type Kind = 'sheet' | 'tile' | 'build';
 type Prediction = { id: string; kind: Kind; createdAt: number };
 export type MockRequest = { method: string; path: string; kind?: Kind; imageCount?: number };
 
 const predictions = new Map<string, Prediction>();
 const requests: MockRequest[] = [];
 const sheet = angleSheet();
+const tile = tilePicture();
 const glb = minimalGlb();
 
 function readBody(request: import('node:http').IncomingMessage): Promise<string> {
@@ -61,7 +63,7 @@ createServer(async (request, response) => {
   if (url.pathname.startsWith('/files/')) {
     const isSheet = url.pathname.endsWith('.png');
     response.writeHead(200, { 'content-type': isSheet ? 'image/png' : 'model/gltf-binary' });
-    return void response.end(isSheet ? sheet : glb);
+    return void response.end(isSheet ? (url.pathname.endsWith('.tile.png') ? tile : sheet) : glb);
   }
 
   if (request.headers.authorization !== `Bearer ${MOCK_TOKEN}`) {
@@ -71,7 +73,16 @@ createServer(async (request, response) => {
   if (request.method === 'POST' && /^\/v1\/(models\/.+\/)?predictions$/.test(url.pathname)) {
     const body = JSON.parse((await readBody(request)) || '{}') as unknown;
     // Sheet drawings go to /models/<owner>/<model>/predictions; the 3D build to /predictions.
-    const kind: Kind = url.pathname.startsWith('/v1/models/') ? 'sheet' : 'build';
+    // A tile redraw is a sheet-model call whose prompt starts by naming the photo and one view.
+    const prompt = (body as { input?: { prompt?: unknown } } | null)?.input?.prompt;
+    const isTile =
+      typeof prompt === 'string' &&
+      prompt.startsWith('Image 1 is the real product photo. Image 2 is one view');
+    const kind: Kind = url.pathname.startsWith('/v1/models/')
+      ? isTile
+        ? 'tile'
+        : 'sheet'
+      : 'build';
     // Ids stay unique across resets, like Replicate's: the app stores them under a unique index.
     const id = `mock-${kind}-${randomUUID()}`;
     predictions.set(id, { id, kind, createdAt: Date.now() });
@@ -89,7 +100,9 @@ createServer(async (request, response) => {
     const prediction = predictions.get(read[1] as string);
     if (!prediction) return json(404, { detail: 'Not found' });
     requests.push({ method: 'GET', path: url.pathname, kind: prediction.kind });
-    if (Date.now() - prediction.createdAt < DELAY_MS) {
+    // A tile takes longer, so a test can see the tile being redrawn.
+    const delay = prediction.kind === 'tile' ? TILE_DELAY_MS : DELAY_MS;
+    if (Date.now() - prediction.createdAt < delay) {
       return json(200, { id: prediction.id, status: 'processing' });
     }
     return json(200, {
@@ -98,7 +111,9 @@ createServer(async (request, response) => {
       output:
         prediction.kind === 'sheet'
           ? [`${origin}/files/${prediction.id}.png`]
-          : { model_file: `${origin}/files/${prediction.id}.glb` },
+          : prediction.kind === 'tile'
+            ? [`${origin}/files/${prediction.id}.tile.png`]
+            : { model_file: `${origin}/files/${prediction.id}.glb` },
       metrics: { predict_time: 1 },
     });
   }

@@ -34,6 +34,7 @@ import { DATE_FORMAT, RenderDetail } from '@/components/render-detail';
 import { RenderHistory } from '@/components/render-history';
 import { RenderJourneyStatus } from '@/components/render-journey-status';
 import { SavePreviewDialog } from '@/components/save-preview-dialog';
+import { SheetTileEditor } from '@/components/sheet-tile-editor';
 import { SiteLink } from '@/components/site-link';
 import { TrialBuildAction } from '@/components/trial-build-action';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -132,6 +133,8 @@ export function RenderView({
   const home = ROUTES.home.paths[isLocale(locale) ? locale : 'en'];
   const newHref = signedIn ? newRenderHref(true) : `${home}#try`;
   const isCorrecting = render.status === 'drafting' && render.hasSheet;
+  // Tiles of the sheet being drawn again keep the page polling, like a render in flight.
+  const isDrawingTiles = render.sheetTilesDrawing.length > 0;
   const isPaidSheet = render.status === 'drafting' && !render.hasSheet && render.credits > 0;
   const statusLabel = t(
     isCorrecting
@@ -164,16 +167,17 @@ export function RenderView({
 
   // use-effect-audit: ignore polls the render through the abortable poller in lib/render-polling, which has its own tests
   useEffect(() => {
-    if (!RUNNING.has(render.status)) return;
+    if (!RUNNING.has(render.status) && !isDrawingTiles) return;
     return startRenderPolling(
       render.id,
       (updated) => {
         setRender(updated);
-        if (!RUNNING.has(updated.status)) router.refresh();
+        if (!RUNNING.has(updated.status) && updated.sheetTilesDrawing.length === 0)
+          router.refresh();
       },
       setHasConnectionError,
     );
-  }, [render.id, render.status, router]);
+  }, [render.id, render.status, isDrawingTiles, router]);
 
   // A visitor without an account sees their sheet only after signing up: until then the server
   // sends a blurred, downscaled image, and this card asks for the account.
@@ -388,6 +392,12 @@ export function RenderView({
         src={`${base}/preview?w=1536&v=${render.modelVersion}${signedIn ? '&u=1' : ''}`}
         isEager={render.status !== 'ready'}
       />
+      {isDrawingTiles && (
+        <Badge variant="secondary" className="absolute top-2 left-2 gap-1.5 px-2.5 py-1">
+          <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
+          {t('tiles.drawingCount', { count: render.sheetTilesDrawing.length })}
+        </Badge>
+      )}
       {isGated && (
         <div className="absolute inset-0 grid place-items-center rounded-lg bg-black/30">
           <Badge variant="secondary" className="gap-1.5 px-3 py-1.5 text-sm">
@@ -410,6 +420,18 @@ export function RenderView({
   const angles = (
     <div className="space-y-4">
       {sheet}
+      {isFixable && (
+        <SheetTileEditor
+          render={render}
+          balance={balance}
+          src={`${base}/preview?w=1536&v=${render.modelVersion}&u=1`}
+          buyHref={`/credits?next=${next}`}
+          onChange={(updated) => {
+            setRender(updated);
+            router.refresh();
+          }}
+        />
+      )}
       {owner && Boolean(render.refundedCorrectionCredits) && (
         <Alert variant="destructive">
           <AlertDescription>

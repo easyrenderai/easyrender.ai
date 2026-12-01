@@ -25,6 +25,7 @@ a line here. Keep this map short.
   [PBR values](context/materials-pbr-reference.md). Code: `packages/harness/src/materials.ts`.
 - **Material edits (owner swaps shine and tint, part pipeline next):** [material edits](context/material-edits.md).
 - **Render page speed (viewing copy of the GLB, resized sheet, what stays original):** [render viewing copy](context/render-viewing-copy.md).
+- **Redrawing one tile of the preview sheet (pinned comments, cost, tile_busy):** [sheet tile redraw](context/sheet-tile-redraw.md).
 - **Real size (Render.sizeCm, AR at true size, store sync):** [real size](context/real-size.md).
 - **Render models and cost (sheet model, TRELLIS build, bake-off results):** [render models](context/render-models.md); results in `docs/benchmarks/`.
 - **Staged room scenes, lived-in look:** [staging rules](context/staging-lived-in-rooms.md).
