@@ -18,6 +18,7 @@ import {
   type Actor,
   assertAuthorizedCredits,
   assertGenerationConcurrency,
+  assertNoTilesDrawing,
   canAccess,
   harness,
   isUncertainStart,
@@ -61,6 +62,7 @@ export async function startBuild(
     alreadyPaid = current.credits;
     owed = Math.max(0, price - alreadyPaid);
     await assertGenerationConcurrency(actor, tx);
+    await assertNoTilesDrawing(tx, id);
     if (actor.isUsingFreeModel) {
       const isGranted = await grantFirstModelInTransaction(tx, id, actor, owed);
       if (!isGranted)

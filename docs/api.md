@@ -61,7 +61,7 @@ credentials for another host.
 ## Quotes and spending
 
 `GET /api/credits` and MCP `get_credits` return the same account-specific quote: `balance`,
-`currency`, `pricing_variant`, `render_credits`, `render_credits_by_quality`, `sheet_credits`, `product_views_credits`, `view_polish_credits`,
+`currency`, `pricing_variant`, `render_credits`, `render_credits_by_quality`, `sheet_credits`, `tile_redraw_credits`, `product_views_credits`, `view_polish_credits`,
 `upscale_credits`, `build_from_views_credits`, `plans`, `topup`, and `buy`. Read live credit costs
 and account currency; do not hard-code a credit-to-money conversion. `topup.price_cents` is an
 amount in `topup.currency`; plan prices use the quote's currency. USD-specific compatibility
@@ -186,7 +186,16 @@ debit transaction and the build quality (`low`, `medium` or `high`; an unknown v
 `bad_quality`). `POST .../{id}/rebuild` rebuilds a ready medium or high model in standard, free,
 and returns the credit difference once (409 `bad_state` otherwise; repeating it never refunds again). Send the authorized ceiling even though omission remains supported for older clients;
 `POST .../{id}/sheet` starts the paid sheet and `POST .../{id}/sheet/redraw` accepts `{note}` for a
-paid revision. `PATCH .../{id}` accepts `{isPublic}`. `GET .../{id}/model` serves textured GLB
+paid revision. `POST .../{id}/sheet/tiles` redraws single views of the sheet: its body is
+`{tiles: [{tile, comments}]}` with `tile` 0 to 8 in reading order (front, front-right, right,
+back-right, back, back-left, left, front-left, top) and up to five `comments` of
+`{note, x, y, width?, height?}` per tile. `x` and `y` are shares (0 to 1) of the tile from its top-left
+corner, and `width` and `height` turn the spot into a box. Every tile costs `tile_redraw_credits`,
+is refunded if it cannot be drawn, and replaces only its own cell once the new picture passes the
+checks; the render stays `preview_ready`. The response lists the tiles still being drawn in
+`sheetTilesDrawing` and those that failed a moment ago in `sheetTilesFailed`: read the render until
+the first is empty. While a tile is drawing, the 3D build and a whole-sheet redraw answer 409
+`tile_busy`. `PATCH .../{id}` accepts `{isPublic}`. `GET .../{id}/model` serves textured GLB
 (`model/gltf-binary`); optional `?download=1` requests a download. `/preview`, `/source` and `/qr` serve the corresponding assets. The preview endpoint serves the
 angle sheet (or fallback source), watermarked until paid; `/sheet` is a POST action, not a download. Asset links can exist before assets are ready.
 `POST .../{id}/exports` with JSON `{format}` (`obj`, `fbx` or `blend`) converts the owner's model,
@@ -266,25 +275,26 @@ Resources and prompts are not implemented. The public directory ownership claim 
 Tool successes include `structuredContent` and the same JSON in a text content block. Failures set
 `isError:true` and use `{error:{code,message,status,retryable,retry_after_seconds?}}`; do not mistake them for render data.
 
-| Tool                       | Input / behavior                                                                                                                                                                  |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `create_render`            | Exactly one of `image_url`, `image_base64`, `upload_id`; `content_type` for base64; optional `prompt`, `name` (max 120 characters), `idempotency_key`, `is_public`. Free preview. |
-| `get_render`               | `{id}`; render view, `pending_credits`, links.                                                                                                                                    |
-| `list_renders`             | Optional `cursor`, `limit`, `status`; returns `renders` and `next_cursor`.                                                                                                        |
-| `get_credits`              | Current account quote and balance.                                                                                                                                                |
-| `render_3d`                | `{id,max_credits?,quality?}`; paid build, `quality` is `low` (default), `medium` or `high`. Supply the approved ceiling even where optional for older clients.                    |
-| `rebuild_standard`         | `{id}`; free rebuild of a ready medium or high model in standard. The credit difference is returned once.                                                                         |
-| `set_render_visibility`    | `{id,is_public}`; explicit publication control.                                                                                                                                   |
-| `start_render_sheet`       | `{id,max_credits}`; paid sheet.                                                                                                                                                   |
-| `redraw_render_sheet`      | `{id,note,max_credits}`; paid redraw.                                                                                                                                             |
-| `upscale_image`            | `{kind,render_id?}` or `{kind,view_set_id?,view?}`, plus `max_credits`.                                                                                                           |
-| `get_upscale`              | `{id}`; poll upscale.                                                                                                                                                             |
-| `create_product_views`     | Same exclusive image source, optional `prompt`/`name`, plus `max_credits`.                                                                                                        |
-| `get_product_views`        | `{id}`; view-set state and operation costs.                                                                                                                                       |
-| `list_product_views`       | Optional `limit` (1–100, default 24); newest sets in `view_sets`, with ZIP links. Bounded list, no cursor.                                                                        |
-| `list_upscales`            | Exactly one of `render_id`, `view_set_id`; returns `upscales` with image links, bounded to 50 current sources.                                                                    |
-| `polish_product_view`      | `{id,view,note,max_credits}`; paid revision of one view. Each sequential revision is a new charge.                                                                                |
-| `build_from_product_views` | `{id,max_credits}`; create/reuse the render and start the approved paid build.                                                                                                    |
+| Tool                        | Input / behavior                                                                                                                                                                  |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `create_render`             | Exactly one of `image_url`, `image_base64`, `upload_id`; `content_type` for base64; optional `prompt`, `name` (max 120 characters), `idempotency_key`, `is_public`. Free preview. |
+| `get_render`                | `{id}`; render view, `pending_credits`, links.                                                                                                                                    |
+| `list_renders`              | Optional `cursor`, `limit`, `status`; returns `renders` and `next_cursor`.                                                                                                        |
+| `get_credits`               | Current account quote and balance.                                                                                                                                                |
+| `render_3d`                 | `{id,max_credits?,quality?}`; paid build, `quality` is `low` (default), `medium` or `high`. Supply the approved ceiling even where optional for older clients.                    |
+| `rebuild_standard`          | `{id}`; free rebuild of a ready medium or high model in standard. The credit difference is returned once.                                                                         |
+| `set_render_visibility`     | `{id,is_public}`; explicit publication control.                                                                                                                                   |
+| `start_render_sheet`        | `{id,max_credits}`; paid sheet.                                                                                                                                                   |
+| `redraw_render_sheet`       | `{id,note,max_credits}`; paid redraw.                                                                                                                                             |
+| `redraw_render_sheet_tiles` | `{id,tiles:[{tile,comments}],max_credits}`; paid redraw of single sheet views, pinned comments per tile.                                                                          |
+| `upscale_image`             | `{kind,render_id?}` or `{kind,view_set_id?,view?}`, plus `max_credits`.                                                                                                           |
+| `get_upscale`               | `{id}`; poll upscale.                                                                                                                                                             |
+| `create_product_views`      | Same exclusive image source, optional `prompt`/`name`, plus `max_credits`.                                                                                                        |
+| `get_product_views`         | `{id}`; view-set state and operation costs.                                                                                                                                       |
+| `list_product_views`        | Optional `limit` (1–100, default 24); newest sets in `view_sets`, with ZIP links. Bounded list, no cursor.                                                                        |
+| `list_upscales`             | Exactly one of `render_id`, `view_set_id`; returns `upscales` with image links, bounded to 50 current sources.                                                                    |
+| `polish_product_view`       | `{id,view,note,max_credits}`; paid revision of one view. Each sequential revision is a new charge.                                                                                |
+| `build_from_product_views`  | `{id,max_credits}`; create/reuse the render and start the approved paid build.                                                                                                    |
 
 MCP input uses snake_case where shown; core view fields remain camelCase. `max_credits` is a ceiling
 for that operation and does not replace the user's overall task budget or the key's lifetime cap.

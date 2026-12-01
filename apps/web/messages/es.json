@@ -451,7 +451,9 @@
         "build": "Creación 3D iniciada",
         "material": "Materiales cambiados",
         "sheet_redraw_refund": "Créditos devueltos por la corrección",
-        "rebuild_standard": "Rehecho en Estándar, créditos devueltos"
+        "rebuild_standard": "Rehecho en Estándar, créditos devueltos",
+        "sheet_tile": "Vista redibujada",
+        "sheet_tile_refund": "Redibujado de vista reembolsado"
       },
       "credits": "{credits} créditos"
     },
@@ -489,6 +491,49 @@
       "back": "Editar instrucciones",
       "note": "Otros cambios (opcional)",
       "refunded": "No hemos podido regenerar las vistas. Conservas la vista anterior y te hemos devuelto {credits, number} créditos."
+    },
+    "tiles": {
+      "open": "Corregir una vista",
+      "title": "Corregir una vista",
+      "hint": "Haz clic en un punto o arrastra un recuadro y di qué cambiar. Solo se redibujan las vistas que elijas.",
+      "views": {
+        "front": "Frontal",
+        "frontRight": "Frontal derecha",
+        "right": "Derecha",
+        "backRight": "Trasera derecha",
+        "back": "Trasera",
+        "backLeft": "Trasera izquierda",
+        "left": "Izquierda",
+        "frontLeft": "Frontal izquierda",
+        "top": "Superior"
+      },
+      "comments": "Comentarios",
+      "empty": "Aún no hay nada marcado. Haz clic en un punto de una vista.",
+      "placeholder": "¿Qué debería cambiar aquí?",
+      "add": "Añadir comentario",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "remove": "Quitar",
+      "point": "Punto",
+      "area": "Zona",
+      "commentLabel": "Comentario {number}",
+      "redrawTile": "Redibujar la vista {view}",
+      "pinTile": "Añadir un comentario en la vista {view}",
+      "drawAgain": "Redibujar esta vista",
+      "submit": "Redibujar {count, plural, one {# vista} other {# vistas}}, {credits} créditos",
+      "buy": "Comprar créditos para redibujar",
+      "drawing": "Redibujando",
+      "drawingCount": "Redibujando {count, plural, one {# vista} other {# vistas}}",
+      "failedTile": "No se pudo redibujar. Créditos devueltos.",
+      "dismiss": "Cerrar",
+      "tooMany": "Una vista admite hasta {max} comentarios.",
+      "errors": {
+        "start": "No pudimos iniciar el redibujado. Inténtalo de nuevo.",
+        "startRefunded": "No pudimos iniciar el redibujado. Te devolvimos los créditos.",
+        "busy": "Esa vista ya se está redibujando.",
+        "failed": "No se pudo redibujar una vista. Te devolvimos los créditos y se conserva la vista anterior."
+      }
     },
     "nextSteps": {
       "choose": "¿Dónde quieres utilizarlo?",

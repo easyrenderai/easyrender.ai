@@ -20,6 +20,7 @@ import { storeViewModel } from './render-view-model';
 import { fail, TerminalRenderError } from './renders-fail';
 import { DAY_MS, harness, isUncertainStart, renderStage, replicate } from './renders-shared';
 import { SHEET_HEDGE_MS, startSheetHedge, startSheetPrediction } from './renders-sheet';
+import { recoverSheetTiles } from './renders-tiles';
 import { reportError } from './report';
 import { queuePreviewFollowup, queueRenderServiceEmail } from './service-email';
 import { putFile } from './storage';
@@ -296,5 +297,6 @@ export async function recoverRenders(
       reportError(error, { renderId: row.id, stage: 'render_recovery' });
     }
   }
-  return { checked: rows.length, failed };
+  const tiles = await recoverSheetTiles(take);
+  return { checked: rows.length + tiles.checked, failed: failed + tiles.failed };
 }

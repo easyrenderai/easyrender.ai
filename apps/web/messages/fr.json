@@ -451,7 +451,9 @@
         "build": "Création 3D lancée",
         "material": "Matières modifiées",
         "sheet_redraw_refund": "Correction des vues remboursée",
-        "rebuild_standard": "Refait en Standard, crédits remboursés"
+        "rebuild_standard": "Refait en Standard, crédits remboursés",
+        "sheet_tile": "Vue redessinée",
+        "sheet_tile_refund": "Redessin de vue remboursé"
       },
       "credits": "{credits} crédits"
     },
@@ -489,6 +491,49 @@
       "back": "Modifier les instructions",
       "note": "Autres changements (facultatif)",
       "refunded": "Nous n’avons pas pu recréer les vues. Vous conservez l’aperçu précédent et nous avons recrédité {credits, number} crédits."
+    },
+    "tiles": {
+      "open": "Corriger une vue",
+      "title": "Corriger une vue",
+      "hint": "Cliquez sur un point ou tracez un cadre, puis dites quoi changer. Seules les vues choisies sont redessinées.",
+      "views": {
+        "front": "Face",
+        "frontRight": "Face droite",
+        "right": "Droite",
+        "backRight": "Arrière droite",
+        "back": "Arrière",
+        "backLeft": "Arrière gauche",
+        "left": "Gauche",
+        "frontLeft": "Face gauche",
+        "top": "Dessus"
+      },
+      "comments": "Commentaires",
+      "empty": "Rien d’épinglé pour l’instant. Cliquez sur un point d’une vue.",
+      "placeholder": "Que faut-il changer ici ?",
+      "add": "Ajouter le commentaire",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "delete": "Supprimer",
+      "remove": "Retirer",
+      "point": "Point",
+      "area": "Zone",
+      "commentLabel": "Commentaire {number}",
+      "redrawTile": "Redessiner la vue {view}",
+      "pinTile": "Ajouter un commentaire sur la vue {view}",
+      "drawAgain": "Redessiner cette vue",
+      "submit": "Redessiner {count, plural, one {# vue} other {# vues}}, {credits} crédits",
+      "buy": "Acheter des crédits pour redessiner",
+      "drawing": "Redessin en cours",
+      "drawingCount": "Redessin de {count, plural, one {# vue} other {# vues}} en cours",
+      "failedTile": "Redessin impossible. Crédits restitués.",
+      "dismiss": "Fermer",
+      "tooMany": "Une vue accepte jusqu’à {max} commentaires.",
+      "errors": {
+        "start": "Impossible de lancer le redessin. Réessayez.",
+        "startRefunded": "Impossible de lancer le redessin. Vos crédits ont été restitués.",
+        "busy": "Cette vue est déjà en cours de redessin.",
+        "failed": "Une vue n’a pas pu être redessinée. Vos crédits ont été restitués et l’ancienne vue est conservée."
+      }
     },
     "nextSteps": {
       "choose": "Où souhaitez-vous l’utiliser ?",

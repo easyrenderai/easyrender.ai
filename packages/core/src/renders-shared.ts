@@ -125,6 +125,18 @@ export async function assertGenerationConcurrency(actor: Actor, tx: Prisma.Trans
   }
 }
 
+// A tile redraw changes the sheet the 3D build and a whole-sheet redraw read, so they wait for it.
+export async function assertNoTilesDrawing(tx: Prisma.TransactionClient, renderId: string) {
+  const count = await tx.sheetTile.count({ where: { renderId, status: 'drawing' } });
+  if (count) {
+    throw new AppError(
+      'Wait for the tile redraws to finish before changing the sheet or building.',
+      409,
+      'tile_busy',
+    );
+  }
+}
+
 // Fence a generation, while allowing unrelated visibility/metadata edits to coexist.
 // In particular, drafting is reused by paid redraws and is not a unique generation identity.
 export function renderStage(render: Render) {

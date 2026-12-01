@@ -451,7 +451,9 @@
         "build": "Creazione 3D avviata",
         "material": "Materiali modificati",
         "sheet_redraw_refund": "Crediti per la correzione restituiti",
-        "rebuild_standard": "Rifatto in Standard, crediti restituiti"
+        "rebuild_standard": "Rifatto in Standard, crediti restituiti",
+        "sheet_tile": "Vista ridisegnata",
+        "sheet_tile_refund": "Ridisegno della vista rimborsato"
       },
       "credits": "{credits} crediti"
     },
@@ -489,6 +491,49 @@
       "back": "Modifica le istruzioni",
       "note": "Altre modifiche (facoltativo)",
       "refunded": "Non siamo riusciti a rigenerare le viste. L’anteprima precedente è ancora disponibile e abbiamo restituito {credits, number} crediti."
+    },
+    "tiles": {
+      "open": "Correggi una vista",
+      "title": "Correggi una vista",
+      "hint": "Fai clic su un punto o trascina un riquadro, poi indica cosa cambiare. Vengono ridisegnate solo le viste scelte.",
+      "views": {
+        "front": "Frontale",
+        "frontRight": "Frontale destra",
+        "right": "Destra",
+        "backRight": "Posteriore destra",
+        "back": "Posteriore",
+        "backLeft": "Posteriore sinistra",
+        "left": "Sinistra",
+        "frontLeft": "Frontale sinistra",
+        "top": "Dall’alto"
+      },
+      "comments": "Commenti",
+      "empty": "Ancora nulla di segnato. Fai clic su un punto di una vista.",
+      "placeholder": "Cosa dovrebbe cambiare qui?",
+      "add": "Aggiungi commento",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "delete": "Elimina",
+      "remove": "Rimuovi",
+      "point": "Punto",
+      "area": "Area",
+      "commentLabel": "Commento {number}",
+      "redrawTile": "Ridisegna la vista {view}",
+      "pinTile": "Aggiungi un commento sulla vista {view}",
+      "drawAgain": "Ridisegna questa vista",
+      "submit": "Ridisegna {count, plural, one {# vista} other {# viste}}, {credits} crediti",
+      "buy": "Acquista crediti per ridisegnare",
+      "drawing": "Ridisegno in corso",
+      "drawingCount": "Ridisegno di {count, plural, one {# vista} other {# viste}} in corso",
+      "failedTile": "Impossibile ridisegnare. Crediti restituiti.",
+      "dismiss": "Chiudi",
+      "tooMany": "Una vista accetta fino a {max} commenti.",
+      "errors": {
+        "start": "Non siamo riusciti ad avviare il ridisegno. Riprova.",
+        "startRefunded": "Non siamo riusciti ad avviare il ridisegno. I tuoi crediti sono stati restituiti.",
+        "busy": "Questa vista è già in corso di ridisegno.",
+        "failed": "Non è stato possibile ridisegnare una vista. I tuoi crediti sono stati restituiti e la vista precedente è rimasta."
+      }
     },
     "nextSteps": {
       "choose": "Dove vuoi utilizzarlo?",

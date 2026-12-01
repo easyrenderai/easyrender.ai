@@ -451,7 +451,9 @@
         "build": "Criação 3D iniciada",
         "material": "Materiais alterados",
         "sheet_redraw_refund": "Créditos da correção devolvidos",
-        "rebuild_standard": "Refeito em Padrão, créditos devolvidos"
+        "rebuild_standard": "Refeito em Padrão, créditos devolvidos",
+        "sheet_tile": "Vista redesenhada",
+        "sheet_tile_refund": "Redesenho da vista reembolsado"
       },
       "credits": "{credits} créditos"
     },
@@ -489,6 +491,49 @@
       "back": "Editar instruções",
       "note": "Outras alterações (opcional)",
       "refunded": "Não conseguimos gerar novas vistas. Manténs a pré-visualização anterior e devolvemos {credits, number} créditos."
+    },
+    "tiles": {
+      "open": "Corrigir uma vista",
+      "title": "Corrigir uma vista",
+      "hint": "Clique num ponto ou arraste uma caixa e diga o que mudar. Só as vistas escolhidas são redesenhadas.",
+      "views": {
+        "front": "Frontal",
+        "frontRight": "Frontal direita",
+        "right": "Direita",
+        "backRight": "Traseira direita",
+        "back": "Traseira",
+        "backLeft": "Traseira esquerda",
+        "left": "Esquerda",
+        "frontLeft": "Frontal esquerda",
+        "top": "Superior"
+      },
+      "comments": "Comentários",
+      "empty": "Ainda nada marcado. Clique num ponto de uma vista.",
+      "placeholder": "O que deve mudar aqui?",
+      "add": "Adicionar comentário",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "remove": "Remover",
+      "point": "Ponto",
+      "area": "Área",
+      "commentLabel": "Comentário {number}",
+      "redrawTile": "Redesenhar a vista {view}",
+      "pinTile": "Adicionar um comentário na vista {view}",
+      "drawAgain": "Redesenhar esta vista",
+      "submit": "Redesenhar {count, plural, one {# vista} other {# vistas}}, {credits} créditos",
+      "buy": "Comprar créditos para redesenhar",
+      "drawing": "A redesenhar",
+      "drawingCount": "A redesenhar {count, plural, one {# vista} other {# vistas}}",
+      "failedTile": "Não foi possível redesenhar. Créditos devolvidos.",
+      "dismiss": "Fechar",
+      "tooMany": "Uma vista aceita até {max} comentários.",
+      "errors": {
+        "start": "Não foi possível iniciar o redesenho. Tente novamente.",
+        "startRefunded": "Não foi possível iniciar o redesenho. Os seus créditos foram devolvidos.",
+        "busy": "Essa vista já está a ser redesenhada.",
+        "failed": "Não foi possível redesenhar uma vista. Os seus créditos foram devolvidos e a vista anterior foi mantida."
+      }
     },
     "nextSteps": {
       "choose": "Onde pretende utilizá-lo?",
