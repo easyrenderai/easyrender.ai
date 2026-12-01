@@ -1,11 +1,11 @@
-// Vendor image-to-3D bake-off: builds photos with Tripo H3.1 and Meshy 6 (both through fal, one
+// Vendor image-to-3D bake-off: builds photos with Tripo H3.1, Meshy 6, Hunyuan 3.1 and Rodin Gen-2 (all through fal, one
 // card-billed key) so they can be compared with the TRELLIS builds in docs/benchmarks. Each model
 // gets the photo alone, like the TRELLIS.2 Medium and High rows. Shape and texture are judged by a
 // person looking at the GLBs; the script reports what code can see: size, triangles and which PBR
 // maps the file carries.
 //
 // Usage: FAL_KEY=... bun packages/harness/scripts/vendor3d-bakeoff.ts --spend
-//          [--candidates=tripo-std,tripo-hd,meshy6] [--photos=armchair,david]
+//          [--candidates=tripo-std,tripo-hd,meshy6,hunyuan-pro,hunyuan-rapid,rodin2] [--photos=armchair,david]
 //          [--photo-dir=packages/harness/scripts/fixtures/sculptures] [--out=vendor3d-out]
 //
 // It spends money on fal, so it refuses to run without --spend. Prices are fal's list prices for
@@ -19,6 +19,10 @@ type Candidate = {
   model: string;
   listedUsd: number;
   input: Record<string, unknown>;
+  // The input field that takes the photo (image_url unless the model says otherwise), and whether
+  // it takes a list of URLs.
+  imageField?: string;
+  isImageList?: boolean;
 };
 
 const CANDIDATES: Candidate[] = [
@@ -56,6 +60,31 @@ const CANDIDATES: Candidate[] = [
       target_polycount: 200_000,
       topology: 'triangle',
     },
+  },
+  {
+    // Textured with PBR maps ($0.375 + $0.15), the default 500,000 faces (a custom count costs more).
+    id: 'hunyuan-pro',
+    model: 'fal-ai/hunyuan-3d/v3.1/pro/image-to-3d',
+    listedUsd: 0.525,
+    imageField: 'input_image_url',
+    input: { generate_type: 'Normal', enable_pbr: true },
+  },
+  {
+    // The cheap Hunyuan 3.1, textured without PBR maps.
+    id: 'hunyuan-rapid',
+    model: 'fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d',
+    listedUsd: 0.225,
+    imageField: 'input_image_url',
+    input: { enable_pbr: false },
+  },
+  {
+    // Rodin Gen-2, 500,000 triangles, PBR.
+    id: 'rodin2',
+    model: 'fal-ai/hyper3d/rodin/v2',
+    listedUsd: 0.4,
+    imageField: 'input_image_urls',
+    isImageList: true,
+    input: { quality_mesh_option: '500K Triangle', material: 'PBR', geometry_file_format: 'glb' },
   },
 ];
 
@@ -108,7 +137,10 @@ async function runFal(candidate: Candidate, jpeg: Uint8Array) {
   const queued = await fetch(`https://queue.fal.run/${candidate.model}`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ ...candidate.input, image_url: dataUri }),
+    body: JSON.stringify({
+      ...candidate.input,
+      [candidate.imageField ?? 'image_url']: candidate.isImageList ? [dataUri] : dataUri,
+    }),
   });
   if (!queued.ok) throw new Error(`fal ${queued.status} ${(await queued.text()).slice(0, 200)}`);
   const job = (await queued.json()) as {

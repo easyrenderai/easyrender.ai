@@ -1,7 +1,7 @@
 name: Vendor 3D bake-off
 run-name: "Vendor 3D bake-off · ${{ inputs.candidates }}"
 
-# Manual only. Builds photos with Tripo H3.1 and Meshy 6 through fal and checks the GLBs, to compare
+# Manual only. Builds photos with Tripo H3.1, Meshy 6, Hunyuan 3.1 and Rodin Gen-2 through fal and checks the GLBs, to compare
 # them with the TRELLIS builds in docs/benchmarks. It spends real money (about $0.30 to $0.80 a
 # build), so it needs the word "spend" typed in. Needs the repository secret FAL_KEY.
 on:
@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       candidates:
-        description: "Comma-separated ids: tripo-std ($0.30), tripo-hd ($0.60), meshy6 ($0.80)"
+        description: "Comma-separated ids: tripo-std ($0.30), tripo-hd ($0.60), meshy6 ($0.80), hunyuan-pro ($0.525), hunyuan-rapid ($0.225), rodin2 ($0.40)"
         required: true
         default: "tripo-std,tripo-hd,meshy6"
         type: string
