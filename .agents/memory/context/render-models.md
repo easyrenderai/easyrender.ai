@@ -15,7 +15,8 @@ Decisions, not values. The models and prices are in `packages/harness/src/models
 - The paid build runs TRELLIS on the preview sheet. There is no 2K redraw.
 - The private harness repo cannot change the sheet model or resolution (`parseHarness` ignores
   `sheet`). A `sheet` key in `harness.json` does nothing.
-- The watermark is added when the preview is served. The stored sheet (`sheetKey`) is the clean
+- The watermark (the brand mark once in each of the nine views) is added when the preview is
+  served. The stored sheet (`sheetKey`) is the clean
   master that the build reads.
 - Bake-off results, scripts and how to re-run: `docs/benchmarks/README.md`.
 
