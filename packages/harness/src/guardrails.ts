@@ -229,27 +229,31 @@ export async function checkSheet(
     return reject('sheet_small', 'The angle sheet came back too small.');
 
   const cells = await cutCells(sheet);
-  let empty = 0;
-  const signatures: Uint8Array[] = [];
-  for (const cell of cells) {
-    const { data, info } = await sharp(cell)
-      .resize(64, 64, { fit: 'fill' })
-      .removeAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    // Background is the white of the cell border; anything clearly off-white is object.
-    let object = 0;
-    for (let i = 0; i < data.length; i += info.channels) {
-      const min = Math.min(data[i] as number, data[i + 1] as number, data[i + 2] as number);
-      if (min < 235) object++;
-    }
-    if (object / (info.width * info.height) < 0.005) empty++;
-    signatures.push(
-      new Uint8Array(
-        await sharp(cell).greyscale().resize(64, 64, { fit: 'fill' }).raw().toBuffer(),
-      ),
-    );
-  }
+  // The nine cells are measured together: sharp decodes on its own threads, and the order of the
+  // results is the order of the views.
+  const measured = await Promise.all(
+    cells.map(async (cell) => {
+      const { data, info } = await sharp(cell)
+        .resize(64, 64, { fit: 'fill' })
+        .removeAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      // Background is the white of the cell border; anything clearly off-white is object.
+      let object = 0;
+      for (let i = 0; i < data.length; i += info.channels) {
+        const min = Math.min(data[i] as number, data[i + 1] as number, data[i + 2] as number);
+        if (min < 235) object++;
+      }
+      return {
+        isEmpty: object / (info.width * info.height) < 0.005,
+        signature: new Uint8Array(
+          await sharp(cell).greyscale().resize(64, 64, { fit: 'fill' }).raw().toBuffer(),
+        ),
+      };
+    }),
+  );
+  const empty = measured.filter((cell) => cell.isEmpty).length;
+  const signatures = measured.map((cell) => cell.signature);
   if (empty > limits.maxEmptyCells) {
     return reject('sheet_empty', `The angle sheet is missing the object in ${empty} of 9 views.`);
   }

@@ -113,7 +113,6 @@ export async function startSheetPrediction(
 ): Promise<Render> {
   const { source } = options;
   const client = replicate();
-  const bytes = source?.bytes ?? (await getFile(render.sourceKey));
   const contentType =
     source?.contentType ??
     (render.sourceKey.endsWith('.png')
@@ -121,8 +120,15 @@ export async function startSheetPrediction(
       : render.sourceKey.endsWith('.webp')
         ? 'image/webp'
         : 'image/jpeg');
-  const sourceUrl = await client.upload(bytes, `source.${extension(contentType)}`, contentType);
-  const recipe = await harness();
+  // The recipe is read from GitHub when this server has not loaded it in the last minutes, so it
+  // is fetched while the photo is read and encoded instead of after.
+  const [sourceUrl, recipe] = await Promise.all([
+    (async () => {
+      const bytes = source?.bytes ?? (await getFile(render.sourceKey));
+      return client.upload(bytes, `source.${extension(contentType)}`, contentType);
+    })(),
+    harness(),
+  ]);
   const notes = sheetNotes(render);
   const request = sheetRequest(
     sourceUrl,

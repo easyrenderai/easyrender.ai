@@ -173,9 +173,13 @@ export async function advance(id: string): Promise<Render | null> {
       if (!quality.ok)
         throw new TerminalRenderError(`model rejected (${quality.code}): ${quality.message}`);
       const finished = await finishMaterialFidelity(glb, render);
-      const glbKey = await putFile('models/model.glb', finished.bytes, 'model/gltf-binary');
-      // The copy viewers load. A failure here leaves it null and the first view makes it.
-      const viewGlbKey = await storeViewModel(finished.bytes, glbKey);
+      // The upload of the original and the making of the copy viewers load are independent, so they
+      // run together. A failure making the copy leaves it null and the first view makes it.
+      const storing = putFile('models/model.glb', finished.bytes, 'model/gltf-binary');
+      const [glbKey, viewGlbKey] = await Promise.all([
+        storing,
+        storeViewModel(finished.bytes, storing),
+      ]);
       const completedAt = render.completedAt ?? new Date();
       const { count } = await db().$transaction(async (tx) => {
         const result = await tx.render.updateMany({
