@@ -267,6 +267,38 @@ export const openapi = {
         requestBody: jsonBody(object({ note: { type: 'string', minLength: 1, maxLength: 500 } })),
       },
     },
+    '/api/renders/{id}/sheet/tiles': {
+      post: {
+        ...operation(
+          'redrawRenderSheetTiles',
+          'Pay to redraw single tiles of the angle sheet, steered by comments pinned on them',
+          ['spend'],
+          ref('Render'),
+        ),
+        parameters: [id],
+        requestBody: jsonBody(
+          object({
+            tiles: array(
+              object({
+                tile: { type: 'integer', minimum: 0, maximum: 8 },
+                comments: array(
+                  object(
+                    {
+                      note: { type: 'string', minLength: 1, maxLength: 500 },
+                      x: { type: 'number', minimum: 0, maximum: 1 },
+                      y: { type: 'number', minimum: 0, maximum: 1 },
+                      width: { type: 'number', exclusiveMinimum: 0, maximum: 1 },
+                      height: { type: 'number', exclusiveMinimum: 0, maximum: 1 },
+                    },
+                    ['note', 'x', 'y'],
+                  ),
+                ),
+              }),
+            ),
+          }),
+        ),
+      },
+    },
     '/api/renders/{id}/model': {
       get: {
         ...asset(
@@ -537,6 +569,9 @@ export const openapi = {
         hasPreview: boolean,
         hasSheet: boolean,
         sheetNote: nullableString,
+        sheetTilesDrawing: array(integer),
+        sheetTilesFailed: array(integer),
+        tileRedrawCredits: integer,
         hasModel: boolean,
         modelVersion: integer,
         credits: integer,
@@ -563,6 +598,7 @@ export const openapi = {
         render_credits: integer,
         render_credits_by_quality: object({ low: integer, medium: integer, high: integer }),
         sheet_credits: integer,
+        tile_redraw_credits: integer,
         product_views_credits: integer,
         view_polish_credits: integer,
         upscale_credits: integer,

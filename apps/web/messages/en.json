@@ -451,7 +451,9 @@
         "build": "3D build started",
         "material": "Materials changed",
         "sheet_redraw_refund": "View correction refunded",
-        "rebuild_standard": "Rebuilt in Standard, credits returned"
+        "rebuild_standard": "Rebuilt in Standard, credits returned",
+        "sheet_tile": "View redrawn",
+        "sheet_tile_refund": "View redraw refunded"
       },
       "credits": "{credits} credits"
     },
@@ -489,6 +491,49 @@
       "back": "Edit instructions",
       "note": "Other changes (optional)",
       "refunded": "We couldn’t regenerate the views. Your previous preview is still there and we returned {credits, number} credits."
+    },
+    "tiles": {
+      "open": "Fix one view",
+      "title": "Fix a view",
+      "hint": "Click a spot or drag a box, then say what to change. Only the views you pick are redrawn.",
+      "views": {
+        "front": "Front",
+        "frontRight": "Front right",
+        "right": "Right",
+        "backRight": "Back right",
+        "back": "Back",
+        "backLeft": "Back left",
+        "left": "Left",
+        "frontLeft": "Front left",
+        "top": "Top"
+      },
+      "comments": "Comments",
+      "empty": "Nothing pinned yet. Click a spot on a view.",
+      "placeholder": "What should change here?",
+      "add": "Add comment",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "remove": "Remove",
+      "point": "Point",
+      "area": "Area",
+      "commentLabel": "Comment {number}",
+      "redrawTile": "Draw {view} again",
+      "pinTile": "Add a comment on {view}",
+      "drawAgain": "Draw this view again",
+      "submit": "Redraw {count, plural, one {# view} other {# views}}, {credits} credits",
+      "buy": "Buy credits to redraw",
+      "drawing": "Redrawing",
+      "drawingCount": "Redrawing {count, plural, one {# view} other {# views}}",
+      "failedTile": "Couldn’t redraw. Credits returned.",
+      "dismiss": "Dismiss",
+      "tooMany": "A view takes up to {max} comments.",
+      "errors": {
+        "start": "We couldn’t start the redraw. Try again.",
+        "startRefunded": "We couldn’t start the redraw. Your credits were returned.",
+        "busy": "That view is already being redrawn.",
+        "failed": "A view could not be redrawn. Your credits were returned and the old view is still there."
+      }
     },
     "nextSteps": {
       "choose": "How would you like to use it?",

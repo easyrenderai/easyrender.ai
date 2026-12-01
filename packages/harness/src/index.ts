@@ -10,4 +10,5 @@ export * from './remote';
 export * from './replicate';
 export * from './sheet';
 export * from './skills';
+export * from './tile';
 export * from './watermark';
