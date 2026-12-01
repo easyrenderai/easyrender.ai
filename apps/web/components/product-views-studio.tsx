@@ -78,7 +78,7 @@ export function ProductViewsStudio({
           <Input
             ref={input}
             type="file"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,image/avif"
             className="hidden"
             aria-label={t('choose')}
             onChange={(event) => setFile(event.target.files?.[0] ?? null)}

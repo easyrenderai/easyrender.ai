@@ -19,6 +19,7 @@ export {
 } from './renders-read';
 export {
   type Actor,
+  acceptPhoto,
   assertAuthorizedCredits,
   assertGenerationConcurrency,
   canAccess,

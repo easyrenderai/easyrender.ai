@@ -12,7 +12,7 @@ import { attribution, attributionHeaders, observeRender } from '@/lib/analytics/
 import { prepare } from '@/lib/prepare-image';
 import { cn } from '@/lib/utils';
 
-const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 
 // The app's home: one button. Choosing, dropping or pasting a photo starts the free preview at
 // once. Dragging a file anywhere over the page lights the box up.

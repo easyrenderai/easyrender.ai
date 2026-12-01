@@ -20,7 +20,7 @@ const renderStatus = {
   type: 'string',
   enum: ['drafting', 'preview_ready', 'rendering', 'ready', 'failed'],
 };
-const imageType = { type: 'string', enum: ['image/jpeg', 'image/png', 'image/webp'] };
+const imageType = { type: 'string', enum: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'] };
 const urlSource = { type: 'string', format: 'uri', pattern: '^https://', minLength: 1 };
 const sourceFields = {
   image: binary,

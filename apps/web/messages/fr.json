@@ -597,7 +597,7 @@
       "prepare": "Préparation de ton aperçu 3D"
     },
     "errors": {
-      "type": "Ajoute une photo JPEG, PNG ou WebP.",
+      "type": "Ajoute une photo JPEG, PNG, WebP ou AVIF.",
       "noPhoto": "Ajoute d'abord une photo de l'objet ou du bâtiment.",
       "upload": "Nous n’avons pas pu importer la photo. Réessayez.",
       "unreadable": "Impossible de lire cette photo",
@@ -752,7 +752,7 @@
     "title": "Photos produit",
     "subtitle": "Créez neuf images produit sur fond blanc à partir d’une photo.",
     "choose": "Choisir une photo du produit",
-    "chooseHint": "JPEG, PNG ou WebP. Le produit doit être visible en entier.",
+    "chooseHint": "JPEG, PNG, WebP ou AVIF. Le produit doit être visible en entier.",
     "noteLabel": "Décrire le produit (facultatif)",
     "notePlaceholder": "Structure en métal noir mat, assise en chêne",
     "create": "Créer les photos produit · {credits} crédits",
@@ -887,11 +887,11 @@
   "AppHome": {
     "upload": "Importer une photo",
     "heading": "Créez un modèle 3D à partir d’une photo",
-    "hint": "JPG, PNG ou WebP, 4 Mo maximum. Vous pouvez aussi la coller.",
+    "hint": "JPG, PNG, WebP ou AVIF, 4 Mo maximum. Vous pouvez aussi la coller.",
     "dropOverlay": "Déposez la photo pour l’ajouter",
     "uploading": "Envoi en cours…",
     "errors": {
-      "type": "Utilisez une photo JPG, PNG ou WebP.",
+      "type": "Utilisez une photo JPG, PNG, WebP ou AVIF.",
       "upload": "L’envoi a échoué. Réessayez.",
       "unreadable": "Impossible de lire cette photo."
     },
@@ -3096,7 +3096,7 @@
   },
   "ActivationErrors": {
     "unreadable": "Nous n’avons pas pu lire cette photo. Choisissez un autre fichier.",
-    "photoType": "Choisissez une photo au format JPEG, PNG ou WebP.",
+    "photoType": "Choisissez une photo au format JPEG, PNG, WebP ou AVIF.",
     "large": "Choisissez une photo plus petite et réessayez.",
     "small": "Utilisez la photo originale en meilleure résolution.",
     "aspect": "Choisissez une photo où le produit est visible en entier.",
@@ -3409,7 +3409,7 @@
       },
       "upload_failed": {
         "title": "La photo n’a pas été envoyée",
-        "body": "Utilisez un JPEG, PNG ou WebP de moins de 4 Mo et réessayez."
+        "body": "Utilisez un JPEG, PNG, WebP ou AVIF de moins de 4 Mo et réessayez."
       },
       "chat_full": {
         "title": "Cette discussion est pleine",

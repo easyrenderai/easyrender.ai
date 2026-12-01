@@ -44,6 +44,7 @@ import { grantCreditsInTransaction, spendCreditsInTransaction } from './credits'
 import { AppError, notFound } from './errors';
 import {
   type Actor,
+  acceptPhoto,
   assertAuthorizedCredits,
   assertGenerationConcurrency,
   extension,
@@ -204,22 +205,23 @@ export async function createViewSet(input: {
   const { actor } = input;
   if (!actor.userId) throw new AppError('Sign in to make product views', 401, 'sign_in');
   if (!IMAGE_TYPES.has(input.contentType)) {
-    throw new AppError('Upload a JPEG, PNG or WebP photo', 415, 'bad_type');
+    throw new AppError('Upload a JPEG, PNG, WebP or AVIF photo', 415, 'bad_type');
   }
   if (input.bytes.byteLength > MAX_UPLOAD_BYTES) {
     throw new AppError('Photo is larger than 4 MB', 413, 'too_large');
   }
   // A bad photo or note is refused before it costs credits or a generation.
-  const photo = await checkPhoto(input.bytes);
+  const accepted = await acceptPhoto(input);
+  const photo = await checkPhoto(accepted.bytes);
   if (!photo.ok) throw new AppError(photo.message, 422, photo.code);
   const note = checkNote(input.prompt);
   if (!note.ok) throw new AppError(note.message, 400, note.code);
 
   const id = randomUUID();
   const sourceKey = await putFile(
-    `sources/source.${extension(input.contentType)}`,
-    input.bytes,
-    input.contentType,
+    `sources/source.${extension(accepted.contentType)}`,
+    accepted.bytes,
+    accepted.contentType,
   );
   const set = await db().$transaction(async (tx) => {
     await lockRenderActor(tx, actor);
