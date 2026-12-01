@@ -140,6 +140,8 @@ export async function startSheetPrediction(
   );
   const webhook = config.webhookUrl(`/api/webhooks/replicate?render=${render.id}`);
   let prediction: Prediction;
+  // Already on the faster model: there is nothing to hedge with.
+  let isFallback = false;
   try {
     prediction = await client.start(request.path, request.body, webhook);
   } catch (error) {
@@ -160,8 +162,71 @@ export async function startSheetPrediction(
       selectMaterialsFrom(recipe.materials, render.name, notes),
     );
     prediction = await client.start(fallback.path, fallback.body, webhook);
+    isFallback = true;
   }
-  return persistStartedPrediction(render, { sheetPredictionId: prediction.id });
+  // A new sheet starts a new hedge decision: a redraw is hedged on its own.
+  return persistStartedPrediction(render, {
+    sheetPredictionId: prediction.id,
+    quality: withQuality(render, {
+      sheetHedge: isFallback ? true : undefined,
+      sheetHedgeId: undefined,
+    }),
+  });
+}
+
+// A free sheet slower than this is also drawn by the faster model, and whichever comes back first
+// and passes the checks is used. Measured: Nano Banana 2.1 took 31 to 54 s, Lite about 6 s.
+export const SHEET_HEDGE_MS = 25_000;
+
+// Starts the second, faster draw of a slow sheet. The claim is one conditional update on the
+// stored measurements, so polls, webhooks and the recovery pass that all see the same slow sheet
+// start exactly one. It writes with SQL so `updatedAt`, the render's timeout deadline, stays put.
+// Failing to start it never fails the render: the first draw is still running.
+export async function startSheetHedge(render: Render): Promise<void> {
+  if (!render.sheetPredictionId) return;
+  const claimed = await db().$executeRaw`UPDATE "Render"
+    SET "quality" = COALESCE("quality", '{}'::jsonb) || '{"sheetHedge": true}'::jsonb
+    WHERE "id" = ${render.id} AND "status" = 'drafting'
+      AND "sheetPredictionId" = ${render.sheetPredictionId}
+      AND COALESCE("quality"->>'sheetHedge', 'false') <> 'true'`;
+  if (!claimed) return;
+  try {
+    const client = replicate();
+    const bytes = await getFile(render.sourceKey);
+    const contentType = render.sourceKey.endsWith('.png')
+      ? 'image/png'
+      : render.sourceKey.endsWith('.webp')
+        ? 'image/webp'
+        : 'image/jpeg';
+    const [sourceUrl, recipe] = await Promise.all([
+      client.upload(bytes, `source.${extension(contentType)}`, contentType),
+      harness(),
+    ]);
+    const notes = sheetNotes(render);
+    const request = sheetRequest(
+      sourceUrl,
+      notes,
+      selectSkillFrom(recipe.skills, render.name, notes),
+      FALLBACK_SHEET_SETTINGS,
+      recipe.sheetPrompt,
+      selectMaterialsFrom(recipe.materials, render.name, notes),
+    );
+    const prediction = await client.start(
+      request.path,
+      request.body,
+      config.webhookUrl(`/api/webhooks/replicate?render=${render.id}`),
+    );
+    await db().$executeRaw`UPDATE "Render"
+      SET "quality" = COALESCE("quality", '{}'::jsonb) || jsonb_build_object('sheetHedgeId', ${prediction.id}::text)
+      WHERE "id" = ${render.id} AND "status" = 'drafting'
+        AND "sheetPredictionId" = ${render.sheetPredictionId}`;
+  } catch (error) {
+    reportError(error, {
+      renderId: render.id,
+      stage: 'sheet_hedge_start',
+      ...failureContext(error),
+    });
+  }
 }
 
 // Redraws the angle sheet of a preview, steered by what the owner says is wrong with it. It costs
