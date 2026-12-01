@@ -9,6 +9,7 @@ import type { RenderQuality } from './render-quality';
 import { fail } from './renders-fail';
 import {
   type Actor,
+  acceptPhoto,
   assertGenerationConcurrency,
   DAY_MS,
   enforce,
@@ -79,7 +80,7 @@ export async function createDraft(input: {
   idempotencyKey?: string;
 }): Promise<Render> {
   if (!IMAGE_TYPES.has(input.contentType)) {
-    throw new AppError('Upload a JPEG, PNG or WebP photo', 415, 'bad_type');
+    throw new AppError('Upload a JPEG, PNG, WebP or AVIF photo', 415, 'bad_type');
   }
   if (input.bytes.byteLength > MAX_UPLOAD_BYTES) {
     throw new AppError('Photo is larger than 4 MB', 413, 'too_large');
@@ -135,7 +136,8 @@ export async function createDraft(input: {
   const replay = await findReplay(db());
   if (replay) return replay;
   // A bad photo or note is refused before a quota reservation or generation.
-  const photo = enforce(await checkPhoto(input.bytes));
+  const accepted = await acceptPhoto(input);
+  const photo = enforce(await checkPhoto(accepted.bytes));
   const quality: RenderQuality = { photo: { ...photo.measures, warnings: photo.warnings } };
   const reservation = await db().$transaction(async (tx) => {
     await lockRenderActor(tx, input.actor);
@@ -169,9 +171,9 @@ export async function createDraft(input: {
   });
   let render = reservation.render;
   if (!reservation.isNew) return render;
-  const ext = extension(input.contentType);
+  const ext = extension(accepted.contentType);
   try {
-    const sourceKey = await putFile(`sources/source.${ext}`, input.bytes, input.contentType);
+    const sourceKey = await putFile(`sources/source.${ext}`, accepted.bytes, accepted.contentType);
     const { count: sourceSaved } = await db().render.updateMany({
       where: { ...renderStage(render), sourceKey: 'pending:' },
       data: { sourceKey, status: config.sheetEnabled() ? 'drafting' : 'preview_ready' },
@@ -184,7 +186,7 @@ export async function createDraft(input: {
       is_logged_in: Boolean(render.userId),
     });
     return await startSheetPrediction(render, {
-      source: { bytes: input.bytes, contentType: input.contentType },
+      source: accepted,
       fallbackStage: 'preview_start_fallback',
     });
   } catch (error) {

@@ -4,6 +4,7 @@ export * from './materials';
 export * from './models';
 export * from './note';
 export * from './packshot';
+export * from './photo-format';
 export * from './pricing';
 export * from './remote';
 export * from './replicate';

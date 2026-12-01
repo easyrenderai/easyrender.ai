@@ -597,7 +597,7 @@
       "prepare": "A preparar a tua pré-visualização 3D"
     },
     "errors": {
-      "type": "Anexa uma fotografia em JPEG, PNG ou WebP.",
+      "type": "Anexa uma fotografia em JPEG, PNG, WebP ou AVIF.",
       "noPhoto": "Anexa primeiro uma fotografia do objeto ou do edifício.",
       "upload": "Não conseguimos carregar a fotografia. Tenta novamente.",
       "unreadable": "Não foi possível ler esta fotografia",
@@ -752,7 +752,7 @@
     "title": "Fotografias de produto",
     "subtitle": "Cria nove imagens de produto com fundo branco a partir de uma fotografia.",
     "choose": "Escolher uma fotografia do produto",
-    "chooseHint": "JPEG, PNG ou WebP. O produto deve estar visível por inteiro.",
+    "chooseHint": "JPEG, PNG, WebP ou AVIF. O produto deve estar visível por inteiro.",
     "noteLabel": "Descrever o produto (opcional)",
     "notePlaceholder": "Estrutura de metal preto mate, assento de carvalho",
     "create": "Criar fotografias de produto · {credits} créditos",
@@ -887,11 +887,11 @@
   "AppHome": {
     "upload": "Carregar uma foto",
     "heading": "Cria um modelo 3D a partir de uma fotografia",
-    "hint": "JPG, PNG ou WebP, até 4 MB. Também podes colar uma imagem.",
+    "hint": "JPG, PNG, WebP ou AVIF, até 4 MB. Também podes colar uma imagem.",
     "dropOverlay": "Solte a foto para anexar",
     "uploading": "Enviando…",
     "errors": {
-      "type": "Use uma foto JPG, PNG ou WebP.",
+      "type": "Use uma foto JPG, PNG, WebP ou AVIF.",
       "upload": "O envio falhou. Tente de novo.",
       "unreadable": "Não foi possível ler esta foto."
     },
@@ -3096,7 +3096,7 @@
   },
   "ActivationErrors": {
     "unreadable": "Não conseguimos ler esta fotografia. Escolhe outro ficheiro.",
-    "photoType": "Escolhe uma fotografia em JPEG, PNG ou WebP.",
+    "photoType": "Escolhe uma fotografia em JPEG, PNG, WebP ou AVIF.",
     "large": "Escolhe uma fotografia mais pequena e tenta novamente.",
     "small": "Usa a fotografia original com maior resolução.",
     "aspect": "Escolhe uma fotografia em que se veja o produto inteiro.",
@@ -3409,7 +3409,7 @@
       },
       "upload_failed": {
         "title": "A foto não foi carregada",
-        "body": "Use um JPEG, PNG ou WebP com menos de 4 MB e tente novamente."
+        "body": "Use um JPEG, PNG, WebP ou AVIF com menos de 4 MB e tente novamente."
       },
       "chat_full": {
         "title": "Esta conversa está cheia",

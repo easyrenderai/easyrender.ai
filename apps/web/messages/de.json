@@ -597,7 +597,7 @@
       "prepare": "Deine 3D-Vorschau wird vorbereitet"
     },
     "errors": {
-      "type": "Häng bitte ein Foto als JPEG, PNG oder WebP an.",
+      "type": "Häng bitte ein Foto als JPEG, PNG, WebP oder AVIF an.",
       "noPhoto": "Häng zuerst ein Foto des Objekts oder Gebäudes an.",
       "upload": "Das Foto konnte nicht hochgeladen werden. Versuche es erneut.",
       "unreadable": "Dieses Foto lässt sich nicht lesen",
@@ -752,7 +752,7 @@
     "title": "Produktfotos",
     "subtitle": "Erstelle aus einem Foto neun Produktbilder auf weißem Hintergrund.",
     "choose": "Produktfotos auswählen",
-    "chooseHint": "JPEG, PNG oder WebP. Das ganze Produkt sollte zu sehen sein.",
+    "chooseHint": "JPEG, PNG, WebP oder AVIF. Das ganze Produkt sollte zu sehen sein.",
     "noteLabel": "Produkt beschreiben (optional)",
     "notePlaceholder": "Mattschwarzes Metallgestell, Sitzfläche aus Eiche",
     "create": "Produktfotos erstellen · {credits} Credits",
@@ -887,11 +887,11 @@
   "AppHome": {
     "upload": "Foto hochladen",
     "heading": "Erstelle ein 3D-Modell aus einem Foto",
-    "hint": "JPG, PNG oder WebP, bis 4 MB. Einfügen geht auch.",
+    "hint": "JPG, PNG, WebP oder AVIF, bis 4 MB. Einfügen geht auch.",
     "dropOverlay": "Foto zum Anhängen ablegen",
     "uploading": "Wird hochgeladen…",
     "errors": {
-      "type": "Verwende ein JPG-, PNG- oder WebP-Foto.",
+      "type": "Verwende ein JPG-, PNG-, WebP- oder AVIF-Foto.",
       "upload": "Der Upload ist fehlgeschlagen. Versuche es erneut.",
       "unreadable": "Dieses Foto konnte nicht gelesen werden."
     },
@@ -3096,7 +3096,7 @@
   },
   "ActivationErrors": {
     "unreadable": "Wir konnten dieses Foto nicht lesen. Wähle eine andere Datei.",
-    "photoType": "Wähle ein Foto im JPEG-, PNG- oder WebP-Format.",
+    "photoType": "Wähle ein Foto im JPEG-, PNG-, WebP- oder AVIF-Format.",
     "large": "Wähle ein kleineres Foto und versuche es erneut.",
     "small": "Verwende das Originalfoto in höherer Auflösung.",
     "aspect": "Wähle ein Foto, auf dem das ganze Produkt zu sehen ist.",
@@ -3409,7 +3409,7 @@
       },
       "upload_failed": {
         "title": "Das Foto wurde nicht hochgeladen",
-        "body": "Nutzen Sie ein JPEG, PNG oder WebP unter 4 MB und versuchen Sie es erneut."
+        "body": "Nutzen Sie ein JPEG, PNG, WebP oder AVIF unter 4 MB und versuchen Sie es erneut."
       },
       "chat_full": {
         "title": "Dieser Chat ist voll",

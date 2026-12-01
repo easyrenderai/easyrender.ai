@@ -597,7 +597,7 @@
       "prepare": "Preparing your 3D preview"
     },
     "errors": {
-      "type": "Attach a JPEG, PNG or WebP photo.",
+      "type": "Attach a JPEG, PNG, WebP or AVIF photo.",
       "noPhoto": "Attach a photo of the object or building first.",
       "upload": "We couldn’t upload the photo. Try again.",
       "unreadable": "Could not read this photo",
@@ -752,7 +752,7 @@
     "title": "Product photos",
     "subtitle": "Turn one photo into nine product images on a white background.",
     "choose": "Choose a product photo",
-    "chooseHint": "JPEG, PNG or WebP. Show the whole product.",
+    "chooseHint": "JPEG, PNG, WebP or AVIF. Show the whole product.",
     "noteLabel": "Describe the product (optional)",
     "notePlaceholder": "Matte black metal frame, oak seat",
     "create": "Create product photos · {credits} credits",
@@ -887,11 +887,11 @@
   "AppHome": {
     "upload": "Upload a photo",
     "heading": "Create a 3D model from a photo",
-    "hint": "JPG, PNG or WebP, up to 4 MB. You can also paste.",
+    "hint": "JPG, PNG, WebP or AVIF, up to 4 MB. You can also paste.",
     "dropOverlay": "Drop photo to attach",
     "uploading": "Uploading…",
     "errors": {
-      "type": "Use a JPG, PNG or WebP photo.",
+      "type": "Use a JPG, PNG, WebP or AVIF photo.",
       "upload": "The upload failed. Try again.",
       "unreadable": "Could not read this photo."
     },
@@ -3473,7 +3473,7 @@
   },
   "ActivationErrors": {
     "unreadable": "We couldn’t read this photo. Choose another file.",
-    "photoType": "Choose a JPEG, PNG or WebP photo.",
+    "photoType": "Choose a JPEG, PNG, WebP or AVIF photo.",
     "large": "Choose a smaller photo and try again.",
     "small": "Use the original photo at a higher resolution.",
     "aspect": "Choose a photo that shows the whole product.",
@@ -3786,7 +3786,7 @@
       },
       "upload_failed": {
         "title": "The photo did not upload",
-        "body": "Use a JPEG, PNG or WebP under 4 MB and try again."
+        "body": "Use a JPEG, PNG, WebP or AVIF under 4 MB and try again."
       },
       "chat_full": {
         "title": "This chat is full",

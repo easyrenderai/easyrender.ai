@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-const IMAGE_TYPES = 'image/jpeg,image/png,image/webp';
+const IMAGE_TYPES = 'image/jpeg,image/png,image/webp,image/avif';
 
 export type Attachment = { id: string; name: string };
 

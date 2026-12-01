@@ -597,7 +597,7 @@
       "prepare": "Preparazione dell'anteprima 3D"
     },
     "errors": {
-      "type": "Allega una foto in JPEG, PNG o WebP.",
+      "type": "Allega una foto in JPEG, PNG, WebP o AVIF.",
       "noPhoto": "Prima allega una foto dell'oggetto o dell'edificio.",
       "upload": "Non siamo riusciti a caricare la foto. Riprova.",
       "unreadable": "Impossibile leggere questa foto",
@@ -752,7 +752,7 @@
     "title": "Foto di prodotto",
     "subtitle": "Crea nove immagini di prodotto su sfondo bianco da una sola foto.",
     "choose": "Scegli una foto del prodotto",
-    "chooseHint": "JPEG, PNG o WebP. Il prodotto deve vedersi per intero.",
+    "chooseHint": "JPEG, PNG, WebP o AVIF. Il prodotto deve vedersi per intero.",
     "noteLabel": "Descrivi il prodotto (facoltativo)",
     "notePlaceholder": "Struttura in metallo nero opaco, seduta in rovere",
     "create": "Crea le foto di prodotto · {credits} crediti",
@@ -887,11 +887,11 @@
   "AppHome": {
     "upload": "Carica una foto",
     "heading": "Crea un modello 3D da una foto",
-    "hint": "JPG, PNG o WebP, fino a 4 MB. Puoi anche incollarla.",
+    "hint": "JPG, PNG, WebP o AVIF, fino a 4 MB. Puoi anche incollarla.",
     "dropOverlay": "Rilascia la foto per allegarla",
     "uploading": "Caricamento…",
     "errors": {
-      "type": "Usa una foto JPG, PNG o WebP.",
+      "type": "Usa una foto JPG, PNG, WebP o AVIF.",
       "upload": "Caricamento non riuscito. Riprova.",
       "unreadable": "Impossibile leggere questa foto."
     },
@@ -3096,7 +3096,7 @@
   },
   "ActivationErrors": {
     "unreadable": "Non siamo riusciti a leggere la foto. Scegli un altro file.",
-    "photoType": "Scegli una foto JPEG, PNG o WebP.",
+    "photoType": "Scegli una foto JPEG, PNG, WebP o AVIF.",
     "large": "Scegli una foto più piccola e riprova.",
     "small": "Usa la foto originale a una risoluzione più alta.",
     "aspect": "Scegli una foto in cui si veda tutto il prodotto.",
@@ -3409,7 +3409,7 @@
       },
       "upload_failed": {
         "title": "La foto non è stata caricata",
-        "body": "Usa un JPEG, PNG o WebP sotto i 4 MB e riprova."
+        "body": "Usa un JPEG, PNG, WebP o AVIF sotto i 4 MB e riprova."
       },
       "chat_full": {
         "title": "Questa chat è piena",
