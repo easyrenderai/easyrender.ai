@@ -116,7 +116,7 @@ Die sechs Modelle unserer Beispielgalerie reichen von 14.590 Dreiecken bei einer
 
 Eine GLB öffnest du in Blender über File, Import, glTF 2.0 oder in kostenlosen Browser-Betrachtern wie der [Babylon.js Sandbox](https://sandbox.babylonjs.com/). Aktiviere in Blender Statistics in den Viewport Overlays, um die Dreieckszahl abzulesen. Öffne die Datei vor dem Einsatz einmal und drehe sie langsam.
 
-Easy Render liefert beide Dateien zu jedem fertigen Modell. Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise). Die USDZ entsteht beim Herunterladen in deinem Browser aus der GLB, sodass beide übereinstimmen. AR kommt bald; AR-Betrachter verwenden die in der Datei gespeicherte Größe, deshalb gehören die gemessenen Abmessungen in deine Anzeige.
+Easy Render liefert beide Dateien zu jedem fertigen Modell. Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise). Die USDZ entsteht beim Herunterladen in deinem Browser aus der GLB, sodass beide übereinstimmen. AR ist inklusive, und AR-Betrachter zeigen das Modell in der in der Datei gespeicherten Größe, deshalb gehören die echten Abmessungen in deine Anzeige.
 
 Was in den Dateien steckt, erklären [die GLB-Datei](/de/ratgeber/glb-datei) und [die USDZ-Datei](/de/ratgeber/usdz-datei).
 

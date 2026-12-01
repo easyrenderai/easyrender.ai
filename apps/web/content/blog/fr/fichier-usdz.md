@@ -94,7 +94,7 @@ Notre choix : si tu modifies tes modèles, exporte depuis Blender et contrôle d
 
 Si tu pars d'une photo, certains outils image-vers-3D fournissent directement GLB et USDZ. Tu évites alors la conversion ; les étapes figurent dans [la modélisation 3D à partir d'une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos).
 
-Pour chaque modèle terminé, Easy Render fournit les deux fichiers. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). La réalité augmentée arrive bientôt : tu pourras ouvrir le meuble sur ton téléphone et le voir dans ta pièce. Garde les dimensions mesurées dans la description du produit, puisque l'affichage utilise la taille inscrite dans le fichier.
+Pour chaque modèle terminé, Easy Render fournit les deux fichiers. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). La réalité augmentée est incluse : ouvre le meuble sur ton téléphone et vois-le dans ta pièce. Garde les dimensions mesurées dans la description du produit, puisque l'affichage utilise la taille inscrite dans le fichier.
 
 ## Exemple : une table d'appoint en chêne sur iPhone
 
