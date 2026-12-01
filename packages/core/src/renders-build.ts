@@ -145,9 +145,11 @@ async function startThreeD(
   render: Pick<Render, 'id' | 'sourceKey' | 'sheetKey'>,
   quality: BuildQuality,
 ) {
-  const sheet = quality === 'low' ? await checkedBuildSheet(render.sheetKey) : null;
+  const [sheet, source] = await Promise.all([
+    quality === 'low' ? checkedBuildSheet(render.sheetKey) : null,
+    getFile(render.sourceKey),
+  ]);
   const client = replicate();
-  const source = await getFile(render.sourceKey);
   const images = [await client.upload(source, 'source.jpg', 'image/jpeg')];
   if (sheet) {
     const cells = await cutCells(sheet);
