@@ -38,3 +38,32 @@
 ## Editorial and technical review
 
 - Estado: borradores EN/ES con fecha editorial. Pendientes revisión independiente, revisión nativa, medios requeridos y aprobación de publicación.
+
+## Review (es-ES native language reviewer, 2026-12-02)
+
+Rubric: docs/blog/prompts/07-native-review.md plus the language QA checklist of 06-translation.md, against the English source and the `es` block of the diagrams. Model: Claude Opus 5.5, independent subagent.
+
+- Rubric: tú throughout, Spanish SketchUp UI names (Archivo → Importar, Medir, Escala, Rotar, Crear componente, Pegar a, Descomponer), Spanish help pages linked, numbers in Spanish format, links to /es guides and /es/visor-3d, hero caption says illustration, diagram `es` words correct. No fit or true-size claim about Easy Render.
+- Facts spot-checked: help.sketchup.com/es release notes 2024.0 (glTF and USDZ import/export), SketchUp for Web file management (no glTF; DAE zipped with its texture folder; Free imports .skp, .jpg, .png), glTF help page (Preserve Drawing Origin on by default, material translation) and the Spanish Blender 5.2 import/export list (no COLLADA): all supported.
+- Changed: «Preserve Drawing Origin» was the only English UI label in a Spanish-UI walkthrough; now «Conservar el origen del dibujo», the label SketchUp's Spanish help uses (text, error table and diagram `es` note); «Gira alrededor» replaced by the Orbitar tool; scale factor clarified as spec-sheet width divided by imported width; diagram alt «a lo hondo» replaced by «en profundidad».
+- Verdict: PASS
+
+## Review (English depth and editorial gate, 2026-12-02)
+
+Rubric: docs/blog/prompts/03-depth-gate.md. Reviewer: fresh Claude session, did not write the draft.
+
+1 Methods ✓ edition table, pre-import checks, import steps, component setup, material mapping.
+2 Goals ✓ size within tolerance, contact with the ground plane, insertion snap.
+3 Errors ✓ six rows.
+4 Own point of view ✓ coffee-table GLB, 16,228 triangles (verified), Blender reference render, eight-copies arithmetic.
+5 Sourced data ✓ checked: 2024.0 release notes (glTF and USDZ import and export), supported-formats table (glTF and USDZ Pro and Studio; DAE and 3DS Go, Pro, Studio), SketchUp for Web file management (no glTF; Free imports .skp, .jpg, .png; zip the DAE with its texture folder), glTF help page (Preserve Drawing Origin on by default; textured materials get white diffuse; metalness, roughness, AO, normal and emission maps read), Blender 5.2 import/export list without COLLADA.
+6 No padding ✓
+7 Originality ✓ edition and plan routing table with SketchUp for Web; component axes at the back floor corner.
+8 Comparisons ✓ verdict per edition.
+9 Tone ✓
+10 Claims ✓ size checks are against the user's spec sheet; nothing says an Easy Render model is to scale.
+11 Creatives ✓
+12 Own output ✓
+Not run: a real SketchUp import (the brief lists it as pending); the guide does not claim one.
+Changes: none.
+Verdict: PASS

@@ -38,3 +38,32 @@
 ## Editorial and technical review
 
 - Estado: borradores EN/ES con fecha editorial. Pendientes revisión independiente, revisión nativa, medios requeridos y aprobación de publicación.
+
+## Review (es-ES native language reviewer, 2026-12-02)
+
+Rubric: docs/blog/prompts/07-native-review.md plus the language QA checklist of 06-translation.md, against the English source and the `es` block of the diagrams. Model: Claude Opus 5.5, independent subagent.
+
+- Rubric: sounds native, tú throughout, local terms (interiorista, infografista), numbers in Spanish format (1.302.804 bytes, 2,85 MB), links to /es guides and /es/visor-3d, /es/convertidor-3d, hero caption says illustration, diagram `es` words correct, FAQ fits Spanish queries. No banned claims.
+- Facts spot-checked: Blender 5.2 OBJ manual (plain text, basic geometry and materials; no armatures, lights, cameras, empties, parenting or transformations; Path Mode Copy) and the MTL spec (`map_Kd`): both supported. Easy Render export facts match `services/model-export/convert.py` (OBJ zip with MTL and textures/, FBX with embedded textures, tint baked into the texture) and `packages/mcp/src/index.ts`.
+- Changed: `acordad` (vosotros) replaced by tú in three places (FBX step 2, error table, Unity FAQ); calque «para que nada de tu disco tape un hueco» rewritten; «La primera vez cuenta con diez minutos» made unambiguous; the note on English menu names reworded.
+- Verdict: PASS
+
+## Review (English depth and editorial gate, 2026-12-02)
+
+Rubric: docs/blog/prompts/03-depth-gate.md. Reviewer: fresh Claude session, did not write the draft.
+
+1 Methods ✓ OBJ and FBX export steps with real Blender settings (Unpack Resources, Path Mode Copy, Embed Textures, axes, Normals Only).
+2 Goals ✓ receiver opens it once; measured by triangles, texture count, colour-map size and upright position.
+3 Errors ✓ seven symptom, cause, fix rows.
+4 Own point of view ✓ bedside-table GLB (1,302,804 B, 69,910 triangles, checked in public/showcase) through the export script; package-size lesson.
+5 Sourced data ✓ checked: Blender OBJ manual (no armatures, lights, cameras, empties, parenting, transforms; Copy; -Z Forward Y Up; one OBJ per frame), Blender FBX manual (widely used, Normals Only), Unity manual (FBX internal import chain and best practice; reimport to check).
+6 No padding ✓
+7 Originality ✓ measured package sizes (zip smaller than FBX) and the two importers' different orientation handling.
+8 Comparisons ✓ per-case verdicts for render, engine, rigged, store.
+9 Tone ✓
+10 Claims ✓
+11 Creatives ✓ hero under the first paragraph, package diagram, reopen pair.
+12 Own output ✓
+Repo spot-check: OBJ zip with MTL and textures/, FBX with embedded images, BLEND, tint baked into the texture (services/model-export/convert.py); viewer opens OBJ and FBX, converter writes OBJ (lib/viewer).
+Changes: none.
+Verdict: PASS

@@ -87,6 +87,52 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/figures/product-photography-lighting/texture-setup.webp': { width: 1216, height: 510 },
 
   '/blog/figures/woocommerce-3d-models/storefront-test.webp': { width: 800, height: 584 },
+  // An Easy Render bedside table converted to OBJ and FBX by services/model-export, each reopened
+  // from its own empty folder in Blender 5.2.3 and rendered with the same camera and light.
+  '/blog/figures/obj-vs-fbx/reopen-pair.webp': { width: 1296, height: 600 },
+
+  // /showcase/table.jpg and /showcase/table-angles.png, resized to WebP, nothing else changed.
+  '/blog/figures/n8n-batch-3d-catalog/table-source.webp': { width: 800, height: 800 },
+  '/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp': { width: 1024, height: 1024 },
+  // /showcase/table.glb imported into Blender 5.2.3 LTS and rendered in Cycles in a scene set up by
+  // a Python script (floor, two area lights, three-quarter camera). Mesh and texture untouched.
+  '/blog/figures/blender-mcp-product-workflow/table-staged-render.webp': {
+    width: 1280,
+    height: 720,
+  },
+  // The coffee table GLB exported from Blender 5.2.3 before and after Decimate Collapse 0.5
+  // (16,228 and 8,114 triangles), side view, same camera and light (docs/blog/drafts/evidence).
+  '/blog/figures/low-poly-vs-high-poly/coffee-baseline-side.jpg': { width: 640, height: 480 },
+  '/blog/figures/low-poly-vs-high-poly/coffee-decimated-side.jpg': { width: 640, height: 480 },
+  // Crops of /showcase/table.jpg (the table) and of the top row of /showcase/table-angles.png,
+  // the row resized to 1200 px wide; nothing else changed.
+  '/blog/figures/best-ai-3d-model-generators/table-photo-crop.jpg': { width: 800, height: 460 },
+  '/blog/figures/best-ai-3d-model-generators/table-sheet-top-row.jpg': {
+    width: 1200,
+    height: 275,
+  },
+
+  // Crops of /showcase/table-angles.png at its own resolution: the top row (front, three-quarter
+  // and side views) and the finish close-up cell. Not resized or re-coloured.
+  '/blog/figures/furniture-product-page-best-practices/table-gallery-views.jpg': {
+    width: 2048,
+    height: 430,
+  },
+  '/blog/figures/furniture-product-page-best-practices/table-finish-detail.jpg': {
+    width: 555,
+    height: 296,
+  },
+  // /showcase/table.glb in Blender 5.2.3 LTS, Cycles at 96 samples, one sun light, same camera:
+  // a copy raised 6 cm on the left, the lowest point at zero on the right. Mesh and texture untouched.
+  '/blog/figures/3d-furniture-models-home-staging/floor-contact.webp': {
+    width: 1600,
+    height: 600,
+  },
+  // /showcase/coffee-table.glb in Blender 5.2.3 LTS, Cycles, upright on a floor plane at zero.
+  '/blog/figures/import-furniture-models-into-sketchup/reference-check.webp': {
+    width: 800,
+    height: 530,
+  },
 
   // Drawn illustrations, see ILLUSTRATION_DIR below.
   '/blog/illustrations/product-photography-lighting/hero.webp': { width: 1280, height: 720 },
@@ -119,6 +165,25 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/illustrations/how-to-make-a-3d-model/hero.webp': { width: 1280, height: 720 },
   '/blog/illustrations/augmented-reality-furniture/hero.webp': { width: 1280, height: 720 },
   '/blog/illustrations/usdz-file/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/furniture-product-page-best-practices/hero.webp': {
+    width: 1280,
+    height: 720,
+  },
+  '/blog/illustrations/3d-furniture-models-home-staging/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/import-furniture-models-into-sketchup/hero.webp': {
+    width: 1280,
+    height: 720,
+  },
+  '/blog/illustrations/sketchfab/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/glb-vs-usdz/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/obj-vs-fbx/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/n8n-batch-3d-catalog/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/blender-mcp-product-workflow/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/jewelry-photography/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/ai-product-photography/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/shoe-photography/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/low-poly-vs-high-poly/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/best-ai-3d-model-generators/hero.webp': { width: 1280, height: 720 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -172,6 +237,25 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'blockout-side-table',
   'usdz-anatomy',
   'quick-look-path',
+  'furniture-page-layout',
+  'finish-variant-sync',
+  'staging-placement-flow',
+  'sketchup-import-routes',
+  'component-insertion-point',
+  'hosted-vs-self-hosted',
+  'glb-usdz-pairing',
+  'obj-fbx-packages',
+  'catalog-row-states',
+  'blender-mcp-handoff',
+  'jewelry-light-setup',
+  'jewelry-focus-stack',
+  'ai-edit-risk',
+  'ai-review-loop',
+  'shoe-camera-positions',
+  'shoe-camera-height',
+  'geometry-or-texture',
+  'silhouette-segments',
+  'generator-fair-test',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 
