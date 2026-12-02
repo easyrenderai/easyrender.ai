@@ -895,7 +895,30 @@
       "ready": "Prêts",
       "inProgress": "En cours",
       "needsAttention": "À traiter",
-      "empty": "Vos rendus apparaîtront ici au fur et à mesure."
+      "empty": "Vos rendus apparaîtront ici au fur et à mesure.",
+      "archived": "Archivés",
+      "archivedEmpty": "Rien d’archivé.",
+      "archivedButton": "Archivés ({count})",
+      "actions": {
+        "openNewTab": "Ouvrir dans un nouvel onglet",
+        "rename": "Renommer",
+        "archive": "Archiver",
+        "unarchive": "Désarchiver",
+        "delete": "Supprimer",
+        "archiveAll": "Tout archiver",
+        "more": "Actions pour {name}",
+        "back": "Retour aux rendus",
+        "loading": "Chargement…",
+        "error": "Ça n’a pas fonctionné. Réessayez.",
+        "busy": "Ce rendu est encore en cours de dessin. Supprimez-le une fois terminé.",
+        "renameTitle": "Renommer le rendu",
+        "nameLabel": "Nom",
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "deleteTitle": "Supprimer « {name} » ?",
+        "deleteBody": "Il quitte votre compte et ses liens cessent de fonctionner. Les crédits dépensés ou récupérés ne changent pas.",
+        "untitled": "Sans titre"
+      }
     },
     "preview": {
       "open": "Ouvrir",

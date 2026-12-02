@@ -220,6 +220,7 @@ export async function listRenderPage(userId: string, input: RenderPageInput = {}
   const rows = await db().render.findMany({
     where: {
       userId,
+      deletedAt: null,
       ...(input.status ? { status: input.status } : {}),
       ...(cursor
         ? {
@@ -251,7 +252,7 @@ export async function listRenderPage(userId: string, input: RenderPageInput = {}
 // library makes progress even where Replicate cannot call the webhook (local dev).
 export async function listLibrary(userId: string, take = 500): Promise<Render[]> {
   const renders = await db().render.findMany({
-    where: { userId },
+    where: { userId, deletedAt: null, archivedAt: null },
     orderBy: { createdAt: 'desc' },
     take,
   });
@@ -283,12 +284,36 @@ export async function setVisibility(id: string, actor: Actor, isPublic: boolean)
 export function listPublicRendersByIds(ids: readonly string[]) {
   if (ids.length === 0) return Promise.resolve([]);
   return db().render.findMany({
-    where: { id: { in: [...ids] }, isPublic: true, status: 'ready', glbKey: { not: null } },
+    where: {
+      id: { in: [...ids] },
+      isPublic: true,
+      status: 'ready',
+      glbKey: { not: null },
+      deletedAt: null,
+    },
   });
 }
 
+// The owner's latest renders for the app's side list: archived and deleted ones stay out.
 export function listRenders(userId: string, take = 24) {
-  return db().render.findMany({ where: { userId }, orderBy: { createdAt: 'desc' }, take });
+  return db().render.findMany({
+    where: { userId, deletedAt: null, archivedAt: null },
+    orderBy: { createdAt: 'desc' },
+    take,
+  });
+}
+
+// What the owner archived, newest first, for the "Archived" view.
+export function listArchivedRenders(userId: string, take = 100) {
+  return db().render.findMany({
+    where: { userId, deletedAt: null, archivedAt: { not: null } },
+    orderBy: { archivedAt: 'desc' },
+    take,
+  });
+}
+
+export function countArchivedRenders(userId: string) {
+  return db().render.count({ where: { userId, deletedAt: null, archivedAt: { not: null } } });
 }
 
 export type DashboardStats = {
@@ -302,7 +327,7 @@ export type DashboardStats = {
 export async function getDashboardStats(userId: string): Promise<DashboardStats> {
   const groups = await db().render.groupBy({
     by: ['status', 'source'],
-    where: { userId },
+    where: { userId, deletedAt: null },
     _count: { _all: true },
   });
   const stats: DashboardStats = { total: 0, ready: 0, inFlight: 0, byAgent: 0 };

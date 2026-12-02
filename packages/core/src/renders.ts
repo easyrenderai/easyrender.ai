@@ -3,10 +3,12 @@ export { advance, recoverRenders } from './renders-advance';
 export { rebuildStandard, startBuild } from './renders-build';
 export { createDraft } from './renders-draft';
 export {
+  countArchivedRenders,
   type DashboardStats,
   getDashboardStats,
   getRender,
   getRenderQuality,
+  listArchivedRenders,
   listEdits,
   listLibrary,
   listPublicRendersByIds,

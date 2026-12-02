@@ -309,7 +309,11 @@ export function AppShell({
                       // The library draws its own filters and folders here, the agent its chats.
                       <div ref={setLeftNode} className="h-full overflow-y-auto" />
                     ) : (
-                      <RendersPanel renders={data.renders} now={data.now} />
+                      <RendersPanel
+                        renders={data.renders}
+                        now={data.now}
+                        archivedCount={data.archivedCount}
+                      />
                     )}
                   </aside>
                 </ResizablePanel>

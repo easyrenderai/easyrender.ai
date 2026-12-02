@@ -260,6 +260,12 @@ model Render {
   // Immutable successful GLB completion; null for historical rows with no observed time.
   completedAt       DateTime?
   previewCompletedAt DateTime?
+  // The owner hid it from their lists. Reversible; nothing else about the render changes.
+  archivedAt        DateTime?
+  // The owner deleted it. Every read treats it as gone (and its public and link-shared access
+  // stops), but the row stays so credit ledger rows, daily preview counts and analytics keep
+  // matching what happened.
+  deletedAt         DateTime?
   edits             RenderEdit[]
   sheetTiles        SheetTile[]
   feedback          ModelFeedback?
