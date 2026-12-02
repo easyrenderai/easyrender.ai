@@ -12,7 +12,7 @@
 //   t2-mid    TRELLIS.2 Medium on the photo alone (the Medium tier, for reference)
 //
 // Usage: REPLICATE_API_TOKEN=... bun packages/harness/scripts/low-recipe-bakeoff.ts --spend
-//          [--photos=armchair,vase] [--photo-dir=apps/web/public/showcase] [--sheets=nb21,lite]
+//          [--photos=armchair,vase] [--photo-dir=apps/web/public/showcase] [--sheets=nb21,lite,nb21-pose,lite-pose]
 //          [--variants=prod,no-top,side4,photo,t2-mid] [--out=low-recipe-out]
 // Extra photos can come from the environment: EXTRA_PHOTOS="name=<base64 jpeg>;name2=<base64>".
 //
@@ -35,13 +35,22 @@ import {
   LIMITS,
   type Prediction,
   type ReplicateClient,
+  SHEET_PROMPT,
   sheetOutputUrl,
   sheetRequest,
 } from '../src/index.ts';
 
+// A sentence that pins the pose, tried as a candidate rule for the sheet prompt: the sheet model
+// tends to turn a squatting dog into a sitting one in the front view, and TRELLIS blends the
+// disagreeing views into lumps.
+const POSE_RULE =
+  'Pose consistency: every cell shows the same pose of the same subject and only the camera moves. Keep every limb, the head, the tail, straps and accessories exactly where the reference photo has them. Never change a posture (for example from squatting to sitting or standing) and never turn a limb to a different position between cells. For a part the photo does not show, extend the surface that is visible instead of redesigning it.';
+
 const SHEETS = {
-  nb21: DEFAULT_SHEET_SETTINGS,
-  lite: FALLBACK_SHEET_SETTINGS,
+  nb21: { settings: DEFAULT_SHEET_SETTINGS, rule: '' },
+  lite: { settings: FALLBACK_SHEET_SETTINGS, rule: '' },
+  'nb21-pose': { settings: DEFAULT_SHEET_SETTINGS, rule: POSE_RULE },
+  'lite-pose': { settings: FALLBACK_SHEET_SETTINGS, rule: POSE_RULE },
 } as const;
 type SheetId = keyof typeof SHEETS;
 
@@ -169,7 +178,14 @@ async function runPhoto(photo: string, source: Uint8Array) {
         let sheet: Uint8Array;
         try {
           const sourceUrl = await client.upload(source, `${photo}.jpg`, 'image/jpeg');
-          const request = sheetRequest(sourceUrl, null, undefined, SHEETS[sheetId]);
+          const { settings, rule } = SHEETS[sheetId];
+          const request = sheetRequest(
+            sourceUrl,
+            null,
+            undefined,
+            settings,
+            rule ? `${SHEET_PROMPT}\n${rule}` : SHEET_PROMPT,
+          );
           const done = await settle(await client.start(request.path, request.body), 10 * 60_000);
           const url = done.status === 'succeeded' ? sheetOutputUrl(done.output) : null;
           if (!url) throw new Error(done.error ?? `sheet ${done.status}`);
