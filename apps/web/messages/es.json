@@ -18,7 +18,7 @@
       "try": "Pruébalo",
       "pricing": "Precios"
     },
-    "dashboard": "App",
+    "dashboard": "Resumen",
     "account": "Mi cuenta",
     "accountMenu": "Menú de la cuenta",
     "creditsLink": "Créditos",
@@ -46,7 +46,7 @@
       "faq": "Preguntas frecuentes",
       "mcp": "Servidor MCP",
       "apiKeys": "Claves de API",
-      "dashboard": "Dashboard",
+      "dashboard": "Resumen",
       "signUp": "Crear cuenta",
       "signIn": "Iniciar sesión",
       "guides": "Guías",
@@ -980,7 +980,7 @@
     "home": "Ir al inicio"
   },
   "Dashboard": {
-    "metaTitle": "Panel · Easy Render"
+    "metaTitle": "Resumen · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Conectores · Easy Render",
@@ -1540,9 +1540,9 @@
       "hull": "Envolvente convexa"
     },
     "engines": {
-      "trellis": "TRELLIS",
-      "trellisSheet": "TRELLIS + hoja de ángulos",
-      "tripo": "Tripo H3.1"
+      "trellis": "3D estándar",
+      "trellisSheet": "3D estándar + hoja de ángulos",
+      "tripo": "3D detallado"
     }
   },
   "Hub": {
@@ -1680,7 +1680,7 @@
     "eyebrow": "Modelos",
     "title": "Cómo se genera un modelo 3D a partir de tu foto",
     "description": "Primero generamos una vista previa gratuita desde varios ángulos. Si decides crear el modelo, volvemos a generar las vistas con mayor resolución y las usamos para crear el archivo 3D con texturas.",
-    "provider": "Los tres modelos funcionan en Replicate.",
+    "provider": "Usamos los mejores modelos de imagen y 3D disponibles y los cambiamos cuando salen otros mejores.",
     "stepLabel": "Paso {number}",
     "settingsTitle": "Ajustes",
     "sheet": {
@@ -1765,7 +1765,6 @@
       "emptyBody": "Aquí publicaremos los resultados de la primera prueba.",
       "photos": "{photos} fotos",
       "overall": "Tasa de aprobados global",
-      "models": "{sheet}, luego {build}",
       "passed": "{passed} de {total}",
       "report": "Informe completo"
     },
@@ -3756,10 +3755,10 @@
   },
   "BuildQuality": {
     "label": "Calidad",
-    "low": "Baja",
+    "low": "Estándar",
     "medium": "Media",
     "high": "Alta",
-    "lowHint": "Creación estándar. Rápida y adecuada para la mayoría de productos.",
+    "lowHint": "Rápida y adecuada para la mayoría de productos.",
     "mediumHint": "Color y forma más cercanos a tu foto. Tarda unos minutos más.",
     "highHint": "El mayor detalle y el archivo más grande. Es la más lenta.",
     "credits": "{credits, number} créditos"
@@ -3844,7 +3843,7 @@
       "create_render": "Crear vista previa",
       "get_render": "Revisar render",
       "render_3d": "Crear modelo 3D",
-      "rebuild_standard": "Rehacer en calidad Baja",
+      "rebuild_standard": "Rehacer en calidad Estándar",
       "get_credits": "Ver créditos",
       "list_renders": "Buscar renders",
       "set_render_visibility": "Cambiar visibilidad",

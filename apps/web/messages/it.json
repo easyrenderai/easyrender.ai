@@ -18,7 +18,7 @@
       "mcp": "MCP",
       "api": "API"
     },
-    "dashboard": "App",
+    "dashboard": "Panoramica",
     "signIn": "Accedi",
     "connect": "Collega",
     "connectSuffix": "il tuo agente",
@@ -46,7 +46,7 @@
       "faq": "Domande frequenti",
       "mcp": "Server MCP",
       "apiKeys": "Chiavi API",
-      "dashboard": "Dashboard",
+      "dashboard": "Panoramica",
       "signUp": "Registrati",
       "signIn": "Accedi",
       "guides": "Guide",
@@ -980,7 +980,7 @@
     "home": "Vai alla home"
   },
   "Dashboard": {
-    "metaTitle": "Dashboard · Easy Render"
+    "metaTitle": "Panoramica · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Integrazioni · Easy Render",
@@ -1540,9 +1540,9 @@
       "hull": "Involucro convesso"
     },
     "engines": {
-      "trellis": "TRELLIS",
-      "trellisSheet": "TRELLIS + tavola delle angolazioni",
-      "tripo": "Tripo H3.1"
+      "trellis": "3D standard",
+      "trellisSheet": "3D standard + tavola delle angolazioni",
+      "tripo": "3D dettagliato"
     }
   },
   "Hub": {
@@ -1680,7 +1680,7 @@
     "eyebrow": "Models",
     "title": "The models behind every render",
     "description": "Three models, one after the other: the first draws a quick draft of your photo from every side for free, the second redraws it at full size when you build, and the third builds the 3D file from those drawings. Here is which, with what settings, and what each step costs.",
-    "provider": "All three models run on Replicate.",
+    "provider": "Usiamo i migliori modelli di immagine e 3D disponibili e li cambiamo quando ne escono di migliori.",
     "stepLabel": "Step {number}",
     "settingsTitle": "Settings",
     "sheet": {
@@ -1765,7 +1765,6 @@
       "emptyBody": "The first run is published here. Until then this page shows no scores, and none are made up.",
       "photos": "{photos} photos",
       "overall": "Overall pass rate",
-      "models": "{sheet}, then {build}",
       "passed": "{passed} of {total}",
       "report": "Full report"
     },
@@ -3379,10 +3378,10 @@
   },
   "BuildQuality": {
     "label": "Qualità",
-    "low": "Bassa",
+    "low": "Standard",
     "medium": "Media",
     "high": "Alta",
-    "lowHint": "Creazione standard. Veloce e adatta alla maggior parte dei prodotti.",
+    "lowHint": "Veloce e adatta alla maggior parte dei prodotti.",
     "mediumHint": "Colore e forma più vicini alla tua foto. Richiede qualche minuto in più.",
     "highHint": "Il massimo dettaglio e il file più pesante. È la più lenta.",
     "credits": "{credits, number} crediti"
@@ -3467,7 +3466,7 @@
       "create_render": "Crea anteprima",
       "get_render": "Controlla render",
       "render_3d": "Crea modello 3D",
-      "rebuild_standard": "Rifai in qualità Bassa",
+      "rebuild_standard": "Rifai in qualità Standard",
       "get_credits": "Controlla crediti",
       "list_renders": "Cerca render",
       "set_render_visibility": "Cambia visibilità",
