@@ -107,6 +107,19 @@ run('render recovery (real database)', () => {
     expect(stored.updatedAt.getTime()).toBe(render.updatedAt.getTime());
   });
 
+  it('does not report a download that only timed out', async () => {
+    const { advance } = await load();
+    const userId = await newUser();
+    const render = await inFlight(userId, 'slow-download', 10);
+    provider.get.mockRejectedValue(
+      new DOMException('The operation was aborted due to timeout', 'TimeoutError'),
+    );
+
+    expect((await advance(render.id))?.status).toBe('rendering');
+
+    expect(reported.calls).toEqual([]);
+  });
+
   it('reports each failing render once, not once per pass', async () => {
     const { recoverRenders } = await load();
     const userId = await newUser();

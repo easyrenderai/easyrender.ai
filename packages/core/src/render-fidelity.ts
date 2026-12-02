@@ -5,6 +5,7 @@ import {
   correctFidelity,
   type FidelityReport,
   improveMaterials,
+  MaterialBudgetError,
   matchColorToPhoto,
   reportHtml,
   unavailableReport,
@@ -36,7 +37,10 @@ export async function finishMaterialFidelity(
       warnings.push(...improved.warnings);
     } catch (error) {
       warnings.push('material_pass_unavailable_original_preserved');
-      reportError(error, { renderId: render.id, stage: 'material_fidelity' });
+      // A model over the pass's size budget is expected input, kept as it is and flagged in the
+      // report; anything else is a fault worth a Sentry event.
+      if (!(error instanceof MaterialBudgetError))
+        reportError(error, { renderId: render.id, stage: 'material_fidelity' });
     }
     let correction: CorrectionReport | undefined;
     try {
