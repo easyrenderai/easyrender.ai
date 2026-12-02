@@ -73,11 +73,11 @@ The free preview changes the maths in one useful way. You can reject a bad photo
 
 ## What should count as approved?
 
-Decide before the pilot starts. For a bedside table, the buyer should recognise the two drawers, the gaps around their fronts and the wood finish. Open the exported GLB in the actual storefront viewer before you approve it.
+Decide before the pilot starts. For a clay vase, the buyer should recognise the flared lip, the ridges around the body and the worn whitewash finish. Open the exported GLB in the actual storefront viewer before you approve it.
 
-![Reference photo of a two-drawer bedside table and a three-quarter view of the corresponding GLB](/blog/figures/3d-modeling-cost/source-and-review.webp "Easy Render reference photo on the left and a new Blender view of the existing GLB on the right. This illustrates visual review, without measuring generation costs or time.")
+![Reference photo of a whitewashed clay vase with ridges around its body and a three-quarter view of the corresponding GLB](/blog/figures/3d-modeling-cost/clay-vase-source-and-review.webp "Easy Render reference photo on the left and a Blender 5.2.3 render of the existing clay vase GLB on the right. This illustrates visual review, without measuring generation costs or time.")
 
-The model shows both drawer fronts. The photo and the render use different lighting, so compare the timber finish again under similar light before accepting it. The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) explains what the delivery format packs.
+The model shows the flared lip and the ridges. The photo and the render use different lighting, so compare the whitewash finish again under similar light before accepting it. The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) explains what the delivery format packs.
 
 | Check before approval                               | What to record                                      |
 | --------------------------------------------------- | --------------------------------------------------- |

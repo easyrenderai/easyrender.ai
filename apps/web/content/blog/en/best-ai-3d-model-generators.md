@@ -71,9 +71,9 @@ Read the licence before you install it. The [Hunyuan 3D 2.1 licence](https://git
 
 Easy Render builds a GLB and a USDZ from one product photo. Before the paid build, it draws a free angle preview, a sheet of nine views of the product, which needs a free account, no card. The finished model costs {{renderCredits}} credits, and AR is included.
 
-![The source photo of a wooden dining table, seen from the front on a white background](/blog/figures/best-ai-3d-model-generators/table-photo-crop.jpg "Cropped from the photo a public Easy Render render started from: a dining table, front view.")
+The vase below is a public Easy Render model, built from one catalogue photo of its front. Score its back as strictly as its front: that side is the tool's prediction, and it is where generators differ most.
 
-![Three views of the same table from the Easy Render angle preview: front, three-quarter from above and end view](/blog/figures/best-ai-3d-model-generators/table-sheet-top-row.jpg "The top row of the free angle preview drawn from that photo, cropped and resized, otherwise unretouched. Views like these are what you score before any credits are spent.")
+![A matte cream stoneware vase model rendered twice on a grey floor: from the front on the left and from behind on the right, with the same speckled glaze on both sides](/blog/figures/best-ai-3d-model-generators/vase-front-back.webp "The Easy Render vase model rendered in Blender 5.2.3 from the front and from behind, same light. The photo only showed the front, so the back is the side to check.")
 
 It also runs from code: the [image-to-3D API](/image-to-3d-api) and the [MCP server](/mcp) expose the same steps to scripts and agents. Treat it like every other row: run your two test photos through it and score the result.
 
@@ -100,7 +100,7 @@ A fair test changes one thing, the tool, and keeps everything else equal. It tak
 
 Then work out the cost per approved model, not per run: credits for every attempt, including the failed ones, divided by the models you would actually publish. Add the minutes of cleanup each one needed, which is where a cheap run often turns expensive.
 
-On 15 November we ran a smaller version with Meshy 7 and Tripo H3.1 on one armchair photo. The GLBs came back at 2,824,116 and 3,846,052 bytes, with 27,415 and 27,067 triangles, under different material settings. That is a record of two files, not a verdict, and the details are in [Meshy vs Tripo for product photos](/compare/meshy-vs-tripo).
+On 15 November we ran a smaller version with Meshy 7 and Tripo H3.1 on one product photo. The GLBs came back at 2,824,116 and 3,846,052 bytes, with 27,415 and 27,067 triangles, under different material settings. That is a record of two files, not a verdict, and the details are in [Meshy vs Tripo for product photos](/compare/meshy-vs-tripo).
 
 ## What goes wrong in a generator test?
 

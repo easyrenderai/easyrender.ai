@@ -92,7 +92,7 @@ Open the gallery on a phone at grid size, where most shoppers first see it. Then
 | A leg blends into the background        | Move the backdrop or add fill from the side                          |
 | Two finishes look like the same variant | Repeat the lead shot at the same settings and add material close-ups |
 
-Marketplaces add their own rules. Amazon asks for a pure white main image with the product filling 85% or more of the frame, according to its [guide to product photos](https://sell.amazon.com/blog/product-photos). The [white background product photography](/learn/white-background-product-photography) guide covers how to get there without losing the edge of a pale chair.
+Marketplaces add their own rules. Amazon's [guide to product photos](https://sell.amazon.com/blog/product-photos) calls a white background the industry standard and its own default, and suggests the product fill at least 85% of the frame. The [white background product photography](/learn/white-background-product-photography) guide covers how to get there without losing the edge of a pale chair.
 
 ## Why does a good furniture photo matter for the 3D model too?
 

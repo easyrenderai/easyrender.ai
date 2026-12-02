@@ -55,9 +55,9 @@ The measurements come from the manufacturer's sheet or your own tape measure, ne
 
 Most of what makes staged furniture look pasted in happens where it meets the floor. A piece that hovers a few centimetres casts a shadow that starts away from its feet, and the eye reads that gap before it reads the fabric.
 
-![Two Blender renders of the same dark wood dining table on a grey floor under one sun light: on the left it hovers slightly and its shadows start away from the legs, on the right it stands on the floor](/blog/figures/3d-furniture-models-home-staging/floor-contact.webp "Two Cycles renders of a real Easy Render dining-table GLB in Blender 5.2.3, same camera and light. Left: a copy raised 6 cm, its shadows detached from the legs. Right: the lowest point at zero, with the shadow meeting each foot.")
+![Two Blender renders of the same round wooden side table on a grey floor under one sun light: on the left it hovers slightly and the shadow starts away from the legs, on the right the legs rest on the floor and meet their shadow](/blog/figures/3d-furniture-models-home-staging/coffee-floor-contact.webp "Two Cycles renders of the Easy Render side table GLB in Blender 5.2.3, same camera and light. Left: a copy raised 6 cm, its shadow detached from the legs. Right: the lowest point at zero, with the shadow meeting the legs where they touch the floor.")
 
-We rendered that comparison ourselves: the same Easy Render table, one sun light, Cycles at 96 samples, once raised by 6 cm and once standing on the floor. The difference shows at the foot of every leg, and nowhere else.
+We rendered that comparison ourselves: the same Easy Render side table, one sun light, Cycles at 256 samples, once raised by 6 cm and once standing on the floor. The difference shows where the legs meet the floor, and nowhere else.
 
 ![Diagram of six placement steps in order: orient, set the origin, size from the spec sheet, place in the room, match the light, review from the cameras, each with the check that closes it](diagram:staging-placement-flow "Diagram: the order we place a furniture model in a room scene. Each step ends with one check, so an error is caught where it starts.")
 

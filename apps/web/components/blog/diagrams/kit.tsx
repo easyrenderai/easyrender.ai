@@ -112,10 +112,10 @@ export type Diagram = { locales: string[]; render: (locale: string) => ReactNode
 
 export function defineDiagram<Copy>(
   copy: { en: Copy } & Partial<Record<string, Copy>>,
-  Render: (props: { t: Copy }) => ReactNode,
+  Render: (props: { t: Copy; locale: string }) => ReactNode,
 ): Diagram {
   return {
     locales: Object.keys(copy),
-    render: (locale) => <Render t={(copy[locale] ?? copy.en) as Copy} />,
+    render: (locale) => <Render t={(copy[locale] ?? copy.en) as Copy} locale={locale} />,
   };
 }

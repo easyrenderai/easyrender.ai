@@ -41,7 +41,7 @@ Confirma que a resposta inclui os cinco campos e que `bullets` e `missing_facts`
 
 Este vaso da galeria da Easy Render mostra a fotografia de origem, a folha de vistas e o modelo exportado. O modelo interativo está em GLB, a variante binária do [formato glTF da Khronos](https://www.khronos.org/gltf/). Abre o modelo à parte e compara a silhueta e o acabamento com a fotografia.
 
-![Fotografia de origem do vaso, vistas geradas e imagem do modelo 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Exemplo da Easy Render. As vistas geradas estão ao centro e a imagem do modelo à direita.")
+![Vistas geradas do vaso e imagem do modelo 3D](/blog/figures/n8n-product-pages-images-3d/angles-and-model.jpg "Exemplo da Easy Render. As vistas geradas estão à esquerda e a imagem do modelo à direita.")
 
 | Ficheiro                 | Exemplo                                              |
 | ------------------------ | ---------------------------------------------------- |

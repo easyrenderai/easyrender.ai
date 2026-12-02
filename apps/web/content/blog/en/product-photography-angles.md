@@ -61,9 +61,9 @@ Picture the camera walking around the product in 45-degree steps. That gives eig
 
 That circle is how the Easy Render angle sheet is laid out. It shows nine cells of the same product from one photo, and we use it as a planning tool: it shows which sides carry information before you set up the shoot.
 
-![Generated rear three-quarter view of an armchair](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Crop from an Easy Render angle sheet. The view is a generated planning reference. Photograph the real rear or frame when the customer needs to verify those details.")
+![The Easy Render bedside table model seen from the back-right three-quarter: the plain left side and the framed back panel in one view](/blog/figures/product-photography-angles/bedside-rear-quarter.webp "The Easy Render bedside table GLB rendered in Blender 5.2.3 from the back-right three-quarter, mesh and texture unchanged. Use views like this to plan the shoot; photograph the real back when the customer needs to check it.")
 
-In this generated armchair view, the back and the bent tubing show together. That tells you the rear three-quarter is worth a real photo. If the real chair has a fastening that a generated view cannot verify, photograph the back before you finish the listing.
+In this view of the bedside table model, the side and the back panel show together. That tells you the rear three-quarter is worth a real photo. If the real piece has a back finish or a fixing that a model cannot verify, photograph the back before you finish the listing.
 
 ## How many photos should a product page have?
 

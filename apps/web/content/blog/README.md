@@ -139,6 +139,17 @@ fails the build below any of these (they came out of the 30-nov-2026 review):
 - The brand in prose is **Easy Render** (German compounds `Easy-Render-…`); the domain stays
   `easyrender.ai`.
 
+`lib/blog/guide-coverage.test.ts` adds two rules (Jorge, 2-dec-2026), for every guide:
+
+- **Every language at once.** A guide ships in en, es, de, fr, it and pt in the same change, with
+  the same `group`. A guide in English and Spanish only is not finished.
+- **No picture twice.** The same picture never appears in two guides: not the same photo, angle
+  sheet, crop region or interactive GLB. The same showcase object may appear again as a different
+  picture (a new Blender render, another view), but vary the objects between guides. Every file
+  under `public/blog/figures` is listed in the test's `SOURCES` map with what it is made from.
+  Never show the mustard armchair with the chrome tube frame (`/showcase/armchair.*`) in a new
+  picture.
+
 The English guides also pass `lib/blog/content.test.ts` (opening answer, paragraph and FAQ sizes,
 tone guide, claims).
 

@@ -90,7 +90,7 @@ Fazit: gut geeignet für Stücke mit Struktur, die in deinem Lager stehen, etwa 
 
 Bild-zu-3D-Werkzeuge wie Meshy, Tripo und Easy Render starten mit einem einzigen Bild. Das ist der einzige Weg, wenn du ein Lieferantenfoto hast und nicht an das Stück herankommst. Das Foto zeigt nur eine Seite, deshalb prüfst du die Rückseite in der Vorschau, bevor du das Modell behältst.
 
-![Neun Ansichten einer matten Steinzeugvase, gezeichnet aus einem Produktfoto](/showcase/vase-angles.jpg "Ein Ansichtsblatt, das Easy Render aus einem Foto einer Steinzeugvase gezeichnet hat, unbearbeitet. Runde, matte Objekte wie dieses sind der einfache Fall.")
+![Vier Renderings desselben Modells einer matten, cremefarbenen Steinzeugvase, jeweils um eine Vierteldrehung versetzt, auf grauem Boden](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "Das Vasenmodell, das Easy Render aus einem Produktfoto gebaut hat, in Blender 5.2.3 von vier Seiten gerendert, jeweils eine Vierteldrehung weiter. Runde, matte Objekte wie dieses sind der einfache Fall.")
 
 Fazit: der Weg für einen Katalog aus Lieferantenfotos. Feine Logos, offenes Geflecht und eine Seite, die das Foto nie gezeigt hat, lassen sich aus einem Bild schwerer ablesen. Jeden Weg mit seinen Voraussetzungen und Schwächen beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 

@@ -74,6 +74,142 @@ export const stagingPlacementFlow = defineDiagram(
         },
       ],
     },
+    fr: {
+      steps: [
+        {
+          title: 'Orienter',
+          note: 'La vue Front montre l’avant du meuble ; rotation appliquée',
+          check: 'Vue Front',
+        },
+        {
+          title: 'Placer l’origine',
+          note: 'Origine au sol, sous le meuble ; la position affiche zéro',
+          check: 'Base à zéro',
+        },
+        {
+          title: 'Mesures de la fiche technique',
+          note: 'Échelle uniforme à la largeur mesurée ; échelle appliquée',
+          check: 'Panneau Dimensions',
+        },
+        {
+          title: 'Placer dans la pièce',
+          note: 'Pieds sur le plan du sol, à l’écart des murs et des autres meubles',
+          check: 'Vue Top',
+        },
+        {
+          title: 'Accorder la lumière',
+          note: 'Même direction et même douceur que la fenêtre ou les lampes',
+          check: 'Ombre de contact',
+        },
+        {
+          title: 'Vérifier depuis les caméras',
+          note: 'La caméra finale, puis un second angle',
+          check: 'Deux rendus',
+        },
+      ],
+    },
+    pt: {
+      steps: [
+        {
+          title: 'Orientar',
+          note: 'A vista frontal mostra a frente da peça; rotação aplicada',
+          check: 'Vista frontal',
+        },
+        {
+          title: 'Definir a origem',
+          note: 'Origem no chão, por baixo da peça; a posição marca zero',
+          check: 'Base em zero',
+        },
+        {
+          title: 'Medidas da ficha técnica',
+          note: 'Escala uniforme até à largura medida; escala aplicada',
+          check: 'Painel de dimensões',
+        },
+        {
+          title: 'Colocar na divisão',
+          note: 'Pés no plano do chão, afastados das paredes e de outras peças',
+          check: 'Vista de cima',
+        },
+        {
+          title: 'Acertar a luz',
+          note: 'A mesma direção e suavidade da janela ou dos candeeiros',
+          check: 'Sombra de contacto',
+        },
+        {
+          title: 'Rever a partir das câmaras',
+          note: 'A câmara final e depois um segundo ângulo',
+          check: 'Dois renders',
+        },
+      ],
+    },
+    de: {
+      steps: [
+        {
+          title: 'Ausrichten',
+          note: 'Die Vorderansicht zeigt die Front des Stücks; Drehung angewendet',
+          check: 'Vorderansicht',
+        },
+        {
+          title: 'Ursprung setzen',
+          note: 'Ursprung am Boden, unter dem Stück; die Position zeigt null',
+          check: 'Basis auf null',
+        },
+        {
+          title: 'Maße vom Datenblatt',
+          note: 'Gleichmäßig auf die gemessene Breite skaliert; Skalierung angewendet',
+          check: 'Maße im Panel',
+        },
+        {
+          title: 'Im Raum platzieren',
+          note: 'Füße auf der Bodenebene, mit Abstand zu Wänden und anderen Stücken',
+          check: 'Draufsicht',
+        },
+        {
+          title: 'Licht angleichen',
+          note: 'Gleiche Richtung und Weichheit wie Fenster oder Lampen',
+          check: 'Kontaktschatten',
+        },
+        {
+          title: 'Aus den Kameras prüfen',
+          note: 'Die finale Kamera, dann ein zweiter Blickwinkel',
+          check: 'Zwei Renderings',
+        },
+      ],
+    },
+    it: {
+      steps: [
+        {
+          title: 'Orientare',
+          note: 'La vista frontale mostra il fronte del pezzo; rotazione applicata',
+          check: 'Vista frontale',
+        },
+        {
+          title: 'Fissare l’origine',
+          note: 'Origine a terra, sotto il pezzo; la posizione segna zero',
+          check: 'Base a zero',
+        },
+        {
+          title: 'Misure dalla scheda tecnica',
+          note: 'Scala uniforme sulla larghezza misurata; scala applicata',
+          check: 'Pannello Dimensions',
+        },
+        {
+          title: 'Posizionare nella stanza',
+          note: 'Piedi sul piano del pavimento, staccati da pareti e altri mobili',
+          check: 'Vista dall’alto',
+        },
+        {
+          title: 'Adattare la luce',
+          note: 'Stessa direzione e morbidezza della finestra o delle lampade',
+          check: 'Ombra di contatto',
+        },
+        {
+          title: 'Controllare dalle camere',
+          note: 'La camera finale, poi una seconda angolazione',
+          check: 'Due render',
+        },
+      ],
+    },
   },
   function StagingPlacementFlow({ t }) {
     const icons = [Compass, Footprints, Ruler, Move3d, Lightbulb, Camera];

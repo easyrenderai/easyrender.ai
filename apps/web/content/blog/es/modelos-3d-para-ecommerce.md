@@ -112,7 +112,7 @@ Veredicto: la mejor vía para piezas con textura que tienes en el almacén, como
 
 Las herramientas de imagen a 3D, como Meshy, Tripo y Easy Render, parten de una sola imagen. Es la única vía cuando tienes la foto del proveedor y no tienes acceso a la pieza. La foto solo enseña un lado, así que revisas la parte de atrás en la vista previa antes de quedarte con el modelo.
 
-![Nueve vistas de un jarrón de gres mate, dibujadas a partir de una foto de producto](/showcase/vase-angles.jpg "Una hoja de ángulos que Easy Render dibujó a partir de una foto de un jarrón de gres, sin retocar. Los objetos redondos y mates como este son el caso fácil.")
+![Cuatro renders del mismo modelo de jarrón de gres mate color crema, girado un cuarto de vuelta entre uno y otro, sobre un suelo gris](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "El modelo del jarrón que Easy Render hizo a partir de una foto de producto, renderizado en Blender 5.2.3 desde cuatro lados, a un cuarto de vuelta. Los objetos redondos y mates como este son el caso fácil.")
 
 Veredicto: la vía para un catálogo hecho con fotos de proveedor. Los logos finos, los tejidos calados y un lado que la foto nunca enseñó son lo más difícil de leer en una sola imagen. Cada vía, con lo que necesita y dónde falla, está en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 

@@ -40,9 +40,9 @@ Open the GLB on its own first, so you know what correct looks like before Sketch
 1. **Look at it upright and from the front.** The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) defines +Y as up and says the front of an asset faces +Z, with all distances in metres. A well-made furniture file stands on its feet in a viewer.
 2. **Know its measurements.** Have the width, depth and height from the manufacturer's sheet next to you. You will check the imported piece against them, not against the viewer.
 3. **Check the texture format.** Core glTF lists PNG and JPEG as its image formats. A GLB optimised for the web can carry WebP textures through an extension; if SketchUp imports such a file without colour, re-export it with JPEG textures.
-4. **Count the triangles.** A piece you place many times multiplies. The coffee table GLB we used for the check below has 16,228 triangles, so eight of them in one scene are about 130,000.
+4. **Count the triangles.** A piece you place many times multiplies. The bedside table GLB we used for the check below has 69,910 triangles, so eight of them in one scene are about 560,000.
 
-![A round light wood side table with two slab legs standing upright on a grey floor, rendered in Blender](/blog/figures/import-furniture-models-into-sketchup/reference-check.webp "Blender 5.2.3 render of a real Easy Render coffee-table GLB, imported unchanged: it stands upright with its base on the floor plane, the reference to compare with what SketchUp shows after import.")
+![A two-drawer bedside table in brown wood standing upright on a grey floor, seen at three-quarters with the drawer fronts on the right, rendered in Blender](/blog/figures/import-furniture-models-into-sketchup/bedside-reference-check.webp "Blender 5.2.3 render of the Easy Render bedside table GLB, imported unchanged: it stands upright with its plinth on the floor plane, the reference to compare with what SketchUp shows after import.")
 
 ## How do you import a GLB into SketchUp, step by step?
 

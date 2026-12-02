@@ -112,7 +112,7 @@ Verdict: the best route for textured pieces you have in your stockroom, such as 
 
 Image-to-3D tools such as Meshy, Tripo and Easy Render start from a single picture. It is the only route when you have a supplier photo and no access to the item. The photo only shows one side, so you check the back in the preview before you keep the model.
 
-![Nine views of a matte stoneware vase, drawn from one product photo](/showcase/vase-angles.jpg "An angle sheet Easy Render drew from one photo of a stoneware vase, unretouched. Round, matte objects like this are the easy case.")
+![Four renders of the same matte cream stoneware vase model, turned a quarter between each, on a grey floor](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "The vase model Easy Render built from one product photo, rendered in Blender 5.2.3 from four sides, a quarter turn apart. Round, matte objects like this are the easy case.")
 
 Verdict: the route for a catalogue built from supplier photos. Fine logos, open weaves and a side the photo never showed are harder to read from one picture. Each route, with what it needs and where it fails, is in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 

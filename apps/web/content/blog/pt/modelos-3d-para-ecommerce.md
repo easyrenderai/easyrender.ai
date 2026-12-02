@@ -92,7 +92,7 @@ Veredicto: uma opção adequada para peças com textura que tens no armazém, co
 
 Ferramentas de image-to-3D como o Meshy, o Tripo e o Easy Render partem de uma única imagem. É o único caminho quando tens a fotografia do fornecedor e não tens acesso à peça. A fotografia só mostra um lado, por isso confere as costas na pré-visualização antes de ficares com o modelo.
 
-![Nove vistas de um vaso de grés mate, desenhadas a partir de uma fotografia de produto](/showcase/vase-angles.jpg "Uma folha de ângulos que o Easy Render desenhou a partir de uma fotografia de um vaso de grés, sem retoques. Objetos redondos e mate como este são o caso fácil.")
+![Quatro renders do mesmo modelo de vaso de grés mate cor creme, rodado um quarto de volta entre cada vista, sobre um chão cinzento](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "O modelo do vaso que o Easy Render criou a partir de uma fotografia de produto, renderizado no Blender 5.2.3 de quatro lados, a um quarto de volta. Objetos redondos e mate como este são o caso fácil.")
 
 Veredicto: o caminho para um catálogo feito de fotografias de fornecedores. Logótipos finos, tramas abertas e um lado que a fotografia nunca mostrou são mais difíceis de ler numa só imagem. Cada caminho, com o que pede e onde falha, está em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 

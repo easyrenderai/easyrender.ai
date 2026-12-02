@@ -71,9 +71,9 @@ Lee la licencia antes de instalarlo. La [licencia de Hunyuan 3D 2.1](https://git
 
 Easy Render genera un GLB y un USDZ a partir de una foto de producto. Antes de pagar, genera una vista previa gratuita, una hoja con nueve vistas del producto, para la que basta una cuenta gratuita, sin tarjeta. El modelo terminado cuesta {{renderCredits}} créditos y la realidad aumentada va incluida.
 
-![Foto de origen de una mesa de comedor de madera, de frente y sobre fondo blanco](/blog/figures/best-ai-3d-model-generators/table-photo-crop.jpg "Recorte de la foto de la que partió un render público de Easy Render: una mesa de comedor, de frente.")
+El jarrón de abajo es un modelo público de Easy Render, hecho a partir de una foto de catálogo de su frente. Puntúa la parte de atrás con el mismo rigor que el frente: ese lado es una predicción de la herramienta, y es donde más se diferencian los generadores.
 
-![Tres vistas de la misma mesa en la vista previa de ángulos de Easy Render: frontal, tres cuartos desde arriba y vista del lateral corto](/blog/figures/best-ai-3d-model-generators/table-sheet-top-row.jpg "La fila superior de la vista previa gratuita generada a partir de esa foto, recortada y reducida, sin otros retoques. Son vistas como estas las que puntúas antes de gastar créditos.")
+![Un modelo de jarrón de gres mate color crema renderizado dos veces sobre un suelo gris: de frente a la izquierda y por detrás a la derecha, con el mismo esmalte moteado por los dos lados](/blog/figures/best-ai-3d-model-generators/vase-front-back.webp "El modelo del jarrón de Easy Render renderizado en Blender 5.2.3 de frente y por detrás, con la misma luz. La foto solo enseñaba el frente, así que la parte de atrás es la que hay que revisar.")
 
 También funciona desde código: la [API de imagen a 3D](/es/api-imagen-a-3d) y el [servidor MCP](/es/mcp) dan los mismos pasos a scripts y agentes. Trátalo como cualquier otra fila: pásale tus dos fotos de prueba y puntúa el resultado.
 
@@ -100,7 +100,7 @@ Una prueba justa cambia una sola cosa, la herramienta, y deja todo lo demás igu
 
 Después calcula el coste por modelo aprobado, no por intento: los créditos de todos los intentos, también los fallidos, entre los modelos que de verdad publicarías. Suma los minutos de retoque de cada uno, que es donde un intento barato suele salir caro.
 
-El 15 de noviembre hicimos una versión reducida con Meshy 7 y Tripo H3.1 sobre la foto de un sillón. Los GLB salieron con 2.824.116 y 3.846.052 bytes, y 27.415 y 27.067 triángulos, con ajustes de material distintos. Es el registro de dos archivos, no un veredicto, y tienes el detalle en [Meshy frente a Tripo con fotos de producto](/es/comparativas/meshy-vs-tripo).
+El 15 de noviembre hicimos una versión reducida con Meshy 7 y Tripo H3.1 sobre una sola foto de producto. Los GLB salieron con 2.824.116 y 3.846.052 bytes, y 27.415 y 27.067 triángulos, con ajustes de material distintos. Es el registro de dos archivos, no un veredicto, y tienes el detalle en [Meshy frente a Tripo con fotos de producto](/es/comparativas/meshy-vs-tripo).
 
 ## ¿Qué falla en una prueba de generadores?
 

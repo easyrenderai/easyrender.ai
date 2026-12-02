@@ -78,11 +78,11 @@ Every picture in the gallery should have one job. A furniture gallery that only 
 
 For the files, Shopify recommends [2048 × 2048 pixels for square product images](https://help.shopify.com/en/manual/products/product-media/product-media-types) and accepts up to 5000 × 5000. Google Merchant Center asks for [at least 500 × 500 pixels and up to 10 additional images](https://support.google.com/merchants/answer/7052112) per product, which is a useful cap for the gallery you feed to Shopping ads.
 
-![Three views of the same dark oak dining table, front, three-quarter and side, cropped from an Easy Render angle sheet](/blog/figures/furniture-product-page-best-practices/table-gallery-views.jpg "Crop of the top row of a real Easy Render angle sheet, made from one photo of a dining table: front, three-quarter and side views under the same light, the sequence a gallery opens with.")
+![Four views of the same grey upholstered swivel chair on a grey floor: front, three-quarter, side and back](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "The Easy Render swivel chair model rendered in Blender 5.2.3 from the front, three-quarter, side and back, with one light and one camera height: the sequence a gallery opens with.")
 
-The crop above comes from the angle sheet of a dining table in our showcase: one 2048-pixel image with nine cells, eight views of the table and one close-up of its oak finish. We use the sheet as a checklist for the gallery: if a cell shows something the photos do not, the gallery has a gap.
+We rendered those four views from the swivel chair model in our showcase the way a studio shoots a gallery: one light, one camera height, the chair turned between shots. The back earns its slot here, because a swivel chair in a living room is seen from every side.
 
-![Close-up of a dark oak wood grain finish with knots, cropped from an Easy Render angle sheet](/blog/figures/furniture-product-page-best-practices/table-finish-detail.jpg "Crop of the finish cell of the same Easy Render angle sheet: the oak grain at close range, the picture that answers what the material looks like.")
+![Close-up of the chair's front edge: the textured grey upholstery and the dark swivel base underneath it](/blog/figures/furniture-product-page-best-practices/swivel-chair-detail.webp "A close-up render of the same model: the upholstery and the swivel base it turns on. On a live page this slot holds a photo of the real fabric, because a render only shows what the model's texture carries.")
 
 How you shoot each of these, with light and camera settings, is in [how to photograph furniture for your online shop](/learn/furniture-photography), and the order of angles is covered in [which product photo angles to show](/learn/product-photography-angles).
 

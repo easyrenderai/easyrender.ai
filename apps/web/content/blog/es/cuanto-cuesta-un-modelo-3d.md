@@ -73,11 +73,11 @@ La vista previa gratis cambia la cuenta en un punto útil. Puedes descartar una 
 
 ## ¿Cuándo das un modelo por aprobado?
 
-Decídelo antes del piloto. En una mesilla, el comprador debería reconocer los dos cajones, las juntas entre ellos y el acabado de la madera. Abre el GLB exportado en el visor real de la tienda antes de aprobar la entrega.
+Decídelo antes del piloto. En un jarrón de barro, el comprador debería reconocer la boca abierta, los relieves que rodean el cuerpo y el encalado gastado. Abre el GLB exportado en el visor real de la tienda antes de aprobar la entrega.
 
-![Foto de una mesilla con dos cajones y vista en tres cuartos del archivo GLB correspondiente](/blog/figures/3d-modeling-cost/source-and-review.webp "Foto de referencia de Easy Render a la izquierda y vista nueva en Blender del GLB existente a la derecha. La imagen ilustra la revisión visual, sin medir el coste ni el tiempo de generación.")
+![Foto de un jarrón de barro encalado con relieves alrededor del cuerpo y vista en tres cuartos del archivo GLB correspondiente](/blog/figures/3d-modeling-cost/clay-vase-source-and-review.webp "Foto de referencia de Easy Render a la izquierda y render en Blender 5.2.3 del GLB existente del jarrón a la derecha. La imagen ilustra la revisión visual, sin medir el coste ni el tiempo de generación.")
 
-En el modelo se distinguen los dos cajones. Como la foto y la captura tienen distinta iluminación, vuelve a comparar el acabado con una luz parecida antes de aceptarlo. La [especificación de glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) explica qué incluye el formato de entrega.
+En el modelo se distinguen la boca abierta y los relieves. Como la foto y el render tienen distinta iluminación, vuelve a comparar el encalado con una luz parecida antes de aceptarlo. La [especificación de glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) explica qué incluye el formato de entrega.
 
 | Qué revisar antes de aprobar                                 | Qué registrar                                       |
 | ------------------------------------------------------------ | --------------------------------------------------- |

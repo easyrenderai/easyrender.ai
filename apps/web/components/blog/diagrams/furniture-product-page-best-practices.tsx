@@ -70,6 +70,122 @@ export const furniturePageLayout = defineDiagram(
         { title: 'Devoluciones', note: 'Plazo, recogida, quién paga' },
       ],
     },
+    fr: {
+      gallery: 'Galerie',
+      galleryItems: [
+        { title: 'Photo principale de la finition choisie', note: 'Change avec la finition' },
+        { title: 'Face, trois quarts, côté, dos', note: 'Une vue par rôle, même lumière' },
+        { title: 'Image de dimensions', note: 'Chaque mesure tracée là où elle se prend' },
+        {
+          title: 'Gros plan de la finition et photo en situation',
+          note: 'La matière, puis le meuble chez soi',
+        },
+        { title: 'Vue 3D et réalité augmentée', note: 'Forme et fabrication sous tous les angles' },
+      ],
+      buy: 'Près du bouton panier',
+      buyItems: [
+        { title: 'Nom et finition choisie', note: 'Matière et couleur en toutes lettres' },
+        { title: 'Prix avec livraison', note: 'Ou les frais de livraison juste en dessous' },
+        { title: 'Largeur, profondeur, hauteur', note: 'Sur une ligne, avec l’unité' },
+        { title: 'Délai et mode de livraison', note: 'Pied d’immeuble, pièce au choix, montage' },
+      ],
+      below: 'Plus bas',
+      belowItems: [
+        { title: 'Fiche technique complète', note: 'Hauteur d’assise, dégagements, colis, poids' },
+        { title: 'Montage et entretien', note: 'Outils, temps, nettoyage' },
+        { title: 'Retours', note: 'Délai, enlèvement, qui paie' },
+      ],
+    },
+    pt: {
+      gallery: 'Galeria',
+      galleryItems: [
+        {
+          title: 'Fotografia principal do acabamento escolhido',
+          note: 'Muda quando muda o acabamento',
+        },
+        { title: 'Frente, três quartos, lado, costas', note: 'Uma vista por função, a mesma luz' },
+        { title: 'Imagem de medidas', note: 'Cada medida desenhada onde é tirada' },
+        {
+          title: 'Pormenor do acabamento e foto em casa',
+          note: 'O material e depois a peça em uso',
+        },
+        { title: 'Vista 3D e RA', note: 'Forma e construção de todos os lados' },
+      ],
+      buy: 'Junto ao botão de compra',
+      buyItems: [
+        { title: 'Nome e acabamento escolhido', note: 'Material e cor por extenso' },
+        { title: 'Preço com entrega', note: 'Ou o custo de entrega na linha de baixo' },
+        { title: 'Largura, profundidade, altura', note: 'Numa linha, com a unidade' },
+        { title: 'Prazo e tipo de entrega', note: 'À porta, na divisão, com montagem' },
+      ],
+      below: 'Mais abaixo',
+      belowItems: [
+        { title: 'Ficha técnica completa', note: 'Altura do assento, folgas, volumes, peso' },
+        { title: 'Montagem e cuidados', note: 'Ferramentas, tempo, limpeza' },
+        { title: 'Devoluções', note: 'Prazo, recolha, quem paga' },
+      ],
+    },
+    de: {
+      gallery: 'Galerie',
+      galleryItems: [
+        {
+          title: 'Hauptfoto der gewählten Ausführung',
+          note: 'Wechselt mit der Ausführung',
+        },
+        { title: 'Vorn, schräg, Seite, hinten', note: 'Eine Ansicht pro Aufgabe, gleiches Licht' },
+        { title: 'Maßbild', note: 'Jedes Maß dort eingezeichnet, wo es genommen wird' },
+        { title: 'Nahaufnahme und Raumfoto', note: 'Erst das Material, dann das Stück im Einsatz' },
+        { title: '3D-Ansicht und AR', note: 'Form und Konstruktion von allen Seiten' },
+      ],
+      buy: 'Neben dem Warenkorb-Button',
+      buyItems: [
+        { title: 'Name und gewählte Ausführung', note: 'Material und Farbe in Worten' },
+        { title: 'Preis mit Lieferung', note: 'Oder die Versandkosten eine Zeile darunter' },
+        { title: 'Breite, Tiefe, Höhe', note: 'In einer Zeile, mit Einheit' },
+        {
+          title: 'Lieferzeit und Lieferart',
+          note: 'Bordsteinkante, Verwendungsstelle, Aufbau',
+        },
+      ],
+      below: 'Weiter unten',
+      belowItems: [
+        { title: 'Technische Daten', note: 'Sitzhöhe, Abstände, Kartons, Gewicht' },
+        { title: 'Aufbau und Pflege', note: 'Werkzeug, Zeit, Reinigung' },
+        { title: 'Retouren', note: 'Frist, Abholung, wer zahlt' },
+      ],
+    },
+    it: {
+      gallery: 'Galleria',
+      galleryItems: [
+        {
+          title: 'Foto principale della finitura scelta',
+          note: 'Cambia quando cambia la finitura',
+        },
+        { title: 'Fronte, tre quarti, lato, retro', note: 'Una vista per compito, stessa luce' },
+        { title: 'Immagine delle misure', note: 'Ogni misura disegnata dove si prende' },
+        {
+          title: 'Dettaglio della finitura e foto ambientata',
+          note: 'Il materiale, poi il mobile in uso',
+        },
+        { title: 'Vista 3D e realtà aumentata', note: 'Forma e costruzione da ogni lato' },
+      ],
+      buy: 'Accanto al pulsante del carrello',
+      buyItems: [
+        { title: 'Nome e finitura scelta', note: 'Materiale e colore in parole' },
+        { title: 'Prezzo con la consegna', note: 'O il costo di spedizione nella riga sotto' },
+        { title: 'Larghezza, profondità, altezza', note: 'In una riga, con l’unità' },
+        {
+          title: 'Tempi e modalità di consegna',
+          note: 'Al piano strada, nella stanza, con montaggio',
+        },
+      ],
+      below: 'Più in basso',
+      belowItems: [
+        { title: 'Scheda tecnica completa', note: 'Altezza seduta, ingombri, colli, peso' },
+        { title: 'Montaggio e manutenzione', note: 'Attrezzi, tempo, pulizia' },
+        { title: 'Resi', note: 'Termini, ritiro, chi paga' },
+      ],
+    },
   },
   function FurniturePageLayout({ t }) {
     const galleryIcons = [Image, Images, Ruler, Layers, Box];
@@ -135,6 +251,63 @@ export const finishVariantSync = defineDiagram(
         { title: 'Modelo 3D', note: 'El de nogal, si cada acabado tiene el suyo' },
       ],
       url: 'La dirección guarda el acabado, así que un enlace compartido abre la misma elección.',
+    },
+    fr: {
+      choice: {
+        title: 'Le client choisit une finition',
+        note: 'Noyer au lieu de chêne, sur téléphone',
+      },
+      follow: 'Tout cela change ensemble',
+      items: [
+        { title: 'Photo principale', note: 'Le meuble en noyer, pas celui en chêne' },
+        { title: 'Prix', note: 'Celui du noyer, avec la livraison' },
+        { title: 'Disponibilité', note: 'Le stock de ce SKU' },
+        { title: 'Délai de livraison', note: 'Celui de cette finition' },
+        { title: 'Modèle 3D', note: 'Celui en noyer, si chaque finition a le sien' },
+      ],
+      url: 'La barre d’adresse garde la finition : un lien partagé ouvre le même choix.',
+    },
+    pt: {
+      choice: {
+        title: 'O cliente escolhe um acabamento',
+        note: 'Nogueira em vez de carvalho, no telemóvel',
+      },
+      follow: 'Tudo isto muda ao mesmo tempo',
+      items: [
+        { title: 'Fotografia principal', note: 'A peça em nogueira, não a de carvalho' },
+        { title: 'Preço', note: 'O da nogueira, com entrega' },
+        { title: 'Disponibilidade', note: 'O stock desse SKU' },
+        { title: 'Prazo de entrega', note: 'O prazo próprio' },
+        { title: 'Modelo 3D', note: 'O de nogueira, se cada acabamento tiver o seu' },
+      ],
+      url: 'O endereço guarda o acabamento, por isso um link partilhado abre a mesma escolha.',
+    },
+    de: {
+      choice: { title: 'Käufer wählt eine Ausführung', note: 'Nussbaum statt Eiche, am Handy' },
+      follow: 'All das ändert sich gemeinsam',
+      items: [
+        { title: 'Hauptfoto', note: 'Das Stück in Nussbaum, nicht in Eiche' },
+        { title: 'Preis', note: 'Der Preis in Nussbaum, mit Lieferung' },
+        { title: 'Verfügbarkeit', note: 'Bestand dieser Artikelnummer' },
+        { title: 'Lieferzeit', note: 'Die dieser Ausführung' },
+        { title: '3D-Modell', note: 'Das Modell in Nussbaum, falls jede Ausführung eines hat' },
+      ],
+      url: 'Die Adressleiste behält die Ausführung, ein geteilter Link öffnet also dieselbe Wahl.',
+    },
+    it: {
+      choice: {
+        title: 'Chi compra sceglie una finitura',
+        note: 'Noce invece di rovere, sul telefono',
+      },
+      follow: 'Tutto questo cambia insieme',
+      items: [
+        { title: 'Foto principale', note: 'Il mobile in noce, non quello in rovere' },
+        { title: 'Prezzo', note: 'Quello del noce, con la consegna' },
+        { title: 'Disponibilità', note: 'Le scorte di quello SKU' },
+        { title: 'Tempi di consegna', note: 'I suoi, non quelli di un’altra finitura' },
+        { title: 'Modello 3D', note: 'Quello in noce, se ogni finitura ha il suo' },
+      ],
+      url: 'L’indirizzo conserva la finitura, così un link condiviso apre la stessa scelta.',
     },
   },
   function FinishVariantSync({ t }) {

@@ -41,6 +41,82 @@ export const generatorFairTest = defineDiagram(
       ],
       scores: ['Confirmado', 'Dudoso', 'Erróneo'],
     },
+    fr: {
+      steps: [
+        {
+          title: 'Les mêmes photos pour tous',
+          note: 'Un produit simple et un autre avec des parties fines ou une ouverture',
+        },
+        {
+          title: 'Note chaque essai',
+          note: 'Version du modèle, mode, nombre d’images, texture',
+        },
+        {
+          title: 'Télécharge le vrai fichier',
+          note: 'Le format que tu livreras, pas une capture',
+        },
+        { title: 'Ouvre-les tous dans une visionneuse', note: 'Même caméra, même lumière' },
+        { title: 'Note face au produit', note: 'Silhouette, dos, matériaux, ouverture du fichier' },
+      ],
+      scores: ['Confirmé', 'Incertain', 'Faux'],
+    },
+    pt: {
+      steps: [
+        {
+          title: 'As mesmas fotografias para todas',
+          note: 'Um produto simples e outro com peças finas ou uma abertura',
+        },
+        {
+          title: 'Regista cada tentativa',
+          note: 'Versão do modelo, modo, número de imagens, textura',
+        },
+        {
+          title: 'Descarrega o ficheiro real',
+          note: 'O formato que vais entregar, não uma captura de ecrã',
+        },
+        { title: 'Abre todos num só visualizador', note: 'A mesma câmara, a mesma luz' },
+        { title: 'Avalia contra o produto', note: 'Silhueta, costas, materiais, se abre' },
+      ],
+      scores: ['Confirmado', 'Duvidoso', 'Errado'],
+    },
+    de: {
+      steps: [
+        {
+          title: 'Dieselben Fotos für jedes Werkzeug',
+          note: 'Ein einfaches Produkt, eines mit dünnen Teilen oder einer Öffnung',
+        },
+        {
+          title: 'Jeden Durchlauf festhalten',
+          note: 'Modellversion, Modus, Zahl der Bilder, Textureinstellung',
+        },
+        {
+          title: 'Die echte Datei herunterladen',
+          note: 'Das Format, das du auslieferst, kein Screenshot',
+        },
+        { title: 'Alle Dateien in einem Viewer öffnen', note: 'Gleiche Kamera, gleiches Licht' },
+        { title: 'Am Produkt bewerten', note: 'Umriss, Rückseite, Materialien, Datei öffnet sich' },
+      ],
+      scores: ['Bestätigt', 'Unsicher', 'Falsch'],
+    },
+    it: {
+      steps: [
+        {
+          title: 'Le stesse foto per ogni strumento',
+          note: 'Un prodotto semplice, uno con parti sottili o un’apertura',
+        },
+        {
+          title: 'Annota ogni prova',
+          note: 'Versione del modello, modalità, numero di immagini, impostazione delle texture',
+        },
+        { title: 'Scarica il file vero', note: 'Il formato che consegnerai, non uno screenshot' },
+        { title: 'Apri tutti i file in un visualizzatore', note: 'Stessa camera, stessa luce' },
+        {
+          title: 'Valuta rispetto al prodotto',
+          note: 'Sagoma, retro, materiali, il file si apre',
+        },
+      ],
+      scores: ['Confermato', 'Incerto', 'Sbagliato'],
+    },
   },
   function GeneratorFairTest({ t }) {
     const icons = [Images, SlidersHorizontal, Download, Eye, ClipboardCheck];

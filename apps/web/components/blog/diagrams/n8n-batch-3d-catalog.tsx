@@ -34,6 +34,77 @@ export const catalogRowStates = defineDiagram(
       saved: 'Se guarda en la fila después de cada paso',
       fields: ['sku', 'source_version', 'idempotency_key', 'render_id', 'state', 'media_id'],
     },
+    fr: {
+      row: { title: 'Ligne du catalogue', note: 'Un SKU et une version de la photo' },
+      claim: {
+        title: 'Réserve la ligne',
+        note: 'Un seul processus la mène jusqu’à l’enregistrement',
+      },
+      resume: { title: 'ID de rendu présent', note: 'Lis ce rendu et continue' },
+      create: {
+        title: 'Pas d’ID de rendu',
+        note: 'Crée l’aperçu avec la clé enregistrée',
+      },
+      review: {
+        title: 'Valide l’aperçu',
+        note: 'Accepte ou refuse cette version de la photo',
+      },
+      build: { title: 'Construis', note: 'Payant, avec le plafond de crédits validé' },
+      deliver: {
+        title: 'Livre',
+        note: 'Importe, associe et enregistre l’ID du fichier en boutique',
+      },
+      saved: 'Enregistré sur la ligne après chaque étape',
+      fields: ['sku', 'source_version', 'idempotency_key', 'render_id', 'state', 'media_id'],
+    },
+    pt: {
+      row: { title: 'Linha do catálogo', note: 'Um SKU e uma versão da fotografia' },
+      claim: { title: 'Reserva a linha', note: 'Um só processo fica com ela até a gravar' },
+      resume: { title: 'Há ID de render', note: 'Lê esse render e continua' },
+      create: { title: 'Não há ID de render', note: 'Cria a pré-visualização com a chave gravada' },
+      review: {
+        title: 'Revê a pré-visualização',
+        note: 'Aprova ou rejeita esta versão da fotografia',
+      },
+      build: { title: 'Cria o modelo', note: 'Pago, com o limite de créditos aprovado' },
+      deliver: { title: 'Entrega', note: 'Carrega, associa e grava o ID do ficheiro na loja' },
+      saved: 'Gravado na linha depois de cada passo',
+      fields: ['sku', 'source_version', 'idempotency_key', 'render_id', 'state', 'media_id'],
+    },
+    de: {
+      row: { title: 'Katalogzeile', note: 'Eine SKU und eine Fotoversion' },
+      claim: {
+        title: 'Zeile reservieren',
+        note: 'Ein Prozess hält sie, bis sie wieder gespeichert ist',
+      },
+      resume: { title: 'Render-ID gespeichert', note: 'Diesen Render lesen und fortsetzen' },
+      create: {
+        title: 'Keine Render-ID',
+        note: 'Vorschau mit dem gespeicherten Schlüssel erstellen',
+      },
+      review: { title: 'Vorschau prüfen', note: 'Diese Fotoversion freigeben oder ablehnen' },
+      build: { title: 'Bauen', note: 'Kostenpflichtig, gedeckelt durch die freigegebenen Credits' },
+      deliver: { title: 'Ausliefern', note: 'Hochladen, zuordnen, Medien-ID des Shops speichern' },
+      saved: 'Nach jedem Schritt in der Zeile gespeichert',
+      fields: ['sku', 'source_version', 'idempotency_key', 'render_id', 'state', 'media_id'],
+    },
+    it: {
+      row: { title: 'Riga del catalogo', note: 'Uno SKU e una revisione della foto' },
+      claim: {
+        title: 'Prenota la riga',
+        note: 'La gestisce un solo processo finché non la salva di nuovo',
+      },
+      resume: { title: 'ID del render salvato', note: 'Leggi quel render e riprendilo' },
+      create: { title: 'Nessun ID del render', note: 'Crea l’anteprima con la chiave salvata' },
+      review: {
+        title: 'Controlla l’anteprima',
+        note: 'Approva o scarta questa revisione della foto',
+      },
+      build: { title: 'Costruisci', note: 'A pagamento, entro i crediti approvati' },
+      deliver: { title: 'Consegna', note: 'Carica, collega, salva l’ID del file nel negozio' },
+      saved: 'Salvato sulla riga dopo ogni passaggio',
+      fields: ['sku', 'source_version', 'idempotency_key', 'render_id', 'state', 'media_id'],
+    },
   },
   function CatalogRowStates({ t }) {
     return (

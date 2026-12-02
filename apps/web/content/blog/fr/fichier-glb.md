@@ -66,7 +66,7 @@ Les normales coûtent 12 octets par sommet, trois nombres de 4 octets : un mail
 Il te faut une visionneuse, pas un convertisseur. Celles-ci ouvrent les GLB sans configuration :
 
 - Dans un navigateur : glisse le fichier dans le [Babylon.js Sandbox](https://sandbox.babylonjs.com/) ou dans l’[éditeur de model-viewer](https://modelviewer.dev/editor/).
-- Dans Blender : [Fichier, Importer, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html) (.glb/.gltf).
+- Dans Blender : [Fichier, Importer, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) (.glb/.gltf).
 - Dans du code : three.js et Babylon.js chargent directement le GLB, et Unity le lit avec le [paquet glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.0/manual/index.html).
 - Sur Android : [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) de Google ouvre un GLB lié depuis une page web, en 3D ou en réalité augmentée.
 

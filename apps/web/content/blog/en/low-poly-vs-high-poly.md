@@ -83,16 +83,16 @@ Tangent space is Blender's default and the space glTF expects, so the baked imag
 
 ## What did halving one table's triangles change?
 
-We imported the coffee table into Blender 5.2.3 and exported it twice with the same GLB settings. The second copy had Decimate Collapse at a Ratio of 0.5, which took it from 16,228 to 8,114 triangles. The file went from 1,687,180 to 863,068 bytes.
+We imported the Easy Render dining table into Blender 5.2.3 and exported it twice with the same GLB settings. The second copy had Decimate Collapse at a Ratio of 0.5, which took it from 11,890 to 5,944 triangles. The file only went from 4,935,920 to 4,332,500 bytes, because one 3.7 MB texture makes up most of it.
 
-![Side view of the coffee table export with 16,228 triangles, a round wooden top on slab supports](/blog/figures/low-poly-vs-high-poly/coffee-baseline-side.jpg "Blender render of the baseline export, 16,228 triangles, side view.")
-![The same side view after decimation to 8,114 triangles, with the same outline](/blog/figures/low-poly-vs-high-poly/coffee-decimated-side.jpg "The decimated export, 8,114 triangles, with the same camera and light.")
+![Side view of the dining table export with 11,890 triangles: a dark wood top and apron on four square legs](/blog/figures/low-poly-vs-high-poly/table-baseline-side.webp "Blender 5.2.3 render of the baseline export, 11,890 triangles, side view.")
+![The same side view after decimation to 5,944 triangles, with the same outline](/blog/figures/low-poly-vs-high-poly/table-decimated-side.webp "The decimated export, 5,944 triangles, with the same camera and light.")
 
-From the side, the two renders are hard to tell apart. The top's edge, the gap between the slab supports and the wood grain all hold, because the grain lives in the texture and a broad, gentle curve needs fewer segments than a tight one.
+From the side, the two renders are hard to tell apart. The edge of the top, the apron, the square legs and the wood grain all hold, because the grain lives in the texture and flat, straight faces keep their shape with very few triangles.
 
 That result belongs to this shape. A chair with thin turned spindles has less room, since each spindle needs its own ring of segments to stay round, and the same Ratio would flatten them long before it touched the seat.
 
-For what the halving did to the file size, see [how to compress a GLB](/learn/compress-glb).
+On this table, halving the triangles barely changed the download, because the texture is most of the file. What to do about the texture is in [how to compress a GLB](/learn/compress-glb).
 
 ## How do you decide between the two versions?
 

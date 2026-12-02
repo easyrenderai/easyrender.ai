@@ -40,9 +40,9 @@ Abre primero el GLB por separado, para saber cómo debe verse antes de que inter
 1. **Míralo de pie y de frente.** La [especificación de glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) define +Y como arriba y dice que el frente de un modelo mira hacia +Z, con todas las distancias en metros. Un mueble bien hecho se apoya sobre sus patas en el visor.
 2. **Ten a mano sus medidas.** Ancho, fondo y alto de la ficha del fabricante. Compararás con ellas la pieza importada, no con el visor.
 3. **Revisa el formato de las texturas.** El glTF básico contempla PNG y JPEG. Un GLB optimizado para la web puede llevar texturas WebP mediante una extensión; si SketchUp lo importa sin color, vuelve a exportarlo con texturas JPEG.
-4. **Cuenta los triángulos.** Una pieza que colocas muchas veces se multiplica. El GLB de la mesa auxiliar de la imagen tiene 16.228 triángulos, así que ocho en una escena son unos 130.000.
+4. **Cuenta los triángulos.** Una pieza que colocas muchas veces se multiplica. El GLB de la mesilla de la imagen tiene 69.910 triángulos, así que ocho en una escena son unos 560.000.
 
-![Una mesa auxiliar redonda de madera clara con dos patas de tablón, de pie sobre un suelo gris, renderizada en Blender](/blog/figures/import-furniture-models-into-sketchup/reference-check.webp "Render en Blender 5.2.3 de un GLB real de Easy Render, una mesa auxiliar, importado sin cambios: está de pie con la base sobre el suelo, la referencia con la que comparar lo que enseña SketchUp tras importar.")
+![Una mesilla de madera marrón con dos cajones, de pie sobre un suelo gris, vista de tres cuartos con los frentes de los cajones a la derecha, renderizada en Blender](/blog/figures/import-furniture-models-into-sketchup/bedside-reference-check.webp "Render en Blender 5.2.3 del GLB de la mesilla de Easy Render, importado sin cambios: está de pie con el zócalo sobre el suelo, la referencia con la que comparar lo que enseña SketchUp tras importar.")
 
 ## ¿Cómo importas un GLB en SketchUp, paso a paso?
 

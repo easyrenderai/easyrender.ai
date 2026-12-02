@@ -25,6 +25,38 @@ export const objFbxPackages = defineDiagram(
         carries: 'Mesh, materials, object hierarchy, skeleton and animation.',
       },
     },
+    fr: {
+      obj: {
+        heading: 'Livraison en OBJ',
+        files: [
+          {
+            name: 'model.obj',
+            title: 'Géométrie en texte',
+            note: 'Sommets, faces, UV et normales',
+          },
+          {
+            name: 'model.mtl',
+            title: 'Fichier de matériaux',
+            note: 'Pointe vers les images par chemin',
+          },
+          { name: 'textures/', title: 'Images séparées', note: 'Doivent rester à côté du MTL' },
+        ],
+        carries:
+          'Maillage statique et matériaux simples. Ni squelette, ni animation, ni hiérarchie.',
+      },
+      fbx: {
+        heading: 'Livraison en FBX',
+        files: [
+          {
+            name: 'model.fbx',
+            title: 'Un seul fichier binaire',
+            note: 'Maillage, matériaux et hiérarchie',
+          },
+          { name: 'intégrées', title: 'Images à l’intérieur', note: 'Avec Copy et Embed Textures' },
+        ],
+        carries: 'Maillage, matériaux, hiérarchie d’objets, squelette et animation.',
+      },
+    },
     es: {
       obj: {
         heading: 'Entrega en OBJ',
@@ -55,6 +87,92 @@ export const objFbxPackages = defineDiagram(
           { name: 'incrustadas', title: 'Imágenes dentro', note: 'Con Copy y Embed Textures' },
         ],
         carries: 'Malla, materiales, jerarquía de objetos, esqueleto y animación.',
+      },
+    },
+    pt: {
+      obj: {
+        heading: 'Entrega em OBJ',
+        files: [
+          {
+            name: 'model.obj',
+            title: 'Geometria em texto',
+            note: 'Vértices, faces, UV e normais',
+          },
+          {
+            name: 'model.mtl',
+            title: 'Ficheiro de materiais',
+            note: 'Aponta para as imagens pelo caminho',
+          },
+          { name: 'textures/', title: 'Imagens soltas', note: 'Têm de ficar junto ao MTL' },
+        ],
+        carries: 'Malha estática e materiais básicos. Sem esqueleto, sem animação, sem hierarquia.',
+      },
+      fbx: {
+        heading: 'Entrega em FBX',
+        files: [
+          {
+            name: 'model.fbx',
+            title: 'Um só ficheiro binário',
+            note: 'Malha, materiais e hierarquia',
+          },
+          { name: 'incorporadas', title: 'Imagens no interior', note: 'Com Copy e Embed Textures' },
+        ],
+        carries: 'Malha, materiais, hierarquia de objetos, esqueleto e animação.',
+      },
+    },
+    it: {
+      obj: {
+        heading: 'Consegna in OBJ',
+        files: [
+          { name: 'model.obj', title: 'Geometria in testo', note: 'Vertici, facce, UV e normali' },
+          {
+            name: 'model.mtl',
+            title: 'File dei materiali',
+            note: 'Punta alle immagini per percorso',
+          },
+          { name: 'textures/', title: 'Immagini sciolte', note: 'Devono restare accanto all’MTL' },
+        ],
+        carries: 'Mesh statica e materiali di base. Niente scheletro, animazione o gerarchia.',
+      },
+      fbx: {
+        heading: 'Consegna in FBX',
+        files: [
+          {
+            name: 'model.fbx',
+            title: 'Un unico file binario',
+            note: 'Mesh, materiali e gerarchia',
+          },
+          {
+            name: 'incorporate',
+            title: 'Immagini al suo interno',
+            note: 'Con Copy ed Embed Textures',
+          },
+        ],
+        carries: 'Mesh, materiali, gerarchia degli oggetti, scheletro e animazione.',
+      },
+    },
+    de: {
+      obj: {
+        heading: 'OBJ-Lieferung',
+        files: [
+          {
+            name: 'model.obj',
+            title: 'Geometrie als Text',
+            note: 'Vertices, Flächen, UVs, Normalen',
+          },
+          { name: 'model.mtl', title: 'Materialdatei', note: 'Verweist per Pfad auf die Bilder' },
+          { name: 'textures/', title: 'Lose Bilder', note: 'Müssen neben der MTL bleiben' },
+        ],
+        carries:
+          'Statisches Mesh und einfache Materialien. Kein Skelett, keine Animation, keine Hierarchie.',
+      },
+      fbx: {
+        heading: 'FBX-Lieferung',
+        files: [
+          { name: 'model.fbx', title: 'Eine Binärdatei', note: 'Mesh, Materialien und Hierarchie' },
+          { name: 'embedded', title: 'Bilder darin', note: 'Mit Copy und Embed Textures' },
+        ],
+        carries: 'Mesh, Materialien, Objekthierarchie, Skelett und Animation.',
       },
     },
   },

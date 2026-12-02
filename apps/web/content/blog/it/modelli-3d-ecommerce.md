@@ -90,7 +90,7 @@ Polycam e [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobi
 
 Meshy, Tripo ed Easy Render partono da un'immagine. È il metodo disponibile quando hai solo la foto del fornitore: dato che mostra un solo lato, controlla nell'anteprima il retro rimasto fuori campo.
 
-![Nove viste di un vaso in gres opaco, generate da una sola foto prodotto](/showcase/vase-angles.jpg "Tavola di viste generata da Easy Render da una foto di un vaso in gres, senza ritocchi. Forme rotonde e opache sono un caso semplice.")
+![Quattro render dello stesso modello di vaso in gres opaco color crema, ruotato di un quarto di giro tra una vista e l’altra, su un pavimento grigio](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "Il modello del vaso che Easy Render ha creato da una foto prodotto, renderizzato in Blender 5.2.3 da quattro lati, a un quarto di giro di distanza. Forme rotonde e opache sono un caso semplice.")
 
 Lo scegliamo per cataloghi basati su foto dei fornitori. Loghi piccoli, intrecci aperti e lati fuori campo sono informazioni difficili da leggere in una sola foto; la guida su [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta tutti i metodi.
 

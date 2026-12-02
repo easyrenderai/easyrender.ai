@@ -41,7 +41,7 @@ Controlla che siano presenti tutti e cinque i campi e che i due elenchi siano ar
 
 Il vaso della galleria Easy Render mostra la foto originale, le viste generate e il modello esportato. Il modello interattivo è un file GLB, la versione binaria del [formato glTF di Khronos](https://www.khronos.org/gltf/). Aprilo a parte e confronta la sagoma e la resa della superficie con la foto.
 
-![Foto originale del vaso, viste generate e immagine del modello 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Esempio Easy Render. Al centro ci sono le viste generate, a destra un’immagine statica del modello.")
+![Viste generate del vaso e immagine del modello 3D](/blog/figures/n8n-product-pages-images-3d/angles-and-model.jpg "Esempio Easy Render. A sinistra ci sono le viste generate, a destra un’immagine statica del modello.")
 
 | File                 | Esempio                                                 |
 | -------------------- | ------------------------------------------------------- |

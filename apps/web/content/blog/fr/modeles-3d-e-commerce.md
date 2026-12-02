@@ -90,7 +90,7 @@ Verdict : la meilleure voie pour des pièces texturées qui sont dans ta réser
 
 Les outils d’image vers 3D comme Meshy, Tripo et Easy Render partent d’une seule image. C’est la seule voie quand tu as une photo fournisseur et pas d’accès au produit. La photo ne montre qu’un côté : contrôle l’arrière dans l’aperçu avant de garder le modèle.
 
-![Neuf vues d’un vase en grès mat, dessinées à partir d’une seule photo produit](/showcase/vase-angles.jpg "Une planche de vues qu’Easy Render a dessinée à partir d’une photo d’un vase en grès, sans retouche. Les objets ronds et mats comme celui-ci sont le cas facile.")
+![Quatre rendus du même modèle de vase en grès mat couleur crème, tourné d’un quart de tour entre chaque vue, sur un sol gris](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "Le modèle de vase qu’Easy Render a construit à partir d’une photo produit, rendu dans Blender 5.2.3 sous quatre côtés, à un quart de tour d’écart. Les objets ronds et mats comme celui-ci sont le cas facile.")
 
 Verdict : la voie pour un catalogue construit à partir de photos fournisseur. Les logos fins, les tressages ajourés et une face que la photo n’a jamais montrée se lisent plus difficilement sur une seule image. Quelle que soit la voie, le fichier livré se contrôle de la même façon : [le fichier GLB : l’ouvrir, le vérifier, l’alléger](/fr/guides/fichier-glb) détaille ces vérifications.
 

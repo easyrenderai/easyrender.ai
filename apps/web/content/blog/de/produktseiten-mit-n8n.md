@@ -41,7 +41,7 @@ Prüfe in n8n, ob alle Felder vorhanden sind und beide Listen als Arrays vorlieg
 
 Das Vasenbeispiel zeigt, was du pro Artikel ablegen kannst: das Ausgangsfoto, die ausgewählten Ansichten und das Modell. Das interaktive Modell liegt als GLB-Datei vor, der binären Variante des [glTF-Formats](https://www.khronos.org/gltf/). Öffne sie separat und vergleiche die sichtbare Form und Oberfläche mit dem Foto.
 
-![Ausgangsfoto der Vase, generierte Ansichten und ein Standbild des 3D-Modells](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Easy-Render-Beispiel. In der Mitte stehen die generierten Ansichten, rechts ein Standbild des Modells.")
+![Generierte Ansichten der Vase und ein Standbild des 3D-Modells](/blog/figures/n8n-product-pages-images-3d/angles-and-model.jpg "Easy-Render-Beispiel. Links stehen die generierten Ansichten, rechts ein Standbild des Modells.")
 
 | Datei        | Beispiel                                      |
 | ------------ | --------------------------------------------- |

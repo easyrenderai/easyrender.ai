@@ -55,9 +55,9 @@ Las medidas salen de la ficha del fabricante o de tu metro, nunca de calcular a 
 
 Casi todo lo que hace que un mueble parezca pegado encima ocurre donde toca el suelo. Una pieza que flota unos centímetros proyecta una sombra que empieza lejos de sus patas, y el ojo nota ese hueco antes que la tela.
 
-![Dos renders en Blender de la misma mesa de comedor de madera oscura sobre un suelo gris con una luz solar: a la izquierda flota un poco y sus sombras empiezan lejos de las patas, a la derecha se apoya en el suelo](/blog/figures/3d-furniture-models-home-staging/floor-contact.webp "Dos renders en Cycles de un GLB real de Easy Render, una mesa de comedor, en Blender 5.2.3, con la misma cámara y luz. Izquierda: una copia elevada 6 cm, con las sombras separadas de las patas. Derecha: el punto más bajo en cero y la sombra unida a cada pata.")
+![Dos renders en Blender de la misma mesa auxiliar redonda de madera sobre un suelo gris con una luz solar: a la izquierda flota un poco y la sombra empieza lejos de las patas, a la derecha las patas se apoyan en el suelo y tocan su sombra](/blog/figures/3d-furniture-models-home-staging/coffee-floor-contact.webp "Dos renders en Cycles del GLB de la mesa auxiliar de Easy Render en Blender 5.2.3, con la misma cámara y luz. Izquierda: una copia elevada 6 cm, con la sombra separada de las patas. Derecha: el punto más bajo en cero y la sombra unida a las patas donde tocan el suelo.")
 
-Esa comparación la hemos renderizado nosotros: la misma mesa de Easy Render, una luz solar, Cycles a 96 muestras, una vez elevada 6 cm y otra apoyada en el suelo. La diferencia está al pie de cada pata y en ningún otro sitio.
+Esa comparación la hemos renderizado nosotros: la misma mesa auxiliar de Easy Render, una luz solar, Cycles a 256 muestras, una vez elevada 6 cm y otra apoyada en el suelo. La diferencia está donde las patas tocan el suelo y en ningún otro sitio.
 
 ![Esquema de seis pasos de colocación en orden: orientar, fijar el origen, medidas de la ficha técnica, colocar en la estancia, igualar la luz y revisar desde las cámaras, cada uno con la comprobación que lo cierra](diagram:staging-placement-flow "Esquema: el orden en que colocamos un mueble 3D en una escena. Cada paso termina con una comprobación, así que un error se detecta donde empieza.")
 

@@ -68,7 +68,7 @@ Normals cost 12 bytes per vertex, three numbers of 4 bytes each, so a mesh of 8,
 You need a viewer, not a converter. These open GLB files without extra setup:
 
 - In a browser: drag the file into the [Babylon.js Sandbox](https://sandbox.babylonjs.com/), the [model-viewer editor](https://modelviewer.dev/editor/) or the free [Easy Render 3D viewer](/3d-viewer), which lists the triangles, textures and file size under the model.
-- In Blender: [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html) (.glb/.gltf).
+- In Blender: [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) (.glb/.gltf).
 - In code: three.js and Babylon.js load GLB directly, and Unity reads it through the [glTFast package](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.0/manual/index.html).
 - On Android: Google's [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) opens a GLB linked from a web page, in 3D or in AR.
 

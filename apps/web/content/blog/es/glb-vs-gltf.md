@@ -34,7 +34,7 @@ Cada paquete tiene incluso su propio tipo de contenido, `model/gltf+json` y `mod
 
 ## ¿Qué cambió al exportar el mismo jarrón?
 
-Exportamos el mismo jarrón de gres dos veces en Blender 5.2.3, una como glTF Binary y otra como glTF Separate. El jarrón tiene 16.708 triángulos y una textura de color WebP de 1024 píxeles. Entre las dos exportaciones no cambiamos nada más.
+Exportamos el mismo jarrón de gres dos veces en Blender 5.2.3, una como glTF binario y otra como glTF separado. El jarrón tiene 16.708 triángulos y una textura de color WebP de 1024 píxeles. Entre las dos exportaciones no cambiamos nada más.
 
 | Archivo de la entrega     | GLB (bytes)        | glTF separado (bytes) |
 | ------------------------- | ------------------ | --------------------- |
@@ -95,7 +95,7 @@ Los acabados son la única ventaja real de los archivos separados en la web. Cua
 
 No se pierde nada en ninguna dirección, porque el contenido es el mismo. Tienes tres caminos, de más a menos preparación.
 
-- En Blender: importa el archivo y ve a Archivo, Exportar, glTF 2.0; en Formato elige glTF Binary (.glb) o glTF Separate (.gltf + .bin + texturas). El [manual de glTF de Blender](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html) recoge el resto de opciones.
+- En Blender: importa el archivo y ve a Archivo, Exportar, glTF 2.0; en Formato elige glTF binario (.glb) o glTF separado (.gltf + .bin + texturas). El [manual de glTF de Blender](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html) recoge el resto de opciones.
 - Desde la línea de comandos: [glTF Transform](https://gltf-transform.dev/cli) reempaqueta un archivo con `gltf-transform copy modelo.glb modelo.gltf`, y al revés intercambiando los dos nombres.
 - En el navegador: el [convertidor 3D de Easy Render](/es/convertidor-3d) genera un GLB, o un glTF en un solo JSON con los datos incrustados, en tu propio dispositivo.
 

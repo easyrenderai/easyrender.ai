@@ -83,16 +83,16 @@ El espacio tangente es el que Blender usa por defecto y el que espera glTF, así
 
 ## ¿Qué cambió al quitar la mitad de los triángulos a una mesa?
 
-Importamos la mesa de centro en Blender 5.2.3 y la exportamos dos veces con los mismos ajustes de GLB. La segunda copia llevaba Decimate en Collapse con Ratio 0,5, que la dejó en 8.114 triángulos frente a los 16.228 originales. El archivo pasó de 1.687.180 a 863.068 bytes.
+Importamos la mesa de comedor de Easy Render en Blender 5.2.3 y la exportamos dos veces con los mismos ajustes de GLB. La segunda copia llevaba Decimate en Collapse con Ratio 0,5, que la dejó en 5.944 triángulos frente a los 11.890 originales. El archivo solo pasó de 4.935.920 a 4.332.500 bytes, porque casi todo su peso es una textura de 3,7 MB.
 
-![Vista lateral de la exportación de la mesa de centro con 16.228 triángulos: tablero redondo de madera sobre soportes macizos](/blog/figures/low-poly-vs-high-poly/coffee-baseline-side.jpg "Render en Blender de la exportación de referencia, 16.228 triángulos, vista lateral.")
-![La misma vista lateral tras reducir la malla a 8.114 triángulos, con el mismo contorno](/blog/figures/low-poly-vs-high-poly/coffee-decimated-side.jpg "La exportación reducida, 8.114 triángulos, con la misma cámara y la misma luz.")
+![Vista lateral de la exportación de la mesa de comedor con 11.890 triángulos: tablero y faldón de madera oscura sobre cuatro patas cuadradas](/blog/figures/low-poly-vs-high-poly/table-baseline-side.webp "Render en Blender 5.2.3 de la exportación de referencia, 11.890 triángulos, vista lateral.")
+![La misma vista lateral tras reducir la malla a 5.944 triángulos, con el mismo contorno](/blog/figures/low-poly-vs-high-poly/table-decimated-side.webp "La exportación reducida, 5.944 triángulos, con la misma cámara y la misma luz.")
 
-De lado, cuesta distinguir los dos renders. El canto del tablero, el hueco entre los soportes y la veta de la madera se mantienen, porque la veta va en la textura y una curva amplia y suave necesita menos segmentos que una cerrada.
+De lado, cuesta distinguir los dos renders. El canto del tablero, el faldón, las patas cuadradas y la veta de la madera se mantienen, porque la veta va en la textura y las caras planas y rectas conservan su forma con muy pocos triángulos.
 
 Ese resultado es propio de esta forma. Una silla con barrotes torneados finos tiene menos margen, porque cada barrote necesita su propio anillo de segmentos para seguir siendo redondo, y la misma proporción los aplanaría mucho antes de tocar el asiento.
 
-Lo que supuso esa reducción en el peso del archivo lo tienes en [cómo comprimir un GLB](/es/guias/comprimir-glb).
+En esta mesa, quitar la mitad de los triángulos apenas cambió la descarga, porque la textura es casi todo el archivo. Qué hacer con la textura está en [cómo comprimir un GLB](/es/guias/comprimir-glb).
 
 ## ¿Cómo decides entre las dos versiones?
 

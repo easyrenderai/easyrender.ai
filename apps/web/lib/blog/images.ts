@@ -49,10 +49,8 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   },
   // The base colour texture inside /showcase/clay-vase.glb, copied out of the file unchanged.
   '/blog/figures/glb-file/clay-vase-texture.webp': { width: 1024, height: 1024 },
-  '/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg': {
-    width: 1200,
-    height: 400,
-  },
+  // The angle sheet and model still of the vase sample, side by side; no source photo panel.
+  '/blog/figures/n8n-product-pages-images-3d/angles-and-model.jpg': { width: 800, height: 400 },
   '/blog/figures/n8n-product-pages-images-3d/workflow-en.webp': { width: 1280, height: 720 },
   '/blog/figures/n8n-product-pages-images-3d/workflow-es.webp': { width: 1280, height: 720 },
   '/blog/figures/n8n-product-pages-images-3d/workflow-de.webp': { width: 1280, height: 720 },
@@ -63,11 +61,18 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/figures/augmented-reality-furniture/desktop-es.webp': { width: 1000, height: 588 },
   '/blog/figures/augmented-reality-furniture/phone-en.webp': { width: 780, height: 990 },
   '/blog/figures/augmented-reality-furniture/phone-es.webp': { width: 780, height: 990 },
+  '/blog/figures/augmented-reality-furniture/desktop-de.webp': { width: 1000, height: 588 },
+  '/blog/figures/augmented-reality-furniture/phone-de.webp': { width: 780, height: 990 },
+  '/blog/figures/augmented-reality-furniture/desktop-it.webp': { width: 1000, height: 588 },
+  '/blog/figures/augmented-reality-furniture/phone-it.webp': { width: 780, height: 990 },
   '/blog/figures/furniture-photography/table-source.jpg': { width: 660, height: 660 },
   '/blog/figures/shopify-3d-models/chair-inspection.webp': { width: 960, height: 720 },
-  '/blog/figures/product-photography-angles/armchair-rear-quarter.jpg': { width: 392, height: 391 },
+  // /showcase/bedside-table.glb in Blender 5.2.3, back-right three-quarter, mesh and texture unchanged.
+  '/blog/figures/product-photography-angles/bedside-rear-quarter.webp': { width: 800, height: 800 },
   '/blog/figures/3d-file-formats/blender-reopen.jpg': { width: 640, height: 480 },
-  '/blog/figures/3d-modeling-cost/source-and-review.webp': { width: 1280, height: 468 },
+  // /showcase/clay-vase.jpg on the left; /showcase/clay-vase.glb rendered in Blender 5.2.3 LTS
+  // (Cycles, three-quarter camera) on the right. Mesh and texture untouched.
+  '/blog/figures/3d-modeling-cost/clay-vase-source-and-review.webp': { width: 1280, height: 468 },
   '/blog/figures/white-background-product-photography/vase-edge.jpg': { width: 435, height: 474 },
   '/blog/figures/blender-export-glb/base-color-test.webp': { width: 1608, height: 600 },
   '/blog/figures/glb-vs-gltf/vase-gltf-render.jpg': { width: 640, height: 480 },
@@ -77,10 +82,18 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   },
   '/blog/figures/compress-glb/coffee-baseline-quarter.jpg': { width: 640, height: 480 },
   '/blog/figures/compress-glb/coffee-decimated-quarter.jpg': { width: 640, height: 480 },
+  '/blog/figures/n8n-image-to-3d-workflow/polling-diagram-de.webp': { width: 1280, height: 720 },
   '/blog/figures/n8n-image-to-3d-workflow/polling-diagram-en.webp': { width: 1280, height: 720 },
   '/blog/figures/n8n-image-to-3d-workflow/polling-diagram-es.webp': { width: 1280, height: 720 },
+  '/blog/figures/n8n-image-to-3d-workflow/polling-diagram-fr.webp': { width: 1280, height: 720 },
+  '/blog/figures/n8n-image-to-3d-workflow/polling-diagram-it.webp': { width: 1280, height: 720 },
+  '/blog/figures/n8n-image-to-3d-workflow/polling-diagram-pt.webp': { width: 1280, height: 720 },
   '/blog/figures/n8n-ai-agent-3d-mcp/agent-en.webp': { width: 1280, height: 720 },
   '/blog/figures/n8n-ai-agent-3d-mcp/agent-es.webp': { width: 1280, height: 720 },
+  '/blog/figures/n8n-ai-agent-3d-mcp/agent-pt.webp': { width: 1280, height: 720 },
+  '/blog/figures/n8n-ai-agent-3d-mcp/agent-fr.webp': { width: 1280, height: 720 },
+  '/blog/figures/n8n-ai-agent-3d-mcp/agent-de.webp': { width: 1280, height: 720 },
+  '/blog/figures/n8n-ai-agent-3d-mcp/agent-it.webp': { width: 1280, height: 720 },
 
   '/blog/figures/product-photography-lighting/matte-setup.webp': { width: 1216, height: 510 },
   '/blog/figures/product-photography-lighting/gloss-setup.webp': { width: 1216, height: 510 },
@@ -91,8 +104,7 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   // from its own empty folder in Blender 5.2.3 and rendered with the same camera and light.
   '/blog/figures/obj-vs-fbx/reopen-pair.webp': { width: 1296, height: 600 },
 
-  // /showcase/table.jpg and /showcase/table-angles.png, resized to WebP, nothing else changed.
-  '/blog/figures/n8n-batch-3d-catalog/table-source.webp': { width: 800, height: 800 },
+  // /showcase/table-angles.png, resized to WebP, nothing else changed.
   '/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp': { width: 1024, height: 1024 },
   // /showcase/table.glb imported into Blender 5.2.3 LTS and rendered in Cycles in a scene set up by
   // a Python script (floor, two area lights, three-quarter camera). Mesh and texture untouched.
@@ -100,39 +112,40 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
     width: 1280,
     height: 720,
   },
-  // The coffee table GLB exported from Blender 5.2.3 before and after Decimate Collapse 0.5
-  // (16,228 and 8,114 triangles), side view, same camera and light (docs/blog/drafts/evidence).
-  '/blog/figures/low-poly-vs-high-poly/coffee-baseline-side.jpg': { width: 640, height: 480 },
-  '/blog/figures/low-poly-vs-high-poly/coffee-decimated-side.jpg': { width: 640, height: 480 },
-  // Crops of /showcase/table.jpg (the table) and of the top row of /showcase/table-angles.png,
-  // the row resized to 1200 px wide; nothing else changed.
-  '/blog/figures/best-ai-3d-model-generators/table-photo-crop.jpg': { width: 800, height: 460 },
-  '/blog/figures/best-ai-3d-model-generators/table-sheet-top-row.jpg': {
+  // Renders made for one guide each in Blender 5.2.3 LTS from a Python script: the showcase GLB
+  // imported unchanged and moved as a whole to stand on a shadow-catching floor, area or sun
+  // lights, Cycles with denoising, composited on flat grey. Mesh, texture and colour untouched.
+  //
+  // /showcase/table.glb exported as GLB twice with the same default settings, the second time with
+  // Decimate Collapse 0.5 (11,890 and 5,944 triangles counted in the reopened files), each export
+  // reopened and rendered from the side with the same camera and light.
+  '/blog/figures/low-poly-vs-high-poly/table-baseline-side.webp': { width: 960, height: 540 },
+  '/blog/figures/low-poly-vs-high-poly/table-decimated-side.webp': { width: 960, height: 540 },
+  // /showcase/vase.glb from the front and from behind, same light.
+  '/blog/figures/best-ai-3d-model-generators/vase-front-back.webp': { width: 1288, height: 800 },
+  // /showcase/swivel-chair.glb from the front, three-quarter, side and back, and a close-up of
+  // the seat's front edge over the swivel base.
+  '/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp': {
+    width: 1208,
+    height: 1208,
+  },
+  '/blog/figures/furniture-product-page-best-practices/swivel-chair-detail.webp': {
     width: 1200,
-    height: 275,
+    height: 800,
   },
-
-  // Crops of /showcase/table-angles.png at its own resolution: the top row (front, three-quarter
-  // and side views) and the finish close-up cell. Not resized or re-coloured.
-  '/blog/figures/furniture-product-page-best-practices/table-gallery-views.jpg': {
-    width: 2048,
-    height: 430,
-  },
-  '/blog/figures/furniture-product-page-best-practices/table-finish-detail.jpg': {
-    width: 555,
-    height: 296,
-  },
-  // /showcase/table.glb in Blender 5.2.3 LTS, Cycles at 96 samples, one sun light, same camera:
-  // a copy raised 6 cm on the left, the lowest point at zero on the right. Mesh and texture untouched.
-  '/blog/figures/3d-furniture-models-home-staging/floor-contact.webp': {
+  // /showcase/coffee-table.glb, one sun light, same camera: a copy raised 6 cm on the left, the
+  // lowest point at zero on the right.
+  '/blog/figures/3d-furniture-models-home-staging/coffee-floor-contact.webp': {
     width: 1600,
     height: 600,
   },
-  // /showcase/coffee-table.glb in Blender 5.2.3 LTS, Cycles, upright on a floor plane at zero.
-  '/blog/figures/import-furniture-models-into-sketchup/reference-check.webp': {
-    width: 800,
-    height: 530,
+  // /showcase/bedside-table.glb, three-quarter view, upright on the floor plane at zero.
+  '/blog/figures/import-furniture-models-into-sketchup/bedside-reference-check.webp': {
+    width: 1200,
+    height: 800,
   },
+  // /showcase/vase.glb from four three-quarter angles, 90 degrees apart.
+  '/blog/figures/3d-models-for-ecommerce/vase-model-views.webp': { width: 1618, height: 520 },
 
   // Drawn illustrations, see ILLUSTRATION_DIR below.
   '/blog/illustrations/product-photography-lighting/hero.webp': { width: 1280, height: 720 },

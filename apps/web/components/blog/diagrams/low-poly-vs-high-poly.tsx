@@ -27,6 +27,34 @@ export const silhouetteSegments = defineDiagram(
         { sides: 48, title: '48 segmentos', note: 'Liso de cerca' },
       ],
     },
+    fr: {
+      columns: [
+        { sides: 8, title: '8 segments', note: 'Les angles se voient' },
+        { sides: 16, title: '16 segments', note: 'Lisse vu de loin' },
+        { sides: 48, title: '48 segments', note: 'Lisse de près' },
+      ],
+    },
+    pt: {
+      columns: [
+        { sides: 8, title: '8 segmentos', note: 'Veem-se cantos' },
+        { sides: 16, title: '16 segmentos', note: 'Liso quando pequeno' },
+        { sides: 48, title: '48 segmentos', note: 'Liso ao perto' },
+      ],
+    },
+    de: {
+      columns: [
+        { sides: 8, title: '8 Segmente', note: 'Ecken sichtbar' },
+        { sides: 16, title: '16 Segmente', note: 'Glatt, wenn klein' },
+        { sides: 48, title: '48 Segmente', note: 'Glatt aus der Nähe' },
+      ],
+    },
+    it: {
+      columns: [
+        { sides: 8, title: '8 segmenti', note: 'Si vedono gli angoli' },
+        { sides: 16, title: '16 segmenti', note: 'Liscio se visto piccolo' },
+        { sides: 48, title: '48 segmenti', note: 'Liscio da vicino' },
+      ],
+    },
   },
   function SilhouetteSegments({ t }) {
     return (
@@ -96,6 +124,86 @@ export const geometryOrTexture = defineDiagram(
       colour: {
         title: 'Déjalo en la textura de color',
         note: 'Veta de madera, estampado, vetas de mármol, trama de tela',
+      },
+    },
+    fr: {
+      ask: [
+        'Change-t-il la silhouette sous un angle ?',
+        'Accroche-t-il la lumière comme un relief quand le produit tourne ?',
+      ],
+      yes: 'Oui',
+      no: 'Non',
+      geometry: {
+        title: 'Garde-le en géométrie',
+        note: 'Pieds, poignées, bords, ouvertures, jeux entre les pièces',
+      },
+      normal: {
+        title: 'Bake-le dans une normal map',
+        note: 'Coutures, sculptures peu profondes, surpiqûres, joints',
+      },
+      colour: {
+        title: 'Laisse-le dans la texture de couleur',
+        note: 'Fil du bois, imprimé, veines du marbre, trame du tissu',
+      },
+    },
+    pt: {
+      ask: [
+        'Muda o contorno a partir de algum ângulo?',
+        'Apanha luz como relevo quando o produto roda?',
+      ],
+      yes: 'Sim',
+      no: 'Não',
+      geometry: {
+        title: 'Mantém-no como geometria',
+        note: 'Pernas, pegas, rebordos, aberturas, folgas entre peças',
+      },
+      normal: {
+        title: 'Faz o bake num mapa de normais',
+        note: 'Costuras, entalhes pouco fundos, pespontos, juntas',
+      },
+      colour: {
+        title: 'Deixa-o na textura de cor',
+        note: 'Veio da madeira, estampado, veios do mármore, trama do tecido',
+      },
+    },
+    de: {
+      ask: [
+        'Ändert es aus irgendeinem Winkel den Umriss?',
+        'Fängt es beim Drehen Licht wie ein Relief?',
+      ],
+      yes: 'Ja',
+      no: 'Nein',
+      geometry: {
+        title: 'Als Geometrie behalten',
+        note: 'Beine, Griffe, Ränder, Öffnungen, Fugen zwischen Teilen',
+      },
+      normal: {
+        title: 'In eine Normal Map backen',
+        note: 'Nähte, flache Schnitzereien, Steppnähte, Fugenlinien',
+      },
+      colour: {
+        title: 'In der Farbtextur lassen',
+        note: 'Holzmaserung, Druck, Marmoräderung, Stoffbindung',
+      },
+    },
+    it: {
+      ask: [
+        'Cambia la sagoma da qualche angolazione?',
+        'Prende la luce come un rilievo quando il prodotto ruota?',
+      ],
+      yes: 'Sì',
+      no: 'No',
+      geometry: {
+        title: 'Tienilo come geometria',
+        note: 'Gambe, maniglie, bordi, aperture, spazi tra le parti',
+      },
+      normal: {
+        title: 'Fanne il bake in una normal map',
+        note: 'Cuciture, intagli poco profondi, impunture, linee dei pannelli',
+      },
+      colour: {
+        title: 'Lascialo nella texture di colore',
+        note: 'Venatura del legno, stampa, venature del marmo, trama del tessuto',
       },
     },
   },

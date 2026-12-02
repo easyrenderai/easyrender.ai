@@ -65,6 +65,102 @@ export const sketchupImportRoutes = defineDiagram(
         note: 'Ponle nombre, fija los ejes en la base y pégalo a superficies horizontales',
       },
     },
+    fr: {
+      question: 'Quel SketchUp as-tu ?',
+      routes: [
+        {
+          title: 'Bureau, Pro ou Studio, 2024 et après',
+          note: 'Fichier → Importer, choisis le .glb et garde l’origine du dessin',
+          file: '.glb',
+        },
+        {
+          title: 'SketchUp pour le Web avec abonnement',
+          note: 'Le glTF n’est pas dans sa liste d’import : apporte un COLLADA zippé avec ses textures',
+          file: '.dae + textures',
+        },
+        {
+          title: 'SketchUp Free dans le navigateur',
+          note: 'Importe seulement .skp, .jpg et .png : enregistre d’abord un .skp depuis une version bureau',
+          file: '.skp',
+        },
+      ],
+      end: {
+        title: 'Créer un composant',
+        note: 'Nomme-le, place les axes à la base et colle-le aux surfaces horizontales',
+      },
+    },
+    pt: {
+      question: 'Que SketchUp tens?',
+      routes: [
+        {
+          title: 'Desktop, Pro ou Studio, 2024 ou posterior',
+          note: 'File → Import, escolhe o .glb e deixa Preserve Drawing Origin ligado',
+          file: '.glb',
+        },
+        {
+          title: 'SketchUp for Web com subscrição',
+          note: 'O glTF não está na lista de importação: leva um COLLADA comprimido com as texturas',
+          file: '.dae + texturas',
+        },
+        {
+          title: 'SketchUp Free no navegador',
+          note: 'Só importa .skp, .jpg e .png: grava primeiro um .skp numa cópia desktop',
+          file: '.skp',
+        },
+      ],
+      end: {
+        title: 'Make Component',
+        note: 'Dá-lhe um nome, põe os eixos na base e cola-o a superfícies horizontais',
+      },
+    },
+    de: {
+      question: 'Welches SketchUp hast du?',
+      routes: [
+        {
+          title: 'Desktop, Pro oder Studio, ab 2024',
+          note: 'Datei → Importieren, die .glb wählen, Zeichnungsursprung beibehalten',
+          file: '.glb',
+        },
+        {
+          title: 'SketchUp for Web im Abo',
+          note: 'glTF steht nicht auf der Importliste: eine COLLADA-Datei mit ihren Texturen zippen',
+          file: '.dae + Texturen',
+        },
+        {
+          title: 'SketchUp Free im Browser',
+          note: 'Importiert nur .skp, .jpg und .png: erst in einer Desktop-Kopie eine .skp speichern',
+          file: '.skp',
+        },
+      ],
+      end: {
+        title: 'Komponente erstellen',
+        note: 'Benennen, Achsen an die Basis legen, Kleben an: Horizontal',
+      },
+    },
+    it: {
+      question: 'Quale SketchUp hai?',
+      routes: [
+        {
+          title: 'Desktop, Pro o Studio, 2024 o successivo',
+          note: 'File → Import, scegli il .glb e lascia attivo Preserve Drawing Origin',
+          file: '.glb',
+        },
+        {
+          title: 'SketchUp for Web in abbonamento',
+          note: 'Il glTF non è tra i formati importabili: porta un COLLADA zippato con le texture',
+          file: '.dae + texture',
+        },
+        {
+          title: 'SketchUp Free nel browser',
+          note: 'Importa solo .skp, .jpg e .png: salva prima un .skp da una copia desktop',
+          file: '.skp',
+        },
+      ],
+      end: {
+        title: 'Make Component',
+        note: 'Dagli un nome, metti gli assi alla base, incollalo alle superfici orizzontali',
+      },
+    },
   },
   function SketchupImportRoutes({ t }) {
     const icons = [Monitor, Globe, Globe];
@@ -108,6 +204,34 @@ export const componentInsertionPoint = defineDiagram(
       red: 'rojo: ancho',
       green: 'verde: fondo',
       blue: 'azul: arriba',
+    },
+    fr: {
+      origin: 'Point d’insertion',
+      originNote: 'coin arrière, au sol',
+      red: 'rouge : largeur',
+      green: 'vert : profondeur',
+      blue: 'bleu : haut',
+    },
+    pt: {
+      origin: 'Ponto de inserção',
+      originNote: 'canto de trás, no chão',
+      red: 'vermelho: largura',
+      green: 'verde: profundidade',
+      blue: 'azul: para cima',
+    },
+    de: {
+      origin: 'Einfügepunkt',
+      originNote: 'hintere Ecke, am Boden',
+      red: 'rot: Breite',
+      green: 'grün: Tiefe',
+      blue: 'blau: oben',
+    },
+    it: {
+      origin: 'Punto di inserimento',
+      originNote: 'angolo posteriore, a terra',
+      red: 'rosso: larghezza',
+      green: 'verde: profondità',
+      blue: 'blu: alto',
     },
   },
   function ComponentInsertionPoint({ t }) {

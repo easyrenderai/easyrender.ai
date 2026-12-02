@@ -23,7 +23,9 @@ export const CLAY_VASE_GLB = {
   texture: 51_354,
 } as const;
 
-const kb = (bytes: number) => `${(bytes / 1024).toFixed(bytes < 10_240 ? 1 : 0)} KB`;
+/** Kilobytes in the reader's number format: 1.4 KB in English, 1,4 KB in Spanish. */
+const kb = (bytes: number, locale: string) =>
+  `${(bytes / 1024).toLocaleString(locale, { maximumFractionDigits: bytes < 10_240 ? 1 : 0 })} KB`;
 
 /** What one real GLB holds, drawn in proportion to its bytes, next to the same model as loose glTF files. */
 export const glbAnatomy = defineDiagram(
@@ -40,6 +42,19 @@ export const glbAnatomy = defineDiagram(
       gltf: 'The same model as glTF',
       gltfFiles: ['clay-vase.gltf', 'clay-vase.bin', 'texture.webp'],
       gltfNote: 'Three files that only work while they stay together.',
+    },
+    es: {
+      file: 'clay-vase.glb',
+      parts: {
+        json: { title: 'Bloque JSON', note: 'Escena, malla y material: la descripción' },
+        indices: { title: 'Triángulos', note: 'Qué vértices forman cada cara' },
+        vertices: { title: 'Vértices', note: 'Posiciones y coordenadas de textura' },
+        texture: { title: 'Textura', note: 'Una imagen WebP de 1024 px' },
+      },
+      bin: 'Bloque BIN: los datos binarios',
+      gltf: 'El mismo modelo en glTF',
+      gltfFiles: ['clay-vase.gltf', 'clay-vase.bin', 'texture.webp'],
+      gltfNote: 'Tres archivos que solo funcionan si van juntos.',
     },
     fr: {
       file: 'clay-vase.glb',
@@ -118,7 +133,7 @@ export const glbAnatomy = defineDiagram(
       gltfNote: 'Três ficheiros que só funcionam em conjunto.',
     },
   },
-  function GlbAnatomy({ t }) {
+  function GlbAnatomy({ t, locale }) {
     const parts = [
       { key: 'json', bytes: CLAY_VASE_GLB.json, icon: FileCode2, ...t.parts.json },
       { key: 'indices', bytes: CLAY_VASE_GLB.indices, icon: FileBox, ...t.parts.indices },
@@ -131,7 +146,7 @@ export const glbAnatomy = defineDiagram(
         <div className="flex items-center justify-between gap-2">
           <Tag className="text-foreground">{t.file}</Tag>
           <span className="font-mono text-xs tabular-nums text-muted-foreground">
-            {kb(CLAY_VASE_GLB.total)}
+            {kb(CLAY_VASE_GLB.total, locale)}
           </span>
         </div>
         {/* One bar, each part as wide as its share of the file's bytes. */}
@@ -152,7 +167,7 @@ export const glbAnatomy = defineDiagram(
               <span className="min-w-0 text-sm leading-snug">
                 <span className="font-medium">{part.title}</span>{' '}
                 <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {kb(part.bytes)}
+                  {kb(part.bytes, locale)}
                 </span>
                 <span className="block text-xs text-muted-foreground">{part.note}</span>
               </span>

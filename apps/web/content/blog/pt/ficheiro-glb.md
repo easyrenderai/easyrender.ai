@@ -66,7 +66,7 @@ As normais ocupam 12 bytes por vértice, três números de 4 bytes: cerca de 96.
 Precisas de um visualizador; não é necessário converter o ficheiro:
 
 - No navegador, arrasta para o [Babylon.js Sandbox](https://sandbox.babylonjs.com/) ou o [editor model-viewer](https://modelviewer.dev/editor/).
-- No Blender, escolhe [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html) (.glb/.gltf).
+- No Blender, escolhe [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) (.glb/.gltf).
 - Em código, three.js e Babylon.js carregam GLB diretamente; Unity usa o [pacote glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.0/manual/index.html).
 - No Android, o [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) abre em 3D ou RA um GLB a partir de uma ligação numa página web.
 

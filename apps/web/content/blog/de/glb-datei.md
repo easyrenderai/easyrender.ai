@@ -66,7 +66,7 @@ Normalen belegen 12 Bytes pro Eckpunkt, drei Zahlen zu je 4 Bytes; bei 8.000 Eck
 Du brauchst einen Betrachter, keinen Konverter. So öffnest du eine GLB ohne zusätzliche Einrichtung:
 
 - Im Browser: Ziehe die Datei in die [Babylon.js Sandbox](https://sandbox.babylonjs.com/) oder den [model-viewer editor](https://modelviewer.dev/editor/).
-- In Blender: [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html) (.glb/.gltf).
+- In Blender: [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) (.glb/.gltf).
 - Im Code: three.js und Babylon.js laden GLB direkt, Unity über das [glTFast-Paket](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.0/manual/index.html).
 - Unter Android: Googles [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) öffnet eine auf einer Webseite verlinkte GLB in 3D oder AR.
 

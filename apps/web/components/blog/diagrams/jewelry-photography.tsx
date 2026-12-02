@@ -13,6 +13,14 @@ export const jewelryLightSetup = defineDiagram(
       ring: 'Ring',
       camera: ['Camera on a tripod', 'focus locked'],
     },
+    fr: {
+      light: 'Lumière',
+      diffusion: ['Diffuseur', 'papier calque'],
+      white: ['Carton blanc', 'débouche l’ombre'],
+      black: 'Bandes noires pour les bords',
+      ring: 'Bague',
+      camera: ['Appareil sur trépied', 'mise au point fixe'],
+    },
     es: {
       light: 'Luz',
       diffusion: ['Difusor', 'papel vegetal'],
@@ -20,6 +28,30 @@ export const jewelryLightSetup = defineDiagram(
       black: 'Tiras negras marcan los bordes',
       ring: 'Anillo',
       camera: ['Cámara en trípode', 'enfoque fijo'],
+    },
+    pt: {
+      light: 'Luz',
+      diffusion: ['Difusor', 'papel vegetal'],
+      white: ['Cartão branco', 'preenche a sombra'],
+      black: 'Tiras pretas desenham as arestas',
+      ring: 'Anel',
+      camera: ['Câmara num tripé', 'foco bloqueado'],
+    },
+    de: {
+      light: 'Licht',
+      diffusion: ['Diffusor', 'Transparentpapier'],
+      white: ['Weiße Karte', 'hellt Schatten auf'],
+      black: 'Schwarze Streifen zeichnen Kanten',
+      ring: 'Ring',
+      camera: ['Kamera auf Stativ', 'Fokus fixiert'],
+    },
+    it: {
+      light: 'Luce',
+      diffusion: ['Diffusore', 'carta da lucido'],
+      white: ['Cartoncino bianco', 'schiarisce l’ombra'],
+      black: 'Strisce nere disegnano i bordi',
+      ring: 'Anello',
+      camera: ['Fotocamera su treppiede', 'fuoco bloccato'],
     },
   },
   function JewelryLightSetup({ t }) {
@@ -181,10 +213,30 @@ export const jewelryFocusStack = defineDiagram(
       sharp: 'sharp',
       soft: 'out of focus',
     },
+    fr: {
+      frames: ['1 · Pierre', '2 · Anneau, avant', '3 · Anneau, arrière', 'Empilée'],
+      sharp: 'net',
+      soft: 'flou',
+    },
     es: {
       frames: ['1 · Piedra', '2 · Frente del aro', '3 · Fondo del aro', 'Apilada'],
       sharp: 'nítido',
       soft: 'desenfocado',
+    },
+    pt: {
+      frames: ['1 · Pedra', '2 · Frente do aro', '3 · Fundo do aro', 'Empilhada'],
+      sharp: 'nítido',
+      soft: 'desfocado',
+    },
+    de: {
+      frames: ['1 · Stein', '2 · Schiene vorn', '3 · Schiene hinten', 'Gestapelt'],
+      sharp: 'scharf',
+      soft: 'unscharf',
+    },
+    it: {
+      frames: ['1 · Pietra', '2 · Fascia davanti', '3 · Fascia dietro', 'Unito'],
+      sharp: 'nitido',
+      soft: 'sfocato',
     },
   },
   function JewelryFocusStack({ t }) {

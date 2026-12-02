@@ -92,7 +92,7 @@ Abre la galería en el móvil, al tamaño de la cuadrícula, que es donde la ve 
 | Una pata se confunde con el fondo             | Mueve el fondo o añade luz de relleno lateral      |
 | Dos acabados parecen la misma variante        | Repite el encuadre y añade detalles del material   |
 
-Los marketplaces añaden sus propias reglas. Amazon pide una imagen principal sobre blanco puro, con el producto ocupando el 85 % del encuadre o más, según su [guía de fotos de producto](https://sell.amazon.com/blog/product-photos). La guía de [fotografía de producto con fondo blanco](/es/guias/fotografia-producto-fondo-blanco) explica cómo conseguirlo sin perder el borde de una silla clara.
+Los marketplaces añaden sus propias reglas. La [guía de fotos de producto de Amazon](https://sell.amazon.com/blog/product-photos) llama al fondo blanco el estándar del sector y la opción por defecto en Amazon, y aconseja que el producto ocupe al menos el 85 % del encuadre. La guía de [fotografía de producto con fondo blanco](/es/guias/fotografia-producto-fondo-blanco) explica cómo conseguirlo sin perder el borde de una silla clara.
 
 ## ¿Por qué una buena foto del mueble también importa para el modelo 3D?
 

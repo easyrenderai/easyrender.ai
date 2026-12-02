@@ -22,6 +22,28 @@ export const glbUsdzPairing = defineDiagram(
         'Same front, same finish, same variant',
       ],
     },
+    fr: {
+      master: { title: 'Un GLB maître', note: 'Nommé avec le SKU et la révision' },
+      names: ['tabouret-chene-r3.glb', 'tabouret-chene-r3.usdz'],
+      glbPlaces: [
+        { title: 'Visionneuse de la fiche produit', note: 'N’importe quel navigateur récent' },
+        { title: 'Réalité augmentée sur Android', note: 'Scene Viewer lit le GLB' },
+      ],
+      convert: {
+        title: 'Une conversion par révision',
+        note: 'L’USDZ ne se modifie jamais à la main',
+      },
+      usdzPlace: {
+        title: 'Réalité augmentée sur iPhone et iPad',
+        note: 'AR Quick Look lit l’USDZ',
+      },
+      checks: 'Vérifie la paire',
+      checkList: [
+        'Même nombre de triangles une fois les deux fichiers rouverts',
+        'Textures PNG ou JPEG dans l’USDZ',
+        'Même face avant, même finition, même variante',
+      ],
+    },
     es: {
       master: { title: 'Un GLB maestro', note: 'Con el SKU y la revisión en el nombre' },
       names: ['taburete-roble-r3.glb', 'taburete-roble-r3.usdz'],
@@ -36,6 +58,54 @@ export const glbUsdzPairing = defineDiagram(
         'Los mismos triángulos al reabrir los dos archivos',
         'Texturas PNG o JPEG dentro del USDZ',
         'El mismo frente, el mismo acabado, la misma variante',
+      ],
+    },
+    pt: {
+      master: { title: 'Um GLB mestre', note: 'Com o SKU e a revisão no nome' },
+      names: ['banco-carvalho-r3.glb', 'banco-carvalho-r3.usdz'],
+      glbPlaces: [
+        { title: 'Visualizador na página de produto', note: 'Qualquer navegador atual' },
+        { title: 'RA no Android', note: 'O Scene Viewer lê o GLB' },
+      ],
+      convert: { title: 'Convertes uma vez por revisão', note: 'O USDZ não se edita à mão' },
+      usdzPlace: { title: 'RA no iPhone e no iPad', note: 'O AR Quick Look lê o USDZ' },
+      checks: 'Confere o par',
+      checkList: [
+        'Os mesmos triângulos ao reabrir os dois ficheiros',
+        'Texturas PNG ou JPEG dentro do USDZ',
+        'A mesma frente, o mesmo acabamento, a mesma variante',
+      ],
+    },
+    it: {
+      master: { title: 'Un GLB master', note: 'Con SKU e revisione nel nome' },
+      names: ['oak-stool-r3.glb', 'oak-stool-r3.usdz'],
+      glbPlaces: [
+        { title: 'Visualizzatore nella scheda prodotto', note: 'Qualsiasi browser recente' },
+        { title: 'AR su Android', note: 'Scene Viewer legge il GLB' },
+      ],
+      convert: { title: 'Converti una volta per revisione', note: 'Mai modificare lo USDZ a mano' },
+      usdzPlace: { title: 'AR su iPhone e iPad', note: 'AR Quick Look legge lo USDZ' },
+      checks: 'Controlla la coppia',
+      checkList: [
+        'Stesso numero di triangoli riaprendo i due file',
+        'Texture PNG o JPEG dentro lo USDZ',
+        'Stesso fronte, stessa finitura, stessa variante',
+      ],
+    },
+    de: {
+      master: { title: 'Eine Master-GLB', note: 'Mit Artikelnummer und Revision im Namen' },
+      names: ['eichenhocker-r3.glb', 'eichenhocker-r3.usdz'],
+      glbPlaces: [
+        { title: 'Viewer auf der Produktseite', note: 'Jeder aktuelle Browser' },
+        { title: 'AR auf Android', note: 'Scene Viewer liest die GLB' },
+      ],
+      convert: { title: 'Einmal pro Revision umwandeln', note: 'Die USDZ nie von Hand bearbeiten' },
+      usdzPlace: { title: 'AR auf iPhone und iPad', note: 'AR Quick Look liest die USDZ' },
+      checks: 'Das Paar prüfen',
+      checkList: [
+        'Gleiche Dreieckszahl, wenn beide Dateien neu geöffnet werden',
+        'PNG- oder JPEG-Texturen in der USDZ',
+        'Gleiche Vorderseite, gleiche Oberfläche, gleiche Variante',
       ],
     },
   },

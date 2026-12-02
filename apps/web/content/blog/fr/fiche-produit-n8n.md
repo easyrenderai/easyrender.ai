@@ -41,7 +41,7 @@ Vérifie que les cinq champs sont présents et que les deux listes sont bien des
 
 Ce vase de la galerie Easy Render permet de comparer la photo, la planche de vues et le modèle exporté. Ouvre le [modèle du vase](/showcase/vase.glb) à part pour comparer sa silhouette et sa finition à celles de la photo. Le GLB est la variante binaire du [format glTF](https://www.khronos.org/gltf/) ; le [guide du fichier GLB](/fr/guides/fichier-glb) détaille son contenu et les contrôles à faire avant l’import en boutique.
 
-![Photo d’origine du vase, vues générées et image fixe du modèle 3D](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Exemple Easy Render. Les vues générées sont au centre et l’image fixe du modèle se trouve à droite.")
+![Vues générées du vase et image fixe du modèle 3D](/blog/figures/n8n-product-pages-images-3d/angles-and-model.jpg "Exemple Easy Render. Les vues générées sont à gauche et l’image fixe du modèle se trouve à droite.")
 
 | Fichier            | Exemple                                                |
 | ------------------ | ------------------------------------------------------ |
