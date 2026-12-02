@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 export type AccountMenuCopy = {
   /** Full pluralized balance, for example "120 credits". Null when the read failed. */
   balanceLabel: string | null;
-  /** Locale-formatted number only, for the compact pill. Null when the read failed. */
+  /** Locale-formatted number only, for the marketing pill. Null when the read failed. */
   balanceNumber: string | null;
   accountLabel: string;
   /** Static credits link used when the balance itself could not be read. */
@@ -24,13 +24,6 @@ export type AccountMenuCopy = {
 };
 
 export type AccountMenuPlacement = 'marketing' | 'app';
-
-// Marketing hides the control below sm (the phone row has no room) and spells the balance out
-// from md. The app shell always shows it: a number and icon below sm, the full balance from sm.
-const PILL = {
-  marketing: { compact: 'inline-flex items-center gap-1 md:hidden', full: 'hidden md:inline' },
-  app: { compact: 'inline-flex items-center gap-1 sm:hidden', full: 'hidden sm:inline' },
-} as const;
 
 function MenuLink({
   href,
@@ -57,9 +50,12 @@ function MenuLink({
   );
 }
 
-// The signed-in account control: a pill with the balance, and a menu whose first line links to
-// Credits. The second line buys more in the app and opens the account page in the marketing header.
-// A failed balance read leaves the pill out and keeps the Credits link, with no error.
+// The signed-in account control and a menu whose first line is the balance, linking to Credits.
+// The second line buys more in the app and opens the account page in the marketing header. The
+// marketing header also shows the balance on the button as a pill (hidden below sm, where the phone
+// menu carries it; the number alone below md). The app top bar has no pill: the balance is in the
+// menu only (Vincent, 2026-12-02). A failed balance read leaves the pill out and keeps the Credits
+// link, with no error.
 export function AccountMenu({
   copy,
   placement,
@@ -69,9 +65,9 @@ export function AccountMenu({
 }) {
   const menu = useMenu();
   const { isOpen, setIsOpen, rootRef, listRef, listId, items, focusItem, close } = menu;
-  const hasBalance = copy.balanceLabel !== null && copy.balanceNumber !== null;
+  const hasPill =
+    placement === 'marketing' && copy.balanceLabel !== null && copy.balanceNumber !== null;
   const creditsLabel = copy.balanceLabel ?? copy.creditsLinkLabel;
-  const pill = PILL[placement];
 
   const onButtonKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -107,23 +103,23 @@ export function AccountMenu({
     >
       <MenuTrigger
         menu={menu}
-        aria-label={hasBalance ? `${copy.accountLabel}, ${copy.balanceLabel}` : copy.accountLabel}
+        aria-label={hasPill ? `${copy.accountLabel}, ${copy.balanceLabel}` : copy.accountLabel}
         className="gap-1.5 px-2 has-[>svg]:px-2"
         onClick={() => setIsOpen((open) => !open)}
         onKeyDown={onButtonKey}
       >
         <UserRound aria-hidden />
-        {hasBalance ? (
+        {hasPill ? (
           <Badge
             variant="secondary"
             aria-hidden
             className="rounded-full px-1.5 font-mono font-medium text-secondary-foreground tabular-nums"
           >
-            <span className={pill.compact}>
+            <span className="inline-flex items-center gap-1 md:hidden">
               <Coins aria-hidden className="size-3" />
               {copy.balanceNumber}
             </span>
-            <span className={pill.full}>{copy.balanceLabel}</span>
+            <span className="hidden md:inline">{copy.balanceLabel}</span>
           </Badge>
         ) : null}
         <ChevronDown
