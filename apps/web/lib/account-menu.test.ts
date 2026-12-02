@@ -18,17 +18,17 @@ const markup = (
 ) => renderToStaticMarkup(createElement(AccountMenu, { placement, copy: copy(balance) }));
 
 describe('account menu', () => {
-  it('shows the full balance on the button and as the credits link', () => {
+  it('keeps the balance out of the app top bar and shows it in the menu as the credits link', () => {
     const html = markup('app', { label: '120 credits', number: '120' });
-    expect(html).toContain('aria-label="My account, 120 credits"');
-    expect(html).toContain('>120 credits</span>');
-    expect(html).toContain('>120</span>');
+    expect(html).toContain('aria-label="My account"');
+    expect(html).not.toContain('aria-label="My account,');
+    expect(html).not.toContain('>120</span>');
     expect(html).toContain('href="/credits"');
+    expect(html).toContain('aria-label="120 credits"');
+    expect(html).toContain('>120 credits</span>');
     expect(html).toContain('href="/credits#payg"');
     expect(html).toContain('aria-label="Buy credits"');
     expect(html).not.toContain('href="/account"');
-    expect(html).toContain('aria-label="120 credits"');
-    expect(html).toContain('hidden sm:inline');
     expect(html).toMatch(/data-placement="app"[^>]*class="relative"/);
     expect(html).not.toMatch(/data-placement="app"[^>]*max-sm:hidden/);
   });
@@ -55,7 +55,7 @@ describe('account menu', () => {
   });
 
   it('shows a zero balance instead of treating it as missing', () => {
-    const html = markup('app', { label: '0 credits', number: '0' });
+    const html = markup('marketing', { label: '0 credits', number: '0' });
     expect(html).toContain('aria-label="My account, 0 credits"');
     expect(html).toContain('>0</span>');
   });
