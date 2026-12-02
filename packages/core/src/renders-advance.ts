@@ -257,11 +257,18 @@ export async function advance(id: string): Promise<Render | null> {
       (current?.status === 'drafting' || current?.status === 'rendering')
     ) {
       await fail(id, error, render);
-    } else if (await claimPollFailureReport(id)) {
+    } else if (!isTransientTimeout(error) && (await claimPollFailureReport(id))) {
       reportError(error, { renderId: id, stage: 'render_poll_retryable' });
     }
   }
   return db().render.findUnique({ where: { id } });
+}
+
+// A fetch that hit its own AbortSignal.timeout (a slow provider download) clears on the next poll.
+// A render that never recovers goes stale and fails through fail(), which reports it, so the
+// timeout alone is not worth a Sentry event.
+function isTransientTimeout(error: unknown): boolean {
+  return error instanceof Error && error.name === 'TimeoutError';
 }
 
 // A retryable poll failure (provider read outage, a download that dropped) repeats on every poll

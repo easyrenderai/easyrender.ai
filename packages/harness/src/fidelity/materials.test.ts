@@ -11,7 +11,7 @@ import {
   writeDocument,
 } from './glb-document';
 import { pixels, png } from './images';
-import { improveMaterials, inspectMaterials } from './materials';
+import { improveMaterials, inspectMaterials, MaterialBudgetError } from './materials';
 
 describe('material decisions', () => {
   it.each([
@@ -39,6 +39,25 @@ describe('material decisions', () => {
     expect(detectMaterial('steel and plastic grips').kind).toBe('neutral');
     expect(detectMaterial('shiny grey base').kind).toBe('unknown');
     expect(detectMaterial('ironing board').kind).toBe('unknown');
+  });
+});
+
+describe('material budget', () => {
+  it('refuses a texture over 4 megapixels with a typed error', async () => {
+    const { bytes, photo } = await fixture();
+    const doc = readDocument(bytes);
+    const side = 2100;
+    const big = await png({
+      data: new Uint8Array(side * side * 4).fill(128),
+      width: side,
+      height: side,
+    });
+    const texture = appendTexture(doc, big);
+    const pbr = doc.json.materials?.[0].pbrMetallicRoughness;
+    if (pbr) pbr.baseColorTexture = { index: texture };
+    await expect(improveMaterials(writeDocument(doc), photo)).rejects.toBeInstanceOf(
+      MaterialBudgetError,
+    );
   });
 });
 
