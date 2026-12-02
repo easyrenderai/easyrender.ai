@@ -2293,7 +2293,8 @@
       "checkoutWithoutPayment": "Credit-Checkout ohne spätere Zahlung",
       "paidAfterCheckout": "Konten mit späterer Zahlung",
       "paidSignupFunnelScope": "Neue Konten aus bezahlter Suche im Zeitraum, nach Erstkontakt-Kampagne. Eindeutige Konten bis zum Zeitraumende. Eine übernommene Vorschau kann vor der Registrierung liegen. Checkout bedeutet eine nach Registrierung und Vorschau erstellte Sitzung zum Credit-Kauf; ein Öffnen von Stripe ist damit nicht belegt. Starts von Abo-Checkouts fehlen hier. Spätere Zahlung bedeutet jede positive Zahlung nach diesem Checkout, nicht zwingend für dieselbe Sitzung. Keine abgeleitete Konversionsrate anonymer Besucher.",
-      "renderGallery": "Render-Galerie"
+      "renderGallery": "Render-Galerie",
+      "customers": "Kunden"
     }
   },
   "McpLanding": {
@@ -3601,5 +3602,37 @@
     "thanks": "Danke für dein Feedback!",
     "close": "Feedback schließen",
     "error": "Speichern fehlgeschlagen. Bitte versuche es erneut."
+  },
+  "AdminCustomers": {
+    "title": "Kunden",
+    "note": "Alle Konten mit vollständiger E-Mail-Adresse. Nur für Admins. Adresse kopieren oder die Liste als CSV exportieren. Die Marketing-Einwilligung zeigt, ob die Person Werbe-E-Mails zugestimmt hat: Nur „Abonniert“ darf sie erhalten.",
+    "search": "Nach E-Mail oder Name suchen",
+    "searchAction": "Suchen",
+    "exportCsv": "CSV exportieren",
+    "count": "{total} Kunden",
+    "email": "E-Mail",
+    "name": "Name",
+    "signedUp": "Registriert",
+    "plan": "Tarif",
+    "credits": "Credits",
+    "renders": "Renders",
+    "marketing": "Marketing-Einwilligung",
+    "consent": {
+      "subscribed": "Abonniert",
+      "paused": "Pausiert",
+      "pending": "Ausstehend",
+      "unsubscribed": "Abgemeldet",
+      "suppressed": "Gesperrt",
+      "none": "Nie zugestimmt"
+    },
+    "copy": "E-Mail kopieren",
+    "copied": "E-Mail kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "empty": "Keine Kunden für diese Suche.",
+    "pagination": "Seitennavigation",
+    "pageCount": "Seite {page} von {pages}",
+    "loading": "Kunden werden geladen…",
+    "loadError": "Kunden konnten nicht geladen werden.",
+    "retry": "Erneut versuchen"
   }
 }

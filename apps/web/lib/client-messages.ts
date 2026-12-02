@@ -11,6 +11,7 @@ export const CLIENT_NAMESPACES = [
   'ActivationErrors',
   'Agent',
   'Analytics',
+  'AdminCustomers',
   'AdminGift',
   'AdminInventory',
   'ShopifyApp',

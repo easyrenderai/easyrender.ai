@@ -2209,7 +2209,8 @@
       "checkoutWithoutPayment": "Credit checkout without later payment",
       "paidAfterCheckout": "Accounts with later payment",
       "paidSignupFunnelScope": "New paid-search accounts in the selected window, grouped by first-touch campaign. Counts unique accounts through period end. A claimed preview may precede signup. Checkout means a credit-purchase session created after signup and preview; it does not prove Stripe was opened. Subscription checkout starts are not stored here. Later payment means any positive payment after that credit checkout, not necessarily payment for that session. No anonymous-visitor conversion rate is inferred.",
-      "renderGallery": "Renders gallery"
+      "renderGallery": "Renders gallery",
+      "customers": "Customers"
     }
   },
   "CreditInvite": {
@@ -3978,5 +3979,37 @@
     "thanks": "Thanks for your feedback!",
     "close": "Close feedback",
     "error": "Could not save. Please try again."
+  },
+  "AdminCustomers": {
+    "title": "Customers",
+    "note": "Every account with its full email. Admins only. Copy an address or export the list as CSV. Marketing consent shows whether the person opted in to promotional email: only “Subscribed” may receive it.",
+    "search": "Search by email or name",
+    "searchAction": "Search",
+    "exportCsv": "Export CSV",
+    "count": "{total} customers",
+    "email": "Email",
+    "name": "Name",
+    "signedUp": "Signed up",
+    "plan": "Plan",
+    "credits": "Credits",
+    "renders": "Renders",
+    "marketing": "Marketing consent",
+    "consent": {
+      "subscribed": "Subscribed",
+      "paused": "Paused",
+      "pending": "Pending",
+      "unsubscribed": "Unsubscribed",
+      "suppressed": "Suppressed",
+      "none": "Never opted in"
+    },
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Could not copy",
+    "empty": "No customers match this search.",
+    "pagination": "Pagination",
+    "pageCount": "Page {page} of {pages}",
+    "loading": "Loading customers…",
+    "loadError": "Customers could not be loaded.",
+    "retry": "Retry"
   }
 }
