@@ -63,6 +63,9 @@ export type RenderView = {
   isPublic: boolean;
   source: RenderSource;
   createdAt: string;
+  // When the step now running (preview or 3D build) started, for an elapsed time on the page. Only
+  // while drafting or rendering: updatedAt is that step's deadline and does not move while it runs.
+  stageStartedAt?: string;
 };
 
 export function toView(render: RenderWithTiles): RenderView {
@@ -119,6 +122,9 @@ export function toView(render: RenderWithTiles): RenderView {
     isPublic: render.isPublic,
     source: render.source as RenderSource,
     createdAt: render.createdAt.toISOString(),
+    ...(render.status === 'drafting' || render.status === 'rendering'
+      ? { stageStartedAt: render.updatedAt.toISOString() }
+      : {}),
   };
 }
 

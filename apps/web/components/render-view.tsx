@@ -815,6 +815,7 @@ export function RenderView({
               isPaidSheet={isPaidSheet}
               isPhotoOnly={render.status === 'preview_ready' && !render.hasSheet}
               hasConnectionError={hasConnectionError}
+              stageStartedAt={render.stageStartedAt}
             />
           ) : undefined
         }
