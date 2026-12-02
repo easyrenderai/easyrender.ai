@@ -631,7 +631,8 @@
     "inconsistentStructureFailure": "Le angolazioni generate hanno modificato la forma del tuo oggetto. Prova un’altra foto. I crediti addebitati sono stati rimborsati.",
     "downloadGlb": "Scarica il GLB",
     "downloadUsdz": "USDZ per Apple",
-    "downloadAs": "Scarica come",
+    "downloadFormat": "Scarica {format}",
+    "otherFormats": "Altri formati",
     "rebuildStandard": "Rifai in Standard, {credits, number} crediti restituiti",
     "rebuildStandardHint": "Se questo modello non convince, rifallo gratis in Standard. Ti restituiamo la differenza in crediti, una sola volta."
   },

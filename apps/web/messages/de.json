@@ -631,7 +631,8 @@
     "inconsistentStructureFailure": "Die erzeugten Ansichten haben die Form deines Objekts verändert. Versuche ein anderes Foto. Berechnete Credits wurden erstattet.",
     "downloadGlb": "GLB herunterladen",
     "downloadUsdz": "USDZ für Apple",
-    "downloadAs": "Herunterladen als",
+    "downloadFormat": "{format} herunterladen",
+    "otherFormats": "Andere Formate",
     "rebuildStandard": "In Standard neu erstellen, {credits, number} Credits zurück",
     "rebuildStandardHint": "Wirkt dieses Modell falsch, erstelle es kostenlos in Standard neu. Wir erstatten die Differenz in Credits, einmalig."
   },

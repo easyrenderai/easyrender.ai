@@ -631,7 +631,8 @@
     "inconsistentStructureFailure": "The generated angles changed the shape of your object. Try another photo. Any credits charged were refunded.",
     "downloadGlb": "Download GLB",
     "downloadUsdz": "USDZ for Apple",
-    "downloadAs": "Download as",
+    "downloadFormat": "Download {format}",
+    "otherFormats": "Other formats",
     "rebuildStandard": "Rebuild in Standard, {credits, number} credits back",
     "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once."
   },
