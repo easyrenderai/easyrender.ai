@@ -24,8 +24,14 @@ on:
         options:
           - apps/web/public/showcase
           - packages/harness/scripts/fixtures/sculptures
+          - extra-photos
       photos:
         description: "Comma-separated photo names without .jpg (empty: every photo in the folder)"
+        required: false
+        default: ""
+        type: string
+      extra_photos:
+        description: 'With photo_dir extra-photos: photos as "name=<base64 jpeg>;name2=<base64>"'
         required: false
         default: ""
         type: string
@@ -47,6 +53,16 @@ jobs:
         with:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
+      - name: Write the extra photos
+        env:
+          EXTRA_PHOTOS: ${{ inputs.extra_photos }}
+        run: |
+          mkdir -p extra-photos
+          echo "$EXTRA_PHOTOS" | tr ';' '\n' | while read -r entry; do
+            name="${entry%%=*}"
+            data="${entry#*=}"
+            if [ -n "$name" ] && [ -n "$data" ]; then echo "$data" | base64 -d > "extra-photos/$name.jpg"; fi
+          done
       - name: Run the bake-off
         env:
           FAL_KEY: ${{ secrets.FAL_KEY }}
