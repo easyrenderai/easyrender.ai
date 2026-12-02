@@ -5,6 +5,7 @@ export * from './customers';
 export * from './database';
 export * from './emails';
 export * from './helpers';
+export * from './outreach-send';
 export * from './overview';
 export * from './render-assets';
 export * from './renders';
