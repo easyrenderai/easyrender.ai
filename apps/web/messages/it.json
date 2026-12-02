@@ -965,7 +965,10 @@
       "upload": "Caricamento non riuscito. Riprova.",
       "unreadable": "Impossibile leggere questa foto."
     },
-    "costNote": "Anteprima gratuita. Per creare il modello 3D servono crediti."
+    "costNote": "Anteprima gratuita. Per creare il modello 3D servono crediti.",
+    "freeLeft": "Anteprime gratuite rimaste oggi: {left} su {limit}",
+    "freeUsedUp": "Nessuna anteprima gratuita rimasta oggi.",
+    "buyCredits": "Acquista crediti"
   },
   "NotFound": {
     "title": "Pagina non trovata",

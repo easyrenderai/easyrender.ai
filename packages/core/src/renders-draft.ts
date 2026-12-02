@@ -27,7 +27,12 @@ import { reportError } from './report';
 import { putFile } from './storage';
 
 // Each preview costs a real sheet generation, so visitors get a small daily allowance.
-async function assertPreviewAllowance(actor: Actor, tx: Prisma.TransactionClient) {
+// How many previews the actor may start in the last 24 hours, and how many it has started.
+// `isFree` is true when the free daily allowance applies (the balance cannot pay for a build).
+export async function previewAllowance(
+  actor: Actor,
+  tx: Prisma.TransactionClient = db(),
+): Promise<{ limit: number; used: number; left: number; isFree: boolean }> {
   const since = new Date(Date.now() - DAY_MS);
   const or = [
     actor.userId ? { userId: actor.userId } : null,
@@ -55,11 +60,16 @@ async function assertPreviewAllowance(actor: Actor, tx: Prisma.TransactionClient
       OR: paying ? [{ userId: actor.userId as string }] : or,
     },
   });
-  if (used >= limit) {
+  return { limit, used, left: Math.max(0, limit - used), isFree: !paying };
+}
+
+async function assertPreviewAllowance(actor: Actor, tx: Prisma.TransactionClient) {
+  const { left, isFree } = await previewAllowance(actor, tx);
+  if (left === 0) {
     throw new AppError(
-      paying
-        ? 'Daily preview limit reached. Try again tomorrow.'
-        : 'Free previews used up for today. Buy credits to keep going.',
+      isFree
+        ? 'Free previews used up for today. Buy credits to keep going.'
+        : 'Daily preview limit reached. Try again tomorrow.',
       429,
       'preview_limit',
     );

@@ -1,3 +1,4 @@
+import { previewAllowance } from '@easyrender/core';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -17,5 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DashboardPage() {
   const user = await currentUser();
   if (!user) redirect(localizedSignInPath(await getLocale(), '/dashboard'));
-  return <HomeComposer />;
+  // Shown before the limit is hit, not only in the error after it. A failed read just hides it.
+  const allowance = await previewAllowance({ userId: user.id }).catch(() => null);
+  return (
+    <HomeComposer
+      freePreviews={allowance?.isFree ? { left: allowance.left, limit: allowance.limit } : null}
+    />
+  );
 }

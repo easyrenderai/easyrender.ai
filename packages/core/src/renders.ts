@@ -1,7 +1,7 @@
 // The render pipeline, split by job. Import from here: this file is the public surface.
 export { advance, recoverRenders } from './renders-advance';
 export { rebuildStandard, startBuild } from './renders-build';
-export { createDraft } from './renders-draft';
+export { createDraft, previewAllowance } from './renders-draft';
 export {
   countArchivedRenders,
   type DashboardStats,

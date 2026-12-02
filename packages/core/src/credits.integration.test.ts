@@ -1144,5 +1144,34 @@ run('credits and generation billing (real database)', () => {
       await expect(upload()).rejects.toMatchObject({ status: 429, code: 'preview_limit' });
       delete process.env.FREE_PREVIEWS_PER_DAY;
     });
+
+    it('reports the free previews left today, so Overview can show them before the limit', async () => {
+      const { renders } = await load();
+      process.env.FREE_PREVIEWS_PER_DAY = '2';
+      const userId = await newUser(0);
+      await expect(renders.previewAllowance({ userId })).resolves.toEqual({
+        limit: 2,
+        used: 0,
+        left: 2,
+        isFree: true,
+      });
+      await renders.createDraft({
+        actor: { userId },
+        bytes: photo(),
+        contentType: 'image/png',
+        source: 'web',
+      });
+      await expect(renders.previewAllowance({ userId })).resolves.toMatchObject({
+        used: 1,
+        left: 1,
+        isFree: true,
+      });
+      // A balance that can pay for a build is not on the free allowance.
+      const payingId = await newUser(RENDER_CREDITS);
+      await expect(renders.previewAllowance({ userId: payingId })).resolves.toMatchObject({
+        isFree: false,
+      });
+      delete process.env.FREE_PREVIEWS_PER_DAY;
+    });
   });
 });
