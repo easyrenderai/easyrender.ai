@@ -2293,7 +2293,8 @@
       "checkoutWithoutPayment": "Checkout crediti senza pagamento successivo",
       "paidAfterCheckout": "Account con pagamento successivo",
       "paidSignupFunnelScope": "Nuovi account da ricerca a pagamento nel periodo, per campagna del primo contatto. Account unici fino alla fine del periodo. Un’anteprima acquisita può precedere la registrazione. Checkout indica una sessione di acquisto crediti creata dopo registrazione e anteprima; non dimostra che Stripe sia stato aperto. Gli inizi dei checkout di abbonamento non sono registrati qui. Pagamento successivo indica qualsiasi pagamento positivo dopo il checkout, non necessariamente per quella sessione. Nessun tasso di conversione dei visitatori anonimi viene dedotto.",
-      "renderGallery": "Galleria dei render"
+      "renderGallery": "Galleria dei render",
+      "customers": "Clienti"
     }
   },
   "McpLanding": {
@@ -3601,5 +3602,37 @@
     "thanks": "Grazie per la tua valutazione!",
     "close": "Chiudi valutazione",
     "error": "Impossibile salvare. Riprova."
+  },
+  "AdminCustomers": {
+    "title": "Clienti",
+    "note": "Tutti gli account con l'e-mail completa. Solo per amministratori. Copia un indirizzo o esporta l'elenco in CSV. Il consenso marketing indica se la persona ha accettato le e-mail promozionali: solo «Iscritto» può riceverle.",
+    "search": "Cerca per e-mail o nome",
+    "searchAction": "Cerca",
+    "exportCsv": "Esporta CSV",
+    "count": "{total} clienti",
+    "email": "E-mail",
+    "name": "Nome",
+    "signedUp": "Registrazione",
+    "plan": "Piano",
+    "credits": "Crediti",
+    "renders": "Render",
+    "marketing": "Consenso marketing",
+    "consent": {
+      "subscribed": "Iscritto",
+      "paused": "In pausa",
+      "pending": "In attesa",
+      "unsubscribed": "Disiscritto",
+      "suppressed": "Bloccato",
+      "none": "Mai acconsentito"
+    },
+    "copy": "Copia e-mail",
+    "copied": "E-mail copiata",
+    "copyFailed": "Copia non riuscita",
+    "empty": "Nessun cliente corrisponde a questa ricerca.",
+    "pagination": "Paginazione",
+    "pageCount": "Pagina {page} di {pages}",
+    "loading": "Caricamento dei clienti…",
+    "loadError": "Impossibile caricare i clienti.",
+    "retry": "Riprova"
   }
 }

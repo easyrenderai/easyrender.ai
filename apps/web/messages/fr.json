@@ -2293,7 +2293,8 @@
       "checkoutWithoutPayment": "Paiement de crédits initié sans règlement ultérieur",
       "paidAfterCheckout": "Comptes avec règlement ultérieur",
       "paidSignupFunnelScope": "Nouveaux comptes issus de la recherche payante sur la période, par campagne de premier contact. Comptes uniques jusqu’à la fin de la période. Un aperçu revendiqué peut précéder l’inscription. Une session de paiement de crédits est créée après l’inscription et l’aperçu ; cela ne prouve pas que Stripe a été ouvert. Les débuts de paiement d’abonnement ne sont pas enregistrés ici. Un règlement ultérieur désigne tout paiement positif après cette session, pas forcément pour celle-ci. Aucun taux de conversion des visiteurs anonymes n’est déduit.",
-      "renderGallery": "Galerie des rendus"
+      "renderGallery": "Galerie des rendus",
+      "customers": "Clients"
     }
   },
   "McpLanding": {
@@ -3601,5 +3602,37 @@
     "thanks": "Merci pour ton avis !",
     "close": "Fermer l’avis",
     "error": "Impossible d’enregistrer. Réessaie."
+  },
+  "AdminCustomers": {
+    "title": "Clients",
+    "note": "Tous les comptes avec leur e-mail complet. Réservé aux administrateurs. Copiez une adresse ou exportez la liste en CSV. Le consentement marketing indique si la personne a accepté les e-mails promotionnels : seul « Abonné » peut en recevoir.",
+    "search": "Rechercher par e-mail ou nom",
+    "searchAction": "Rechercher",
+    "exportCsv": "Exporter en CSV",
+    "count": "{total} clients",
+    "email": "E-mail",
+    "name": "Nom",
+    "signedUp": "Inscription",
+    "plan": "Offre",
+    "credits": "Crédits",
+    "renders": "Rendus",
+    "marketing": "Consentement marketing",
+    "consent": {
+      "subscribed": "Abonné",
+      "paused": "En pause",
+      "pending": "En attente",
+      "unsubscribed": "Désabonné",
+      "suppressed": "Bloqué",
+      "none": "Jamais accepté"
+    },
+    "copy": "Copier l'e-mail",
+    "copied": "E-mail copié",
+    "copyFailed": "Copie impossible",
+    "empty": "Aucun client ne correspond à cette recherche.",
+    "pagination": "Pagination",
+    "pageCount": "Page {page} sur {pages}",
+    "loading": "Chargement des clients…",
+    "loadError": "Impossible de charger les clients.",
+    "retry": "Réessayer"
   }
 }

@@ -24,7 +24,7 @@ export function AdminNavigation({
   section,
 }: {
   labels: Record<string, string>;
-  section: Section | 'giftCredits' | 'renderGallery';
+  section: Section | 'giftCredits' | 'renderGallery' | 'customers';
 }) {
   const params = useSearchParams();
   return (
@@ -47,6 +47,15 @@ export function AdminNavigation({
           href="/admin/renders"
         >
           {labels.renderGallery}
+        </Link>
+      </Button>
+      <Button asChild variant={section === 'customers' ? 'secondary' : 'ghost'} size="sm">
+        <Link
+          prefetch={false}
+          aria-current={section === 'customers' ? 'page' : undefined}
+          href="/admin/customers"
+        >
+          {labels.customers}
         </Link>
       </Button>
       <Button asChild variant={section === 'giftCredits' ? 'secondary' : 'ghost'} size="sm">

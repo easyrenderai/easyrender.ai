@@ -20,7 +20,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 describe('admin HTTP access before streaming', () => {
-  it.each(['/admin/analytics', '/admin/renders'])(
+  it.each(['/admin/analytics', '/admin/renders', '/admin/customers', '/admin/customers/export'])(
     'returns an actual 404 to signed-in non-admins on %s',
     async (path) => {
       vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
