@@ -969,7 +969,10 @@
     "costNote": "Aperçu gratuit. La création du modèle 3D coûte des crédits.",
     "freeLeft": "Aperçus gratuits restants aujourd’hui : {left} sur {limit}",
     "freeUsedUp": "Plus d’aperçu gratuit aujourd’hui.",
-    "buyCredits": "Acheter des crédits"
+    "buyCredits": "Acheter des crédits",
+    "recent": "Récents",
+    "viewAll": "Tout voir",
+    "connectAgent": "Connecter un agent"
   },
   "NotFound": {
     "title": "Page introuvable",
