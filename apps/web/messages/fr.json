@@ -631,6 +631,7 @@
     "inconsistentStructureFailure": "Les angles générés ont modifié la forme de votre objet. Essayez une autre photo. Les crédits débités ont été remboursés.",
     "downloadGlb": "Télécharger le GLB",
     "downloadUsdz": "USDZ pour Apple",
+    "downloadAs": "Télécharger en",
     "rebuildStandard": "Refaire en Standard, {credits, number} crédits remboursés",
     "rebuildStandardHint": "Si ce modèle ne convient pas, refaites-le gratuitement en Standard. Nous rendons la différence en crédits, une seule fois."
   },
@@ -971,42 +972,7 @@
     "home": "Aller à l’accueil"
   },
   "Dashboard": {
-    "metaTitle": "Tableau de bord · Easy Render",
-    "title": "Tableau de bord",
-    "description": "Tous vos modèles et ceux de vos agents au même endroit.",
-    "openLibrary": "Ouvrir la bibliothèque",
-    "justNow": "à l’instant",
-    "tiles": {
-      "credits": "Crédits",
-      "models": "Modèles 3D",
-      "inProgress": "En cours",
-      "byAgent": "Créés par vos agents"
-    },
-    "connect": {
-      "title": "Connectez votre agent",
-      "noKey": "Créez une clé dans Connecteurs, ajoutez la configuration à votre agent et demandez-lui des modèles 3D. Ils apparaîtront ici.",
-      "unused": "Votre clé n’a pas encore été utilisée. Ajoutez la configuration avec votre clé à votre agent.",
-      "createKey": "Créer ma clé",
-      "manageKeys": "Gérer mes clés"
-    },
-    "recent": {
-      "title": "Projets récents",
-      "description": "Depuis vos agents, l’API et l’application web.",
-      "empty": "Aucun projet pour l’instant. Demandez un modèle 3D à votre agent ou <link>importez des photos dans votre bibliothèque</link>."
-    },
-    "untitled": "Projet sans titre",
-    "source": {
-      "mcp": "Agent",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Aperçu en préparation",
-      "preview_ready": "Aperçu prêt",
-      "rendering": "Modèle 3D en cours",
-      "ready": "Modèle 3D prêt",
-      "failed": "Échec"
-    }
+    "metaTitle": "Tableau de bord · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Intégrations · Easy Render",
@@ -1954,7 +1920,7 @@
     "legacyOfferDescription": "Utilisez l’adresse qui a reçu l’invitation. Vérifiez-la pour obtenir vos crédits."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
+    "title": "Offrir des crédits",
     "eyebrow": "Easy Render / administración",
     "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
     "internal": "Interno · acceso restringido",
@@ -2003,7 +1969,7 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Offrir des crédits",
       "adminNav": "Admin navigation",
       "all": "All",
       "auto": "Auto",

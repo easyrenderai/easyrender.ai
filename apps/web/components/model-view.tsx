@@ -8,6 +8,7 @@ import { ModelViewer } from '@/components/model-viewer';
 import { RenderNextSteps } from '@/components/render-next-steps';
 import { SizePanel } from '@/components/size-panel';
 import { Button } from '@/components/ui/button';
+import { ButtonGroup } from '@/components/ui/button-group';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { captureBrowser } from '@/lib/analytics/browser';
 import { captureArOpened } from '@/lib/analytics/funnel';
@@ -94,53 +95,59 @@ export function ModelView({
 
   const downloads = downloadUrl ? (
     <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
-        <Button variant={nextStepsHref ? 'default' : 'outline'} size="sm" asChild>
-          <a
-            href={downloadUrl}
-            download
-            onClick={() => captureBrowser('model_download_requested', { format: 'glb' })}
-          >
-            <Download />
-            {t('downloadGlb')}
-          </a>
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={exporting || converting !== null}
-          aria-busy={exporting}
-          onClick={async () => {
-            setExporting(true);
-            setExportError(null);
-            try {
-              // From the full model, not the lighter copy the viewer shows.
-              save(await exportUsdz(downloadUrl), `easyrender-${name}.usdz`);
-              captureBrowser('model_exported', { format: 'usdz' });
-            } catch {
-              setExportError('usdz');
-            } finally {
-              setExporting(false);
-            }
-          }}
-        >
-          {exporting ? <Loader2 className="animate-spin" /> : <Download />}
-          {t('downloadUsdz')}
-        </Button>
-        {exportsUrl &&
-          EXPORT_FORMATS.map((format) => (
-            <Button
-              key={format}
-              variant="outline"
-              size="sm"
-              disabled={exporting || converting !== null}
-              aria-busy={converting === format}
-              onClick={() => exportAs(format)}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm text-muted-foreground">{t('downloadAs')}</span>
+        <ButtonGroup aria-label={t('downloadAs')}>
+          <Button variant={nextStepsHref ? 'default' : 'outline'} size="sm" asChild>
+            <a
+              href={downloadUrl}
+              download
+              aria-label={t('downloadGlb')}
+              onClick={() => captureBrowser('model_download_requested', { format: 'glb' })}
             >
-              {converting === format ? <Loader2 className="animate-spin" /> : <Download />}
-              {format.toUpperCase()}
-            </Button>
-          ))}
+              <Download />
+              GLB
+            </a>
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={exporting || converting !== null}
+            aria-busy={exporting}
+            aria-label={t('downloadUsdz')}
+            title={t('downloadUsdz')}
+            onClick={async () => {
+              setExporting(true);
+              setExportError(null);
+              try {
+                // From the full model, not the lighter copy the viewer shows.
+                save(await exportUsdz(downloadUrl), `easyrender-${name}.usdz`);
+                captureBrowser('model_exported', { format: 'usdz' });
+              } catch {
+                setExportError('usdz');
+              } finally {
+                setExporting(false);
+              }
+            }}
+          >
+            {exporting ? <Loader2 className="animate-spin" /> : <Download />}
+            USDZ
+          </Button>
+          {exportsUrl &&
+            EXPORT_FORMATS.map((format) => (
+              <Button
+                key={format}
+                variant="outline"
+                size="sm"
+                disabled={exporting || converting !== null}
+                aria-busy={converting === format}
+                onClick={() => exportAs(format)}
+              >
+                {converting === format ? <Loader2 className="animate-spin" /> : <Download />}
+                {format.toUpperCase()}
+              </Button>
+            ))}
+        </ButtonGroup>
       </div>
       {exportError && (
         <p role="alert" className="text-sm text-destructive">

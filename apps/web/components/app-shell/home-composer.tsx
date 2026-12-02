@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useActivationError } from '@/lib/activation-errors';
 import { attribution, attributionHeaders, observeRender } from '@/lib/analytics/browser';
+import { nameFromPhoto } from '@/lib/photo-name';
 import { prepare } from '@/lib/prepare-image';
 import { cn } from '@/lib/utils';
 
@@ -47,6 +48,8 @@ export function HomeComposer() {
           setError(t('errors.unreadable'));
         } else {
           body.append('image', photo, 'source.jpg');
+          const name = nameFromPhoto(file.name);
+          if (name) body.append('name', name);
           const response = await fetch('/api/renders', {
             method: 'POST',
             body,

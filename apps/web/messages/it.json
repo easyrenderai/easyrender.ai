@@ -631,6 +631,7 @@
     "inconsistentStructureFailure": "Le angolazioni generate hanno modificato la forma del tuo oggetto. Prova un’altra foto. I crediti addebitati sono stati rimborsati.",
     "downloadGlb": "Scarica il GLB",
     "downloadUsdz": "USDZ per Apple",
+    "downloadAs": "Scarica come",
     "rebuildStandard": "Rifai in Standard, {credits, number} crediti restituiti",
     "rebuildStandardHint": "Se questo modello non convince, rifallo gratis in Standard. Ti restituiamo la differenza in crediti, una sola volta."
   },
@@ -971,42 +972,7 @@
     "home": "Vai alla home"
   },
   "Dashboard": {
-    "metaTitle": "Dashboard · Easy Render",
-    "title": "Dashboard",
-    "description": "Tutti i modelli creati da te e dai tuoi agenti in un unico posto.",
-    "openLibrary": "Apri la libreria",
-    "justNow": "proprio ora",
-    "tiles": {
-      "credits": "Crediti",
-      "models": "Modelli 3D",
-      "inProgress": "In corso",
-      "byAgent": "Creati dai tuoi agenti"
-    },
-    "connect": {
-      "title": "Collega il tuo agente",
-      "noKey": "Crea una chiave in Connessioni, incolla la configurazione nel tuo agente e chiedigli dei modelli 3D. Li vedrai qui.",
-      "unused": "La tua chiave non è ancora stata usata. Incolla la configurazione con la chiave nel tuo agente.",
-      "createKey": "Crea la mia chiave",
-      "manageKeys": "Gestisci le chiavi"
-    },
-    "recent": {
-      "title": "Progetti recenti",
-      "description": "Dai tuoi agenti, dall’API e dall’app web.",
-      "empty": "Non hai ancora progetti. Chiedi un modello 3D al tuo agente o <link>carica delle foto nella libreria</link>."
-    },
-    "untitled": "Progetto senza titolo",
-    "source": {
-      "mcp": "Agente",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Anteprima in preparazione",
-      "preview_ready": "Anteprima pronta",
-      "rendering": "Modello 3D in creazione",
-      "ready": "Modello 3D pronto",
-      "failed": "Non riuscito"
-    }
+    "metaTitle": "Dashboard · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Integrazioni · Easy Render",
@@ -1954,7 +1920,7 @@
     "legacyOfferDescription": "Usa l’indirizzo email che ha ricevuto l’invito. Verificalo per riscattare i crediti."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
+    "title": "Regala crediti",
     "eyebrow": "Easy Render / administración",
     "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
     "internal": "Interno · acceso restringido",
@@ -2003,7 +1969,7 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Regala crediti",
       "adminNav": "Admin navigation",
       "all": "All",
       "auto": "Auto",

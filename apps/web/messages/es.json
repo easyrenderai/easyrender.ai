@@ -631,6 +631,7 @@
     "inconsistentStructureFailure": "Los ángulos generados cambiaron la forma de tu objeto. Prueba con otra foto. Los créditos cobrados se han devuelto.",
     "downloadGlb": "Descargar GLB",
     "downloadUsdz": "USDZ para Apple",
+    "downloadAs": "Descargar como",
     "rebuildStandard": "Rehacer en Estándar, te devolvemos {credits, number} créditos",
     "rebuildStandardHint": "Si este modelo no te convence, rehazlo en Estándar gratis. Te devolvemos la diferencia en créditos, una sola vez."
   },
@@ -971,42 +972,7 @@
     "home": "Ir al inicio"
   },
   "Dashboard": {
-    "metaTitle": "Panel · Easy Render",
-    "title": "Panel",
-    "description": "Todo lo que han generado tus agentes y tú, en un solo lugar.",
-    "openLibrary": "Abrir biblioteca",
-    "justNow": "ahora mismo",
-    "tiles": {
-      "credits": "Créditos",
-      "models": "Modelos 3D",
-      "inProgress": "En curso",
-      "byAgent": "Hechos por tus agentes"
-    },
-    "connect": {
-      "title": "Conecta tu agente",
-      "noKey": "Crea una clave en la página de Conectores, pega el fragmento en tu agente y pídele modelos 3D. Aparecerán aquí.",
-      "unused": "Tienes una clave, pero ningún agente la ha usado todavía. Pega el fragmento en tu agente con tu clave.",
-      "createKey": "Crear mi clave",
-      "manageKeys": "Gestionar claves"
-    },
-    "recent": {
-      "title": "Generaciones recientes",
-      "description": "De tus agentes, la API y la app web.",
-      "empty": "Todavía no hay nada. Pide un modelo 3D a tu agente o <link>sube fotos a tu biblioteca</link>."
-    },
-    "untitled": "Render sin título",
-    "source": {
-      "mcp": "Agente",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Dibujando ángulos",
-      "preview_ready": "Vista previa lista",
-      "rendering": "Construyendo 3D",
-      "ready": "3D listo",
-      "failed": "Error"
-    }
+    "metaTitle": "Panel · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Conectores · Easy Render",
