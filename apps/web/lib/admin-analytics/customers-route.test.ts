@@ -37,6 +37,11 @@ beforeEach(() => {
         credits: 10,
         renders: 1,
         lastRenderAt: null,
+        lastActiveAt: null,
+        creditsUsed30d: 0,
+        planCredits: null,
+        segment: 'lead',
+        contact: null,
         marketing: 'none',
       },
     ],
@@ -49,13 +54,13 @@ afterEach(() => {
 
 describe('customer CSV export', () => {
   it('hands a verified admin the full emails as a private, uncached download', async () => {
-    const response = await GET(request('?q=jane'));
+    const response = await GET(request('?q=jane&segment=lead'));
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toContain('text/csv');
     expect(response.headers.get('cache-control')).toBe('private, no-store');
     expect(response.headers.get('content-disposition')).toContain('customers.csv');
     expect(await response.text()).toContain('"jane@example.test"');
-    expect(mocks.load).toHaveBeenCalledWith('jane');
+    expect(mocks.load).toHaveBeenCalledWith('jane', 'lead');
   });
   it.each([
     ['signed-out visitor', null],

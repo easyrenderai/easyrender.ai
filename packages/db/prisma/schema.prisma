@@ -58,6 +58,7 @@ model User {
   libraryFolders LibraryFolder[]
   upscales  Upscale[]
   firstModelEnrollment FirstModelEnrollment?
+  customerContact CustomerContact?
 
   // Referral program: a lazily issued share code, and the referral that brought this user in.
   referralCode      String?    @unique
@@ -65,6 +66,21 @@ model User {
   referralReceived  Referral?  @relation("ReferralReferred")
 
   @@map("user")
+}
+
+// Admin-only CRM follow-up for one account: who to contact, what was said, when. Written only
+// through the admin guard; never shown to the customer and never sent to analytics.
+model CustomerContact {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // to_contact | contacted | snoozed. No row means nothing is flagged.
+  status String
+  note String @default("")
+  lastContactedAt DateTime?
+  updatedById String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status])
 }
 
 // One row per new account that signed up through a referral link. referredUserId is unique, so a

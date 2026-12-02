@@ -3633,6 +3633,33 @@
     "pageCount": "Seite {page} von {pages}",
     "loading": "Kunden werden geladen…",
     "loadError": "Kunden konnten nicht geladen werden.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "used30d": "Verbraucht, 30 Tage",
+    "usedOfPlan": "{used} von {plan}",
+    "lastActive": "Zuletzt aktiv",
+    "segmentColumn": "Status",
+    "segmentFilter": "Nach Status filtern",
+    "segmentNote": "Neu: diese Woche registriert. Aktiv: in den letzten 30 Tagen erstellt oder Credits verbraucht. Gefährdet: abonniert, aber 30 Tage inaktiv oder unter einem Fünftel des Tarifs genutzt. Inaktiv: einmal genutzt, seit 30 Tagen ruhig. Lead: registriert, nie erstellt, nie bezahlt.",
+    "segment": {
+      "new": "Neu",
+      "active": "Aktiv",
+      "atRisk": "Gefährdet",
+      "idle": "Inaktiv",
+      "lead": "Lead",
+      "toContact": "Zu kontaktieren"
+    },
+    "contact": "Nachverfolgung",
+    "contactTitle": "Nachverfolgung",
+    "contactStatusLabel": "Status der Nachverfolgung",
+    "contactStatus": {
+      "none": "Nicht markiert",
+      "to_contact": "Zu kontaktieren",
+      "contacted": "Kontaktiert",
+      "snoozed": "Später"
+    },
+    "lastContacted": "Zuletzt kontaktiert am {date}",
+    "save": "Speichern",
+    "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "privateNote": "Private Notiz"
   }
 }

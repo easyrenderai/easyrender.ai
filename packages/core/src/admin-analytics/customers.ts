@@ -1,9 +1,16 @@
-import { db, type Prisma } from '@easyrender/db';
-import { type Cell, csv } from './helpers';
+import { db } from '@easyrender/db';
+import { SUBSCRIPTION_PLANS } from '@easyrender/harness/pricing';
+import { ROW_LIMIT } from './database';
+import { type Cell, csv, DAY } from './helpers';
 
-/** Newest accounts first. The export stops here so one request can never read the whole table. */
+/** The export stops here so one request can never read the whole table into a file. */
 export const CUSTOMER_EXPORT_LIMIT = 20_000;
 const PAGE_SIZE = 25;
+/** An account with no build or spend in this many days is idle. */
+export const ACTIVE_DAYS = 30;
+/** A subscriber who spent less than this share of a month's plan credits is at risk. */
+export const LOW_USAGE_SHARE = 0.2;
+const NEW_DAYS = 7;
 
 /** Only `subscribed` is a confirmed, live promotional opt-in; every other value means do not market. */
 export type MarketingConsent =
@@ -13,6 +20,12 @@ export type MarketingConsent =
   | 'unsubscribed'
   | 'suppressed'
   | 'none';
+export const SEGMENTS = ['new', 'active', 'atRisk', 'idle', 'lead'] as const;
+export type CustomerSegment = (typeof SEGMENTS)[number];
+export const CONTACT_STATUSES = ['to_contact', 'contacted', 'snoozed'] as const;
+export type ContactStatus = (typeof CONTACT_STATUSES)[number];
+export const MAX_CONTACT_NOTE = 2000;
+
 export type AdminCustomer = {
   id: string;
   email: string;
@@ -23,7 +36,15 @@ export type AdminCustomer = {
   credits: number;
   renders: number;
   lastRenderAt: string | null;
+  /** The latest build, free preview or credit spend. */
+  lastActiveAt: string | null;
+  /** Credits spent in the last `ACTIVE_DAYS` days, before refunds. */
+  creditsUsed30d: number;
+  /** Credits the plan adds each month, when the account has one. */
+  planCredits: number | null;
+  segment: CustomerSegment;
   marketing: MarketingConsent;
+  contact: { status: ContactStatus; note: string; lastContactedAt: string | null } | null;
 };
 
 export function marketingConsent(
@@ -40,99 +61,244 @@ export function marketingConsent(
   return 'none';
 }
 
-export function customerFilters(page?: string, query?: string) {
+/**
+ * Where an account stands, first match wins. A subscriber who stopped building or uses little of
+ * the plan is at risk; anyone else recently active is active; a very recent signup is new; an
+ * account that never built or paid is a lead; the rest used the product once and went quiet.
+ */
+export function customerSegment(input: {
+  now: Date;
+  createdAt: Date;
+  lastActiveAt: Date | null;
+  isSubscribed: boolean;
+  hasPaid: boolean;
+  creditsUsed30d: number;
+  planCredits: number | null;
+}): CustomerSegment {
+  const isRecent =
+    input.lastActiveAt !== null && +input.now - +input.lastActiveAt <= ACTIVE_DAYS * DAY;
+  if (
+    input.isSubscribed &&
+    (!isRecent ||
+      (input.planCredits !== null && input.creditsUsed30d < input.planCredits * LOW_USAGE_SHARE))
+  )
+    return 'atRisk';
+  if (isRecent) return 'active';
+  if (+input.now - +input.createdAt <= NEW_DAYS * DAY) return 'new';
+  if (!input.lastActiveAt && !input.hasPaid && !input.isSubscribed) return 'lead';
+  return 'idle';
+}
+
+export const CUSTOMER_FILTERS = [...SEGMENTS, 'toContact'] as const;
+export type CustomerFilter = (typeof CUSTOMER_FILTERS)[number];
+
+export function customerFilters(page?: string, query?: string, filter?: string) {
   const parsed = Number(page);
   const search = (query ?? '').trim().slice(0, 100);
   return {
     page: Number.isSafeInteger(parsed) && parsed > 0 ? Math.min(parsed, 100_000) : 1,
     query: search || undefined,
+    filter: CUSTOMER_FILTERS.find((value) => value === filter),
   };
 }
 
-const customerSelect = {
-  id: true,
-  email: true,
-  name: true,
-  createdAt: true,
-  credits: true,
-  subscriptionPlan: true,
-  subscriptionStatus: true,
-  emailSubscription: { select: { status: true, isPaused: true } },
-  _count: { select: { renders: true } },
-  renders: { orderBy: { createdAt: 'desc' }, take: 1, select: { createdAt: true } },
-} satisfies Prisma.UserSelect;
+const latest = (...dates: Array<Date | null | undefined>) =>
+  dates.reduce<Date | null>((best, date) => (date && (!best || date > best) ? date : best), null);
 
-function whereFor(query?: string): Prisma.UserWhereInput {
-  return query
-    ? {
-        OR: [
-          { email: { contains: query, mode: 'insensitive' } },
-          { name: { contains: query, mode: 'insensitive' } },
-        ],
-      }
-    : {};
+async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
+  const since = new Date(+now - ACTIVE_DAYS * DAY);
+  const [users, renders, spend, recentSpend, paid] = await Promise.all([
+    db().user.findMany({
+      take: ROW_LIMIT + 1,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        createdAt: true,
+        credits: true,
+        subscriptionPlan: true,
+        subscriptionStatus: true,
+        emailSubscription: { select: { status: true, isPaused: true } },
+        customerContact: { select: { status: true, note: true, lastContactedAt: true } },
+      },
+    }),
+    db().render.groupBy({
+      by: ['userId'],
+      where: { userId: { not: null } },
+      _count: { _all: true },
+      _max: { createdAt: true },
+    }),
+    db().creditLedger.groupBy({
+      by: ['userId'],
+      where: { delta: { lt: 0 } },
+      _max: { createdAt: true },
+    }),
+    db().creditLedger.groupBy({
+      by: ['userId'],
+      where: { delta: { lt: 0 }, createdAt: { gte: since } },
+      _sum: { delta: true },
+    }),
+    db().purchase.groupBy({ by: ['userId'], where: { status: 'paid' }, _count: { _all: true } }),
+  ]);
+  if (users.length > ROW_LIMIT) throw new Error('analyticsRowLimit');
+  const renderBy = new Map(renders.map((row) => [row.userId, row]));
+  const spendBy = new Map(spend.map((row) => [row.userId, row._max.createdAt]));
+  const usedBy = new Map(recentSpend.map((row) => [row.userId, -(row._sum.delta ?? 0)]));
+  const payers = new Set(paid.map((row) => row.userId));
+  return users.map((user) => {
+    const render = renderBy.get(user.id);
+    const lastActiveAt = latest(render?._max.createdAt, spendBy.get(user.id));
+    const isSubscribed =
+      user.subscriptionStatus === 'active' || user.subscriptionStatus === 'trialing';
+    const plan = user.subscriptionPlan;
+    const planCredits =
+      plan && Object.hasOwn(SUBSCRIPTION_PLANS, plan)
+        ? SUBSCRIPTION_PLANS[plan as keyof typeof SUBSCRIPTION_PLANS].monthlyCredits
+        : null;
+    const creditsUsed30d = usedBy.get(user.id) ?? 0;
+    const contact = user.customerContact;
+    return {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      createdAt: user.createdAt.toISOString(),
+      plan,
+      subscriptionStatus: user.subscriptionStatus,
+      credits: user.credits,
+      // Soft-deleted and archived renders still count, like the rest of the admin numbers.
+      renders: render?._count._all ?? 0,
+      lastRenderAt: render?._max.createdAt?.toISOString() ?? null,
+      lastActiveAt: lastActiveAt?.toISOString() ?? null,
+      creditsUsed30d,
+      planCredits,
+      segment: customerSegment({
+        now,
+        createdAt: user.createdAt,
+        lastActiveAt,
+        isSubscribed,
+        hasPaid: payers.has(user.id) || user.subscriptionStatus !== null,
+        creditsUsed30d,
+        planCredits: isSubscribed ? planCredits : null,
+      }),
+      marketing: marketingConsent(user.emailSubscription),
+      contact: contact
+        ? {
+            status: contact.status as ContactStatus,
+            note: contact.note,
+            lastContactedAt: contact.lastContactedAt?.toISOString() ?? null,
+          }
+        : null,
+    };
+  });
 }
 
-function toCustomer(row: Prisma.UserGetPayload<{ select: typeof customerSelect }>): AdminCustomer {
-  return {
-    id: row.id,
-    email: row.email,
-    name: row.name,
-    createdAt: row.createdAt.toISOString(),
-    plan: row.subscriptionPlan,
-    subscriptionStatus: row.subscriptionStatus,
-    credits: row.credits,
-    // Soft-deleted and archived renders still count, like the rest of the admin numbers.
-    renders: row._count.renders,
-    lastRenderAt: row.renders[0]?.createdAt.toISOString() ?? null,
-    marketing: marketingConsent(row.emailSubscription),
-  };
+function select(
+  customers: AdminCustomer[],
+  filters: { query?: string; filter?: CustomerFilter },
+): AdminCustomer[] {
+  const needle = filters.query?.toLowerCase();
+  return customers.filter(
+    (customer) =>
+      (!needle ||
+        customer.email.toLowerCase().includes(needle) ||
+        customer.name.toLowerCase().includes(needle)) &&
+      (!filters.filter ||
+        (filters.filter === 'toContact'
+          ? customer.contact?.status === 'to_contact'
+          : customer.segment === filters.filter)),
+  );
 }
 
 /**
  * Explicit cross-account admin read. The full email lives only in this return value: callers are
  * admin-guarded pages and routes, never a public route, a cache or a log line.
  */
-export async function loadAdminCustomers(page?: string, query?: string) {
-  const filters = customerFilters(page, query);
-  const where = whereFor(filters.query);
-  const total = await db().user.count({ where });
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+export async function loadAdminCustomers(page?: string, query?: string, filter?: string) {
+  const filters = customerFilters(page, query, filter);
+  const all = await loadAllCustomers();
+  const matching = select(all, filters);
+  const pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
   const current = Math.min(filters.page, pages);
-  const rows = await db().user.findMany({
-    where,
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    skip: (current - 1) * PAGE_SIZE,
-    take: PAGE_SIZE,
-    select: customerSelect,
-  });
-  return { customers: rows.map(toCustomer), total, page: current, pages, query: filters.query };
+  const counts = Object.fromEntries(CUSTOMER_FILTERS.map((key) => [key, 0])) as Record<
+    CustomerFilter,
+    number
+  >;
+  for (const customer of select(all, { query: filters.query })) {
+    counts[customer.segment]++;
+    if (customer.contact?.status === 'to_contact') counts.toContact++;
+  }
+  return {
+    customers: matching.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE),
+    total: matching.length,
+    page: current,
+    pages,
+    query: filters.query,
+    filter: filters.filter,
+    counts,
+  };
 }
 
 /** Every matching account for the CSV, capped at `CUSTOMER_EXPORT_LIMIT`. */
-export async function loadAdminCustomerExport(query?: string) {
-  const filters = customerFilters(undefined, query);
-  const rows = await db().user.findMany({
-    where: whereFor(filters.query),
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    take: CUSTOMER_EXPORT_LIMIT + 1,
-    select: customerSelect,
-  });
+export async function loadAdminCustomerExport(query?: string, filter?: string) {
+  const filters = customerFilters(undefined, query, filter);
+  const matching = select(await loadAllCustomers(), filters);
   return {
-    customers: rows.slice(0, CUSTOMER_EXPORT_LIMIT).map(toCustomer),
-    isTruncated: rows.length > CUSTOMER_EXPORT_LIMIT,
+    customers: matching.slice(0, CUSTOMER_EXPORT_LIMIT),
+    isTruncated: matching.length > CUSTOMER_EXPORT_LIMIT,
   };
+}
+
+export type ContactUpdate = {
+  userId: string;
+  adminId: string;
+  /** `none` clears the flag and the note. */
+  status: ContactStatus | 'none';
+  note: string;
+};
+
+/** Admin-only write: flag who to contact, keep a note, stamp the time when contact happened. */
+export async function setCustomerContact(
+  input: ContactUpdate,
+): Promise<'saved' | 'not_found' | 'invalid'> {
+  const note = input.note.trim();
+  if (note.length > MAX_CONTACT_NOTE) return 'invalid';
+  if (input.status !== 'none' && !CONTACT_STATUSES.includes(input.status)) return 'invalid';
+  const user = await db().user.findUnique({ where: { id: input.userId }, select: { id: true } });
+  if (!user) return 'not_found';
+  if (input.status === 'none') {
+    await db().customerContact.deleteMany({ where: { userId: input.userId } });
+    return 'saved';
+  }
+  const lastContactedAt = input.status === 'contacted' ? new Date() : undefined;
+  await db().customerContact.upsert({
+    where: { userId: input.userId },
+    create: {
+      userId: input.userId,
+      status: input.status,
+      note,
+      lastContactedAt: lastContactedAt ?? null,
+      updatedById: input.adminId,
+    },
+    update: { status: input.status, note, lastContactedAt, updatedById: input.adminId },
+  });
+  return 'saved';
 }
 
 export const CUSTOMER_CSV_COLUMNS = [
   'email',
   'name',
   'signedUpAt',
+  'segment',
   'plan',
   'subscriptionStatus',
   'credits',
+  'creditsUsed30d',
   'renders',
   'lastRenderAt',
+  'lastActiveAt',
+  'contactStatus',
+  'lastContactedAt',
   'marketingConsent',
 ] as const;
 
@@ -144,11 +310,16 @@ export function customersCsv(customers: AdminCustomer[]): string {
         email: customer.email,
         name: customer.name,
         signedUpAt: customer.createdAt,
+        segment: customer.segment,
         plan: customer.plan,
         subscriptionStatus: customer.subscriptionStatus,
         credits: customer.credits,
+        creditsUsed30d: customer.creditsUsed30d,
         renders: customer.renders,
         lastRenderAt: customer.lastRenderAt,
+        lastActiveAt: customer.lastActiveAt,
+        contactStatus: customer.contact?.status ?? null,
+        lastContactedAt: customer.contact?.lastContactedAt ?? null,
         marketingConsent: customer.marketing,
       }),
     ),

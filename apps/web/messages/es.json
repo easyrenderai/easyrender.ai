@@ -4010,6 +4010,33 @@
     "pageCount": "Página {page} de {pages}",
     "loading": "Cargando clientes…",
     "loadError": "No se pudieron cargar los clientes.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "used30d": "Usados, 30 días",
+    "usedOfPlan": "{used} de {plan}",
+    "lastActive": "Última actividad",
+    "segmentColumn": "Estado",
+    "segmentFilter": "Filtrar por estado",
+    "segmentNote": "Nuevo: registrado esta semana. Activo: creó o gastó créditos en los últimos 30 días. En riesgo: suscrito pero inactivo 30 días o con menos de una quinta parte del plan. Inactivo: lo usó una vez y lleva 30 días sin actividad. Lead: se registró, nunca creó nada ni pagó.",
+    "segment": {
+      "new": "Nuevo",
+      "active": "Activo",
+      "atRisk": "En riesgo",
+      "idle": "Inactivo",
+      "lead": "Lead",
+      "toContact": "Por contactar"
+    },
+    "contact": "Seguimiento",
+    "contactTitle": "Seguimiento",
+    "contactStatusLabel": "Estado del seguimiento",
+    "contactStatus": {
+      "none": "Sin marcar",
+      "to_contact": "Por contactar",
+      "contacted": "Contactado",
+      "snoozed": "Más tarde"
+    },
+    "lastContacted": "Último contacto: {date}",
+    "save": "Guardar",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "privateNote": "Nota privada"
   }
 }
