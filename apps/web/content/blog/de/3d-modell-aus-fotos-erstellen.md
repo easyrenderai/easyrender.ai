@@ -112,7 +112,7 @@ Für die Berechnung geben wir eine Textur mit 2048 Pixeln vor. Das Ergebnis best
 
 Die sechs Modelle unserer Beispielgalerie reichen von 14.590 Dreiecken bei einer Tonvase bis 69.910 bei einem Nachttisch mit Schubladen. Alle bleiben unter den 100.000 Dreiecken, die [Googles Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) als Obergrenze empfiehlt.
 
-![Der Esstisch aus Holz als texturiertes 3D-Modell aus dem Foto in Schritt 1 in einem 3D-Betrachter](/blog/models/table.glb "Das Modell, das Easy Render aus dem Foto und dem Ansichtenraster erstellt hat, mit für diese Seite komprimierter Textur: 11.890 Dreiecke, 300 KB. Ziehe zum Drehen, prüfe die hinteren Beine und betrachte das Holz vor der Veröffentlichung bei neutralem Licht.")
+![Der Esstisch aus Holz als texturiertes 3D-Modell aus dem Foto in Schritt 1 in einem 3D-Betrachter](/blog/models/table.glb "Das Modell, das Easy Render aus dem Foto und dem Ansichtenraster erstellt hat, mit dem Finish „Holz“ aus dem Material-Editor und für diese Seite komprimierter Textur: 11.890 Dreiecke, 300 KB. Ziehe zum Drehen, prüfe die hinteren Beine und betrachte das Holz vor der Veröffentlichung bei neutralem Licht.")
 
 Eine GLB öffnest du in Blender über File, Import, glTF 2.0 oder in kostenlosen Browser-Betrachtern wie der [Babylon.js Sandbox](https://sandbox.babylonjs.com/). Aktiviere in Blender Statistics in den Viewport Overlays, um die Dreieckszahl abzulesen. Öffne die Datei vor dem Einsatz einmal und drehe sie langsam.
 

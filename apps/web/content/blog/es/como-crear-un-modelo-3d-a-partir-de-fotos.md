@@ -114,7 +114,7 @@ Nuestra generación pide una textura de 2048 píxeles y devuelve una sola malla 
 
 Los seis modelos de nuestro escaparate van de 14.590 triángulos en un jarrón de barro a 69.910 en una mesita de noche con cajones. Los seis quedan por debajo de los 100.000 triángulos que [Scene Viewer de Google](https://developers.google.com/ar/develop/scene-viewer) recomienda como máximo.
 
-![La mesa de comedor de madera como modelo 3D con textura, generado a partir de la foto del paso 1 y mostrado en un visor 3D](/blog/models/table.glb "El modelo que Easy Render generó a partir de esa foto y su hoja de ángulos, con la textura comprimida para esta página: 11.890 triángulos, 300 KB. Gíralo para revisar las patas de atrás y mira la madera con luz neutra antes de publicarlo.")
+![La mesa de comedor de madera como modelo 3D con textura, generado a partir de la foto del paso 1 y mostrado en un visor 3D](/blog/models/table.glb "El modelo que Easy Render generó a partir de esa foto y su hoja de ángulos, con el acabado Madera aplicado en su editor de materiales y la textura comprimida para esta página: 11.890 triángulos, 300 KB. Gíralo para revisar las patas de atrás y mira la madera con luz neutra antes de publicarlo.")
 
 Un GLB se abre en Blender (Archivo, Importar, glTF 2.0) y en visores gratuitos del navegador, como el [Babylon.js Sandbox](https://sandbox.babylonjs.com/). En Blender, activa Estadísticas en las superposiciones del visor para ver los triángulos. Ábrelo una vez antes de usarlo en ningún sitio y gíralo despacio.
 

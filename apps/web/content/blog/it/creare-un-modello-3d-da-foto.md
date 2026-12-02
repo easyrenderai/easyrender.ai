@@ -112,7 +112,7 @@ Per la generazione richiediamo una texture da 2048 pixel. Il risultato è un'uni
 
 I sei modelli della nostra vetrina vanno dai 14.590 triangoli di un vaso in terracotta ai 69.910 di un comodino con cassetti. Tutti e sei restano sotto i 100.000 triangoli che [Scene Viewer di Google](https://developers.google.com/ar/develop/scene-viewer) raccomanda come massimo.
 
-![Il tavolo da pranzo in legno come modello 3D con texture, costruito dalla foto del passo 1 e mostrato in un visualizzatore 3D](/blog/models/table.glb "Il modello che Easy Render ha costruito da quella foto e dalla sua tavola, con la texture compressa per questa pagina: 11.890 triangoli, 300 KB. Trascinalo per girarlo e controllare le gambe posteriori, poi guarda il legno in luce neutra prima di pubblicare.")
+![Il tavolo da pranzo in legno come modello 3D con texture, costruito dalla foto del passo 1 e mostrato in un visualizzatore 3D](/blog/models/table.glb "Il modello che Easy Render ha costruito da quella foto e dalla sua tavola, con la finitura Legno applicata nel suo editor dei materiali e la texture compressa per questa pagina: 11.890 triangoli, 300 KB. Trascinalo per girarlo e controllare le gambe posteriori, poi guarda il legno in luce neutra prima di pubblicare.")
 
 Un GLB si apre in Blender (File, Importa, glTF 2.0) e in visualizzatori gratuiti nel browser come la [Babylon.js Sandbox](https://sandbox.babylonjs.com/). In Blender, attiva Statistiche nelle sovrapposizioni della vista per leggere il numero di triangoli. Apri il file una volta prima di usarlo su una piattaforma, e giralo piano.
 

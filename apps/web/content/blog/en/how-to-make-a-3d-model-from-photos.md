@@ -114,7 +114,7 @@ Our build asks for a 2048-pixel texture and returns one mesh with one material, 
 
 The six models on our showcase run from 14,590 triangles for a clay vase to 69,910 for a bedside table with drawers. All six sit under the 100,000 triangles that [Google's Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) recommends as a maximum.
 
-![The wooden dining table as a textured 3D model, built from the photo in step 1 and shown in a 3D viewer](/blog/models/table.glb "The model Easy Render built from that photo and its angle sheet, with its texture compressed for this page: 11,890 triangles, 300 KB. Drag to turn it and check the back legs, then look at the wood under neutral light before you publish.")
+![The wooden dining table as a textured 3D model, built from the photo in step 1 and shown in a 3D viewer](/blog/models/table.glb "The model Easy Render built from that photo and its angle sheet, with the Wood finish applied in its materials editor and its texture compressed for this page: 11,890 triangles, 300 KB. Drag to turn it and check the back legs, then look at the wood under neutral light before you publish.")
 
 A GLB opens in Blender (File, Import, glTF 2.0) and in free browser viewers such as the [Babylon.js Sandbox](https://sandbox.babylonjs.com/). In Blender, turn on Statistics in the viewport overlays to read the triangle count. Open the file once before you use it anywhere, and spin it slowly.
 

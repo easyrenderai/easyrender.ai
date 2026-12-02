@@ -120,7 +120,7 @@ O nosso processo pede uma textura de 2048 píxeis e devolve uma só malha com um
 
 Os seis modelos da nossa montra vão de 14.590 triângulos, num vaso de barro, a 69.910, numa mesa de cabeceira com gavetas. Todos ficam abaixo dos 100.000 triângulos que o [Scene Viewer da Google](https://developers.google.com/ar/develop/scene-viewer) recomenda como máximo.
 
-![A mesa de jantar de madeira como modelo 3D com textura, construída a partir da fotografia do passo 1 e mostrada num visualizador 3D](/blog/models/table.glb "O modelo que o Easy Render construiu a partir dessa fotografia e da folha de ângulos, com a textura comprimida para esta página: 11.890 triângulos, 300 KB. Arrasta para o rodares e verificares as pernas de trás, e vê a madeira com luz neutra antes de publicar.")
+![A mesa de jantar de madeira como modelo 3D com textura, construída a partir da fotografia do passo 1 e mostrada num visualizador 3D](/blog/models/table.glb "O modelo que o Easy Render construiu a partir dessa fotografia e da folha de ângulos, com o acabamento Madeira aplicado no editor de materiais e a textura comprimida para esta página: 11.890 triângulos, 300 KB. Arrasta para o rodares e verificares as pernas de trás, e vê a madeira com luz neutra antes de publicar.")
 
 Um GLB abre-se no Blender (Ficheiro, Importar, glTF 2.0) e em visualizadores gratuitos no navegador, como a [Babylon.js Sandbox](https://sandbox.babylonjs.com/). No Blender, ativa as Estatísticas nas sobreposições da vista para ler o número de triângulos. Abre o ficheiro uma vez antes de o usares e roda-o devagar.
 

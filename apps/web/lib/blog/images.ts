@@ -293,7 +293,9 @@ export type BlogModel = { poster: string; width: number; height: number; orbit: 
 
 export const BLOG_MODELS: Record<string, BlogModel> = {
   // A web copy of /showcase/table.glb (which the home page uses at full size): its 2048-pixel PNG
-  // texture resized to 1024 and converted to WebP by glTF Transform 4.1.1, mesh unchanged.
+  // texture resized to 1024 and converted to WebP by glTF Transform 4.1.1, mesh unchanged, and the
+  // Wood finish of the materials editor applied (FINISHES in packages/harness/src/glb.ts: roughness
+  // 0.65, metalness 0). The original has no metallicFactor, which glTF reads as fully metallic.
   '/blog/models/table.glb': {
     poster: '/blog/models/table.webp',
     width: 960,

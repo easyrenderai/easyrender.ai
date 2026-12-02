@@ -114,7 +114,7 @@ Pour construire le modèle, nous demandons une texture de 2048 pixels et obtenon
 
 Les six modèles de notre galerie vont de 14 590 triangles pour un vase en argile à 69 910 pour une table de chevet à tiroirs. Tous restent sous les 100 000 triangles recommandés au maximum par [Scene Viewer de Google](https://developers.google.com/ar/develop/scene-viewer).
 
-![La table à manger en bois sous forme de modèle 3D texturé, construit à partir de la photo de l'étape 1 et affiché dans une visionneuse](/blog/models/table.glb "Le modèle construit par Easy Render à partir de cette photo et de sa planche de vues, texture compressée pour cette page : 11 890 triangles, 300 KB. Fais-le tourner pour vérifier les pieds arrière, puis regarde le bois sous une lumière neutre avant publication.")
+![La table à manger en bois sous forme de modèle 3D texturé, construit à partir de la photo de l'étape 1 et affiché dans une visionneuse](/blog/models/table.glb "Le modèle construit par Easy Render à partir de cette photo et de sa planche de vues, avec la finition Bois appliquée dans son éditeur de matériaux et la texture compressée pour cette page : 11 890 triangles, 300 KB. Fais-le tourner pour vérifier les pieds arrière, puis regarde le bois sous une lumière neutre avant publication.")
 
 Un GLB s'ouvre dans Blender via File, Import, glTF 2.0 et dans des visionneuses gratuites comme [Babylon.js Sandbox](https://sandbox.babylonjs.com/). Dans Blender, active Statistics dans les superpositions de la vue pour lire le nombre de triangles. Ouvre toujours le fichier avant de l'utiliser et fais-le tourner lentement.
 
