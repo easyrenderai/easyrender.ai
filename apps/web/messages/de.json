@@ -895,7 +895,30 @@
       "ready": "Fertig",
       "inProgress": "In Arbeit",
       "needsAttention": "Braucht dich",
-      "empty": "Deine Renders erscheinen hier, sobald du sie erstellst."
+      "empty": "Deine Renders erscheinen hier, sobald du sie erstellst.",
+      "archived": "Archiviert",
+      "archivedEmpty": "Nichts archiviert.",
+      "archivedButton": "Archiviert ({count})",
+      "actions": {
+        "openNewTab": "In neuem Tab öffnen",
+        "rename": "Umbenennen",
+        "archive": "Archivieren",
+        "unarchive": "Wiederherstellen",
+        "delete": "Löschen",
+        "archiveAll": "Alle archivieren",
+        "more": "Aktionen für {name}",
+        "back": "Zurück zu den Renders",
+        "loading": "Wird geladen…",
+        "error": "Das hat nicht geklappt. Versuche es erneut.",
+        "busy": "Dieser Render wird noch gezeichnet. Lösche ihn, wenn er fertig ist.",
+        "renameTitle": "Render umbenennen",
+        "nameLabel": "Name",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "deleteTitle": "„{name}“ löschen?",
+        "deleteBody": "Er verschwindet aus deinem Konto und seine Links funktionieren nicht mehr. Ausgegebene oder erstattete Credits bleiben unverändert.",
+        "untitled": "Ohne Titel"
+      }
     },
     "preview": {
       "open": "Öffnen",

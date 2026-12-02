@@ -895,7 +895,30 @@
       "ready": "Pronti",
       "inProgress": "In corso",
       "needsAttention": "Da guardare",
-      "empty": "I tuoi render compariranno qui man mano che li crei."
+      "empty": "I tuoi render compariranno qui man mano che li crei.",
+      "archived": "Archiviati",
+      "archivedEmpty": "Niente di archiviato.",
+      "archivedButton": "Archiviati ({count})",
+      "actions": {
+        "openNewTab": "Apri in una nuova scheda",
+        "rename": "Rinomina",
+        "archive": "Archivia",
+        "unarchive": "Ripristina",
+        "delete": "Elimina",
+        "archiveAll": "Archivia tutto",
+        "more": "Azioni per {name}",
+        "back": "Torna ai render",
+        "loading": "Caricamento…",
+        "error": "Non ha funzionato. Riprova.",
+        "busy": "Questo render è ancora in elaborazione. Eliminalo quando ha finito.",
+        "renameTitle": "Rinomina render",
+        "nameLabel": "Nome",
+        "save": "Salva",
+        "cancel": "Annulla",
+        "deleteTitle": "Eliminare «{name}»?",
+        "deleteBody": "Esce dal tuo account e i suoi link smettono di funzionare. I crediti spesi o restituiti restano invariati.",
+        "untitled": "Senza titolo"
+      }
     },
     "preview": {
       "open": "Apri",

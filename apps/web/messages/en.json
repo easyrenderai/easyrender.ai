@@ -895,7 +895,30 @@
       "ready": "Ready",
       "inProgress": "In progress",
       "needsAttention": "Needs attention",
-      "empty": "Renders show up here as you make them."
+      "empty": "Renders show up here as you make them.",
+      "archived": "Archived",
+      "archivedEmpty": "Nothing archived.",
+      "archivedButton": "Archived ({count})",
+      "actions": {
+        "openNewTab": "Open in new tab",
+        "rename": "Rename",
+        "archive": "Archive",
+        "unarchive": "Unarchive",
+        "delete": "Delete",
+        "archiveAll": "Archive all",
+        "more": "Actions for {name}",
+        "back": "Back to renders",
+        "loading": "Loading…",
+        "error": "That didn’t work. Try again.",
+        "busy": "This render is still being drawn. Delete it when it finishes.",
+        "renameTitle": "Rename render",
+        "nameLabel": "Name",
+        "save": "Save",
+        "cancel": "Cancel",
+        "deleteTitle": "Delete “{name}”?",
+        "deleteBody": "It leaves your account and its links stop working. Credits you spent or got back stay as they are.",
+        "untitled": "Untitled"
+      }
     },
     "preview": {
       "open": "Open",

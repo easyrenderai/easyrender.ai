@@ -895,7 +895,30 @@
       "ready": "Prontos",
       "inProgress": "Em andamento",
       "needsAttention": "Precisam de você",
-      "empty": "Seus renders aparecem aqui conforme você os cria."
+      "empty": "Seus renders aparecem aqui conforme você os cria.",
+      "archived": "Arquivados",
+      "archivedEmpty": "Nada arquivado.",
+      "archivedButton": "Arquivados ({count})",
+      "actions": {
+        "openNewTab": "Abrir num novo separador",
+        "rename": "Renomear",
+        "archive": "Arquivar",
+        "unarchive": "Desarquivar",
+        "delete": "Eliminar",
+        "archiveAll": "Arquivar tudo",
+        "more": "Ações para {name}",
+        "back": "Voltar aos renders",
+        "loading": "A carregar…",
+        "error": "Não funcionou. Tente novamente.",
+        "busy": "Este render ainda está a ser desenhado. Elimine-o quando terminar.",
+        "renameTitle": "Renomear render",
+        "nameLabel": "Nome",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "deleteTitle": "Eliminar «{name}»?",
+        "deleteBody": "Sai da sua conta e os seus links deixam de funcionar. Os créditos gastos ou devolvidos não mudam.",
+        "untitled": "Sem título"
+      }
     },
     "preview": {
       "open": "Abrir",
