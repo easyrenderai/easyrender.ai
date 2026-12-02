@@ -965,7 +965,10 @@
       "upload": "Der Upload ist fehlgeschlagen. Versuche es erneut.",
       "unreadable": "Dieses Foto konnte nicht gelesen werden."
     },
-    "costNote": "Kostenlose Vorschau. Das 3D-Modell kostet Credits."
+    "costNote": "Kostenlose Vorschau. Das 3D-Modell kostet Credits.",
+    "freeLeft": "Kostenlose Vorschauen heute: {left} von {limit}",
+    "freeUsedUp": "Heute keine kostenlosen Vorschauen mehr.",
+    "buyCredits": "Credits kaufen"
   },
   "NotFound": {
     "title": "Seite nicht gefunden",

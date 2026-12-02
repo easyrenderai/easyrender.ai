@@ -965,7 +965,10 @@
       "upload": "No se pudo subir. Inténtalo de nuevo.",
       "unreadable": "No se pudo leer esta foto."
     },
-    "costNote": "Vista previa gratis. Crear el modelo 3D cuesta créditos."
+    "costNote": "Vista previa gratis. Crear el modelo 3D cuesta créditos.",
+    "freeLeft": "Vistas previas gratis hoy: {left} de {limit}",
+    "freeUsedUp": "Hoy no te quedan vistas previas gratis.",
+    "buyCredits": "Comprar créditos"
   },
   "NotFound": {
     "title": "Página no encontrada",

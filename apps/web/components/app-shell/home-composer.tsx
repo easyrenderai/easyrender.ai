@@ -1,6 +1,7 @@
 'use client';
 
 import { ImagePlus, Loader2, TriangleAlert } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -17,7 +18,12 @@ const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 
 // The app's home: one button. Choosing, dropping or pasting a photo starts the free preview at
 // once. Dragging a file anywhere over the page lights the box up.
-export function HomeComposer() {
+export function HomeComposer({
+  freePreviews = null,
+}: {
+  // The free daily allowance, read on the server. Null when the balance can pay for a build.
+  freePreviews?: { left: number; limit: number } | null;
+}) {
   const t = useTranslations('AppHome');
   const localizedError = useActivationError();
   const router = useRouter();
@@ -152,7 +158,21 @@ export function HomeComposer() {
           {isBusy ? t('uploading') : t('upload')}
         </Button>
         <p className="text-center text-xs text-muted-foreground">{t('hint')}</p>
-        <p className="text-center text-xs text-muted-foreground">{t('costNote')}</p>
+        {freePreviews && freePreviews.left === 0 ? (
+          <p className="text-center text-xs text-muted-foreground">
+            {t('freeUsedUp')}{' '}
+            <Link
+              href="/credits"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              {t('buyCredits')}
+            </Link>
+          </p>
+        ) : (
+          <p className="text-center text-xs text-muted-foreground tabular-nums">
+            {freePreviews ? t('freeLeft', freePreviews) : t('costNote')}
+          </p>
+        )}
         <div
           aria-hidden
           className={cn(

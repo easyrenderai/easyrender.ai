@@ -965,7 +965,10 @@
       "upload": "O envio falhou. Tente de novo.",
       "unreadable": "Não foi possível ler esta foto."
     },
-    "costNote": "Pré-visualização gratuita. Criar o modelo 3D custa créditos."
+    "costNote": "Pré-visualização gratuita. Criar o modelo 3D custa créditos.",
+    "freeLeft": "Pré-visualizações gratuitas hoje: {left} de {limit}",
+    "freeUsedUp": "Já não tens pré-visualizações gratuitas hoje.",
+    "buyCredits": "Comprar créditos"
   },
   "NotFound": {
     "title": "Página não encontrada",

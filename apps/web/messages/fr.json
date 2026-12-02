@@ -965,7 +965,10 @@
       "upload": "L’envoi a échoué. Réessayez.",
       "unreadable": "Impossible de lire cette photo."
     },
-    "costNote": "Aperçu gratuit. La création du modèle 3D coûte des crédits."
+    "costNote": "Aperçu gratuit. La création du modèle 3D coûte des crédits.",
+    "freeLeft": "Aperçus gratuits restants aujourd’hui : {left} sur {limit}",
+    "freeUsedUp": "Plus d’aperçu gratuit aujourd’hui.",
+    "buyCredits": "Acheter des crédits"
   },
   "NotFound": {
     "title": "Page introuvable",

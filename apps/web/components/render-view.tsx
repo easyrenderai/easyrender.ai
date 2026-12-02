@@ -802,7 +802,10 @@ export function RenderView({
     <>
       <RenderDetail
         isInApp={signedIn}
-        isReviewingAngles={render.status === 'preview_ready'}
+        // The angles stay in the middle until the model replaces them, so a build shows what it is made from.
+        isReviewingAngles={
+          render.status === 'preview_ready' || (owner && render.status === 'rendering')
+        }
         activity={
           owner ? (
             <RenderJourneyStatus

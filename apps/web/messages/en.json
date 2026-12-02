@@ -965,7 +965,10 @@
       "upload": "The upload failed. Try again.",
       "unreadable": "Could not read this photo."
     },
-    "costNote": "Free preview. Creating the 3D model uses credits."
+    "costNote": "Free preview. Creating the 3D model uses credits.",
+    "freeLeft": "Free previews left today: {left} of {limit}",
+    "freeUsedUp": "No free previews left today.",
+    "buyCredits": "Buy credits"
   },
   "NotFound": {
     "title": "Page not found",
