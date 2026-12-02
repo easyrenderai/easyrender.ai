@@ -631,6 +631,7 @@
     "inconsistentStructureFailure": "Os ângulos gerados alteraram a forma do seu objeto. Tente outra foto. Os créditos cobrados foram devolvidos.",
     "downloadGlb": "Descarregar GLB",
     "downloadUsdz": "USDZ para Apple",
+    "downloadAs": "Transferir como",
     "rebuildStandard": "Refazer em Padrão, {credits, number} créditos de volta",
     "rebuildStandardHint": "Se este modelo não parecer certo, refaça-o em Padrão sem custo. Devolvemos a diferença em créditos, uma só vez."
   },
@@ -971,42 +972,7 @@
     "home": "Ir para o início"
   },
   "Dashboard": {
-    "metaTitle": "Painel · Easy Render",
-    "title": "Painel",
-    "description": "Todos os modelos que tu e os teus agentes criaram, no mesmo sítio.",
-    "openLibrary": "Abrir a biblioteca",
-    "justNow": "agora mesmo",
-    "tiles": {
-      "credits": "Créditos",
-      "models": "Modelos 3D",
-      "inProgress": "Em curso",
-      "byAgent": "Criados pelos teus agentes"
-    },
-    "connect": {
-      "title": "Liga o teu agente",
-      "noKey": "Cria uma chave em Ligações, cola a configuração no teu agente e pede-lhe modelos 3D. Vais vê-los aqui.",
-      "unused": "A tua chave ainda não foi usada. Cola a configuração com a chave no teu agente.",
-      "createKey": "Criar a minha chave",
-      "manageKeys": "Gerir chaves"
-    },
-    "recent": {
-      "title": "Projetos recentes",
-      "description": "Dos teus agentes, da API e da aplicação web.",
-      "empty": "Ainda não tens projetos. Pede um modelo 3D ao teu agente ou <link>carrega fotografias na biblioteca</link>."
-    },
-    "untitled": "Projeto sem título",
-    "source": {
-      "mcp": "Agente",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "A preparar a pré-visualização",
-      "preview_ready": "Pré-visualização pronta",
-      "rendering": "A criar o modelo 3D",
-      "ready": "Modelo 3D pronto",
-      "failed": "Falhou"
-    }
+    "metaTitle": "Painel · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Integrações · Easy Render",
@@ -1954,7 +1920,7 @@
     "legacyOfferDescription": "Usa o endereço de email que recebeu o convite. Confirma-o para receberes os créditos."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
+    "title": "Oferecer créditos",
     "eyebrow": "Easy Render / administración",
     "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
     "internal": "Interno · acceso restringido",
@@ -2003,7 +1969,7 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Oferecer créditos",
       "adminNav": "Admin navigation",
       "all": "All",
       "auto": "Auto",

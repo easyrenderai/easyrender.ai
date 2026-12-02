@@ -631,6 +631,7 @@
     "inconsistentStructureFailure": "Die erzeugten Ansichten haben die Form deines Objekts verändert. Versuche ein anderes Foto. Berechnete Credits wurden erstattet.",
     "downloadGlb": "GLB herunterladen",
     "downloadUsdz": "USDZ für Apple",
+    "downloadAs": "Herunterladen als",
     "rebuildStandard": "In Standard neu erstellen, {credits, number} Credits zurück",
     "rebuildStandardHint": "Wirkt dieses Modell falsch, erstelle es kostenlos in Standard neu. Wir erstatten die Differenz in Credits, einmalig."
   },
@@ -971,42 +972,7 @@
     "home": "Zur Startseite"
   },
   "Dashboard": {
-    "metaTitle": "Dashboard · Easy Render",
-    "title": "Dashboard",
-    "description": "Alle Modelle von dir und deinen Agenten an einem Ort.",
-    "openLibrary": "Bibliothek öffnen",
-    "justNow": "gerade eben",
-    "tiles": {
-      "credits": "Credits",
-      "models": "3D-Modelle",
-      "inProgress": "In Bearbeitung",
-      "byAgent": "Von deinen Agenten erstellt"
-    },
-    "connect": {
-      "title": "Verbinde deinen Agenten",
-      "noKey": "Erstelle unter Verbindungen einen Schlüssel, füge die Konfiguration in deinen Agenten ein und bitte ihn um 3D-Modelle. Sie erscheinen dann hier.",
-      "unused": "Dein Schlüssel wurde noch nicht verwendet. Füge die Konfiguration zusammen mit dem Schlüssel in deinen Agenten ein.",
-      "createKey": "Schlüssel erstellen",
-      "manageKeys": "Schlüssel verwalten"
-    },
-    "recent": {
-      "title": "Letzte Projekte",
-      "description": "Aus deinen Agenten, der API und der Web-App.",
-      "empty": "Noch keine Projekte. Bitte deinen Agenten um ein 3D-Modell oder <link>lade Fotos in deine Bibliothek hoch</link>."
-    },
-    "untitled": "Projekt ohne Titel",
-    "source": {
-      "mcp": "Agent",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Vorschau wird erstellt",
-      "preview_ready": "Vorschau bereit",
-      "rendering": "3D-Modell wird erstellt",
-      "ready": "3D-Modell fertig",
-      "failed": "Fehlgeschlagen"
-    }
+    "metaTitle": "Dashboard · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Integrationen · Easy Render",
@@ -1954,7 +1920,7 @@
     "legacyOfferDescription": "Verwende die E-Mail-Adresse, an die die Einladung geschickt wurde. Bestätige sie, um deine Credits einzulösen."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
+    "title": "Credits verschenken",
     "eyebrow": "Easy Render / administración",
     "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
     "internal": "Interno · acceso restringido",
@@ -2003,7 +1969,7 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Credits verschenken",
       "adminNav": "Admin navigation",
       "all": "All",
       "auto": "Auto",

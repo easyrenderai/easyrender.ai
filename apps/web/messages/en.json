@@ -631,6 +631,7 @@
     "inconsistentStructureFailure": "The generated angles changed the shape of your object. Try another photo. Any credits charged were refunded.",
     "downloadGlb": "Download GLB",
     "downloadUsdz": "USDZ for Apple",
+    "downloadAs": "Download as",
     "rebuildStandard": "Rebuild in Standard, {credits, number} credits back",
     "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once."
   },
@@ -971,42 +972,7 @@
     "home": "Go to the home page"
   },
   "Dashboard": {
-    "metaTitle": "Dashboard · Easy Render",
-    "title": "Dashboard",
-    "description": "Everything your agents and you have generated, in one place.",
-    "openLibrary": "Open library",
-    "justNow": "just now",
-    "tiles": {
-      "credits": "Credits",
-      "models": "3D models",
-      "inProgress": "In progress",
-      "byAgent": "Made by your agents"
-    },
-    "connect": {
-      "title": "Connect your agent",
-      "noKey": "Create a key on the Connectors page, paste the snippet into your agent, then ask it for 3D models. They will show up here.",
-      "unused": "You have a key but no agent has used it yet. Paste the snippet into your agent with your key.",
-      "createKey": "Create my key",
-      "manageKeys": "Manage keys"
-    },
-    "recent": {
-      "title": "Recent generations",
-      "description": "From your agents, the API and the web app.",
-      "empty": "Nothing yet. Ask your agent for a 3D model, or <link>upload photos to your library</link>."
-    },
-    "untitled": "Untitled render",
-    "source": {
-      "mcp": "Agent",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Drawing angles",
-      "preview_ready": "Preview ready",
-      "rendering": "Building 3D",
-      "ready": "3D ready",
-      "failed": "Failed"
-    }
+    "metaTitle": "Dashboard · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Connectors · Easy Render",
@@ -1919,7 +1885,7 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Gift credits",
       "adminNav": "Admin navigation",
       "all": "All",
       "auto": "Auto",
@@ -2261,7 +2227,7 @@
     "legacyOfferDescription": "Use the email that received the invitation. Verify it to claim your credits."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
+    "title": "Gift credits",
     "eyebrow": "Easy Render / administración",
     "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
     "internal": "Interno · acceso restringido",
