@@ -3,12 +3,12 @@
 group: "product-photography-angles"
 topic: photography
 title: "Angolazioni nella fotografia prodotto: la galleria utile"
-description: "Angolazioni per la fotografia prodotto che rispondono ai dubbi di chi compra: quale vista apre, quali seguono, quante foto e quale angolo serve al 3D."
+description: "Angolazioni delle foto prodotto che rispondono ai dubbi di chi compra: quale vista apre, quali seguono, quante foto e quale angolo serve al 3D."
 date: 2026-11-21
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "angolazioni fotografia prodotto"
+keyword: "angolazioni foto prodotto"
 cta: "Carica la tua foto principale di tre quarti e guarda retro, fianchi e vista dall'alto nella tavola gratuita delle angolazioni."
 ---
 
@@ -53,7 +53,7 @@ Scrivi le domande che il cliente farebbe senza poter toccare l'articolo, poi ass
 | Lampada da terra con dimmer  | Dettaglio della base      | Dove si trova l'interruttore              |
 | Credenza con ante scorrevoli | Un'anta aperta            | Ripiani e profondità interna              |
 
-Un primo piano è più utile quando uno scatto più ampio ha già mostrato dove si trova il dettaglio. Metti il dettaglio della giunzione dopo la vista laterale della stessa sedia, non prima.
+Un primo piano è più utile quando uno scatto più ampio ha già mostrato dove si trova il dettaglio. Metti il dettaglio della giunzione dopo la vista laterale della stessa sedia, non prima. Per le calzature, l’ordine completo è in [fotografare scarpe](/it/guide/fotografare-scarpe).
 
 ## Come ti aiuta un giro di fotocamera a pianificare le angolazioni?
 
@@ -61,9 +61,9 @@ Immagina la fotocamera che gira intorno al prodotto a passi di 45 gradi. Ottieni
 
 La tavola delle angolazioni di Easy Render è organizzata proprio su quel giro. Mostra nove riquadri dello stesso prodotto partendo da una foto, e la usiamo come strumento di pianificazione: indica quali lati portano informazioni prima ancora di allestire il set.
 
-![Il modello del comodino di Easy Render visto di tre quarti posteriore destro: il fianco liscio e il pannello posteriore incorniciato in un'unica vista](/blog/figures/product-photography-angles/bedside-rear-quarter.webp "Il GLB del comodino di Easy Render renderizzato in Blender 5.2.3 di tre quarti posteriore destro, mesh e texture invariate. Usa viste come questa per pianificare lo shooting; fotografa il retro reale quando il cliente deve verificarlo.")
+![Il modello della poltroncina girevole di Easy Render visto di tre quarti posteriore: il retro curvo della scocca e il fianco della seduta in un'unica vista](/blog/figures/product-photography-angles/swivel-chair-rear-quarter.webp "Il GLB della poltroncina girevole di Easy Render renderizzato in Blender 5.2.3 di tre quarti posteriore, mesh e texture invariate. Usa viste come questa per pianificare lo shooting; fotografa il retro reale quando il cliente deve verificarlo.")
 
-In questa vista del modello del comodino, il fianco e il pannello posteriore compaiono insieme. Ti dice che il tre quarti posteriore merita una foto vera. Se il mobile reale ha una finitura o un fissaggio sul retro che un modello non può verificare, fotografa il retro prima di completare la scheda.
+In questa vista del modello della poltroncina, il retro della scocca e il fianco della seduta compaiono insieme. Ti dice che il tre quarti posteriore merita una foto vera. Se il mobile reale ha una finitura o un fissaggio sul retro che un modello non può verificare, fotografa il retro prima di completare la scheda.
 
 ## Quante foto deve avere una pagina prodotto?
 

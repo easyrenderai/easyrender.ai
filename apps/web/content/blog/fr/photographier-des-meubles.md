@@ -5,7 +5,7 @@ topic: photography
 title: "Photographier des meubles pour une boutique en ligne"
 description: "Photographier des meubles : lumière, hauteur de l’appareil et vues qui montrent forme, finition et assemblage, plus la bonne photo pour un modèle 3D."
 date: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "photographier des meubles"
@@ -55,7 +55,7 @@ Laisse de la marge tout autour du meuble. Shopify recommande des images carrées
 
 Prends la table basse de notre photo de référence. La vue de trois quarts montre le plateau rond et les supports en dessous dans la même image : c’est pour cela qu’elle ouvre la galerie.
 
-![Photographie originale de trois quarts d’une table basse, recadrée pour l’inspection](/blog/figures/furniture-photography/table-source.jpg "Recadrage de la photo de référence Easy Render. Vérifie le bord visible du plateau et si chaque support se détache du fond.")
+![Recadrage serré de la photo originale de la table basse : le bord du plateau rond et le haut des supports en dessous](/blog/figures/furniture-photography/table-source.jpg "Recadrage de la photo de référence Easy Render, couleurs d’origine : le bord du plateau et l’endroit où les supports le rejoignent. Vérifie que le bord se découpe nettement et que chaque support se détache du fond.")
 
 Avant de déplacer quoi que ce soit, zoome sur deux endroits. Le bord du plateau doit se découper nettement sur le mur, et chaque support doit se détacher du fond. Si un pied se fond dans le mur, avance la table ou ajoute un peu de lumière sur le côté.
 
@@ -104,7 +104,7 @@ Easy Render contrôle la photo avant de dépenser le moindre crédit : il refus
 
 Le guide [modèle 3D de meuble depuis une photo](/fr/guides/modele-3d-de-meuble-depuis-une-photo) détaille cette étape, et [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d) la compare au scan ou au recours à un modeleur 3D.
 
-Pour une boutique, [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce) explique comment intégrer un modèle terminé. La galerie elle-même est traitée dans [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce) et dans [les angles de la photo produit](/fr/guides/angles-photo-produit).
+Pour une boutique, [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce) explique comment intégrer un modèle terminé. La galerie elle-même est traitée dans [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce) et dans [les angles de la photo produit](/fr/guides/angles-photo-produit). Ce que la page doit montrer autour de ces photos est détaillé dans [la fiche produit meuble](/fr/guides/fiche-produit-meuble).
 
 ## FAQ
 

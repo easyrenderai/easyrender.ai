@@ -61,7 +61,7 @@ Die Bezeichnungen stehen hier so, wie sie in der englischen Oberfläche von Blen
 3. Dreh das Ergebnis und prüf Rand und Stützen. Wende den Modifier auf der Lieferkopie an, bevor du exportierst.
 4. Exportiere eine neue GLB mit denselben Einstellungen wie beim Ausgangsexport. Öffne beide Dateien im Ziel-Viewer und vergleiche Übertragungsgröße und Geometrie.
 
-Das [Blender-Handbuch zum Decimate-Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html) erklärt die beiden anderen Modi. Collapse passt zu den meisten Produktmodellen, weil es zuerst dort Dreiecke entfernt, wo die Oberfläche flach ist.
+Das [Blender-Handbuch zum Decimate-Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html) erklärt die beiden anderen Modi. Collapse passt zu den meisten Produktmodellen, weil es zuerst dort Dreiecke entfernt, wo die Oberfläche flach ist. Welche Kanten Geometrie bleiben sollten und was in eine Normal Map wandert, zeigt [Low Poly vs High Poly](/de/ratgeber/low-poly-vs-high-poly).
 
 Derselbe Schritt geht auf der Kommandozeile mit `gltf-transform simplify model.glb out.glb --ratio 0.5`. Vereinfachen verringert nur die Zahl der Dreiecke. Jedes kostet weiter seine vollen 100 Bytes, bis du die Geometrie auch komprimierst.
 

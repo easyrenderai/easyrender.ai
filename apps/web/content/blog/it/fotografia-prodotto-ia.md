@@ -8,7 +8,7 @@ date: 2026-12-11
 updated: 2026-12-11
 author: Jorge Rodríguez
 authorType: person
-keyword: "foto prodotto ia"
+keyword: "foto prodotto ai"
 cta: "Parti da una vera foto del prodotto e guarda l’anteprima gratuita delle angolazioni prima di spendere un credito."
 ---
 
@@ -103,6 +103,8 @@ Lo strumento per le foto prodotto trasforma quella foto in nove viste su fondo b
 Una vista che non passa viene ridisegnata, e puoi correggere ogni singola vista descrivendo che cosa deve cambiare. Crediti e piani sono nei [prezzi di Easy Render](/it/prezzi).
 
 Per sapere che cosa fotografare prima, leggi la [fotografia di prodotto per l’e-commerce](/it/guide/fotografia-prodotto-ecommerce), e per la strada del 3D [come creare un modello 3D](/it/guide/come-creare-un-modello-3d). I prodotti piccoli e lucidi seguono la stessa regola del riferimento, come mostra la [fotografia di gioielli](/it/guide/fotografia-gioielli).
+
+Per le calzature, dove una suola o un logo ridisegnati diventano resi, [fotografare scarpe](/it/guide/fotografare-scarpe) mostra quali viste scattare come riferimento per ogni variante colore.
 
 ## FAQ
 

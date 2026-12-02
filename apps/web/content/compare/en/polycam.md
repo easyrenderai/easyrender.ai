@@ -46,7 +46,7 @@ The images below show our own existing vase example. The second image contains g
 ![Product photograph of a vase used as the input to our example](/showcase/vase.jpg "Input: one product photograph. Check the lip, handles and base against the generated views.")
 ![Generated angle sheet of the same vase](/showcase/vase-angles.jpg "Generated views: inspect the silhouette, openings and underside. Hidden details are predictions; this is an existing Easy Render example, not a Polycam benchmark.")
 
-**Trade-off:** a photo cannot establish unseen geometry or measured dimensions. Use physical capture or measured modeling when those details are essential. Download GLB or USDZ and check it in the destination viewer before producing a catalogue.
+**Before a catalogue:** download GLB or USDZ and check it in the destination viewer before producing a catalogue.
 
 ### KIRI Engine: capture objects and export on Basic
 
@@ -93,7 +93,7 @@ KIRI Basic includes free photo scans and exports; its own documentation allows c
 
 ### Can I make a model without LiDAR?
 
-Yes. Photo-based reconstruction can use overlapping photographs rather than LiDAR. You still need access to the object and enough coverage. If you only have one photo, a tool such as Easy Render predicts the missing views instead; that is a different workflow with different limitations.
+Yes. Photo-based reconstruction can use overlapping photographs rather than LiDAR. You still need access to the object and enough coverage. If you only have one photo, a tool such as Easy Render predicts the missing views instead; that is a different workflow.
 
 ### Which option works with a single product photograph?
 

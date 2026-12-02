@@ -8,7 +8,7 @@ date: 2026-12-17
 updated: 2026-12-17
 author: Jorge Rodríguez
 authorType: person
-keyword: "best ai 3d model generators"
+keyword: "ai 3d model generator"
 cta: "Put Easy Render on your shortlist: upload the same test photo, review the free angle preview and score it with the others."
 ---
 
@@ -73,9 +73,9 @@ Easy Render builds a GLB and a USDZ from one product photo. Before the paid buil
 
 The vase below is a public Easy Render model, built from one catalogue photo of its front. Score its back as strictly as its front: that side is the tool's prediction, and it is where generators differ most.
 
-![A matte cream stoneware vase model rendered twice on a grey floor: from the front on the left and from behind on the right, with the same speckled glaze on both sides](/blog/figures/best-ai-3d-model-generators/vase-front-back.webp "The Easy Render vase model rendered in Blender 5.2.3 from the front and from behind, same light. The photo only showed the front, so the back is the side to check.")
+![A distressed grey clay vase model with raised rings, rendered twice on a grey floor: from the front on the left and from behind on the right, with the same worn finish on both sides](/blog/figures/best-ai-3d-model-generators/clay-vase-front-back.webp "The Easy Render clay vase model rendered in Blender 5.2.3 from the front and from behind, same light. The photo only showed the front, so the back is the side to check.")
 
-It also runs from code: the [image-to-3D API](/image-to-3d-api) and the [MCP server](/mcp) expose the same steps to scripts and agents. Treat it like every other row: run your two test photos through it and score the result.
+It also runs from code: the [image-to-3D API](/image-to-3d-api) and the [MCP server](/mcp) expose the same steps to scripts and agents, as in [automating a 3D product catalog in n8n](/learn/n8n-batch-3d-catalog) or [staging a model with Blender MCP](/learn/blender-mcp-product-workflow). Treat it like every other row: run your two test photos through it and score the result.
 
 ## How do you compare generators fairly?
 

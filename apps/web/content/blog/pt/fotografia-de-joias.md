@@ -2,13 +2,13 @@
 
 group: "jewelry-photography"
 topic: photography
-title: "Fotografia de joias: como controlar os reflexos"
-description: "Fotografia de joias que mostra bem o metal e as pedras: luz difusa, cartões pretos nas arestas, nitidez em toda a peça e cores em que podes confiar."
+title: "Fotografar joias: como controlar os reflexos"
+description: "Fotografar joias com o metal e as pedras bem visíveis: luz difusa, cartões pretos nas arestas, nitidez em toda a peça e cores em que podes confiar."
 date: 2026-12-07
 updated: 2026-12-07
 author: Jorge Rodríguez
 authorType: person
-keyword: "fotografia de joias"
+keyword: "fotografar joias"
 cta: "Tens uma fotografia limpa e bem iluminada da tua peça? Carrega-a e revê a pré-visualização grátis dos ângulos antes de gastares qualquer crédito."
 ---
 
@@ -91,6 +91,8 @@ Planeia as vistas por tipo de peça antes de começar, para a montagem mudar uma
 
 A fotografia com a joia posta responde ao que os compradores mais perguntam: que tamanho parece ter numa pessoa. Mantém a mão ou o pescoço simples, sem outras joias, e fotografa com a mesma luz do resto para o tom do metal coincidir. Para a ordem da galeria inteira, vê os [ângulos de fotografia de produto](/pt/guias/angulos-de-fotografia-de-produto).
 
+Fivelas e ilhós de metal pedem o mesmo cuidado com os reflexos. [Fotografar calçado](/pt/guias/fotografar-calcado) aplica esta lógica de vistas aos sapatos, com a preparação de cada material.
+
 ## Como manténs fiéis as cores do metal e das pedras?
 
 O ouro amarelo, o ouro rosa e a prata separam-se por um pouco de calor na cor, e um equilíbrio de brancos errado transforma um no outro. Fotografa um cartão cinzento ou uma folha de papel branco na primeira fotografia de cada série, acerta o equilíbrio de brancos nela durante a edição e aplica a mesma correção a todas.
@@ -115,7 +117,7 @@ Corrige uma coisa por fotografia e compara-a a 100% com a anterior. Os defeitos 
 
 ## Que tamanho e formato pedem as lojas?
 
-Fotografa em tamanho grande e exporta uma cópia por canal. O Google Merchant Center aceita JPEG, WebP e PNG, entre outros formatos, pede [pelo menos 500 × 500 píxeis e recomenda cerca de 1500 × 1500](https://support.google.com/merchants/answer/6324350?hl=pt-PT), e recusa ficheiros acima de 64 megapíxeis ou de 16 MB. Também rejeita molduras, marcas de água e texto promocional na imagem do produto.
+Fotografa em tamanho grande e exporta uma cópia por canal. O Google Merchant Center aceita JPEG, WebP e PNG, entre outros formatos, a partir de 31 de janeiro de 2027 pede [pelo menos 500 × 500 píxeis e recomenda cerca de 1500 × 1500](https://support.google.com/merchants/answer/6324350?hl=pt-PT), e recusa ficheiros acima de 64 megapíxeis ou de 16 MB. Também rejeita molduras, marcas de água e texto promocional na imagem do produto.
 
 Na tua própria loja, o peso da página conta tanto como os píxeis. O [guia de fotografia da Shopify](https://help.shopify.com/en/manual/products/product-media/product-photography) sugere imagens de produto até cerca de 200 KB, por isso exporta uma cópia comprimida para a página e guarda o original em tamanho grande para o zoom e para os marketplaces.
 

@@ -5,7 +5,7 @@ topic: photography
 title: "Fotografare mobili per l'e-commerce: luce, altezza, scatti"
 description: "Fotografare mobili per un negozio online: luce, altezza della fotocamera e scatti per forma, finitura e costruzione, più una foto pronta per il 3D."
 date: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "fotografare mobili"
@@ -55,7 +55,7 @@ Lascia spazio su tutti i lati del mobile. Shopify consiglia immagini quadrate da
 
 Prendi il tavolino della nostra foto di riferimento. La vista di tre quarti mostra il piano rotondo e i sostegni sottostanti in un'unica inquadratura, ed è per questo che apre la galleria.
 
-![Fotografia originale di tre quarti di un tavolino, ritagliata per l'ispezione](/blog/figures/furniture-photography/table-source.jpg "Ritaglio della foto di riferimento di Easy Render. Controlla il bordo visibile del piano e se riesci a distinguere i sostegni dallo sfondo.")
+![Ritaglio stretto della foto originale del tavolino: il bordo del piano rotondo e la parte alta dei sostegni sotto di esso](/blog/figures/furniture-photography/table-source.jpg "Ritaglio della foto di riferimento di Easy Render, colori originali: il bordo del piano e il punto in cui i sostegni lo raggiungono. Controlla che il bordo sia netto e che ogni sostegno si distingua dallo sfondo.")
 
 Prima di spostare qualsiasi cosa, ingrandisci due punti. Il bordo del piano deve staccarsi netto dalla parete e ogni sostegno deve separarsi dallo sfondo. Se una gamba si confonde con il muro, porta avanti il tavolino o aggiungi un po' di luce di lato.
 
@@ -105,6 +105,8 @@ Easy Render controlla la foto prima di spendere crediti: rifiuta le immagini sot
 La guida su [come creare il modello 3D di un mobile da una foto](/it/guide/modello-3d-mobile-da-foto) mostra quel passaggio, mentre [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) lo confronta con la scansione o con un modellatore.
 
 Per il negozio, le guide ai [modelli 3D su Shopify](/it/guide/modelli-3d-shopify) e al [visualizzatore 3D per WooCommerce](/it/guide/visualizzatore-3d-woocommerce) spiegano la configurazione a modello finito. La galleria in sé è trattata in [fotografia prodotto per l'e-commerce](/it/guide/fotografia-prodotto-ecommerce) e nelle [angolazioni della fotografia prodotto](/it/guide/angolazioni-fotografia-prodotto).
+
+Che cosa mettere accanto alle foto, dalle misure alla consegna, è in [scheda prodotto per mobili](/it/guide/scheda-prodotto-arredamento).
 
 ## FAQ
 

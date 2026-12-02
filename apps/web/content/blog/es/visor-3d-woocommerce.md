@@ -48,6 +48,8 @@ Revisa el archivo antes de asignarlo. Un GLB es un único archivo binario que ll
 
 El peso cuenta en el móvil. Un modelo de varios megas hace esperar a quien navega con datos, así que [comprime el GLB](/es/guias/comprimir-glb) y compara el resultado con el original antes de subirlo.
 
+Si prefieres no alojar el GLB en tu servidor, las [alternativas a Sketchfab](/es/guias/alternativas-sketchfab) comparan los servicios que lo publican por ti y lo que permite cada uno.
+
 Si aún no tienes modelo, [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara las vías, desde un artista 3D hasta un modelo generado a partir de una foto de producto.
 
 ## ¿Cómo funciona el conector de Easy Render?

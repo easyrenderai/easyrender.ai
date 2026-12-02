@@ -48,7 +48,8 @@ step, a number, a decision or an example. No throat-clearing, no recap paragraph
 
 Paragraphs of at most 3 sentences and 60 words. No em dashes, no exclamation marks, none of the
 banned phrases (tone guide 5b). No typed prices: use the tokens. No "to scale", "true-to-size",
-"will it fit?". A sentence that names easyrender with STL, printing or embedding must rule it out.
+"will it fit?". Do not name easyrender together with STL, printing or embedding: keep those topics
+generic (the test fails a sentence that pairs them without ruling them out).
 
 ## Done when
 

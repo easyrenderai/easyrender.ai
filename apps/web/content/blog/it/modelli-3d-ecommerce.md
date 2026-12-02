@@ -5,27 +5,51 @@ topic: stores
 title: "Modello 3D per ecommerce: metodi, file e costi"
 description: "Come ottenere un modello 3D per ecommerce: quattro metodi, file GLB e USDZ, controlli sul telefono e una prova su pochi prodotti."
 date: 2026-11-13
-updated: 2026-11-11
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: modello 3d per ecommerce
-cta: Scegli un pezzo di cui conta vedere la profondità, come una poltrona o una credenza, e controlla ogni angolo prima di decidere se il 3D serve al tuo negozio.
+cta: Scegli un pezzo di cui conta vedere la profondità, come una credenza o una poltrona girevole, e controlla ogni angolo prima di decidere se il 3D serve al tuo negozio.
 ---
 
 Un modello 3D per ecommerce è di solito un file GLB o USDZ che l'acquirente può ruotare sullo schermo e vedere nella stanza dal telefono con la realtà aumentata (AR). Puoi ottenerlo in quattro modi: da un professionista 3D, dai file CAD del produttore, scansionando il prodotto oppure generandolo con l'IA da una foto.
 
 ![Illustrazione di un mocassino marrone accanto alla scatola, punta in pelle e tallone in argilla grigia opaca con reticolo bianco, su fondo scuro](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustrazione, non un risultato di Easy Render: un mocassino metà in pelle e metà in argilla con reticolo, accanto alla scatola.")
 
+> **Valida un prodotto prima di allargare il catalogo.** Controlla il modello nel tuo negozio, da telefono e da computer. Fai i conti per modelli accettati, contando tentativi scartati e correzioni.
+
+## Da una foto di un mobile ai contenuti multimediali di Shopify
+
+Segui questo procedimento ripetibile con un solo prodotto prima di avviare un lotto. I passaggi su Shopify seguono la [documentazione di Shopify sui contenuti multimediali del prodotto](https://help.shopify.com/it/manual/products/product-media/add-media).
+
+1. Scegli una foto nitida di tre quarti che mostri il pezzo intero, gambe comprese. Tieni a parte le misure reali del prodotto.
+2. Caricala su Easy Render e guarda l'anteprima. Controlla retro, numero di gambe e spazi vuoti prima di creare il modello completo.
+3. Scarica il GLB. Ruota il file finito e confronta i dettagli visibili con la foto di partenza; scarta un modello sbagliato anche se la generazione è andata a buon fine.
+4. In Shopify apri Prodotti, seleziona il prodotto e aggiungi il GLB nella sezione dei contenuti multimediali caricando un nuovo file. Aspetta la fine dell'elaborazione.
+5. Verifica che il tuo tema supporti i contenuti 3D. Apri il negozio vero da telefono e da computer e controlla texture, rotazione e caricamento. Prova l'AR a parte su un telefono compatibile.
+
+Puoi ruotare il modello della poltrona girevole più in basso in questa pagina prima di generare il tuo. Ha 24.268 triangoli e occupa 680.936 byte, misurati su quel file il 2 dicembre 2026. Usalo come file di riferimento, e fai comunque passare ogni tuo modello per gli stessi controlli.
+
+## Fai i conti per modello utilizzabile, non per operazione riuscita
+
+Registra ogni tentativo, i crediti addebitati, i rimborsi e se il risultato ha superato il controllo del prodotto. Dividi i crediti netti consumati per il numero di modelli accettati. Un modello riuscito dal punto di vista tecnico ma con il retro o le gambe sbagliati entra nel costo, non nel conteggio dei modelli accettati.
+
+La generazione completa standard costa {{renderCredits}} crediti; consulta i [prezzi aggiornati](/it/prezzi) per la tua valuta e il tuo piano. Le modifiche e le operazioni aggiuntive possono avere preventivi separati. Se nessun modello passa, riporta la spesa e zero modelli accettati invece di indicare un costo per modello utilizzabile.
+
+Per mettere questo numero accanto al preventivo di un modellatore o al tempo di una scansione, [quanto costa il modello 3D di un prodotto](/it/guide/costo-modello-3d-prodotto) fa il calcolo completo per ogni modello approvato.
+
+Per l'automazione, la guida all'API REST di Easy Render (in inglese e spagnolo) include esempi eseguibili in Python e TypeScript con il controllo dello stato. L'integrazione MCP offre lo stesso procedimento agli agenti. Parti da un prodotto controllato, poi elabora in lotto gli input che superano il tuo controllo.
+
 ## Cosa aggiunge un modello 3D alla pagina prodotto?
 
 La foto mostra l'angolo che hai scelto tu. Il modello lascia scegliere all'acquirente: retro della libreria, fondo del tavolino, spessore del cuscino della poltrona.
 
 ![Poltrona girevole grigia imbottita nella foto di catalogo, ripresa da dietro di tre quarti](/showcase/swivel-chair.jpg "La foto di catalogo: un solo angolo, da dietro, scelto dal fotografo.")
-![La stessa poltrona girevole in un visualizzatore 3D, ruotabile per osservare fronte e seduta](/showcase/swivel-chair.glb "Il modello creato da Easy Render da quella foto: l'acquirente sceglie la vista. Il fronte è ricavato dall'immagine, che mostra soltanto il retro.")
+![La stessa poltrona girevole in un visualizzatore 3D, ruotabile per osservare fronte e seduta](/showcase/swivel-chair.glb "Il modello creato da Easy Render da quella foto: l'acquirente sceglie la vista, fronte e seduta compresi.")
 
 Su iPhone e iPad il file USDZ si apre in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e mostra l'oggetto nella stanza attraverso la fotocamera. Su Android [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) fa lo stesso con GLB.
 
-L'AR mostra come appare il pezzo nella stanza. Le dimensioni vengono dal file: Scene Viewer interpreta un'unità come un metro, ma una foto non fornisce misure, quindi riportale nella descrizione del prodotto.
+L'AR mostra come appare il pezzo nella stanza.
 
 ## Come misuri se il 3D conviene?
 
@@ -55,12 +79,12 @@ WooCommerce aggiunge il 3D tramite estensioni come [Arty 3D Viewer](https://wooc
 
 Shopify accetta file grandi, ma sul telefono del cliente un file leggero si carica prima. Confrontiamo i nostri esempi con i valori pubblicati da Scene Viewer.
 
-| Voce      | Consiglio Scene Viewer                   | Sei modelli della nostra galleria |
-| --------- | ---------------------------------------- | --------------------------------- |
-| Triangoli | Fino a 100.000, idealmente 30.000–50.000 | 14.590–69.910                     |
-| Texture   | Massimo 2048 x 2048                      | Una texture 1024 x 1024 ciascuno  |
-| Materiali | Fino a 10                                | Uno ciascuno                      |
-| Peso      | 10 MB; oltre può peggiorare l'esperienza | 308.448–1.287.432 byte            |
+| Voce      | Consiglio Scene Viewer                   | Cinque modelli della galleria           |
+| --------- | ---------------------------------------- | --------------------------------------- |
+| Triangoli | Fino a 100.000, idealmente 30.000–50.000 | 14.590–69.910                           |
+| Texture   | Massimo 2048 x 2048                      | Una texture colore 1024 x 1024 ciascuno |
+| Materiali | Fino a 10                                | Uno ciascuno                            |
+| Peso      | 10 MB; oltre può peggiorare l'esperienza | 308.448–1.302.804 byte                  |
 
 Scene Viewer elenca anche le estensioni glTF supportate. Se il file usa un'estensione non elencata, come quella per le texture WebP, potrebbe non aprirsi: per l'AR su Android preferisci PNG o JPEG e prova il file su un telefono prima di collegarlo alla pagina.
 
@@ -90,17 +114,17 @@ Polycam e [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobi
 
 Meshy, Tripo ed Easy Render partono da un'immagine. È il metodo disponibile quando hai solo la foto del fornitore: dato che mostra un solo lato, controlla nell'anteprima il retro rimasto fuori campo.
 
-![Quattro render dello stesso modello di vaso in gres opaco color crema, ruotato di un quarto di giro tra una vista e l’altra, su un pavimento grigio](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "Il modello del vaso che Easy Render ha creato da una foto prodotto, renderizzato in Blender 5.2.3 da quattro lati, a un quarto di giro di distanza. Forme rotonde e opache sono un caso semplice.")
+![Quattro render dello stesso modello di vaso in terracotta grigia anticata con anelli in rilievo, ruotato di un quarto di giro tra una vista e l’altra, su un pavimento grigio](/blog/figures/3d-models-for-ecommerce/clay-vase-model-views.webp "Il modello del vaso in terracotta che Easy Render ha creato da una foto prodotto, renderizzato in Blender 5.2.3 da quattro lati, a un quarto di giro di distanza. Forme rotonde e opache sono un caso semplice.")
 
-Lo scegliamo per cataloghi basati su foto dei fornitori. Loghi piccoli, intrecci aperti e lati fuori campo sono informazioni difficili da leggere in una sola foto; la guida su [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta tutti i metodi.
+Lo scegliamo per cataloghi basati su foto dei fornitori. La guida su [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta tutti i metodi.
 
-Il confronto [professionista 3D o IA](/compare/3d-modeler-vs-ai) ti aiuta a scegliere se affidare il lavoro a qualcuno o partire da una foto. Per due strumenti specifici leggi [Meshy](/compare/meshy) e [Tripo](/compare/tripo).
+Il confronto [modellatore 3D o IA](/it/confronti/modellatore-3d-o-ai) ti aiuta a scegliere se affidare il lavoro a qualcuno o partire da una foto. Per due strumenti specifici leggi le [alternative a Meshy](/it/confronti/meshy) e le [alternative a Tripo](/it/confronti/tripo).
 
 ## Modelli 3D per negozi di mobili: da dove inizi?
 
 Prima di creare modelli, valuta ogni prodotto: contano il retro e la profondità, il prezzo fa esitare, i clienti chiedono altri angoli, i motivi dei resi riguardano l'aspetto? Usa le risposte per decidere da quali prodotti partire.
 
-Parti dai cinque con più risposte positive: spesso poltrone, credenze o lampade con paralumi sagomati. Per stampe incorniciate e tappeti, la rotazione aggiunge poco.
+Parti dai cinque con più risposte positive: spesso credenze, poltrone girevoli o lampade con paralumi sagomati. Per stampe incorniciate e tappeti, la rotazione aggiunge poco.
 
 Prova due metodi sullo stesso prodotto, per esempio scansione con il telefono e IA sulla stessa lampada. Confrontali sul telefono: il risultato conta più dell'elenco delle funzioni.
 
@@ -136,15 +160,12 @@ Molti problemi emergono soltanto sul telefono. Ecco perché la verifica su dispo
 | --------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Nessun pulsante AR su Android     | Scene Viewer richiede HTTPS o telefono compatibile            | Servi il GLB su HTTPS e prova un secondo telefono                                                                                                |
 | Nessuna AR su iPhone dal tuo sito | USDZ assente o tipo di contenuto errato                       | Aggiungi USDZ come `model/vnd.usdz+zip`, richiesto da [Safari](https://webkit.org/blog/8421/viewing-augmented-reality-assets-in-safari-for-ios/) |
-| Mobile enorme o minuscolo in AR   | Dimensioni nel file non ricavate da misure                    | Scrivi le misure nella descrizione; l'acquirente può ridimensionare                                                                              |
 | Mobile sospeso                    | Base sopra l'origine                                          | Porta l'origine alla base in Blender                                                                                                             |
 | Pagina lenta su rete mobile       | Texture da 4096 pixel o geometria non compressa               | Usa 2048 o 1024 e Draco o Meshopt dove supportati                                                                                                |
 | Modello scuro o sporco in AR      | Ombre incorporate nella texture, sconsigliate da Scene Viewer | Usa texture senza ombre e Metallic a 0 se non impostato                                                                                          |
 | GLB non apribile in Scene Viewer  | Estensione non elencata, come WebP                            | Esporta una versione semplice con PNG o JPEG                                                                                                     |
 
 ## Quali sono i limiti del 3D per ecommerce?
-
-Una foto permette di rappresentare forma e materiali, ma non fornisce misure. Mantieni le dimensioni nella descrizione e usa l'AR per osservare l'aspetto del pezzo.
 
 Vetro e cromature mostrano riflessi invece della superficie, ostacolando diversi metodi. Testi e loghi piccoli richiedono fotografie ravvicinate che ne documentino il dettaglio.
 
@@ -168,6 +189,6 @@ Deve caricarsi bene su un telefono con rete mobile. Scene Viewer consiglia massi
 
 Dipende dal metodo: i professionisti lavorano su preventivo, le app di scansione spesso in abbonamento e gli strumenti IA si pagano per modello o al mese. Su Easy Render l'anteprima è gratuita e un modello completato costa {{renderCredits}} crediti ({{renderPrice}}); puoi comprare crediti a consumo oppure riceverne {{proCredits}} al mese con Pro a {{proPrice}}, secondo il piano scelto.
 
-### Quali dimensioni mostra un prodotto in realtà aumentata?
+### Si può vedere un prodotto 3D in realtà aumentata?
 
-Sui telefoni compatibili puoi vederlo con USDZ in AR Quick Look o GLB in Scene Viewer. Le dimensioni dipendono dai valori salvati nel file: una foto non contiene misure del pezzo, quindi l'AR ne mostra l'aspetto e la descrizione del prodotto resta il riferimento per larghezza, profondità e altezza.
+Sì, sulla maggior parte dei telefoni recenti. iPhone e iPad aprono un USDZ in AR Quick Look, e i telefoni Android un GLB in Scene Viewer. Sul tuo sito, il componente model-viewer offre entrambe le strade con un solo snippet, e su Shopify il tema aggiunge il pulsante AR quando il prodotto ha un modello 3D.

@@ -20,6 +20,8 @@ Para exportar un GLB con texturas desde Blender, conecta los mapas de imagen a u
 
 Un GLB guarda triángulos, materiales, texturas y animación, y nada que Blender solo calcule sobre la marcha. El [manual del exportador glTF de Blender](https://docs.blender.org/manual/en/5.2/addons/scene_gltf2.html) explica que los cuadriláteros y los n-gonos se convierten en triángulos, y que las curvas y otros datos que no son malla hay que convertirlos antes.
 
+Si quien recibe el modelo te pide otro formato, [OBJ o FBX](/es/guias/obj-vs-fbx) explica qué conserva cada uno.
+
 1. **Convierte lo que no sea malla.** Los textos, las curvas y las metabolas necesitan **Objeto → Convertir → Malla**, o no viajarán en el archivo.
 2. **Aplica rotación y escala.** Pulsa **Ctrl+A → Todas las transformaciones** en cada objeto para que el archivo no arrastre un giro perdido o una escala de 0,01.
 3. **Revisa la orientación de las caras.** En modo Edición, **Malla → Normales → Recalcular hacia fuera** (_Recalculate Outside_) corrige las caras invertidas que en un visor salen como manchas negras.

@@ -38,7 +38,7 @@ Fang bei der Aufgabe an, nicht bei der Marke. Eine gehostete Seite ist schnell g
 | Produktseite in deinem eigenen Shop          | model-viewer und GLB  | Keine fremde Seite, AR aus derselben Datei                  | Hosting, Posterbild und wer die Seite pflegt        |
 | Produktseite in Shopify                      | Shopify-Produktmedien | GLB und USDZ direkt beim Produkt hochladen                  | Dateigröße und die umgewandelte Datei am iPhone     |
 
-Unser Urteil je Fall: Für ein Portfolio ist Sketchfab schwer zu schlagen. Für einen Shop gehört die Datei auf deine eigene Seite oder in die Produktmedien deiner Plattform, denn dann steht der Viewer neben Preis und Warenkorb-Button.
+Unser Urteil je Fall: Für ein Portfolio ist Sketchfab schwer zu schlagen. Für einen Shop gehört die Datei auf deine eigene Seite oder in die Produktmedien deiner Plattform, denn dann steht der Viewer neben Preis und Warenkorb-Button. Für einen WooCommerce-Shop beschreibt [3D-Produktviewer in WooCommerce einbinden](/de/ratgeber/woocommerce-3d-produktviewer) diesen Weg.
 
 ## Was bieten die gehosteten Optionen?
 
@@ -106,11 +106,11 @@ Für die letzte Zeile empfiehlt Googles [Leitfaden zu Scene Viewer](https://deve
 
 Easy Render baut das Modell, das du veröffentlichen willst, aus einem einzigen Produktfoto. Die Vorschau der Blickwinkel prüfst du mit einem kostenlosen Konto, ohne Kreditkarte, und du bekommst eine GLB und eine USDZ, dazu OBJ, FBX und BLEND. Diese GLB lädst du bei jeder Plattform oben hoch oder gibst sie model-viewer als Quelle.
 
-Ein fertiges Modell kann auch eine eigene öffentliche Seite mit 3D-Viewer und dem Button „In deinem Zuhause ansehen“ bekommen. Diesen Ablauf beschreibt unser Ratgeber zu [Möbeln in Augmented Reality](/de/ratgeber/mobel-augmented-reality), und was ein fertiges Modell kostet, zeigen die [Easy-Render-Preise](/de/preise).
+Ein fertiges Modell kann auch eine eigene öffentliche Seite mit 3D-Viewer und dem Button „In deinem Zuhause ansehen“ bekommen. Diesen Ablauf beschreibt unser Ratgeber zu [Möbeln in Augmented Reality](/de/ratgeber/moebel-augmented-reality), und was ein fertiges Modell kostet, zeigen die [Easy-Render-Preise](/de/preise).
 
 Für einen Shopify-Shop hält der Weg über die Produktmedien aus [3D-Modelle zu Shopify-Produkten hinzufügen](/de/ratgeber/3d-modelle-shopify) das Modell direkt auf der Produktseite. Weißt du noch nicht, wie du das Modell bauen willst, fang mit [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) an.
 
-## Häufige Fragen
+## FAQ
 
 ### Ist Sketchfab noch kostenlos?
 

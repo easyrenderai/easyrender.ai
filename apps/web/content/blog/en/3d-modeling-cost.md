@@ -8,7 +8,7 @@ date: 2026-12-03
 updated: 2026-12-03
 author: Jorge Rodríguez
 authorType: person
-keyword: "3d modeling cost"
+keyword: "how much does a 3d model cost"
 cta: "Start with one product photo and review the free angle preview before approving a 3D build."
 ---
 
@@ -69,7 +69,7 @@ Meshy, for example, documents its [credit cost per task](https://help.meshy.ai/e
 
 On Easy Render, the angle preview is free with an account, and a standard finished model costs {{renderCredits}} credits, which is {{renderPrice}} at {{creditPrice}} per credit. The [Easy Render pricing page](/pricing) lists the plans and the higher build qualities, so check the quote for your chosen quality before you approve a build.
 
-The free preview changes the maths in one useful way. You can reject a bad photo before paying for it, so the paid builds are mostly spent on products that already looked right from every angle.
+The free preview changes the maths in one useful way. You can reject a bad photo before paying for it, so the paid builds are mostly spent on products that already looked right from every angle. [Automating a 3D product catalog in n8n](/learn/n8n-batch-3d-catalog) shows how to cap the credits per batch.
 
 ## What should count as approved?
 

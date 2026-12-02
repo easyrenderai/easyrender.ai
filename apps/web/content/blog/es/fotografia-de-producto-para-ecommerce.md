@@ -5,7 +5,7 @@ topic: photography
 title: Fotografía de producto para ecommerce
 description: Fotografía de producto para ecommerce con poco presupuesto: una luz suave, un fondo liso, una lista fija de tomas y lo que piden Amazon y Shopify.
 date: 2026-11-15
-updated: 2026-11-30
+updated: 2026-12-02
 keyword: fotografia de producto para ecommerce
 author: Jorge Rodríguez
 authorType: person
@@ -82,8 +82,8 @@ Sigue el mismo orden con todos. El comprador aprende dónde mirar, y tú dejas d
 
 La imagen principal de tres cuartos muestra más información de un vistazo. Enseña el frente y un lateral a la vez, y el comprador entiende la forma desde la miniatura.
 
-![Una butaca lounge de bouclé mostaza con estructura de acero vista de frente: se leen los cojines, pero no la profundidad del asiento](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "De frente se leen los cojines, pero no la profundidad: déjala como imagen 2.")
-![La misma butaca de tres cuartos, con el frente, un lateral de la estructura de acero y la profundidad del asiento](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "De tres cuartos se ven frente, lateral y profundidad: es la imagen principal. Las dos son casillas de la hoja de ángulos que Easy Render dibujó a partir de una foto de catálogo, no fotos.")
+![Una mesita de noche de madera con dos cajones vista de frente: se leen los cajones y los tiradores, pero no lo profundo que es el mueble](/blog/figures/product-photography-for-ecommerce/bedside-front.webp "De frente se leen los cajones, pero no la profundidad: déjala como imagen 2.")
+![La misma mesita de noche de tres cuartos, con el frente de los cajones, un lateral largo y la tapa, de modo que se ve su profundidad](/blog/figures/product-photography-for-ecommerce/bedside-three-quarter.webp "De tres cuartos se ven frente, lateral y profundidad: es la imagen principal. Las dos son renders del modelo de Easy Render de una misma mesita de noche, hechos en Blender, y por eso la misma pieza aparece de las dos formas.")
 
 Para una vista de tres cuartos, gira el producto, no la cámara. Rótalo entre 30 y 45 grados respecto al objetivo, para que un lateral se vea bien y el frente siga mandando.
 

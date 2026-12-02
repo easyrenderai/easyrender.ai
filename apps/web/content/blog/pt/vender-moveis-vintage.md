@@ -90,7 +90,7 @@ A descrição funciona melhor numa ordem fixa, igual para todas as peças:
 6. O que é original e o que foi substituído, reparado ou restaurado.
 7. Recolha ou entrega, e a localidade onde a peça está.
 
-Descreve o estado de forma concreta. «Riscos leves à superfície do tampo, pequena lasca na perna traseira esquerda, ver fotografia 7» é uma descrição clara e evita reclamações.
+Descreve o estado de forma concreta. «Riscos leves à superfície do tampo, pequena lasca na perna traseira esquerda, ver fotografia 7» é uma descrição clara e evita reclamações. Numa loja tua, [a ficha de produto de móveis](/pt/guias/ficha-de-produto-de-moveis) mostra como ordenar estes dados à volta do botão de compra.
 
 ## Como se envia um móvel vintage?
 
@@ -177,4 +177,4 @@ Não: um telemóvel num tripé, a luz de uma janela e uma parede lisa chegam. O 
 
 ### O anúncio deve incluir as medidas?
 
-Sim, sempre, tiradas por ti com fita métrica: largura, profundidade e altura, mais a altura do assento nas cadeiras. Os compradores comparam-nas com o espaço que têm antes de fazerem uma pergunta. As fotografias e os modelos 3D não trazem medidas fiáveis, por isso os números do texto são aquilo em que o comprador se apoia para decidir.
+Sim, sempre, tiradas por ti com fita métrica: largura, profundidade e altura, mais a altura do assento nas cadeiras. Os compradores comparam-nas com o espaço que têm antes de fazerem uma pergunta. Escreve cada uma com a sua unidade no texto do anúncio, que é aquilo em que o comprador se apoia para decidir.

@@ -2,17 +2,17 @@
 
 group: "glb-vs-usdz"
 topic: formats
-title: "GLB ou USDZ: de que ficheiro precisa cada aparelho?"
-description: "O GLB alimenta o visualizador web e a RA no Android; o USDZ abre o AR Quick Look no iPhone. Como manter os dois ficheiros alinhados e verificar o produto."
+title: "GLB para USDZ: o que cada aparelho pede e como converter"
+description: "O GLB alimenta o visualizador web e a RA no Android; o USDZ abre o AR Quick Look no iPhone. Como converter GLB para USDZ e manter os dois alinhados."
 date: 2026-12-10
 updated: 2026-12-10
 author: Jorge Rodríguez
 authorType: person
-keyword: "glb vs usdz"
+keyword: "glb para usdz"
 cta: "Queres o GLB e o USDZ a partir de uma só fotografia do produto? Carrega-a e vê a pré-visualização grátis dos ângulos antes de o modelo ser criado."
 ---
 
-Usa o GLB no visualizador 3D da página de produto e na RA do Android, e o USDZ no AR Quick Look do iPhone e do iPad. Com RA nos dois telemóveis, precisas dos dois. Cria o USDZ a partir do mesmo GLB mestre, nomeia ambos com o SKU e a revisão e verifica cada um no seu aparelho.
+Usa o GLB no visualizador 3D da página de produto e na RA do Android, e o USDZ no AR Quick Look do iPhone e do iPad. Com RA nos dois telemóveis, precisas dos dois. Converte o mesmo GLB mestre para USDZ, nomeia ambos com o SKU e a revisão e verifica cada um no seu aparelho.
 
 ![Ilustração de um vaso octogonal facetado com topo em cúpula, a metade esquerda num acabamento quente de terracota e a direita em argila cinzenta sob uma malha branca, sobre fundo escuro](/blog/illustrations/glb-vs-usdz/hero.webp "Ilustração, não um resultado do Easy Render: um vaso desenhado metade com o acabamento e metade como a malha que os dois ficheiros transportam.")
 
@@ -112,6 +112,8 @@ Se ainda não tens um modelo, começa por [como criar um modelo 3D](/pt/guias/co
 O Easy Render segue o caminho da fotografia: vês a pré-visualização dos ângulos de graça, com uma conta gratuita e sem cartão, e o modelo terminado chega em GLB e em USDZ, com a RA incluída. O custo de cada modelo está nos [preços do Easy Render](/pt/precos).
 
 Para o carregamento na Shopify, [como adicionar modelos 3D à Shopify](/pt/guias/modelos-3d-shopify) percorre o ecrã de multimédia do produto.
+
+Se o modelo vai viver numa página alojada fora da loja, [as alternativas ao Sketchfab](/pt/guias/alternativas-ao-sketchfab) comparam o acesso, a incorporação e a RA do p3d.in, do Vectary e de uma página tua com o model-viewer.
 
 ## Perguntas frequentes
 

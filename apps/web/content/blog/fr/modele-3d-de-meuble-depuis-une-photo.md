@@ -88,7 +88,7 @@ Si l’aperçu se trompe sur l’un de ces points, corrige la photo plutôt que 
 3. Si chaque pied et le dos sont justes, confirme la génération : un modèle standard coûte {{renderCredits}} crédits, comme l’indique la [page des tarifs d’Easy Render](/fr/tarifs).
 4. Télécharge le GLB et l’USDZ, puis ouvre le GLB dans la visionneuse 3D en ligne d’Easy Render, une page en anglais, avant de le mettre sur une fiche produit.
 
-Le modèle conserve la forme et les matières du meuble, pas ses dimensions : garde les cotes dans le texte de la fiche. Pour voir le meuble dans une pièce sur un téléphone, [la réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles) explique quoi tester sur iPhone et Android.
+Pour voir le meuble dans une pièce sur un téléphone, [la réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles) explique quoi tester sur iPhone et Android. Pour le poser dans un rendu de pièce, [les modèles 3D de meubles en home staging](/fr/guides/modeles-3d-meubles-home-staging) détaillent l’orientation, l’origine et la lumière.
 
 ## Vérifier un exemple dans sa propre visionneuse
 

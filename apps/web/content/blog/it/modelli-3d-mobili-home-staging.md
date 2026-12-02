@@ -8,7 +8,7 @@ date: 2026-12-08
 updated: 2026-12-08
 author: Jorge Rodríguez
 authorType: person
-keyword: "modelli 3d mobili home staging"
+keyword: "modelli 3d di mobili per home staging"
 cta: "Devi allestire una stanza con il divano del cliente o la lampada di un fornitore? Carica la foto e controlla l’anteprima gratuita prima di creare il modello."
 ---
 
@@ -49,7 +49,7 @@ Prepara ogni pezzo una volta sola, nel suo file, e salva il risultato come versi
 4. **Dimensionalo dalla scheda tecnica.** Apri il pannello N, leggi la larghezza in Item → Dimensions e scala in modo uniforme per la larghezza misurata divisa per quel valore. La scala uniforme conserva le proporzioni del modello; poi applica la scala con Ctrl+A.
 5. **Dagli un nome e segnalo come asset.** Rinomina l’oggetto con prodotto e finitura, fai clic destro e scegli Mark as Asset. L’[Asset Browser](https://docs.blender.org/manual/it/5.2/editors/asset_browser.html) ti permette poi di trascinarlo in qualsiasi file di stanza, come copia aggiunta.
 
-Le misure arrivano dalla scheda del produttore o dal tuo metro, mai da una stima a occhio nella viewport. Chi digita 210 cm per un divano che ne misura 196 venderà la stanza con un divano che non c’è.
+Le misure arrivano dalla scheda del produttore o dal tuo metro, mai da una stima a occhio nella viewport. Chi digita 210 cm per un divano che ne misura 196 venderà la stanza con un divano che non c’è. Sono le stesse misure che chi compra cerca nella [scheda prodotto di un mobile](/it/guide/scheda-prodotto-arredamento).
 
 ## Come posizioni il pezzo perché sembri vero?
 
@@ -59,7 +59,7 @@ Quasi tutto ciò che fa sembrare un mobile incollato sulla scena succede dove to
 
 Quel confronto l’abbiamo renderizzato noi: lo stesso tavolino di Easy Render, una luce Sun, Cycles a 256 campioni, una volta sollevato di 6 cm e una volta appoggiato al pavimento. La differenza si vede dove le gambe incontrano il pavimento, e da nessun’altra parte.
 
-![Schema di sei passaggi di posizionamento in ordine: orientare, fissare l’origine, dimensionare dalla scheda tecnica, posizionare nella stanza, adattare la luce, controllare dalle camere, ognuno con la verifica che lo chiude](diagram:staging-placement-flow "Schema: l’ordine in cui posizioniamo un modello di mobile in una scena. Ogni passaggio si chiude con una verifica, così un errore si trova dove nasce.")
+![Sei passaggi di posizionamento in ordine: orientare, fissare l’origine, dimensionare dalla scheda tecnica, posizionare nella stanza, adattare la luce, controllare dalle camere, ognuno con la verifica che lo chiude](diagram:staging-placement-flow "Schema: l’ordine in cui posizioniamo un modello di mobile in una scena. Ogni passaggio si chiude con una verifica, così un errore si trova dove nasce.")
 
 1. **Appoggialo sul piano del pavimento.** Con l’origine a terra, imposta la Z della posizione all’altezza del pavimento. Controlla da una vista laterale che nessuna gamba affondi nel pavimento.
 2. **Staccalo dalle pareti e dagli altri pezzi.** Passa alla vista Top e controlla lo spazio tra il pezzo e il battiscopa, il termosifone e il mobile accanto. Un mobile vero raramente è attaccato al muro.
@@ -95,7 +95,7 @@ Controlli gratis la tavola delle angolazioni con un account gratuito, senza cart
 
 Come deve essere la foto è spiegato in [come creare il modello 3D di un mobile da una foto](/it/guide/modello-3d-mobile-da-foto), e le altre strade, dalla fotogrammetria a un artista 3D, sono confrontate in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
-Se modifichi il pezzo in Blender e devi rimandarlo in GLB, [come esportare un GLB da Blender con le texture](/it/guide/esportare-glb-blender) spiega le impostazioni di esportazione.
+Se modifichi il pezzo in Blender e devi rimandarlo in GLB, [come esportare un GLB da Blender con le texture](/it/guide/esportare-glb-blender) spiega le impostazioni di esportazione. Per far inserire, inquadrare e illuminare il pezzo a Claude in una copia della scena, leggi [Blender MCP con Claude](/it/guide/blender-mcp-claude).
 
 ## FAQ
 

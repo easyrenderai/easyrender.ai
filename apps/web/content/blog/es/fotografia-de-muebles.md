@@ -5,7 +5,7 @@ topic: photography
 title: "Cómo fotografiar muebles para venderlos online"
 description: "Fotografía de muebles para tu tienda: luz, altura de cámara y lista de tomas que muestran forma, acabado y construcción, y una foto que sirve para 3D."
 date: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "fotografia de muebles"
@@ -55,7 +55,7 @@ Deja aire alrededor de la pieza. Shopify recomienda imágenes cuadradas de [2048
 
 Toma la mesa de centro de nuestra foto de referencia. El tres cuartos enseña la tapa redonda y los apoyos de debajo en un solo encuadre, y por eso abre la galería.
 
-![Fotografía original de una mesa de centro en tres cuartos](/blog/figures/furniture-photography/table-source.jpg "Recorte de la foto de referencia de Easy Render. Sigue el borde de la tapa circular y comprueba que los apoyos se distinguen del fondo.")
+![Recorte cerrado de la foto original de la mesa de centro: el canto de la tapa redonda y la parte alta de los apoyos](/blog/figures/furniture-photography/table-source.jpg "Recorte de la foto de referencia de Easy Render, sin retocar el color: el canto de la tapa y el punto donde los apoyos se unen a ella. Comprueba que el canto se recorta limpio y que cada apoyo se distingue del fondo.")
 
 Antes de mover nada, amplía dos zonas. El canto de la tapa debe recortarse limpio contra la pared, y cada apoyo tiene que separarse del fondo. Si una pata se confunde con la pared, adelanta la mesa o añade un poco de luz lateral.
 
@@ -81,7 +81,7 @@ Fotografía un folio blanco liso en la primera toma de cada serie. Al editar, fi
 
 ## ¿Qué deberías revisar antes de publicar?
 
-Abre la galería en el móvil, al tamaño de la cuadrícula, que es donde la ve primero casi todo el mundo. Después repasa los fallos que más vemos en fichas de muebles.
+Abre la galería en el móvil, al tamaño de la cuadrícula, que es donde la ve primero casi todo el mundo; el resto de la página se ordena como explica la guía de la [ficha de producto de muebles](/es/guias/ficha-de-producto-muebles). Después repasa los fallos que más vemos en fichas de muebles.
 
 | Problema                                      | Ajuste                                             |
 | --------------------------------------------- | -------------------------------------------------- |

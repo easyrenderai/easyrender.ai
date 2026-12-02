@@ -30,16 +30,15 @@ Les chiffres de ce schéma se retrouvent à partir du nombre de triangles et de 
 
 ## Quelle taille font de vrais fichiers GLB, et où passent les octets ?
 
-Nous avons analysé de cette manière chaque modèle de notre vitrine. Les six ont un maillage, un matériau et une texture de couleur WebP de 1 024 pixels, compactés pour le web. Le fauteuil en bouclette, le fauteuil pivotant, le vase en grès et deux tables ont en plus des cartes de rugosité et de métal de 512 pixels pour leurs finitions.
+Nous avons analysé de cette manière cinq modèles de notre vitrine. Chacun a un maillage, un matériau et une texture de couleur WebP de 1 024 pixels, compacté pour le web. Le fauteuil pivotant, le vase en grès et deux tables ont en plus des cartes de rugosité et de métal de 512 pixels pour leurs finitions.
 
-| Modèle                | Poids du fichier (octets) | Triangles | Texture (octets) | Part de géométrie |
-| --------------------- | ------------------------- | --------- | ---------------- | ----------------- |
-| Vase en terre cuite   | 308 448                   | 14 590    | 51 354           | 83 %              |
-| Vase en grès          | 400 792                   | 16 708    | 116 214          | 71 %              |
-| Table basse ronde     | 326 872                   | 16 228    | 38 038           | 88 %              |
-| Fauteuil pivotant     | 680 936                   | 24 268    | 218 394          | 68 %              |
-| Fauteuil en bouclette | 622 804                   | 25 879    | 142 236          | 77 %              |
-| Table de chevet       | 1 302 804                 | 69 910    | 55 770           | 96 %              |
+| Modèle              | Poids du fichier (octets) | Triangles | Texture (octets) | Part de géométrie |
+| ------------------- | ------------------------- | --------- | ---------------- | ----------------- |
+| Vase en terre cuite | 308 448                   | 14 590    | 51 354           | 83 %              |
+| Vase en grès        | 400 792                   | 16 708    | 116 214          | 71 %              |
+| Table basse ronde   | 326 872                   | 16 228    | 38 038           | 88 %              |
+| Fauteuil pivotant   | 680 936                   | 24 268    | 218 394          | 68 %              |
+| Table de chevet     | 1 302 804                 | 69 910    | 55 770           | 96 %              |
 
 On lit souvent que les textures sont la partie lourde d’un GLB. C’est vrai pour un fichier avec des PNG de 4 096 pixels. Dès que la texture est un WebP de 1 024 pixels, comme ici, la géométrie non compressée représente 68 % à 96 % de chaque fichier, et le poids dépend surtout du nombre de triangles.
 
@@ -90,14 +89,14 @@ Pour l’AR sur Android, le fichier doit respecter les limites de Scene Viewer 
 
 Pour voir l’effet de chaque commande, nous les avons lancées sur une copie de la table de chevet, le modèle qui a le plus de triangles dans le tableau ci-dessus, avec glTF Transform 4.5. Le nombre de triangles ne change pas, sauf si tu simplifies.
 
-| Version de la table de chevet                                                | Poids (octets) | Triangles |
-| ---------------------------------------------------------------------------- | -------------- | --------- |
-| Telle qu’affichée sur ce site                                                | 1 287 432      | 69 910    |
-| Géométrie compressée avec Meshopt (`gltf-transform meshopt`)                 | 422 480        | 69 910    |
-| Géométrie compressée avec Draco (`gltf-transform draco`)                     | 235 776        | 69 910    |
-| Simplifiée à la moitié des triangles (`gltf-transform simplify --ratio 0.5`) | 710 072        | 34 954    |
+| Version de la table de chevet                                | Poids (octets) | Triangles |
+| ------------------------------------------------------------ | -------------- | --------- |
+| Telle qu’affichée sur ce site                                | 1 302 804      | 69 910    |
+| Géométrie compressée avec Meshopt (`gltf-transform meshopt`) | 437 812        | 69 910    |
+| Géométrie compressée avec Draco (`gltf-transform draco`)     | 251 108        | 69 910    |
+| Simplifiée (`gltf-transform simplify --ratio 0.5`)           | 1 067 956      | 55 600    |
 
-Draco a donné le plus petit fichier, 82 % plus léger. Meshopt a retiré 67 %, et sur le vase en terre cuite, il a fait passer le fichier de 308 448 à 135 740 octets. La simplification seule a moins réduit le poids que ces deux méthodes, parce que les triangles restants étaient toujours stockés sans compression.
+Draco a donné le plus petit fichier, 81 % plus léger. Meshopt a retiré 66 %, et sur le vase en terre cuite, il a fait passer le fichier de 308 448 à 135 740 octets. La simplification seule a moins réduit le poids que ces deux méthodes : elle s’est arrêtée à 55 600 triangles, loin de la moitié, parce qu’elle ne déforme pas le modèle au-delà de sa marge d’erreur par défaut, et les triangles restants étaient toujours stockés sans compression.
 
 La compression impose aussi des contraintes. La visionneuse doit gérer la compression : model-viewer et three.js savent décoder les deux, mais la documentation de Scene Viewer ne cite aucune de ces extensions. Contrôle un fichier compressé dans chaque visionneuse qu’il rencontrera avant de le mettre en ligne.
 
@@ -113,7 +112,7 @@ Dans Blender, passe par Fichier, Exporter, glTF 2.0 et choisis le format glTF bi
 
 Pour un catalogue de boutique, [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce) compare les façons d’obtenir un modèle, de la modélisation à une seule photo, et la voie qui convient à chaque produit.
 
-Easy Render, par exemple, te remet un GLB et un USDZ pour chaque modèle terminé qu’il construit à partir d’une photo, prise selon les règles de [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce). L’aperçu des angles ne coûte rien avec un compte gratuit, et le modèle terminé se paie en crédits, selon les [tarifs d’Easy Render](/fr/tarifs). Le modèle conserve la forme et les matières, pas les dimensions.
+Easy Render, par exemple, te remet un GLB et un USDZ pour chaque modèle terminé qu’il construit à partir d’une photo, prise selon les règles de [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce). L’aperçu des angles ne coûte rien avec un compte gratuit, et le modèle terminé se paie en crédits, selon les [tarifs d’Easy Render](/fr/tarifs).
 
 ## Du GLB à l’USDZ : faut-il les deux ?
 
@@ -141,7 +140,7 @@ La plupart des problèmes de GLB viennent de quelques causes. Voici la liste que
 
 ## Ce qu’un fichier GLB ne te dit pas
 
-glTF mesure en mètres, mais un modèle n’a la bonne taille que si son auteur l’a réglée correctement. Un modèle généré à partir d’une photo n’a aucune dimension mesurée : garde les cotes dans le texte de la fiche.
+glTF mesure en mètres, mais un modèle n’a la bonne taille que si son auteur l’a réglée correctement.
 
 Un GLB ne dit rien non plus de la qualité du modèle. Un fichier peut passer le [glTF Validator](https://github.khronos.org/glTF-Validator/) et avoir quand même un pied de chaise fondu ou une texture floue, ce que seul un coup d’œil dans une visionneuse révélera.
 
@@ -161,7 +160,7 @@ Ouvre-le dans Blender, qui importe le GLB et exporte notamment en FBX, OBJ, USD 
 
 ### Pourquoi mon fichier GLB est-il si lourd ?
 
-Le plus souvent à cause de grandes textures, ou de la géométrie non compressée. Dans nos tests, Draco a fait passer un modèle de 69 910 triangles de 1 287 432 à 235 776 octets. Ramène les textures à 2 048 ou 1 024 pixels, compresse la géométrie avec glTF Transform, puis vérifie les surfaces dans une visionneuse.
+Le plus souvent à cause de grandes textures, ou de la géométrie non compressée. Dans nos tests, Draco a fait passer un modèle de 69 910 triangles de 1 302 804 à 251 108 octets. Ramène les textures à 2 048 ou 1 024 pixels, compresse la géométrie avec glTF Transform, puis vérifie les surfaces dans une visionneuse.
 
 ### Pourquoi mon GLB est-il gris, sans texture ?
 

@@ -59,7 +59,7 @@ Dimezzare i triangoli ha quasi dimezzato il file, a conferma che la parte pesant
 3. Ruota il risultato e controlla bordo e sostegni. Applica il modificatore sulla copia di consegna prima di esportare.
 4. Esporta un nuovo GLB con le stesse impostazioni di quello di partenza. Riapri entrambi i file nel visualizzatore di destinazione e confronta peso e geometria.
 
-Il [manuale di Blender sul modificatore Decimate](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html) spiega le altre due modalità. Collapse va bene per la maggior parte dei modelli di prodotto, perché toglie triangoli prima dove la superficie è piatta.
+Il [manuale di Blender sul modificatore Decimate](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html) spiega le altre due modalità. Collapse va bene per la maggior parte dei modelli di prodotto, perché toglie triangoli prima dove la superficie è piatta. Quali dettagli proteggere e quali passare a una normal map è spiegato in [low poly o high poly](/it/guide/low-poly-vs-high-poly).
 
 Lo stesso passaggio funziona da riga di comando con `gltf-transform simplify model.glb out.glb --ratio 0.5`. La semplificazione riduce solo il numero di triangoli. Ognuno continua a costare i suoi 100 byte finché non comprimi anche la geometria.
 

@@ -144,7 +144,7 @@ Contrôle ensuite les branches avec des réponses types : `drafting`, `preview_
 
 Ce guide ne donne aucune durée de génération. Fixe ton échéance d’interrogation à partir des durées que tu observes sur ton propre compte, et garde l’ID enregistré quand elle est dépassée. Les crédits d’une génération sont détaillés sur la [page des tarifs d’Easy Render](/fr/tarifs).
 
-Pour les choix de méthode en amont, consulte [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d). Ne passe aux lots qu’une fois qu’un modèle validé a atteint sa destination prévue.
+Pour les choix de méthode en amont, consulte [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d). Ne passe aux lots qu’une fois qu’un modèle validé a atteint sa destination prévue. Pour ces lots, [automatiser un catalogue 3D dans n8n](/fr/guides/automatiser-un-catalogue-produit-n8n) montre comment ne rien payer deux fois.
 
 ## FAQ
 

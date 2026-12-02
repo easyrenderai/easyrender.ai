@@ -2,17 +2,17 @@
 
 group: "product-photography-angles"
 topic: photography
-title: "Perspektiven in der Produktfotografie: was zuerst kommt"
-description: "Perspektiven in der Produktfotografie, die Kundenfragen beantworten: welche Ansicht führt, welche folgen, wie viele Fotos und was 3D am meisten hilft."
+title: "Winkel in der Produktfotografie: was zuerst kommt"
+description: "Winkel in der Produktfotografie, die Kundenfragen beantworten: welche Perspektive führt, welche folgen, wie viele Fotos und was 3D am meisten hilft."
 date: 2026-11-21
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "perspektiven produktfotografie"
+keyword: "produktfotografie winkel"
 cta: "Lade dein Dreiviertelfoto hoch und sieh dir Rückseite, Seiten und Oberseite im kostenlosen Ansichtenraster an."
 ---
 
-Wähle jede Perspektive in der Produktfotografie so, dass sie eine Frage beantwortet, die Kunden im Laden stellen würden. Beginne mit einer Dreiviertelansicht, die Form und Tiefe zeigt, und ergänze dann Front, Seite, Rückseite und die Details, die erklären, wie das Produkt gebaut ist oder benutzt wird. Ein neuer Winkel lohnt sich nur, wenn er etwas Neues zeigt.
+Wähle jeden Winkel in der Produktfotografie so, dass er eine Frage beantwortet, die Kunden im Laden stellen würden. Beginne mit einer Dreiviertelansicht, die Form und Tiefe zeigt, und ergänze dann Front, Seite, Rückseite und die Details, die erklären, wie das Produkt gebaut ist oder benutzt wird. Ein neuer Winkel lohnt sich nur, wenn er etwas Neues zeigt.
 
 ![Illustration eines Rucksacks, eine Hälfte in seinem echten Stoff, die andere in mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/product-photography-angles/hero.webp "Illustration, kein Easy-Render-Ergebnis: ein Rucksack, halb in seinem echten Material, halb als Mesh aus Ton und Drahtgitter gezeichnet.")
 
@@ -53,7 +53,7 @@ Schreib die Fragen auf, die Kunden stellen würden, ohne den Artikel in der Hand
 | Stehlampe mit Dimmer               | Detail des Fußes              | Wo der Schalter sitzt                |
 | Sideboard mit Schiebetüren         | Eine Tür geöffnet             | Fachböden und Innentiefe             |
 
-Eine Nahaufnahme hilft mehr, wenn eine weitere Aufnahme schon gezeigt hat, wo das Detail sitzt. Setz das Verbindungsdetail hinter die Seitenansicht desselben Stuhls, nicht davor.
+Eine Nahaufnahme hilft mehr, wenn eine weitere Aufnahme schon gezeigt hat, wo das Detail sitzt. Setz das Verbindungsdetail hinter die Seitenansicht desselben Stuhls, nicht davor. Die ganze Bildfolge für Schuhe, von der Außenseite bis zur Laufsohle, steht in [Schuhe fotografieren](/de/ratgeber/schuhe-fotografieren).
 
 ## Wie hilft dir ein Kamerakreis bei der Planung?
 
@@ -61,9 +61,9 @@ Stell dir vor, die Kamera geht in Schritten von 45 Grad um das Produkt herum. Da
 
 Nach diesem Kreis ist das Ansichtenraster von Easy Render aufgebaut. Es zeigt in neun Feldern dasselbe Produkt aus einem einzigen Foto, und wir nutzen es als Planungshilfe: Es zeigt, welche Seiten Informationen tragen, bevor du das Shooting aufbaust.
 
-![Das Easy-Render-Modell eines Nachttischs von hinten rechts in Dreiviertelansicht: die glatte Seite und die gerahmte Rückwand in einer Ansicht](/blog/figures/product-photography-angles/bedside-rear-quarter.webp "Das GLB des Easy-Render-Nachttischs, in Blender 5.2.3 von hinten rechts in Dreiviertelansicht gerendert, Mesh und Textur unverändert. Nutze solche Ansichten, um das Shooting zu planen; fotografiere die echte Rückseite, wenn Kunden sie prüfen müssen.")
+![Das Easy-Render-Modell eines Drehsessels von hinten in Dreiviertelansicht: die gewölbte Rückseite der Schale und die Seite des Sitzes in einer Ansicht](/blog/figures/product-photography-angles/swivel-chair-rear-quarter.webp "Das GLB des Easy-Render-Drehsessels, in Blender 5.2.3 von hinten in Dreiviertelansicht gerendert, Mesh und Textur unverändert. Nutze solche Ansichten, um das Shooting zu planen; fotografiere die echte Rückseite, wenn Kunden sie prüfen müssen.")
 
-In dieser Ansicht des Nachttischmodells siehst du Seite und Rückwand zugleich. Daran erkennst du, dass sich ein echtes Foto der hinteren Dreiviertelansicht lohnt. Hat das echte Möbel eine Oberfläche oder Befestigung auf der Rückseite, die ein Modell nicht belegen kann, fotografiere die Rückseite, bevor du das Angebot fertigstellst.
+In dieser Ansicht des Sesselmodells siehst du die Rückseite der Schale und die Seite des Sitzes zugleich. Daran erkennst du, dass sich ein echtes Foto der hinteren Dreiviertelansicht lohnt. Hat das echte Möbel eine Oberfläche oder Befestigung auf der Rückseite, die ein Modell nicht belegen kann, fotografiere die Rückseite, bevor du das Angebot fertigstellst.
 
 ## Wie viele Fotos braucht eine Produktseite?
 
@@ -98,7 +98,7 @@ Halte das ganze Produkt mit etwas Rand im Bild, aufgenommen auf halber Höhe. Ei
 
 Easy Render macht aus diesem Foto zuerst das kostenlose Ansichtenraster, sodass du Rückseite und Seiten prüfen kannst, bevor du Credits ausgibst. Die Schritte stehen in [ein 3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen), die anderen Wege in [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen), und was ein fertiges Modell kostet, auf der [Easy-Render-Preisseite](/de/preise).
 
-Für den Rest der Galerie erklärt [Produktfotografie für Onlineshops](/de/ratgeber/produktfotografie-onlineshop) den Aufbau und [Beleuchtung in der Produktfotografie](/de/ratgeber/beleuchtung-produktfotografie) das Licht für jede Oberfläche. Speziell für Sofas, Tische und Schränke gibt es den Ratgeber [Möbel fotografieren für den Onlineshop](/de/ratgeber/mobelfotografie-onlineshop).
+Für den Rest der Galerie erklärt [Produktfotografie für Onlineshops](/de/ratgeber/produktfotografie-onlineshop) den Aufbau und [Beleuchtung in der Produktfotografie](/de/ratgeber/beleuchtung-produktfotografie) das Licht für jede Oberfläche. Speziell für Sofas, Tische und Schränke gibt es den Ratgeber [Möbel fotografieren für den Onlineshop](/de/ratgeber/moebelfotografie-onlineshop).
 
 ## FAQ
 

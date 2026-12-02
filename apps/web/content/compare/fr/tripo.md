@@ -66,7 +66,7 @@ Lors des essais directs, les comptes Meshy Workspace et Tripo Studio demandaient
 
 **Pour vendre meubles ou décoration à partir d’une photo : examine les neuf angles, compte les pièces et génère si la forme convient.** Le modèle coûte {{renderCredits}} crédits ({{renderPrice}}), en GLB et USDZ. L’aperçu est gratuit ; le fichier 3D est payant.
 
-Les vues supplémentaires sont des prédictions des faces cachées. Pour plusieurs photos réelles, du rigging ou de l’animation, regarde les autres outils. [Essaye ta photo](/fr#try) ou consulte les [tarifs](/fr/tarifs).
+Pour plusieurs photos réelles, du rigging ou de l’animation, regarde les autres outils. Quel que soit l’outil, compare l’arrière du modèle avec le vrai produit avant de le publier. [Essaye ta photo](/fr#try) ou consulte les [tarifs](/fr/tarifs).
 
 ### Meshy : texte, photos et animation
 

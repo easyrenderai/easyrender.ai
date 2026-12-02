@@ -113,7 +113,7 @@ Eine Farbänderung im Materialeditor wird in die Textur beider Formate geschrieb
 
 Brauchst du das Modell erst noch, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) die Wege dorthin. Für die ganze Familie der Formate lies [3D-Dateiformate](/de/ratgeber/3d-dateiformate), und [GLB aus Blender exportieren](/de/ratgeber/blender-glb-exportieren) behandelt die Web-Seite derselben Übergabe.
 
-## Häufige Fragen
+## FAQ
 
 ### Ist FBX immer kleiner als OBJ?
 

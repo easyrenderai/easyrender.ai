@@ -2,17 +2,17 @@
 
 group: "glb-vs-usdz"
 topic: formats
-title: "GLB oder USDZ: welche Datei braucht welches Gerät?"
-description: "GLB treibt den Web-Viewer und AR auf Android an, USDZ öffnet AR Quick Look am iPhone. So hältst du beide Dateien gleich und prüfst, ob sie dasselbe zeigen."
+title: "GLB zu USDZ: welche Datei braucht welches Gerät?"
+description: "GLB treibt den Web-Viewer und AR auf Android an, USDZ öffnet AR Quick Look am iPhone. So wandelst du GLB in USDZ um und prüfst, ob beide dasselbe zeigen."
 date: 2026-12-10
 updated: 2026-12-10
 author: Jorge Rodríguez
 authorType: person
-keyword: "glb vs usdz"
+keyword: "glb to usdz"
 cta: "Du willst GLB und USDZ aus einem einzigen Produktfoto? Lade es hoch und prüf die kostenlose Vorschau der Blickwinkel, bevor etwas gebaut wird."
 ---
 
-Nimm GLB für den 3D-Viewer auf deiner Produktseite und für AR auf Android, und USDZ für AR Quick Look auf iPhone und iPad. Ein Shop, der AR auf beiden Smartphone-Welten anbietet, braucht beide Dateien. Erzeug die USDZ aus derselben Master-GLB, benenn beide mit Artikelnummer und Revision und prüf jede auf ihrem eigenen Gerät.
+Nimm GLB für den 3D-Viewer auf deiner Produktseite und für AR auf Android, und USDZ für AR Quick Look auf iPhone und iPad. Ein Shop, der AR auf beiden Smartphone-Welten anbietet, braucht beide Dateien. Wandle dieselbe Master-GLB in die USDZ um, benenn beide mit Artikelnummer und Revision und prüf jede auf ihrem eigenen Gerät.
 
 ![Illustration eines facettierten achteckigen Pflanzgefäßes mit gewölbtem Deckel, die linke Hälfte in warmer Terrakotta, die rechte aus grauem Ton unter einem weißen Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/glb-vs-usdz/hero.webp "Illustration, kein Ergebnis von Easy Render: ein Pflanzgefäß, zur Hälfte in seiner Oberfläche, zur Hälfte als das Netz gezeichnet, das beide Dateien enthalten.")
 
@@ -54,6 +54,8 @@ Nein. Entscheide nach dem, was die Seite anbietet, und liefere nur, was dafür n
 - **Ein Modell, das du an jemanden mit iPhone schickst:** die USDZ, weil sie sich direkt aus der Nachricht öffnet.
 
 Unser Urteil: Behalt die GLB als die Datei, die du pflegst, und behandle die USDZ als Kopie, die du daraus erzeugst. Baut eine Plattform die USDZ für dich, öffne diese Kopie trotzdem einmal pro Produkt auf einem iPhone.
+
+Ob die GLB auf deiner eigenen Seite oder bei einem gehosteten Dienst liegt, vergleicht [Sketchfab-Alternativen](/de/ratgeber/sketchfab-alternativen) mit derselben Testdatei.
 
 ## Wie hältst du GLB und USDZ auf demselben Stand?
 
@@ -111,7 +113,7 @@ Hast du noch kein Modell, fang mit [3D-Modell erstellen](/de/ratgeber/3d-modell-
 
 Easy Render geht den Weg über das Foto: Du prüfst die kostenlose Vorschau der Blickwinkel mit einem kostenlosen Konto, ohne Kreditkarte, und das fertige Modell kommt als GLB und USDZ, AR inklusive. Was es kostet, zeigen die [Easy-Render-Preise](/de/preise). Durch den Upload selbst bei Shopify führt [3D-Modelle zu Shopify-Produkten hinzufügen](/de/ratgeber/3d-modelle-shopify) über die Seite der Produktmedien.
 
-## Häufige Fragen
+## FAQ
 
 ### Hat USDZ eine höhere Qualität als GLB?
 

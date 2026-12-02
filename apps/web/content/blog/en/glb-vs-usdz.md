@@ -2,17 +2,17 @@
 
 group: "glb-vs-usdz"
 topic: formats
-title: "GLB vs USDZ: which file does each device need?"
-description: "GLB runs the web viewer and Android AR, USDZ opens AR Quick Look on iPhone. How to keep both files in step and check they show the same product."
+title: "GLB vs USDZ: which you need and how to convert GLB to USDZ"
+description: "GLB runs the web viewer and Android AR, USDZ opens AR Quick Look on iPhone. How to convert GLB to USDZ and check both show the same product."
 date: 2026-12-10
 updated: 2026-12-10
 author: Jorge Rodríguez
 authorType: person
-keyword: "glb vs usdz"
+keyword: "glb to usdz"
 cta: "Want the GLB and the USDZ from one product photo? Upload it and check the free angle preview before anything is built."
 ---
 
-Use GLB for the 3D viewer on your product page and for AR on Android, and USDZ for AR Quick Look on iPhone and iPad. A store that offers AR on both phones needs both files. Make the USDZ from the same master GLB, name both with the SKU and revision, and check each one on its own device.
+Use GLB for the 3D viewer on your product page and for AR on Android, and USDZ for AR Quick Look on iPhone and iPad. A store that offers AR on both phones needs both files. Convert one master GLB to USDZ, name both with the SKU and revision, and check each one on its own device.
 
 ![Illustration of a faceted octagonal planter with a domed top, the left half in a warm terracotta finish and the right half in grey clay under a white wireframe mesh, on a dark background](/blog/illustrations/glb-vs-usdz/hero.webp "Illustration, not an Easy Render result: a planter drawn half in its finish and half as the mesh that both files carry.")
 
@@ -107,7 +107,7 @@ For the heavy-file row, [how to compress a GLB](/learn/compress-glb) compares th
 
 ## Where does a store start?
 
-If you have no model yet, start from [how to make a 3D model](/learn/how-to-make-a-3d-model), which compares scanning, modelling and building one from a photo.
+If you have no model yet, start from [how to make a 3D model](/learn/how-to-make-a-3d-model), which compares scanning, modelling and building one from a photo. To host the pair outside your store, [Sketchfab alternatives for publishing 3D models](/learn/sketchfab) compares the hosted options.
 
 Easy Render takes the photo route: you check the free angle preview with a free account, no card, and the finished model comes as a GLB and a USDZ, with AR included. For the Shopify upload itself, [how to add 3D models to Shopify](/learn/shopify-3d-models) walks through the product media screen.
 

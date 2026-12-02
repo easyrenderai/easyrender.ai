@@ -59,7 +59,7 @@ Half the triangles almost halved the file, which confirms the geometry was the h
 3. Rotate the result and inspect the rim and supports. Apply the modifier on the delivery copy before exporting.
 4. Export a new GLB using the same settings as the baseline. Reopen both files in the target viewer and compare transfer size and geometry.
 
-The [Blender manual on the Decimate modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html) explains the other two modes. Collapse suits most product models, because it removes triangles where the surface is flat first.
+The [Blender manual on the Decimate modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html) explains the other two modes. Collapse suits most product models, because it removes triangles where the surface is flat first. Which details must stay geometry is in [low poly vs high poly](/learn/low-poly-vs-high-poly).
 
 The same step works from the command line with `gltf-transform simplify model.glb out.glb --ratio 0.5`. Simplifying only reduces how many triangles there are. Each one still costs its full 100 bytes until you also compress the geometry.
 

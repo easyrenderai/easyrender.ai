@@ -61,9 +61,9 @@ Imagine l’appareil qui fait le tour du produit par pas de 45 degrés. Cela don
 
 C’est ainsi qu’est organisée la planche de vues d’Easy Render. Elle montre neuf cases du même produit à partir d’une seule photo, et nous l’utilisons comme outil de planification : elle indique quels côtés portent de l’information avant même d’installer la prise de vue.
 
-![Le modèle de table de chevet Easy Render vu de trois quarts arrière droit : le côté lisse et le panneau arrière encadré dans une seule vue](/blog/figures/product-photography-angles/bedside-rear-quarter.webp "Le GLB de la table de chevet Easy Render rendu dans Blender 5.2.3 de trois quarts arrière droit, maillage et texture inchangés. Sers-toi de vues comme celle-ci pour planifier la prise de vue ; photographie le vrai dos quand le client doit le vérifier.")
+![Le modèle de fauteuil pivotant Easy Render vu de trois quarts arrière : le dos arrondi de la coque et le côté de l’assise dans une seule vue](/blog/figures/product-photography-angles/swivel-chair-rear-quarter.webp "Le GLB du fauteuil pivotant Easy Render rendu dans Blender 5.2.3 de trois quarts arrière, maillage et texture inchangés. Sers-toi de vues comme celle-ci pour planifier la prise de vue ; photographie le vrai dos quand le client doit le vérifier.")
 
-Sur cette vue du modèle de table de chevet, le côté et le panneau arrière apparaissent ensemble. Elle t’indique que le trois quarts arrière mérite une vraie photo. Si le vrai meuble a une finition ou une fixation au dos qu’un modèle ne peut pas confirmer, photographie le dos avant de terminer la fiche.
+Sur cette vue du modèle de fauteuil, le dos de la coque et le côté de l’assise apparaissent ensemble. Elle t’indique que le trois quarts arrière mérite une vraie photo. Si le vrai meuble a une finition ou une fixation au dos qu’un modèle ne peut pas confirmer, photographie le dos avant de terminer la fiche.
 
 ## Combien de photos mettre sur une fiche produit ?
 
@@ -98,7 +98,7 @@ Garde le produit entier dans le cadre, avec un peu de marge, à mi-hauteur de l�
 
 Easy Render transforme d’abord cette photo en planche de vues gratuite, pour que tu vérifies le dos et les côtés avant de dépenser des crédits. Les étapes sont dans [créer un modèle 3D à partir de photos](/fr/guides/creer-un-modele-3d-a-partir-de-photos), les autres méthodes dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d), et le coût d’un modèle terminé sur la [page des tarifs d’Easy Render](/fr/tarifs).
 
-Pour le reste de la galerie, [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce) couvre l’installation, et [l’éclairage en photo produit](/fr/guides/eclairage-photo-produit) traite chaque type de surface.
+Pour le reste de la galerie, [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce) couvre l’installation, et [l’éclairage en photo produit](/fr/guides/eclairage-photo-produit) traite chaque type de surface. [Photographier des chaussures](/fr/guides/photographier-des-chaussures) applique cet ordre à une catégorie entière, vue par vue.
 
 ## FAQ
 

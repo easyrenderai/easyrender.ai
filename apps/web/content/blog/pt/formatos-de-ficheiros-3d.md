@@ -8,7 +8,7 @@ date: 2026-11-22
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "formatos de ficheiros 3d"
+keyword: "formatos de ficheiro 3d"
 cta: "Tens uma fotografia do produto e um visualizador que pede GLB ou USDZ? Confere primeiro a pré-visualização grátis dos ângulos."
 ---
 
@@ -116,6 +116,8 @@ O Blender importa e exporta GLB, glTF, OBJ, FBX e USD, o que cobre a maioria das
 Se partes de uma fotografia do produto, [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara os caminhos. O Easy Render entrega um GLB e um USDZ por cada modelo terminado, com OBJ, FBX e BLEND como exportações extra; o custo está nos [preços do Easy Render](/pt/precos).
 
 Para os pormenores dos dois formatos web, lê [o que é um ficheiro GLB](/pt/guias/ficheiro-glb) e [o que é um ficheiro USDZ](/pt/guias/ficheiro-usdz). Em [GLB ou glTF](/pt/guias/glb-vs-gltf) explicamos quando vale a pena manter os ficheiros separados.
+
+Para os formatos de edição, [OBJ ou FBX](/pt/guias/obj-vs-fbx) mede os dois no mesmo modelo, e [como importar um GLB no SketchUp](/pt/guias/importar-moveis-3d-sketchup) leva um móvel até um componente do SketchUp.
 
 ## Perguntas frequentes
 

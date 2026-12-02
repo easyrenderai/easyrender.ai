@@ -5,7 +5,7 @@ topic: formats
 title: "Was ist eine GLB-Datei? Öffnen, prüfen und verwenden"
 description: "Eine GLB-Datei enthält ein 3D-Modell im binären glTF-2.0-Format. So öffnest, prüfst und verkleinerst du sie für Web und Android-AR."
 date: 2026-11-15
-updated: 2026-11-11
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: glb datei
@@ -30,18 +30,17 @@ Die Zahlen im Diagramm gehen genau auf. Die Vase hat 14.590 Dreiecke mit je drei
 
 ## Wie groß sind GLB-Dateien, und was braucht den meisten Platz?
 
-Wir haben alle Modelle unserer Beispielgalerie auf dieselbe Weise ausgelesen. Alle sechs bestehen aus einem Mesh, also einem Netz aus Dreiecken, einem Material und einer WebP-Textur mit 1024 Pixeln. Wir haben sie mit glTF Transform für das Web aufbereitet.
+Wir haben fünf Modelle aus unserer Beispielgalerie auf dieselbe Weise ausgelesen. Jedes besteht aus einem Mesh mit einem Material und einer WebP-Farbtextur mit 1024 Pixeln, fürs Web gepackt. Drehsessel, Steinzeugvase und die beiden Tische haben zusätzlich Rauheits- und Metallic-Maps mit 512 Pixeln, die ihre unterschiedlichen Oberflächen beschreiben.
 
 | Modell            | Dateigröße (Bytes) | Dreiecke | Textur (Bytes) | Geometrieanteil |
 | ----------------- | ------------------ | -------- | -------------- | --------------- |
 | Tonvase           | 308.448            | 14.590   | 51.354         | 83%             |
-| Steinzeugvase     | 312.816            | 16.708   | 28.466         | 90%             |
-| Runder Couchtisch | 322.876            | 16.228   | 34.266         | 89%             |
-| Drehsessel        | 519.988            | 24.268   | 57.680         | 89%             |
-| Bouclé-Sessel     | 551.068            | 25.879   | 70.690         | 87%             |
-| Nachttisch        | 1.287.432          | 69.910   | 40.628         | 97%             |
+| Steinzeugvase     | 400.792            | 16.708   | 116.214        | 71%             |
+| Runder Couchtisch | 326.872            | 16.228   | 38.038         | 88%             |
+| Drehsessel        | 680.936            | 24.268   | 218.394        | 68%             |
+| Nachttisch        | 1.302.804          | 69.910   | 55.770         | 96%             |
 
-Texturen gelten oft als größter Bestandteil einer GLB, und bei PNGs mit 4096 Pixeln stimmt das. Mit einer WebP-Textur von 1024 Pixeln wie hier macht die unkomprimierte Geometrie dagegen 83% bis 97% jeder Datei aus. Dann bestimmt die Dreieckszahl die Größe.
+Texturen gelten oft als der schwere Teil einer GLB, und bei PNGs mit 4096 Pixeln stimmt das. Ist die Textur dagegen ein WebP mit 1024 Pixeln wie hier, macht die unkomprimierte Geometrie 68% bis 96% jeder Datei aus, und die Dreieckszahl bestimmt die Größe.
 
 ## Was beschreiben die Materialien einer GLB?
 
@@ -67,6 +66,7 @@ Du brauchst einen Betrachter, keinen Konverter. So öffnest du eine GLB ohne zus
 
 - Im Browser: Ziehe die Datei in die [Babylon.js Sandbox](https://sandbox.babylonjs.com/) oder den [model-viewer editor](https://modelviewer.dev/editor/).
 - In Blender: [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) (.glb/.gltf).
+- In SketchUp Pro oder Studio am Desktop: Datei, Importieren, Dateityp GLB. Die Schritte für Möbel stehen in [GLB in SketchUp importieren](/de/ratgeber/moebel-in-sketchup-importieren).
 - Im Code: three.js und Babylon.js laden GLB direkt, Unity über das [glTFast-Paket](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.0/manual/index.html).
 - Unter Android: Googles [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) öffnet eine auf einer Webseite verlinkte GLB in 3D oder AR.
 
@@ -90,14 +90,14 @@ Für Android-AR muss die Datei die Vorgaben von Scene Viewer erfüllen: empfohle
 
 Wir haben die Befehle mit glTF Transform 4.5 an einer Kopie des Nachttischs ausprobiert, dem Modell mit den meisten Dreiecken in der Tabelle. Die Dreieckszahl bleibt gleich, solange du das Mesh nicht vereinfachst.
 
-| Variante des Nachttischs                                                       | Größe (Bytes) | Dreiecke |
-| ------------------------------------------------------------------------------ | ------------- | -------- |
-| Wie auf dieser Website                                                         | 1.287.432     | 69.910   |
-| Geometrie mit Meshopt komprimiert (`gltf-transform meshopt`)                   | 422.480       | 69.910   |
-| Geometrie mit Draco komprimiert (`gltf-transform draco`)                       | 235.776       | 69.910   |
-| Auf die halbe Dreieckszahl vereinfacht (`gltf-transform simplify --ratio 0.5`) | 710.072       | 34.954   |
+| Variante des Nachttischs                                     | Größe (Bytes) | Dreiecke |
+| ------------------------------------------------------------ | ------------- | -------- |
+| Wie auf dieser Website                                       | 1.302.804     | 69.910   |
+| Geometrie mit Meshopt komprimiert (`gltf-transform meshopt`) | 437.812       | 69.910   |
+| Geometrie mit Draco komprimiert (`gltf-transform draco`)     | 251.108       | 69.910   |
+| Vereinfacht (`gltf-transform simplify --ratio 0.5`)          | 1.067.956     | 55.600   |
 
-Draco lieferte die kleinste Datei, 82% kleiner. Meshopt sparte 67%; bei der Tonvase reduzierte es 308.448 auf 135.740 Bytes. Reines Vereinfachen sparte weniger als beide Verfahren, weil die übrigen Dreiecke unkomprimiert blieben.
+Draco lieferte die kleinste Datei, 81% kleiner. Meshopt sparte 66%; bei der Tonvase reduzierte es 308.448 auf 135.740 Bytes. Reines Vereinfachen sparte weniger als beide Verfahren: Es stoppte bei 55.600 Dreiecken, weit vor der Hälfte, weil es die Form nur innerhalb seiner Standard-Fehlergrenze verändert, und die übrigen Dreiecke blieben unkomprimiert.
 
 Komprimierung setzt Unterstützung im Betrachter voraus. model-viewer und three.js dekodieren beide Kompressionsverfahren, Scene Viewers Dokumentation listet dagegen keine der beiden Erweiterungen. Prüfe eine komprimierte Datei vor der Veröffentlichung in jedem vorgesehenen Betrachter.
 
@@ -113,11 +113,13 @@ Wähle in Blender File, Export, glTF 2.0 und als Format glTF Binary (.glb), dami
 
 Die Anleitung [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht die Methoden vom manuellen Modellieren bis zur KI, die ein einzelnes Foto nutzt. Der Ratgeber [3D-Modelle für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops) erklärt, welcher Weg zu welchem Produkt passt.
 
-Easy Render liefert beispielsweise GLB und USDZ zu jedem fertigen Modell aus einem Foto, nach den Schritten in [ein 3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen). Das Modell gibt Form und Materialien wieder, keine gemessenen Abmessungen. Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise).
+Easy Render liefert beispielsweise GLB und USDZ zu jedem fertigen Modell aus einem Foto, nach den Schritten in [ein 3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen). Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise).
 
 ## GLB zu USDZ: Brauchst du beide?
 
 Für AR auf iPhone und iPad ja. Apples kostenlose Mac-App Reality Converter wandelt GLB in USDZ um, neuere Blender-Versionen exportieren USDZ direkt. Der Ratgeber zur [USDZ-Datei](/de/ratgeber/usdz-datei) erklärt Apples Format und warum die USDZ größer ausfallen kann als die ursprüngliche GLB.
+
+Wie du beide Dateien aus einer Master-GLB auf demselben Stand hältst und am Gerät prüfst, zeigt [GLB zu USDZ](/de/ratgeber/glb-vs-usdz).
 
 | Datei | Inhalt                                                  | Öffnet sich in                                          | Geeignet für                             |
 | ----- | ------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------- |
@@ -141,7 +143,7 @@ Die meisten GLB-Probleme haben wenige typische Ursachen. Diese Liste führt vom 
 
 ## Was verrät dir eine GLB-Datei nicht?
 
-glTF verwendet Meter, aber korrekte Abmessungen entstehen nur, wenn sie beim Erstellen richtig gesetzt wurden. Ein aus einem Foto erzeugtes Modell hat keine gemessenen Abmessungen. Schreibe Maße deshalb in den Produkttext.
+glTF verwendet Meter, aber korrekte Abmessungen entstehen nur, wenn sie beim Erstellen richtig gesetzt wurden.
 
 Das Dateiformat GLB sagt außerdem nichts über die Qualität des Modells aus. Eine Datei kann den [glTF Validator](https://github.khronos.org/glTF-Validator/) bestehen und trotzdem ein verformtes Stuhlbein oder eine unscharfe Textur enthalten. Das erkennst du nur im Betrachter.
 
@@ -161,7 +163,7 @@ Nicht direkt in AR Quick Look, das USDZ verwendet. Im iPhone-Browser kannst du e
 
 ### Warum ist deine GLB-Datei so groß?
 
-Meist nehmen große Texturen den meisten Platz ein; bei kleinen Texturen ist es dagegen oft die unkomprimierte Geometrie. In unseren Tests verkleinerte Draco ein Modell mit 69.910 Dreiecken von 1.287.432 auf 235.776 Bytes. Reduziere Texturen auf 2048 oder 1024 Pixel und komprimiere die Geometrie mit glTF Transform; prüfe danach die Oberflächen in einem Betrachter.
+Meist nehmen große Texturen den meisten Platz ein; bei kleinen Texturen ist es dagegen oft die unkomprimierte Geometrie. In unseren Tests verkleinerte Draco ein Modell mit 69.910 Dreiecken von 1.302.804 auf 251.108 Bytes. Reduziere Texturen auf 2048 oder 1024 Pixel und komprimiere die Geometrie mit glTF Transform; prüfe danach die Oberflächen in einem Betrachter.
 
 ### Warum ist deine GLB grau oder ohne Textur?
 

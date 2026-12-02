@@ -95,7 +95,7 @@ Il file del prodotto è il risultato approvato, quindi il lavoro sulla scena non
 | Nome dell’oggetto   | Outliner                                          | Ancora lo SKU                            |
 | File master         | Esplora file                                      | Data invariata, mai aperto               |
 
-Se vuoi una finitura diversa sul prodotto, cambiala dove è stato creato il modello e scaricalo di nuovo. In Blender cambia il pavimento, la luce o la camera, che è lo scopo di una scena di ambientazione.
+Se vuoi una finitura diversa sul prodotto, cambiala dove è stato creato il modello e scaricalo di nuovo. In Blender cambia il pavimento, la luce o la camera, che è lo scopo di una scena di ambientazione. Per una stanza intera, [modelli 3D di mobili per l’home staging](/it/guide/modelli-3d-mobili-home-staging) spiega come appoggiare il pezzo a terra e adattare la luce.
 
 ## Che cosa va storto, e come lo risolvi?
 
@@ -115,7 +115,11 @@ Misura il lavoro sulla scena separatamente dal modello. Conta i messaggi fino a 
 
 L’ambientazione ripaga anche quando lo stesso modello va altrove. Un’esportazione GLB pulita dal file ambientato è spiegata in [come esportare un GLB da Blender](/it/guide/esportare-glb-blender), e la guida ai [formati di file 3D](/it/guide/formati-file-3d) ti aiuta a scegliere tra GLB, OBJ e FBX per lo strumento successivo.
 
+Se lo strumento successivo chiede uno dei due formati di scambio, [OBJ o FBX](/it/guide/obj-vs-fbx) spiega che cosa porta ogni file e quando inviarlo.
+
 Se preferisci eseguire il passaggio del modello dentro un’automazione, il [client MCP in n8n](/it/guide/client-mcp-n8n) mette il punto di approvazione in un workflow. Per decidere come creare il modello in primo luogo, parti da [come creare un modello 3D](/it/guide/come-creare-un-modello-3d), e per i costi guarda i [prezzi di Easy Render](/it/prezzi).
+
+Per un catalogo intero, [automatizzare un catalogo 3D con n8n](/it/guide/automatizzare-catalogo-prodotti-n8n) mette in coda i modelli approvati prima che arrivino in Blender, senza costruire due volte lo stesso prodotto.
 
 ## FAQ
 

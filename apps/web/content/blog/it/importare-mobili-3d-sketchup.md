@@ -2,17 +2,17 @@
 
 group: "import-furniture-models-into-sketchup"
 topic: formats
-title: "Come importare modelli 3D di mobili in SketchUp"
-description: "Porta il GLB di un mobile in SketchUp: quale edizione lo importa, i passaggi, i controlli su misure e materiali e come farne un componente riutilizzabile."
+title: "Importare un GLB in SketchUp: modelli 3D di mobili"
+description: "Importa in SketchUp il GLB di un mobile: quale edizione lo legge, i passaggi, i controlli su misure e materiali e come farne un componente riutilizzabile."
 date: 2026-12-15
 updated: 2026-12-15
 author: Jorge Rodríguez
 authorType: person
-keyword: "importare mobili 3d in sketchup"
+keyword: "importare glb in sketchup"
 cta: "Ti serve per SketchUp il modello di un mobile di cui hai solo una foto? Caricala e controlla prima l’anteprima gratuita delle angolazioni."
 ---
 
-Per importare il modello di un mobile in SketchUp, usa l’app desktop con un piano Pro o Studio, versione 2024 o successiva: scegli File → Import, seleziona il GLB e lascia attivo Preserve Drawing Origin. Controlla che il pezzo stia dritto e corrisponda alla scheda tecnica, poi trasformalo in un componente con gli assi alla base.
+Per importare in SketchUp il GLB di un mobile, usa l’app desktop con un piano Pro o Studio, versione 2024 o successiva: scegli File → Import, seleziona il file e lascia attivo Preserve Drawing Origin. Controlla che il pezzo stia dritto e corrisponda alla scheda tecnica, poi trasformalo in un componente con gli assi alla base.
 
 ![Illustrazione di una panca bassa con schienale, la metà sinistra imbottita in tessuto verde salvia e la metà destra in argilla grigia sotto un reticolo bianco, su fondo scuro](/blog/illustrations/import-furniture-models-into-sketchup/hero.webp "Illustrazione, non un risultato di Easy Render: una panca imbottita disegnata per metà nel suo tessuto e per metà come la mesh che SketchUp riceve all’importazione.")
 
@@ -31,7 +31,7 @@ Le [note di rilascio di SketchUp Desktop 2024.0](https://help.sketchup.com/it/re
 
 La colonna del web viene dalla [pagina sulla gestione dei file](https://help.sketchup.com/it/sketchup-web/file-management) di SketchUp for Web, che non elenca il glTF. Per un DAE chiede di mettere le texture in una cartella, zippare quella cartella con il modello e importare lo zip.
 
-![Schema di tre strade in SketchUp: desktop Pro o Studio importa un GLB, SketchUp for Web in abbonamento accetta un COLLADA zippato con le texture, SketchUp Free accetta solo un .skp; tutte e tre finiscono in Make Component](diagram:sketchup-import-routes "Schema: il file che ogni SketchUp accetta per un modello di mobile. Le tre strade finiscono allo stesso modo, con il modello trasformato in componente.")
+![Tre strade in SketchUp: desktop Pro o Studio importa un GLB, SketchUp for Web in abbonamento accetta un COLLADA zippato con le texture, SketchUp Free accetta solo un .skp; tutte e tre finiscono in Make Component](diagram:sketchup-import-routes "Schema: il file che ogni SketchUp accetta per un modello di mobile. Le tre strade finiscono allo stesso modo, con il modello trasformato in componente.")
 
 ## Che cosa controllare nel GLB prima di importarlo?
 
@@ -67,7 +67,7 @@ Salva questo file come master pulito del pezzo. Tutto ciò che viene dopo, dai c
 4. **Imposta Glue To su Horizontal.** Così il pezzo resta attaccato ai pavimenti e alle altre facce orizzontali mentre lo sposti.
 5. **Lascia selezionato Replace Selection with Component** e fai clic su Create.
 
-![Schema di una madia disegnata come un parallelepipedo con gli assi del componente nell’angolo posteriore in basso: asse rosso lungo la larghezza, verde lungo la profondità, blu verso l’alto](diagram:component-insertion-point "Schema: dove impostare gli assi del componente di un mobile. Con l’origine nell’angolo posteriore a terra, ogni copia si aggancia alla parete e al pavimento in un solo movimento.")
+![Una madia disegnata come un parallelepipedo con gli assi del componente nell’angolo posteriore in basso: un asse lungo la larghezza, uno lungo la profondità, uno verso l’alto per l’altezza](diagram:component-insertion-point "Schema: dove impostare gli assi del componente di un mobile. Con l’origine nell’angolo posteriore a terra, ogni copia si aggancia alla parete e al pavimento in un solo movimento.")
 
 ## Che cosa succede ai materiali all’importazione?
 
@@ -97,6 +97,8 @@ Se ti serve il COLLADA, esportalo da un programma che lo scrive ancora. Blender 
 
 Per alleggerire un file denso prima dell’importazione, [come comprimere un file GLB](/it/guide/comprimere-glb) confronta la riduzione di mesh e texture con risultati misurati. [Quale formato di file 3D scegliere](/it/guide/formati-file-3d) spiega dove servono GLB, USDZ, OBJ e FBX.
 
+Se al posto del GLB ricevi un OBJ o un FBX, [OBJ o FBX](/it/guide/obj-vs-fbx) spiega che cosa porta ciascun file e che cosa può andare perso.
+
 ## Come sai se l’importazione è andata a buon fine?
 
 Fai tre controlli in SketchUp prima che il pezzo entri in un progetto:
@@ -106,6 +108,8 @@ Fai tre controlli in SketchUp prima che il pezzo entri in un progetto:
 3. **Inserimento.** Una nuova copia trascinata dal pannello Components si aggancia al pavimento e alla parete con il suo angolo posteriore.
 
 Quando passano tutti e tre, il pezzo è pronto per una pianta, una presentazione al cliente o una stanza allestita. Come posizionarlo in modo credibile in una stanza renderizzata è spiegato in [come usare modelli 3D di mobili nell’home staging](/it/guide/modelli-3d-mobili-home-staging).
+
+Se preferisci ambientarlo in Blender con l’aiuto di Claude, [Blender MCP con Claude](/it/guide/blender-mcp-claude) mostra come farlo su una copia della scena senza toccare la mesh.
 
 ## Dove trovi il GLB di un mobile di cui hai solo una foto?
 

@@ -124,6 +124,8 @@ Poi controlla i percorsi di rifiuto e di scadenza nel passaggio di approvazione,
 
 I nomi degli strumenti di questa guida corrispondono al registro pubblico di scoperta del 24 novembre 2026. Per le alternative di generazione che stanno dietro la richiesta, leggi [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
+Se il modello approvato deve poi entrare in una scena, [Blender MCP con Claude](/it/guide/blender-mcp-claude) mostra come far ambientare il prodotto a un assistente senza toccare la mesh.
+
 ## FAQ
 
 ### MCP è indispensabile per generare 3D da n8n?

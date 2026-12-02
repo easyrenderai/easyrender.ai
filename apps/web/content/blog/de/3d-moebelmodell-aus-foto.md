@@ -8,7 +8,7 @@ date: 2026-11-27
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "3d möbel aus foto"
+keyword: "3d möbelmodell aus foto"
 cta: "Du hast ein Dreiviertelfoto von Stuhl, Sofa oder Tisch mit allen Beinen im Bild? Lade es hoch und zähl die Beine in der kostenlosen Vorschau."
 ---
 
@@ -46,7 +46,7 @@ Die rechte Spalte ist deine Prüfliste. Schreib sie auf, bevor du dir die Vorsch
 5. **Lass Boden unter den Beinen frei.** Ein sichtbarer Streifen Boden zeigt, wo jeder Fuß endet.
 6. **Wähl einen Hintergrund, der sich von den Beinen abhebt.** Schwarze Metallbeine verschwinden vor einer dunklen Wand, helle Eiche vor einer weißen.
 
-Behalte die anderen Fotos, die du machst, vor allem eine gerade Rückansicht. Diese Fotos fließen nicht in das Modell ein, aber mit ihnen vergleichst du die vorhergesagte Rückseite. Licht und Hintergrund erklärt der Ratgeber [Möbel fotografieren für den Onlineshop](/de/ratgeber/mobelfotografie-onlineshop).
+Behalte die anderen Fotos, die du machst, vor allem eine gerade Rückansicht. Diese Fotos fließen nicht in das Modell ein, aber mit ihnen vergleichst du die vorhergesagte Rückseite. Licht und Hintergrund erklärt der Ratgeber [Möbel fotografieren für den Onlineshop](/de/ratgeber/moebelfotografie-onlineshop).
 
 ![Ausgangsfoto und 3D-Vorschau des Couchtischs](/blog/figures/furniture-model-from-photo/coffee-table-photo-model.jpg "Links das Referenzfoto, rechts ein Standbild des exportierten Easy-Render-Modells: Die runde Platte und die massiven Stützen sind aus demselben Dreiviertelwinkel zu erkennen.")
 
@@ -86,7 +86,7 @@ Liegt die Vorschau bei einem dieser Punkte falsch, korrigierst du das Foto, stat
 3. Stimmen alle Beine und die Rückseite, bestätigst du den Modellbau: Ein Standardmodell kostet {{renderCredits}} Credits, wie auf der [Easy-Render-Preisseite](/de/preise) angegeben.
 4. Lade GLB und USDZ herunter und öffne die GLB in einem Viewer wie der [Babylon.js Sandbox](https://sandbox.babylonjs.com/), bevor sie auf eine Produktseite kommt.
 
-Das Modell gibt Form und Materialien des Möbels wieder, nicht seine Abmessungen, deshalb gehören die Maße in den Produkttext. Wie du das Möbel auf dem Handy im Raum zeigst und was du dabei auf iPhone und Android testest, erklärt [Möbel in Augmented Reality](/de/ratgeber/mobel-augmented-reality).
+Wie du das Möbel auf dem Handy im Raum zeigst und was du dabei auf iPhone und Android testest, erklärt [Möbel in Augmented Reality](/de/ratgeber/moebel-augmented-reality). Soll das Stück in eine Staging-Szene, führt [3D-Möbelmodelle fürs Home Staging](/de/ratgeber/3d-moebel-home-staging) durch Ausrichtung, Boden und Licht.
 
 ## Prüf ein Beispiel in seinem eigenen Viewer
 

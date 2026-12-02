@@ -95,7 +95,7 @@ Die Produktdatei ist das freigegebene Ergebnis, also muss die Arbeit an der Szen
 | Objektname   | Outliner                                      | Immer noch die Artikelnummer           |
 | Master-Datei | Dateibrowser                                  | Unverändertes Datum, nie geöffnet      |
 
-Willst du eine andere Oberfläche am Produkt, änderst du sie dort, wo das Modell entstanden ist, und lädst es neu herunter. In Blender änderst du Boden, Licht oder Kamera, denn dafür ist eine Inszenierungsszene da.
+Willst du eine andere Oberfläche am Produkt, änderst du sie dort, wo das Modell entstanden ist, und lädst es neu herunter. In Blender änderst du Boden, Licht oder Kamera, denn dafür ist eine Inszenierungsszene da. Wie du mehrere Möbel in einer Raumszene erdest und ausrichtest, zeigt [3D-Möbelmodelle fürs Home Staging](/de/ratgeber/3d-moebel-home-staging).
 
 ## Was geht schief, und wie behebst du es?
 
@@ -115,9 +115,9 @@ Miss die Arbeit an der Szene getrennt vom Modell. Zähl die Nachrichten bis zu e
 
 Die Inszenierung zahlt sich auch aus, wenn dasselbe Modell woandershin geht. Einen sauberen GLB-Export aus der inszenierten Datei beschreibt [GLB aus Blender exportieren](/de/ratgeber/blender-glb-exportieren), und [3D-Dateiformate](/de/ratgeber/3d-dateiformate) hilft dir, für das nächste Werkzeug zwischen GLB, OBJ und FBX zu wählen.
 
-Willst du den Modellschritt lieber in einer Automatisierung laufen lassen, setzt [n8n als MCP-Client](/de/ratgeber/n8n-mcp-client) die Freigabe in einen Workflow. Wie das Modell überhaupt entstehen soll, klärst du am besten mit [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
+Willst du den Modellschritt lieber in einer Automatisierung laufen lassen, setzt [n8n als MCP-Client](/de/ratgeber/n8n-mcp-client) die Freigabe in einen Workflow. Für einen ganzen Katalog ohne doppelte Builds lies [3D-Produktkatalog mit n8n automatisieren](/de/ratgeber/produktkatalog-automatisieren-n8n). Wie das Modell überhaupt entstehen soll, klärst du am besten mit [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
-## Häufige Fragen
+## FAQ
 
 ### Welcher MCP baut das Produktmodell?
 

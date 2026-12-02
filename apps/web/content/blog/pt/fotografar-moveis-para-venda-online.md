@@ -5,7 +5,7 @@ topic: photography
 title: "Fotografar móveis para vender online: luz e ângulos"
 description: "Como fotografar móveis para a galeria da loja: luz, altura da câmara e lista de fotografias que mostram forma, acabamento e construção, prontas para 3D."
 date: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "fotografar móveis"
@@ -57,7 +57,7 @@ Deixa espaço à volta da peça. A Shopify recomenda imagens quadradas de [2048 
 
 Pega na mesa de centro da nossa fotografia de referência. A vista a três quartos mostra o tampo redondo e os apoios por baixo no mesmo enquadramento, e é por isso que abre a galeria.
 
-![Fotografia original a três quartos de uma mesa de centro, recortada para inspeção](/blog/figures/furniture-photography/table-source.jpg "Recorte da fotografia de referência do Easy Render. Confere o rebordo visível e se consegues separar os apoios do fundo.")
+![Recorte apertado da fotografia original da mesa de centro: o rebordo do tampo redondo e a parte de cima dos apoios](/blog/figures/furniture-photography/table-source.jpg "Recorte da fotografia de referência do Easy Render, sem alterar as cores: o rebordo do tampo e o ponto onde os apoios se juntam a ele. Confere se o rebordo tem um contorno limpo e se consegues separar cada apoio do fundo.")
 
 Antes de mexeres em alguma coisa, amplia dois sítios. O rebordo do tampo deve ter um contorno limpo contra a parede, e cada apoio deve destacar-se do fundo. Se uma perna se confundir com a parede, puxa a mesa para a frente ou junta um pouco de luz lateral.
 
@@ -111,6 +111,8 @@ O Easy Render confere a fotografia antes de gastares créditos: rejeita imagens 
 [Como fazer o modelo 3D de um móvel a partir de uma fotografia](/pt/guias/modelo-3d-movel-a-partir-de-fotografia) mostra esse passo, e [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara-o com a digitalização ou com contratar um modelador.
 
 Para uma loja, [modelos 3D para ecommerce](/pt/guias/modelos-3d-para-ecommerce) explica como as lojas os obtêm e os publicam. A galeria em si está em [fotografia de produto para ecommerce](/pt/guias/fotografia-de-produto-para-ecommerce) e em [ângulos de fotografia de produto](/pt/guias/angulos-de-fotografia-de-produto).
+
+O que a página deve mostrar à volta da galeria, das medidas desenhadas ao prazo de entrega, está em [ficha de produto de móveis](/pt/guias/ficha-de-produto-de-moveis).
 
 ## Perguntas frequentes
 

@@ -74,7 +74,7 @@ The setup has four details, and each one breaks it if it is missing:
 
 Google's open-source [model-viewer](https://modelviewer.dev/) component handles both systems from one snippet: it shows a GLB in the page and hands iPhones a USDZ for Quick Look.
 
-![Two ways into AR Quick Look on an iPhone, a Safari page with an AR-badged preview image or a USDZ file tapped in Messages, Mail or Files, both opening the Object view and the AR view](diagram:quick-look-path "Both routes end in the same two views. The model appears at the size stored in its file, which for a model made from a photo is not a measured size.")
+![Two ways into AR Quick Look on an iPhone, a Safari page with an AR-badged preview image or a USDZ file tapped in Messages, Mail or Files, both opening the Object view and the AR view](diagram:quick-look-path "Both routes end in the same two views.")
 
 AR Quick Look places the model at the size stored in the file. If that size was never measured, the object can appear bigger or smaller than the real one, and the shopper can pinch to resize it anyway.
 
@@ -97,7 +97,7 @@ To try the in-browser route without writing code, the free [Easy Render 3D conve
 
 If you start from a photo, some image-to-3D tools export USDZ next to the GLB, so you skip the conversion. The steps are in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
 
-Easy Render gives you both files for every finished model. AR is included: open the piece on your phone and see it in your room. Keep the real dimensions in the product text, since AR shows a model at the size stored in its file.
+Easy Render gives you both files for every finished model. AR is included: open the piece on your phone and see it in your room.
 
 ## An example: an oak side table on an iPhone
 
@@ -117,7 +117,7 @@ Most USDZ problems are in how the file is served or what the converter wrote. Th
 | --------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Tapping the link downloads the file instead of opening AR | The link has no `rel="ar"`, or the file is served with the wrong content type | Add `rel="ar"` and serve the file as `model/vnd.usdz+zip`                |
 | No AR badge on the preview image                          | The link holds more than one child, or the device runs an iOS older than 12   | Give the link one `img` or `picture` child, and test on a current iPhone |
-| The piece looks huge or tiny                              | Quick Look uses the size in the file, which was never measured                | Write the dimensions in the product text; shoppers can pinch to resize   |
+| The piece looks huge or tiny                              | The model was exported in the wrong units                                     | Check the scale in Blender, apply it and export again                    |
 | The piece floats above the floor                          | The base of the model sits above its origin                                   | Move the origin to the base in Blender, then export again                |
 | Colours are flatter than in Blender                       | A material setup that does not translate to USD                               | Check in Quick Look on a Mac, and simplify the material                  |
 | Curves look faceted                                       | The source GLB had no normals                                                 | Add smooth normals to the GLB before you convert it                      |
@@ -127,7 +127,7 @@ Most USDZ problems are in how the file is served or what the converter wrote. Th
 
 Both, if the model goes on a product page. GLB covers the web and Android, and USDZ covers AR on Apple devices. Shopify, for example, accepts both as product media and makes the missing one itself.
 
-The [guide to making a 3D model](/learn/how-to-make-a-3d-model) explains where both files come from, whichever method you use. For a store, [3D for ecommerce](/learn/3d-models-for-ecommerce) covers which products are worth it.
+The [guide to making a 3D model](/learn/how-to-make-a-3d-model) explains where both files come from, whichever method you use. For a store, [3D for ecommerce](/learn/3d-models-for-ecommerce) covers which products are worth it. To convert the GLB to USDZ and keep the pair in step, read [GLB vs USDZ](/learn/glb-vs-usdz).
 
 ## FAQ
 
@@ -141,7 +141,7 @@ Yes. Import the USDZ into Blender 3.5 or later, then export it as glTF 2.0 in th
 
 ### Why does a USDZ model look the wrong size in AR?
 
-AR Quick Look uses the size stored in the file. If the model was never made with real measurements, as with models generated from a photo or scans without a reference, it can appear larger or smaller than the real piece. Treat AR as a way to see the look of an object, not to check whether it fits.
+AR Quick Look uses the size stored in the file. If the model was exported in the wrong units, or scaled in the editor without the scale being applied, it can appear far larger or smaller than the real piece. Open it in Blender, apply the scale, check the dimensions and export again.
 
 ### Why is a USDZ bigger than the GLB it came from?
 

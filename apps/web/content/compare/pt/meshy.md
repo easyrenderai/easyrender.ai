@@ -66,7 +66,7 @@ Nos testes diretos, Meshy Workspace e Tripo Studio pediram outro plano para as e
 
 **Para móveis e decoração a partir de uma fotografia: confere nove ângulos, conta as peças e gera quando a forma estiver correta.** O modelo custa {{renderCredits}} créditos ({{renderPrice}}), com GLB e USDZ. A pré-visualização é grátis; o ficheiro 3D é pago.
 
-As vistas adicionais são previsões das partes escondidas. Para várias fotografias reais, rigging ou animação, vê as outras opções. [Experimenta a fotografia](/pt#try) ou consulta os [preços](/pt/precos).
+Para várias fotografias reais, rigging ou animação, vê as outras opções. Com qualquer ferramenta, compara a parte de trás do modelo com o produto real antes de o publicares. [Experimenta a fotografia](/pt#try) ou consulta os [preços](/pt/precos).
 
 ### Tripo: aproveitar fotografias reais de vários lados
 

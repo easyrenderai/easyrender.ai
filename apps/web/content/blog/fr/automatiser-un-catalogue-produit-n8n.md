@@ -76,7 +76,7 @@ Si l’appel de création expire, relance-le avec la même clé et la même imag
 
 Elle valide une version de la photo, pas le SKU pour toujours. Elle regarde la photo source à côté de l’aperçu et de la planche des vues prédites, puis vérifie la forme, les proportions et les faces cachées avant de dépenser le moindre crédit.
 
-![Planche de vues d’une table à manger rectangulaire en chêne : huit vues prédites autour d’elle et un gros plan du fil du bois](/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp "Vraie planche de vues Easy Render, redimensionnée, tirée de la seule photo de face que la ligne a envoyée à l’API : ce que la personne valide avant la construction payante.")
+Une vraie planche de vues, et ce qu’il faut compter dans chaque case, se trouve dans [modélisation 3D à partir d’une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos).
 
 Enregistre la décision avec la `source_version` à laquelle elle se rapporte. Si la photo change après la validation, celle-ci ne s’applique plus et la ligne repasse à `new`. Cette seule règle évite la plupart des mauvaises constructions dans un traitement de catalogue.
 
@@ -84,7 +84,7 @@ Enregistre la décision avec la `source_version` à laquelle elle se rapporte. S
 
 Lis le devis à jour avant chaque étape payante. `GET /api/credits` renvoie ton solde et les coûts actuels. Chaque rendu renvoie `renderCredits` et les `credits` déjà enregistrés sur lui, et la différence correspond à ce que sa construction coûte encore.
 
-Une construction standard coûte aujourd’hui {{renderCredits}} crédits, et la [page des tarifs d’Easy Render](/fr/tarifs) liste les formules et les qualités de construction supérieures. Valide un total pour le lot, puis réserve sur ce total dans ta table.
+Une construction standard coûte aujourd’hui {{renderCredits}} crédits, et la [page des tarifs d’Easy Render](/fr/tarifs) liste les formules et les qualités de construction supérieures. Valide un total pour le lot, puis réserve sur ce total dans ta table. [Le prix d’un modèle 3D de produit](/fr/guides/prix-modelisation-3d-produit) compare ce coût à celui d’un modeleur.
 
 Une ligne en cours de construction et une ligne dont l’appel de construction a expiré sans réponse comptent toutes deux comme dépensées tant que tu n’as pas lu leur état final. Sinon, deux passages peuvent voir chacun le même reste disponible.
 

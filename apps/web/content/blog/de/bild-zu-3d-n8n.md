@@ -144,7 +144,7 @@ Prüf danach die Zweige mit typischen Beispielantworten: `drafting`, `preview_re
 
 Dieser Ratgeber nennt keine Dauer für die Modellerstellung. Leg die Frist für dein Polling anhand der Zeiten fest, die du in deinem eigenen Konto beobachtest, und behalte die gespeicherte ID, wenn die Frist abläuft.
 
-Die grundsätzlichen Wege vergleicht [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen). Wie n8n daraus ganze Produktseiten mit Bildern baut, zeigt [Produktseiten mit n8n](/de/ratgeber/produktseiten-mit-n8n). Stell erst auf Stapelverarbeitung um, wenn ein abgenommenes Modell sein Ziel erreicht hat.
+Die grundsätzlichen Wege vergleicht [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen). Wie n8n daraus ganze Produktseiten mit Bildern baut, zeigt [Produktseiten mit n8n](/de/ratgeber/produktseiten-mit-n8n). Stell erst auf Stapelverarbeitung um, wenn ein abgenommenes Modell sein Ziel erreicht hat, und folge dann [3D-Produktkatalog mit n8n automatisieren](/de/ratgeber/produktkatalog-automatisieren-n8n).
 
 ## FAQ
 

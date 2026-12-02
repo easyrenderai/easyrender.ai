@@ -5,7 +5,7 @@ topic: photography
 title: "Photographie produit e-commerce : le set à petit budget"
 description: "Photographie produit pour l’e-commerce à petit budget : lumière douce, fond uni, liste de vues fixe, et ce que demandent Amazon et Shopify."
 date: 2026-11-12
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: photographie produit
@@ -81,8 +81,8 @@ Garde le même ordre pour chaque référence. Les acheteurs apprennent où regar
 
 L’image principale de trois-quarts fait le plus gros du travail. Elle montre la face et un côté à la fois, et l’acheteur lit la forme dès la vignette.
 
-![Un fauteuil bas en bouclette moutarde sur structure en acier, vu strictement de face : on lit les coussins, pas la profondeur de l’assise](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Face stricte : on lit les coussins, pas la profondeur. Garde-la en image 2.")
-![Le même fauteuil de trois-quarts, qui montre la face, un côté de la structure en acier et la profondeur de l’assise](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Trois-quarts : face, côté et profondeur dans la même image. C’est l’image principale. Les deux vues sont des cases de la planche de vues qu’Easy Render a dessinée à partir d’une seule photo de catalogue, pas des photos : c’est pour cela que le même fauteuil apparaît des deux façons.")
+![Une table de chevet en bois à deux tiroirs, vue strictement de face : on lit les tiroirs et les poignées, pas la profondeur du caisson](/blog/figures/product-photography-for-ecommerce/bedside-front.webp "Face stricte : on lit les tiroirs, pas la profondeur. Garde-la en image 2.")
+![La même table de chevet de trois-quarts, qui montre la façade des tiroirs, un grand côté et le dessus : la profondeur du caisson se lit](/blog/figures/product-photography-for-ecommerce/bedside-three-quarter.webp "Trois-quarts : face, côté et profondeur dans la même image. C’est l’image principale. Les deux vues sont des rendus du modèle Easy Render d’une même table de chevet, réalisés dans Blender : c’est pour cela que la même pièce apparaît des deux façons.")
 
 Pour une vue de trois-quarts, tourne le produit, pas l’appareil. Fais-le pivoter d’environ 30 à 45 degrés par rapport à l’objectif : un côté se voit nettement, mais la face reste devant.
 

@@ -3,12 +3,12 @@
 group: "product-photography-lighting"
 topic: photography
 title: "Luci per la fotografia di prodotto: tre schemi semplici"
-description: "Illuminazione per la fotografia di prodotto con una sola luce: oggetti opachi, lucidi e con texture, colori fedeli e una foto che funziona anche per il 3D."
+description: "Illuminazione per foto prodotto con una sola luce: oggetti opachi, lucidi e con texture, colori fedeli e una foto che funziona anche per il 3D."
 date: 2026-11-30
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "illuminazione fotografia prodotto"
+keyword: "illuminazione foto prodotto"
 cta: "Illumina il prossimo prodotto con una sola luce morbida, poi carica la foto e controlla ogni lato nell’anteprima gratuita delle angolazioni."
 ---
 

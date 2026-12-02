@@ -146,7 +146,7 @@ Poi controlla i rami con risposte di prova rappresentative: `drafting`, `preview
 
 Questa guida non indica un tempo di completamento per la generazione. Imposta la scadenza del polling in base ai tempi che osservi sul tuo account e conserva l'ID salvato quando la scadenza passa.
 
-Per scegliere il metodo di base, leggi [come creare un modello 3D](/it/guide/come-creare-un-modello-3d). Passa ai lotti solo dopo che un modello accettato ha raggiunto la sua destinazione; per testi e immagini delle schede c'è la guida alle [schede prodotto con n8n](/it/guide/schede-prodotto-n8n).
+Per scegliere il metodo di base, leggi [come creare un modello 3D](/it/guide/come-creare-un-modello-3d). Passa ai lotti, come in [automatizzare un catalogo 3D con n8n](/it/guide/automatizzare-catalogo-prodotti-n8n), solo dopo che un modello accettato ha raggiunto la sua destinazione; per testi e immagini delle schede c'è la guida alle [schede prodotto con n8n](/it/guide/schede-prodotto-n8n).
 
 ## FAQ
 

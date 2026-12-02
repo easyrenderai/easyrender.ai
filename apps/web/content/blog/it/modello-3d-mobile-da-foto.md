@@ -88,7 +88,7 @@ Se l'anteprima sbaglia uno di questi punti, correggi la foto invece di sperare c
 3. Se tutte le gambe e il retro sono corretti, conferma la generazione: un modello standard costa {{renderCredits}} crediti, come indicato nella [pagina prezzi di Easy Render](/it/prezzi).
 4. Scarica il GLB e l'USDZ, e apri il GLB in un visualizzatore 3D prima di metterlo su una pagina prodotto.
 
-Il modello conserva forma e materiali del mobile, non le sue misure, quindi tieni le dimensioni nel testo della scheda. Per vedere il mobile in una stanza dal telefono, la guida alla [realtà aumentata per i mobili](/it/guide/realta-aumentata-mobili) spiega cosa provare su iPhone e Android.
+Per vedere il mobile in una stanza dal telefono, la guida alla [realtà aumentata per i mobili](/it/guide/realta-aumentata-mobili) spiega cosa provare su iPhone e Android. Per metterlo in una stanza renderizzata, [modelli 3D di mobili per l’home staging](/it/guide/modelli-3d-mobili-home-staging) spiega come orientarlo, dimensionarlo e appoggiarlo a terra.
 
 ## Verifica un campione nel suo visualizzatore
 

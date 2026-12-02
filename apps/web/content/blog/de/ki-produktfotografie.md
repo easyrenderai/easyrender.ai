@@ -50,7 +50,7 @@ Die Referenz ist die Messlatte für jedes KI-Bild, also fotografierst du sie, be
 3. **Schreib die Fakten auf.** Artikelnummer, Farbname, Material und Oberfläche, dazu alles, was ein Käufer von vorn nicht sieht, etwa einen Reißverschluss auf der Rückseite.
 4. **Bewahr die Referenz bei den Ergebnissen auf.** Speichere sie unter derselben Artikelnummer neben den KI-Bildern, damit jeder, der die Galerie später prüft, vergleichen kann.
 
-Soll die Referenz auch das Hauptbild werden, zeigt [Produktfotos mit weißem Hintergrund](/de/ratgeber/produktfotos-weisser-hintergrund), wie du einen rein weißen Hintergrund bekommst, ohne helle Kanten zu verlieren.
+Soll die Referenz auch das Hauptbild werden, zeigt [Produktfotos mit weißem Hintergrund](/de/ratgeber/produktfotos-weisser-hintergrund), wie du einen rein weißen Hintergrund bekommst, ohne helle Kanten zu verlieren. Wie jede Farbvariante dieselben Referenzansichten bekommt, zeigt [Schuhe fotografieren](/de/ratgeber/schuhe-fotografieren).
 
 ## Wie prüfst du ein KI-Bild, bevor du es veröffentlichst?
 
@@ -104,7 +104,7 @@ Eine Ansicht, die durchfällt, wird neu gezeichnet, und du kannst jede einzelne 
 
 Was ein Modell kostet, zeigen die [Easy-Render-Preise](/de/preise). Was du zuerst fotografierst, steht in [Produktfotografie für Onlineshops](/de/ratgeber/produktfotografie-onlineshop), und den Weg zum 3D-Modell selbst beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen). Kleine, glänzende Produkte folgen derselben Regel mit der Referenz, wie [Schmuck fotografieren](/de/ratgeber/schmuck-fotografieren) zeigt.
 
-## Häufige Fragen
+## FAQ
 
 ### Darf ich KI-Produktfotos in Google Shopping verwenden?
 

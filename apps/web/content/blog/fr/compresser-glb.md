@@ -52,6 +52,8 @@ Ce sont les poids des deux exports Blender. Le GLB de notre site utilise un enco
 
 Deux fois moins de triangles ont presque divisé le fichier par deux, ce qui confirme que la géométrie était la partie lourde. Le plateau rond a gardé son contour : ce modèle avait des triangles en trop. Une chaise à fins barreaux aurait moins de marge, car chaque barreau a besoin de ses triangles pour rester rond.
 
+Où garder la géométrie et quoi confier aux textures, pièce par pièce, est traité dans [low poly ou high poly](/fr/guides/low-poly-vs-high-poly).
+
 ## Comment simplifier la géométrie dans Blender ?
 
 1. Ouvre le GLB et enregistre une copie modifiable du projet.

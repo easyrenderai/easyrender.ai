@@ -42,7 +42,7 @@ Ask the receiver what they will do with the model, then pick from these cases.
 - **Anything rigged or animated:** FBX, since OBJ has no skeleton and no animation curves.
 - **A product page, a store or AR:** neither. Send a GLB, as explained in [what a GLB file is](/learn/glb-file), with a USDZ for iPhone as covered in [GLB vs USDZ](/learn/glb-vs-usdz).
 
-Our verdict for furniture and decor: OBJ for a designer or a render artist who asked for it, FBX for engines and anything that moves, GLB for everything a shopper sees.
+Our verdict for furniture and decor: OBJ for a designer or a render artist who asked for it, FBX for engines and anything that moves, GLB for everything a shopper sees. A designer on SketchUp Pro 2024 or later may need no conversion at all, as [how to import a GLB into SketchUp](/learn/import-furniture-models-into-sketchup) shows.
 
 ## What did we measure on the same model?
 

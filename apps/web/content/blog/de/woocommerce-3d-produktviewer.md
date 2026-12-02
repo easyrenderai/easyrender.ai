@@ -97,7 +97,7 @@ Deinstallierst du das Plugin, verschwindet der Button von deinen Produktseiten, 
 
 Verkaufst du auch über Shopify, erklärt [3D-Modelle zu Shopify-Produkten hinzufügen](/de/ratgeber/3d-modelle-shopify) die Mediengalerie, die angenommenen Formate und die Dateigrenzen.
 
-## Häufige Fragen
+## FAQ
 
 ### Brauche ich ein WooCommerce-Plugin für einen 3D-Viewer?
 

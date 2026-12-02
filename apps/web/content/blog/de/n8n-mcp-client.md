@@ -122,7 +122,7 @@ Prüf dann Ablehnung und Zeitüberschreitung im Freigabeschritt, mit Testdaten v
 
 Die Werkzeugnamen in diesem Ratgeber entsprechen dem öffentlichen Discovery-Protokoll vom 24. November 2026. Die Vorschau ist mit einem kostenlosen Konto gratis, und was ein fertiges Modell kostet, zeigen die [Easy-Render-Preise](/de/preise). [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) erklärt die Wege zur Erstellung, die hinter der Anfrage stehen.
 
-## Häufige Fragen
+## FAQ
 
 ### Brauche ich MCP, um in n8n 3D zu erzeugen?
 

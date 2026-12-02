@@ -2,13 +2,13 @@
 
 group: "product-photography-lighting"
 topic: photography
-title: "Beleuchtung für Produktfotos: drei einfache Aufbauten"
+title: "Licht in der Produktfotografie: drei einfache Aufbauten"
 description: "Licht für Produktfotos mit nur einer Lichtquelle: matte, glänzende und strukturierte Produkte ausleuchten, Farben treu halten und fit für 3D fotografieren."
 date: 2026-11-30
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "produktfotografie beleuchtung"
+keyword: "licht produktfotografie"
 cta: "Leuchte dein nächstes Produkt mit einer weichen Lichtquelle aus, lade das Foto hoch und prüf jede Seite in der kostenlosen Vorschau der Blickwinkel."
 ---
 
@@ -82,7 +82,7 @@ Easy Render prüft jedes Foto, bevor Credits abgebucht werden, und lehnt ein fla
 
 [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen) zeigt die Schritte, und [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht alle anderen Wege. Für den Rest der Galerie lies [Produktfotografie im Onlineshop](/de/ratgeber/produktfotografie-onlineshop), und für einen Hintergrund, der weiß bleibt, ohne helle Kanten zu verlieren, [Produktfotos mit weißem Hintergrund](/de/ratgeber/produktfotos-weisser-hintergrund).
 
-## Häufige Fragen
+## FAQ
 
 ### Wie viele Lampen brauche ich für Produktfotos?
 

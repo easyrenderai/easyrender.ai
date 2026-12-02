@@ -188,3 +188,141 @@ describe('the diagram registry', () => {
     expect(parseImage('![The GLB anatomy](diagram:glb-anatomy "x")')?.diagram).toBe('glb-anatomy');
   });
 });
+
+// --- Claims and register in every language -------------------------------------------------------
+//
+// claims.md and the copy register hold in every language, so each one gets its own wording of the
+// same promises we do not make: a model at real size or to scale, AR "coming soon" (AR is
+// included), use without an account; and the formal "you" (copy-register memory: «tu» everywhere,
+// never vous, Sie, Lei, usted or você). German and Italian formal pronouns are capitalised, so
+// they count only inside a sentence, where `Sie` cannot be "they" starting it.
+
+/** A word or phrase on its own: no letter right before or after it, accents included. */
+const phrase = (source: string, flags = 'iu') =>
+  new RegExp(`(?<!\\p{L})(?:${source})(?!\\p{L})`, flags);
+
+/** Inside a sentence: after a lower-case letter, a comma, a semicolon or a bracket and a space. */
+const midSentence = (source: string) =>
+  new RegExp(`(?<=[\\p{Ll},;)] )(?:${source})(?!\\p{L})`, 'u');
+
+const AR_WORDS = [
+  /(?<!\p{L})AR(?!\p{L})/u,
+  phrase(
+    'augmented reality|realidad aumentada|erweiterte(?:n|r)? Realität|Augmented Reality|réalité augmentée|realtà aumentata|realidade aumentada|Quick Look|Scene Viewer',
+  ),
+];
+
+type LocaleRules = {
+  /** Promises claims.md forbids, worded for this language. */
+  claims: RegExp[];
+  /** "Coming soon", which only breaks a claim in a sentence about AR. */
+  soon: RegExp;
+  /** The formal "you". */
+  formal: RegExp[];
+};
+
+const LOCALE_RULES: Record<(typeof LOCALES)[number], LocaleRules> = {
+  en: {
+    claims: [
+      phrase('to scale'),
+      phrase('true[- ]to[- ]size'),
+      phrase('will it fit\\?'),
+      phrase('at (?:its |their |the )?(?:real|true|actual)[- ]size'),
+      phrase('no account|without (?:an |any )?account|no sign[- ]?up'),
+    ],
+    soon: phrase('coming soon|available soon|soon to come'),
+    formal: [],
+  },
+  es: {
+    claims: [
+      phrase('a tamaño real|a escala real|en tamaño real'),
+      phrase('sin cuenta|sin registro|sin registrarte'),
+    ],
+    soon: phrase('próximamente|muy pronto|en breve'),
+    formal: [phrase('usted|ustedes')],
+  },
+  de: {
+    claims: [
+      phrase('in Originalgröße|in Originalgrösse|maßstabsgetreu|maßstabgetreu|in echter Größe'),
+      phrase('ohne Konto|ohne Benutzerkonto|ohne Registrierung'),
+    ],
+    soon: phrase('demnächst|bald verfügbar|in Kürze'),
+    formal: [midSentence('Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres')],
+  },
+  fr: {
+    claims: [
+      phrase("à l['’]échelle|grandeur nature|en taille réelle"),
+      phrase('sans compte|sans inscription'),
+    ],
+    soon: phrase('bientôt|prochainement'),
+    formal: [phrase('vous|votre|vos')],
+  },
+  it: {
+    claims: [
+      phrase('a grandezza (?:reale|naturale)|in scala reale|in scala 1:1'),
+      phrase('senza (?:un )?account|senza registrazione'),
+    ],
+    soon: phrase('prossimamente|in arrivo|a breve'),
+    formal: [midSentence('Lei|Suo|Sua|Suoi|Sue')],
+  },
+  pt: {
+    claims: [phrase('em tamanho real|à escala real'), phrase('sem conta|sem registo')],
+    soon: phrase('em breve|brevemente|para breve'),
+    formal: [phrase('você|vocês|o senhor|a senhora')],
+  },
+};
+
+/**
+ * `locale/slug: words` hits that were already in a guide when these checks were added. Only
+ * shrinks: rewrite the sentence, then remove its line.
+ */
+const KNOWN_CLAIM_HITS: readonly string[] = [
+  // Checking a mask at 100 % zoom, not a claim about the model; reword as «a 100 %».
+  'pt/fotografias-produto-fundo-branco: em tamanho real',
+];
+
+describe('claims and register in every language', () => {
+  const visible = (post: { title: string; description: string; cta?: string; body: string }) =>
+    [post.title, post.description, post.cta ?? '', post.body]
+      .join('\n')
+      // Link targets are URLs, not words the reader reads.
+      .replace(/\]\([^)]*\)/g, ']');
+
+  it('makes no forbidden promise and never uses the formal you, beyond the shrinking list', () => {
+    const hits = new Set<string>();
+    for (const locale of LOCALES) {
+      const rules = LOCALE_RULES[locale];
+      for (const post of readPosts(locale)) {
+        const text = visible(post);
+        for (const pattern of [...rules.claims, ...rules.formal]) {
+          for (const match of text.matchAll(new RegExp(pattern.source, `${pattern.flags}g`))) {
+            hits.add(`${locale}/${post.slug}: ${match[0]}`);
+          }
+        }
+        for (const sentence of text.split(/(?<=[.?!])\s+|\n+/)) {
+          if (!AR_WORDS.some((word) => word.test(sentence))) continue;
+          const match = rules.soon.exec(sentence);
+          if (match) hits.add(`${locale}/${post.slug}: ${match[0]}`);
+        }
+      }
+    }
+    expect([...hits].sort()).toEqual([...KNOWN_CLAIM_HITS].sort());
+  });
+
+  it('catches each language’s wording, and leaves the informal you and plain uses alone', () => {
+    const matches = (locale: (typeof LOCALES)[number], text: string) =>
+      [...LOCALE_RULES[locale].claims, ...LOCALE_RULES[locale].formal].some((pattern) =>
+        pattern.test(text),
+      );
+    expect(matches('es', 'Lo ves a tamaño real y sin cuenta.')).toBe(true);
+    expect(matches('de', 'Das Modell steht in Originalgröße im Raum.')).toBe(true);
+    expect(matches('de', 'Dann laden Sie das Foto hoch.')).toBe(true);
+    expect(matches('de', 'Sie unterscheiden sich im Format.')).toBe(false);
+    expect(matches('fr', 'Vous voyez le meuble à l’échelle.')).toBe(true);
+    expect(matches('it', 'Può caricare la Sua foto.')).toBe(true);
+    expect(matches('it', 'Puoi caricare la tua foto.')).toBe(false);
+    expect(matches('pt', 'Você vê o modelo em tamanho real.')).toBe(true);
+    expect(matches('pt', 'Uma lista sem contactos.')).toBe(false);
+    expect(LOCALE_RULES.fr.soon.test('La RA arrive bientôt.')).toBe(true);
+  });
+});

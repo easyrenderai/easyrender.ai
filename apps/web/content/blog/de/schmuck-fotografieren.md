@@ -133,7 +133,7 @@ Easy Render prüft die Datei, bevor etwas gezeichnet wird: Ein Foto unter 400 Pi
 
 Was ein fertiges Modell kostet, zeigen die [Easy-Render-Preise](/de/preise). Für einen rein weißen Hintergrund, der die hellen Kanten von Silber erhält, lies [Produktfotos mit weißem Hintergrund](/de/ratgeber/produktfotos-weisser-hintergrund), und für glänzende Oberflächen allgemein [Beleuchtung in der Produktfotografie](/de/ratgeber/beleuchtung-produktfotografie).
 
-## Häufige Fragen
+## FAQ
 
 ### Sollte ich für Schmuck ein Lichtzelt nehmen?
 

@@ -74,7 +74,7 @@ If the create call times out, retry it with the same key and the same image. The
 
 The reviewer approves one photo revision, not the SKU forever. They look at the source photo next to the preview, the angle sheet of predicted views, and check shape, proportions and the hidden sides before any credit is spent.
 
-![Angle sheet of a rectangular oak dining table: eight predicted views around it and a close-up of the wood grain](/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp "Real Easy Render angle sheet, resized, drawn from the one front photo the row sent to the API: what the reviewer approves before the paid build.")
+A real angle sheet, and what to count in each of its cells, is in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
 
 Store the decision with the `source_version` it refers to. If the photo changes after approval, the approval no longer applies, and the row goes back to `new`. That one rule prevents most wrong builds in a catalog run.
 

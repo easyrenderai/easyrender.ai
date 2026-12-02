@@ -2,13 +2,13 @@
 
 group: "jewelry-photography"
 topic: photography
-title: "Photographie de bijoux : maîtriser les reflets"
-description: "Photographie de bijoux qui montre bien le métal et les pierres : lumière diffuse, cartons noirs pour les bords, netteté sur toute la pièce, couleur fidèle."
+title: "Photographier des bijoux : maîtriser les reflets"
+description: "Photographier des bijoux et bien montrer métal et pierres : lumière diffuse, cartons noirs pour les bords, netteté sur toute la pièce, couleur fidèle."
 date: 2026-12-07
 updated: 2026-12-07
 author: Jorge Rodríguez
 authorType: person
-keyword: "photographie bijoux"
+keyword: "photographier des bijoux"
 cta: "Tu as une photo nette et bien éclairée de ton bijou ? Importe-la et regarde l’aperçu gratuit des angles avant de dépenser le moindre crédit."
 ---
 
@@ -93,7 +93,7 @@ Prévois les vues par type de pièce avant de commencer, pour ne changer le plat
 
 La photo portée répond à la question que les acheteurs de bijoux posent le plus souvent : quelle taille ça fait sur quelqu’un. Garde la main ou le cou sobres, sans autre bijou, et photographie-les sous la même lumière que le reste pour que la teinte du métal corresponde.
 
-Pour l’ordre de toute la galerie, lis notre guide sur les [angles de la photo produit](/fr/guides/angles-photo-produit).
+Pour l’ordre de toute la galerie, lis notre guide sur les [angles de la photo produit](/fr/guides/angles-photo-produit). Pour un produit décliné en coloris, [photographier des chaussures](/fr/guides/photographier-des-chaussures) montre comment aligner les mêmes vues d’un coloris à l’autre.
 
 ## Comment garder des couleurs fidèles pour le métal et les pierres ?
 
@@ -119,7 +119,7 @@ Corrige une seule chose par vue et compare-la à 100 % avec la précédente. L
 
 ## Quelle taille et quel format demandent les boutiques ?
 
-Photographie en grand et exporte une copie par canal. Google Merchant Center accepte entre autres le JPEG, le WebP et le PNG, demande [au moins 500 x 500 pixels et recommande environ 1500 x 1500](https://support.google.com/merchants/answer/6324350?hl=fr), et refuse les fichiers de plus de 64 mégapixels ou de 16 Mo.
+Photographie en grand et exporte une copie par canal. Google Merchant Center accepte entre autres le JPEG, le WebP et le PNG, demande à partir du 31 janvier 2027 [au moins 500 x 500 pixels et recommande environ 1500 x 1500](https://support.google.com/merchants/answer/6324350?hl=fr), et refuse les fichiers de plus de 64 mégapixels ou de 16 Mo.
 
 Merchant Center rejette aussi les bordures, les filigranes et les textes promotionnels sur l’image du produit.
 

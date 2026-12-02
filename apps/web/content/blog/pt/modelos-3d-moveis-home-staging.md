@@ -8,7 +8,7 @@ date: 2026-12-08
 updated: 2026-12-08
 author: Jorge Rodríguez
 authorType: person
-keyword: "modelos 3d de móveis home staging"
+keyword: "modelos 3d de móveis para home staging"
 cta: "Vais decorar com o sofá do teu cliente ou com um candeeiro de um fornecedor? Carrega a fotografia e vê a pré-visualização grátis dos ângulos antes de criares o modelo."
 ---
 
@@ -59,7 +59,7 @@ Quase tudo o que faz um móvel parecer colado na cena acontece onde ele toca no 
 
 Fizemos essa comparação nós próprios: a mesma mesa de apoio do Easy Render, uma luz de sol, Cycles a 256 amostras, uma vez subida 6 cm e outra assente no chão. A diferença vê-se onde as pernas encontram o chão, e em mais lado nenhum.
 
-![Diagrama de seis passos de colocação por ordem: orientar, definir a origem, dimensionar pela ficha técnica, colocar na divisão, acertar a luz e rever a partir das câmaras, cada um com a verificação que o fecha](diagram:staging-placement-flow "Diagrama: a ordem pela qual colocamos um modelo de móvel numa cena. Cada passo acaba com uma verificação, para um erro ser apanhado onde começa.")
+![Seis passos de colocação por ordem: orientar, definir a origem, dimensionar pela ficha técnica, colocar na divisão, acertar a luz e rever a partir das câmaras, cada um com a verificação que o fecha](diagram:staging-placement-flow "Diagrama: a ordem pela qual colocamos um modelo de móvel numa cena. Cada passo acaba com uma verificação, para um erro ser apanhado onde começa.")
 
 1. **Pousa-a no plano do chão.** Com a origem no chão, põe o Z da posição à altura do chão. Confirma numa vista lateral que nenhuma perna se afunda no chão.
 2. **Afasta-a das paredes e das outras peças.** Passa para a vista Top e confere a folga entre a peça e o rodapé, o radiador e a peça seguinte. Um móvel real raramente fica encostado à parede.
@@ -94,6 +94,8 @@ Quem faz home staging tem muitas vezes só uma fotografia: o sofá do próprio c
 Vês a folha de ângulos de graça, com uma conta gratuita e sem cartão, e só gastas {{renderCredits}} créditos quando crias o modelo, como indicam os [preços do Easy Render](/pt/precos). Como deve ser a fotografia está em [como fazer o modelo 3D de um móvel a partir de uma fotografia](/pt/guias/modelo-3d-movel-a-partir-de-fotografia).
 
 Os outros caminhos, da fotogrametria a um artista 3D, estão comparados em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d). Se editares a peça no Blender e precisares de a enviar como GLB, [como exportar um GLB do Blender com texturas](/pt/guias/exportar-glb-blender) cobre as definições de exportação.
+
+Para pedir ao Claude a câmara, a luz e o render de uma peça, [o Blender MCP com o Claude](/pt/guias/blender-mcp-claude) trabalha numa cópia da cena e não mexe na malha do produto.
 
 ## Perguntas frequentes
 

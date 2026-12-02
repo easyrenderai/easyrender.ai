@@ -217,7 +217,9 @@ export const stagingPlacementFlow = defineDiagram(
       <ol className="space-y-1">
         {t.steps.map((step, index) => (
           <li key={step.title} className="space-y-1">
-            <div className="flex items-stretch gap-2">
+            {/* On a phone the check sits under its step: a fixed column beside it is too narrow
+                for "Kontaktschatten". From `sm` it is a column on the right. */}
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-stretch sm:gap-2">
               <Node
                 icon={icons[index]}
                 title={step.title}
@@ -225,7 +227,7 @@ export const stagingPlacementFlow = defineDiagram(
                 className="flex-1"
                 isStrong={index === t.steps.length - 1}
               />
-              <div className="flex w-28 shrink-0 items-center justify-center sm:w-36">
+              <div className="flex shrink-0 items-center sm:w-36 sm:justify-center">
                 <Tag>{step.check}</Tag>
               </div>
             </div>

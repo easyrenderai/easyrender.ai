@@ -52,7 +52,7 @@ Start with a familiar object so you can verify the kind of file each stage shoul
 
 ## What passed in a local n8n run?
 
-In n8n 2.48.5, we deliberately reordered the media inputs across three sample SKUs. The workflow joined records by SKU and source version, downloaded both approved public GLBs and checked their binary headers and declared lengths. It held the armchair for review because its model came from an earlier version.
+In n8n 2.48.5, we deliberately reordered the media inputs across three sample SKUs. The workflow joined records by SKU and source version, downloaded both approved public GLBs and checked their binary headers and declared lengths. It held the third SKU for review because its model came from an earlier source version.
 
 | SKU           | Source revision  | Result                               |
 | ------------- | ---------------- | ------------------------------------ |

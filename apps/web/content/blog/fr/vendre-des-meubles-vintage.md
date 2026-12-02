@@ -175,4 +175,4 @@ Non. Un téléphone sur trépied, la lumière d’une fenêtre et un mur uni suf
 
 ### Faut-il indiquer les dimensions dans l’annonce ?
 
-Oui, toujours, mesurées par toi au mètre ruban : largeur, profondeur et hauteur, plus la hauteur d’assise pour les chaises. Les acheteurs les comparent à leur intérieur avant de poser une question. Les photos et les modèles 3D ne portent pas de dimensions fiables : ce sont les chiffres du texte qui guident la décision de l’acheteur.
+Oui, toujours, mesurées par toi au mètre ruban : largeur, profondeur et hauteur, plus la hauteur d’assise pour les chaises. Les acheteurs les comparent à leur intérieur avant de poser une question. Écris chacune avec son unité dans le texte de l’annonce : c’est sur lui que l’acheteur s’appuie pour décider.

@@ -115,7 +115,7 @@ Corrige una cosa en cada toma y compárala al 100 % con la anterior. Los fallos 
 
 ## ¿Qué tamaño y formato piden las tiendas?
 
-Dispara a buena resolución y exporta una copia por canal. Google Merchant Center acepta JPEG, WebP y PNG, entre otros formatos, pide [al menos 500 x 500 píxeles y recomienda unos 1500 x 1500](https://support.google.com/merchants/answer/6324350?hl=es), y rechaza archivos de más de 64 megapíxeles o 16 MB. Tampoco admite bordes, marcas de agua ni texto promocional en la imagen del producto.
+Dispara a buena resolución y exporta una copia por canal. Google Merchant Center acepta JPEG, WebP y PNG, entre otros formatos, desde el 31 de enero de 2027 pide [al menos 500 x 500 píxeles y recomienda unos 1500 x 1500](https://support.google.com/merchants/answer/6324350?hl=es), y rechaza archivos de más de 64 megapíxeles o 16 MB. Tampoco admite bordes, marcas de agua ni texto promocional en la imagen del producto.
 
 En tu propia tienda, el peso de la página importa tanto como los píxeles. La guía de Shopify aconseja que las imágenes de producto no pasen de [unos 200 KB](https://help.shopify.com/es/manual/products/product-media/product-photography), así que exporta una copia comprimida para la ficha y guarda el original grande para el zoom y los marketplaces.
 

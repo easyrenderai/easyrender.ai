@@ -65,6 +65,8 @@ O [manual do Blender sobre o modificador Decimate](https://docs.blender.org/manu
 
 O mesmo passo faz-se na linha de comandos com `gltf-transform simplify model.glb out.glb --ratio 0.5`. Simplificar só reduz o número de triângulos. Cada um continua a custar os seus 100 bytes até comprimires também a geometria.
 
+Que pormenor deve ficar na malha e qual pode passar para uma textura está em [low poly ou high poly](/pt/guias/low-poly-vs-high-poly).
+
 ## Como comprimes a geometria que sobra?
 
 Há duas extensões glTF que guardam os vértices em muito menos bytes. A Draco, `KHR_draco_mesh_compression`, dá os ficheiros mais pequenos. A Meshopt, `EXT_meshopt_compression`, fica um pouco maior mas descodifica mais depressa nos telemóveis.

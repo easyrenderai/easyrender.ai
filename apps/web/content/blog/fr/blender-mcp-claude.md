@@ -125,6 +125,8 @@ Mesure la mise en scène à part du modèle. Compte les messages jusqu’à une 
 
 La mise en scène rapporte aussi quand le même modèle part ailleurs. Un export GLB propre depuis le fichier mis en scène est décrit dans [exporter un GLB depuis Blender](/fr/guides/exporter-glb-blender), et notre guide des [formats de fichiers 3D](/fr/guides/formats-de-fichiers-3d) t’aide à choisir entre GLB, OBJ et FBX pour l’outil suivant.
 
+Si l’outil suivant attend un OBJ ou un FBX, [OBJ ou FBX](/fr/guides/obj-vs-fbx) dit lequel envoyer. Pour placer un meuble à la main dans une scène de pièce, sans Claude, [les modèles 3D de meubles en home staging](/fr/guides/modeles-3d-meubles-home-staging) détaillent chaque contrôle.
+
 Si tu préfères lancer l’étape du modèle dans une automatisation, [l’agent IA de n8n avec un client MCP](/fr/guides/client-mcp-n8n) place la validation dans un workflow. Pour décider comment fabriquer le modèle en premier lieu, commence par [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 
 ## FAQ

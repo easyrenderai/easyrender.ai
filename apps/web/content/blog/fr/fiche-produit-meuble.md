@@ -30,7 +30,7 @@ L’[enquête Baymard 2026 auprès de 1 598 acheteurs en ligne américains](ht
 
 Si tu vends dans l’Union européenne, une partie de cette liste est un minimum légal. La [directive relative aux droits des consommateurs](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32011L0083) exige les caractéristiques principales, le prix total toutes taxes comprises avec les frais de livraison, et la date de livraison, avant la commande.
 
-![Schéma d’une fiche produit de meuble : la galerie avec cinq types de photos, le bloc près du bouton panier avec quatre informations, et trois sections plus bas](diagram:furniture-page-layout "Schéma : la place de chaque information sur une fiche produit de meuble. Le bloc près du bouton panier porte ce qui décide l’achat ; la fiche technique en dessous porte le détail.")
+![Une fiche produit de meuble : la galerie avec cinq types de photos, le bloc près du bouton panier avec quatre informations, et trois sections plus bas](diagram:furniture-page-layout "Schéma : la place de chaque information sur une fiche produit de meuble. Le bloc près du bouton panier porte ce qui décide l’achat ; la fiche technique en dessous porte le détail.")
 
 ## Comment montrer des dimensions vraiment utiles ?
 
@@ -59,7 +59,7 @@ Un défaut fréquent sur les fiches de meubles : un sélecteur de finition qui 
 
 Shopify permet d’[associer une image à chaque variante](https://help.shopify.com/fr/manual/products/product-media/add-images-variants), affichée quand la variante est sélectionnée ; les variantes ne prennent ni vidéo ni modèle 3D propres. La photo principale de chaque finition doit donc montrer cette finition, et un modèle 3D distinct par finition demande un travail sur le thème.
 
-![Schéma : le client choisit une finition, et cinq éléments changent ensemble : photo principale, prix, disponibilité, délai de livraison et modèle 3D](diagram:finish-variant-sync "Schéma : les cinq détails qui doivent suivre le sélecteur de finition. Si l’un reste sur la finition précédente, la page vend un meuble que le client n’a pas choisi.")
+![Le client choisit une finition, et cinq éléments changent ensemble : photo principale, prix, disponibilité, délai de livraison et modèle 3D](diagram:finish-variant-sync "Schéma : les cinq détails qui doivent suivre le sélecteur de finition. Si l’un reste sur la finition précédente, la page vend un meuble que le client n’a pas choisi.")
 
 Donne aussi une adresse à chaque finition. Les [consignes de Google sur les variantes de produits](https://developers.google.com/search/docs/appearance/structured-data/product-variants?hl=fr) demandent que chaque variante puisse être présélectionnée par une URL distincte, avec des paramètres de requête si tu veux. Elles citent la couleur, la taille, la matière et le motif comme attributs possibles d’un groupe de variantes.
 
@@ -76,13 +76,11 @@ Chaque photo de la galerie doit avoir un rôle. Une galerie de meuble qui répè
 5. **Le meuble dans une pièce.** Le contexte pour le style et les proportions, avec le meuble toujours au centre.
 6. **Les détails de fabrication.** Assemblages, coulisses de tiroir, dessous d’une assise. C’est ce qui justifie un prix.
 
-Pour les fichiers, Shopify recommande [2 048 × 2 048 pixels pour les images produit carrées](https://help.shopify.com/fr/manual/products/product-media/product-media-types) et accepte jusqu’à 5 000 × 5 000. Google Merchant Center demande [au moins 500 × 500 pixels et jusqu’à 10 images supplémentaires](https://support.google.com/merchants/answer/7052112?hl=fr) par produit, une limite utile pour la galerie envoyée aux annonces Shopping.
+Pour les fichiers, Shopify recommande [2 048 × 2 048 pixels pour les images produit carrées](https://help.shopify.com/fr/manual/products/product-media/product-media-types) et accepte jusqu’à 5 000 × 5 000. À partir du 31 janvier 2027, Google Merchant Center demande [au moins 500 × 500 pixels et jusqu’à 10 images supplémentaires](https://support.google.com/merchants/answer/7052112?hl=fr) par produit, une limite utile pour la galerie envoyée aux annonces Shopping.
 
 ![Quatre vues du même fauteuil pivotant gris rembourré sur un sol gris : face, trois quarts, côté et dos](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "Le modèle Easy Render du fauteuil pivotant rendu dans Blender 5.2.3 de face, de trois quarts, de côté et de dos, avec une lumière et une hauteur de caméra : la séquence qui ouvre une galerie.")
 
 Nous avons rendu ces quatre vues à partir du modèle de fauteuil pivotant de notre vitrine, comme un studio photographie une galerie : une lumière, une hauteur de caméra, le fauteuil tourné entre chaque prise. Le dos a sa place ici, car un fauteuil pivotant au milieu d’un salon se voit de tous les côtés.
-
-![Gros plan du bord avant du fauteuil : le tissu gris texturé et le pied pivotant sombre en dessous](/blog/figures/furniture-product-page-best-practices/swivel-chair-detail.webp "Gros plan rendu à partir du même modèle : le tissu et le pied pivotant. Sur une vraie fiche, cet emplacement accueille une photo du vrai tissu, car un rendu ne montre que ce que porte la texture du modèle.")
 
 La prise de vue de chacune de ces photos, avec la lumière et les réglages, est détaillée dans [photographier des meubles pour ta boutique en ligne](/fr/guides/photographier-des-meubles), et l’ordre des angles dans [les angles de photo produit à montrer](/fr/guides/angles-photo-produit).
 
@@ -92,7 +90,7 @@ Une vue 3D mérite sa place quand le client doit voir un côté que les photos m
 
 Shopify accepte les fichiers GLB et USDZ comme médias produit : le modèle s’affiche dans la galerie et s’ouvre en réalité augmentée sur un téléphone. Le guide pour [ajouter des modèles 3D à Shopify](/fr/guides/modeles-3d-shopify) détaille l’import, et tu peux ouvrir le GLB dans la visionneuse 3D en ligne d’Easy Render pour le vérifier avant la mise en ligne.
 
-Garde le bloc des dimensions comme l’endroit où la taille est indiquée. La vue 3D montre la forme, la matière et la fabrication sous tous les angles ; les mesures écrites et l’image de dimensions sont ce que le client reporte sur un plan. [La réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles) explique comment le client ouvre un modèle chez lui.
+Garde le bloc des dimensions comme l’endroit où la taille est indiquée. [La réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles) explique comment le client ouvre un modèle chez lui.
 
 Si tu n’as pas encore de modèle, Easy Render construit un GLB et un USDZ depuis une seule photo. Tu vérifies la planche de vues avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’au moment de construire le modèle, selon les [tarifs d’Easy Render](/fr/tarifs). Les autres façons d’en obtenir un sont dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 

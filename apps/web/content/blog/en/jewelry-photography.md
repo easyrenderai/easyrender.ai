@@ -79,7 +79,7 @@ Stacking costs a few extra minutes per view, plus the editing. Use it for the fi
 
 ## Which views does each piece of jewelry need?
 
-Plan the views per type of piece before you start, so the set changes once per type and not once per photo.
+Plan the views per type of piece before you start, so the set changes once per type and not once per photo. Other categories work the same way: [shoe photography](/learn/shoe-photography) sets the list for footwear.
 
 | Piece               | First image                                  | Then add                                                  |
 | ------------------- | -------------------------------------------- | --------------------------------------------------------- |
@@ -115,7 +115,7 @@ Fix one thing per frame and compare it at 100 per cent with the previous one. Je
 
 ## What size and format do stores ask for?
 
-Shoot large and export a copy per channel. Google Merchant Center accepts JPEG, WebP and PNG among other formats, asks for [at least 500 x 500 pixels and recommends around 1500 x 1500](https://support.google.com/merchants/answer/6324350), and refuses files over 64 megapixels or 16 MB. It also rejects borders, watermarks and promotional text on the product image.
+Shoot large and export a copy per channel. Google Merchant Center accepts JPEG, WebP and PNG among other formats, from 31 January 2027 asks for [at least 500 x 500 pixels and recommends around 1500 x 1500](https://support.google.com/merchants/answer/6324350), and refuses files over 64 megapixels or 16 MB. It also rejects borders, watermarks and promotional text on the product image.
 
 On your own store, page weight matters as much as pixels. [Shopify's photography guide](https://help.shopify.com/en/manual/products/product-media/product-photography) suggests aiming for product images no larger than about 200 KB, so export a compressed copy for the page and keep the full-size master for zoom and marketplaces.
 

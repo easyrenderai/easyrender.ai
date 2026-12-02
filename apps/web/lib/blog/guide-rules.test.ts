@@ -18,14 +18,32 @@ import { heroSource, Markdown, parseBlocks, sections } from './markdown';
 import { type BlogPost, readPosts } from './posts';
 
 // Stage 5 of the blog pipeline (docs/blog/PIPELINE.md): the rules every guide is built to, checked
-// on every push so a guide that skips one cannot be merged. They apply to every English guide and
-// to each translation once it carries its illustration, so translations written before these
-// rules keep building until they are redone from the current English (see the pipeline's
-// translation stage).
+// on every push so a guide that skips one cannot be merged. They apply to every guide in every
+// language. A translation written before these rules is named in LEGACY_TRANSLATIONS until it is
+// redone from the current English (see the pipeline's translation stage); leaving out the hero
+// illustration no longer exempts one.
 
-const guides: BlogPost[] = LOCALES.flatMap((locale) => readPosts(locale)).filter(
-  (post) => post.locale === 'en' || post.body.includes(ILLUSTRATION_DIR),
+/** `locale/slug` translations not yet redone to these rules. Only shrinks; nothing new goes in. */
+const LEGACY_TRANSLATIONS: readonly string[] = [];
+
+const everyGuide: BlogPost[] = LOCALES.flatMap((locale) => readPosts(locale));
+const guides: BlogPost[] = everyGuide.filter(
+  (post) => !LEGACY_TRANSLATIONS.includes(`${post.locale}/${post.slug}`),
 );
+
+describe('the legacy translations', () => {
+  it('name translations that exist and still lack their illustration', () => {
+    for (const name of LEGACY_TRANSLATIONS) {
+      const post = everyGuide.find((entry) => `${entry.locale}/${entry.slug}` === name);
+      expect(post, `${name} does not exist: remove it from the list`).toBeDefined();
+      expect(post?.locale, name).not.toBe('en');
+      expect(
+        post?.body.includes(ILLUSTRATION_DIR),
+        `${name} has its illustration now: remove it from the list`,
+      ).toBe(false);
+    }
+  });
+});
 
 // One creative (a picture, a 3D model, a diagram or a table) for every WORDS_PER_CREATIVE words of
 // text, and never fewer than MIN_CREATIVES. The seven week 1 guides run at one per 200 to 330.

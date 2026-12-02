@@ -112,7 +112,7 @@ Mit Easy Render lädst du eines dieser Fotos hoch und drehst den Schuh in einer 
 
 Zur Reihenfolge einer Galerie allgemein lies [Perspektiven in der Produktfotografie](/de/ratgeber/perspektiven-produktfotografie), und für kleine, spiegelnde Accessoires wie Schnallen und Anhänger [Schmuck fotografieren](/de/ratgeber/schmuck-fotografieren).
 
-## Häufige Fragen
+## FAQ
 
 ### Sollte das erste Bild einen Schuh oder das Paar zeigen?
 

@@ -2,17 +2,17 @@
 
 group: "import-furniture-models-into-sketchup"
 topic: formats
-title: "How to import furniture models into SketchUp"
+title: "How to import a GLB into SketchUp: furniture models"
 description: "Bring a furniture GLB into SketchUp: which edition imports it, the import steps, checks for size and materials, and how to make it a reusable component."
 date: 2026-12-15
 updated: 2026-12-15
 author: Jorge Rodríguez
 authorType: person
-keyword: "import furniture models into SketchUp"
+keyword: "import glb into sketchup"
 cta: "Need a SketchUp-ready model of a piece you only have a photo of? Upload the photo and check the free angle preview first."
 ---
 
-To import a furniture model into SketchUp, use the desktop app on a Pro or Studio plan, version 2024 or later: choose File → Import, pick the GLB and keep Preserve Drawing Origin on. Check that the piece stands upright and matches the spec sheet, then make it a component with its axes at the base.
+To import a GLB furniture model into SketchUp, use the desktop app on a Pro or Studio plan, version 2024 or later: choose File → Import, pick the GLB and keep Preserve Drawing Origin on. Check that the piece stands upright and matches the spec sheet, then make it a component with its axes at the base.
 
 ![Illustration of a low bench with a backrest, the left half in sage green upholstery and the right half in grey clay under a white wireframe mesh, on a dark background](/blog/illustrations/import-furniture-models-into-sketchup/hero.webp "Illustration, not an Easy Render result: an upholstered bench drawn half in its fabric and half as the mesh SketchUp receives on import.")
 
@@ -31,11 +31,11 @@ The [SketchUp Desktop 2024.0 release notes](https://help.sketchup.com/en/release
 
 The web column comes from SketchUp for Web's [file management page](https://help.sketchup.com/en/sketchup-web/file-management), which lists no glTF. For a DAE, it asks you to put the textures in one folder, zip that folder with the model and import the zip.
 
-![Diagram of three SketchUp routes: desktop Pro or Studio imports a GLB, SketchUp for Web with a subscription takes a zipped COLLADA file with textures, SketchUp Free only takes a .skp; all three end in Make Component](diagram:sketchup-import-routes "Diagram: the file each SketchUp takes for a furniture model. All three routes end the same way, with the model turned into a component.")
+![Three SketchUp routes: desktop Pro or Studio imports a GLB, SketchUp for Web with a subscription takes a zipped COLLADA file with textures, SketchUp Free only takes a .skp; all three end in Make Component](diagram:sketchup-import-routes "Diagram: the file each SketchUp takes for a furniture model. All three routes end the same way, with the model turned into a component.")
 
 ## What should you check in the GLB before importing it?
 
-Open the GLB on its own first, so you know what correct looks like before SketchUp is involved. The [Easy Render online 3D viewer](/3d-viewer) opens it in the browser without uploading it; any glTF viewer will do.
+Open the GLB on its own first, so you know what correct looks like before SketchUp is involved. The [Easy Render online 3D viewer](/3d-viewer) opens it in the browser without uploading it; any glTF viewer will do. If it counts millions of triangles, [low poly vs high poly](/learn/low-poly-vs-high-poly) shows what to reduce first.
 
 1. **Look at it upright and from the front.** The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) defines +Y as up and says the front of an asset faces +Z, with all distances in metres. A well-made furniture file stands on its feet in a viewer.
 2. **Know its measurements.** Have the width, depth and height from the manufacturer's sheet next to you. You will check the imported piece against them, not against the viewer.
@@ -67,7 +67,7 @@ A component is what makes a furniture model useful in SketchUp: place it ten tim
 4. **Set Glue To: Horizontal.** The piece then sticks to floors and other horizontal faces as you move it.
 5. **Leave Replace Selection with Component checked** and click Create.
 
-![Diagram of a sideboard drawn as a box with the component axes at its back bottom corner: red axis along the width, green along the depth, blue pointing up](diagram:component-insertion-point "Diagram: where to set the component axes of a furniture piece. With the origin at the back corner on the floor, each copy snaps to the wall and the floor in one move.")
+![A sideboard drawn as a box with the component axes at its back bottom corner: one axis along the width, one along the depth, one pointing up for the height](diagram:component-insertion-point "Diagram: where to set the component axes of a furniture piece. With the origin at the back corner on the floor, each copy snaps to the wall and the floor in one move.")
 
 ## What happens to the materials on import?
 
@@ -95,7 +95,7 @@ Change materials inside the component, so every copy of the piece in the model f
 
 If you need COLLADA, export it from a program that still writes it. Blender 5.2, which we used for the check above, no longer lists COLLADA in its manual's [import and export formats](https://docs.blender.org/manual/en/5.2/files/import_export.html).
 
-To slim down a dense file before import, [how to compress a GLB](/learn/compress-glb) compares mesh and texture reduction with measured results. [Which 3D file format to choose](/learn/3d-file-formats) explains where GLB, USDZ, OBJ and FBX each fit.
+To slim down a dense file before import, [how to compress a GLB](/learn/compress-glb) compares mesh and texture reduction with measured results. [Which 3D file format to choose](/learn/3d-file-formats) explains where GLB, USDZ, OBJ and FBX each fit. If a client asks for OBJ or FBX instead, [OBJ vs FBX](/learn/obj-vs-fbx) explains what each one carries.
 
 ## How do you know the import worked?
 

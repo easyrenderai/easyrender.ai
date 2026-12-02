@@ -2,13 +2,13 @@
 
 group: "3d-furniture-models-home-staging"
 topic: making
-title: "3D-Möbel fürs Home Staging: richtig platzieren"
+title: "3D-Möbelmodelle fürs Home Staging: richtig platzieren"
 description: "3D-Möbelmodelle in eine Home-Staging-Szene setzen: jedes Stück ausrichten und skalieren, auf den Boden stellen, Licht angleichen, aus der Kamera prüfen."
 date: 2026-12-08
 updated: 2026-12-08
 author: Jorge Rodríguez
 authorType: person
-keyword: "3d möbel home staging"
+keyword: "3d möbelmodelle für home staging"
 cta: "Du stagest mit dem Sofa deiner Kundin oder der Lampe eines Lieferanten? Lade das Foto hoch und prüf die kostenlose Vorschau der Blickwinkel, bevor du das Modell baust."
 ---
 
@@ -37,7 +37,7 @@ Raumszenen fürs Staging entstehen oft in Blender oder SketchUp. Die Möbel komm
 
 Die Hilfe von SketchUp beschreibt den [GLB-Import am Desktop](https://help.sketchup.com/de/sketchup/working-gltf-files) und die [Importliste von SketchUp for Web](https://help.sketchup.com/en/sketchup-web/file-management).
 
-Für ein Programm, das nur OBJ liest, wandelt der 3D-Konverter von Easy Render eine GLB im Browser in eine OBJ mit Materialdatei und Farbtexturen um, ohne sie hochzuladen. Den ganzen Weg in SketchUp beschreibt [Möbel in SketchUp importieren](/de/ratgeber/mobel-in-sketchup-importieren).
+Für ein Programm, das nur OBJ liest, wandelt der 3D-Konverter von Easy Render eine GLB im Browser in eine OBJ mit Materialdatei und Farbtexturen um, ohne sie hochzuladen. Den ganzen Weg in SketchUp beschreibt [Möbel in SketchUp importieren](/de/ratgeber/moebel-in-sketchup-importieren).
 
 ## Wie bereitest du ein Möbelmodell vor dem Platzieren vor?
 
@@ -59,7 +59,7 @@ Das meiste, was gestagte Möbel aufgeklebt wirken lässt, passiert dort, wo sie 
 
 Diesen Vergleich haben wir selbst gerendert: derselbe Easy-Render-Beistelltisch, ein Sonnenlicht, Cycles mit 256 Samples, einmal um 6 cm angehoben und einmal auf dem Boden stehend. Der Unterschied zeigt sich dort, wo die Beine den Boden treffen, und sonst nirgends.
 
-![Diagramm mit sechs Schritten zum Platzieren in ihrer Reihenfolge: ausrichten, Ursprung setzen, nach dem Datenblatt skalieren, im Raum platzieren, Licht angleichen, aus den Kameras prüfen, jeweils mit der Prüfung, die den Schritt abschließt](diagram:staging-placement-flow "Diagramm: die Reihenfolge, in der wir ein Möbelmodell in eine Raumszene setzen. Jeder Schritt endet mit einer Prüfung, damit ein Fehler dort auffällt, wo er entsteht.")
+![Sechs Schritte zum Platzieren in ihrer Reihenfolge: ausrichten, Ursprung setzen, nach dem Datenblatt skalieren, im Raum platzieren, Licht angleichen, aus den Kameras prüfen, jeweils mit der Prüfung, die den Schritt abschließt](diagram:staging-placement-flow "Diagramm: die Reihenfolge, in der wir ein Möbelmodell in eine Raumszene setzen. Jeder Schritt endet mit einer Prüfung, damit ein Fehler dort auffällt, wo er entsteht.")
 
 1. **Auf die Bodenebene setzen.** Mit dem Ursprung am Boden setzt du den Z-Wert der Position auf die Höhe des Bodens. Prüf in der Seitenansicht, dass kein Bein im Boden versinkt.
 2. **Abstand zu Wänden und anderen Stücken halten.** Wechsel in die Draufsicht und prüf den Abstand zur Fußleiste, zum Heizkörper und zum nächsten Stück. Echte Möbel stehen selten bündig an der Wand.
@@ -91,9 +91,9 @@ Auf der geschäftlichen Seite zählst du die Korrekturschleifen pro Raum und die
 
 Stager haben oft nur ein Foto: den eigenen Sessel des Kunden, ein Vintage-Sideboard, eine Lampe aus dem Katalog eines Lieferanten. Easy Render macht aus einem Produktfoto eine GLB- und eine USDZ-Datei, die dann dieselben Vorbereitungsschritte durchlaufen wie jedes Bibliotheksmodell.
 
-Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust; Tarife und Pakete stehen in den [Easy-Render-Preisen](/de/preise). Wie das Foto aussehen sollte, steht in [3D-Möbelmodell aus einem Foto](/de/ratgeber/3d-mobelmodell-aus-foto). Die anderen Wege, von Photogrammetrie bis zum 3D-Artist, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
+Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust; Tarife und Pakete stehen in den [Easy-Render-Preisen](/de/preise). Wie das Foto aussehen sollte, steht in [3D-Möbelmodell aus einem Foto](/de/ratgeber/3d-moebelmodell-aus-foto). Die anderen Wege, von Photogrammetrie bis zum 3D-Artist, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
-Bearbeitest du das Stück in Blender und musst es als GLB weitergeben, findest du die Exporteinstellungen in [GLB aus Blender exportieren](/de/ratgeber/blender-glb-exportieren).
+Bearbeitest du das Stück in Blender und musst es als GLB weitergeben, findest du die Exporteinstellungen in [GLB aus Blender exportieren](/de/ratgeber/blender-glb-exportieren). Boden, Licht und Kamera in Blender kann auch Claude setzen, wie [Blender MCP mit Claude](/de/ratgeber/blender-mcp-claude) zeigt.
 
 ## FAQ
 

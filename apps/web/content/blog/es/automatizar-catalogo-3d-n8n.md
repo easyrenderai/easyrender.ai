@@ -74,7 +74,7 @@ Si la llamada de creación se queda sin respuesta, repítela con la misma clave 
 
 Quien revisa aprueba una versión de la foto, no el SKU para siempre. Compara la foto original con la previsualización (la hoja de ángulos con las vistas predichas) y comprueba forma, proporciones y caras ocultas antes de gastar un solo crédito.
 
-![Hoja de ángulos de una mesa de comedor rectangular de roble: ocho vistas predichas alrededor y un detalle de la veta de la madera](/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp "Hoja de ángulos real de Easy Render, reducida, generada a partir de la única foto frontal que la fila envió a la API: lo que se aprueba antes de generar el modelo de pago.")
+Una hoja de ángulos real, y lo que hay que contar en cada casilla, está en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
 
 Guarda la decisión junto a la `source_version` a la que se refiere. Si la foto cambia después de aprobarla, la aprobación deja de valer y la fila vuelve a `nueva`. Esa regla evita la mayoría de modelos generados por error en un catálogo.
 

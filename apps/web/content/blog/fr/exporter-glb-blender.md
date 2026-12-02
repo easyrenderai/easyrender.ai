@@ -110,6 +110,8 @@ Exporte d’abord sans compression et vérifie que le résultat est juste, puis 
 
 Pour savoir ce que contient le fichier, lis [fichier GLB : l’ouvrir, le vérifier, l’alléger](/fr/guides/fichier-glb), et [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d) si tu n’as pas encore construit le modèle.
 
+Pour mettre en scène le GLB exporté sans régler chaque lumière à la main, [Blender MCP avec Claude](/fr/guides/blender-mcp-claude) montre comment cadrer, éclairer et rendre une copie de scène.
+
 Si tu pars d’une photo produit et non d’une scène Blender, Easy Render livre directement un GLB et un USDZ par modèle terminé. L’aperçu des angles est gratuit, et le prix du modèle figure sur les [tarifs d’Easy Render](/fr/tarifs).
 
 ## FAQ

@@ -2,17 +2,17 @@
 
 group: "import-furniture-models-into-sketchup"
 topic: formats
-title: "Möbel in SketchUp importieren: GLB Schritt für Schritt"
+title: "GLB in SketchUp importieren: Möbel Schritt für Schritt"
 description: "Eine Möbel-GLB in SketchUp bringen: welche Version sie importiert, die Schritte, Prüfungen für Größe und Material und der Weg zur Komponente."
 date: 2026-12-15
 updated: 2026-12-15
 author: Jorge Rodríguez
 authorType: person
-keyword: "möbel in sketchup importieren"
+keyword: "glb in sketchup importieren"
 cta: "Du brauchst ein SketchUp-taugliches Modell eines Möbels, von dem du nur ein Foto hast? Lade das Foto hoch und prüf zuerst die kostenlose Vorschau der Blickwinkel."
 ---
 
-Um ein Möbelmodell in SketchUp zu importieren, nimmst du die Desktop-App mit einem Pro- oder Studio-Abo ab Version 2024: Wähl Datei → Importieren, such die GLB aus und lass den Zeichnungsursprung beibehalten. Prüf, ob das Stück aufrecht steht und zum Datenblatt passt, und mach es dann zu einer Komponente mit den Achsen an der Basis.
+Um die GLB eines Möbels in SketchUp zu importieren, nimmst du die Desktop-App mit einem Pro- oder Studio-Abo ab Version 2024: Wähl Datei → Importieren, such die GLB aus und lass den Zeichnungsursprung beibehalten. Prüf, ob das Stück aufrecht steht und zum Datenblatt passt, und mach es dann zu einer Komponente mit den Achsen an der Basis.
 
 ![Illustration einer niedrigen Bank mit Rückenlehne, die linke Hälfte mit salbeigrünem Polster, die rechte in grauem Ton unter einem weißen Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/import-furniture-models-into-sketchup/hero.webp "Illustration, kein Easy-Render-Ergebnis: eine gepolsterte Bank, halb in ihrem Stoff und halb als das Drahtgitter gezeichnet, das SketchUp beim Import bekommt.")
 
@@ -31,7 +31,7 @@ Die [Release Notes zu SketchUp Desktop 2024.0](https://help.sketchup.com/en/rele
 
 Die Spalte für das Web stammt von der [Seite zur Dateiverwaltung von SketchUp for Web](https://help.sketchup.com/en/sketchup-web/file-management), die kein glTF aufführt. Für eine DAE sollst du dort die Texturen in einen Ordner legen, diesen Ordner mit dem Modell zippen und das ZIP importieren.
 
-![Diagramm mit drei SketchUp-Wegen: Desktop Pro oder Studio importiert eine GLB, SketchUp for Web im Abo nimmt eine gezippte COLLADA-Datei mit Texturen, SketchUp Free nimmt nur eine .skp; alle drei enden mit Komponente erstellen](diagram:sketchup-import-routes "Diagramm: die Datei, die jedes SketchUp für ein Möbelmodell nimmt. Alle drei Wege enden gleich, mit dem Modell als Komponente.")
+![Drei SketchUp-Wege: Desktop Pro oder Studio importiert eine GLB, SketchUp for Web im Abo nimmt eine gezippte COLLADA-Datei mit Texturen, SketchUp Free nimmt nur eine .skp; alle drei enden mit Komponente erstellen](diagram:sketchup-import-routes "Diagramm: die Datei, die jedes SketchUp für ein Möbelmodell nimmt. Alle drei Wege enden gleich, mit dem Modell als Komponente.")
 
 ## Was solltest du in der GLB vor dem Import prüfen?
 
@@ -67,7 +67,7 @@ Erst eine Komponente macht ein Möbelmodell in SketchUp nützlich: zehnmal platz
 4. **Kleben an: Horizontal einstellen.** Das Stück haftet dann beim Verschieben an Böden und anderen horizontalen Flächen.
 5. **Auswahl durch Komponente ersetzen aktiviert lassen** und auf Erstellen klicken.
 
-![Diagramm eines Sideboards als Quader mit den Komponentenachsen an seiner hinteren unteren Ecke: rote Achse entlang der Breite, grüne entlang der Tiefe, blaue nach oben](diagram:component-insertion-point "Diagramm: wo die Komponentenachsen eines Möbels hingehören. Mit dem Ursprung an der hinteren Ecke am Boden rastet jede Kopie mit einer Bewegung an Wand und Boden ein.")
+![Ein Sideboard als Quader mit den Komponentenachsen an seiner hinteren unteren Ecke: eine Achse entlang der Breite, eine entlang der Tiefe, eine nach oben für die Höhe](diagram:component-insertion-point "Diagramm: wo die Komponentenachsen eines Möbels hingehören. Mit dem Ursprung an der hinteren Ecke am Boden rastet jede Kopie mit einer Bewegung an Wand und Boden ein.")
 
 ## Was passiert beim Import mit den Materialien?
 
@@ -95,7 +95,9 @@ Der glTF-Import von SketchUp übersetzt das PBR-Material in SketchUps eigenes. L
 
 Brauchst du COLLADA, exportier es aus einem Programm, das das Format noch schreibt. Blender 5.2, mit dem wir die Prüfung oben gemacht haben, führt COLLADA in den [Import- und Exportformaten seines Handbuchs](https://docs.blender.org/manual/en/5.2/files/import_export.html) nicht mehr auf.
 
-Um eine dichte Datei vor dem Import zu verschlanken, vergleicht [GLB komprimieren](/de/ratgeber/glb-komprimieren) die Reduktion von Geometrie und Texturen mit gemessenen Ergebnissen. Wo GLB, USDZ, OBJ und FBX jeweils hinpassen, erklärt [3D-Dateiformate im Überblick](/de/ratgeber/3d-dateiformate).
+Um eine dichte Datei vor dem Import zu verschlanken, vergleicht [GLB komprimieren](/de/ratgeber/glb-komprimieren) die Reduktion von Geometrie und Texturen mit gemessenen Ergebnissen. Wo du Dreiecke sparen kannst, ohne den Umriss zu verlieren, zeigt [Low Poly vs High Poly](/de/ratgeber/low-poly-vs-high-poly).
+
+Wo GLB, USDZ, OBJ und FBX jeweils hinpassen, erklärt [3D-Dateiformate im Überblick](/de/ratgeber/3d-dateiformate). Verlangt jemand statt der GLB eine OBJ oder FBX, hilft [OBJ oder FBX](/de/ratgeber/obj-vs-fbx) bei der Wahl.
 
 ## Woran erkennst du, dass der Import geklappt hat?
 
@@ -105,7 +107,7 @@ Mach in SketchUp drei Prüfungen, bevor das Stück in ein Projekt geht:
 2. **Kontakt.** Das Stück steht auf der Grundebene, die Füße berühren sie.
 3. **Einfügen.** Eine neue Kopie, aus dem Fenster Komponenten gezogen, rastet mit ihrer hinteren Ecke an Boden und Wand ein.
 
-Bestehen alle drei, ist das Stück bereit für einen Grundriss, eine Kundenpräsentation oder einen gestagten Raum. Wie du es glaubwürdig in einen gerenderten Raum setzt, beschreibt [3D-Möbel fürs Home Staging](/de/ratgeber/3d-mobel-home-staging).
+Bestehen alle drei, ist das Stück bereit für einen Grundriss, eine Kundenpräsentation oder einen gestagten Raum. Wie du es glaubwürdig in einen gerenderten Raum setzt, beschreibt [3D-Möbel fürs Home Staging](/de/ratgeber/3d-moebel-home-staging).
 
 ## Woher bekommst du eine GLB eines Möbels, von dem du nur ein Foto hast?
 

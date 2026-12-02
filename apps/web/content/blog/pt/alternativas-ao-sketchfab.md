@@ -112,6 +112,8 @@ Um modelo terminado também pode ter a sua própria página pública com um visu
 
 Numa loja Shopify, o caminho da multimédia de produto em [como adicionar modelos 3D à Shopify](/pt/guias/modelos-3d-shopify) mantém o modelo na própria página de produto. Se ainda estás a escolher como criar o modelo, começa por [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 
+Numa loja WooCommerce, [como adicionar um visualizador 3D ao WooCommerce](/pt/guias/visualizador-3d-woocommerce) faz o mesmo com uma extensão ou com o conector do Easy Render.
+
 ## Perguntas frequentes
 
 ### O Sketchfab continua a ser gratuito?

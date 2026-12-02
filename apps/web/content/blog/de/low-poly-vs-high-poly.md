@@ -107,6 +107,8 @@ Leg die Ziele fest, bevor du vergleichst, und miss jedes für beide Dateien glei
 
 Öffne beide Dateien in einem 3D-Viewer, der Dreiecke, Materialien, Texturen und Dateigröße anzeigt, wie dem Viewer von Easy Render, damit du Zahlen und Aussehen an einer Stelle festhältst. Wiederhol den Umrisstest danach im Viewer, den dein Shop wirklich nutzt, unter seiner eigenen Beleuchtung.
 
+Liegt das Modell auf einer gehosteten Seite statt in deinem Shop, gelten deren Upload-Grenzen; [Sketchfab-Alternativen](/de/ratgeber/sketchfab-alternativen) stellt sie nebeneinander.
+
 Gewinnt keine Datei klar, behalt die höhere und reduzier nur die verdeckten Teile. Etwas mehr Geometrie kostet auf einem aktuellen Handy wenig; ein sichtbar facettierter Rand kostet bei jedem Besuch Vertrauen.
 
 ## Was geht beim Reduzieren eines Netzes schief, und wie behebst du es?
@@ -130,7 +132,7 @@ Hast du noch kein Modell, ist die Quelle vielleicht ein Produktfoto statt einer 
 
 Die Vorschau braucht ein kostenloses Konto, keine Kreditkarte. Ist die GLB gebaut, gelten dieselben Prüfungen: im Viewer öffnen, den Umriss aus den Blickwinkeln der Käufer ansehen und auf einem Handy testen, auch in AR, das inklusive ist.
 
-[3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht alle Wege, und die [Easy-Render-Preise](/de/preise) zeigen die Credit-Pakete.
+[3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht alle Wege, und die [Easy-Render-Preise](/de/preise) zeigen die Credit-Pakete. Soll das reduzierte Modell in eine Planung, führt [GLB in SketchUp importieren](/de/ratgeber/moebel-in-sketchup-importieren) durch den Import.
 
 ## FAQ
 

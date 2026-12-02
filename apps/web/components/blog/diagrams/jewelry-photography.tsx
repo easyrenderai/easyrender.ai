@@ -58,7 +58,7 @@ export const jewelryLightSetup = defineDiagram(
     // Ring centred at (280, 210). The light sits far left, the diffusion panel between it and the
     // ring, the white card on the right, and two black strips close to the metal.
     return (
-      <Drawing viewBox="0 0 560 470">
+      <Drawing viewBox="0 0 560 530">
         <defs>
           <marker
             id="jls-arrow"
@@ -194,10 +194,11 @@ export const jewelryLightSetup = defineDiagram(
           strokeWidth={2}
           strokeDasharray="2 6"
         />
-        <Label x={318} y={410}>
+        {/* Centred under the tripod: the side of it is too narrow for "Fotocamera su treppiede". */}
+        <Label x={280} y={490} textAnchor="middle">
           {t.camera[0]}
         </Label>
-        <Label x={318} y={436} isMuted fontSize={22}>
+        <Label x={280} y={516} textAnchor="middle" isMuted fontSize={22}>
           {t.camera[1]}
         </Label>
       </Drawing>

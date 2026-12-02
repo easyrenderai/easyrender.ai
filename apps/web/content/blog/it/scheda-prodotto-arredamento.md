@@ -30,7 +30,7 @@ Il [sondaggio 2026 di Baymard su 1.598 acquirenti online statunitensi](https://b
 
 Se vendi nell’Unione europea, parte di questa lista è un obbligo di legge. La [direttiva sui diritti dei consumatori](https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32011L0083) chiede, prima dell’ordine, le caratteristiche principali, il prezzo totale con le imposte più le spese di consegna e la data entro cui consegni. In Italia la recepisce il Codice del consumo.
 
-![Schema della scheda prodotto di un mobile: la galleria con cinque tipi di immagine, il blocco accanto al pulsante del carrello con quattro informazioni e tre sezioni più in basso](diagram:furniture-page-layout "Schema: dove va ogni informazione nella scheda prodotto di un mobile. Il blocco accanto al pulsante del carrello porta ciò che decide l’acquisto; la scheda tecnica sotto porta i dettagli.")
+![La scheda prodotto di un mobile: la galleria con cinque tipi di immagine, il blocco accanto al pulsante del carrello con quattro informazioni e tre sezioni più in basso](diagram:furniture-page-layout "Schema: dove va ogni informazione nella scheda prodotto di un mobile. Il blocco accanto al pulsante del carrello porta ciò che decide l’acquisto; la scheda tecnica sotto porta i dettagli.")
 
 ## Come mostri misure che chi compra riesce a usare?
 
@@ -59,7 +59,7 @@ Un errore frequente nelle schede di mobili è un selettore della finitura che ca
 
 Shopify permette di [assegnare un’immagine a ogni variante](https://help.shopify.com/it/manual/products/product-media/add-images-variants), che appare come anteprima quando la variante è selezionata; le varianti non hanno un video o un modello 3D propri. Quindi la foto principale di ogni finitura deve essere proprio quella finitura, e un modello 3D diverso per ogni finitura richiede lavoro sul tema.
 
-![Schema: chi compra sceglie una finitura e cinque elementi cambiano insieme: foto principale, prezzo, disponibilità, tempi di consegna e modello 3D](diagram:finish-variant-sync "Schema: i cinque dettagli che devono seguire il selettore della finitura. Se uno resta sulla finitura precedente, la pagina vende un mobile che chi compra non ha scelto.")
+![Chi compra sceglie una finitura e cinque elementi cambiano insieme: foto principale, prezzo, disponibilità, tempi di consegna e modello 3D](diagram:finish-variant-sync "Schema: i cinque dettagli che devono seguire il selettore della finitura. Se uno resta sulla finitura precedente, la pagina vende un mobile che chi compra non ha scelto.")
 
 Dai anche a ogni finitura il suo indirizzo. Le [linee guida di Google sulle varianti di prodotto](https://developers.google.com/search/docs/appearance/structured-data/product-variants?hl=it) chiedono che ogni variante si possa preselezionare con un URL distinto, anche con parametri di query, ed elencano colore, taglia, materiale e motivo tra gli attributi per cui un gruppo di varianti può cambiare.
 
@@ -76,13 +76,11 @@ Ogni immagine della galleria deve avere un compito. Una galleria di mobili che r
 5. **Il mobile in un ambiente.** Contesto per lo stile e le proporzioni, con il mobile sempre al centro.
 6. **Dettagli costruttivi.** Giunzioni, guide dei cassetti, il sotto di una seduta. È ciò che giustifica un prezzo.
 
-Per i file, Shopify consiglia [2048 × 2048 pixel per le immagini quadrate dei prodotti](https://help.shopify.com/it/manual/products/product-media/product-media-types) e accetta fino a 5000 × 5000. Google Merchant Center chiede [almeno 500 × 500 pixel e fino a 10 immagini aggiuntive](https://support.google.com/merchants/answer/7052112?hl=it) per prodotto, un tetto utile per la galleria che invii agli annunci Shopping.
+Per i file, Shopify consiglia [2048 × 2048 pixel per le immagini quadrate dei prodotti](https://help.shopify.com/it/manual/products/product-media/product-media-types) e accetta fino a 5000 × 5000. Dal 31 gennaio 2027, Google Merchant Center chiede [almeno 500 × 500 pixel e fino a 10 immagini aggiuntive](https://support.google.com/merchants/answer/7052112?hl=it) per prodotto, un tetto utile per la galleria che invii agli annunci Shopping.
 
 ![Quattro viste della stessa poltroncina girevole imbottita grigia su un pavimento grigio: fronte, tre quarti, lato e retro](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "Il modello Easy Render della poltroncina girevole renderizzato in Blender 5.2.3 di fronte, di tre quarti, di lato e da dietro, con una luce e un’altezza di camera: la sequenza con cui si apre una galleria.")
 
 Abbiamo renderizzato queste quattro viste dal modello della poltroncina girevole della nostra vetrina come uno studio fotografa una galleria: una luce, un’altezza di camera, la poltroncina ruotata tra uno scatto e l’altro. Qui il retro si guadagna il suo posto, perché una poltroncina girevole in soggiorno si vede da ogni lato.
-
-![Dettaglio del bordo anteriore della poltroncina: l’imbottitura grigia testurizzata e la base girevole scura sotto](/blog/figures/furniture-product-page-best-practices/swivel-chair-detail.webp "Un render ravvicinato dello stesso modello: l’imbottitura e la base girevole su cui ruota. In una scheda vera questo posto spetta a una foto del tessuto reale, perché un render mostra solo ciò che porta la texture del modello.")
 
 Come scattare ognuna di queste foto, con luci e impostazioni della fotocamera, è spiegato in [come fotografare i mobili per l’e-commerce](/it/guide/fotografare-mobili-per-ecommerce), e l’ordine delle viste in [quali angolazioni mostrare nelle foto prodotto](/it/guide/angolazioni-fotografia-prodotto).
 
@@ -92,7 +90,7 @@ Una vista 3D si guadagna il posto quando chi compra deve vedere un lato che le f
 
 Shopify accetta file GLB e USDZ come contenuti multimediali del prodotto, quindi un modello appare nella galleria e si apre in realtà aumentata sul telefono. Prima di pubblicarlo, apri il GLB in un visualizzatore nel browser per controllarlo; il caricamento è spiegato in [come aggiungere modelli 3D su Shopify](/it/guide/modelli-3d-shopify).
 
-Lascia al blocco delle misure il compito di dire le dimensioni. La vista 3D mostra forma, materiale e costruzione da ogni lato; le misure scritte e l’immagine delle misure sono ciò che chi compra riporta sulla pianta di casa. La guida sulla [realtà aumentata per i mobili](/it/guide/realta-aumentata-mobili) spiega come chi compra apre un modello nella propria stanza.
+Lascia al blocco delle misure il compito di dire le dimensioni. La guida sulla [realtà aumentata per i mobili](/it/guide/realta-aumentata-mobili) spiega come chi compra apre un modello nella propria stanza.
 
 Se non hai ancora un modello, Easy Render crea un GLB e un USDZ da una sola foto del prodotto. Controlli gratis la tavola delle angolazioni con un account gratuito, senza carta, e spendi {{renderCredits}} crediti solo quando crei il modello; i piani sono nei [prezzi di Easy Render](/it/prezzi). Per le altre strade, leggi [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 

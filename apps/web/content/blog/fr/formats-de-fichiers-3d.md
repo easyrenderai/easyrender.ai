@@ -117,6 +117,8 @@ Si tu pars d’une photo produit, [comment faire un modèle 3D](/fr/guides/comme
 
 Pour le détail des deux formats du web, lis [ce qu’est un fichier GLB](/fr/guides/fichier-glb) et [ce qu’est un fichier USDZ](/fr/guides/fichier-usdz), puis [GLB ou glTF](/fr/guides/glb-vs-gltf) pour savoir quand garder les fichiers séparés.
 
+Pour les formats d’échange, [OBJ ou FBX](/fr/guides/obj-vs-fbx) dit lequel envoyer selon le destinataire, et [importer un meuble 3D en GLB dans SketchUp](/fr/guides/importer-des-meubles-3d-sketchup) suit un fichier jusque dans un plan.
+
 ## FAQ
 
 ### Quel format de fichier 3D choisir pour une fiche produit ?

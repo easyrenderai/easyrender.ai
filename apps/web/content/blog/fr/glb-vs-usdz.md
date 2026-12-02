@@ -2,17 +2,17 @@
 
 group: "glb-vs-usdz"
 topic: formats
-title: "GLB ou USDZ : quel fichier pour quel appareil ?"
-description: "Le GLB fait tourner la visionneuse web et la réalité augmentée Android, l’USDZ ouvre AR Quick Look sur iPhone. Comment garder les deux fichiers d’accord."
+title: "GLB ou USDZ : lequel choisir et comment convertir le GLB"
+description: "Le GLB sert la visionneuse web et la réalité augmentée Android, l’USDZ AR Quick Look sur iPhone. Convertir le GLB en USDZ et garder les deux d’accord."
 date: 2026-12-10
 updated: 2026-12-10
 author: Jorge Rodríguez
 authorType: person
-keyword: "glb vs usdz"
+keyword: "glb to usdz"
 cta: "Tu veux le GLB et l’USDZ à partir d’une seule photo produit ? Importe-la et vérifie l’aperçu gratuit des angles avant que rien ne soit construit."
 ---
 
-Le GLB sert à la visionneuse 3D de ta fiche produit et à la réalité augmentée sur Android, l’USDZ à AR Quick Look sur iPhone et iPad. Pour la réalité augmentée sur les deux téléphones, il te faut les deux. Tire l’USDZ du même GLB maître, nomme-les avec le SKU et la révision, et vérifie chacun sur son appareil.
+Le GLB sert à la visionneuse 3D de ta fiche produit et à la réalité augmentée sur Android, l’USDZ à AR Quick Look sur iPhone et iPad. Pour la réalité augmentée sur les deux téléphones, il te faut les deux. Convertis en USDZ le même GLB maître, nomme-les avec le SKU et la révision, et vérifie chacun sur son appareil.
 
 ![Illustration d’un cache-pot octogonal à facettes surmonté d’un dôme, la moitié gauche en terre cuite chaude et la moitié droite en argile grise sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/glb-vs-usdz/hero.webp "Illustration, pas un résultat Easy Render : un cache-pot dessiné moitié avec sa finition, moitié avec le maillage que portent les deux fichiers.")
 
@@ -110,6 +110,8 @@ Pour le fichier trop lourd, notre guide pour [compresser un GLB](/fr/guides/comp
 Si tu n’as pas encore de modèle, commence par [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d), qui compare le scan, la modélisation et la création à partir d’une photo.
 
 Easy Render prend la voie de la photo : tu vérifies l’aperçu gratuit des angles avec un compte gratuit, sans carte bancaire, et le modèle terminé arrive en GLB et en USDZ, réalité augmentée comprise. Son prix figure sur les [tarifs d’Easy Render](/fr/tarifs). Pour l’import dans Shopify, [ajouter des modèles 3D à Shopify](/fr/guides/modeles-3d-shopify) passe en revue l’écran des médias produit.
+
+Sur WooCommerce, [le visualiseur 3D pour WooCommerce](/fr/guides/visualiseur-3d-woocommerce) montre comment afficher le GLB sur la fiche produit. Pour publier le modèle sur une page hébergée, hors de ta boutique, [les alternatives à Sketchfab](/fr/guides/alternatives-a-sketchfab) comparent les options avec le même fichier.
 
 ## FAQ
 

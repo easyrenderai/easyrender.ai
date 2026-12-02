@@ -2,17 +2,17 @@
 
 group: "import-furniture-models-into-sketchup"
 topic: formats
-title: "Importer des meubles 3D dans SketchUp"
+title: "Importer un meuble 3D en GLB dans SketchUp"
 description: "Importe un meuble en GLB dans SketchUp : quelle édition le lit, les étapes d’import, les contrôles de taille et de matériaux, et un composant réutilisable."
 date: 2026-12-15
 updated: 2026-12-15
 author: Jorge Rodríguez
 authorType: person
-keyword: "importer meuble 3D SketchUp"
+keyword: "importer glb dans sketchup"
 cta: "Il te faut pour SketchUp le modèle d’un meuble dont tu n’as qu’une photo ? Importe la photo et vérifie d’abord l’aperçu gratuit des angles."
 ---
 
-Pour importer un meuble 3D dans SketchUp, utilise SketchUp pour ordinateur, Pro ou Studio, version 2024 ou plus : choisis Fichier → Importer, sélectionne le GLB et laisse activée l’option Conserver l’origine du dessin. Vérifie qu’il est debout et conforme à sa fiche, puis fais-en un composant avec ses axes à la base.
+Pour importer un meuble 3D en GLB dans SketchUp, utilise SketchUp pour ordinateur, Pro ou Studio, version 2024 ou plus : choisis Fichier → Importer, sélectionne le GLB et laisse activée l’option Conserver l’origine du dessin. Vérifie qu’il est debout et conforme à sa fiche, puis fais-en un composant avec ses axes à la base.
 
 ![Illustration d’un banc bas à dossier, la moitié gauche tapissée de vert sauge et la moitié droite en argile grise sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/import-furniture-models-into-sketchup/hero.webp "Illustration, pas un résultat Easy Render : un banc tapissé dessiné moitié dans son tissu, moitié sous la forme du maillage que SketchUp reçoit à l’import.")
 
@@ -31,7 +31,7 @@ Les [notes de version de SketchUp Desktop 2024.0](https://help.sketchup.com/fr/r
 
 La colonne web vient de la [page de gestion des fichiers de SketchUp pour le Web](https://help.sketchup.com/fr/sketchup-web/file-management), qui ne cite pas le glTF. Pour un DAE, elle demande de placer les textures dans un dossier, de zipper ce dossier avec le modèle et d’importer le zip.
 
-![Schéma de trois voies SketchUp : la version bureau Pro ou Studio importe un GLB, SketchUp pour le Web avec abonnement prend un COLLADA zippé avec ses textures, SketchUp Free ne prend qu’un .skp ; les trois finissent par Créer un composant](diagram:sketchup-import-routes "Schéma : le fichier que prend chaque SketchUp pour un meuble. Les trois voies finissent de la même façon, avec le modèle transformé en composant.")
+![Trois voies SketchUp : la version bureau Pro ou Studio importe un GLB, SketchUp pour le Web avec abonnement prend un COLLADA zippé avec ses textures, SketchUp Free ne prend qu’un .skp ; les trois finissent par Créer un composant](diagram:sketchup-import-routes "Schéma : le fichier que prend chaque SketchUp pour un meuble. Les trois voies finissent de la même façon, avec le modèle transformé en composant.")
 
 ## Que vérifier dans le GLB avant de l’importer ?
 
@@ -67,7 +67,7 @@ C’est le composant qui rend un modèle de meuble utile dans SketchUp : tu le 
 4. **Choisis Horizontal dans Coller sur** (Glue To). Le meuble se colle alors aux sols et aux autres faces horizontales quand tu le déplaces.
 5. **Laisse cochée l’option Remplacer la sélection par un composant** et clique sur Créer.
 
-![Schéma d’un buffet dessiné comme une boîte avec les axes du composant dans son coin arrière bas : axe rouge le long de la largeur, vert le long de la profondeur, bleu vers le haut](diagram:component-insertion-point "Schéma : où placer les axes du composant d’un meuble. Avec l’origine dans le coin arrière au sol, chaque copie s’accroche au mur et au sol en un seul geste.")
+![Un buffet dessiné comme une boîte avec les axes du composant dans son coin arrière bas : un axe le long de la largeur, un le long de la profondeur, un vers le haut pour la hauteur](diagram:component-insertion-point "Schéma : où placer les axes du composant d’un meuble. Avec l’origine dans le coin arrière au sol, chaque copie s’accroche au mur et au sol en un seul geste.")
 
 ## Que deviennent les matériaux à l’import ?
 
@@ -97,6 +97,8 @@ S’il te faut du COLLADA, exporte-le depuis un logiciel qui l’écrit encore. 
 
 Pour alléger un fichier dense avant l’import, [compresser un GLB](/fr/guides/compresser-glb) compare la réduction du maillage et des textures avec des résultats mesurés. [Quel format de fichier 3D choisir](/fr/guides/formats-de-fichiers-3d) explique la place de chacun entre GLB, USDZ, OBJ et FBX.
 
+Si un collègue demande un OBJ ou un FBX plutôt qu’un GLB, [OBJ ou FBX](/fr/guides/obj-vs-fbx) dit lequel envoyer. Pour un meuble trop dense, [low poly ou high poly](/fr/guides/low-poly-vs-high-poly) montre où garder la géométrie.
+
 ## Comment savoir si l’import a réussi ?
 
 Fais trois contrôles dans SketchUp avant que le meuble n’entre dans un projet :
@@ -111,7 +113,7 @@ Quand les trois passent, le meuble est prêt pour un plan, une présentation cli
 
 Les architectes d’intérieur ont souvent le canapé existant d’un client ou la photo d’un fournisseur, et aucun modèle. Easy Render transforme une photo produit en GLB et en USDZ. Tu vérifies la planche de vues gratuite avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’à la construction du modèle, selon les [tarifs d’Easy Render](/fr/tarifs).
 
-Le GLB passe ensuite par les mêmes étapes d’import, de contrôle de taille et de composant que n’importe quel fichier. Les autres façons d’obtenir un modèle, de l’artiste 3D à la photogrammétrie, sont comparées dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
+Le GLB passe ensuite par les mêmes étapes d’import, de contrôle de taille et de composant que n’importe quel fichier. Les autres façons d’obtenir un modèle, de l’artiste 3D à la photogrammétrie, sont comparées dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d). L’USDZ sert à montrer le meuble au client sur iPhone, comme l’explique [GLB ou USDZ](/fr/guides/glb-vs-usdz).
 
 ## FAQ
 

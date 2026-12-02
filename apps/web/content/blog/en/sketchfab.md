@@ -38,7 +38,7 @@ Start from the job, not the brand. A hosted page is quick to share in an email o
 | A product page in your own store         | model-viewer and GLB  | No third-party page, AR from the same file           | Hosting, poster image and who maintains it   |
 | A Shopify product page                   | Shopify product media | GLB and USDZ upload straight into the product        | File size, and the converted twin on iPhone  |
 
-Our verdict per case: for a portfolio, Sketchfab is hard to beat. For a store, put the file on your own page or in your platform's product media, because the viewer then sits next to the price and the add-to-cart button.
+Our verdict per case: for a portfolio, Sketchfab is hard to beat. For a store, put the file on your own page or in your platform's product media, because the viewer then sits next to the price and the add-to-cart button. What else that page needs is in [furniture product page best practices](/learn/furniture-product-page-best-practices).
 
 ## What do the hosted options include?
 
@@ -108,7 +108,7 @@ Easy Render makes the model you are about to publish, from one product photo. Yo
 
 A finished model can also have its own public page with a 3D viewer and a View in your room button, the flow described in our guide to [augmented reality for furniture](/learn/augmented-reality-furniture).
 
-For a Shopify store, the product media route in [how to add 3D models to Shopify](/learn/shopify-3d-models) keeps the model on the product page itself. If you are still choosing how to build the model, start with [how to make a 3D model](/learn/how-to-make-a-3d-model).
+For a Shopify store, the product media route in [how to add 3D models to Shopify](/learn/shopify-3d-models) keeps the model on the product page itself, and [the WooCommerce 3D product viewer guide](/learn/woocommerce-3d-models) does the same for WordPress. If you are still choosing how to build the model, start with [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
 ## FAQ
 

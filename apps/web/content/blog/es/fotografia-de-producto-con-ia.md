@@ -50,7 +50,7 @@ La referencia es la vara con la que mides cada imagen de IA, así que hazla ante
 3. **Apunta los datos.** SKU, nombre del color, material y acabado, y todo lo que no se ve de frente, como una cremallera en la espalda.
 4. **Guarda la referencia con los resultados.** Déjala junto a las imágenes de IA con el mismo SKU, para que quien revise la galería más adelante pueda compararlas.
 
-Si quieres que la referencia sirva también como foto principal, [fotografía de producto con fondo blanco](/es/guias/fotografia-producto-fondo-blanco) explica cómo conseguir un blanco puro sin perder los bordes claros.
+Si quieres que la referencia sirva también como foto principal, [fotografía de producto con fondo blanco](/es/guias/fotografia-producto-fondo-blanco) explica cómo conseguir un blanco puro sin perder los bordes claros. En un zapato, esa referencia son las vistas fijas de [fotografía de calzado](/es/guias/fotografia-de-calzado): lateral, tres cuartos, talón, cenital y suela.
 
 ## ¿Cómo revisas una imagen de IA antes de publicarla?
 

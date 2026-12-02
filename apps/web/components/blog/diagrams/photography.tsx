@@ -109,10 +109,11 @@ export const windowLightSetup = defineDiagram(
             markerEnd="url(#wls-arrow)"
           />
         ))}
-        <Label x={20} y={222}>
+        {/* Under the window's lower end, clear of the light rays in every language. */}
+        <Label x={20} y={414}>
           {t.window[0]}
         </Label>
-        <Label x={20} y={250} isMuted fontSize={22}>
+        <Label x={20} y={440} isMuted fontSize={22}>
           {t.window[1]}
         </Label>
         {/* Camera axis and the angle between it and the window. */}
@@ -151,10 +152,11 @@ export const windowLightSetup = defineDiagram(
         <Label x={408} y={180} textAnchor="middle" isMuted fontSize={22}>
           {t.bounce}
         </Label>
-        <Label x={479} y={300} textAnchor="middle">
+        {/* Right-aligned to the margin, so "Schaumstoffplatte" stays inside the drawing. */}
+        <Label x={548} y={300} textAnchor="end">
           {t.board[0]}
         </Label>
-        <Label x={479} y={328} textAnchor="middle">
+        <Label x={548} y={328} textAnchor="end">
           {t.board[1]}
         </Label>
         {/* Phone on its tripod, from above. */}
@@ -174,10 +176,11 @@ export const windowLightSetup = defineDiagram(
             strokeWidth={2}
           />
         ))}
-        <Label x={340} y={400}>
+        {/* 22 units from x 336 leaves room for "Telefono su treppiede" before the edge. */}
+        <Label x={336} y={400} fontSize={22}>
           {t.camera[0]}
         </Label>
-        <Label x={340} y={428} isMuted fontSize={22}>
+        <Label x={336} y={428} isMuted fontSize={22}>
           {t.camera[1]}
         </Label>
       </Drawing>

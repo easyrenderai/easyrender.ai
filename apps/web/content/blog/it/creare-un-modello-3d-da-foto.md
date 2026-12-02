@@ -3,9 +3,9 @@
 group: how-to-make-a-3d-model-from-photos
 topic: making
 title: Come creare un modello 3D da una foto
-description: "Come creare un modello 3D da una foto: quale scatto usare, come controllare i lati che la fotocamera non ha visto, quali file ottieni e i limiti."
+description: "Come creare un modello 3D da una foto: quale scatto usare, come controllare i lati che la fotocamera non ha visto e quali file GLB e USDZ ottieni."
 date: 2026-11-15
-updated: 2026-11-30
+updated: 2026-12-02
 keyword: modello 3d da foto
 author: Jorge Rodríguez
 authorType: person
@@ -33,7 +33,7 @@ Ecco come sceglieremmo noi, caso per caso:
 - Un pezzo grande e semplice, come un divano a tre posti, e un iPhone Pro a portata di mano: LiDAR. È veloce, e qui conta più la forma della trama del tessuto.
 - Vetro, specchio o cromo lucido: nessuno dei tre funziona bene, perché ognuno legge i riflessi come se fossero superficie.
 
-I pro e i contro di molte foto rispetto a una sola sono in [software di fotogrammetria o IA da una foto](/it/confronti/software-di-fotogrammetria).
+I pro e i contro di molte foto rispetto a una sola sono in [software di fotogrammetria o IA da una foto](/it/confronti/software-di-fotogrammetria). Per scegliere lo strumento di IA, [modellazione 3D con IA: i generatori da provare](/it/guide/migliori-generatori-3d-ia) propone una prova equa sulle stesse due foto.
 
 ## Come funziona il passaggio da immagine a 3D?
 
@@ -47,7 +47,7 @@ Otto riquadri mostrano l'oggetto da angolazioni distanziate di 45 gradi, partend
 
 ![Cinque passi da immagine a 3D in due fasi: una foto, una tavola delle angolazioni, il tuo controllo di retro e lati, poi la costruzione del modello e i file GLB e USDZ. Un’anteprima sbagliata ti riporta a una foto nuova](diagram:image-to-3d-pipeline "Il percorso in due fasi che seguono i passi sotto. Su Easy Render la tavola delle angolazioni è un’anteprima gratuita, e i crediti si spendono solo al passo 4, se decidi di costruire il modello.")
 
-La stima riproduce meglio la forma generale e il colore, ma fatica con ciò che una sola foto non può mostrare, come le parti dietro un intreccio aperto. Si appoggia anche alla simmetria. Le nostre istruzioni di base chiedono di dedurre un lato nascosto con prudenza, partendo dalla costruzione visibile, e di non inventare mai loghi, scritte o decorazioni.
+Le viste dei lati nascosti partono da ciò che mostra la foto: forma, colore e costruzione. Le nostre istruzioni di base chiedono di dedurre un lato nascosto con prudenza, partendo dalla costruzione visibile, e di non inventare mai loghi, scritte o decorazioni.
 
 Per i mobili aggiungiamo regole nostre, scritte dopo i test: tenere esatto il numero di gambe, braccioli, cuscini e cassetti, e rispettare la direzione della venatura e delle cuciture. Le altre strade per arrivare a un modello sono a confronto in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
@@ -55,15 +55,15 @@ Per i mobili aggiungiamo regole nostre, scritte dopo i test: tenere esatto il nu
 
 La foto migliore mostra l'oggetto intero, nitido, con luce morbida e uniforme, su uno sfondo semplice. Niente deve coprirlo: nessun cuscino sul bracciolo, nessuna pianta davanti a una gamba.
 
-Per i mobili, un'inquadratura a tre quarti funziona meglio di quella frontale. Di fronte, la foto di una poltrona nasconde la profondità della seduta. A tre quarti si vedono insieme il fronte e un fianco, quindi lo strumento deve stimare meno parti.
+Per i mobili, un'inquadratura a tre quarti funziona meglio di quella frontale. Di fronte, la foto di una sedia nasconde la profondità della seduta, e quella di un tavolo le gambe posteriori. A tre quarti si vedono insieme il fronte e un fianco, quindi lo strumento deve stimare meno parti.
 
-![Una poltrona lounge in bouclé con struttura in tubolare d'acciaio, fotografata a tre quarti su fondo bianco](/showcase/armchair.jpg "Una buona foto di partenza: la poltrona intera, a tre quarti, su sfondo semplice.")
+![Un tavolo da pranzo rettangolare in legno con gambe massicce, fotografato quasi di fronte e un po' dall'alto, su fondo bianco](/showcase/table.jpg "La foto di partenza dell'esempio di questa guida: il tavolo intero, nitido, su sfondo semplice. È scattata quasi di fronte, quindi la profondità del tavolo e le gambe posteriori vengono dalla tavola delle angolazioni, non da questa foto.")
 
 Il file deve essere un JPEG, un PNG o un WebP sotto i 4 MB.
 
 Anche la risoluzione ha una soglia. Il nostro controllo al caricamento rifiuta una foto con il lato corto sotto i 400 pixel e avvisa sotto gli 800. Rifiuta anche una foto con una larghezza superiore a quattro volte l'altezza, e un'immagine dal colore così uniforme da sembrare vuota.
 
-Sopra quella soglia la nitidezza conta più dei pixel, quindi su una copia ridotta di ogni foto facciamo anche un controllo della sfocatura. Puoi fare lo stesso a occhio: ingrandisci al 100% il bordo di una gamba. Se lì non vedi la venatura o la trama, anche il modello faticherà a riprodurla.
+Sopra quella soglia la nitidezza conta più dei pixel, quindi su una copia ridotta di ogni foto facciamo anche un controllo della sfocatura. Puoi fare lo stesso a occhio: ingrandisci al 100% il bordo di una gamba. Se lì non vedi la venatura o la trama, cerca una foto più nitida.
 
 Prima di caricare, controlla la foto con questo elenco:
 
@@ -92,7 +92,7 @@ Esamina la tavola come una serie di scatti affiancati. Conta le gambe, le ante e
 
 Il riquadro dall'alto rivela ciò che gli altri nascondono. Un paralume rotondo che dall'alto diventa ovale, o un piano di tavolo più largo da un lato, si vedono lì per primi.
 
-![Nove viste della stessa poltrona in bouclé, fronte, fianchi, retro e alto, disegnate dalla sola foto qui sopra](/showcase/armchair-angles.jpg "La tavola delle angolazioni gratuita che Easy Render ha disegnato da quella sola foto, senza ritocchi. Il retro e la vista dall'alto sono stime.")
+![Nove riquadri dello stesso tavolo in legno: otto viste tutto intorno e un dettaglio della venatura, disegnati dalla sola foto qui sopra](/showcase/table-angles.png "La tavola delle angolazioni gratuita che Easy Render ha disegnato da quella sola foto, senza ritocchi: otto viste intorno al tavolo e, nell'ultimo riquadro, la venatura del legno da vicino.")
 
 Alcuni errori vengono fermati prima che tu li veda. I nostri controlli scartano una tavola più piccola di 768 pixel, una in cui l'oggetto manca da più di due riquadri e una in cui più di tre delle otto viste intorno all'oggetto sono quasi copie.
 
@@ -112,11 +112,11 @@ Per la generazione richiediamo una texture da 2048 pixel. Il risultato è un'uni
 
 I sei modelli della nostra vetrina vanno dai 14.590 triangoli di un vaso in terracotta ai 69.910 di un comodino con cassetti. Tutti e sei restano sotto i 100.000 triangoli che [Scene Viewer di Google](https://developers.google.com/ar/develop/scene-viewer) raccomanda come massimo.
 
-![La poltrona lounge in bouclé come modello 3D con texture, costruito dalla foto del passo 1 e mostrato in un visualizzatore 3D](/showcase/armchair.glb "Il modello che Easy Render ha costruito da quella foto e dalla sua tavola: tessuto e acciaio ripresi dalla foto originale, texture compresse per questa pagina, 25.879 triangoli, 608 KB. Trascinalo per girarlo e controllare il retro, poi guarda il tessuto in luce neutra prima di pubblicare.")
+![Il tavolo da pranzo in legno come modello 3D con texture, costruito dalla foto del passo 1 e mostrato in un visualizzatore 3D](/blog/models/table.glb "Il modello che Easy Render ha costruito da quella foto e dalla sua tavola, con la texture compressa per questa pagina: 11.890 triangoli, 300 KB. Trascinalo per girarlo e controllare le gambe posteriori, poi guarda il legno in luce neutra prima di pubblicare.")
 
 Un GLB si apre in Blender (File, Importa, glTF 2.0) e in visualizzatori gratuiti nel browser come la [Babylon.js Sandbox](https://sandbox.babylonjs.com/). In Blender, attiva Statistiche nelle sovrapposizioni della vista per leggere il numero di triangoli. Apri il file una volta prima di usarlo su una piattaforma, e giralo piano.
 
-Easy Render ti dà entrambi i file per ogni modello finito. Lo USDZ viene convertito dal GLB nel tuo browser al momento del download, quindi i due derivano dallo stesso modello. La realtà aumentata è inclusa, e i visualizzatori AR mostrano il modello alla dimensione salvata nel file, quindi le misure del prodotto vanno indicate nel testo della scheda.
+Easy Render ti dà entrambi i file per ogni modello finito. Lo USDZ viene convertito dal GLB nel tuo browser al momento del download, quindi i due derivano dallo stesso modello. La realtà aumentata è inclusa.
 
 Cosa c'è dentro ciascun file è spiegato in [GLB o glTF per consegnare un modello 3D](/it/guide/glb-vs-gltf) e [cos'è un file USDZ](/it/guide/file-usdz).
 
@@ -131,7 +131,6 @@ Quasi tutti i modelli venuti male risalgono alla foto. Questo è l'elenco che se
 | Due gambe della sedia diventano una                           | Di fronte, le gambe posteriori si nascondono dietro quelle anteriori                                                                                                          | Usa una foto a tre quarti in cui le quattro gambe sono separate                                       |
 | Quattro ante diventano tre                                    | Fughe poco contrastate tra le ante                                                                                                                                            | Scatta con luce radente sul fronte, o scrivi «quattro ante» nella nota                                |
 | Il retro sembra uguale al fronte                              | La foto mostrava solo il fronte, quindi il retro segue quella vista                                                                                                           | Scrivi «schienale aperto» o «retro liscio» nella nota, o usa una foto che mostri un angolo posteriore |
-| Rattan o paglia di Vienna diventano un motivo stampato        | Una sola foto non mostra le parti dietro l'intreccio                                                                                                                          | Accettalo per un visualizzatore piccolo, o scansiona il pezzo con la fotogrammetria                   |
 | Il tessuto sembra più giallo o più scuro che in foto          | La luce del visualizzatore è diversa da quella della foto, oppure il materiale non imposta Metallic e vale il predefinito glTF, del tutto metallico                           | Controlla in luce neutra e imposta Metallic a 0 in Blender prima di pubblicare                        |
 | Le superfici sembrano a faccette con luce laterale            | Un file senza normali ai vertici, per cui i visualizzatori ne calcolano di piatte, come chiede la [specifica glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | In Blender usa Shade Smooth ed esporta di nuovo                                                       |
 
@@ -147,14 +146,6 @@ Definisci i criteri di qualità prima di valutare il risultato, altrimenti ogni 
 
 Un modello che non passa il controllo 1 o 2 torna al passo 1, con una foto nuova o una nota. Per uno che non passa il controllo 5 basta ridurre il peso, per esempio con texture da 2048 pixel o meno.
 
-## Cosa non può fare un modello da una sola foto
-
-Non permette di ricavare le dimensioni dell'oggetto: riportale nel testo della scheda prodotto.
-
-I dettagli più minuti risultano poco nitidi. Un logo piccolo sullo schienale, maniglie sottili in ottone o un testo stampato su una scatola spesso perdono definizione. Il rattan aperto tende a diventare un motivo stampato su una superficie piena, perché una foto non mostra cosa c'è dietro ogni vuoto.
-
-Vetro, specchi e cromature lucide confondono ogni metodo, fotogrammetria compresa, perché la superficie mostra l'ambiente invece di sé stessa. E questi strumenti modellano un oggetto alla volta, non una stanza arredata.
-
 ## FAQ
 
 ### Quante foto servono per un modello 3D?
@@ -163,7 +154,7 @@ Una, per il metodo da immagine a 3D con l'IA, che stima i lati che non vede. La 
 
 ### Che risoluzione deve avere la foto?
 
-Almeno 800 pixel sul lato corto, e di più se li hai. Easy Render rifiuta le foto sotto i 400 pixel, avvisa sotto gli 800 e controlla la sfocatura di ogni caricamento. Oltre quella soglia conta più la nitidezza: ingrandisci un bordo al 100%, e se lì non si vede la venatura o la trama, il modello non la mostrerà.
+Almeno 800 pixel sul lato corto, e di più se li hai. Easy Render rifiuta le foto sotto i 400 pixel, avvisa sotto gli 800 e controlla la sfocatura di ogni caricamento. Oltre quella soglia conta più la nitidezza: ingrandisci un bordo al 100%, e se lì non si vede la venatura o la trama, usa una foto più nitida.
 
 ### Il metodo da immagine a 3D è la stessa cosa della fotogrammetria?
 
@@ -172,7 +163,3 @@ No. La fotogrammetria ricostruisce l'oggetto da molte foto reali, quindi ogni su
 ### Trasformare una foto in un modello 3D è gratis?
 
 Provare di solito sì, il file finale di solito no. Quasi tutti gli strumenti hanno un piano gratuito o un'anteprima gratis, poi fanno pagare a modello o in abbonamento. Su Easy Render la tavola delle angolazioni è gratis, due al giorno senza crediti, e un modello finito costa {{renderCredits}} crediti, cioè {{renderPrice}} a {{creditPrice}} per credito, come indica la [pagina prezzi di Easy Render](/it/prezzi).
-
-### Quanto sono fedeli i lati non visibili nella foto?
-
-Sono stime ricavate dalla forma e dai materiali visibili. Controlla retro, fianchi e base confrontandoli con il prodotto: conta gambe, ante e maniglie e verifica gli intrecci. Una nota può chiarire ciò che la foto nasconde, ma il modello va comunque controllato prima di usarlo.

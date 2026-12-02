@@ -8,7 +8,7 @@ date: 2026-11-20
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "Shopify 3D Modelle"
+keyword: "shopify 3d"
 cta: "Lade ein Produktfoto hoch, prüf die kostenlose Vorschau der Blickwinkel und leg die GLB danach in einem Shopify-Produktentwurf ab."
 ---
 
@@ -94,7 +94,7 @@ Für einen ganzen Katalog arbeitet die Easy-Render-App für Shopify anders: Sie 
 
 Was 3D auf einer Produktseite bringt und wo Fotos die Arbeit machen, steht im [Ratgeber zu 3D-Modellen für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops).
 
-## Häufige Fragen
+## FAQ
 
 ### Welche 3D-Formate nimmt Shopify an?
 

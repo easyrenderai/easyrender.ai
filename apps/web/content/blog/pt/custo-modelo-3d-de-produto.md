@@ -8,7 +8,7 @@ date: 2026-12-03
 updated: 2026-12-03
 author: Jorge Rodríguez
 authorType: person
-keyword: "custo modelo 3D"
+keyword: "quanto custa um modelo 3d"
 cta: "Começa com a fotografia de um produto e revê a pré-visualização gratuita dos ângulos antes de aprovares uma construção 3D."
 ---
 

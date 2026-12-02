@@ -65,6 +65,8 @@ Ogni destinazione fissa i propri limiti, e sono quei limiti a decidere le impost
 
 La pagina di Shopify su come [assumere un esperto di modellazione 3D](https://help.shopify.com/it/manual/products/product-media/expert-3d-model) riporta i pesi del GLB. I [requisiti di Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) di Google aggiungono che l'intervallo ideale è tra 30.000 e 50.000 triangoli e che viene riprodotta solo la prima animazione del file. La [Quick Look gallery](https://developer.apple.com/quick-look-gallery/) di Apple elenca le versioni di sistema.
 
+Se il modello supera quei triangoli, [low poly o high poly](/it/guide/low-poly-vs-high-poly) spiega quali dettagli tenere nella mesh e quali passare alle texture.
+
 ## Come rendi verificabile una consegna?
 
 Prima di esportare, chiedi quale importatore e quale versione userà chi riceve il file. "Blender 4.5" o "Unity con glTFast" ti dicono molto più di "un programma 3D".
@@ -115,7 +117,7 @@ Per un controllo rapido senza installare nulla, il convertitore 3D online di Eas
 
 Se parti da una foto del prodotto, [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta le strade possibili. Easy Render fornisce un GLB e un USDZ per ogni modello completato, con OBJ, FBX e BLEND come esportazioni aggiuntive; i costi sono sulla [pagina prezzi di Easy Render](/it/prezzi).
 
-Per i dettagli dei due formati web, leggi [cos'è un file GLB](/it/guide/file-glb) e [cos'è un file USDZ](/it/guide/file-usdz), e il confronto [GLB vs glTF](/it/guide/glb-vs-gltf) per capire quando tenere separati i file.
+Per i dettagli dei due formati web, leggi [cos'è un file GLB](/it/guide/file-glb) e [cos'è un file USDZ](/it/guide/file-usdz), e il confronto [GLB vs glTF](/it/guide/glb-vs-gltf) per capire quando tenere separati i file. Tra i due formati di scambio, [OBJ o FBX](/it/guide/obj-vs-fbx) spiega che cosa porta ogni file e quando inviarlo.
 
 ## FAQ
 

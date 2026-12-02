@@ -8,7 +8,7 @@ date: 2026-11-25
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "GLB o glTF"
+keyword: "glb vs gltf"
 cta: "Parti da una foto del prodotto, controlla gratis l'anteprima delle angolazioni e scarica il modello finito in un unico GLB."
 ---
 

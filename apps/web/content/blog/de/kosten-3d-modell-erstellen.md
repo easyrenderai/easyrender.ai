@@ -8,7 +8,7 @@ date: 2026-12-03
 updated: 2026-12-03
 author: Jorge Rodríguez
 authorType: person
-keyword: "3d modell erstellen lassen kosten"
+keyword: "was kostet ein 3d modell"
 cta: "Fang mit einem Produktfoto an und prüf die kostenlose Vorschau der Blickwinkel, bevor du den Bau eines 3D-Modells freigibst."
 ---
 
@@ -65,7 +65,7 @@ Die Rechnung lautet 160 geteilt durch drei. Teilst du durch die vier versuchten 
 
 Bei der Generierung aus einem Foto ist der Preis pro Build fest. Die Variable ist dann, wie viele Builds und wie viel Prüfung jedes Produkt braucht, also prüf, was die Credits in deinem Tarif wirklich abdecken: Texturen, weitere Versuche und Downloads.
 
-Meshy zum Beispiel dokumentiert die [Credit-Kosten pro Aufgabe](https://help.meshy.ai/de/articles/10000507-how-many-credits-does-each-generation-task-cost) getrennt vom [Zugang zu Downloads](https://help.meshy.ai/de/articles/10421033-why-can-t-i-download-my-model). Lies beides, bevor du einen Preis pro Modell vergleichst.
+Meshy zum Beispiel dokumentiert die [Credit-Kosten pro Aufgabe](https://help.meshy.ai/de/articles/10000507-how-many-credits-does-each-generation-task-cost) getrennt vom [Zugang zu Downloads](https://help.meshy.ai/de/articles/10421033-why-can-t-i-download-my-model). Lies beides, bevor du einen Preis pro Modell vergleichst. Welche Generatoren einen Test lohnen und wie du sie fair vergleichst, zeigt [KI-3D-Modell-Generatoren](/de/ratgeber/beste-ki-3d-generatoren).
 
 Bei Easy Render ist die Vorschau der Blickwinkel mit einem Konto gratis, und ein fertiges Modell in Standardqualität kostet {{renderCredits}} Credits, also {{renderPrice}} bei {{creditPrice}} pro Credit. Die [Easy-Render-Preise](/de/preise) zeigen die Tarife und die höheren Qualitätsstufen, prüf also das Angebot für die gewählte Qualität, bevor du einen Build freigibst.
 
@@ -97,7 +97,7 @@ Das Modell ist selten die letzte Zeile der Rechnung. Nach der ersten freigegeben
 
 Probier ein einfaches und ein schwieriges Produkt aus und notier, wohin die Korrekturzeit geht, bevor du auf den ganzen Katalog hochrechnest. Unser [Vergleich 3D-Modellierer oder KI](/de/vergleich/vergleich-3d-modellierer-oder-ki) erklärt, wann sich ein Auftrag lohnt, und [3D-Modelle für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops) zeigt, welcher Weg zu welchem Produkt passt. Um überhaupt einen Weg zu wählen, fang mit [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) an.
 
-## Häufige Fragen
+## FAQ
 
 ### Sollte ich Korrekturrunden einplanen?
 

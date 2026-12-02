@@ -53,6 +53,8 @@ OBJ ist reiner Text mit einfacher Geometrie und Materialunterstützung. Das [Ble
 
 FBX dient vor allem dazu, Figurenanimation zwischen Programmen zu übertragen. Das [Blender-Handbuch zu FBX](https://docs.blender.org/manual/en/4.5/addons/import_export/scene_fbx.html) weist darauf hin, dass sein Materialmodell fest und einfacher ist. Node-basierte Shader werden deshalb beim Import und Export umgewandelt.
 
+Welches der beiden Formate du einem Empfänger schickst und wie die Texturen mitkommen, zeigt [OBJ oder FBX](/de/ratgeber/obj-vs-fbx).
+
 ## Welches Format nimmt welche Plattform an?
 
 Jedes Ziel setzt eigene Grenzen, und diese Grenzen bestimmen die Exporteinstellungen stärker als der Formatname. Das sind die veröffentlichten Werte für drei verbreitete Ziele, Stand 30. November 2026.

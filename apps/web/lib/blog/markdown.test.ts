@@ -69,15 +69,15 @@ describe('the markdown subset the guides are written in', () => {
   });
 
   it('shows a known GLB as a 3D model with its real poster, and an unknown one as text', () => {
-    expect(parseBlocks('![The armchair in 3D](/showcase/armchair.glb)')).toEqual([
+    expect(parseBlocks('![The chair in 3D](/showcase/swivel-chair.glb)')).toEqual([
       {
         kind: 'media',
         items: [
           {
             type: 'model',
-            alt: 'The armchair in 3D',
-            src: '/showcase/armchair.glb',
-            poster: '/blog/models/armchair.webp',
+            alt: 'The chair in 3D',
+            src: '/showcase/swivel-chair.glb',
+            poster: '/blog/models/swivel-chair.webp',
             orbit: '30deg 75deg auto',
             width: 960,
             height: 960,
@@ -91,7 +91,8 @@ describe('the markdown subset the guides are written in', () => {
   });
 
   it('puts image lines with no blank line between them side by side, and splits them otherwise', () => {
-    const pair = '![The photo](/showcase/armchair.jpg)\n![The model](/showcase/armchair.glb)';
+    const pair =
+      '![The photo](/showcase/swivel-chair.jpg)\n![The model](/showcase/swivel-chair.glb)';
     const [together] = parseBlocks(pair);
     expect(together?.kind === 'media' && together.items.map((item) => item.type)).toEqual([
       'image',

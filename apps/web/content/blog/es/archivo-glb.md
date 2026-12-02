@@ -32,7 +32,7 @@ Las cifras del diagrama cuadran al byte, y merece la pena conocer la cuenta. El 
 
 ## ¿Cuánto pesan los GLB reales y en qué se van los bytes?
 
-Leímos así cada modelo de nuestra galería. Los seis son una sola malla con un solo material y una textura de color WebP de 1024 píxeles, empaquetados para la web. El sillón de bouclé, el sillón giratorio, el jarrón de gres y las dos mesas llevan además mapas de rugosidad y de metalicidad de 512 píxeles para describir sus acabados.
+Leímos así cinco modelos de nuestra galería. Cada uno es una sola malla con un solo material y una textura de color WebP de 1024 píxeles, empaquetada para la web. El sillón giratorio, el jarrón de gres y las dos mesas llevan además mapas de rugosidad y de metalicidad de 512 píxeles para describir sus acabados.
 
 | Modelo                 | Peso del archivo (bytes) | Triángulos | Textura (bytes) | % de geometría |
 | ---------------------- | ------------------------ | ---------- | --------------- | -------------- |
@@ -40,7 +40,6 @@ Leímos así cada modelo de nuestra galería. Los seis son una sola malla con un
 | Jarrón de gres         | 400.792                  | 16.708     | 116.214         | 71 %           |
 | Mesa de centro redonda | 326.872                  | 16.228     | 38.038          | 88 %           |
 | Sillón giratorio       | 680.936                  | 24.268     | 218.394         | 68 %           |
-| Sillón de bouclé       | 622.804                  | 25.879     | 142.236         | 77 %           |
 | Mesilla de noche       | 1.302.804                | 69.910     | 55.770          | 96 %           |
 
 Se suele decir que lo que más pesa en un GLB son las texturas. Es verdad en un archivo con PNG de 4096 píxeles. Con una textura WebP de 1024 píxeles, como aquí, la geometría sin comprimir ocupa entre el 68 % y el 96 % de cada archivo, y el número de triángulos decide el peso.
@@ -92,14 +91,14 @@ Para la RA en Android, el archivo tiene que respetar los límites de Scene Viewe
 
 Para ver qué hace cada comando, los probamos con una copia de la mesilla de noche, el modelo con más triángulos de la tabla anterior, con glTF Transform 4.5. El número de triángulos no cambia salvo que simplifiques.
 
-| Versión de la mesilla de noche                                                | Peso (bytes) | Triángulos |
-| ----------------------------------------------------------------------------- | ------------ | ---------- |
-| Tal como se muestra en esta web                                               | 1.287.432    | 69.910     |
-| Geometría comprimida con Meshopt (`gltf-transform meshopt`)                   | 422.480      | 69.910     |
-| Geometría comprimida con Draco (`gltf-transform draco`)                       | 235.776      | 69.910     |
-| Simplificada a la mitad de triángulos (`gltf-transform simplify --ratio 0.5`) | 710.072      | 34.954     |
+| Versión de la mesilla de noche                              | Peso (bytes) | Triángulos |
+| ----------------------------------------------------------- | ------------ | ---------- |
+| Tal como se muestra en esta web                             | 1.302.804    | 69.910     |
+| Geometría comprimida con Meshopt (`gltf-transform meshopt`) | 437.812      | 69.910     |
+| Geometría comprimida con Draco (`gltf-transform draco`)     | 251.108      | 69.910     |
+| Simplificada (`gltf-transform simplify --ratio 0.5`)        | 1.067.956    | 55.600     |
 
-Draco dio el archivo más pequeño, un 82 % más ligero. Meshopt quitó un 67 %, y en el jarrón de barro bajó el archivo de 308.448 a 135.740 bytes. Simplificar por sí solo ahorró menos que cualquiera de los dos, porque los triángulos que quedaban seguían guardados sin comprimir.
+Draco dio el archivo más pequeño, un 81 % más ligero. Meshopt quitó un 66 %, y en el jarrón de barro bajó el archivo de 308.448 a 135.740 bytes. Simplificar por sí solo ahorró menos que cualquiera de los dos: se paró en 55.600 triángulos, lejos de la mitad, porque no deja que la forma cambie más de su margen de error por defecto, y los triángulos que quedaban seguían guardados sin comprimir.
 
 Que pese menos tiene un precio. El visor tiene que admitir la compresión: model-viewer y three.js descodifican las dos, pero la documentación de Scene Viewer no recoge ninguna de las dos extensiones. Revisa el archivo comprimido en todos los visores donde se vaya a abrir antes de subirlo a una página.
 
@@ -119,7 +118,7 @@ Las apps de escaneo y las herramientas de IA suelen ofrecer el GLB como descarga
 
 Las formas de conseguir el modelo, desde modelarlo a mano hasta partir de una sola foto, se comparan en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d). Para el catálogo de una tienda, [modelos 3D para ecommerce](/es/guias/modelos-3d-para-ecommerce) explica qué camino conviene a cada producto.
 
-Easy Render, por ejemplo, genera el modelo a partir de una sola foto y entrega un GLB y un USDZ de cada modelo terminado. Los pasos están en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos). El modelo conserva la forma y los materiales, no las medidas.
+Easy Render, por ejemplo, genera el modelo a partir de una sola foto y entrega un GLB y un USDZ de cada modelo terminado. Los pasos están en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
 
 ## GLB a USDZ: ¿necesitas los dos?
 
@@ -147,7 +146,7 @@ Casi todos los problemas de un GLB vienen de unas pocas causas. Esta es la lista
 
 ## ¿Qué no te dice un archivo GLB?
 
-glTF mide en metros, pero un modelo solo tiene el tamaño correcto si quien lo hizo lo fijó bien. Un modelo generado a partir de una foto no tiene un tamaño medido, así que mantén las medidas en el texto de la ficha.
+glTF mide en metros, pero un modelo solo tiene el tamaño correcto si quien lo hizo lo fijó bien.
 
 Un GLB tampoco dice nada de la calidad del modelo. Un archivo puede pasar el [validador de glTF](https://github.khronos.org/glTF-Validator/) y tener aun así la pata de una silla derretida o una textura borrosa, algo que solo detectas al revisarlo en un visor.
 
@@ -163,11 +162,11 @@ No de forma nativa en AR Quick Look, que usa USDZ. Sí puedes ver un GLB en el n
 
 ### ¿Cómo se convierte un GLB a otro formato?
 
-Ábrelo en Blender, que importa GLB y exporta FBX, OBJ, USD y USDZ, entre otros. Cada conversión puede perder información: OBJ, por ejemplo, no admite materiales de metalicidad y rugosidad, así que un tirador de latón puede verse plano después. Revisa el archivo convertido en un visor antes de usarlo en cualquier sitio donde lo vaya a ver un cliente.
+Ábrelo en Blender, que importa GLB y exporta USD, USDZ, [OBJ o FBX](/es/guias/obj-vs-fbx), entre otros. Cada conversión puede perder información: OBJ, por ejemplo, no admite materiales de metalicidad y rugosidad, así que un tirador de latón puede verse plano después. Revisa el archivo convertido en un visor antes de usarlo en cualquier sitio donde lo vaya a ver un cliente.
 
 ### ¿Por qué mi archivo GLB pesa tanto?
 
-Normalmente por texturas grandes, o por la geometría sin comprimir cuando las texturas ya son pequeñas. En nuestras pruebas, la compresión Draco dejó un modelo de 69.910 triángulos en 235.776 bytes, desde 1.287.432. Baja las texturas a 2048 o 1024 píxeles, comprime la geometría con glTF Transform y comprueba en un visor que las superficies siguen bien.
+Normalmente por texturas grandes, o por la geometría sin comprimir cuando las texturas ya son pequeñas. En nuestras pruebas, la compresión Draco dejó un modelo de 69.910 triángulos en 251.108 bytes, desde 1.302.804. Baja las texturas a 2048 o 1024 píxeles, comprime la geometría con glTF Transform y comprueba en un visor que las superficies siguen bien.
 
 ### ¿Por qué mi GLB se ve gris o sin texturas?
 

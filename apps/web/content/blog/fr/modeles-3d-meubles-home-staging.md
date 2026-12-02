@@ -8,7 +8,7 @@ date: 2026-12-08
 updated: 2026-12-08
 author: Jorge Rodríguez
 authorType: person
-keyword: "modèles 3D meubles home staging"
+keyword: "modèles 3d de meubles pour home staging"
 cta: "Tu mets en scène le canapé d’un client ou la lampe d’un fournisseur ? Importe sa photo et vérifie l’aperçu gratuit des angles avant de construire le modèle."
 ---
 
@@ -37,7 +37,7 @@ Les scènes de home staging se montent souvent dans Blender ou SketchUp. Les meu
 
 L’aide de SketchUp documente l’[import du GLB sur ordinateur](https://help.sketchup.com/fr/sketchup/working-gltf-files) et la [liste des formats importés par SketchUp pour le Web](https://help.sketchup.com/fr/sketchup-web/file-management).
 
-Pour un outil qui ne lit que l’OBJ, le convertisseur 3D d’Easy Render transforme un GLB en OBJ avec son fichier de matériaux et ses textures de couleur, dans le navigateur et sans l’envoyer. Le parcours complet dans SketchUp est décrit dans [importer des meubles 3D dans SketchUp](/fr/guides/importer-des-meubles-3d-sketchup).
+Pour un outil qui ne lit que l’OBJ, le convertisseur 3D d’Easy Render transforme un GLB en OBJ avec son fichier de matériaux et ses textures de couleur, dans le navigateur et sans l’envoyer. Le parcours complet dans SketchUp est décrit dans [importer un meuble 3D en GLB dans SketchUp](/fr/guides/importer-des-meubles-3d-sketchup).
 
 ## Comment préparer un modèle de meuble avant de le placer ?
 
@@ -59,7 +59,7 @@ L’essentiel de ce qui donne à un meuble un air collé se joue là où il touc
 
 Nous avons rendu cette comparaison nous-mêmes : la même table d’appoint Easy Render, une lumière solaire, Cycles à 256 échantillons, une fois surélevée de 6 cm et une fois posée au sol. La différence se voit là où les pieds touchent le sol, et nulle part ailleurs.
 
-![Schéma de six étapes de placement dans l’ordre : orienter, placer l’origine, dimensionner d’après la fiche, placer dans la pièce, accorder la lumière, vérifier depuis les caméras, chacune avec le contrôle qui la clôt](diagram:staging-placement-flow "Schéma : l’ordre dans lequel nous plaçons un modèle de meuble dans une scène. Chaque étape se termine par un contrôle, pour qu’une erreur soit repérée là où elle naît.")
+![Six étapes de placement dans l’ordre : orienter, placer l’origine, dimensionner d’après la fiche, placer dans la pièce, accorder la lumière, vérifier depuis les caméras, chacune avec le contrôle qui la clôt](diagram:staging-placement-flow "Schéma : l’ordre dans lequel nous plaçons un modèle de meuble dans une scène. Chaque étape se termine par un contrôle, pour qu’une erreur soit repérée là où elle naît.")
 
 1. **Pose-la sur le plan du sol.** Avec l’origine au sol, règle le Z de la position sur la hauteur du sol. Vérifie en vue de côté qu’aucun pied ne s’enfonce dans le sol.
 2. **Dégage les murs et les autres meubles.** Passe en vue Top et vérifie l’écart entre la pièce et la plinthe, le radiateur et le meuble voisin. Un vrai meuble est rarement collé au mur.
@@ -93,7 +93,7 @@ Les home stagers n’ont souvent qu’une photo : le fauteuil du client, un buf
 
 Tu vérifies la planche de vues avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’à la construction du modèle (voir les [tarifs d’Easy Render](/fr/tarifs)). La photo à prévoir est décrite dans [créer le modèle 3D d’un meuble depuis une photo](/fr/guides/modele-3d-de-meuble-depuis-une-photo), et les autres voies, de la photogrammétrie à l’artiste 3D, sont comparées dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 
-Si tu retouches la pièce dans Blender et dois la renvoyer en GLB, [exporter un GLB depuis Blender](/fr/guides/exporter-glb-blender) couvre les réglages d’export.
+Si tu retouches la pièce dans Blender et dois la renvoyer en GLB, [exporter un GLB depuis Blender](/fr/guides/exporter-glb-blender) couvre les réglages d’export. Si le même meuble est vendu en ligne, [la fiche produit meuble](/fr/guides/fiche-produit-meuble) liste ce que sa page doit montrer.
 
 ## FAQ
 

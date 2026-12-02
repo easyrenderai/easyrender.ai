@@ -89,7 +89,6 @@ Algunos trabajos necesitan a una persona, porque el modelo se construye con una 
 - Animación. Cajones que se abren, un mecanismo plegable, una vista despiezada para un anuncio.
 - Recursos listos para videojuegos. Modelos con esqueleto, niveles de detalle y la configuración propia de Unity o Unreal.
 - Productos que aún no existen. Un prototipo que quieres enseñar antes de fabricar la primera unidad no tiene foto de la que partir.
-- Productos sin lanzar y bajo acuerdo de confidencialidad. Los modelos de Easy Render aparecen por defecto en la galería pública, así que un contrato con un modelador encaja con un lanzamiento que aún no puedes enseñar.
 - Una sola pieza estrella. Si toda una campaña gira en torno a una silla, pagar por unos materiales ajustados a mano puede compensar.
 
 ## ¿Cuándo conviene la IA a partir de una foto?

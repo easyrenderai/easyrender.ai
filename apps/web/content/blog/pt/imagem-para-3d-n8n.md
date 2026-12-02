@@ -150,6 +150,8 @@ Este guia não dá nenhum tempo de conclusão para uma construção. Define o pr
 
 Para as escolhas de método por trás disto, vê [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d). Passa a lotes só depois de um modelo aceite chegar ao destino previsto; o guia de [fichas de produto com n8n](/pt/guias/fichas-de-produto-com-n8n) mostra o passo seguinte.
 
+Quando o fluxo já funciona com um produto, [automatizar um catálogo 3D no n8n](/pt/guias/automatizar-catalogo-de-produtos-n8n) leva-o a muitos SKU sem duplicados, com retoma de trabalhos e um limite de créditos por lote.
+
 ## Perguntas frequentes
 
 ### Criar um render também inicia o modelo pago?

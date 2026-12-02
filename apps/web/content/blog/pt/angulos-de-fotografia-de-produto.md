@@ -43,6 +43,8 @@ Se a tua lista de fotografias usar os mesmos nomes, um fornecedor, um fotógrafo
 
 Nem todos os produtos precisam de todas as linhas. Uma caneca de cerâmica precisa do lado da asa e do interior; um sofá precisa das costas e do pormenor dos pés; uma mochila precisa da abertura de cima e das alças.
 
+O calçado tem a sua própria lista: [fotografar calçado](/pt/guias/fotografar-calcado) mostra as vistas que uma página de sapatos precisa e por que ordem.
+
 ## Como escolhes as fotografias que vêm depois da principal?
 
 Escreve as perguntas que alguém faria sem pegar no artigo e atribui uma vista a cada uma. Ordena as respostas por importância, para a segunda fotografia responder à maior dúvida.
@@ -63,9 +65,9 @@ Imagina a câmara a dar a volta ao produto em passos de 45 graus. Isso dá oito 
 
 É assim que está organizada a folha de ângulos do Easy Render. Mostra nove células do mesmo produto a partir de uma fotografia, e nós usamo-la para planear: diz-nos que lados têm informação antes de montarmos a sessão.
 
-![O modelo da mesa de cabeceira do Easy Render visto a três quartos, de trás e da direita: o lado liso e o painel traseiro emoldurado numa só vista](/blog/figures/product-photography-angles/bedside-rear-quarter.webp "O GLB da mesa de cabeceira do Easy Render renderizado no Blender 5.2.3 a três quartos, de trás e da direita, com malha e textura inalteradas. Usa vistas assim para planear a sessão; fotografa as costas reais quando o cliente precisa de as confirmar.")
+![O modelo da poltrona giratória do Easy Render visto a três quartos, de trás: as costas curvas da concha e o lado do assento numa só vista](/blog/figures/product-photography-angles/swivel-chair-rear-quarter.webp "O GLB da poltrona giratória do Easy Render renderizado no Blender 5.2.3 a três quartos, de trás, com malha e textura inalteradas. Usa vistas assim para planear a sessão; fotografa as costas reais quando o cliente precisa de as confirmar.")
 
-Nesta vista do modelo da mesa de cabeceira, o lado e o painel traseiro aparecem juntos. Isso diz-te que os três quartos de trás merecem uma fotografia real. Se o móvel verdadeiro tiver um acabamento ou uma fixação nas costas que um modelo não consegue confirmar, fotografa as costas antes de fechares o anúncio.
+Nesta vista do modelo da poltrona, as costas da concha e o lado do assento aparecem juntos. Isso diz-te que os três quartos de trás merecem uma fotografia real. Se o móvel verdadeiro tiver um acabamento ou uma fixação nas costas que um modelo não consegue confirmar, fotografa as costas antes de fechares o anúncio.
 
 ## Quantas fotografias deve ter uma página de produto?
 

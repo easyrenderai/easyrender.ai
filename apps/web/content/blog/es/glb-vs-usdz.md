@@ -2,17 +2,17 @@
 
 group: "glb-vs-usdz"
 topic: formats
-title: "GLB o USDZ: qué archivo necesita cada dispositivo"
-description: "El GLB sirve para el visor web y la RA en Android; el USDZ abre AR Quick Look en el iPhone. Cómo mantener los dos al día y comprobar que muestran lo mismo."
+title: "De GLB a USDZ: qué pide cada dispositivo y cómo convertir"
+description: "El GLB sirve para el visor web y la RA en Android; el USDZ, para AR Quick Look en iPhone. Cómo pasar de GLB a USDZ y comprobar que muestran lo mismo."
 date: 2026-12-10
 updated: 2026-12-10
 author: Jorge Rodríguez
 authorType: person
-keyword: "glb vs usdz"
+keyword: "glb a usdz"
 cta: "¿Quieres el GLB y el USDZ a partir de una foto del producto? Súbela y revisa gratis la vista previa de ángulos."
 ---
 
-Usa el GLB para el visor 3D de la ficha y la realidad aumentada (RA) en Android, y el USDZ para AR Quick Look en iPhone y iPad. Si ofreces RA en los dos móviles, necesitas los dos archivos. Saca el USDZ del mismo GLB maestro, pon el SKU y la revisión en ambos nombres y pruébalos en su dispositivo.
+Usa el GLB para el visor 3D de la ficha y la realidad aumentada (RA) en Android, y el USDZ para AR Quick Look en iPhone y iPad. Si ofreces RA en los dos móviles, necesitas los dos archivos. Convierte el mismo GLB maestro a USDZ, pon el SKU y la revisión en ambos nombres y pruébalos en su dispositivo.
 
 ![Ilustración de una maceta octogonal facetada con remate en cúpula, con la mitad izquierda en un acabado terracota y la derecha en arcilla gris bajo una malla blanca, sobre fondo oscuro](/blog/illustrations/glb-vs-usdz/hero.webp "Ilustración, no un resultado de Easy Render: una maceta dibujada mitad con su acabado y mitad como la malla que llevan los dos archivos.")
 
@@ -49,7 +49,7 @@ Las fuentes coinciden en este reparto. La [documentación de Scene Viewer](https
 No. Decide según lo que ofrece la ficha y entrega solo lo que eso necesita.
 
 - **Un visor 3D sin RA:** te basta con el GLB.
-- **RA en los dos móviles desde tu propia web:** un GLB y, además, tu propio USDZ o un visor que lo genere. La [documentación de model-viewer](https://modelviewer.dev/docs/) indica que, sin `ios-src`, crea un USDZ al momento cuando se pulsa el botón de RA.
+- **RA en los dos móviles desde tu propia web:** un GLB y, además, tu propio USDZ o un visor que lo genere. La [documentación de model-viewer](https://modelviewer.dev/docs/) indica que, sin `ios-src`, crea un USDZ al momento cuando se pulsa el botón de RA. Si prefieres una página alojada a tu propia web, compara las [alternativas a Sketchfab](/es/guias/alternativas-sketchfab).
 - **Una tienda en Shopify:** su [página de medios de producto](https://help.shopify.com/es/manual/products/product-media/product-media-types) acepta GLB y USDZ y convierte los archivos para que existan las dos versiones.
 - **Un modelo que mandas a alguien con iPhone:** el USDZ, porque se abre directamente desde el mensaje.
 

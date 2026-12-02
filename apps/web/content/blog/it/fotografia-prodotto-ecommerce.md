@@ -5,7 +5,7 @@ topic: photography
 title: "Fotografia prodotto per l’e-commerce: come allestire il set"
 description: "Fotografia prodotto per l'ecommerce con poco budget: una luce morbida, uno sfondo semplice, una lista di scatti fissa e cosa chiedono Amazon e Shopify."
 date: 2026-11-15
-updated: 2026-11-30
+updated: 2026-12-02
 keyword: fotografia prodotto
 author: Jorge Rodríguez
 authorType: person
@@ -80,8 +80,8 @@ Tieni lo stesso ordine per ogni prodotto. Chi compra impara dove guardare, e tu 
 
 L'immagine principale a tre quarti fa il lavoro più importante. Mostra insieme il fronte e un fianco, così chi guarda capisce la forma già dalla miniatura.
 
-![Una poltrona lounge in bouclé senape con struttura in acciaio vista dritta di fronte: si leggono i cuscini, non la profondità della seduta](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Vista frontale: si leggono i cuscini, non la profondità. Tienila come immagine 2.")
-![La stessa poltrona a tre quarti, con il fronte, un fianco della struttura in acciaio e la profondità della seduta](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Tre quarti: fronte, fianco e profondità in un solo scatto. Questa è l'immagine principale. Le due viste sono riquadri della tavola delle angolazioni che Easy Render ha disegnato da una foto di catalogo, non fotografie: per questo puoi confrontare due angolazioni dello stesso oggetto.")
+![Un comodino in legno a due cassetti visto dritto di fronte: si leggono i cassetti e le maniglie, non la profondità del mobile](/blog/figures/product-photography-for-ecommerce/bedside-front.webp "Vista frontale: si leggono i cassetti, non la profondità. Tienila come immagine 2.")
+![Lo stesso comodino a tre quarti, con il fronte dei cassetti, un fianco lungo e il piano, così si legge la profondità del mobile](/blog/figures/product-photography-for-ecommerce/bedside-three-quarter.webp "Tre quarti: fronte, fianco e profondità in un solo scatto. Questa è l'immagine principale. Le due viste sono render del modello Easy Render di uno stesso comodino, realizzati in Blender: per questo puoi confrontare due angolazioni dello stesso oggetto.")
 
 Per una vista a tre quarti ruota il prodotto, non la fotocamera. Giralo di 30-45 gradi rispetto all'obiettivo, così un fianco si vede bene ma il fronte resta in primo piano.
 

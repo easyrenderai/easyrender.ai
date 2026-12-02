@@ -36,7 +36,7 @@ Nessuno standard fissa un numero unico, ma le piattaforme che aprono i modelli d
 
 I [requisiti dei file di Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=it) di Google indicano l’intervallo di triangoli e i 10 MB, e il suo validatore segnala come errore i file oltre i 15 MB.
 
-Un ingegnere Apple ha confermato sui [forum per sviluppatori Apple](https://developer.apple.com/forums/thread/693867) che l’indicazione di 100.000 poligoni vale ancora per AR Quick Look, pensata perché anche gli iPhone meno recenti carichino bene il modello.
+Un ingegnere Apple ha confermato sui [forum per sviluppatori Apple](https://developer.apple.com/forums/thread/693867) che l’indicazione di 100.000 poligoni vale ancora per AR Quick Look, pensata perché anche gli iPhone meno recenti carichino bene il modello. Riduci il GLB e ricava lo USDZ da quello ridotto, come spiega [GLB o USDZ](/it/guide/glb-vs-usdz).
 
 Il [brief di Shopify per un modello 3D](https://help.shopify.com/it/manual/products/product-media/expert-3d-model) fissa il peso del file ma non il numero di poligoni. Siccome geometria e texture si dividono quel budget, i triangoli che puoi permetterti lì dipendono da quanto pesano le tue immagini.
 
@@ -56,7 +56,7 @@ Le parti tonde sono le prime a tradire il low poly. Un bordo circolare è disegn
 
 ![Tre contorni dello stesso bordo circolare disegnati con 8, 16 e 48 segmenti dritti](diagram:silhouette-segments "Lo stesso bordo con 8, 16 e 48 segmenti. A 8 si vedono gli angoli; oltre 16 il contorno cambia solo quando il visualizzatore ingrandisce.")
 
-Spendi segmenti su ciò che chi compra vede di profilo: il bordo di una ciotola, la curva di un bracciolo, il piano di un tavolo rotondo. Il fondo piatto o l’interno di un cassetto che non si apre mai possono perdere gran parte delle facce.
+Spendi segmenti su ciò che chi compra vede di profilo: il bordo di una ciotola, la curva di un bracciolo, il piano di un tavolo rotondo. Il fondo piatto o l’interno di un cassetto che non si apre mai possono perdere gran parte delle facce. Vale anche quando devi [importare un GLB in SketchUp](/it/guide/importare-mobili-3d-sketchup) per una pianta.
 
 ## Come riduci un modello high poly passo per passo?
 
@@ -108,6 +108,8 @@ Fissa gli obiettivi prima di confrontare, e misura ognuno allo stesso modo per e
 | La superficie si legge bene | Confronta venature, cuciture ed etichette allo zoom massimo                   | Normal map e texture di colore portano il dettaglio |
 
 Apri entrambi i file in un visualizzatore che mostri sotto il modello triangoli, materiali, texture e peso del file, così annoti numeri e aspetto in un solo posto. Poi ripeti la prova della sagoma nel visualizzatore che usa davvero il tuo negozio, con le sue luci.
+
+Se lo pubblichi su una pagina ospitata, le [alternative a Sketchfab](/it/guide/alternative-a-sketchfab) indicano i limiti di file e texture di ogni piano.
 
 Quando nessuno dei due vince con chiarezza, tieni quello più dettagliato e riduci solo le parti nascoste. Un po’ di geometria in più costa poco su un telefono moderno; un bordo visibilmente sfaccettato costa fiducia a ogni visita.
 

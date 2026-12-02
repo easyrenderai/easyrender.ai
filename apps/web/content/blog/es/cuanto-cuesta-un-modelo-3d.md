@@ -65,7 +65,7 @@ El cálculo es 160 entre tres. Si lo divides entre los cuatro modelos intentados
 
 Al generar desde una foto, el precio de cada generación es fijo, así que lo que varía es cuántas generaciones y cuánta revisión necesita cada producto. Comprueba qué cubren de verdad los créditos en el plan que usarías: texturas, intentos repetidos y descargas.
 
-Meshy, por ejemplo, documenta por separado los [créditos por tarea](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) y el [acceso a las descargas](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Lee las dos páginas antes de comparar un precio por modelo.
+Meshy, por ejemplo, documenta por separado los [créditos por tarea](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) y el [acceso a las descargas](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Lee las dos páginas antes de comparar un precio por modelo. Cómo probar varios generadores con las mismas fotos lo explica [generadores de modelos 3D con IA](/es/guias/mejores-generadores-3d-ia).
 
 En Easy Render la vista previa de ángulos es gratis con una cuenta, y un modelo terminado estándar cuesta {{renderCredits}} créditos ({{renderPrice}}), a {{creditPrice}} el crédito. La [página de precios de Easy Render](/es/precios) recoge los planes y las calidades superiores, así que revisa el coste de la calidad elegida antes de autorizar la generación.
 

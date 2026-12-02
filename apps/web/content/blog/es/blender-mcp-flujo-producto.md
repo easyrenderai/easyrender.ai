@@ -115,7 +115,7 @@ Mide el trabajo de escena aparte del modelo. Cuenta los mensajes hasta una image
 
 La escena también te sirve cuando el mismo modelo va a otro sitio. Cómo sacar un GLB limpio del archivo montado está en [cómo exportar un GLB desde Blender](/es/guias/exportar-glb-blender), y la [guía de formatos de archivo 3D](/es/guias/formatos-de-archivo-3d) te ayuda a elegir entre GLB, OBJ y FBX para la siguiente herramienta.
 
-Si prefieres que el paso del modelo vaya dentro de una automatización, el [agente de IA en n8n con MCP](/es/guias/agente-ia-n8n-modelos-3d-mcp) pone la aprobación en un flujo. Para decidir cómo hacer el modelo desde el principio, empieza por [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
+Si prefieres que el paso del modelo vaya dentro de una automatización, el [agente de IA en n8n con MCP](/es/guias/agente-ia-n8n-modelos-3d-mcp) pone la aprobación en un flujo, y [automatizar tu catálogo 3D con n8n](/es/guias/automatizar-catalogo-3d-n8n) la repite en todo el catálogo sin duplicar trabajos. Para decidir cómo hacer el modelo desde el principio, empieza por [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 
 ## Preguntas frecuentes
 

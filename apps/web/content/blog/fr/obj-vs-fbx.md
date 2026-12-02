@@ -43,6 +43,7 @@ Demande au destinataire ce qu’il va faire du modèle, puis choisis parmi ces c
 - **Un moteur de jeu :** le FBX. Le [manuel de Unity](https://docs.unity.com/en-us/engine/current/manual/assets-and-media/asset-types/models/creating-dccassets/3d-formats) lit les deux, mais précise que Unity s’appuie sur le FBX pour sa chaîne d’import interne et en fait la bonne pratique.
 - **Tout ce qui est riggé ou animé :** le FBX, puisque l’OBJ n’a ni squelette ni courbes d’animation.
 - **Une fiche produit, une boutique ou la réalité augmentée :** ni l’un ni l’autre. Envoie un GLB, comme l’explique notre guide sur le [fichier GLB](/fr/guides/fichier-glb), avec un USDZ pour l’iPhone, comme le détaille [GLB ou USDZ](/fr/guides/glb-vs-usdz).
+- **Un plan dans SketchUp 2024 ou plus récent :** le GLB s’importe directement, comme l’explique [importer un meuble 3D en GLB dans SketchUp](/fr/guides/importer-des-meubles-3d-sketchup).
 
 Notre avis pour les meubles et la déco : l’OBJ pour un designer ou un infographiste qui l’a demandé, le FBX pour les moteurs et tout ce qui bouge, le GLB pour tout ce que voit un acheteur.
 

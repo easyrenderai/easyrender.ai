@@ -30,7 +30,7 @@ Baymard's [2026 survey of 1,598 US online shoppers](https://baymard.com/blog/fur
 
 If you sell in the EU, part of this list is a legal floor. The [Consumer Rights Directive](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011L0083) requires the main characteristics, the total price inclusive of taxes plus any delivery charges, and the time by which you will deliver, before the order is placed.
 
-![Diagram of a furniture product page: the gallery with five kinds of picture, the block next to the basket button with four facts, and three sections further down](diagram:furniture-page-layout "Diagram: where each piece of information sits on a furniture product page. The block next to the basket button carries what decides the purchase; the specification below it carries the detail.")
+![A furniture product page: the gallery with five kinds of picture, the block next to the basket button with four facts, and three sections further down](diagram:furniture-page-layout "Diagram: where each piece of information sits on a furniture product page. The block next to the basket button carries what decides the purchase; the specification below it carries the detail.")
 
 ## How do you show dimensions a shopper can use?
 
@@ -59,7 +59,7 @@ A common fault on furniture pages is a finish selector that changes the swatch a
 
 Shopify lets you [assign one image to each variant](https://help.shopify.com/en/manual/products/product-media/add-images-variants), shown as the variant preview when it is selected; variants do not take their own video or 3D model. So the lead photo of each finish has to be that finish, and a separate 3D model per finish needs theme work.
 
-![Diagram: a shopper picks a finish, and five things change together: lead photo, price, availability, delivery estimate and 3D model](diagram:finish-variant-sync "Diagram: the five details that must follow the finish selector. If one stays on the previous finish, the page sells a piece the shopper did not choose.")
+![A shopper picks a finish, and five things change together: lead photo, price, availability, delivery estimate and 3D model](diagram:finish-variant-sync "Diagram: the five details that must follow the finish selector. If one stays on the previous finish, the page sells a piece the shopper did not choose.")
 
 Give each finish its own address, too. Google's [product variant guidelines](https://developers.google.com/search/docs/appearance/structured-data/product-variants) ask that each variant can be preselected with a distinct URL, using query parameters if you like, and list colour, size, material and pattern as the attributes a variant group can vary by.
 
@@ -76,13 +76,11 @@ Every picture in the gallery should have one job. A furniture gallery that only 
 5. **The piece in a room.** Context for style and proportion, with the furniture still the subject.
 6. **Construction details.** Joints, drawer runners, the underside of a seat. This is what justifies a price.
 
-For the files, Shopify recommends [2048 × 2048 pixels for square product images](https://help.shopify.com/en/manual/products/product-media/product-media-types) and accepts up to 5000 × 5000. Google Merchant Center asks for [at least 500 × 500 pixels and up to 10 additional images](https://support.google.com/merchants/answer/7052112) per product, which is a useful cap for the gallery you feed to Shopping ads.
+For the files, Shopify recommends [2048 × 2048 pixels for square product images](https://help.shopify.com/en/manual/products/product-media/product-media-types) and accepts up to 5000 × 5000. From 31 January 2027, Google Merchant Center asks for [at least 500 × 500 pixels and up to 10 additional images](https://support.google.com/merchants/answer/7052112) per product, which is a useful cap for the gallery you feed to Shopping ads.
 
 ![Four views of the same grey upholstered swivel chair on a grey floor: front, three-quarter, side and back](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "The Easy Render swivel chair model rendered in Blender 5.2.3 from the front, three-quarter, side and back, with one light and one camera height: the sequence a gallery opens with.")
 
 We rendered those four views from the swivel chair model in our showcase the way a studio shoots a gallery: one light, one camera height, the chair turned between shots. The back earns its slot here, because a swivel chair in a living room is seen from every side.
-
-![Close-up of the chair's front edge: the textured grey upholstery and the dark swivel base underneath it](/blog/figures/furniture-product-page-best-practices/swivel-chair-detail.webp "A close-up render of the same model: the upholstery and the swivel base it turns on. On a live page this slot holds a photo of the real fabric, because a render only shows what the model's texture carries.")
 
 How you shoot each of these, with light and camera settings, is in [how to photograph furniture for your online shop](/learn/furniture-photography), and the order of angles is covered in [which product photo angles to show](/learn/product-photography-angles).
 
@@ -90,9 +88,9 @@ How you shoot each of these, with light and camera settings, is in [how to photo
 
 A 3D view earns its place when the shopper needs to see a side the photos do not show well: the back of a sofa, the base of a pedestal table, the inside of an open wardrobe. Put it in the gallery as one more item, after the photos, so the page works for someone who never opens it.
 
-Shopify takes GLB and USDZ files as product media, so a model shows in the gallery and opens in AR on a phone. The [Easy Render online 3D viewer](/3d-viewer) opens a GLB in the browser so you can check the model before it goes live, and [how to add 3D models to Shopify](/learn/shopify-3d-models) covers the upload.
+Shopify takes GLB and USDZ files as product media, so a model shows in the gallery and opens in AR on a phone. The [Easy Render online 3D viewer](/3d-viewer) lets you check a GLB in the browser before it goes live. [Adding 3D models to Shopify](/learn/shopify-3d-models) and [adding a 3D product viewer to WooCommerce](/learn/woocommerce-3d-models) cover the upload.
 
-Keep the dimensions block as the place where size is stated. The 3D view shows shape, material and construction from every side; the written measurements and the dimensions image are what a shopper copies onto a floor plan. [Augmented reality for furniture](/learn/augmented-reality-furniture) explains how shoppers open a model in their room.
+Keep the dimensions block as the place where size is stated. [Augmented reality for furniture](/learn/augmented-reality-furniture) explains how shoppers open a model in their room.
 
 If you have no model yet, Easy Render builds a GLB and a USDZ from one product photo. You check the angle sheet for free with a free account, no card, and spend {{renderCredits}} credits only when you build the model. For other ways to get one, read [how to make a 3D model](/learn/how-to-make-a-3d-model).
 

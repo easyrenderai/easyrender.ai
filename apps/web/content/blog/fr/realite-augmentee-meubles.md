@@ -22,10 +22,6 @@ Avec la réalité augmentée, un client pose le modèle 3D d’une chaise ou d�
 
 Elle montre le meuble chez lui : sa forme, sa finition et l’effet qu’il fait à côté du canapé qu’il a déjà. Le téléphone détecte le sol, y pose le modèle, et le client tourne autour ou le déplace du doigt.
 
-En revanche, elle ne vérifie pas les dimensions à sa place. Une visionneuse affiche le modèle à la taille enregistrée dans son fichier, et le client peut l’agrandir ou le réduire en pinçant l’écran.
-
-Garde dans l’annonce la largeur, la profondeur et la hauteur mesurées, à côté de leur variante. La réalité augmentée sert à juger le style.
-
 ## Quelle voie de réalité augmentée s’ouvre sur chaque téléphone ?
 
 Chaque plateforme a sa visionneuse native, et chacune veut son propre fichier. [AR Quick Look](https://developer.apple.com/quick-look-gallery/), chez Apple, ouvre les fichiers USDZ depuis Safari sur iPhone et iPad. [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=fr), chez Google, ouvre les fichiers GLB ou glTF sur les téléphones Android compatibles ARCore, les services Google Play pour la réalité augmentée.
@@ -53,7 +49,7 @@ Scanne ensuite le QR code avec l’appareil photo d’un téléphone et lis l’
 
 ## Étape 2 : ouvre la page sur un téléphone
 
-Sur le téléphone, la page affiche d’abord le modèle dans le navigateur, avec un bouton qui ouvre la caméra. Les pages publiques de modèles d’Easy Render fonctionnent ainsi, avec un bouton « View in your room » sous le modèle, et c’est la même page qui répond au QR code de l’ordinateur.
+Sur le téléphone, la page affiche d’abord le modèle dans le navigateur, avec un bouton qui ouvre la caméra. Sur les pages publiques de modèles d’Easy Render, c’est le bouton « Voir chez toi » (« View in your room » sur la capture en anglais), et la même page répond au QR code de l’ordinateur.
 
 ![La même table en bois dans un navigateur à la taille d’un téléphone, avec un bouton View in your room en dessous](/blog/figures/augmented-reality-furniture/phone-en.webp "La page publique d’un modèle Easy Render, ici en anglais, dans un navigateur à la taille d’un téléphone, avant l’ouverture de la visionneuse native.")
 
@@ -81,7 +77,7 @@ La plupart des défauts viennent du fichier, pas du téléphone. La [spécificat
 | ------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Le meuble apparaît de côté                  | L’avant du modèle ne regardait pas vers +Z à l’export                  | Fais-le pivoter dans Blender, applique la rotation et exporte de nouveau                |
 | Les pieds flottent au-dessus du sol         | Le point le plus bas du modèle est au-dessus de son origine            | Déplace le modèle pour que sa base repose à la hauteur zéro                             |
-| Le meuble paraît minuscule ou énorme        | Mauvaises unités à l’export, ou fichier sans taille mesurée            | Vérifie la taille dans une visionneuse et garde les dimensions dans l’annonce           |
+| Le meuble paraît minuscule ou énorme        | Mauvaises unités à l’export                                            | Vérifie l’échelle dans Blender, applique-la et exporte à nouveau                        |
 | La finition change d’un téléphone à l’autre | L’USDZ et le GLB viennent de versions différentes du modèle            | Recrée l’USDZ à partir du GLB actuel et teste de nouveau les deux                       |
 | La mauvaise couleur s’ouvre                 | Le QR code ou le bouton pointe vers la variante par défaut             | Associe chaque variante à son propre modèle et à son propre lien                        |
 | La caméra ne trouve jamais le sol           | Peu de lumière, un sol uni et brillant, ou un téléphone non compatible | Teste à la lumière du jour sur un sol texturé, et garde les photos en solution de repli |
@@ -100,7 +96,7 @@ Quelle que soit ta plateforme, vérifie que le client peut fermer la visionneuse
 
 La réalité augmentée montre un modèle, pas le meuble lui-même. La lumière de la pièce change l’aspect d’une finition, un écran de téléphone décale les couleurs, et le modèle n’est jamais plus fidèle que le fichier qui le porte.
 
-Un modèle construit à partir d’une seule photo a une limite de plus : les faces que l’appareil n’a pas vues sont déduites de cette image, alors vérifie le dos avant de le publier. La façon dont chaque méthode aboutit à un modèle, et ses points faibles, est décrite dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
+Avant de publier un modèle, fais-le tourner et compare le dos et la base avec le vrai meuble. La façon dont chaque méthode aboutit à un modèle est décrite dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 
 Garde sur la page les photos d’origine, les dimensions écrites et la liste des matériaux, pour chaque acheteur. La réalité augmentée s’y ajoute. Elle ne les remplace jamais.
 

@@ -30,7 +30,7 @@ Baymards [Umfrage 2026 unter 1.598 Onlinekäufern in den USA](https://baymard.co
 
 Verkaufst du in der EU, ist ein Teil dieser Liste gesetzliche Pflicht. Die [Verbraucherrechte-Richtlinie](https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32011L0083) verlangt vor der Bestellung die wesentlichen Eigenschaften, den Gesamtpreis inklusive Steuern und aller Lieferkosten sowie den Termin, bis zu dem du lieferst.
 
-![Diagramm einer Möbel-Produktseite: die Galerie mit fünf Arten von Bildern, der Block neben dem Warenkorb-Button mit vier Fakten und drei Abschnitte weiter unten](diagram:furniture-page-layout "Diagramm: wo welche Information auf einer Möbel-Produktseite steht. Der Block neben dem Warenkorb-Button trägt, was über den Kauf entscheidet; die technischen Daten darunter tragen die Details.")
+![Eine Möbel-Produktseite: die Galerie mit fünf Arten von Bildern, der Block neben dem Warenkorb-Button mit vier Fakten und drei Abschnitte weiter unten](diagram:furniture-page-layout "Diagramm: wo welche Information auf einer Möbel-Produktseite steht. Der Block neben dem Warenkorb-Button trägt, was über den Kauf entscheidet; die technischen Daten darunter tragen die Details.")
 
 ## Wie zeigst du Maße, mit denen Käufer etwas anfangen können?
 
@@ -59,7 +59,7 @@ Ein häufiger Fehler auf Möbelseiten ist eine Auswahl der Ausführung, die nur 
 
 In Shopify kannst du [jeder Variante ein Bild zuweisen](https://help.shopify.com/de/manual/products/product-media/add-images-variants), das als Vorschau erscheint, wenn die Variante gewählt ist; ein eigenes Video oder 3D-Modell bekommen Varianten nicht. Das Hauptfoto jeder Ausführung muss also genau diese Ausführung zeigen, und ein eigenes 3D-Modell pro Ausführung braucht Anpassungen am Theme.
 
-![Diagramm: Ein Käufer wählt eine Ausführung, und fünf Dinge ändern sich gemeinsam: Hauptfoto, Preis, Verfügbarkeit, Lieferzeit und 3D-Modell](diagram:finish-variant-sync "Diagramm: die fünf Details, die der Auswahl der Ausführung folgen müssen. Bleibt eines auf der vorherigen Ausführung stehen, verkauft die Seite ein Stück, das der Käufer nicht gewählt hat.")
+![Ein Käufer wählt eine Ausführung, und fünf Dinge ändern sich gemeinsam: Hauptfoto, Preis, Verfügbarkeit, Lieferzeit und 3D-Modell](diagram:finish-variant-sync "Diagramm: die fünf Details, die der Auswahl der Ausführung folgen müssen. Bleibt eines auf der vorherigen Ausführung stehen, verkauft die Seite ein Stück, das der Käufer nicht gewählt hat.")
 
 Gib jeder Ausführung auch eine eigene Adresse. Googles [Richtlinien für Produktvarianten](https://developers.google.com/search/docs/appearance/structured-data/product-variants?hl=de) verlangen, dass sich jede Variante über eine eigene URL vorauswählen lässt, gern mit Abfrageparametern, und nennen Farbe, Größe, Material und Muster als Merkmale, in denen sich eine Variantengruppe unterscheiden kann.
 
@@ -82,9 +82,7 @@ Für die Dateien empfiehlt Shopify [2048 × 2048 Pixel für quadratische Produkt
 
 Diese vier Ansichten haben wir aus dem Drehsessel-Modell in unserem Showcase so gerendert, wie ein Studio eine Galerie fotografiert: ein Licht, eine Kamerahöhe, der Sessel zwischen den Aufnahmen gedreht. Die Rückseite verdient hier ihren Platz, denn einen Drehsessel im Wohnzimmer sieht man von allen Seiten.
 
-![Nahaufnahme der Vorderkante des Sessels: der strukturierte graue Bezug und der dunkle Drehfuß darunter](/blog/figures/furniture-product-page-best-practices/swivel-chair-detail.webp "Eine Nahaufnahme desselben Modells als Rendering: der Bezug und der Drehfuß, auf dem er sich dreht. Auf einer echten Seite gehört an diese Stelle ein Foto des echten Stoffs, denn ein Rendering zeigt nur, was die Textur des Modells enthält.")
-
-Wie du jede dieser Aufnahmen fotografierst, mit Licht und Kameraeinstellungen, steht in [Möbel fotografieren für den Onlineshop](/de/ratgeber/mobelfotografie-onlineshop). Die Reihenfolge der Blickwinkel behandelt [Perspektiven in der Produktfotografie](/de/ratgeber/perspektiven-produktfotografie).
+Wie du jede dieser Aufnahmen fotografierst, mit Licht und Kameraeinstellungen, steht in [Möbel fotografieren für den Onlineshop](/de/ratgeber/moebelfotografie-onlineshop). Die Reihenfolge der Blickwinkel behandelt [Perspektiven in der Produktfotografie](/de/ratgeber/perspektiven-produktfotografie).
 
 ## Wo helfen eine 3D-Ansicht oder AR auf einer Möbelseite?
 
@@ -92,7 +90,7 @@ Eine 3D-Ansicht lohnt sich, wenn der Käufer eine Seite sehen muss, die die Foto
 
 Shopify nimmt GLB- und USDZ-Dateien als Produktmedien an, das Modell erscheint also in der Galerie und öffnet sich auf dem Handy in AR. Prüf das Modell vor dem Livegang in einem 3D-Viewer im Browser. Wie der Upload geht, beschreibt [3D-Modelle zu Shopify-Produkten hinzufügen](/de/ratgeber/3d-modelle-shopify).
 
-Der Maßblock bleibt der Ort, an dem die Größe steht. Die 3D-Ansicht zeigt Form, Material und Konstruktion von allen Seiten; die schriftlichen Maße und das Maßbild sind das, was ein Käufer in seinen Grundriss überträgt. Wie Käufer ein Modell in ihrem Raum öffnen, erklärt [Augmented Reality für Möbel](/de/ratgeber/mobel-augmented-reality).
+Der Maßblock bleibt der Ort, an dem die Größe steht. Wie Käufer ein Modell in ihrem Raum öffnen, erklärt [Augmented Reality für Möbel](/de/ratgeber/moebel-augmented-reality).
 
 Hast du noch kein Modell, baut Easy Render aus einem Produktfoto eine GLB- und eine USDZ-Datei. Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust; die Tarife stehen in den [Easy-Render-Preisen](/de/preise). Andere Wege zum Modell beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 

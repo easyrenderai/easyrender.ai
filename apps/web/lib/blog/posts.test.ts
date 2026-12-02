@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CREDIT_USD, PRO_PLAN, RENDER_CREDITS } from '@easyrender/harness';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseFrontMatter } from './frontmatter';
 import {
   faqFromBody,
@@ -12,6 +12,7 @@ import {
   listPosts,
   modifiedDate,
   parsePost,
+  postLivePaths,
   postPath,
   readingMinutes,
   readPosts,
@@ -282,5 +283,74 @@ describe('the GLB guide linked on November 14', () => {
     expect(listPosts('en', now).some((entry) => entry.slug === 'glb-file')).toBe(true);
     expect(isLiveBlogLink('en', now)('/learn/glb-file')).toBe(true);
     expect(getPost('en', 'usdz-file', now)).toBeNull();
+  });
+});
+
+// The sitemap asks for every post's alternates, so reading the files and listing the posts must
+// not be repeated per post. Production and tests trust the parsed files; `next dev` re-reads a
+// folder only when a file in it changed, so an edit still shows on the next request.
+describe('reading the content files once', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  const folder = () => {
+    const root = mkdtempSync(join(tmpdir(), 'easyrender-blog-cache-'));
+    mkdirSync(join(root, 'en'), { recursive: true });
+    writeFileSync(join(root, 'en', 'first.md'), post({ ...VALID, title: 'First title' }));
+    return root;
+  };
+
+  it('parses a folder once outside development', () => {
+    const root = folder();
+    const first = readPosts('en', root);
+    writeFileSync(join(root, 'en', 'first.md'), post({ ...VALID, title: 'Changed' }));
+    expect(readPosts('en', root)).toBe(first);
+    expect(readPosts('en', root)[0]?.title).toBe('First title');
+  });
+
+  it('picks up an edited, added or removed file under next dev', () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    const root = folder();
+    const first = readPosts('en', root);
+    expect(readPosts('en', root)).toBe(first);
+
+    const file = join(root, 'en', 'first.md');
+    writeFileSync(file, post({ ...VALID, title: 'Edited title' }));
+    const later = new Date(Date.now() + 5_000);
+    utimesSync(file, later, later);
+    expect(readPosts('en', root)[0]?.title).toBe('Edited title');
+
+    writeFileSync(join(root, 'en', 'second.md'), post({ ...VALID, group: 'b', title: 'Second' }));
+    expect(
+      readPosts('en', root)
+        .map((entry) => entry.slug)
+        .sort(),
+    ).toEqual(['first', 'second']);
+  });
+
+  it('gives every post the same alternates as a language-by-language lookup', () => {
+    for (const now of [
+      new Date('2026-11-01T00:00:00Z'),
+      new Date('2026-11-11T12:00:00Z'),
+      new Date('2026-12-20T00:00:00Z'),
+    ]) {
+      const groups = new Set(readPosts('en').map((entry) => entry.group));
+      for (const group of groups) {
+        const expected: Record<string, string> = {};
+        for (const locale of ['en', 'es', 'de', 'fr', 'it', 'pt'] as const) {
+          const match = listPosts(locale, now).find((entry) => entry.group === group);
+          if (match) expected[locale] = match.path;
+        }
+        expect(postLivePaths(group, now), `${group} at ${now.toISOString()}`).toEqual(expected);
+      }
+    }
+  });
+
+  it('hands out a copy of the alternates, so a caller cannot change them for the next one', () => {
+    const now = new Date('2026-12-20T00:00:00Z');
+    const paths = postLivePaths('glb-file', now);
+    delete paths.en;
+    expect(postLivePaths('glb-file', now).en).toBe('/learn/glb-file');
   });
 });

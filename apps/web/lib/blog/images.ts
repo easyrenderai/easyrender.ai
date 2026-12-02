@@ -3,11 +3,17 @@
 // output when it is not (decisiones/claims.md). So the list is closed: a path that is not here is
 // rendered as plain text, which makes it obvious in review, and a test fails.
 //
-// They come from public/showcase (see lib/showcase.ts): the input photos of the demo renders and
-// the free angle sheets the easyrender harness drew from them, unretouched. The files under
-// public/blog/figures/{guide} are plain crops of those same assets, or a texture copied byte for
-// byte out of a showcase GLB, so one asset file is never shown in two guides (content.test.ts).
-// A crop's caption says what it is cropped from.
+// Where they come from: public/showcase (see lib/showcase.ts), the input photos of the demo renders
+// and the angle sheets the easyrender harness drew from them, unretouched; public/blog/figures/
+// {guide}, made for one guide: crops of those assets, a texture copied byte for byte out of a
+// showcase GLB, Blender renders of an unchanged showcase GLB (the comment above each entry says
+// how it was made), and screenshots; public/blog/illustrations, the drawn heroes (see
+// ILLUSTRATION_DIR). A crop's or render's caption says what it shows.
+//
+// The tests: media.test.ts checks every entry against the file on disk (it exists, at this size,
+// under 300 KB) and that no file in those folders goes unlisted; guide-coverage.test.ts keeps every
+// picture to one guide (SOURCES says what each figure is made from); guide-rules.test.ts checks
+// the hero illustrations.
 
 export type BlogImage = { width: number; height: number };
 
@@ -35,17 +41,22 @@ export function blogImageLayout(nativeWidth: number, isGrid: boolean) {
 }
 
 export const BLOG_IMAGES: Record<string, BlogImage> = {
+  // Used by the comparison pages only; no guide shows the armchair (guide-coverage.test.ts).
   '/showcase/armchair.jpg': { width: 2048, height: 2048 },
   '/showcase/armchair-angles.jpg': { width: 1200, height: 1200 },
+  // The dining table example: its catalogue photo and the angle sheet Easy Render drew from it.
+  '/showcase/table.jpg': { width: 1000, height: 1000 },
+  '/showcase/table-angles.png': { width: 2048, height: 2048 },
   '/showcase/vase.jpg': { width: 720, height: 720 },
   '/showcase/swivel-chair.jpg': { width: 720, height: 720 },
   '/showcase/bedside-table.jpg': { width: 720, height: 720 },
   '/showcase/vase-angles.jpg': { width: 1200, height: 1200 },
-  // Two cells of /showcase/armchair-angles.jpg: the predicted front and three-quarter views.
-  '/blog/figures/product-photography-for-ecommerce/armchair-front.jpg': { width: 388, height: 388 },
-  '/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg': {
-    width: 388,
-    height: 388,
+  // /showcase/bedside-table.glb in Blender 5.2.3 LTS, straight front and front three-quarter, same
+  // light, mesh and texture unchanged.
+  '/blog/figures/product-photography-for-ecommerce/bedside-front.webp': { width: 800, height: 800 },
+  '/blog/figures/product-photography-for-ecommerce/bedside-three-quarter.webp': {
+    width: 800,
+    height: 800,
   },
   // The base colour texture inside /showcase/clay-vase.glb, copied out of the file unchanged.
   '/blog/figures/glb-file/clay-vase-texture.webp': { width: 1024, height: 1024 },
@@ -65,10 +76,14 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/figures/augmented-reality-furniture/phone-de.webp': { width: 780, height: 990 },
   '/blog/figures/augmented-reality-furniture/desktop-it.webp': { width: 1000, height: 588 },
   '/blog/figures/augmented-reality-furniture/phone-it.webp': { width: 780, height: 990 },
-  '/blog/figures/furniture-photography/table-source.jpg': { width: 660, height: 660 },
+  // A crop of /showcase/coffee-table.jpg: the rim of the top and the tops of the supports.
+  '/blog/figures/furniture-photography/table-source.jpg': { width: 576, height: 288 },
   '/blog/figures/shopify-3d-models/chair-inspection.webp': { width: 960, height: 720 },
-  // /showcase/bedside-table.glb in Blender 5.2.3, back-right three-quarter, mesh and texture unchanged.
-  '/blog/figures/product-photography-angles/bedside-rear-quarter.webp': { width: 800, height: 800 },
+  // /showcase/swivel-chair.glb in Blender 5.2.3, rear three-quarter, mesh and texture unchanged.
+  '/blog/figures/product-photography-angles/swivel-chair-rear-quarter.webp': {
+    width: 600,
+    height: 600,
+  },
   '/blog/figures/3d-file-formats/blender-reopen.jpg': { width: 640, height: 480 },
   // /showcase/clay-vase.jpg on the left; /showcase/clay-vase.glb rendered in Blender 5.2.3 LTS
   // (Cycles, three-quarter camera) on the right. Mesh and texture untouched.
@@ -104,8 +119,6 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   // from its own empty folder in Blender 5.2.3 and rendered with the same camera and light.
   '/blog/figures/obj-vs-fbx/reopen-pair.webp': { width: 1296, height: 600 },
 
-  // /showcase/table-angles.png, resized to WebP, nothing else changed.
-  '/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp': { width: 1024, height: 1024 },
   // /showcase/table.glb imported into Blender 5.2.3 LTS and rendered in Cycles in a scene set up by
   // a Python script (floor, two area lights, three-quarter camera). Mesh and texture untouched.
   '/blog/figures/blender-mcp-product-workflow/table-staged-render.webp': {
@@ -121,17 +134,15 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   // reopened and rendered from the side with the same camera and light.
   '/blog/figures/low-poly-vs-high-poly/table-baseline-side.webp': { width: 960, height: 540 },
   '/blog/figures/low-poly-vs-high-poly/table-decimated-side.webp': { width: 960, height: 540 },
-  // /showcase/vase.glb from the front and from behind, same light.
-  '/blog/figures/best-ai-3d-model-generators/vase-front-back.webp': { width: 1288, height: 800 },
-  // /showcase/swivel-chair.glb from the front, three-quarter, side and back, and a close-up of
-  // the seat's front edge over the swivel base.
+  // /showcase/clay-vase.glb from the front and from behind, same light.
+  '/blog/figures/best-ai-3d-model-generators/clay-vase-front-back.webp': {
+    width: 1288,
+    height: 800,
+  },
+  // /showcase/swivel-chair.glb from the front, three-quarter, side and back.
   '/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp': {
     width: 1208,
     height: 1208,
-  },
-  '/blog/figures/furniture-product-page-best-practices/swivel-chair-detail.webp': {
-    width: 1200,
-    height: 800,
   },
   // /showcase/coffee-table.glb, one sun light, same camera: a copy raised 6 cm on the left, the
   // lowest point at zero on the right.
@@ -144,8 +155,8 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
     width: 1200,
     height: 800,
   },
-  // /showcase/vase.glb from four three-quarter angles, 90 degrees apart.
-  '/blog/figures/3d-models-for-ecommerce/vase-model-views.webp': { width: 1618, height: 520 },
+  // /showcase/clay-vase.glb from four three-quarter angles, 90 degrees apart.
+  '/blog/figures/3d-models-for-ecommerce/clay-vase-model-views.webp': { width: 1618, height: 520 },
 
   // Drawn illustrations, see ILLUSTRATION_DIR below.
   '/blog/illustrations/product-photography-lighting/hero.webp': { width: 1280, height: 720 },
@@ -281,8 +292,10 @@ const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 export type BlogModel = { poster: string; width: number; height: number; orbit: string };
 
 export const BLOG_MODELS: Record<string, BlogModel> = {
-  '/showcase/armchair.glb': {
-    poster: '/blog/models/armchair.webp',
+  // A web copy of /showcase/table.glb (which the home page uses at full size): its 2048-pixel PNG
+  // texture resized to 1024 and converted to WebP by glTF Transform 4.1.1, mesh unchanged.
+  '/blog/models/table.glb': {
+    poster: '/blog/models/table.webp',
     width: 960,
     height: 960,
     orbit: '30deg 75deg auto',

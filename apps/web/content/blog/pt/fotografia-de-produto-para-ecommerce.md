@@ -5,7 +5,7 @@ topic: photography
 title: Fotografia de produto para ecommerce numa loja pequena
 description: Fotografia de produto para ecommerce com pouco orçamento: uma luz suave, um fundo liso, uma lista de disparos fixa e o que pedem a Amazon e a Shopify.
 date: 2026-11-12
-updated: 2026-11-30
+updated: 2026-12-02
 keyword: fotografia de produto
 author: Jorge Rodríguez
 authorType: person
@@ -80,8 +80,8 @@ Mantém a mesma ordem para todos os produtos. Quem compra aprende onde olhar, e 
 
 A imagem principal a três quartos mostra a frente e um lado ao mesmo tempo. Quem compra percebe a forma logo na miniatura.
 
-![Poltrona em bouclé mostarda com estrutura de aço, vista a direito de frente: veem-se as almofadas, mas não a profundidade do assento](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "De frente: veem-se as almofadas, não a profundidade. Fica como imagem 2.")
-![A mesma poltrona a três quartos, com a frente, um lado da estrutura de aço e a profundidade do assento](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "A três quartos: frente, lado e profundidade no mesmo enquadramento. Esta é a imagem principal. As duas vistas são células da folha de ângulos que o Easy Render desenhou a partir de uma fotografia de catálogo, não fotografias.")
+![Mesa de cabeceira em madeira com duas gavetas, vista a direito de frente: veem-se as gavetas e os puxadores, mas não a profundidade do móvel](/blog/figures/product-photography-for-ecommerce/bedside-front.webp "De frente: veem-se as gavetas, não a profundidade. Fica como imagem 2.")
+![A mesma mesa de cabeceira a três quartos, com a frente das gavetas, um lado comprido e o tampo, de modo que se percebe a profundidade do móvel](/blog/figures/product-photography-for-ecommerce/bedside-three-quarter.webp "A três quartos: frente, lado e profundidade no mesmo enquadramento. Esta é a imagem principal. As duas vistas são renders do modelo Easy Render de uma mesma mesa de cabeceira, feitos no Blender.")
 
 Para uma vista a três quartos, roda o produto, não a câmara. Roda-o entre 30 e 45 graus em relação à objetiva, de modo que um lado se veja bem mas a frente continue em destaque.
 

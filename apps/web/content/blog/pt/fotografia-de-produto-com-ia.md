@@ -74,6 +74,8 @@ Fotografa todas as cores que vendes. Mudar a cor de uma fotografia fica bem num 
 
 Usa uma imagem real de origem por variante e dá aos ficheiros o nome com o SKU e a cor. Antes de publicar, põe todas as variantes lado a lado numa folha e confirma que cada uma corresponde à sua amostra e à sua referência.
 
+Num catálogo de sapatos, onde cada cor pede a sua série, [fotografar calçado](/pt/guias/fotografar-calcado) mostra como alinhar todas as cores na mesma montagem.
+
 ## O que exigem as lojas e os marketplaces nas imagens com IA?
 
 O Google Merchant Center indica que [todas as imagens criadas com IA generativa têm de o declarar nos metadados](https://support.google.com/merchants/answer/6324350?hl=pt-PT) e pede que não removas as etiquetas incorporadas, como a propriedade IPTC DigitalSourceType. A mesma página rejeita marcadores de posição, molduras e marcas de água, e produtos na imagem que não são vendidos com o produto principal.

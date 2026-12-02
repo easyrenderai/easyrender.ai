@@ -44,6 +44,8 @@ Pergunta a quem recebe o que vai fazer com o modelo e escolhe a partir destes ca
 
 O nosso veredicto para mobiliário e decoração: OBJ para o designer ou o artista de render que o pediu, FBX para motores de jogo e tudo o que se mexe, GLB para tudo o que o comprador vê.
 
+Se quem recebe usa o SketchUp, as versões desktop recentes também importam GLB: [como importar um GLB no SketchUp](/pt/guias/importar-moveis-3d-sketchup) mostra que edição o lê e os passos.
+
 ## O que medimos no mesmo modelo?
 
 Convertemos uma mesa de cabeceira do Easy Render, um GLB de 1 302 804 bytes, com o script de conversão que está por trás das transferências OBJ e FBX do Easy Render, executado localmente no Blender 5.2.3 LTS. Depois pusemos cada transferência numa pasta vazia própria e reabrimo-la numa cena nova do Blender.

@@ -8,7 +8,7 @@ date: 2026-12-04
 updated: 2026-12-04
 author: Jorge Rodríguez
 authorType: person
-keyword: "exportar GLB Blender"
+keyword: "exportar glb no blender"
 cta: "Ainda não tens uma cena do Blender para exportar? Carrega a fotografia de um produto e vê a pré-visualização gratuita dos ângulos antes de qualquer GLB ser criado."
 ---
 
@@ -105,6 +105,8 @@ O tamanho depende do destino do ficheiro. O [briefing de modelos 3D da Shopify](
 Exporta primeiro sem compressão e confirma que o aspeto está certo, e só depois reduz uma cópia. [Como comprimir um GLB](/pt/guias/comprimir-glb) compara Draco, Meshopt e a redução de texturas com resultados medidos. Para o que vai dentro do ficheiro, lê o [ficheiro GLB](/pt/guias/ficheiro-glb), e [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) se ainda não construíste o modelo.
 
 Se partires de uma fotografia em vez de uma cena do Blender, a pré-visualização dos ângulos do Easy Render é gratuita com uma conta, e o GLB chega pronto a usar. O custo de cada modelo concluído está nos [preços do Easy Render](/pt/precos).
+
+Se quem recebe pedir outro formato, [OBJ ou FBX](/pt/guias/obj-vs-fbx) explica o que leva cada ficheiro e como exportar as texturas. Para pôr o GLB numa cena de apresentação com um assistente, [o Blender MCP com o Claude](/pt/guias/blender-mcp-claude) mostra um primeiro teste seguro.
 
 ## Perguntas frequentes
 

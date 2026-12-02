@@ -178,4 +178,4 @@ No, a phone on a tripod, daylight from a window and a plain wall are enough. Wha
 
 ### Should you include measurements in the listing?
 
-Yes, always, measured by you with a tape: width, depth and height, plus seat height for chairs. Buyers check them against their space before they ask a question. Photos and 3D models do not carry reliable measurements, so the numbers in the text are what the buyer relies on when they decide.
+Yes, always, measured by you with a tape: width, depth and height, plus seat height for chairs. Buyers check them against their space before they ask a question. Write each one with its unit in the listing text, which is what the buyer relies on when they decide.

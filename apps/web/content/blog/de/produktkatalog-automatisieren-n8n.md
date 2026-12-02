@@ -74,7 +74,7 @@ Läuft der Erstellungsaufruf in einen Timeout, wiederhol ihn mit demselben Schl�
 
 Sie gibt eine Fotoversion frei, nicht die SKU für immer. Sie legt das Quellfoto neben die Vorschau, das Blatt mit den abgeleiteten Blickwinkeln, und prüft Form, Proportionen und die verdeckten Seiten, bevor ein Credit fällig wird.
 
-![Ansichtsblatt eines rechteckigen Esstischs aus Eiche: acht abgeleitete Ansichten rundherum und eine Nahaufnahme der Holzmaserung](/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp "Echtes Ansichtsblatt von Easy Render, verkleinert, aus dem einen Frontfoto, das die Zeile an die API geschickt hat: das, was vor dem bezahlten Bau freigegeben wird.")
+Ein echtes Ansichtenraster und was in jedem Feld zu zählen ist, zeigt der Ratgeber [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen).
 
 Speichere die Entscheidung zusammen mit der `source_version`, auf die sie sich bezieht. Ändert sich das Foto nach der Freigabe, gilt die Freigabe nicht mehr, und die Zeile geht zurück auf `new`. Diese eine Regel verhindert die meisten falschen Builds in einem Katalogdurchlauf.
 
@@ -82,7 +82,7 @@ Speichere die Entscheidung zusammen mit der `source_version`, auf die sie sich b
 
 Lies vor jedem bezahlten Schritt das aktuelle Angebot. `GET /api/credits` gibt dein Guthaben und die aktuellen Kosten zurück. Jeder Render liefert `renderCredits` und die schon darauf verbuchten `credits`, und die Differenz ist das, was sein Build noch kostet.
 
-Ein Standard-Build kostet heute {{renderCredits}} Credits, und die [Easy-Render-Preise](/de/preise) zeigen die Tarife und die höheren Qualitätsstufen. Gib eine Gesamtsumme für den Durchlauf frei und reservier in deiner Tabelle dagegen.
+Ein Standard-Build kostet heute {{renderCredits}} Credits, und die [Easy-Render-Preise](/de/preise) zeigen die Tarife und die höheren Qualitätsstufen. Gib eine Gesamtsumme für den Durchlauf frei und reservier in deiner Tabelle dagegen. Was ein freigegebenes Modell insgesamt kostet, Prüfzeit eingerechnet, steht in [Was kostet ein 3D-Modell für ein Produkt](/de/ratgeber/kosten-3d-modell-erstellen).
 
 Eine Zeile, die gerade baut, und eine Zeile, deren Build-Aufruf ohne Antwort in einen Timeout lief, zählen beide als ausgegeben, bis du ihren Endzustand gelesen hast. Sonst können zwei Durchgänge denselben Restbetrag sehen.
 

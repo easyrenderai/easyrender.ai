@@ -41,7 +41,7 @@ Para un programa que solo lee OBJ, el [convertidor 3D de Easy Render](/es/conver
 
 ## ¿Cómo preparas un mueble antes de colocarlo?
 
-Prepara cada pieza una vez, en su propio archivo, y guarda el resultado como la versión con la que ambientas. Los pasos usan Blender 5.2, donde los hemos probado, pero las comprobaciones sirven en cualquier programa.
+Prepara cada pieza una vez, en su propio archivo, y guarda el resultado como la versión con la que ambientas. Los pasos usan Blender 5.2, donde los hemos probado, pero las comprobaciones sirven en cualquier programa. Si prefieres pedírselo a Claude, la guía de [Blender MCP](/es/guias/blender-mcp-flujo-producto) explica cómo importar el GLB en una copia de la escena y colocarlo.
 
 1. **Revisa las unidades.** En Propiedades → Escena → Unidades, deja el sistema en Métrico y la escala de unidades en 1. La [especificación de glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) define todas las distancias en metros, así que con escala 1 las cifras que escribes son las reales. El [manual de Blender](https://docs.blender.org/manual/es/5.2/scene_layout/scene/properties.html) aclara que la escala de unidades solo cambia cómo se muestran los valores.
 2. **Importa y comprueba el frente.** La especificación de glTF dice que el frente de un modelo mira hacia +Z, y el importador de Blender lo deja de pie, con la altura en su eje Z. Pulsa el 1 del teclado numérico para la vista frontal: tienes que ver el frente del sofá, no su lateral. Si no, gíralo sobre Z y aplica la rotación con Ctrl+A.
@@ -59,7 +59,7 @@ Casi todo lo que hace que un mueble parezca pegado encima ocurre donde toca el s
 
 Esa comparación la hemos renderizado nosotros: la misma mesa auxiliar de Easy Render, una luz solar, Cycles a 256 muestras, una vez elevada 6 cm y otra apoyada en el suelo. La diferencia está donde las patas tocan el suelo y en ningún otro sitio.
 
-![Esquema de seis pasos de colocación en orden: orientar, fijar el origen, medidas de la ficha técnica, colocar en la estancia, igualar la luz y revisar desde las cámaras, cada uno con la comprobación que lo cierra](diagram:staging-placement-flow "Esquema: el orden en que colocamos un mueble 3D en una escena. Cada paso termina con una comprobación, así que un error se detecta donde empieza.")
+![Seis pasos de colocación en orden: orientar, fijar el origen, medidas de la ficha técnica, colocar en la estancia, igualar la luz y revisar desde las cámaras, cada uno con la comprobación que lo cierra](diagram:staging-placement-flow "Esquema: el orden en que colocamos un mueble 3D en una escena. Cada paso termina con una comprobación, así que un error se detecta donde empieza.")
 
 1. **Apóyala en el plano del suelo.** Con el origen en el suelo, pon la Z de la posición a la altura del suelo. Comprueba desde una vista lateral que ninguna pata se hunde.
 2. **Sepárala de las paredes y de otros muebles.** Pasa a la vista superior y revisa el hueco con el rodapié, el radiador y la pieza de al lado. Un mueble real casi nunca está pegado a la pared.

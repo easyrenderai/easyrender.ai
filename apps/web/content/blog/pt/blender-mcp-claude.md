@@ -101,6 +101,8 @@ O ficheiro do produto é o resultado aprovado, por isso o trabalho na cena não 
 
 Se quiseres outro acabamento no produto, muda-o onde o modelo foi criado e volta a descarregá-lo. No Blender, muda o chão, a luz ou a câmara, que é para isso que serve uma cena de apresentação.
 
+Para levar o mesmo produto a uma divisão inteira, [modelos 3D de móveis para home staging](/pt/guias/modelos-3d-moveis-home-staging) mostra como o assentar no chão e acertar a luz da cena.
+
 ## O que corre mal, e como o corriges?
 
 | Sintoma                                        | Causa provável                                            | Correção                                                    |
@@ -120,6 +122,8 @@ Mede o trabalho na cena à parte do modelo. Conta as mensagens até uma imagem a
 A cena também compensa quando o mesmo modelo segue para outro sítio. Uma exportação GLB limpa a partir do ficheiro preparado é explicada em [como exportar um GLB do Blender](/pt/guias/exportar-glb-blender), e o [guia de formatos de ficheiros 3D](/pt/guias/formatos-de-ficheiros-3d) ajuda-te a escolher entre GLB, OBJ e FBX para a ferramenta seguinte.
 
 Se preferires correr o passo do modelo dentro de uma automação, o [agente de IA do n8n com MCP](/pt/guias/cliente-mcp-n8n) põe a aprovação num fluxo. Para decidires como o modelo deve ser criado, começa por [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
+
+Para preparar os modelos de um catálogo inteiro antes de chegarem ao Blender, [automatizar um catálogo 3D no n8n](/pt/guias/automatizar-catalogo-de-produtos-n8n) controla as versões por SKU e limita o gasto de cada lote.
 
 ## Perguntas frequentes
 

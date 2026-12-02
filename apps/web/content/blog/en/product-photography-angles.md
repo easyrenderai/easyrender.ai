@@ -39,7 +39,7 @@ Retailers and brands that exchange catalogue images often follow the [GS1 produc
 | Beside a familiar object         | How can I picture the item in use? Check the actual measurements in the specifications. |
 | Same front angle on two variants | What changes when I select a different finish?                                          |
 
-Not every product needs every row. A ceramic mug needs the handle side and the inside; a sofa needs the back and the leg detail; a backpack needs the open top and the straps.
+Not every product needs every row. A ceramic mug needs the handle side and the inside; a sofa needs the back and the leg detail; a backpack needs the open top and the straps. The views and their order for footwear are in [shoe photography](/learn/shoe-photography).
 
 ## How do you pick the next photos after the lead?
 
@@ -61,9 +61,9 @@ Picture the camera walking around the product in 45-degree steps. That gives eig
 
 That circle is how the Easy Render angle sheet is laid out. It shows nine cells of the same product from one photo, and we use it as a planning tool: it shows which sides carry information before you set up the shoot.
 
-![The Easy Render bedside table model seen from the back-right three-quarter: the plain left side and the framed back panel in one view](/blog/figures/product-photography-angles/bedside-rear-quarter.webp "The Easy Render bedside table GLB rendered in Blender 5.2.3 from the back-right three-quarter, mesh and texture unchanged. Use views like this to plan the shoot; photograph the real back when the customer needs to check it.")
+![The Easy Render swivel chair model seen from a rear three-quarter: the curved back of the shell and the side of the seat in one view](/blog/figures/product-photography-angles/swivel-chair-rear-quarter.webp "The Easy Render swivel chair GLB rendered in Blender 5.2.3 from a rear three-quarter, mesh and texture unchanged. Use views like this to plan the shoot; photograph the real back when the customer needs to check it.")
 
-In this view of the bedside table model, the side and the back panel show together. That tells you the rear three-quarter is worth a real photo. If the real piece has a back finish or a fixing that a model cannot verify, photograph the back before you finish the listing.
+In this view of the swivel chair model, the back of the shell and the side of the seat show together. That tells you the rear three-quarter is worth a real photo. If the real piece has a back finish or a fixing that a model cannot verify, photograph the back before you finish the listing.
 
 ## How many photos should a product page have?
 

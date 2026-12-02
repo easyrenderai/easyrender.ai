@@ -105,7 +105,7 @@ Fija los objetivos antes de comparar y mide cada uno igual en los dos archivos. 
 | Gira con fluidez     | Gíralo diez segundos y fíjate en si salta                                  | Los dos giran bien, o solo lo hace él        |
 | La superficie se lee | Compara veta, costuras y etiquetas con el zoom al máximo                   | Normales y color llevan el detalle           |
 
-Abre los dos archivos en el [visor 3D de Easy Render](/es/visor-3d), que muestra triángulos, materiales, texturas y peso bajo el modelo, y así apuntas cifras y aspecto en el mismo sitio. Después repite la prueba del contorno en el visor que usa tu tienda, con su propia luz.
+Abre los dos archivos en el [visor 3D de Easy Render](/es/visor-3d), que muestra triángulos, materiales, texturas y peso bajo el modelo, y así apuntas cifras y aspecto en el mismo sitio. Después repite la prueba del contorno en el visor que usa tu tienda, con su propia luz, o en la plataforma donde lo publiques, comparadas en [alternativas a Sketchfab](/es/guias/alternativas-sketchfab).
 
 Si ninguno gana con claridad, quédate con el más detallado y reduce solo las partes ocultas. Un poco más de geometría apenas se nota en un móvil actual; un borde facetado a la vista resta confianza en cada visita.
 

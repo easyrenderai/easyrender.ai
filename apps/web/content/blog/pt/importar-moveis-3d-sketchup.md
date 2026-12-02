@@ -2,17 +2,17 @@
 
 group: "import-furniture-models-into-sketchup"
 topic: formats
-title: "Como importar móveis 3D para o SketchUp"
-description: "Leva o GLB de um móvel para o SketchUp: que edição o importa, os passos de importação, como conferir medidas e materiais e como o tornar um componente."
+title: "Importar GLB no SketchUp: móveis 3D passo a passo"
+description: "Importa o GLB de um móvel no SketchUp: que edição o lê, os passos de importação, como conferir medidas e materiais e como o tornar um componente."
 date: 2026-12-15
 updated: 2026-12-15
 author: Jorge Rodríguez
 authorType: person
-keyword: "importar móveis 3D SketchUp"
+keyword: "importar glb no sketchup"
 cta: "Precisas de um modelo para o SketchUp de uma peça de que só tens uma fotografia? Carrega a fotografia e vê primeiro a pré-visualização grátis dos ângulos."
 ---
 
-Para importar um móvel 3D para o SketchUp, usa a aplicação desktop num plano Pro ou Studio, versão 2024 ou posterior: escolhe File → Import, seleciona o GLB e deixa Preserve Drawing Origin ligado. Confere que a peça está de pé e coincide com a ficha técnica, e depois transforma-a num componente com os eixos na base.
+Para importar o GLB de um móvel no SketchUp, usa a aplicação desktop num plano Pro ou Studio, versão 2024 ou posterior: escolhe File → Import, seleciona o GLB e deixa Preserve Drawing Origin ligado. Confere que a peça está de pé e coincide com a ficha técnica, e depois transforma-a num componente com os eixos na base.
 
 ![Ilustração de um banco baixo com encosto, a metade esquerda estofada em verde-salva e a direita em argila cinzenta sob uma malha branca, sobre fundo escuro](/blog/illustrations/import-furniture-models-into-sketchup/hero.webp "Ilustração, não um resultado do Easy Render: um banco estofado desenhado metade com o tecido e metade como a malha que o SketchUp recebe ao importar.")
 
@@ -31,7 +31,7 @@ As [notas da versão 2024.0 do SketchUp Desktop](https://help.sketchup.com/en/re
 
 A linha da web vem da [página de gestão de ficheiros](https://help.sketchup.com/en/sketchup-web/file-management) do SketchUp for Web, que não inclui o glTF. Para um DAE, pede que ponhas as texturas numa pasta, comprimas essa pasta com o modelo num zip e importes o zip.
 
-![Diagrama de três caminhos do SketchUp: o desktop Pro ou Studio importa um GLB, o SketchUp for Web com subscrição recebe um COLLADA comprimido com texturas, o SketchUp Free só aceita um .skp; os três acabam em Make Component](diagram:sketchup-import-routes "Diagrama: o ficheiro que cada SketchUp aceita para um móvel. Os três caminhos acabam da mesma forma, com o modelo transformado num componente.")
+![Três caminhos do SketchUp: o desktop Pro ou Studio importa um GLB, o SketchUp for Web com subscrição recebe um COLLADA comprimido com texturas, o SketchUp Free só aceita um .skp; os três acabam em Make Component](diagram:sketchup-import-routes "Diagrama: o ficheiro que cada SketchUp aceita para um móvel. Os três caminhos acabam da mesma forma, com o modelo transformado num componente.")
 
 ## O que deves conferir no GLB antes de o importar?
 
@@ -67,7 +67,7 @@ Um componente é o que torna útil um modelo de móvel no SketchUp: colocas a pe
 4. **Escolhe Glue To: Horizontal.** A peça passa a colar-se ao chão e a outras faces horizontais quando a moves.
 5. **Deixa marcado Replace Selection with Component** e carrega em Create.
 
-![Diagrama de um aparador desenhado como uma caixa com os eixos do componente no canto inferior de trás: eixo vermelho ao longo da largura, verde ao longo da profundidade e azul para cima](diagram:component-insertion-point "Diagrama: onde pôr os eixos do componente de um móvel. Com a origem no canto de trás, no chão, cada cópia encaixa na parede e no chão num só movimento.")
+![Um aparador desenhado como uma caixa com os eixos do componente no canto inferior de trás: um eixo ao longo da largura, outro ao longo da profundidade e outro para cima, para a altura](diagram:component-insertion-point "Diagrama: onde pôr os eixos do componente de um móvel. Com a origem no canto de trás, no chão, cada cópia encaixa na parede e no chão num só movimento.")
 
 ## O que acontece aos materiais na importação?
 
@@ -95,7 +95,9 @@ Altera os materiais dentro do componente, para todas as cópias da peça no mode
 
 Se precisares de COLLADA, exporta-o de um programa que ainda o escreva. O Blender 5.2, que usámos na verificação acima, já não inclui o COLLADA nos [formatos de importação e exportação](https://docs.blender.org/manual/en/5.2/files/import_export.html) do seu manual.
 
-Para emagrecer um ficheiro denso antes de o importar, [como comprimir um GLB](/pt/guias/comprimir-glb) compara a redução da malha e das texturas com resultados medidos. [Que formato de ficheiro 3D escolher](/pt/guias/formatos-de-ficheiros-3d) explica onde encaixam o GLB, o USDZ, o OBJ e o FBX.
+Se o teu SketchUp não lê GLB e quem envia o modelo te oferece OBJ ou FBX, [OBJ ou FBX](/pt/guias/obj-vs-fbx) explica o que leva cada um e como chegam as texturas.
+
+Para emagrecer um ficheiro denso antes de o importar, [como comprimir um GLB](/pt/guias/comprimir-glb) compara a redução da malha e das texturas com resultados medidos, e [low poly ou high poly](/pt/guias/low-poly-vs-high-poly) diz que pormenor manter como geometria. [Que formato de ficheiro 3D escolher](/pt/guias/formatos-de-ficheiros-3d) explica onde encaixam o GLB, o USDZ, o OBJ e o FBX.
 
 ## Como sabes que a importação correu bem?
 

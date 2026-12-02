@@ -2,10 +2,10 @@
 
 group: "furniture-model-from-photo"
 topic: making
-title: "Modelo 3D de um móvel a partir de uma fotografia"
+title: "Modelo 3D de um móvel: o que a fotografia tem de mostrar"
 description: "Cria o modelo 3D de um móvel a partir de uma fotografia: o que mostrar em sofás, cadeiras e mesas, que materiais pedem cuidado e como conferir as pernas."
 date: 2026-11-27
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "modelo 3d de móvel a partir de foto"
@@ -88,7 +88,9 @@ Se a pré-visualização errar num destes pontos, corrige a fotografia em vez de
 3. Se todas as pernas e as costas estiverem certas, confirma a construção: um modelo normal custa {{renderCredits}} créditos, como indica a página de [preços do Easy Render](/pt/precos).
 4. Descarrega o GLB e o USDZ, e abre o GLB num visualizador no navegador, como a [Babylon.js Sandbox](https://sandbox.babylonjs.com/), antes de o pores numa página de produto.
 
-O modelo mantém a forma e os materiais da peça, não as medidas, por isso deixa as dimensões no texto do produto. Para veres a peça numa divisão pelo telemóvel, [realidade aumentada para móveis](/pt/guias/realidade-aumentada-moveis) explica o que testar no iPhone e no Android.
+Para veres a peça numa divisão pelo telemóvel, [realidade aumentada para móveis](/pt/guias/realidade-aumentada-moveis) explica o que testar no iPhone e no Android.
+
+Para a pôr numa cena renderizada de uma divisão, [modelos 3D de móveis para home staging](/pt/guias/modelos-3d-moveis-home-staging) mostra como a orientar, assentar no chão e iluminar.
 
 ## Confere um exemplo no visualizador de destino
 

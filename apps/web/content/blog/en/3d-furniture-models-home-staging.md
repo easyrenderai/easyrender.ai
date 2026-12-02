@@ -59,7 +59,7 @@ Most of what makes staged furniture look pasted in happens where it meets the fl
 
 We rendered that comparison ourselves: the same Easy Render side table, one sun light, Cycles at 256 samples, once raised by 6 cm and once standing on the floor. The difference shows where the legs meet the floor, and nowhere else.
 
-![Diagram of six placement steps in order: orient, set the origin, size from the spec sheet, place in the room, match the light, review from the cameras, each with the check that closes it](diagram:staging-placement-flow "Diagram: the order we place a furniture model in a room scene. Each step ends with one check, so an error is caught where it starts.")
+![Six placement steps in order: orient, set the origin, size from the spec sheet, place in the room, match the light, review from the cameras, each with the check that closes it](diagram:staging-placement-flow "Diagram: the order we place a furniture model in a room scene. Each step ends with one check, so an error is caught where it starts.")
 
 1. **Drop it on the floor plane.** With the origin on the floor, set the location's Z to the floor's height. Check from a side view that no leg sinks into the floor.
 2. **Clear the walls and the other pieces.** Switch to the Top view and check the gap between the piece and the skirting board, the radiator and the next piece. Real furniture is rarely flush against a wall.
@@ -93,7 +93,7 @@ Stagers often have a photo and nothing else: the client's own armchair, a vintag
 
 You check a free angle sheet with a free account, no card, and spend {{renderCredits}} credits only when you build the model. How the photo should look is in [how to make a 3D model of furniture from a photo](/learn/furniture-model-from-photo), and the other routes, from photogrammetry to a 3D artist, are compared in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
-If you edit the piece in Blender and need to send it on as a GLB, [how to export GLB from Blender with textures](/learn/blender-export-glb) covers the export settings.
+If you edit the piece in Blender and need to send it on as a GLB, [how to export GLB from Blender with textures](/learn/blender-export-glb) covers the export settings. To let Claude place it in the scene for you, [Blender MCP: stage a product model with Claude](/learn/blender-mcp-product-workflow) shows the steps.
 
 ## FAQ
 

@@ -29,7 +29,7 @@ En général, plus tu consacres de temps au modèle, plus il sera précis. Un ar
 | Logiciel de modélisation | Semaines de pratique, photos de référence, mesures | Une journée ou plus par meuble après apprentissage | Objets qui n'existent pas encore             | Proportions, textures, dépliage UV                      |
 | Photogrammétrie          | Objet sur place, 20 à 100 photos ou plus           | Une à deux heures de prise de vue, puis traitement | Détails réels de surface                     | Blanc uni, verre, métal poli                            |
 | LiDAR sur téléphone      | iPhone Pro ou iPad Pro, objet sur place            | Quelques minutes à tourner autour                  | Grandes formes simples, comme un canapé      | Moins de détails sur les pieds tournés et sièges tissés |
-| IA depuis une photo      | Une photo nette                                    | Vérification de la prévisualisation et du modèle   | Photo fournisseur d'un meuble inaccessible   | Photo d'un seul côté, aucune dimension mesurée          |
+| IA depuis une photo      | Une photo nette                                    | Vérification de la prévisualisation et du modèle   | Photo fournisseur d'un meuble inaccessible   | Photo d'un seul côté                                    |
 | Artiste 3D               | Photos, mesures et budget                          | Préparation du brief et validation des versions    | Modèle exact ou décliné en plusieurs tailles | Temps de préparation et de commande                     |
 
 Ce guide ne couvre pas l'impression 3D : il traite des modèles pour écrans, fiches produit et réalité augmentée. Une pièce à fabriquer demande un modèle CAO construit à partir de mesures : c'est un autre travail.
@@ -73,7 +73,7 @@ RealityScan commence le traitement après 20 images et en accepte jusqu'à 300. 
 
 RealityScan et Polycam fonctionnent sur téléphone ; [Meshroom](https://alicevision.org/), libre, sur ordinateur. La photogrammétrie restitue bien les détails réels des surfaces, mais peine sur le blanc uni, le verre et le métal poli : elle doit retrouver des points texturés d'une photo à l'autre.
 
-Le comparatif [photogrammétrie ou IA depuis une photo](/compare/photogrammetry-software) explique quand cette préparation vaut le coup.
+Le comparatif [photogrammétrie ou IA depuis une photo](/fr/comparatifs/logiciel-de-photogrammetrie) explique quand cette préparation vaut le coup.
 
 ## Méthode 3 : le scan LiDAR sur téléphone
 
@@ -94,7 +94,9 @@ Dans tous les outils, pars d'une photo nette de l'objet entier sur fond uni, pui
 
 Parmi ces outils, Easy Render dessine d'abord gratuitement neuf vues : huit autour de l'objet par pas de 45 degrés et une du dessus. Il construit ensuite le modèle, pour {{renderCredits}} crédits ({{renderPrice}}). Le détail est sur la [page des tarifs d’Easy Render](/fr/tarifs). [Envoie une photo](/fr)
 
-Il traite un objet à la fois : meuble, objet de décoration ou extérieur de bâtiment. Meshy et Tripo transforment aussi les images en modèles 3D et ajoutent le texte-vers-3D, avec leurs propres tarifs. Les pages [alternative à Meshy pour les photos produit](/compare/meshy) et [alternative à Tripo](/compare/tripo) les examinent.
+Il traite un objet à la fois : meuble, objet de décoration ou extérieur de bâtiment. Meshy et Tripo transforment aussi les images en modèles 3D et ajoutent le texte-vers-3D, avec leurs propres tarifs. Les pages [alternative à Meshy pour les photos produit](/fr/comparatifs/meshy) et [alternative à Tripo](/fr/comparatifs/tripo) les examinent.
+
+Pour choisir quels outils essayer selon l'entrée, l'export et la licence, lis [les générateurs de modèles 3D par IA](/fr/guides/meilleurs-generateurs-3d-ia).
 
 Pour comparer deux outils, utilise la même photo, affiche les résultats côte à côte et vérifie ces cinq points :
 
@@ -116,7 +118,7 @@ Un brief précis réduit les échanges. Prévois :
 - Les limites : 30 000 à 50 000 triangles, textures de 2048 pixels maximum et le moins de matériaux possible.
 - Le fichier source, comme le .blend, pour tes modifications futures.
 
-Fiverr et Upwork proposent des prestataires en modélisation produit. Demande un modèle d'exemple, idéalement de la même catégorie, avant de commander tout un catalogue. Coût, délais et choix de méthode sont détaillés dans [artiste 3D ou IA](/compare/3d-modeler-vs-ai).
+Fiverr et Upwork proposent des prestataires en modélisation produit. Demande un modèle d'exemple, idéalement de la même catégorie, avant de commander tout un catalogue. Coût, délais et choix de méthode sont détaillés dans [modeleur 3D ou IA](/fr/comparatifs/modeleur-3d-ou-ia).
 
 ## Combien coûte un modèle 3D ?
 
@@ -142,7 +144,7 @@ Prends un lampadaire avec abat-jour en lin et tige en laiton. Dans Blender, un d
 
 La photogrammétrie peine avec le laiton poli, qui reflète la pièce et perturbe les correspondances. Les professionnels du scan matifient parfois les parties brillantes avec un spray temporaire, ce que tu éviterais sur un meuble à vendre.
 
-L'image-vers-3D tire d'une bonne photo de catalogue la forme générale et la couleur de l'abat-jour. Vérifie la tige : une partie aussi fine peut être difficile à lire sur l'image et devenir plus épaisse ou courbée.
+L'image-vers-3D tire d'une bonne photo de catalogue la forme générale et la couleur de l'abat-jour. Vérifie la tige fine sous tous les angles dans la prévisualisation avant de construire le modèle.
 
 Notre choix : l'image-vers-3D si tu n'as que la photo du fournisseur, la photogrammétrie avec le laiton masqué si tu possèdes la lampe, un artiste si elle est au centre de ta campagne.
 
@@ -150,20 +152,19 @@ Notre choix : l'image-vers-3D si tu n'as que la photo du fournisseur, la photogr
 
 Chaque méthode a ses difficultés et des causes habituelles. Voici comment examiner un résultat incorrect.
 
-| Méthode             | Symptôme                               | Cause                                         | Correction                                                            |
-| ------------------- | -------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------- |
-| Logiciel            | Modèle tourné ou de taille inattendue  | Échelle et rotation non appliquées            | Applique toutes les transformations puis réexporte                    |
-| Logiciel            | Fil du bois étiré sur une face         | Mauvais dépliage UV                           | Vérifie avec un damier et déplie cette face à nouveau                 |
-| Photogrammétrie     | Trous dans un plateau blanc uni        | Aucun repère entre les photos                 | Photographie par temps couvert ou choisis une autre méthode           |
-| Photogrammétrie     | Dessous absent ou confondu avec le sol | Dessous jamais photographié                   | Accepte-le ou fais une seconde séance avec l'objet couché             |
-| LiDAR               | Pieds fins bosselés ou absents         | Détails trop fins pour le capteur             | Choisis la photogrammétrie pour ce meuble                             |
-| IA depuis une photo | Dos différent du vrai meuble           | Cette face était absente de la photo          | Utilise une photo de trois quarts ou ajoute une note sur le dos       |
-| IA depuis une photo | Logo ou étiquette flous                | Détails difficiles à lire sur une seule photo | Garde le logo dans les photos plutôt que dans le modèle               |
-| Artiste             | Retard ou modèle incorrect             | Brief sans dimensions, formats ou limites     | Fournis photos, mesures, formats et nombre de triangles dès le départ |
+| Méthode             | Symptôme                               | Cause                                     | Correction                                                            |
+| ------------------- | -------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------- |
+| Logiciel            | Modèle tourné ou de taille inattendue  | Échelle et rotation non appliquées        | Applique toutes les transformations puis réexporte                    |
+| Logiciel            | Fil du bois étiré sur une face         | Mauvais dépliage UV                       | Vérifie avec un damier et déplie cette face à nouveau                 |
+| Photogrammétrie     | Trous dans un plateau blanc uni        | Aucun repère entre les photos             | Photographie par temps couvert ou choisis une autre méthode           |
+| Photogrammétrie     | Dessous absent ou confondu avec le sol | Dessous jamais photographié               | Accepte-le ou fais une seconde séance avec l'objet couché             |
+| LiDAR               | Pieds fins bosselés ou absents         | Détails trop fins pour le capteur         | Choisis la photogrammétrie pour ce meuble                             |
+| IA depuis une photo | Dos différent du vrai meuble           | Cette face était absente de la photo      | Utilise une photo de trois quarts ou ajoute une note sur le dos       |
+| Artiste             | Retard ou modèle incorrect             | Brief sans dimensions, formats ou limites | Fournis photos, mesures, formats et nombre de triangles dès le départ |
 
 ## Quelles limites pour chaque méthode ?
 
-Une photo ne fournit pas de dimensions mesurées. Un scan ne capture pas ce que l'appareil ne voit pas, par exemple le dessous d'un canapé posé au sol. Modéliser soi-même demande un apprentissage ; faire appel à un artiste demande du temps pour préparer et suivre la commande.
+Un scan ne capture pas ce que l'appareil ne voit pas, par exemple le dessous d'un canapé posé au sol. Modéliser soi-même demande un apprentissage ; faire appel à un artiste demande du temps pour préparer et suivre la commande.
 
 Les cinq méthodes traitent un objet à la fois ; une pièce entièrement meublée est un autre projet. [La 3D pour l'e-commerce](/fr/guides/modeles-3d-e-commerce) compare les méthodes pour un catalogue ; [vendre des meubles vintage](/fr/guides/vendre-des-meubles-vintage) traite les pièces uniques.
 
@@ -183,7 +184,7 @@ Oui, avec un outil image-vers-3D : les côtés hors champ sont déduits de cette
 
 ### Est-ce la même chose qu'un modèle pour impression 3D ?
 
-Non : un modèle pour l'écran ou la réalité augmentée doit avoir un aspect fidèle ; l'impression exige des mesures exactes et un volume fermé. L'image-vers-3D et la plupart des scans visent le premier usage. Easy Render exporte GLB et USDZ, pas de STL ; pour fabriquer une pièce, utilise la CAO avec des mesures.
+Non : un modèle pour l'écran ou la réalité augmentée doit avoir un aspect fidèle ; l'impression exige des mesures exactes et un volume fermé. L'image-vers-3D et la plupart des scans visent le premier usage. Pour fabriquer une pièce, utilise la CAO avec des mesures.
 
 ### Combien de triangles doit avoir un modèle 3D ?
 

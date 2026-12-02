@@ -2,13 +2,13 @@
 
 group: "jewelry-photography"
 topic: photography
-title: "Fotografia di gioielli: come controllare i riflessi"
-description: "Fotografia di gioielli con metallo e pietre ben leggibili: luce diffusa, cartoncini neri per i bordi, tutto il pezzo a fuoco e colori affidabili."
+title: "Fotografare gioielli: come controllare i riflessi"
+description: "Fotografare gioielli con metallo e pietre ben leggibili: luce diffusa, cartoncini neri per i bordi, tutto il pezzo a fuoco e colori affidabili."
 date: 2026-12-07
 updated: 2026-12-07
 author: Jorge Rodríguez
 authorType: person
-keyword: "fotografia gioielli"
+keyword: "fotografare gioielli"
 cta: "Hai una foto pulita e ben illuminata del tuo gioiello? Caricala e controlla l’anteprima gratuita delle angolazioni prima di spendere un credito."
 ---
 
@@ -115,7 +115,7 @@ Correggi una cosa per scatto e confrontala al 100% con quello precedente. I dife
 
 ## Quali dimensioni e formati chiedono i negozi?
 
-Scatta in grande ed esporta una copia per ogni canale. Google Merchant Center accetta JPEG, WebP e PNG tra gli altri formati, chiede [almeno 500 x 500 pixel e consiglia circa 1500 x 1500](https://support.google.com/merchants/answer/6324350?hl=it), e rifiuta file oltre i 64 megapixel o i 16 MB. Rifiuta anche bordi, filigrane e testo promozionale sull’immagine del prodotto.
+Scatta in grande ed esporta una copia per ogni canale. Google Merchant Center accetta JPEG, WebP e PNG tra gli altri formati, dal 31 gennaio 2027 chiede [almeno 500 x 500 pixel e consiglia circa 1500 x 1500](https://support.google.com/merchants/answer/6324350?hl=it), e rifiuta file oltre i 64 megapixel o i 16 MB. Rifiuta anche bordi, filigrane e testo promozionale sull’immagine del prodotto.
 
 Sul tuo negozio il peso della pagina conta quanto i pixel. La [guida di Shopify alla fotografia di prodotto](https://help.shopify.com/it/manual/products/product-media/product-photography) suggerisce di puntare a immagini prodotto non più grandi di circa 200 KB, quindi esporta una copia compressa per la pagina e conserva l’originale a piena risoluzione per lo zoom e i marketplace.
 

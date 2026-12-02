@@ -84,7 +84,6 @@ Alcuni lavori hanno bisogno di una persona, perché il modello si costruisce su 
 - **Animazione.** Cassetti che si aprono, un meccanismo pieghevole, un esploso per una pubblicità.
 - **Modelli pronti per i videogiochi.** Modelli con rig, livelli di dettaglio e impostazioni specifiche per Unity o Unreal.
 - **Prodotti che non esistono ancora.** Un prototipo da mostrare prima del primo esemplare non ha una foto da cui partire.
-- **Prodotti non ancora lanciati e sotto NDA.** I modelli di Easy Render compaiono nella galleria pubblica per impostazione predefinita, quindi per un lancio che non puoi ancora mostrare va meglio un contratto con un modellatore.
 - **Un solo pezzo di punta.** Se un'intera campagna ruota intorno a una sedia, può valere la pena investire in materiali curati a mano.
 
 ## Quando conviene l'IA da una foto?

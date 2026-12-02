@@ -194,44 +194,44 @@ export const componentInsertionPoint = defineDiagram(
     en: {
       origin: 'Insertion point',
       originNote: 'back corner, on the floor',
-      red: 'red: width',
-      green: 'green: depth',
-      blue: 'blue: up',
+      width: 'Width',
+      depth: 'Depth',
+      height: 'Height',
     },
     es: {
       origin: 'Punto de inserción',
       originNote: 'esquina trasera, en el suelo',
-      red: 'rojo: ancho',
-      green: 'verde: fondo',
-      blue: 'azul: arriba',
+      width: 'Ancho',
+      depth: 'Fondo',
+      height: 'Alto',
     },
     fr: {
       origin: 'Point d’insertion',
       originNote: 'coin arrière, au sol',
-      red: 'rouge : largeur',
-      green: 'vert : profondeur',
-      blue: 'bleu : haut',
+      width: 'Largeur',
+      depth: 'Profondeur',
+      height: 'Hauteur',
     },
     pt: {
       origin: 'Ponto de inserção',
       originNote: 'canto de trás, no chão',
-      red: 'vermelho: largura',
-      green: 'verde: profundidade',
-      blue: 'azul: para cima',
+      width: 'Largura',
+      depth: 'Profundidade',
+      height: 'Altura',
     },
     de: {
       origin: 'Einfügepunkt',
       originNote: 'hintere Ecke, am Boden',
-      red: 'rot: Breite',
-      green: 'grün: Tiefe',
-      blue: 'blau: oben',
+      width: 'Breite',
+      depth: 'Tiefe',
+      height: 'Höhe',
     },
     it: {
       origin: 'Punto di inserimento',
       originNote: 'angolo posteriore, a terra',
-      red: 'rosso: larghezza',
-      green: 'verde: profondità',
-      blue: 'blu: alto',
+      width: 'Larghezza',
+      depth: 'Profondità',
+      height: 'Altezza',
     },
   },
   function ComponentInsertionPoint({ t }) {
@@ -297,20 +297,30 @@ export const componentInsertionPoint = defineDiagram(
           strokeWidth={3}
         />
         <circle cx={origin.x} cy={origin.y} r={8} className="fill-foreground" />
+        {/* The axes are named by what they measure: the drawing is greyscale, so no colour names. */}
         <Label x={540} y={origin.y + 36} textAnchor="end">
-          {t.red}
+          {t.width}
         </Label>
         <Label x={origin.x - 120} y={origin.y + 122}>
-          {t.green}
+          {t.depth}
         </Label>
         <Label x={origin.x + 10} y={origin.y - 196}>
-          {t.blue}
+          {t.height}
         </Label>
-        <circle cx={222} cy={318} r={8} className="fill-foreground" />
-        <Label x={240} y={326}>
+        {/* One point only: a leader line ties the note to the origin instead of a second dot. */}
+        <line
+          x1={origin.x + 5}
+          y1={origin.y + 7}
+          x2={242}
+          y2={322}
+          className={SOFT}
+          strokeWidth={2}
+          strokeDasharray="4 4"
+        />
+        <Label x={250} y={334}>
           {t.origin}
         </Label>
-        <Label x={240} y={354} isMuted>
+        <Label x={250} y={362} isMuted>
           {t.originNote}
         </Label>
       </Drawing>

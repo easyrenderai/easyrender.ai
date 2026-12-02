@@ -113,9 +113,9 @@ If you want a different finish on the product, change it where the model was mad
 
 Measure the scene work separately from the model. Count the messages to an accepted still, the undo steps, and how many stills match your shot list on the first render. If a new product needs as many messages as the first one did, write the instructions down as a fixed script instead.
 
-The staging also pays off when the same model goes elsewhere. A clean GLB export from the staged file is covered in [how to export GLB from Blender](/learn/blender-export-glb), and [the 3D file formats guide](/learn/3d-file-formats) helps you choose between GLB, OBJ and FBX for the next tool.
+The staging also pays off when the same model goes elsewhere. A clean GLB export from the staged file is covered in [how to export GLB from Blender](/learn/blender-export-glb), and [the 3D file formats guide](/learn/3d-file-formats) helps you choose between GLB, OBJ and FBX for the next tool, and [OBJ vs FBX](/learn/obj-vs-fbx) covers what each handoff file carries.
 
-If you would rather run the model step inside an automation, [the n8n AI agent with MCP](/learn/n8n-ai-agent-3d-mcp) puts the approval gate in a workflow. To decide how the model should be made in the first place, start with [how to make a 3D model](/learn/how-to-make-a-3d-model).
+If you would rather run the model step inside an automation, [the n8n AI agent with MCP](/learn/n8n-ai-agent-3d-mcp) puts the approval gate in a workflow, and [automating a 3D product catalog in n8n](/learn/n8n-batch-3d-catalog) runs it for a whole range. To decide how the model should be made in the first place, start with [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
 ## FAQ
 

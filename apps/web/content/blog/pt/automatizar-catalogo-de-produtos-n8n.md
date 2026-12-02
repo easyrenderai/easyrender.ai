@@ -74,7 +74,7 @@ Se a chamada de criação expirar, repete-a com a mesma chave e a mesma imagem. 
 
 Quem revê aprova uma versão da fotografia, não o SKU para sempre. Olha para a fotografia de origem ao lado da pré-visualização, a folha de ângulos com as vistas previstas, e confere a forma, as proporções e os lados escondidos antes de se gastar um crédito.
 
-![Folha de ângulos de uma mesa de jantar retangular em carvalho: oito vistas previstas à volta e um pormenor do veio da madeira](/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp "Folha de ângulos real do Easy Render, reduzida, gerada a partir da única fotografia frontal que a linha enviou à API: o que se aprova antes da criação paga.")
+Uma folha de ângulos real, e o que contar em cada célula, está em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias).
 
 Guarda a decisão com a `source_version` a que se refere. Se a fotografia mudar depois da aprovação, a aprovação deixa de valer e a linha volta a `new`. Essa regra sozinha evita a maioria das criações erradas num lote de catálogo.
 
@@ -83,6 +83,8 @@ Guarda a decisão com a `source_version` a que se refere. Se a fotografia mudar 
 Lê a cotação atual antes de cada passo pago. `GET /api/credits` devolve o teu saldo e os custos em vigor. Cada render devolve `renderCredits` e os `credits` já registados, e a diferença é o que ainda custa. Uma criação normal custa hoje {{renderCredits}} créditos; os [preços do Easy Render](/pt/precos) mostram os planos e as qualidades superiores.
 
 Aprova um total para o lote e vai descontando dele na tua tabela. Uma linha em construção e uma linha cuja chamada de criação expirou sem resposta contam as duas como gastas até leres o estado final. Caso contrário, duas passagens podem ver o mesmo saldo disponível.
+
+Para saberes que total aprovar, [quanto custa um modelo 3D de produto](/pt/guias/custo-modelo-3d-de-produto) conta o custo por modelo aprovado, com as tentativas rejeitadas e o tempo de revisão.
 
 | Parcela de créditos | Conta-a a partir de                  | Liberta-a quando                            |
 | ------------------- | ------------------------------------ | ------------------------------------------- |

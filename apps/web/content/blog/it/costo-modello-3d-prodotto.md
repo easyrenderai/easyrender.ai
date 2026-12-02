@@ -65,7 +65,7 @@ Il calcolo è 160 diviso 3. Dividendo per i quattro modelli tentati ottieni 40 e
 
 Con la generazione da una foto il prezzo di ogni costruzione è fisso, quindi la variabile diventa quante costruzioni e quanto controllo servono per ogni prodotto. Verifica che cosa coprono davvero i crediti nel piano che useresti: texture, nuovi tentativi e download.
 
-Meshy, per esempio, documenta il [costo in crediti di ogni attività](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) separatamente dall’[accesso ai download](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Leggi entrambe le pagine prima di confrontare un prezzo a modello.
+Meshy, per esempio, documenta il [costo in crediti di ogni attività](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) separatamente dall’[accesso ai download](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Leggi entrambe le pagine prima di confrontare un prezzo a modello. Per mettere a confronto più strumenti sulle stesse foto, segui la prova di [modellazione 3D con IA: i generatori da provare](/it/guide/migliori-generatori-3d-ia).
 
 Su Easy Render l’anteprima delle angolazioni è gratuita con un account gratuito, senza carta, e un modello completato di qualità standard costa {{renderCredits}} crediti, cioè {{renderPrice}} a {{creditPrice}} per credito. I [prezzi di Easy Render](/it/prezzi) elencano i piani e le qualità di costruzione superiori, quindi controlla il preventivo della qualità scelta prima di approvare una costruzione.
 

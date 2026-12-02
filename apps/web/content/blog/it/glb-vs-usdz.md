@@ -2,13 +2,13 @@
 
 group: "glb-vs-usdz"
 topic: formats
-title: "GLB o USDZ: quale file serve a ogni dispositivo?"
-description: "Il GLB fa girare il visualizzatore web e l’AR su Android, lo USDZ apre AR Quick Look su iPhone. Come tenere allineati i due file e controllarli."
+title: "Da GLB a USDZ: quale file serve a ogni dispositivo?"
+description: "Il GLB serve al visualizzatore web e all’AR su Android, lo USDZ apre AR Quick Look su iPhone. Come ricavare lo USDZ dal GLB e tenere allineati i due file."
 date: 2026-12-10
 updated: 2026-12-10
 author: Jorge Rodríguez
 authorType: person
-keyword: "glb vs usdz"
+keyword: "glb to usdz"
 cta: "Vuoi il GLB e lo USDZ da una sola foto del prodotto? Caricala e controlla l’anteprima gratuita delle angolazioni prima che venga costruito qualcosa."
 ---
 
@@ -52,6 +52,7 @@ No. Decidi in base alle esperienze che offre la pagina, poi consegna solo ciò c
 - **AR su entrambi i telefoni dalla tua pagina:** un GLB, più uno USDZ tuo oppure un visualizzatore che lo costruisce. La [documentazione di model-viewer](https://modelviewer.dev/docs/) spiega che senza `ios-src` genera al volo uno USDZ quando si preme il pulsante AR.
 - **Un negozio Shopify:** la [pagina di Shopify sui tipi di media del prodotto](https://help.shopify.com/it/manual/products/product-media/product-media-types) accetta GLB e USDZ e converte i file in modo che esistano entrambe le versioni.
 - **Un modello da mandare a chi usa un iPhone:** lo USDZ, perché si apre direttamente dal messaggio.
+- **Un embed su un portfolio o su una pagina ospitata:** il GLB. Le [alternative a Sketchfab per pubblicare modelli 3D](/it/guide/alternative-a-sketchfab) confrontano dove ospitarlo e come ciascuna apre l’AR.
 
 Il nostro verdetto: tieni il GLB come file che gestisci, e tratta lo USDZ come una copia ricavata da quello. Quando è una piattaforma a costruire lo USDZ per te, apri comunque quella copia su un iPhone una volta per prodotto.
 

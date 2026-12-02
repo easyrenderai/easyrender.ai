@@ -2,10 +2,10 @@
 
 group: how-to-make-a-3d-model
 topic: making
-title: "Como criar um modelo 3D: cinco formas, com ou sem prática"
+title: "Como criar um modelo 3D: cinco métodos, com ou sem prática"
 description: "Cinco formas de criar um modelo 3D, do Blender a uma só fotografia: o que cada método pede, quanto tempo leva, onde falha e como escolher."
 date: 2026-11-16
-updated: 2026-11-30
+updated: 2026-12-02
 keyword: criar modelo 3d
 author: Jorge Rodríguez
 authorType: person
@@ -31,7 +31,7 @@ A precisão acompanha, em traços gerais, o esforço. Um artista que trabalha a 
 | Modelar num programa          | Semanas de prática, fotografias de referência, medidas | Objetos que ainda não existem                                  | Proporções, texturas e mapeamento UV                   |
 | Fotogrametria                 | O objeto à mão, 20 a 100 ou mais fotografias           | Pormenor real da superfície                                    | Superfícies brancas lisas, vidro, metal polido         |
 | LiDAR no telemóvel            | Um iPhone Pro ou iPad Pro, o objeto à mão              | Formas grandes e simples, como um sofá                         | Menos pormenor: pernas torneadas, assentos entrançados |
-| IA a partir de uma fotografia | Uma fotografia nítida                                  | Peças a que só tens acesso através da fotografia do fornecedor | As costas são uma estimativa, sem medidas              |
+| IA a partir de uma fotografia | Uma fotografia nítida                                  | Peças a que só tens acesso através da fotografia do fornecedor | As costas são uma estimativa                           |
 | Encomendar a um artista 3D    | Fotografias, medidas e orçamento                       | Modelos exatos, ou um modelo em vários tamanhos                | Tempo de briefing e de encomenda                       |
 
 Há uma coisa que nada disto cobre: a impressão 3D. Este guia trata de modelos para ecrãs, fichas de produto e RA. Uma peça para imprimir precisa de um modelo CAD feito a partir de medidas reais, o que é outro trabalho.
@@ -82,9 +82,11 @@ O método é o mesmo em todas as ferramentas: uma fotografia nítida do objeto i
 ![Uma jarra de grés mate na fotografia de catálogo, de frente e sobre fundo branco](/showcase/vase.jpg "A única fotografia.")
 ![O modelo 3D que o Easy Render construiu a partir dessa fotografia, uma jarra de grés clara num visualizador que se pode rodar](/showcase/vase.glb "O modelo que o Easy Render construiu a partir dela, através de uma folha de ângulos grátis, com as texturas comprimidas para esta página: 16 708 triângulos. Roda-o e confere as costas, que a fotografia nunca mostrou.")
 
-O Easy Render é uma destas ferramentas. Desenha primeiro uma folha grátis com nove vistas, oito à volta do objeto em passos de 45 graus e uma de cima, e constrói depois o modelo a partir dessas vistas; um modelo pronto custa {{renderCredits}} créditos ({{renderPrice}}). Modela objetos isolados, como mobiliário, decoração e fachadas de edifícios, não divisões inteiras, e os logótipos pequenos podem ficar pouco nítidos. [Carregar uma fotografia](/pt#try)
+O Easy Render é uma destas ferramentas. Desenha primeiro uma folha grátis com nove vistas, oito à volta do objeto em passos de 45 graus e uma de cima, e constrói depois o modelo a partir dessas vistas; um modelo pronto custa {{renderCredits}} créditos ({{renderPrice}}). Modela objetos isolados, como mobiliário, decoração e fachadas de edifícios, não divisões inteiras. [Carregar uma fotografia](/pt#try)
 
 O Meshy e o Tripo também transformam imagens em modelos 3D e incluem a geração a partir de texto, ou text-to-3D, cada um com preços próprios. Experimenta a mesma fotografia em duas ferramentas antes de escolheres uma para um catálogo, e compara as costas, o número de pernas e portas, a textura em ecrã inteiro e o peso do ficheiro. Uma análise mais próxima está em [alternativa ao Meshy](/pt/comparacoes/meshy) e [alternativa ao Tripo](/pt/comparacoes/tripo).
+
+Para testar mais ferramentas com as mesmas fotografias, [como escolher um gerador de modelos 3D com IA](/pt/guias/melhores-geradores-3d-com-ia) diz o que avaliar em cada uma.
 
 ## Método 5: encomenda-o a um artista 3D
 
@@ -114,11 +116,25 @@ Pega num candeeiro de pé com cúpula de linho e haste de latão. No Blender, qu
 
 A fotogrametria tem dificuldade com o latão polido, que reflete a divisão e baralha o emparelhamento. Quem digitaliza por profissão mateia as partes brilhantes com um spray temporário, algo que não farias a uma peça em stock.
 
-O image-to-3D, a partir de uma fotografia de catálogo limpa, acerta na forma geral e na cor da cúpula. A haste fina é a parte a conferir, porque as peças finas podem sair tortas ou mais grossas do que são.
+O image-to-3D, a partir de uma fotografia de catálogo limpa, acerta na forma geral e na cor da cúpula. Confere a haste fina de todos os lados na pré-visualização antes de gerar o modelo.
+
+## O que corre mal com cada método?
+
+Cada método falha à sua maneira, e cada falha tem uma causa habitual. Esta é a lista para comparar com um mau resultado.
+
+| Método                        | O que vês                                       | Causa                                                          | Solução                                                                   |
+| ----------------------------- | ----------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Programa                      | O modelo chega rodado ou com o tamanho errado   | A escala e a rotação do objeto nunca foram aplicadas           | Aplica todas as transformações e exporta de novo                          |
+| Programa                      | O veio da madeira estica-se numa face           | Um desdobramento UV mal feito                                  | Confere com uma textura de xadrez e volta a desdobrar essa face           |
+| Fotogrametria                 | Buracos num tampo de mesa branco e liso         | O programa não encontra nada para emparelhar entre fotografias | Fotografa num dia nublado, ou escolhe outro método para essa peça         |
+| Fotogrametria                 | A base falta ou funde-se com o chão             | A parte de baixo nunca foi fotografada                         | Aceita-o, ou faz uma segunda sessão com a peça deitada                    |
+| LiDAR                         | As pernas finas saem deformadas ou não aparecem | São mais finas do que o sensor consegue distinguir             | Usa fotogrametria para essa peça                                          |
+| IA a partir de uma fotografia | As costas não correspondem à peça               | A fotografia nunca mostrou esse lado                           | Usa uma fotografia a três quartos, ou acrescenta uma nota sobre as costas |
+| Artista                       | O modelo chega atrasado ou errado               | Uma encomenda sem medidas, formatos nem orçamento              | Envia logo fotografias, medidas, formatos e um orçamento de triângulos    |
 
 ## Quais são os limites de cada método?
 
-Os modelos feitos a partir de uma fotografia não trazem medidas. As digitalizações perdem o que a câmara não conseguiu ver, como a parte de baixo de um sofá assente no chão. Os modelos feitos por ti exigem tempo de aprendizagem, e os encomendados a um artista dependem da disponibilidade dele e das revisões.
+As digitalizações perdem o que a câmara não conseguiu ver, como a parte de baixo de um sofá assente no chão. Os modelos feitos por ti exigem tempo de aprendizagem, e os encomendados a um artista dependem da disponibilidade dele e das revisões.
 
 Este guia centra-se na criação de modelos de objetos isolados. Uma divisão inteira mobilada é um trabalho diferente de uma cadeira. Para vender mobiliário e decoração, [modelos 3D para ecommerce](/pt/guias/modelos-3d-para-ecommerce) compara os caminhos para um catálogo, e [vender móveis vintage online](/pt/guias/vender-moveis-vintage) trata das peças únicas.
 
@@ -138,7 +154,7 @@ Sim, com uma ferramenta de image-to-3D, que deduz os lados que a câmara não vi
 
 ### É o mesmo que fazer um modelo para impressão 3D?
 
-Não: os modelos para ecrãs e RA têm de parecer certos, e os de impressão precisam de medidas exatas e de uma forma fechada e imprimível. O image-to-3D e a maioria das digitalizações produzem o primeiro tipo; o Easy Render, por exemplo, exporta GLB e USDZ para a web e para RA, não STL. Para imprimir, usa CAD e medidas reais.
+Não: os modelos para ecrãs e RA têm de parecer certos, e os de impressão precisam de medidas exatas e de uma forma fechada e imprimível. O image-to-3D e a maioria das digitalizações produzem o primeiro tipo. Para imprimir, usa CAD e medidas reais.
 
 ### Em que formato deve estar um modelo 3D?
 

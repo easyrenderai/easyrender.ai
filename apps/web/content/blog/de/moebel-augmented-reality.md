@@ -22,8 +22,6 @@ Mit Augmented Reality stellen Kunden ein 3D-Modell eines Stuhls oder Tischs übe
 
 Sie zeigt das Möbel im eigenen Raum: seine Form, seine Oberfläche und wie es neben dem Sofa wirkt, das schon dasteht. Das Smartphone erkennt den Boden, stellt das Modell darauf, und man kann darum herumgehen oder es mit dem Finger verschieben.
 
-Was AR nicht übernimmt, ist das Nachmessen. Ein Viewer zeigt ein Modell in der Größe, die in seiner Datei steht, und mit zwei Fingern lässt es sich größer oder kleiner ziehen. Lass Breite, Tiefe und Höhe, die du gemessen hast, im Angebot neben der jeweiligen Variante stehen und sieh AR als Hilfe, um den Stil zu beurteilen.
-
 ## Welcher AR-Weg öffnet sich auf welchem Gerät?
 
 Jede Plattform hat ihren eigenen Viewer, und jeder will seine eigene Datei. Apples [AR Quick Look](https://developer.apple.com/quick-look-gallery/) öffnet USDZ-Dateien aus Safari auf iPhone und iPad. Googles [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=de) öffnet GLB- oder glTF-Dateien auf Android-Smartphones mit ARCore, also den Google Play-Diensten für AR.
@@ -71,20 +69,22 @@ Schreib für jeden Durchlauf Smartphone, Browser, Variante und Beobachtung auf. 
 
 Die meisten AR-Fehler kommen aus der Datei, nicht vom Smartphone. Die [glTF-Spezifikation](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) legt die Regeln fest, denen jede GLB folgt: +Y ist oben, die Vorderseite zeigt nach +Z, und eine Einheit ist ein Meter.
 
-| Was du siehst                              | Häufige Ursache                                                       | Was du korrigierst                                                             |
-| ------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Das Möbel steht zuerst seitlich            | Die Vorderseite zeigte beim Export nicht nach +Z                      | In Blender drehen, die Rotation anwenden und neu exportieren                   |
-| Die Füße schweben über dem Boden           | Der tiefste Punkt des Modells liegt über seinem Ursprung              | Das Modell so verschieben, dass die Basis auf Höhe null steht                  |
-| Das Möbel wirkt winzig oder riesig         | Falsche Einheiten beim Export oder keine gemessene Größe in der Datei | Größe in einem Viewer prüfen und die Maße im Angebot lassen                    |
-| Die Oberfläche unterscheidet sich je Gerät | USDZ und GLB stammen aus verschiedenen Versionen des Modells          | Die USDZ aus der aktuellen GLB erzeugen und beide neu testen                   |
-| Die falsche Farbe öffnet sich              | QR-Code oder Button zeigen auf die Standardvariante                   | Jeder Variante ihr eigenes Modell und ihren eigenen Link zuordnen              |
-| Die Kamera findet den Boden nie            | Wenig Licht, ein glänzender einfarbiger Boden oder ein Gerät ohne AR  | Bei Tageslicht auf strukturiertem Boden testen, Fotos als Ausweichweg behalten |
+| Was du siehst                              | Häufige Ursache                                                      | Was du korrigierst                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Das Möbel steht zuerst seitlich            | Die Vorderseite zeigte beim Export nicht nach +Z                     | In Blender drehen, die Rotation anwenden und neu exportieren                   |
+| Die Füße schweben über dem Boden           | Der tiefste Punkt des Modells liegt über seinem Ursprung             | Das Modell so verschieben, dass die Basis auf Höhe null steht                  |
+| Das Möbel wirkt winzig oder riesig         | Falsche Einheiten beim Export                                        | Maßstab in Blender prüfen, anwenden und neu exportieren                        |
+| Die Oberfläche unterscheidet sich je Gerät | USDZ und GLB stammen aus verschiedenen Versionen des Modells         | Die USDZ aus der aktuellen GLB erzeugen und beide neu testen                   |
+| Die falsche Farbe öffnet sich              | QR-Code oder Button zeigen auf die Standardvariante                  | Jeder Variante ihr eigenes Modell und ihren eigenen Link zuordnen              |
+| Die Kamera findet den Boden nie            | Wenig Licht, ein glänzender einfarbiger Boden oder ein Gerät ohne AR | Bei Tageslicht auf strukturiertem Boden testen, Fotos als Ausweichweg behalten |
 
 Um eine Datei vor dem Ausrollen zu lesen, öffne die GLB in einem 3D-Viewer, etwa in Blender oder im Browser. Dort siehst du, in welche Richtung sie zeigt und ob ihre Basis flach aufliegt.
 
 ## Wie finden Kunden zurück zur Produktseite?
 
 Auf dem Rückweg verliert AR für Möbel die meisten Leute. Beide Viewer der Geräte öffnen sich außerhalb der Seite, also muss man zurück zum richtigen Produkt mit der richtigen Variante finden, um zu kaufen.
+
+Wie diese Seite Ausführung, Maße und Lieferung zeigt, damit die Rückkehr zum Kauf führt, erklärt [Produktseite für Möbel](/de/ratgeber/produktseite-moebel).
 
 Quick Look und Scene Viewer bieten dafür je eine Hilfe. Quick Look kann ein Banner mit deinem eigenen Aufruf zeigen, etwa „In den Warenkorb“, festgelegt im Link zur USDZ. Scene Viewer nimmt einen `title` für das Modell und einen `link`, der einen Button zurück zu einer Seite deiner Wahl ergänzt.
 
@@ -94,13 +94,13 @@ Was deine Plattform auch unterstützt: Teste, ob Kunden den Viewer schließen, d
 
 AR zeigt ein Modell, nicht das Möbel selbst. Das Licht im Raum verändert, wie eine Oberfläche wirkt, ein Handydisplay verschiebt Farben, und das Modell ist nur so treu wie die Datei dahinter.
 
-Ein Modell aus einem einzigen Foto hat eine weitere Grenze: Die Seiten, die die Kamera nicht gesehen hat, werden aus diesem Bild abgeleitet, also prüf die Rückseite, bevor du es veröffentlichst. Wie jede Methode zu einem Modell kommt und wo sie scheitert, steht in [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
+Bevor du ein Modell veröffentlichst, dreh es und vergleiche Rückseite und Unterseite mit dem echten Möbel. Wie jede Methode zu einem Modell kommt, steht in [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
 Bei Easy Render ist die Vorschau der Blickwinkel mit einem kostenlosen Konto gratis, ohne Kreditkarte. Ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen, und du lädst es als GLB und USDZ herunter, AR inklusive.
 
 Lass Originalfotos, schriftliche Maße und die Materialliste für alle Käufer auf der Seite. AR ergänzt sie. Ersetzen kann sie sie nicht.
 
-## Häufige Fragen
+## FAQ
 
 ### Brauche ich die Originalfotos und Maße noch?
 

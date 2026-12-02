@@ -124,6 +124,8 @@ Teste ensuite les cas de refus et d’expiration de l’étape de validation, av
 
 Les noms d’outils de ce guide correspondent au relevé de découverte public du 24 novembre 2026. La page MCP d’Easy Render, en anglais, détaille la connexion, et [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d) explique les options de génération derrière la demande.
 
+Pour passer d’un produit à tout un catalogue, [automatiser un catalogue 3D dans n8n](/fr/guides/automatiser-un-catalogue-produit-n8n) ajoute les versions par SKU, la reprise des tâches et un plafond de crédits. Claude peut aussi piloter Blender par MCP : [Blender MCP avec Claude](/fr/guides/blender-mcp-claude) met en scène le modèle validé.
+
 ## FAQ
 
 ### MCP est-il obligatoire pour générer de la 3D depuis n8n ?

@@ -108,7 +108,7 @@ Easy Render está un paso antes: crea el modelo que vas a publicar a partir de u
 
 Un modelo terminado también puede tener su propia página pública con visor 3D y el botón «Verlo en tu casa», como cuenta nuestra guía de [realidad aumentada para muebles](/es/guias/realidad-aumentada-muebles).
 
-Si vendes en Shopify, la ruta de medios de producto de [cómo añadir modelos 3D a Shopify](/es/guias/modelos-3d-shopify) deja el modelo en la propia ficha. Si aún no sabes cómo vas a crear el modelo, empieza por [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
+Si vendes en Shopify, la ruta de medios de producto de [cómo añadir modelos 3D a Shopify](/es/guias/modelos-3d-shopify) deja el modelo en la propia ficha, y en WooCommerce lo explica [cómo añadir un visor 3D a WooCommerce](/es/guias/visor-3d-woocommerce). Si aún no sabes cómo vas a crear el modelo, empieza por [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 
 ## Preguntas frecuentes
 

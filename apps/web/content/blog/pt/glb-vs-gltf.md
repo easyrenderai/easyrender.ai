@@ -8,7 +8,7 @@ date: 2026-11-25
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "GLB ou glTF"
+keyword: "glb vs gltf"
 cta: "Parte de uma fotografia do produto, vê gratuitamente a pré-visualização dos ângulos e descarrega o modelo final num único GLB."
 ---
 

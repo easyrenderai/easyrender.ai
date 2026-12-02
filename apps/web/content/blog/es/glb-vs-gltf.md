@@ -111,7 +111,7 @@ Después de convertir, abre el resultado en el mismo visor que el original y com
 | Falla un archivo con espacios en el nombre       | La URI se escribió sin codificar                                  | Usa nombres sin espacios, o %20 dentro de la URI                                   |
 | La tienda rechaza la subida por no válida        | Un GLB cortado durante la transferencia                           | Descárgalo de nuevo y compara el número de bytes                                   |
 
-Si todavía no tienes modelo, la [guía para hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara modelar, escanear y partir de una sola foto. Para situar GLB y glTF frente a OBJ, FBX o USDZ, consulta los [formatos de archivo 3D](/es/guias/formatos-de-archivo-3d).
+Si todavía no tienes modelo, la [guía para hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara modelar, escanear y partir de una sola foto. Para situar GLB y glTF frente a OBJ, FBX o USDZ, consulta los [formatos de archivo 3D](/es/guias/formatos-de-archivo-3d). Cómo abrir y revisar un GLB paso a paso está en [qué es un archivo GLB](/es/guias/archivo-glb).
 
 Easy Render entrega cada modelo terminado como un único GLB, más un USDZ para la realidad aumentada en iPhone, así que no hay archivos sueltos que mantener juntos. La vista previa de ángulos es gratis con una cuenta gratuita, y el modelo terminado se paga con créditos.
 

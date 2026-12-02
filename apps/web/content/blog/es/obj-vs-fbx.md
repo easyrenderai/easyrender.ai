@@ -37,7 +37,7 @@ El FBX es un formato binario de escena. La [página del manual de Blender sobre 
 
 Pregunta qué va a hacer con el modelo quien lo recibe y elige entre estos casos.
 
-- **Un producto estático para un render o una escena 3D:** valen los dos. El OBJ es la opción segura si no sabes qué programa usará, porque casi todos lo importan.
+- **Un producto estático para un render o una escena 3D:** valen los dos. El OBJ es la opción segura si no sabes qué programa usará, porque casi todos lo importan. Si la escena es de SketchUp, envía el GLB: [cómo importar un GLB en SketchUp](/es/guias/importar-muebles-3d-en-sketchup) explica qué ediciones lo leen.
 - **Un motor de juego:** FBX. El [manual de Unity](https://docs.unity.com/en-us/engine/current/manual/assets-and-media/asset-types/models/creating-dccassets/3d-formats) lee los dos, pero explica que Unity usa FBX en su cadena interna de importación y lo considera la buena práctica.
 - **Cualquier cosa con esqueleto o animación:** FBX, porque el OBJ no tiene ni esqueleto ni curvas de animación.
 - **Una ficha de producto, una tienda o la RA:** ninguno de los dos. Envía un GLB, con un USDZ para el iPhone, como explica [GLB o USDZ](/es/guias/glb-vs-usdz).

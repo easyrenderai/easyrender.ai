@@ -106,9 +106,11 @@ Die Größe hängt davon ab, wohin die Datei geht. Shopifys [Briefing für 3D-Mo
 
 Exportier zuerst unkomprimiert und prüf, ob alles stimmt, dann verkleinerst du eine Kopie. [GLB komprimieren](/de/ratgeber/glb-komprimieren) vergleicht Draco, Meshopt und verkleinerte Texturen mit gemessenen Ergebnissen. Was in der Datei steckt, erklärt [Was ist eine GLB-Datei?](/de/ratgeber/glb-datei).
 
+Soll Claude Boden, Licht und Kamera um ein fertiges Modell setzen, führt [Blender MCP mit Claude](/de/ratgeber/blender-mcp-claude) durch einen sicheren ersten Test.
+
 Hast du das Modell noch gar nicht gebaut, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) die Wege dorthin. Easy Render baut ein Modell aus einem Produktfoto und liefert es als GLB und USDZ, die Vorschau ist mit einem kostenlosen Konto gratis, und den Preis eines fertigen Modells zeigen die [Easy-Render-Preise](/de/preise).
 
-## Häufige Fragen
+## FAQ
 
 ### Enthält die GLB jede Textur aus meiner Blender-Szene?
 

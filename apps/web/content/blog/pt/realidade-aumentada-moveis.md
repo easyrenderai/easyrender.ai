@@ -5,7 +5,7 @@ topic: stores
 title: "Realidade aumentada para móveis: o que testar"
 description: "Testa o modelo de um móvel em realidade aumentada no iPhone e no Android: o código QR, a orientação, o apoio no chão e o regresso à página de produto."
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "realidade aumentada móveis"
@@ -21,8 +21,6 @@ A realidade aumentada deixa o comprador pousar o modelo 3D de uma cadeira ou mes
 ## O que mostra a realidade aumentada a quem compra um móvel?
 
 Mostra a peça na sala dele: a forma, o acabamento e o aspeto ao lado do sofá que já tem. O telemóvel encontra o chão, pousa o modelo e o comprador dá a volta à peça ou mexe-a com o dedo.
-
-O que a realidade aumentada não faz é verificar as medidas por ele. Um visualizador mostra o modelo ao tamanho guardado no ficheiro, e o comprador pode aumentá-lo ou reduzi-lo com dois dedos. Mantém na ficha a largura, a profundidade e a altura medidas, junto à variante, e trata a realidade aumentada como uma forma de avaliar o estilo.
 
 ## Que caminho de realidade aumentada abre em cada telemóvel?
 
@@ -49,7 +47,7 @@ Depois lê o código QR com a câmara de um telemóvel e confirma o endereço an
 
 ## Passo 2: abre a página no telemóvel
 
-No telemóvel, a página mostra primeiro o modelo no navegador e um botão para abrir a câmara. As páginas públicas de modelo do Easy Render funcionam assim, com um botão View in your room por baixo do modelo, e a mesma página responde ao código QR do computador.
+No telemóvel, a página mostra primeiro o modelo no navegador e um botão para abrir a câmara. Nas páginas públicas de modelo do Easy Render, o botão Ver na tua casa fica por baixo do modelo. Num telemóvel que ainda não abriu o site em português, a página surge em inglês e o botão diz View in your room.
 
 ![A mesma mesa de madeira num navegador com largura de telemóvel, com um botão View in your room por baixo](/blog/figures/augmented-reality-furniture/phone-en.webp "A página pública de um modelo do Easy Render num navegador à largura de um telemóvel, com a interface em inglês, antes de abrir o visualizador nativo de realidade aumentada.")
 
@@ -71,14 +69,16 @@ Anota o telemóvel, o navegador, a variante e o que viste em cada teste. Uma gra
 
 A maioria das falhas em realidade aumentada vem do ficheiro, não do telemóvel. A [especificação glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) define as regras que qualquer GLB segue: +Y é para cima, a frente do modelo fica virada para +Z e uma unidade é um metro.
 
-| O que vês                                    | Causa habitual                                                           | O que corrigir                                                                     |
-| -------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| A peça aparece virada de lado                | A frente do modelo não estava virada para +Z na exportação               | Roda-o no Blender, aplica a rotação e exporta outra vez                            |
-| Os pés flutuam acima do chão                 | O ponto mais baixo do modelo está acima da origem                        | Move o modelo para a base ficar à altura zero                                      |
-| A peça parece minúscula ou enorme            | As unidades estavam erradas na exportação, ou o ficheiro não tem medidas | Verifica o tamanho num visualizador e mantém as medidas na ficha                   |
-| O acabamento muda de um telemóvel para outro | O USDZ e o GLB saíram de versões diferentes do modelo                    | Gera o USDZ a partir do GLB atual e volta a testar os dois                         |
-| Abre a cor errada                            | O código QR ou o botão aponta para a variante predefinida                | Associa cada variante ao seu modelo e à sua ligação                                |
-| A câmara nunca encontra o chão               | Pouca luz, um chão liso e brilhante, ou um telemóvel sem suporte de RA   | Testa com luz do dia num chão com textura e mantém as fotografias como alternativa |
+| O que vês                                    | Causa habitual                                                         | O que corrigir                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| A peça aparece virada de lado                | A frente do modelo não estava virada para +Z na exportação             | Roda-o no Blender, aplica a rotação e exporta outra vez                            |
+| Os pés flutuam acima do chão                 | O ponto mais baixo do modelo está acima da origem                      | Move o modelo para a base ficar à altura zero                                      |
+| A peça parece minúscula ou enorme            | As unidades estavam erradas na exportação                              | Verifica a escala no Blender, aplica-a e exporta de novo                           |
+| O acabamento muda de um telemóvel para outro | O USDZ e o GLB saíram de versões diferentes do modelo                  | Gera o USDZ a partir do GLB atual e volta a testar os dois                         |
+| Abre a cor errada                            | O código QR ou o botão aponta para a variante predefinida              | Associa cada variante ao seu modelo e à sua ligação                                |
+| A câmara nunca encontra o chão               | Pouca luz, um chão liso e brilhante, ou um telemóvel sem suporte de RA | Testa com luz do dia num chão com textura e mantém as fotografias como alternativa |
+
+Para o GLB e o USDZ mostrarem sempre o mesmo acabamento, [GLB para USDZ](/pt/guias/glb-vs-usdz) explica a regra de um ficheiro mestre por revisão e como converter.
 
 Para ler um ficheiro antes de o publicares, arrasta o GLB para o visualizador 3D online do Easy Render, uma página em inglês. Abre o modelo no navegador sem o carregar para nenhum servidor, por isso vês para onde está virado e se a base assenta direita.
 
@@ -94,7 +94,9 @@ Seja qual for o suporte da tua plataforma, testa que o comprador consegue fechar
 
 A realidade aumentada mostra um modelo, não a peça em si. A luz da sala muda a forma como um acabamento se vê, um ecrã de telemóvel desvia as cores, e o modelo só é tão fiel quanto o ficheiro que está por trás.
 
-Um modelo feito a partir de uma fotografia tem mais um limite: os lados que a câmara não viu são deduzidos dessa imagem, por isso verifica as costas antes de o publicares. Como cada método chega a um modelo, e onde cada um falha, está em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
+Antes de publicares um modelo, roda-o e compara as costas e a base com a peça real. Como cada método chega a um modelo está em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
+
+O resto da página, das medidas desenhadas ao prazo de entrega, está em [ficha de produto de móveis](/pt/guias/ficha-de-produto-de-moveis).
 
 No Easy Render, a pré-visualização dos ângulos é gratuita com uma conta, e o custo de um modelo concluído está nos [preços do Easy Render](/pt/precos). Mantém na página, para todos os compradores, as fotografias originais, as medidas escritas e a lista de materiais. A realidade aumentada junta-se a elas e nunca as substitui.
 

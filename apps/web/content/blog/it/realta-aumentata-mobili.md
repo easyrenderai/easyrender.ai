@@ -22,8 +22,6 @@ La realtà aumentata permette a chi compra di posare il modello 3D di una sedia 
 
 Mostra il pezzo nella sua stanza: la forma, la finitura e l’effetto accanto al divano che ha già. Il telefono trova il pavimento, ci posa il modello, e il cliente ci gira intorno o lo sposta con un dito.
 
-Quello che la realtà aumentata non fa è verificare le misure al posto suo. Un visualizzatore mostra il modello alla dimensione salvata nel file, e chi guarda può ingrandirlo o rimpicciolirlo con due dita. Tieni nella scheda larghezza, profondità e altezza che hai misurato, accanto alla loro variante, e usa la realtà aumentata per giudicare lo stile.
-
 ## Quale visualizzatore si apre su ogni telefono?
 
 Ogni piattaforma ha il suo visualizzatore nativo, e ognuno vuole il suo file. [AR Quick Look](https://developer.apple.com/quick-look-gallery/) di Apple apre i file USDZ da Safari su iPhone e iPad. [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) di Google apre file GLB o glTF sui telefoni Android che supportano ARCore, cioè i Google Play Services per AR.
@@ -75,12 +73,12 @@ Quasi tutti i difetti in realtà aumentata vengono dal file, non dal telefono. L
 | ------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | Il pezzo compare girato di lato             | Il fronte del modello non guardava verso +Z al momento dell’esportazione | Ruotalo in Blender, applica la rotazione ed esporta di nuovo                            |
 | I piedi galleggiano sopra il pavimento      | Il punto più basso del modello sta sopra la sua origine                  | Sposta il modello in modo che la base poggi all’altezza zero                            |
-| Il pezzo sembra minuscolo o enorme          | Le unità erano sbagliate in esportazione, o il file non ha misure        | Controlla le dimensioni in un visualizzatore e tieni le misure nella scheda             |
+| Il pezzo sembra minuscolo o enorme          | Le unità erano sbagliate in esportazione                                 | Controlla la scala in Blender, applicala ed esporta di nuovo                            |
 | La finitura cambia da un telefono all’altro | USDZ e GLB sono nati da versioni diverse del modello                     | Crea l’USDZ dal GLB attuale e prova di nuovo entrambi                                   |
 | Si apre il colore sbagliato                 | Il codice QR o il pulsante puntano alla variante predefinita             | Collega ogni variante al suo modello e al suo link                                      |
 | La fotocamera non trova mai il pavimento    | Poca luce, pavimento lucido e uniforme o telefono senza AR               | Prova alla luce del giorno su un pavimento con texture e tieni le foto come alternativa |
 
-Per leggere un file prima di pubblicarlo, aprilo in un visualizzatore 3D sul computer. Guarda da che parte è girato e se la base appoggia piatta prima di provarlo sul telefono.
+Per leggere un file prima di pubblicarlo, aprilo in un visualizzatore 3D sul computer. Guarda da che parte è girato e se la base appoggia piatta prima di provarlo sul telefono. Se la finitura cambia tra iPhone e Android, [GLB o USDZ](/it/guide/glb-vs-usdz) spiega come tenere allineati i due file.
 
 ## Come torna chi compra alla scheda prodotto?
 
@@ -94,11 +92,11 @@ Qualunque cosa supporti la tua piattaforma, prova che chi compra possa chiudere 
 
 La realtà aumentata mostra un modello, non il pezzo vero. La luce della stanza cambia l’aspetto di una finitura, lo schermo del telefono sposta i colori e il modello è fedele quanto il file da cui nasce.
 
-Per un modello creato da una sola foto c’è un controllo in più: i lati che la fotocamera non ha visto vengono ricavati da quell’immagine, quindi guarda il retro prima di pubblicarlo. Come ogni metodo arriva a un modello, e dove può fallire, è in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
+Prima di pubblicare un modello, giralo e confronta retro e base con il pezzo vero. Come ogni metodo arriva a un modello è in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
 Easy Render consegna per ogni modello completato sia il GLB sia l’USDZ, e la sua pagina pubblica porta già il pulsante per la realtà aumentata. Quanto costa un modello è nei [prezzi di Easy Render](/it/prezzi).
 
-Tieni nella pagina, per ogni cliente, le foto originali, le misure scritte e l’elenco dei materiali. La realtà aumentata si aggiunge a queste informazioni. Non le sostituisce mai.
+Tieni nella pagina, per ogni cliente, le foto originali, le misure scritte e l’elenco dei materiali. La realtà aumentata si aggiunge a queste informazioni e non le sostituisce mai. Che cosa deve contenere il resto della pagina è in [scheda prodotto per mobili](/it/guide/scheda-prodotto-arredamento).
 
 ## FAQ
 

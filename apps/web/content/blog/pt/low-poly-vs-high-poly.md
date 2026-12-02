@@ -92,6 +92,8 @@ Importámos a mesa de jantar do Easy Render no Blender 5.2.3 e exportámo-la dua
 
 De lado, os dois renders mal se distinguem. A aresta do tampo, a travessa, as pernas quadradas e o veio da madeira mantêm-se, porque o veio vive na textura e as faces planas e retas guardam a forma com muito poucos triângulos.
 
+Para repetir renders de comparação como estes, com a mesma câmara e a mesma luz, [o Blender MCP com o Claude](/pt/guias/blender-mcp-claude) monta a cena numa cópia sem tocar no modelo.
+
 Esse resultado pertence a esta forma. Uma cadeira com fusos torneados finos tem menos margem, porque cada fuso precisa do seu anel de segmentos para continuar redondo, e o mesmo Ratio achataria os fusos muito antes de tocar no assento.
 
 Nesta mesa, cortar os triângulos para metade quase não mudou a transferência, porque a textura é a maior parte do ficheiro. O que fazer com a textura está em [como comprimir um GLB](/pt/guias/comprimir-glb).
@@ -108,6 +110,8 @@ Define os objetivos antes de comparar e mede cada um da mesma forma nos dois fic
 | A superfície lê-se bem | Compara o veio, as costuras e as etiquetas com o zoom máximo                   | Os mapas de normais e de cor levam o pormenor |
 
 Abre os dois ficheiros num visualizador de glTF que mostre os triângulos, os materiais, as texturas e o tamanho do ficheiro, para registares os números e o aspeto no mesmo sítio. Depois repete o teste do contorno no visualizador que a tua loja usa de facto, com a iluminação dele.
+
+Se publicas o modelo numa plataforma alojada e não na loja, faz o teste lá também. [As alternativas ao Sketchfab](/pt/guias/alternativas-ao-sketchfab) comparam essas plataformas com o mesmo ficheiro.
 
 Quando nenhum ficheiro ganha claramente, fica com o mais pesado e reduz só as partes escondidas. Um pouco mais de geometria custa pouco num telemóvel recente; um rebordo com facetas visíveis custa confiança em cada visita.
 
@@ -132,7 +136,7 @@ Se ainda não tens modelo, a fonte pode ser uma fotografia do produto em vez de 
 
 A pré-visualização precisa de uma conta gratuita, sem cartão. Com o GLB criado, valem as mesmas verificações: abre-o num visualizador, olha para o contorno dos ângulos que os clientes usam e testa-o num telemóvel, também em RA, que está incluída.
 
-[Como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara todos os caminhos, e os [preços do Easy Render](/pt/precos) mostram os pacotes de créditos.
+[Como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara todos os caminhos, e [como escolher um gerador de modelos 3D com IA](/pt/guias/melhores-geradores-3d-com-ia) mostra como testar várias ferramentas. Os [preços do Easy Render](/pt/precos) mostram os pacotes de créditos.
 
 ## Perguntas frequentes
 

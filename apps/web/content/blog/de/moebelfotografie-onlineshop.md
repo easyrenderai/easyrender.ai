@@ -5,7 +5,7 @@ topic: photography
 title: "Möbel fotografieren für den Onlineshop: Licht und Winkel"
 description: "Möbel fotografieren für die Shop-Galerie: Licht, Kamerahöhe und Bildliste für Form, Oberfläche und Verarbeitung, dazu ein Foto, das für 3D taugt."
 date: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "möbel fotografieren"
@@ -55,7 +55,7 @@ Lass auf jeder Seite des Möbels Platz. Shopify empfiehlt für die meisten Shops
 
 Nimm den Couchtisch aus unserem Referenzfoto. Die Dreiviertelansicht zeigt die runde Platte und die Stützen darunter in einem Bild, deshalb steht sie in der Galerie vorn.
 
-![Originales Dreiviertelfoto eines Couchtischs, für die Prüfung zugeschnitten](/blog/figures/furniture-photography/table-source.jpg "Ausschnitt aus dem Easy-Render-Referenzfoto. Prüf den sichtbaren Rand und ob sich die Stützen vom Hintergrund abheben.")
+![Enger Ausschnitt aus dem Originalfoto des Couchtischs: der Rand der runden Platte und das obere Ende der Stützen darunter](/blog/figures/furniture-photography/table-source.jpg "Ausschnitt aus dem Easy-Render-Referenzfoto, Farben unverändert: der Rand der Platte und die Stelle, an der die Stützen auf sie treffen. Prüf, ob sich der Rand sauber abzeichnet und ob sich jede Stütze vom Hintergrund abhebt.")
 
 Bevor du etwas verschiebst, zoom an zwei Stellen hinein. Der Rand der Platte sollte sich sauber von der Wand abheben, und jede Stütze sollte sich klar vom Hintergrund lösen. Verschwimmt ein Bein mit der Wand, rück den Tisch nach vorn oder gib etwas Licht von der Seite dazu.
 
@@ -102,9 +102,11 @@ Eine waagerechte Dreiviertelansicht liefert ihm Front und eine Seite als echte O
 
 Easy Render prüft das Foto, bevor Credits ausgegeben werden: Bilder unter 400 Pixeln an der kürzesten Seite lehnt es ab, unter 800 Pixeln gibt es eine Warnung. Die Vorschau aus allen Blickwinkeln ist mit einem kostenlosen Konto gratis, du siehst also jede Seite, bevor du dich entscheidest.
 
-Wie dieser Schritt abläuft, zeigt [ein 3D-Möbelmodell aus einem Foto erstellen](/de/ratgeber/3d-mobelmodell-aus-foto). Der Ratgeber [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht ihn mit Scannen oder der Arbeit eines 3D-Artists.
+Wie dieser Schritt abläuft, zeigt [ein 3D-Möbelmodell aus einem Foto erstellen](/de/ratgeber/3d-moebelmodell-aus-foto). Der Ratgeber [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht ihn mit Scannen oder der Arbeit eines 3D-Artists.
 
 Für den Shop erklärt [3D-Modelle in Shopify](/de/ratgeber/3d-modelle-shopify) die Einrichtung, sobald ein Modell fertig ist, und was eines kostet, steht auf der [Easy-Render-Preisseite](/de/preise). Um die Galerie selbst geht es in [Produktfotografie für Onlineshops](/de/ratgeber/produktfotografie-onlineshop) und [Perspektiven in der Produktfotografie](/de/ratgeber/perspektiven-produktfotografie).
+
+Was neben den Fotos auf die Seite gehört, von den Maßen bis zur Lieferzeit, zeigt [Produktseite für Möbel](/de/ratgeber/produktseite-moebel).
 
 ## FAQ
 

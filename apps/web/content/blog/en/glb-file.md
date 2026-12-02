@@ -32,7 +32,7 @@ The numbers in that diagram add up exactly, and the arithmetic is worth knowing.
 
 ## How big are real GLB files, and where do the bytes go?
 
-We read every model on our showcase the same way. All six are one mesh with one material and a 1024-pixel WebP colour texture, packed for the web. The bouclé armchair, swivel chair, stoneware vase and two tables also have 512-pixel roughness and metallic maps to describe their different surface finishes.
+We read five models from our showcase the same way. Each is one mesh with one material and a 1024-pixel WebP colour texture, packed for the web. The swivel chair, stoneware vase and two tables also have 512-pixel roughness and metallic maps to describe their different surface finishes.
 
 | Model              | File size (bytes) | Triangles | Texture (bytes) | Share that is geometry |
 | ------------------ | ----------------- | --------- | --------------- | ---------------------- |
@@ -40,7 +40,6 @@ We read every model on our showcase the same way. All six are one mesh with one 
 | Stoneware vase     | 400,792           | 16,708    | 116,214         | 71%                    |
 | Round coffee table | 326,872           | 16,228    | 38,038          | 88%                    |
 | Swivel armchair    | 680,936           | 24,268    | 218,394         | 68%                    |
-| Bouclé armchair    | 622,804           | 25,879    | 142,236         | 77%                    |
 | Bedside table      | 1,302,804         | 69,910    | 55,770          | 96%                    |
 
 The usual advice is that textures are the heavy part of a GLB. That is true for a file with 4096-pixel PNGs. Once the texture is a 1024-pixel WebP, as here, the uncompressed geometry is 68% to 96% of every file, and the triangle count decides the size.
@@ -92,14 +91,14 @@ For AR on Android the file has to fit Scene Viewer's budget: it recommends at mo
 
 To see what each command does, we ran them on a copy of the bedside table, the model with the most triangles in the table above, with glTF Transform 4.5. The triangle count stays the same unless you simplify.
 
-| Version of the bedside table                                             | Size (bytes) | Triangles |
-| ------------------------------------------------------------------------ | ------------ | --------- |
-| As shown on this site                                                    | 1,287,432    | 69,910    |
-| Geometry compressed with Meshopt (`gltf-transform meshopt`)              | 422,480      | 69,910    |
-| Geometry compressed with Draco (`gltf-transform draco`)                  | 235,776      | 69,910    |
-| Simplified to half the triangles (`gltf-transform simplify --ratio 0.5`) | 710,072      | 34,954    |
+| Version of the bedside table                                | Size (bytes) | Triangles |
+| ----------------------------------------------------------- | ------------ | --------- |
+| As shown on this site                                       | 1,302,804    | 69,910    |
+| Geometry compressed with Meshopt (`gltf-transform meshopt`) | 437,812      | 69,910    |
+| Geometry compressed with Draco (`gltf-transform draco`)     | 251,108      | 69,910    |
+| Simplified (`gltf-transform simplify --ratio 0.5`)          | 1,067,956    | 55,600    |
 
-Draco gave the smallest file, 82% lighter. Meshopt took 67% off, and on the clay vase it took the file from 308,448 to 135,740 bytes. Simplifying alone saved less than either, because the remaining triangles were still stored uncompressed.
+Draco gave the smallest file, 81% lighter. Meshopt took 66% off, and on the clay vase it took the file from 308,448 to 135,740 bytes. Simplifying alone saved less than either: it stopped at 55,600 triangles, short of half, because it keeps the change in shape under its default error limit, and the remaining triangles were still stored uncompressed.
 
 Smaller is not free. A viewer has to support the compression: model-viewer and three.js can decode both, but Scene Viewer's documentation lists neither extension. Check a compressed file in every viewer it will meet before it goes on a page.
 
@@ -115,7 +114,7 @@ In Blender, use File, Export, glTF 2.0 and set the format to glTF Binary (.glb),
 
 The routes to a model in the first place, from modelling to a single photo, are compared in [how to make a 3D model](/learn/how-to-make-a-3d-model). For a store catalogue, [3D for ecommerce](/learn/3d-models-for-ecommerce) covers which route suits which product.
 
-Easy Render, for example, gives you a GLB and a USDZ for every finished model it makes from one photo, following the steps in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos). The model keeps shape and materials, not measurements.
+Easy Render, for example, gives you a GLB and a USDZ for every finished model it makes from one photo, following the steps in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
 
 ## GLB to USDZ: do you need both?
 
@@ -143,7 +142,7 @@ Most GLB problems come from one of a few causes. This is the list we work throug
 
 ## What does a GLB file not tell you?
 
-glTF measures in metres, but a model is only the right size if whoever made it set the size right. A model generated from a photo has no measured size, so keep dimensions in the product text.
+glTF measures in metres, but a model is only the right size if whoever made it set the size right.
 
 A GLB also says nothing about how good the model is. A file can pass the [glTF Validator](https://github.khronos.org/glTF-Validator/) and still have a melted chair leg or a blurry texture, which only a look in a viewer will catch.
 
@@ -163,7 +162,7 @@ Open it in Blender, which imports GLB and exports FBX, OBJ, USD and USDZ, among 
 
 ### Why is my GLB file so big?
 
-Usually large textures, or uncompressed geometry once the textures are small. In our tests, Draco compression took a 69,910-triangle model from 1,287,432 bytes to 235,776. Resize textures to 2048 or 1024 pixels, compress the geometry with glTF Transform, then check in a viewer that the surfaces still look right.
+Usually large textures, or uncompressed geometry once the textures are small. In our tests, Draco compression took a 69,910-triangle model from 1,302,804 bytes to 251,108. Resize textures to 2048 or 1024 pixels, compress the geometry with glTF Transform, then check in a viewer that the surfaces still look right.
 
 ### Why does my GLB look grey or untextured?
 

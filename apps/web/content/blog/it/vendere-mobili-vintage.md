@@ -178,4 +178,4 @@ No: un telefono su un treppiede, la luce di una finestra e un muro liscio bastan
 
 ### Nell'annuncio vanno messe le misure?
 
-Sì, sempre, prese da te con il metro: larghezza, profondità e altezza, più l'altezza della seduta per le sedie. Chi compra le confronta con il suo spazio prima ancora di fare una domanda. Foto e modelli 3D non permettono di ricavare misure affidabili, quindi i numeri nel testo sono quelli su cui chi compra si basa per decidere.
+Sì, sempre, prese da te con il metro: larghezza, profondità e altezza, più l'altezza della seduta per le sedie. Chi compra le confronta con il suo spazio prima ancora di fare una domanda. Scrivi ognuna con la sua unità nel testo dell'annuncio, che è ciò su cui chi compra si basa per decidere.

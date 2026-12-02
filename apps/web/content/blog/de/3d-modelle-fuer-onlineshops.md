@@ -5,27 +5,49 @@ topic: stores
 title: "3D-Modelle für Onlineshops: So erstellst du sie"
 description: "Was ein 3D-Produktmodell bringt, welche Dateien ein Shop braucht (GLB und USDZ), vier Wege zum Modell und die Grenzen, die du vorher kennen solltest."
 date: 2026-11-15
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: 3d modell für onlineshop
-cta: Nimm ein Stück mit Tiefe, einen Sessel oder ein Sideboard, und prüf jede Ansicht, bevor du entscheidest, ob sich 3D für deinen Shop lohnt.
+cta: Nimm ein Stück mit Tiefe, ein Sideboard oder einen Drehsessel, und prüf jede Ansicht, bevor du entscheidest, ob sich 3D für deinen Shop lohnt.
 ---
 
 Ein 3D-Modell für den Onlineshop ist eine Datei, meist GLB oder USDZ, mit der Käufer ein Produkt am Bildschirm drehen und es am Handy per AR in ihren Raum stellen können. Shops kommen auf vier Wegen an solche Modelle: über einen 3D-Artist, über die CAD-Daten des Herstellers, durch Scannen des Produkts oder mit KI aus einem einzigen Foto.
 
 ![Illustration eines braunen Leder-Loafers neben seinem Schuhkarton, die Spitze aus echtem Leder, die Ferse aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustration, kein Ergebnis von Easy Render: ein Loafer, halb aus Leder, halb als Ton- und Drahtgittermodell gezeichnet, neben seinem Karton.")
 
+> **Prüf ein Produkt, bevor du den Katalog ausbaust.** Kontrolliere das Modell in deinem Shop auf dem Handy und am Desktop. Rechne mit angenommenen Modellen, abgelehnte Versuche und Korrekturen eingeschlossen.
+
+## Vom Möbelfoto zum Produktmedium in Shopify
+
+Geh diesen wiederholbaren Ablauf mit einem einzigen Produkt durch, bevor du eine ganze Serie startest. Die Shopify-Schritte folgen der [Shopify-Hilfe zu Produktmedien](https://help.shopify.com/de/manual/products/product-media/add-media).
+
+1. Wähl ein scharfes Foto im Dreiviertelwinkel, das das ganze Stück samt Füßen zeigt. Bewahre die echten Produktmaße getrennt auf.
+2. Lad es bei Easy Render hoch und sieh dir die Vorschau an. Prüf Rückseite, Zahl der Beine und offene Flächen, bevor du das vollständige Modell baust.
+3. Lad die GLB herunter. Dreh die fertige Datei und vergleiche sichtbare Details mit deinem Ausgangsfoto; verwirf ein falsches Modell, auch wenn die Erstellung geklappt hat.
+4. Öffne in Shopify die Produkte, wähl das Produkt und füg die GLB im Bereich Medien als neuen Upload hinzu. Warte, bis die Verarbeitung fertig ist.
+5. Prüf, ob dein Theme 3D-Medien unterstützt. Öffne den echten Shop auf dem Handy und am Desktop und kontrolliere Textur, Drehung und Ladezeit. Teste AR getrennt auf einem kompatiblen Handy.
+
+Den Drehsessel weiter unten auf dieser Seite kannst du drehen, bevor du dein eigenes Modell erstellst. Er hat 24.268 Dreiecke und belegt 680.936 Byte, gemessen an dieser Datei am 2. Dezember 2026. Nutze ihn als Referenzdatei und schick trotzdem jedes eigene Modell durch dieselben Prüfungen.
+
+## Rechne pro brauchbarem Modell, nicht pro erfolgreichem Auftrag
+
+Notiere jeden Versuch, die berechneten Credits, Erstattungen und ob das Ergebnis deine Produktprüfung bestanden hat. Teile die netto verbrauchten Credits durch die Zahl der angenommenen Modelle. Ein technisch erfolgreiches Modell mit falscher Rückseite oder falschen Beinen gehört in die Kosten, aber nicht in die Zahl der angenommenen Modelle.
+
+Die normale vollständige Erstellung kostet {{renderCredits}} Credits; deine Währung und deinen Plan findest du auf der [aktuellen Preisseite](/de/preise). Bearbeitungen und weitere Schritte können eigene Angebote haben. Besteht kein Modell die Prüfung, nenne die Ausgaben und null angenommene Modelle, statt Kosten pro brauchbarem Modell anzugeben.
+
+Für die Automatisierung enthält der REST-API-Leitfaden von Easy Render (auf Englisch und Spanisch) lauffähige Beispiele in Python und TypeScript mit Statusabfrage. Die MCP-Anbindung stellt denselben Ablauf für Agenten bereit. Fang mit einem geprüften Produkt an und schick dann die Eingaben gesammelt los, die deine Abnahmeprüfung bestehen.
+
 ## Was bringt ein 3D-Modell auf der Produktseite?
 
 Ein Foto zeigt die Ansicht, die du gewählt hast. Bei einem 3D-Modell wählt der Käufer: die Rückseite eines Bücherregals, die Unterseite eines Couchtischs, die Form des Polsters eines Loungesessels.
 
 ![Ein grau gepolsterter Drehsessel auf seinem Katalogfoto, schräg von hinten gesehen](/showcase/swivel-chair.jpg "Das Katalogfoto: eine Ansicht, von hinten, vom Fotografen gewählt.")
-![Derselbe graue Drehsessel als 3D-Modell in einem Viewer, den der Käufer drehen kann, um Front und Sitzfläche zu sehen](/showcase/swivel-chair.glb "Das Modell, das Easy Render aus diesem Foto gebaut hat: Der Käufer wählt die Ansicht. Die Front ist abgeleitet, denn das Foto zeigt nur die Rückseite.")
+![Derselbe graue Drehsessel als 3D-Modell in einem Viewer, den der Käufer drehen kann, um Front und Sitzfläche zu sehen](/showcase/swivel-chair.glb "Das Modell, das Easy Render aus diesem Foto gebaut hat: Der Käufer wählt die Ansicht, Front und Sitzfläche eingeschlossen.")
 
 Auf iPhone und iPad öffnet sich eine USDZ-Datei in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) und stellt das Objekt über die Kamera in den Raum. Auf Android macht Googles [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) dasselbe mit einer GLB-Datei.
 
-AR zeigt, wie ein Stück im Raum wirkt. Ein aus einem Foto erzeugtes Modell liefert keine verlässlichen Abmessungen. Die am echten Produkt gemessenen Maße gehören deshalb in deinen Produkttext.
+AR zeigt, wie ein Stück im Raum wirkt.
 
 ## Wie misst du, ob sich 3D lohnt?
 
@@ -49,18 +71,18 @@ GLB fürs Web und für Android, USDZ für AR auf Apple-Geräten. Die meisten Pla
 
 ### WooCommerce und eigene Websites
 
-WooCommerce-Shops ergänzen 3D über Erweiterungen, etwa den [Arty 3D Viewer](https://woocommerce.com/products/arty-3d-viewer/) im WooCommerce-Marktplatz. Auf einer selbst gebauten Website zeigt Googles quelloffene Komponente [model-viewer](https://modelviewer.dev/) eine GLB-Datei an, und `ar-modes="webxr scene-viewer quick-look"` gibt jedem Handy seinen eigenen AR-Viewer.
+WooCommerce-Shops ergänzen 3D über Erweiterungen, etwa den [Arty 3D Viewer](https://woocommerce.com/products/arty-3d-viewer/) im WooCommerce-Marktplatz. Auf einer selbst gebauten Website zeigt Googles quelloffene Komponente [model-viewer](https://modelviewer.dev/) eine GLB-Datei an, und `ar-modes="webxr scene-viewer quick-look"` gibt jedem Handy seinen eigenen AR-Viewer. Die Schritte für WooCommerce zeigt [3D-Produktviewer in WooCommerce einbinden](/de/ratgeber/woocommerce-3d-produktviewer).
 
 ### Wie groß darf ein Produktmodell sein?
 
 Shopify nimmt auch große Dateien an. Auf dem Handy des Käufers können sie jedoch langsam laden. Scene Viewer veröffentlicht die klarsten Vorgaben, die wir kennen, daran messen wir unsere eigenen Dateien.
 
-| Vorgabe     | Empfehlung von Scene Viewer                      | Die sechs Modelle in unserem Showcase |
-| ----------- | ------------------------------------------------ | ------------------------------------- |
-| Dreiecke    | Bis 100.000, ideal 30.000 bis 50.000             | 14.590 bis 69.910                     |
-| Textur      | Höchstens 2048 × 2048                            | Je eine Textur mit 1024 × 1024        |
-| Materialien | Bis 10                                           | Je eines                              |
-| Dateigröße  | 10 MB, größere Modelle laufen womöglich schlecht | 308.448 bis 1.287.432 Byte            |
+| Vorgabe     | Empfehlung von Scene Viewer                      | Fünf Modelle aus unserem Showcase  |
+| ----------- | ------------------------------------------------ | ---------------------------------- |
+| Dreiecke    | Bis 100.000, ideal 30.000 bis 50.000             | 14.590 bis 69.910                  |
+| Textur      | Höchstens 2048 × 2048                            | Je eine Farbtextur mit 1024 × 1024 |
+| Materialien | Bis 10                                           | Je eines                           |
+| Dateigröße  | 10 MB, größere Modelle laufen womöglich schlecht | 308.448 bis 1.302.804 Byte         |
 
 Scene Viewer listet außerdem die glTF-Erweiterungen auf, die es unterstützt. Eine Datei, die auf eine Erweiterung außerhalb dieser Liste angewiesen ist, etwa WebP-Texturen, öffnet sich womöglich nicht. Eine GLB für Android-AR ist mit PNG- oder JPEG-Texturen am sichersten. Öffne sie auf einem echten Android-Handy, bevor du sie auf einer Produktseite verlinkst.
 
@@ -90,9 +112,9 @@ Fazit: gut geeignet für Stücke mit Struktur, die in deinem Lager stehen, etwa 
 
 Bild-zu-3D-Werkzeuge wie Meshy, Tripo und Easy Render starten mit einem einzigen Bild. Das ist der einzige Weg, wenn du ein Lieferantenfoto hast und nicht an das Stück herankommst. Das Foto zeigt nur eine Seite, deshalb prüfst du die Rückseite in der Vorschau, bevor du das Modell behältst.
 
-![Vier Renderings desselben Modells einer matten, cremefarbenen Steinzeugvase, jeweils um eine Vierteldrehung versetzt, auf grauem Boden](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "Das Vasenmodell, das Easy Render aus einem Produktfoto gebaut hat, in Blender 5.2.3 von vier Seiten gerendert, jeweils eine Vierteldrehung weiter. Runde, matte Objekte wie dieses sind der einfache Fall.")
+![Vier Renderings desselben Modells einer gealterten grauen Tonvase mit erhabenen Ringen, jeweils um eine Vierteldrehung versetzt, auf grauem Boden](/blog/figures/3d-models-for-ecommerce/clay-vase-model-views.webp "Das Tonvasenmodell, das Easy Render aus einem Produktfoto gebaut hat, in Blender 5.2.3 von vier Seiten gerendert, jeweils eine Vierteldrehung weiter. Runde, matte Objekte wie dieses sind der einfache Fall.")
 
-Fazit: der Weg für einen Katalog aus Lieferantenfotos. Feine Logos, offenes Geflecht und eine Seite, die das Foto nie gezeigt hat, lassen sich aus einem Bild schwerer ablesen. Jeden Weg mit seinen Voraussetzungen und Schwächen beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
+Fazit: der Weg für einen Katalog aus Lieferantenfotos. Jeden Weg mit seinen Voraussetzungen und Schwächen beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
 Ob du jemanden beauftragst oder mit einem Foto startest, vergleicht [3D-Modellierer oder KI](/de/vergleich/vergleich-3d-modellierer-oder-ki). Zwei der Werkzeuge stellen [Meshy](/de/vergleich/vergleich-meshy) und [Tripo](/de/vergleich/vergleich-tripo) genauer vor.
 
@@ -100,7 +122,7 @@ Ob du jemanden beauftragst oder mit einem Foto startest, vergleicht [3D-Modellie
 
 Leg fest, mit welchen Produkten du anfangen willst, bevor du Modelle erstellst. Bewerte jedes nach vier Fragen: Zählen Rückseite oder Tiefe? Ist der Preis so hoch, dass Käufer zögern? Fragen Leute nach mehr Ansichten? Nennen Retouren die Optik als Grund?
 
-Fang mit den fünf an, die am besten abschneiden. Meist sind das ein Sessel, ein Sideboard oder eine Stehlampe mit geformtem Schirm. Flache Artikel wie ein gerahmter Druck oder ein Teppich gewinnen durch 3D wenig.
+Fang mit den fünf an, die am besten abschneiden. Meist sind das ein Sideboard, ein Drehsessel oder eine Stehlampe mit geformtem Schirm. Flache Artikel wie ein gerahmter Druck oder ein Teppich gewinnen durch 3D wenig.
 
 Teste die Wege, bevor du dich festlegst. Schick ein Produkt durch zwei davon, etwa einen Handyscan und ein Bild-zu-3D-Modell derselben Tischlampe, und vergleich beide auf dem Handy. Das sagt mehr als jede Funktionsliste.
 
@@ -136,7 +158,6 @@ Die meisten Probleme zeigen sich erst auf einem echten Handy, deshalb gibt es Sc
 | ------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Kein AR-Button auf einem Android-Handy            | Scene Viewer lädt Dateien nur über HTTPS, oder das Handy unterstützt es nicht      | Die GLB über HTTPS ausliefern und auf einem zweiten Handy testen                                                                                                              |
 | Kein AR auf dem iPhone von deiner eigenen Website | Keine USDZ-Datei, oder sie wird mit falschem Content-Type ausgeliefert             | Die USDZ ergänzen und als `model/vnd.usdz+zip` ausliefern, den Typ, [nach dem Safari sucht](https://webkit.org/blog/8421/viewing-augmented-reality-assets-in-safari-for-ios/) |
-| Das Stück erscheint in AR riesig oder winzig      | Ein Modell aus einem Foto liefert keine verlässlichen Abmessungen                  | Die Maße in den Text schreiben, Käufer können das Modell mit zwei Fingern skalieren                                                                                           |
 | Das Stück schwebt über dem Boden                  | Die Unterseite des Modells liegt über seinem Ursprung                              | Den Ursprung in Blender vor dem Export an die Standfläche legen                                                                                                               |
 | Die Seite lädt über mobile Daten langsam          | Texturen mit 4096 Pixeln oder unkomprimierte Geometrie                             | Texturen mit 2048 oder 1024 Pixeln, dazu Draco- oder Meshopt-Kompression, wo der Viewer sie unterstützt                                                                       |
 | Das Modell wirkt in AR dunkel oder schmutzig      | In die Textur eingebackene Schatten, wovon Scene Viewer abrät                      | Eine Textur ohne eingebackene Schatten nehmen und Metallic auf 0 setzen, wenn das Material den Wert offen lässt                                                               |
@@ -144,9 +165,7 @@ Die meisten Probleme zeigen sich erst auf einem echten Handy, deshalb gibt es Sc
 
 ## Wo liegen die Grenzen von 3D im Onlineshop?
 
-Ein aus einem Foto erzeugtes Modell zeigt Form und Materialien. Verlässliche Abmessungen liefert es nicht. Die am Produkt gemessenen Maße gehören in den Produkttext.
-
-Durchsichtige und spiegelnde Produkte wie eine Glasvase oder eine Chromlampe sind für jedes Verfahren schwierig. Kleine Schrift und kleine Logos werden oft unscharf.
+Durchsichtige und spiegelnde Produkte wie eine Glasvase oder eine Chromlampe sind für jedes Verfahren schwierig.
 
 3D ersetzt keine Fotos. Plattformen zeigen in Suchergebnissen, Anzeigen und Kategorierastern weiter Standbilder, deshalb gelten die Grundlagen aus [Produktfotografie für den Onlineshop](/de/ratgeber/produktfotografie-onlineshop) weiterhin.
 
@@ -168,6 +187,6 @@ Klein genug für ein Handy mit mobilen Daten. Googles Scene Viewer empfiehlt hö
 
 Das hängt vom Weg ab. Artists rechnen pro Modell nach Komplexität ab, Scan-Apps meist per Abo, KI-Werkzeuge pro Modell oder pro Monat. Bei Easy Render ist die Vorschau kostenlos, ein fertiges Modell kostet {{renderCredits}} Credits ({{renderPrice}}). Credits kaufst du nach Bedarf oder im Pro-Abo mit {{proCredits}} Credits im Monat für {{proPrice}}, wie die [Easy-Render-Preisseite](/de/preise) zeigt.
 
-### Können Käufer ein 3D-Produkt in AR sehen, und stimmt dann die Größe?
+### Können Käufer ein 3D-Produkt in AR sehen?
 
-In AR sehen können sie es auf den meisten aktuellen Handys: iPhone und iPad nutzen AR Quick Look mit USDZ, Android nutzt Scene Viewer mit GLB. Ein aus einem Foto erzeugtes Modell liefert jedoch keine verlässlichen Abmessungen. Maßgeblich sind die am echten Produkt gemessenen Angaben im Produkttext.
+Ja, auf den meisten aktuellen Handys. iPhone und iPad öffnen eine USDZ in AR Quick Look, Android-Handys eine GLB in Scene Viewer. Auf deiner eigenen Website bietet die Komponente model-viewer beide Wege mit einem Snippet, und bei Shopify fügt das Theme den AR-Button hinzu, sobald ein Produkt ein 3D-Modell hat.

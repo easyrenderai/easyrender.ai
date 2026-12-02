@@ -66,7 +66,7 @@ In the direct Meshy Workspace and Tripo Studio trials, those accounts requested 
 
 **A fit for furniture or decor sellers starting from one photo.** Review the nine-view angle sheet, count parts and build only when it looks right. A model costs {{renderCredits}} credits ({{renderPrice}}), with GLB and USDZ output. The preview is free; the 3D file is paid.
 
-The limit: additional views are predictions, not evidence of the back. If you have several real photos or need rigging and animation, consider the other options. [Try your photo](/#try) or see [pricing](/pricing).
+If you have several real photos or need rigging and animation, consider the other options. With any tool, compare the back of the model with the real product before you publish it. [Try your photo](/#try) or see [pricing](/pricing).
 
 ### Tripo: use real photos of several sides
 

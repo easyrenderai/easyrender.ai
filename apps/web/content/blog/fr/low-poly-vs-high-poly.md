@@ -136,6 +136,8 @@ L’aperçu demande un compte gratuit, sans carte. Une fois le GLB construit, le
 
 [Comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d) compare toutes les voies, et la [page des tarifs d’Easy Render](/fr/tarifs) liste les packs de crédits.
 
+Pour choisir l’outil d’IA lui-même, [les générateurs de modèles 3D par IA](/fr/guides/meilleurs-generateurs-3d-ia) comparent leurs entrées et leurs exports. Une fois le modèle allégé, [Blender MCP avec Claude](/fr/guides/blender-mcp-claude) le met en scène pour une image, et [les alternatives à Sketchfab](/fr/guides/alternatives-a-sketchfab) aident à le publier hors de ta boutique.
+
 ## FAQ
 
 ### Existe-t-il une limite standard de polygones pour un modèle produit low poly ?

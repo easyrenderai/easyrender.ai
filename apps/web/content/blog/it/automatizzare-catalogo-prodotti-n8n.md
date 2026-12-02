@@ -76,7 +76,7 @@ Se la chiamata di creazione va in timeout, ripetila con la stessa chiave e la st
 
 Il revisore approva una revisione della foto, non lo SKU per sempre. Guarda la foto sorgente accanto all’anteprima, la tavola delle angolazioni con le viste previste, e controlla forma, proporzioni e lati nascosti prima che si spenda un credito.
 
-![Tavola delle angolazioni di un tavolo da pranzo rettangolare in rovere: otto viste previste intorno e un dettaglio della venatura del legno](/blog/figures/n8n-batch-3d-catalog/table-angle-sheet.webp "Tavola delle angolazioni reale di Easy Render, ridimensionata, ricavata dall’unica foto frontale che la riga ha inviato all’API: ciò che il revisore approva prima della costruzione a pagamento.")
+Una tavola delle angolazioni reale, e cosa contare in ogni riquadro, è in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto).
 
 Salva la decisione insieme alla `source_version` a cui si riferisce. Se la foto cambia dopo l’approvazione, l’approvazione non vale più e la riga torna a `new`. Questa sola regola evita la maggior parte delle costruzioni sbagliate in un lotto di catalogo.
 
@@ -84,7 +84,7 @@ Salva la decisione insieme alla `source_version` a cui si riferisce. Se la foto 
 
 Leggi il preventivo aggiornato prima di ogni passaggio a pagamento. `GET /api/credits` restituisce il saldo e i costi attuali. Ogni render restituisce `renderCredits` e i `credits` già registrati, e la differenza è quanto costa ancora la sua costruzione.
 
-Oggi una costruzione standard costa {{renderCredits}} crediti, e i [prezzi di Easy Render](/it/prezzi) elencano i piani e le qualità di costruzione superiori.
+Oggi una costruzione standard costa {{renderCredits}} crediti, e i [prezzi di Easy Render](/it/prezzi) elencano i piani e le qualità di costruzione superiori. Per decidere quanto approvare per lotto, [quanto costa il modello 3D di un prodotto](/it/guide/costo-modello-3d-prodotto) conta anche tentativi scartati e tempo di revisione.
 
 Approva un totale per il lotto, poi prenota i crediti su quel totale nella tua tabella. Una riga in costruzione e una riga la cui chiamata di costruzione è andata in timeout senza risposta contano entrambe come spese finché non hai letto il loro stato finale. Altrimenti due passate possono vedere lo stesso margine residuo.
 

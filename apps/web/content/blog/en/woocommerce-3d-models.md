@@ -28,7 +28,7 @@ Start from what you already have. A store with finished GLB files needs a way to
 | An existing GLB and a template you maintain | A web viewer such as model-viewer | Public asset URLs, mobile layout and loading                            |
 | Product photos and no models yet            | The Easy Render connector         | The product count and credit total on the button, then the product page |
 
-The first two routes put a rotating model inside the product page. The connector keeps your gallery as it is and adds a button under the add-to-cart block, which opens the model on its own 3D and AR page.
+The first two routes put a rotating model inside the product page. The connector keeps your gallery as it is and adds a button under the add-to-cart block, which opens the model on its own 3D and AR page. Embedding a model from a hosting site is a fourth route, compared in [Sketchfab alternatives for publishing 3D models](/learn/sketchfab).
 
 [Arty’s WooCommerce documentation](https://woocommerce.com/document/arty-3dmodelviewer/) gives one example of an extension that accepts GLB and lets you set the viewer position and height. It requires an Arty account and subscription. Check the exact extension you plan to install, especially if the product has several variants.
 

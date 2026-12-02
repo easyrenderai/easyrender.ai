@@ -175,4 +175,4 @@ Nein, ein Handy auf einem Stativ, Tageslicht vom Fenster und eine schlichte Wand
 
 ### Sollten Maße ins Inserat?
 
-Ja, immer, und zwar selbst mit dem Maßband gemessen: Breite, Tiefe und Höhe, dazu die Sitzhöhe bei Stühlen. Käufer gleichen sie mit ihrem Platz ab, bevor sie eine Frage stellen. Fotos und 3D-Modelle enthalten keine verlässlichen Maße, deshalb verlässt sich der Käufer bei seiner Entscheidung auf die Zahlen im Text.
+Ja, immer, und zwar selbst mit dem Maßband gemessen: Breite, Tiefe und Höhe, dazu die Sitzhöhe bei Stühlen. Käufer gleichen sie mit ihrem Platz ab, bevor sie eine Frage stellen. Schreib jede mit ihrer Einheit in den Anzeigentext, denn darauf verlässt sich der Käufer bei seiner Entscheidung.

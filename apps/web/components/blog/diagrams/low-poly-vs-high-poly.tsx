@@ -15,50 +15,51 @@ export const silhouetteSegments = defineDiagram(
   {
     en: {
       columns: [
-        { sides: 8, title: '8 segments', note: 'Corners show' },
-        { sides: 16, title: '16 segments', note: 'Smooth when small' },
-        { sides: 48, title: '48 segments', note: 'Smooth up close' },
+        { sides: 8, title: '8 segments', note: ['Corners', 'show'] },
+        { sides: 16, title: '16 segments', note: ['Smooth', 'when small'] },
+        { sides: 48, title: '48 segments', note: ['Smooth', 'up close'] },
       ],
     },
     es: {
       columns: [
-        { sides: 8, title: '8 segmentos', note: 'Se ven esquinas' },
-        { sides: 16, title: '16 segmentos', note: 'Liso si se ve pequeño' },
-        { sides: 48, title: '48 segmentos', note: 'Liso de cerca' },
+        { sides: 8, title: '8 segmentos', note: ['Se ven', 'esquinas'] },
+        { sides: 16, title: '16 segmentos', note: ['Liso si se', 've pequeño'] },
+        { sides: 48, title: '48 segmentos', note: ['Liso', 'de cerca'] },
       ],
     },
     fr: {
       columns: [
-        { sides: 8, title: '8 segments', note: 'Les angles se voient' },
-        { sides: 16, title: '16 segments', note: 'Lisse vu de loin' },
-        { sides: 48, title: '48 segments', note: 'Lisse de près' },
+        { sides: 8, title: '8 segments', note: ['Les angles', 'se voient'] },
+        { sides: 16, title: '16 segments', note: ['Lisse', 'vu de loin'] },
+        { sides: 48, title: '48 segments', note: ['Lisse', 'de près'] },
       ],
     },
     pt: {
       columns: [
-        { sides: 8, title: '8 segmentos', note: 'Veem-se cantos' },
-        { sides: 16, title: '16 segmentos', note: 'Liso quando pequeno' },
-        { sides: 48, title: '48 segmentos', note: 'Liso ao perto' },
+        { sides: 8, title: '8 segmentos', note: ['Veem-se', 'cantos'] },
+        { sides: 16, title: '16 segmentos', note: ['Liso quando', 'pequeno'] },
+        { sides: 48, title: '48 segmentos', note: ['Liso', 'ao perto'] },
       ],
     },
     de: {
       columns: [
-        { sides: 8, title: '8 Segmente', note: 'Ecken sichtbar' },
-        { sides: 16, title: '16 Segmente', note: 'Glatt, wenn klein' },
-        { sides: 48, title: '48 Segmente', note: 'Glatt aus der Nähe' },
+        { sides: 8, title: '8 Segmente', note: ['Ecken', 'sichtbar'] },
+        { sides: 16, title: '16 Segmente', note: ['Glatt,', 'wenn klein'] },
+        { sides: 48, title: '48 Segmente', note: ['Glatt aus', 'der Nähe'] },
       ],
     },
     it: {
       columns: [
-        { sides: 8, title: '8 segmenti', note: 'Si vedono gli angoli' },
-        { sides: 16, title: '16 segmenti', note: 'Liscio se visto piccolo' },
-        { sides: 48, title: '48 segmenti', note: 'Liscio da vicino' },
+        { sides: 8, title: '8 segmenti', note: ['Si vedono', 'gli angoli'] },
+        { sides: 16, title: '16 segmenti', note: ['Liscio se', 'visto piccolo'] },
+        { sides: 48, title: '48 segmenti', note: ['Liscio', 'da vicino'] },
       ],
     },
   },
   function SilhouetteSegments({ t }) {
+    // Each note is two short lines, so the three 185-unit columns never touch in any language.
     return (
-      <Drawing viewBox="0 0 560 270">
+      <Drawing viewBox="0 0 560 300">
         {t.columns.map((column, index) => {
           const cx = 95 + index * 185;
           return (
@@ -72,9 +73,18 @@ export const silhouetteSegments = defineDiagram(
               <Label x={cx} y={212} textAnchor="middle">
                 {column.title}
               </Label>
-              <Label x={cx} y={244} textAnchor="middle" isMuted fontSize={22}>
-                {column.note}
-              </Label>
+              {column.note.map((line, lineIndex) => (
+                <Label
+                  key={line}
+                  x={cx}
+                  y={244 + lineIndex * 28}
+                  textAnchor="middle"
+                  isMuted
+                  fontSize={22}
+                >
+                  {line}
+                </Label>
+              ))}
             </g>
           );
         })}

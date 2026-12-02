@@ -8,7 +8,7 @@ date: 2026-12-06
 updated: 2026-12-06
 author: Jorge Rodríguez
 authorType: person
-keyword: "alternative sketchfab"
+keyword: "alternative à sketchfab"
 cta: "Il te faut d’abord un modèle à publier ? Importe une photo produit et regarde l’aperçu gratuit des angles avant de choisir ton hébergeur."
 ---
 
@@ -111,6 +111,8 @@ Easy Render fabrique le modèle à publier à partir d’une seule photo produit
 Un modèle terminé peut aussi avoir sa propre page publique, avec une visionneuse 3D et un bouton « Voir chez toi », comme le décrit notre guide sur la [réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles). Le prix d’un modèle terminé figure sur les [tarifs d’Easy Render](/fr/tarifs).
 
 Pour une boutique Shopify, la voie des médias produit décrite dans [ajouter des modèles 3D à Shopify](/fr/guides/modeles-3d-shopify) garde le modèle sur la fiche produit elle-même. Si tu hésites encore sur la façon de construire le modèle, commence par [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
+
+Sur WooCommerce, [le visualiseur 3D pour WooCommerce](/fr/guides/visualiseur-3d-woocommerce) garde lui aussi le modèle sur la fiche, avec une extension ou model-viewer.
 
 ## FAQ
 

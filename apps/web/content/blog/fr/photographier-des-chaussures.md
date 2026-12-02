@@ -118,7 +118,7 @@ Avec Easy Render, tu importes l’une de ces photos et tu fais tourner la chauss
 
 La [page des tarifs d’Easy Render](/fr/tarifs) liste les packs de crédits et l’offre Pro.
 
-Pour l’ordre d’une galerie en général, lis notre guide sur les [angles de la photo produit](/fr/guides/angles-photo-produit), et pour les petits accessoires brillants comme les boucles et les breloques, celui sur la [photographie de bijoux](/fr/guides/photographie-bijoux).
+Pour l’ordre d’une galerie en général, lis notre guide sur les [angles de la photo produit](/fr/guides/angles-photo-produit), et pour les petits accessoires brillants comme les boucles et les breloques, celui sur la [photographie de bijoux](/fr/guides/photographie-bijoux). Pour un canapé, vois plutôt [la fiche produit meuble](/fr/guides/fiche-produit-meuble).
 
 ## FAQ
 

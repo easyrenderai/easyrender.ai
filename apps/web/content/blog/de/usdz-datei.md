@@ -70,9 +70,9 @@ Für die Einrichtung sind vier Details entscheidend:
 3. Dem Link genau ein Kindelement geben, ein `img` oder ein `picture`, sonst nichts.
 4. Die Unterstützung per Skript mit `a.relList.supports("ar")` prüfen und bei `false` einen normalen Download-Link anzeigen.
 
-Googles quelloffene Komponente [model-viewer](https://modelviewer.dev/) unterstützt beide Systeme mit einem Codeausschnitt: Sie zeigt eine GLB auf der Seite und gibt iPhones eine USDZ für Quick Look.
+Googles quelloffene Komponente [model-viewer](https://modelviewer.dev/) unterstützt beide Systeme mit einem Codeausschnitt: Sie zeigt eine GLB auf der Seite und gibt iPhones eine USDZ für Quick Look. Welche Datei welches Gerät braucht und wie du die GLB in USDZ umwandelst, steht in [GLB zu USDZ](/de/ratgeber/glb-vs-usdz).
 
-![Zwei Wege in AR Quick Look am iPhone: eine Safari-Seite mit Vorschaubild samt AR-Symbol oder eine USDZ-Datei, angetippt in Nachrichten, Mail oder Dateien. Beide öffnen die Objektansicht und die AR-Ansicht](diagram:quick-look-path "Beide Wege enden in denselben zwei Ansichten. Ein Modell aus einem Foto liefert keine verlässlichen Abmessungen des echten Produkts.")
+![Zwei Wege in AR Quick Look am iPhone: eine Safari-Seite mit Vorschaubild samt AR-Symbol oder eine USDZ-Datei, angetippt in Nachrichten, Mail oder Dateien. Beide öffnen die Objektansicht und die AR-Ansicht](diagram:quick-look-path "Beide Wege enden in denselben zwei Ansichten.")
 
 Die Darstellung in AR Quick Look ist kein Beleg für die tatsächlichen Abmessungen des Produkts. Gerade ein Modell aus einem Foto kann größer oder kleiner wirken als das echte Stück. Außerdem lässt sich die Darstellung mit zwei Fingern verändern.
 
@@ -95,7 +95,7 @@ Startest du mit einem Foto, exportieren manche Bild-zu-3D-Werkzeuge die USDZ gle
 
 Easy Render liefert zu jedem fertigen Modell beide Dateien. Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, das fertige Modell kostet Credits, wie die [Easy-Render-Preise](/de/preise) zeigen.
 
-AR ist dabei: Du kannst das Stück am Handy öffnen und in deinem Raum sehen. Schreib die am echten Produkt gemessenen Maße in den Produkttext, denn ein Modell aus einem Foto liefert keine verlässlichen Abmessungen.
+AR ist dabei: Du kannst das Stück am Handy öffnen und in deinem Raum sehen.
 
 ## Ein Beispiel: ein Beistelltisch aus Eiche am iPhone
 
@@ -111,15 +111,15 @@ Prüf dann die Maserung unter deiner eigenen Lampe, die wärmer ist als das Stud
 
 Die meisten USDZ-Probleme liegen daran, wie die Datei ausgeliefert wird oder was der Konverter geschrieben hat. Diese Liste führt dich vom Symptom zur Änderung.
 
-| Symptom                                                           | Ursache                                                                              | Lösung                                                                                     |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Ein Tipp auf den Link lädt die Datei herunter, statt AR zu öffnen | Dem Link fehlt `rel="ar"`, oder die Datei hat den falschen Content-Type              | `rel="ar"` ergänzen und die Datei als `model/vnd.usdz+zip` ausliefern                      |
-| Kein AR-Symbol auf dem Vorschaubild                               | Der Link hat mehr als ein Kindelement, oder auf dem Gerät läuft ein iOS älter als 12 | Dem Link ein einziges `img` oder `picture` geben und auf einem aktuellen iPhone testen     |
-| Das Stück wirkt riesig oder winzig                                | Ein Modell aus einem Foto liefert keine verlässlichen Abmessungen                    | Die Maße in den Produkttext schreiben, Kunden können das Modell mit zwei Fingern skalieren |
-| Das Stück schwebt über dem Boden                                  | Der Fuß des Modells liegt über seinem Ursprung                                       | Den Ursprung in Blender an den Fuß setzen und neu exportieren                              |
-| Die Farben wirken flacher als in Blender                          | Ein Material-Aufbau, der sich nicht in USD übersetzen lässt                          | In Quick Look auf einem Mac prüfen und das Material vereinfachen                           |
-| Rundungen wirken kantig                                           | Die Quell-GLB hatte keine Normalen                                                   | Der GLB vor der Umwandlung weiche Normalen geben                                           |
-| Die Datei ist zu groß zum Verschicken                             | Geometrie als Text, Texturen als PNG                                                 | Mit binärer Geometrie und JPEG-Texturen exportieren und die Größen vergleichen             |
+| Symptom                                                           | Ursache                                                                              | Lösung                                                                                 |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Ein Tipp auf den Link lädt die Datei herunter, statt AR zu öffnen | Dem Link fehlt `rel="ar"`, oder die Datei hat den falschen Content-Type              | `rel="ar"` ergänzen und die Datei als `model/vnd.usdz+zip` ausliefern                  |
+| Kein AR-Symbol auf dem Vorschaubild                               | Der Link hat mehr als ein Kindelement, oder auf dem Gerät läuft ein iOS älter als 12 | Dem Link ein einziges `img` oder `picture` geben und auf einem aktuellen iPhone testen |
+| Das Stück wirkt riesig oder winzig                                | Das Modell wurde mit falschen Einheiten exportiert                                   | Maßstab in Blender prüfen, anwenden und neu exportieren                                |
+| Das Stück schwebt über dem Boden                                  | Der Fuß des Modells liegt über seinem Ursprung                                       | Den Ursprung in Blender an den Fuß setzen und neu exportieren                          |
+| Die Farben wirken flacher als in Blender                          | Ein Material-Aufbau, der sich nicht in USD übersetzen lässt                          | In Quick Look auf einem Mac prüfen und das Material vereinfachen                       |
+| Rundungen wirken kantig                                           | Die Quell-GLB hatte keine Normalen                                                   | Der GLB vor der Umwandlung weiche Normalen geben                                       |
+| Die Datei ist zu groß zum Verschicken                             | Geometrie als Text, Texturen als PNG                                                 | Mit binärer Geometrie und JPEG-Texturen exportieren und die Größen vergleichen         |
 
 ## GLB in USDZ: Solltest du beide behalten?
 
@@ -139,7 +139,7 @@ Ja. Importier die USDZ in Blender ab 3.5 und exportier sie als glTF 2.0 im binä
 
 ### Warum wirkt ein USDZ-Modell in AR falsch groß?
 
-Ein Modell aus einem Foto oder ein Scan ohne Referenz kann in AR größer oder kleiner wirken als das echte Stück. Nutz AR, um dir das Aussehen des Stücks im Raum anzusehen. Für die Abmessungen zählen die am Produkt gemessenen Angaben im Produkttext.
+AR Quick Look nutzt die Größe, die in der Datei gespeichert ist. Wurde das Modell mit falschen Einheiten exportiert oder im Editor skaliert, ohne den Maßstab anzuwenden, kann es deutlich größer oder kleiner wirken als das echte Stück. Öffne es in Blender, wende den Maßstab an, prüfe die Abmessungen und exportiere neu.
 
 ### Warum ist eine USDZ größer als die GLB, aus der sie stammt?
 

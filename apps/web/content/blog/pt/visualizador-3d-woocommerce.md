@@ -95,6 +95,8 @@ Abre um produto num iPhone e num telemóvel Android antes de anunciares a novida
 
 Se também vendes na Shopify, [como adicionar modelos 3D à Shopify](/pt/guias/modelos-3d-shopify) explica a galeria de multimédia, os formatos que aceita e os limites de ficheiro.
 
+Para mostrar o modelo também fora da loja, numa página alojada, [as alternativas ao Sketchfab](/pt/guias/alternativas-ao-sketchfab) comparam o p3d.in, o Vectary e uma página tua com o model-viewer.
+
 ## Perguntas frequentes
 
 ### Preciso de um plugin para pôr um visualizador 3D no WooCommerce?

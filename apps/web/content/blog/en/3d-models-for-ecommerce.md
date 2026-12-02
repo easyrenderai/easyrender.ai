@@ -5,11 +5,11 @@ topic: stores
 title: "3D for ecommerce: how stores get 3D models"
 description: "3D for ecommerce: what a 3D product model adds, which files a store needs (GLB and USDZ), four ways to get one, and the limits to know first."
 date: 2026-11-13
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: 3d for ecommerce
-cta: Pick one piece with depth, an armchair or a sideboard, and check every angle before you decide whether 3D is worth it for your store.
+cta: Pick one piece with depth, a sideboard or a swivel chair, and check every angle before you decide whether 3D is worth it for your store.
 ---
 
 3D for ecommerce means giving a product a 3D model, usually a GLB or USDZ file, that shoppers can spin on screen and, on a phone, place in their room with AR. Stores get these models in four ways: from a 3D artist, from the manufacturer's CAD files, by scanning the product, or with AI from a single photo.
@@ -28,7 +28,7 @@ Use this repeatable workflow for one product before starting a batch. The Shopif
 4. In Shopify, open Products, select the product, then add the GLB in Media using Upload new. Wait for processing.
 5. Check that your theme supports 3D media. Open the actual storefront on mobile and desktop, and verify texture, rotation and loading. Test AR separately on a compatible phone.
 
-You can inspect our existing [armchair GLB](/showcase/armchair.glb) before generating your own. It contains 25,879 triangles and occupies 622,804 bytes, measured from that file on 15 November 2026. Use it as a reference file, and still run every model of your own through the same checks.
+You can turn the swivel chair model further down this page before generating your own. It contains 24,268 triangles and occupies 680,936 bytes, measured from that file on 2 December 2026. Use it as a reference file, and still run every model of your own through the same checks.
 
 ## Budget by usable model, not by successful job
 
@@ -43,11 +43,11 @@ For automation, the [REST API guide](/image-to-3d-api) includes executable Pytho
 A photo shows the view you chose. A 3D model lets the shopper choose: the back of a bookcase, the underside of a coffee table, how thick the cushion on a lounge chair really is.
 
 ![A grey upholstered swivel armchair in its catalogue photo, seen from behind at three-quarters](/showcase/swivel-chair.jpg "The catalogue photo: one view, from behind, chosen by the photographer.")
-![The same grey swivel armchair as a 3D model in a viewer, which the shopper can turn to see the front and the seat](/showcase/swivel-chair.glb "The model Easy Render built from that photo: the shopper picks the view. The front is a prediction, because the photo only shows the back.")
+![The same grey swivel armchair as a 3D model in a viewer, which the shopper can turn to see the front and the seat](/showcase/swivel-chair.glb "The model Easy Render built from that photo: the shopper picks the view, front and seat included.")
 
 On iPhone and iPad, a USDZ file opens in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) and places the object in the room through the camera. On Android, Google's [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) does the same with a GLB.
 
-AR shows how a piece looks in a room. Its size comes from the file, not from a measurement: Scene Viewer reads one unit in the file as one metre, and a model generated from a photo opens at whatever size its file happens to say. So the dimensions belong in your product text.
+AR shows how a piece looks in a room.
 
 ## How do you measure whether 3D is worth it?
 
@@ -77,12 +77,12 @@ WooCommerce stores add 3D through extensions, such as [Arty 3D Viewer](https://w
 
 Shopify takes big files, but a shopper's phone does not want them. Scene Viewer publishes the clearest budget we know of, so we hold our own files against it.
 
-| Budget    | Scene Viewer recommends                         | The six models on our showcase |
-| --------- | ----------------------------------------------- | ------------------------------ |
-| Triangles | Up to 100,000, ideally 30,000 to 50,000         | 14,590 to 69,910               |
-| Texture   | At most 2048 x 2048                             | One 1024 x 1024 texture each   |
-| Materials | Up to 10                                        | One each                       |
-| File size | 10 MB; bigger models may give a poor experience | 308,448 to 1,287,432 bytes     |
+| Budget    | Scene Viewer recommends                         | Five models on our showcase         |
+| --------- | ----------------------------------------------- | ----------------------------------- |
+| Triangles | Up to 100,000, ideally 30,000 to 50,000         | 14,590 to 69,910                    |
+| Texture   | At most 2048 x 2048                             | One 1024 x 1024 colour texture each |
+| Materials | Up to 10                                        | One each                            |
+| File size | 10 MB; bigger models may give a poor experience | 308,448 to 1,302,804 bytes          |
 
 Scene Viewer also lists the glTF extensions it supports. A file that relies on one outside that list, such as WebP textures, may not open, so a GLB meant for Android AR is safest with PNG or JPEG textures. Open it on a real Android phone before you link it from a product page.
 
@@ -112,9 +112,9 @@ Verdict: the best route for textured pieces you have in your stockroom, such as 
 
 Image-to-3D tools such as Meshy, Tripo and Easy Render start from a single picture. It is the only route when you have a supplier photo and no access to the item. The photo only shows one side, so you check the back in the preview before you keep the model.
 
-![Four renders of the same matte cream stoneware vase model, turned a quarter between each, on a grey floor](/blog/figures/3d-models-for-ecommerce/vase-model-views.webp "The vase model Easy Render built from one product photo, rendered in Blender 5.2.3 from four sides, a quarter turn apart. Round, matte objects like this are the easy case.")
+![Four renders of the same distressed grey clay vase model with raised rings, turned a quarter between each, on a grey floor](/blog/figures/3d-models-for-ecommerce/clay-vase-model-views.webp "The clay vase model Easy Render built from one product photo, rendered in Blender 5.2.3 from four sides, a quarter turn apart. Round, matte objects like this are the easy case.")
 
-Verdict: the route for a catalogue built from supplier photos. Fine logos, open weaves and a side the photo never showed are harder to read from one picture. Each route, with what it needs and where it fails, is in [how to make a 3D model](/learn/how-to-make-a-3d-model).
+Verdict: the route for a catalogue built from supplier photos. Each route, with what it needs and where it fails, is in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
 Hiring someone versus starting from a photo is in [hire a 3D modeler or use AI](/compare/3d-modeler-vs-ai). A closer look at two of the tools is in [Meshy](/compare/meshy) and [Tripo](/compare/tripo).
 
@@ -122,11 +122,11 @@ Hiring someone versus starting from a photo is in [hire a 3D modeler or use AI](
 
 Rank your products before you make a single model. Score each one on four questions: does the back or the depth matter, is the price high enough that buyers hesitate, do people ask for more angles, and do returns mention the look?
 
-Start with the five that score highest. That usually means an armchair, a sideboard or a floor lamp with a shaped shade. Flat items, like a framed print or a rug, gain little from 3D.
+Start with the five that score highest. That usually means a sideboard, a swivel chair or a floor lamp with a shaped shade. Flat items, like a framed print or a rug, gain little from 3D.
 
 Then test routes before you commit. Run one product through two of them, for example a phone scan and an image-to-3D model of the same table lamp, and compare them on a phone. That tells you more than any feature list.
 
-For a large catalogue, compare batch options and the price per model. Try a free preview with one product first, within your daily limit. Generate the 3D model once you’re happy with the preview.
+For a large catalogue, compare batch options and the price per approved model, as in [how much a product 3D model costs](/learn/3d-modeling-cost). Try a free preview with one product first, within your daily limit. Generate the 3D model once you’re happy with the preview.
 
 ## How do you add 3D to a store, step by step?
 
@@ -158,7 +158,6 @@ Most problems show up only on a real phone, which is why step 6 exists. These ar
 | ------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | No AR button on an Android phone      | Scene Viewer loads files over HTTPS only, or the phone does not support it | Serve the GLB over HTTPS and test on a second phone                                                                                                              |
 | No AR on an iPhone from your own site | No USDZ, or it is served with the wrong content type                       | Add the USDZ and serve it as `model/vnd.usdz+zip`, the type [Safari looks for](https://webkit.org/blog/8421/viewing-augmented-reality-assets-in-safari-for-ios/) |
-| The piece opens huge or tiny in AR    | AR uses the size stored in the file, which was never measured              | Put the dimensions in the text; shoppers can pinch to resize                                                                                                     |
 | The piece floats above the floor      | The bottom of the model sits above its origin                              | Move the origin to the base in Blender before you export                                                                                                         |
 | The page is slow on mobile data       | 4096-pixel textures or uncompressed geometry                               | Textures at 2048 or 1024, and Draco or Meshopt compression where the viewer supports it                                                                          |
 | The model looks dark or dirty in AR   | Shadows baked into the texture, which Scene Viewer advises against         | Use a texture without baked shadows, and set Metallic to 0 if the material leaves it unset                                                                       |
@@ -166,9 +165,7 @@ Most problems show up only on a real phone, which is why step 6 exists. These ar
 
 ## What are the limits of 3D for ecommerce?
 
-A model generated from one photo shows shape and materials, not measurements. Keep the dimensions in the product text, and do not rely on AR to tell a shopper whether a piece fits.
-
-Transparent and reflective products, like a glass vase or a chrome lamp, are hard for every method. Fine print and small logos come out soft.
+Transparent and reflective products, like a glass vase or a chrome lamp, are hard for every method.
 
 3D does not replace photos. Platforms still use still images for search results, ads and category grids, so the [product photography for ecommerce](/learn/product-photography-for-ecommerce) basics still apply.
 
@@ -190,6 +187,6 @@ Small enough for a phone on mobile data. Google's Scene Viewer recommends at mos
 
 It depends on the route. Artists quote per model by complexity, scanning apps usually charge a subscription, and AI tools charge per model or per month. On Easy Render the preview is free and a finished model costs {{renderCredits}} credits ({{renderPrice}}); credits are pay as you go, or {{proCredits}} a month on Pro for {{proPrice}}.
 
-### Can shoppers see a 3D product in AR at its real size?
+### Can shoppers see a 3D product in AR?
 
-They can see it in AR on most recent phones: iPhones and iPads use AR Quick Look with USDZ, Android uses Scene Viewer with GLB. The size is another matter. A model only appears at the real size if it was made with correct measurements, and a model generated from a photo was not.
+Yes, on most recent phones. iPhones and iPads open a USDZ in AR Quick Look, and Android phones open a GLB in Scene Viewer. On your own site, the model-viewer component offers both from one snippet, and on Shopify the theme adds the AR button when a product has a 3D model.

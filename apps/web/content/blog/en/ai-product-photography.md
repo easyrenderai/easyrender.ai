@@ -72,7 +72,7 @@ When a candidate fails twice on the same detail, stop prompting and use a photog
 
 Shoot every colour you sell. Recolouring one photo looks fine on a flat shade, but it changes how a material reacts to light: dark navy velvet and pale grey velvet do not shade the same way, and a recoloured photo keeps the shading of the original.
 
-Use one real source image per variant and name the files by SKU and colour. Before publishing, lay all variants side by side in one sheet and check that each one matches its swatch and its own reference.
+Use one real source image per variant and name the files by SKU and colour. Before publishing, lay all variants side by side in one sheet and check that each one matches its swatch and its own reference. [Shoe photography](/learn/shoe-photography) shows the same routine across colourways.
 
 ## What do stores and marketplaces require for AI images?
 
