@@ -18,7 +18,7 @@ on:
         default: "armchair,swivel-chair"
         type: string
       sheets:
-        description: "Sheet models: nb21, lite"
+        description: "Sheet models: nb21, lite, nb21-pose, lite-pose"
         required: true
         default: "nb21,lite"
         type: string
