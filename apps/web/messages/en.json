@@ -3997,7 +3997,8 @@
       "atRisk": "At risk",
       "idle": "Idle",
       "lead": "Lead",
-      "toContact": "To contact"
+      "toContact": "To contact",
+      "buyers": "Buyers"
     },
     "contact": "Follow-up",
     "contactTitle": "Follow-up",
@@ -4011,6 +4012,46 @@
     "lastContacted": "Last contacted {date}",
     "save": "Save",
     "saveError": "Could not save. Try again.",
-    "privateNote": "Private note"
+    "privateNote": "Private note",
+    "rating": "Rating",
+    "paid": "Paid"
+  },
+  "BuyerOutreach": {
+    "write": "Write",
+    "template": "Template",
+    "language": "Language",
+    "subject": "Subject",
+    "message": "Message",
+    "openGmail": "Open in Gmail",
+    "copy": "Copy",
+    "copied": "Copied",
+    "unhappy": "Unhappy",
+    "noModel": "No model yet",
+    "noSignal": "No rating",
+    "happy": "Happy",
+    "email": {
+      "greeting": "Hi {name},",
+      "greetingPlain": "Hi,",
+      "model": "your “{piece}” model",
+      "modelPlain": "your 3D model",
+      "piece": "“{piece}”",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. I saw {model} and that it didn't work for you{hasReason, select, yes { ({reason})} other {}}. You're right, it didn't come out as it should, and I wanted to write to you myself.\n\nCould you tell me what you expected and what went wrong? It really helps us fix it.\n\nIn the meantime I've added credits to your account so you can redo it. Or reply with the photo and I'll run it myself first to see if it comes out better.\n\nThanks for your patience,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "noModel": {
+        "subject": "can I help with your first model?",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. Thanks for your purchase. I noticed you haven't generated a model yet and wanted to ask if something got in the way: the views didn't look right, you didn't have the right photo, or you just haven't had time?\n\nIf you like, reply with a photo of the product and I'll prepare the first one for you.\n\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "noSignal": {
+        "subject": "how did {piece} turn out in 3D?",
+        "subjectPlain": "how did your 3D models turn out?",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. Thanks for your purchase. I'm writing to ask for your honest opinion of the models, especially if it's bad:\n\n- Do they look like your real pieces? What's off?\n- Where are you using them?\n\nAnd if any of them didn't come out the way you expected, tell me and I'll add credits so you can redo it. I don't want you paying for a model you can't use.\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "happy": {
+        "subject": "thank you, and a question",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. I saw you rated {piece} well and wanted to say thanks.\n\nWhat are you using it for? An online store, a catalogue, something else? And if there's anything you'd change or add, I'd love to hear it.\n\nOne more thing: would you mind if I quoted your opinion on the website, with or without your name?\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      }
+    }
   }
 }

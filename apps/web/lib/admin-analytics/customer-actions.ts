@@ -1,6 +1,10 @@
 'use server';
 
-import { CONTACT_STATUSES, setCustomerContact } from '@easyrender/core/admin-analytics';
+import {
+  CONTACT_STATUSES,
+  markCustomerContacted,
+  setCustomerContact,
+} from '@easyrender/core/admin-analytics';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin } from './auth';
 
@@ -31,4 +35,14 @@ export async function saveCustomerContact(
   if (result !== 'saved') return { result: 'error', at: Date.now() };
   revalidatePath('/admin/customers');
   return { result: 'saved', at: Date.now() };
+}
+
+/** Admin-only: an email was opened in Gmail from the buyers list, so the customer is contacted. */
+export async function markContacted(userId: string): Promise<boolean> {
+  const admin = await requireAdmin();
+  if (!admin) throw new Error('Admin session unavailable');
+  if (typeof userId !== 'string' || !userId) return false;
+  const result = await markCustomerContacted(userId, admin.id);
+  if (result === 'saved') revalidatePath('/admin/customers');
+  return result === 'saved';
 }

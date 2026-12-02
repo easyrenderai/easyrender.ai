@@ -3620,7 +3620,8 @@
       "atRisk": "À risque",
       "idle": "Inactif",
       "lead": "Lead",
-      "toContact": "À contacter"
+      "toContact": "À contacter",
+      "buyers": "Acheteurs"
     },
     "contact": "Suivi",
     "contactTitle": "Suivi",
@@ -3634,6 +3635,46 @@
     "lastContacted": "Dernier contact : {date}",
     "save": "Enregistrer",
     "saveError": "Enregistrement impossible. Réessayez.",
-    "privateNote": "Note privée"
+    "privateNote": "Note privée",
+    "rating": "Note",
+    "paid": "Payé"
+  },
+  "BuyerOutreach": {
+    "write": "Écrire",
+    "template": "Modèle de mail",
+    "language": "Langue",
+    "subject": "Objet",
+    "message": "Message",
+    "openGmail": "Ouvrir dans Gmail",
+    "copy": "Copier",
+    "copied": "Copié",
+    "unhappy": "Mécontent",
+    "noModel": "Pas encore de modèle",
+    "noSignal": "Pas de note",
+    "happy": "Content",
+    "email": {
+      "greeting": "Bonjour {name},",
+      "greetingPlain": "Bonjour,",
+      "model": "ton modèle de « {piece} »",
+      "modelPlain": "ton modèle 3D",
+      "piece": "« {piece} »",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nJe suis Jorge, d'easyrender. J'ai vu {model} et qu'il ne t'a pas plu{hasReason, select, yes { ({reason})} other {}}. Tu as raison, il n'est pas sorti comme il aurait dû, et je voulais t'écrire moi-même.\n\nTu me racontes ce que tu attendais et ce qui n'allait pas ? Ça m'aide beaucoup à le corriger.\n\nEn attendant, j'ai ajouté des crédits sur ton compte pour le refaire. Si tu veux, envoie-moi la photo en réponse à ce mail et je le lance moi-même avant, pour voir s'il sort mieux.\n\nMerci pour ta patience,\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
+      },
+      "noModel": {
+        "subject": "je t'aide avec ton premier modèle ?",
+        "body": "{greeting}\n\nJe suis Jorge, d'easyrender. Merci pour ton achat. J'ai vu que tu n'as encore généré aucun modèle et je voulais savoir si quelque chose t'a freiné : les vues ne rendaient pas bien, tu n'avais pas la bonne photo, ou tu n'as simplement pas eu le temps ?\n\nSi tu veux, envoie-moi une photo du produit en réponse à ce mail et je te prépare le premier.\n\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
+      },
+      "noSignal": {
+        "subject": "{piece} en 3D, ça te plaît ?",
+        "subjectPlain": "tes modèles 3D, ça te plaît ?",
+        "body": "{greeting}\n\nJe suis Jorge, d'easyrender. Merci pour ton achat. Je t'écris pour te demander ton avis sincère sur les modèles, surtout s'il est mauvais :\n\n- Est-ce qu'ils ressemblent à tes vraies pièces ? Qu'est-ce qui ne va pas ?\n- Où les utilises-tu ?\n\nEt si l'un d'eux n'est pas sorti comme tu l'attendais, dis-le-moi et je t'ajoute des crédits pour le refaire. Je ne veux pas que tu paies pour un modèle qui ne te sert pas.\n\nMerci,\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
+      },
+      "happy": {
+        "subject": "merci, et une question",
+        "body": "{greeting}\n\nJe suis Jorge, d'easyrender. J'ai vu que tu as bien noté {piece} et je voulais te remercier.\n\nTu me racontes à quoi il te sert ? Boutique en ligne, catalogue, autre chose ? Et s'il y a quelque chose en trop ou qui te manque, ça m'intéresse aussi.\n\nUne dernière chose : est-ce que ça te dérange si je cite ton avis sur le site, avec ou sans ton nom ?\n\nMerci,\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
+      }
+    }
   }
 }

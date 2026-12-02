@@ -3620,7 +3620,8 @@
       "atRisk": "Gefährdet",
       "idle": "Inaktiv",
       "lead": "Lead",
-      "toContact": "Zu kontaktieren"
+      "toContact": "Zu kontaktieren",
+      "buyers": "Käufer"
     },
     "contact": "Nachverfolgung",
     "contactTitle": "Nachverfolgung",
@@ -3634,6 +3635,46 @@
     "lastContacted": "Zuletzt kontaktiert am {date}",
     "save": "Speichern",
     "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
-    "privateNote": "Private Notiz"
+    "privateNote": "Private Notiz",
+    "rating": "Bewertung",
+    "paid": "Bezahlt"
+  },
+  "BuyerOutreach": {
+    "write": "Schreiben",
+    "template": "Vorlage",
+    "language": "Sprache",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "openGmail": "In Gmail öffnen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "unhappy": "Unzufrieden",
+    "noModel": "Noch kein Modell",
+    "noSignal": "Keine Bewertung",
+    "happy": "Zufrieden",
+    "email": {
+      "greeting": "Hallo {name},",
+      "greetingPlain": "Hallo,",
+      "model": "dein Modell von „{piece}“",
+      "modelPlain": "dein 3D-Modell",
+      "piece": "„{piece}“",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nich bin Jorge von easyrender. Ich habe {model} gesehen und dass es dich nicht überzeugt hat{hasReason, select, yes { ({reason})} other {}}. Du hast recht, es ist nicht so geworden, wie es sollte, und ich wollte dir selbst schreiben.\n\nErzählst du mir, was du erwartet hast und was nicht gepasst hat? Das hilft uns sehr, es zu verbessern.\n\nIn der Zwischenzeit habe ich dir Credits gutgeschrieben, damit du es neu erstellen kannst. Wenn du magst, schick mir das Foto als Antwort auf diese Mail, dann lasse ich es vorher selbst laufen und schaue, ob es besser wird.\n\nDanke für deine Geduld,\nJorge\n\nWenn du lieber keine Mails mehr von mir möchtest, sag einfach Bescheid."
+      },
+      "noModel": {
+        "subject": "kann ich dir beim ersten Modell helfen?",
+        "body": "{greeting}\n\nich bin Jorge von easyrender. Danke für deinen Kauf. Ich habe gesehen, dass du noch kein Modell erstellt hast, und wollte fragen, ob dich etwas aufgehalten hat: Sahen die Ansichten nicht gut aus, hattest du nicht das passende Foto, oder fehlte einfach die Zeit?\n\nWenn du magst, schick mir ein Foto des Produkts als Antwort auf diese Mail, und ich bereite das erste Modell für dich vor.\n\nJorge\n\nWenn du lieber keine Mails mehr von mir möchtest, sag einfach Bescheid."
+      },
+      "noSignal": {
+        "subject": "wie ist {piece} in 3D geworden?",
+        "subjectPlain": "wie sind deine 3D-Modelle geworden?",
+        "body": "{greeting}\n\nich bin Jorge von easyrender. Danke für deinen Kauf. Ich schreibe dir, weil ich deine ehrliche Meinung zu den Modellen hören möchte, vor allem, wenn sie schlecht ist:\n\n- Sehen sie aus wie deine echten Stücke? Was passt nicht?\n- Wo setzt du sie ein?\n\nUnd falls eines nicht so geworden ist, wie du es erwartet hast, sag es mir, dann schreibe ich dir Credits gut, damit du es neu erstellen kannst. Ich möchte nicht, dass du für ein Modell bezahlst, das du nicht nutzen kannst.\n\nDanke,\nJorge\n\nWenn du lieber keine Mails mehr von mir möchtest, sag einfach Bescheid."
+      },
+      "happy": {
+        "subject": "danke, und eine Frage",
+        "body": "{greeting}\n\nich bin Jorge von easyrender. Ich habe gesehen, dass du {piece} gut bewertet hast, und wollte dir danken.\n\nErzählst du mir, wofür du es nutzt? Onlineshop, Katalog, etwas anderes? Und wenn dir etwas fehlt oder zu viel ist, interessiert mich das auch.\n\nNoch etwas: Wäre es für dich in Ordnung, wenn ich deine Meinung auf der Website zitiere, mit oder ohne Namen?\n\nDanke,\nJorge\n\nWenn du lieber keine Mails mehr von mir möchtest, sag einfach Bescheid."
+      }
+    }
   }
 }

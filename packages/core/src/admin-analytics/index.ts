@@ -1,4 +1,5 @@
 export * from './ad-spend';
+export * from './buyer-outreach';
 export * from './buyers';
 export * from './customers';
 export * from './database';

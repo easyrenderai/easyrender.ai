@@ -1,5 +1,11 @@
 import { db } from '@easyrender/db';
 import { SUBSCRIPTION_PLANS } from '@easyrender/harness/pricing';
+import {
+  OUTREACH_SEGMENTS,
+  type OutreachSegment,
+  outreachSegment,
+  pieceName,
+} from './buyer-outreach';
 import { ROW_LIMIT } from './database';
 import { type Cell, csv, DAY } from './helpers';
 
@@ -45,6 +51,21 @@ export type AdminCustomer = {
   segment: CustomerSegment;
   marketing: MarketingConsent;
   contact: { status: ContactStatus; note: string; lastContactedAt: string | null } | null;
+  /** Signup country, from first-touch attribution. */
+  country: string | null;
+  /** The language last chosen in the app, from the latest render that recorded one. */
+  locale: string | null;
+  /** What the account paid by currency, in cents: Stripe packs and live Shopify charges. */
+  paid: Record<string, number>;
+  isBuyer: boolean;
+  /** Finished 3D models. */
+  models: number;
+  /** The lowest model rating, with every reason and comment the account left. */
+  feedback: { worstRating: number; reasons: string[]; comments: string[] } | null;
+  /** The piece to name in an email: the worst rated one, else the latest. */
+  piece: string | null;
+  /** Which buyer email fits; null for accounts that never paid. */
+  outreach: OutreachSegment | null;
 };
 
 export function marketingConsent(
@@ -89,7 +110,7 @@ export function customerSegment(input: {
   return 'idle';
 }
 
-export const CUSTOMER_FILTERS = [...SEGMENTS, 'toContact'] as const;
+export const CUSTOMER_FILTERS = [...SEGMENTS, 'toContact', 'buyers'] as const;
 export type CustomerFilter = (typeof CUSTOMER_FILTERS)[number];
 
 export function customerFilters(page?: string, query?: string, filter?: string) {
@@ -107,7 +128,18 @@ const latest = (...dates: Array<Date | null | undefined>) =>
 
 async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
   const since = new Date(+now - ACTIVE_DAYS * DAY);
-  const [users, renders, spend, recentSpend, paid] = await Promise.all([
+  const [
+    users,
+    renders,
+    spend,
+    recentSpend,
+    paid,
+    shopifyPaid,
+    models,
+    locales,
+    latestRenders,
+    feedback,
+  ] = await Promise.all([
     db().user.findMany({
       take: ROW_LIMIT + 1,
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
@@ -121,6 +153,7 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
         subscriptionStatus: true,
         emailSubscription: { select: { status: true, isPaused: true } },
         customerContact: { select: { status: true, note: true, lastContactedAt: true } },
+        geo_country: true,
       },
     }),
     db().render.groupBy({
@@ -139,13 +172,67 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
       where: { delta: { lt: 0 }, createdAt: { gte: since } },
       _sum: { delta: true },
     }),
-    db().purchase.groupBy({ by: ['userId'], where: { status: 'paid' }, _count: { _all: true } }),
+    db().purchase.groupBy({
+      by: ['userId', 'currency'],
+      where: { status: 'paid' },
+      _sum: { amountCents: true },
+    }),
+    db().shopifyPurchase.groupBy({
+      by: ['userId', 'currency'],
+      where: { status: 'active', isTest: false },
+      _sum: { amountCents: true },
+    }),
+    db().render.groupBy({
+      by: ['userId'],
+      where: { userId: { not: null }, status: 'ready' },
+      _count: { _all: true },
+    }),
+    db().render.findMany({
+      where: { userId: { not: null }, notificationLocale: { not: null } },
+      distinct: ['userId'],
+      orderBy: [{ userId: 'asc' }, { createdAt: 'desc' }],
+      take: ROW_LIMIT + 1,
+      select: { userId: true, notificationLocale: true },
+    }),
+    db().render.findMany({
+      where: { userId: { not: null } },
+      distinct: ['userId'],
+      orderBy: [{ userId: 'asc' }, { createdAt: 'desc' }],
+      take: ROW_LIMIT + 1,
+      select: { userId: true, prompt: true, name: true },
+    }),
+    db().modelFeedback.findMany({
+      where: { rating: { not: null }, render: { userId: { not: null } } },
+      take: ROW_LIMIT + 1,
+      orderBy: { createdAt: 'desc' },
+      select: {
+        rating: true,
+        reasons: true,
+        comment: true,
+        render: { select: { userId: true, prompt: true, name: true } },
+      },
+    }),
   ]);
-  if (users.length > ROW_LIMIT) throw new Error('analyticsRowLimit');
+  if ([users, locales, latestRenders, feedback].some((rows) => rows.length > ROW_LIMIT))
+    throw new Error('analyticsRowLimit');
   const renderBy = new Map(renders.map((row) => [row.userId, row]));
   const spendBy = new Map(spend.map((row) => [row.userId, row._max.createdAt]));
   const usedBy = new Map(recentSpend.map((row) => [row.userId, -(row._sum.delta ?? 0)]));
-  const payers = new Set(paid.map((row) => row.userId));
+  const paidBy = new Map<string, Record<string, number>>();
+  for (const row of [...paid, ...shopifyPaid]) {
+    const amounts = paidBy.get(row.userId) ?? {};
+    const currency = row.currency.toUpperCase();
+    amounts[currency] = (amounts[currency] ?? 0) + (row._sum.amountCents ?? 0);
+    paidBy.set(row.userId, amounts);
+  }
+  const modelsBy = new Map(models.map((row) => [row.userId, row._count._all]));
+  const localeBy = new Map(locales.map((row) => [row.userId, row.notificationLocale]));
+  const latestBy = new Map(latestRenders.map((row) => [row.userId, row]));
+  const feedbackBy = new Map<string, typeof feedback>();
+  for (const row of feedback) {
+    const userId = row.render.userId;
+    if (userId) feedbackBy.set(userId, [...(feedbackBy.get(userId) ?? []), row]);
+  }
   return users.map((user) => {
     const render = renderBy.get(user.id);
     const lastActiveAt = latest(render?._max.createdAt, spendBy.get(user.id));
@@ -158,6 +245,14 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
         : null;
     const creditsUsed30d = usedBy.get(user.id) ?? 0;
     const contact = user.customerContact;
+    const isBuyer = paidBy.has(user.id) || user.subscriptionStatus !== null;
+    const ratings = feedbackBy.get(user.id) ?? [];
+    const worst = ratings.reduce<(typeof ratings)[number] | null>(
+      (low, row) => (!low || (row.rating ?? 0) < (low.rating ?? 0) ? row : low),
+      null,
+    );
+    const builtModels = modelsBy.get(user.id) ?? 0;
+    const named = worst?.render ?? latestBy.get(user.id) ?? null;
     return {
       id: user.id,
       email: user.email,
@@ -177,7 +272,7 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
         createdAt: user.createdAt,
         lastActiveAt,
         isSubscribed,
-        hasPaid: payers.has(user.id) || user.subscriptionStatus !== null,
+        hasPaid: isBuyer,
         creditsUsed30d,
         planCredits: isSubscribed ? planCredits : null,
       }),
@@ -189,6 +284,21 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
             lastContactedAt: contact.lastContactedAt?.toISOString() ?? null,
           }
         : null,
+      country: user.geo_country,
+      locale: localeBy.get(user.id) ?? null,
+      paid: paidBy.get(user.id) ?? {},
+      isBuyer,
+      models: builtModels,
+      feedback:
+        worst?.rating != null
+          ? {
+              worstRating: worst.rating,
+              reasons: [...new Set(ratings.flatMap((row) => row.reasons))].sort(),
+              comments: ratings.map((row) => row.comment?.trim() ?? '').filter(Boolean),
+            }
+          : null,
+      piece: named ? pieceName(named) : null,
+      outreach: isBuyer ? outreachSegment(worst?.rating ?? null, builtModels) : null,
     };
   });
 }
@@ -198,7 +308,7 @@ function select(
   filters: { query?: string; filter?: CustomerFilter },
 ): AdminCustomer[] {
   const needle = filters.query?.toLowerCase();
-  return customers.filter(
+  const matching = customers.filter(
     (customer) =>
       (!needle ||
         customer.email.toLowerCase().includes(needle) ||
@@ -206,8 +316,15 @@ function select(
       (!filters.filter ||
         (filters.filter === 'toContact'
           ? customer.contact?.status === 'to_contact'
-          : customer.segment === filters.filter)),
+          : filters.filter === 'buyers'
+            ? customer.isBuyer
+            : customer.segment === filters.filter)),
   );
+  // Buyers are a to-do list: whoever said a model was bad comes first.
+  if (filters.filter !== 'buyers') return matching;
+  const rank = (customer: AdminCustomer) =>
+    customer.outreach ? OUTREACH_SEGMENTS.indexOf(customer.outreach) : OUTREACH_SEGMENTS.length;
+  return matching.toSorted((a, b) => rank(a) - rank(b));
 }
 
 /**
@@ -227,6 +344,7 @@ export async function loadAdminCustomers(page?: string, query?: string, filter?:
   for (const customer of select(all, { query: filters.query })) {
     counts[customer.segment]++;
     if (customer.contact?.status === 'to_contact') counts.toContact++;
+    if (customer.isBuyer) counts.buyers++;
   }
   return {
     customers: matching.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE),
@@ -281,6 +399,22 @@ export async function setCustomerContact(
       updatedById: input.adminId,
     },
     update: { status: input.status, note, lastContactedAt, updatedById: input.adminId },
+  });
+  return 'saved';
+}
+
+/** Admin-only write: an email went out from the buyers list. Keeps the note, stamps the time. */
+export async function markCustomerContacted(
+  userId: string,
+  adminId: string,
+): Promise<'saved' | 'not_found'> {
+  const user = await db().user.findUnique({ where: { id: userId }, select: { id: true } });
+  if (!user) return 'not_found';
+  const lastContactedAt = new Date();
+  await db().customerContact.upsert({
+    where: { userId },
+    create: { userId, status: 'contacted', lastContactedAt, updatedById: adminId },
+    update: { status: 'contacted', lastContactedAt, updatedById: adminId },
   });
   return 'saved';
 }

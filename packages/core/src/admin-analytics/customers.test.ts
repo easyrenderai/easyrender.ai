@@ -24,6 +24,14 @@ const customer = (overrides: Partial<AdminCustomer> = {}): AdminCustomer => ({
   segment: 'atRisk',
   marketing: 'subscribed',
   contact: { status: 'to_contact', note: 'private', lastContactedAt: null },
+  country: 'ES',
+  locale: 'es',
+  paid: {},
+  isBuyer: true,
+  models: 2,
+  feedback: null,
+  piece: null,
+  outreach: 'noSignal',
   ...overrides,
 });
 
