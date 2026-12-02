@@ -45,6 +45,11 @@ describe('skills', () => {
     expect(prompt).toContain('Product guidance: This is furniture');
     expect(prompt.endsWith('Additional notes about the object: walnut')).toBe(true);
   });
+
+  it('keeps the pose the same in every cell, even when the harness swaps the template', () => {
+    expect(sheetPrompt(null)).toContain('Pose consistency: every cell shows the same pose');
+    expect(sheetPrompt(null, DEFAULT_SKILL, 'Custom template.')).toContain('Pose consistency');
+  });
 });
 
 describe('note guardrail', () => {
@@ -256,6 +261,46 @@ describe('glb guardrail', () => {
   it('measures the size of the model it checked', () => {
     const check = checkGlb(glb(50_000));
     expect(check.ok && check.measures).toEqual({ bytes: 50_000 });
+  });
+
+  // A GLB of one mesh whose bounding box has the given sides, padded past the size check.
+  const box = (sides: [number, number, number]) => {
+    const json = new TextEncoder().encode(
+      JSON.stringify({
+        asset: { version: '2.0' },
+        scene: 0,
+        scenes: [{ nodes: [0] }],
+        nodes: [{ mesh: 0 }],
+        meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+        accessors: [{ min: [0, 0, 0], max: sides }],
+      }),
+    );
+    const padded = Math.ceil(json.byteLength / 4) * 4;
+    const bin = new Uint8Array(30_000);
+    const out = new Uint8Array(12 + 8 + padded + 8 + bin.byteLength);
+    const view = new DataView(out.buffer);
+    view.setUint32(0, 0x46546c67, true);
+    view.setUint32(4, 2, true);
+    view.setUint32(8, out.byteLength, true);
+    view.setUint32(12, padded, true);
+    view.setUint32(16, 0x4e4f534a, true);
+    out.set(json, 20);
+    out.fill(0x20, 20 + json.byteLength, 20 + padded);
+    view.setUint32(20 + padded, bin.byteLength, true);
+    view.setUint32(24 + padded, 0x004e4942, true);
+    return out;
+  };
+
+  it('rejects a build that came back as a flat slab', () => {
+    // The squatting dog TRELLIS.2 Medium drew as a plate: 0.036 x 0.436 x 0.998.
+    const check = checkGlb(box([0.998, 0.436, 0.036]));
+    expect(check.ok).toBe(false);
+    expect(!check.ok && check.code).toBe('glb_flat');
+  });
+
+  it('accepts solid models, including a thin but real object', () => {
+    expect(checkGlb(box([0.806, 0.559, 0.251])).ok).toBe(true); // the dog built from its sheet
+    expect(checkGlb(box([1, 1, 0.08])).ok).toBe(true); // a framed picture
   });
 
   it('rejects empty, wrong-version, truncated and non-glTF files', () => {

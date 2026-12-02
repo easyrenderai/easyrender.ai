@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { measureGlb } from './glb';
 import { cleanNote } from './note';
 import { cutCells, VIEWS } from './sheet';
 import { inconsistentOppositeViews } from './sheet-structure';
@@ -39,6 +40,10 @@ export const LIMITS = {
   minSheetSide: 768,
   maxEmptyCells: 2,
   minGlbBytes: 20_000,
+  // A build that came back as a flat slab (a photo pasted on a plate) has a thinnest side under
+  // this share of its longest. Measured: real models of a dog, chairs, tables, vases and statues
+  // are 0.28 or thicker; TRELLIS.2 Medium drew a squatting dog as a 0.036 slab.
+  minGlbThickness: 0.05,
   // Two views count as the same picture when their 64px greyscale copies differ by less than
   // this fraction. Measured: distinct turnaround views differ by 0.03+, a sheet that repeats one
   // view differs by under 0.01.
@@ -305,6 +310,13 @@ export function checkGlb(bytes: Uint8Array): Check<GlbMeasures> {
     return reject('glb_version', 'The 3D model file is not valid.');
   if (view.getUint32(8, true) !== bytes.byteLength) {
     return reject('glb_truncated', 'The 3D model download was cut short.');
+  }
+  const size = measureGlb(bytes);
+  if (size) {
+    const sides = [size.width, size.height, size.depth].sort((a, b) => a - b);
+    if ((sides[0] ?? 0) < (sides[2] ?? 0) * LIMITS.minGlbThickness) {
+      return reject('glb_flat', 'The 3D model came back as a flat slab instead of a solid object.');
+    }
   }
   return ok({ bytes: bytes.byteLength });
 }
