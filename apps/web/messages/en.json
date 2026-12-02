@@ -969,7 +969,10 @@
     "costNote": "Free preview. Creating the 3D model uses credits.",
     "freeLeft": "Free previews left today: {left} of {limit}",
     "freeUsedUp": "No free previews left today.",
-    "buyCredits": "Buy credits"
+    "buyCredits": "Buy credits",
+    "recent": "Recent",
+    "viewAll": "View all",
+    "connectAgent": "Connect an agent"
   },
   "NotFound": {
     "title": "Page not found",

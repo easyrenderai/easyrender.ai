@@ -4,7 +4,7 @@ import { ImagePlus, Loader2, TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,9 +20,12 @@ const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 // once. Dragging a file anywhere over the page lights the box up.
 export function HomeComposer({
   freePreviews = null,
+  children,
 }: {
   // The free daily allowance, read on the server. Null when the balance can pay for a build.
   freePreviews?: { left: number; limit: number } | null;
+  // What follows the uploader on the page (the recent renders).
+  children?: ReactNode;
 }) {
   const t = useTranslations('AppHome');
   const localizedError = useActivationError();
@@ -190,6 +193,7 @@ export function HomeComposer({
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
+      {children}
     </div>
   );
 }

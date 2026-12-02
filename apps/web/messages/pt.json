@@ -969,7 +969,10 @@
     "costNote": "Pré-visualização gratuita. Criar o modelo 3D custa créditos.",
     "freeLeft": "Pré-visualizações gratuitas hoje: {left} de {limit}",
     "freeUsedUp": "Já não tens pré-visualizações gratuitas hoje.",
-    "buyCredits": "Comprar créditos"
+    "buyCredits": "Comprar créditos",
+    "recent": "Recentes",
+    "viewAll": "Ver tudo",
+    "connectAgent": "Ligar um agente"
   },
   "NotFound": {
     "title": "Página não encontrada",

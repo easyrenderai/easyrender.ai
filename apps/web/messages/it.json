@@ -969,7 +969,10 @@
     "costNote": "Anteprima gratuita. Per creare il modello 3D servono crediti.",
     "freeLeft": "Anteprime gratuite rimaste oggi: {left} su {limit}",
     "freeUsedUp": "Nessuna anteprima gratuita rimasta oggi.",
-    "buyCredits": "Acquista crediti"
+    "buyCredits": "Acquista crediti",
+    "recent": "Recenti",
+    "viewAll": "Vedi tutto",
+    "connectAgent": "Collega un agente"
   },
   "NotFound": {
     "title": "Pagina non trovata",

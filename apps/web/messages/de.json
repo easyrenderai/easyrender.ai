@@ -969,7 +969,10 @@
     "costNote": "Kostenlose Vorschau. Das 3D-Modell kostet Credits.",
     "freeLeft": "Kostenlose Vorschauen heute: {left} von {limit}",
     "freeUsedUp": "Heute keine kostenlosen Vorschauen mehr.",
-    "buyCredits": "Credits kaufen"
+    "buyCredits": "Credits kaufen",
+    "recent": "Zuletzt",
+    "viewAll": "Alle ansehen",
+    "connectAgent": "Agent verbinden"
   },
   "NotFound": {
     "title": "Seite nicht gefunden",
