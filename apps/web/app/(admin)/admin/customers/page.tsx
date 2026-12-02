@@ -2,6 +2,7 @@ import {
   type AdminCustomer,
   CUSTOMER_FILTERS,
   greetingName,
+  outreachAvailable,
   outreachLocale,
 } from '@easyrender/core/admin-analytics';
 import { Download, Search } from 'lucide-react';
@@ -151,6 +152,7 @@ export default async function AdminCustomersPage({
           copy={copy}
           displayLocale={displayLocale}
           labels={{ ...outreachLabels, giftCredits: labels.giftCredits }}
+          from={outreachAvailable()?.from ?? null}
         >
           <Card className="min-w-0 py-0">
             <Table>

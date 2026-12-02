@@ -1,5 +1,6 @@
 'use client';
-import { Copy, Gift, Mail } from 'lucide-react';
+import type { OutreachResult } from '@easyrender/core/admin-analytics';
+import { Copy, Gift, Mail, Send } from 'lucide-react';
 import Link from 'next/link';
 import { createContext, type ReactNode, use, useId, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 import { isLocale, LOCALES, type Locale } from '@/i18n/config';
-import { markContacted } from '@/lib/admin-analytics/customer-actions';
+import { sendOutreach } from '@/lib/admin-analytics/customer-actions';
 import {
   composeOutreachEmail,
   OUTREACH_TEMPLATES,
@@ -31,7 +32,13 @@ export type OutreachCopy = Record<
   Locale,
   { email: OutreachEmailCopy; reasons: Record<string, string> }
 >;
-type Outreach = { copy: OutreachCopy; labels: Record<string, string>; displayLocale: Locale };
+type Outreach = {
+  copy: OutreachCopy;
+  labels: Record<string, string>;
+  displayLocale: Locale;
+  /** The sender address, or null where the app cannot send (previews, local, not configured). */
+  from: string | null;
+};
 const OutreachContext = createContext<Outreach | null>(null);
 
 /** Holds the templates of every language once per page, for every row's Write dialog. */
@@ -49,17 +56,19 @@ type Buyer = {
   segment: OutreachTemplate;
 };
 
-/** Drafts a personal email from a template in the buyer's language, then opens it in Gmail. */
+/** Drafts a personal email from a template in the buyer's language and sends it from the admin. */
 export function WriteEmailDialog({ buyer }: { buyer: Buyer }) {
   const outreach = use(OutreachContext);
   if (!outreach) throw new Error('WriteEmailDialog needs an OutreachProvider');
-  const { copy, labels, displayLocale } = outreach;
+  const { copy, labels, displayLocale, from } = outreach;
   const id = useId();
   const [template, setTemplate] = useState<OutreachTemplate>(buyer.segment);
   const [locale, setLocale] = useState<Locale>(buyer.locale);
   const [draft, setDraft] = useState(() => compose(buyer.segment, buyer.locale));
   const [isCopied, setIsCopied] = useState(false);
-  const [isSaving, startSaving] = useTransition();
+  const [isOpen, setOpen] = useState(false);
+  const [result, setResult] = useState<OutreachResult | null>(null);
+  const [isSending, startSending] = useTransition();
   const languageName = new Intl.DisplayNames([displayLocale], { type: 'language' });
 
   function compose(nextTemplate: OutreachTemplate, nextLocale: Locale) {
@@ -78,21 +87,27 @@ export function WriteEmailDialog({ buyer }: { buyer: Buyer }) {
     setLocale(nextLocale);
     setDraft(compose(nextTemplate, nextLocale));
     setIsCopied(false);
+    setResult(null);
   }
   async function copyBody() {
     await navigator.clipboard.writeText(draft.body);
     setIsCopied(true);
   }
-  const gmail = `https://mail.google.com/mail/?${new URLSearchParams({
-    view: 'cm',
-    fs: '1',
-    to: buyer.email,
-    su: draft.subject,
-    body: draft.body,
-  })}`;
+  function send() {
+    startSending(async () => {
+      setResult(await sendOutreach(buyer.id, draft.subject, draft.body));
+    });
+  }
+  const isSent = result === 'sent';
 
   return (
-    <Dialog onOpenChange={(isOpen) => isOpen && choose(buyer.segment, buyer.locale)}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) choose(buyer.segment, buyer.locale);
+      }}
+    >
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
           <Mail />
@@ -102,7 +117,9 @@ export function WriteEmailDialog({ buyer }: { buyer: Buyer }) {
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="break-all">{buyer.email}</DialogTitle>
-          <DialogDescription>{labels[buyer.segment]}</DialogDescription>
+          <DialogDescription className="break-all">
+            {from ? `${labels.from}: ${from}` : labels.error_unconfigured}
+          </DialogDescription>
         </DialogHeader>
         <RadioGroup
           aria-label={labels.template}
@@ -138,7 +155,10 @@ export function WriteEmailDialog({ buyer }: { buyer: Buyer }) {
           <Input
             id={`${id}-subject`}
             value={draft.subject}
-            onChange={(event) => setDraft({ ...draft, subject: event.target.value })}
+            onChange={(event) => {
+              setResult(null);
+              setDraft({ ...draft, subject: event.target.value });
+            }}
           />
         </div>
         <div className="space-y-2">
@@ -149,10 +169,21 @@ export function WriteEmailDialog({ buyer }: { buyer: Buyer }) {
             value={draft.body}
             onChange={(event) => {
               setIsCopied(false);
+              setResult(null);
               setDraft({ ...draft, body: event.target.value });
             }}
           />
         </div>
+        {isSent && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {labels.sent}
+          </p>
+        )}
+        {result && !isSent && (
+          <p role="alert" className="text-sm text-destructive">
+            {labels[`error_${result}`] ?? labels.error_failed}
+          </p>
+        )}
         <DialogFooter className="gap-2 sm:justify-between">
           <Button variant="ghost" asChild>
             <Link href="/admin/gift-credits">
@@ -165,21 +196,9 @@ export function WriteEmailDialog({ buyer }: { buyer: Buyer }) {
               <Copy />
               {isCopied ? labels.copied : labels.copy}
             </Button>
-            <Button asChild aria-disabled={isSaving}>
-              {/* Opening the draft counts as contacting: the email leaves from the admin's own Gmail. */}
-              <a
-                href={gmail}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() =>
-                  startSaving(async () => {
-                    await markContacted(buyer.id);
-                  })
-                }
-              >
-                <Mail />
-                {labels.openGmail}
-              </a>
+            <Button onClick={send} disabled={!from || isSending || isSent}>
+              <Send />
+              {isSent ? labels.sentShort : isSending ? labels.sending : labels.send}
             </Button>
           </div>
         </DialogFooter>

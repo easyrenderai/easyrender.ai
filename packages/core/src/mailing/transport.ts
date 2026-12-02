@@ -23,6 +23,8 @@ export type ResendConfig = {
 export type MailPayload = {
   from: string;
   to: string[];
+  /** Blind copies, for the sender's own record of a personal email. */
+  bcc?: string[];
   reply_to: string;
   subject: string;
   text: string;

@@ -2,7 +2,8 @@
 
 import {
   CONTACT_STATUSES,
-  markCustomerContacted,
+  type OutreachResult,
+  sendOutreachEmail,
   setCustomerContact,
 } from '@easyrender/core/admin-analytics';
 import { revalidatePath } from 'next/cache';
@@ -37,12 +38,17 @@ export async function saveCustomerContact(
   return { result: 'saved', at: Date.now() };
 }
 
-/** Admin-only: an email was opened in Gmail from the buyers list, so the customer is contacted. */
-export async function markContacted(userId: string): Promise<boolean> {
+/** Admin-only: send a personal email to a customer from the outreach sender, then mark them contacted. */
+export async function sendOutreach(
+  userId: string,
+  subject: string,
+  body: string,
+): Promise<OutreachResult> {
   const admin = await requireAdmin();
   if (!admin) throw new Error('Admin session unavailable');
-  if (typeof userId !== 'string' || !userId) return false;
-  const result = await markCustomerContacted(userId, admin.id);
-  if (result === 'saved') revalidatePath('/admin/customers');
-  return result === 'saved';
+  if (typeof userId !== 'string' || typeof subject !== 'string' || typeof body !== 'string')
+    return 'invalid';
+  const result = await sendOutreachEmail({ userId, adminId: admin.id, subject, body });
+  if (result === 'sent') revalidatePath('/admin/customers');
+  return result;
 }
