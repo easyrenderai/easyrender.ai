@@ -18,7 +18,7 @@
       "try": "Try it",
       "pricing": "Pricing"
     },
-    "dashboard": "App",
+    "dashboard": "Overview",
     "account": "My account",
     "accountMenu": "Account menu",
     "creditsLink": "Credits",
@@ -46,7 +46,7 @@
       "faq": "FAQ",
       "mcp": "MCP server",
       "apiKeys": "API keys",
-      "dashboard": "Dashboard",
+      "dashboard": "Overview",
       "signUp": "Sign up",
       "signIn": "Sign in",
       "guides": "Guides",
@@ -980,7 +980,7 @@
     "home": "Go to the home page"
   },
   "Dashboard": {
-    "metaTitle": "Dashboard · Easy Render"
+    "metaTitle": "Overview · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Connectors · Easy Render",
@@ -1540,9 +1540,9 @@
       "hull": "Convex hull"
     },
     "engines": {
-      "trellis": "TRELLIS",
-      "trellisSheet": "TRELLIS + angle sheet",
-      "tripo": "Tripo H3.1"
+      "trellis": "Standard 3D",
+      "trellisSheet": "Standard 3D + angle sheet",
+      "tripo": "Detailed 3D"
     }
   },
   "Hub": {
@@ -1680,7 +1680,7 @@
     "eyebrow": "Models",
     "title": "How Easy Render turns your photo into a 3D model",
     "description": "First we generate a free preview from several angles. When you choose to create the 3D model, we redraw the views at higher resolution and use them to build the textured file.",
-    "provider": "All three models run on Replicate.",
+    "provider": "We use the best image and 3D models available and switch when better ones ship.",
     "stepLabel": "Step {number}",
     "settingsTitle": "Settings",
     "sheet": {
@@ -1765,7 +1765,6 @@
       "emptyBody": "We’ll publish the results of our first test here.",
       "photos": "{photos} photos",
       "overall": "Overall pass rate",
-      "models": "{sheet}, then {build}",
       "passed": "{passed} of {total}",
       "report": "Full report"
     },
@@ -3756,10 +3755,10 @@
   },
   "BuildQuality": {
     "label": "Quality",
-    "low": "Low",
+    "low": "Standard",
     "medium": "Medium",
     "high": "High",
-    "lowHint": "Standard build. Quick, and right for most products.",
+    "lowHint": "Quick, and right for most products.",
     "mediumHint": "Colour and shape closer to your photo. Takes a few minutes longer.",
     "highHint": "The most detail and the biggest file. Takes the longest.",
     "credits": "{credits, number} credits"
@@ -3844,7 +3843,7 @@
       "create_render": "Create preview",
       "get_render": "Check render",
       "render_3d": "Build 3D model",
-      "rebuild_standard": "Rebuild at Low quality",
+      "rebuild_standard": "Rebuild at Standard quality",
       "get_credits": "Check credits",
       "list_renders": "Find renders",
       "set_render_visibility": "Change visibility",
