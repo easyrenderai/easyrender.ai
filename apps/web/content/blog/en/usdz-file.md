@@ -78,6 +78,8 @@ Google's open-source [model-viewer](https://modelviewer.dev/) component handles 
 
 AR Quick Look places the model at the size stored in the file. If that size was never measured, the object can appear bigger or smaller than the real one, and the shopper can pinch to resize it anyway.
 
+Easy Render writes the width, depth or height you enter in a render's Size tab into the files it serves, so the GLB, the USDZ and Quick Look open the piece at that size.
+
 ## How do you make a USDZ file?
 
 There are four common ways, and they differ in where they run and what they are good at.
@@ -113,15 +115,15 @@ Then check the grain under your own lamp, which is warmer than the studio light 
 
 Most USDZ problems are in how the file is served or what the converter wrote. This is the list to check, from what you see to what to change.
 
-| Symptom                                                   | Cause                                                                         | Fix                                                                      |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Tapping the link downloads the file instead of opening AR | The link has no `rel="ar"`, or the file is served with the wrong content type | Add `rel="ar"` and serve the file as `model/vnd.usdz+zip`                |
-| No AR badge on the preview image                          | The link holds more than one child, or the device runs an iOS older than 12   | Give the link one `img` or `picture` child, and test on a current iPhone |
-| The piece looks huge or tiny                              | The model was exported in the wrong units                                     | Check the scale in Blender, apply it and export again                    |
-| The piece floats above the floor                          | The base of the model sits above its origin                                   | Move the origin to the base in Blender, then export again                |
-| Colours are flatter than in Blender                       | A material setup that does not translate to USD                               | Check in Quick Look on a Mac, and simplify the material                  |
-| Curves look faceted                                       | The source GLB had no normals                                                 | Add smooth normals to the GLB before you convert it                      |
-| The file is too big to send easily                        | Geometry written as text, textures as PNG                                     | Export with binary geometry and JPEG textures, then compare sizes        |
+| Symptom                                                   | Cause                                                                         | Fix                                                                                                                           |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Tapping the link downloads the file instead of opening AR | The link has no `rel="ar"`, or the file is served with the wrong content type | Add `rel="ar"` and serve the file as `model/vnd.usdz+zip`                                                                     |
+| No AR badge on the preview image                          | The link holds more than one child, or the device runs an iOS older than 12   | Give the link one `img` or `picture` child, and test on a current iPhone                                                      |
+| The piece looks huge or tiny                              | No dimensions were added, or the model was exported in the wrong units        | For an Easy Render model, add its dimensions in the Size tab; otherwise check the scale in Blender, apply it and export again |
+| The piece floats above the floor                          | The base of the model sits above its origin                                   | Move the origin to the base in Blender, then export again                                                                     |
+| Colours are flatter than in Blender                       | A material setup that does not translate to USD                               | Check in Quick Look on a Mac, and simplify the material                                                                       |
+| Curves look faceted                                       | The source GLB had no normals                                                 | Add smooth normals to the GLB before you convert it                                                                           |
+| The file is too big to send easily                        | Geometry written as text, textures as PNG                                     | Export with binary geometry and JPEG textures, then compare sizes                                                             |
 
 ## GLB to USDZ: should you keep both?
 
@@ -141,7 +143,7 @@ Yes. Import the USDZ into Blender 3.5 or later, then export it as glTF 2.0 in th
 
 ### Why does a USDZ model look the wrong size in AR?
 
-AR Quick Look uses the size stored in the file. If the model was exported in the wrong units, or scaled in the editor without the scale being applied, it can appear far larger or smaller than the real piece. Open it in Blender, apply the scale, check the dimensions and export again.
+AR Quick Look uses the size stored in the file. A model exported in the wrong units, or scaled without the scale being applied, can appear far larger or smaller than the real piece. Apply the scale in Blender and export again, or, for an Easy Render model, add its width, depth or height in the Size tab.
 
 ### Why is a USDZ bigger than the GLB it came from?
 

@@ -62,6 +62,8 @@ Der WooCommerce-Connector von Easy Render macht aus deinen Produktfotos 3D-Model
 
 Der Connector nutzt jeweils das Hauptbild des Produkts. Produkte ohne HTTPS-Foto werden übersprungen und mitgezählt, damit du weißt, wie viele noch ein Foto brauchen.
 
+Mit dem Foto schickt der Connector die Maße, die du im Tab **Versand** der Produktdaten als Länge, Breite und Höhe eingetragen hast, und das Modell startet in dieser Größe. Änderst du die Maße später in WooCommerce, trag sie bei Easy Render im Tab „Größe“ der Render-Seite nach.
+
 Credits werden erst abgebucht, wenn der Bau eines Modells startet, nie vor deinem Klick. Ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen. Solange etwas offen ist, prüft ein Hintergrundjob alle fünf Minuten den Stand und überträgt ihn nach WooCommerce, du kannst die Seite also schließen.
 
 Der Button und die Statusmeldungen in der Spalte erscheinen auf Englisch, auch in einem deutschen WordPress.

@@ -49,7 +49,7 @@ La foto mostra l'angolo che hai scelto tu. Il modello lascia scegliere all'acqui
 
 Su iPhone e iPad il file USDZ si apre in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e mostra l'oggetto nella stanza attraverso la fotocamera. Su Android [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) fa lo stesso con GLB.
 
-L'AR mostra come appare il pezzo nella stanza.
+L'AR mostra come appare il pezzo nella stanza. Se aggiungi larghezza, profondità o altezza del pezzo nella scheda Dimensioni di Easy Render, l'AR lo mostra alle dimensioni reali che hai inserito.
 
 ## Come misuri se il 3D conviene?
 
@@ -191,4 +191,4 @@ Dipende dal metodo: i professionisti lavorano su preventivo, le app di scansione
 
 ### Si può vedere un prodotto 3D in realtà aumentata?
 
-Sì, sulla maggior parte dei telefoni recenti. iPhone e iPad aprono un USDZ in AR Quick Look, e i telefoni Android un GLB in Scene Viewer. Sul tuo sito, il componente model-viewer offre entrambe le strade con un solo snippet, e su Shopify il tema aggiunge il pulsante AR quando il prodotto ha un modello 3D.
+Sì, sulla maggior parte dei telefoni recenti. iPhone e iPad aprono un USDZ in AR Quick Look, i telefoni Android un GLB in Scene Viewer, e sul tuo sito model-viewer offre entrambe le strade. Se inserisci larghezza, profondità o altezza nella scheda Dimensioni di Easy Render, l'AR mostra il pezzo alle dimensioni reali che hai inserito.

@@ -74,7 +74,7 @@ Googles quelloffene Komponente [model-viewer](https://modelviewer.dev/) unterst�
 
 ![Zwei Wege in AR Quick Look am iPhone: eine Safari-Seite mit Vorschaubild samt AR-Symbol oder eine USDZ-Datei, angetippt in Nachrichten, Mail oder Dateien. Beide öffnen die Objektansicht und die AR-Ansicht](diagram:quick-look-path "Beide Wege enden in denselben zwei Ansichten.")
 
-Die Darstellung in AR Quick Look ist kein Beleg für die tatsächlichen Abmessungen des Produkts. Gerade ein Modell aus einem Foto kann größer oder kleiner wirken als das echte Stück. Außerdem lässt sich die Darstellung mit zwei Fingern verändern.
+Quick Look zeigt das Stück in der Größe, die in der Datei gespeichert ist, und die entspricht nicht automatisch dem echten Produkt. Bei Easy Render trägst du Breite, Tiefe oder Höhe im Tab „Größe“ ein, und die ausgelieferte USDZ und GLB werden auf diese Maße skaliert. Mit zwei Fingern lässt sich die Darstellung trotzdem verändern.
 
 ## Wie erstellst du eine USDZ-Datei?
 
@@ -139,7 +139,7 @@ Ja. Importier die USDZ in Blender ab 3.5 und exportier sie als glTF 2.0 im binä
 
 ### Warum wirkt ein USDZ-Modell in AR falsch groß?
 
-AR Quick Look nutzt die Größe, die in der Datei gespeichert ist. Wurde das Modell mit falschen Einheiten exportiert oder im Editor skaliert, ohne den Maßstab anzuwenden, kann es deutlich größer oder kleiner wirken als das echte Stück. Öffne es in Blender, wende den Maßstab an, prüfe die Abmessungen und exportiere neu.
+AR Quick Look nutzt die Größe, die in der Datei gespeichert ist. Wurde das Modell mit falschen Einheiten exportiert oder ohne angewendeten Maßstab skaliert, wirkt es zu groß oder klein: In Blender den Maßstab anwenden, Abmessungen prüfen und neu exportieren. Bei Easy Render trägst du stattdessen Breite, Tiefe oder Höhe im Tab „Größe“ ein, und die ausgelieferten Dateien übernehmen sie.
 
 ### Warum ist eine USDZ größer als die GLB, aus der sie stammt?
 

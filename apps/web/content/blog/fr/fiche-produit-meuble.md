@@ -5,7 +5,7 @@ topic: stores
 title: "Fiche produit meuble : ce qu’elle doit contenir"
 description: "Ce qu’une fiche produit de meuble doit montrer : dimensions dessinées, finitions qui changent chaque détail, livraison avant le panier et galerie utile."
 date: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "fiche produit meuble"
@@ -90,7 +90,7 @@ Une vue 3D mérite sa place quand le client doit voir un côté que les photos m
 
 Shopify accepte les fichiers GLB et USDZ comme médias produit : le modèle s’affiche dans la galerie et s’ouvre en réalité augmentée sur un téléphone. Le guide pour [ajouter des modèles 3D à Shopify](/fr/guides/modeles-3d-shopify) détaille l’import, et tu peux ouvrir le GLB dans la visionneuse 3D en ligne d’Easy Render pour le vérifier avant la mise en ligne.
 
-Garde le bloc des dimensions comme l’endroit où la taille est indiquée. [La réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles) explique comment le client ouvre un modèle chez lui.
+Garde le bloc des dimensions comme l’endroit où la taille est indiquée, et saisis les mêmes chiffres dans l’onglet Taille d’Easy Render pour que la vue en réalité augmentée y corresponde. [La réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles) explique comment le client ouvre un modèle chez lui.
 
 Si tu n’as pas encore de modèle, Easy Render construit un GLB et un USDZ depuis une seule photo. Tu vérifies la planche de vues avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’au moment de construire le modèle, selon les [tarifs d’Easy Render](/fr/tarifs). Les autres façons d’en obtenir un sont dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 

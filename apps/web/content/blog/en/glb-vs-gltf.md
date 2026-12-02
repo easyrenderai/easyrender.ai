@@ -66,7 +66,7 @@ The missing texture is the dangerous case. Blender opened the vase without compl
 
 The missing buffer is loud. The JSON says where every vertex lives but holds none of them, so import stops at once.
 
-A GLB cannot lose a part this way, since there is only one file. It can still be cut short by a failed download, which is why a careful viewer checks the length in the header against the real size.
+A GLB cannot lose a part this way, since there is only one file. It can still be cut short by a failed download, which is why a careful viewer checks the length in the header against the bytes that arrived.
 
 ## How do you test a delivery before you send it?
 

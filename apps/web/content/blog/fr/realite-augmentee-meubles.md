@@ -5,7 +5,7 @@ topic: stores
 title: "Réalité augmentée pour meubles : ce qu’il faut tester"
 description: "Teste un modèle de meuble en réalité augmentée sur iPhone et Android avant tes clients : QR code, orientation, pose au sol et retour à la fiche produit."
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "réalité augmentée meuble"
@@ -21,6 +21,8 @@ Avec la réalité augmentée, un client pose le modèle 3D d’une chaise ou d�
 ## Que montre la réalité augmentée à un acheteur de meubles ?
 
 Elle montre le meuble chez lui : sa forme, sa finition et l’effet qu’il fait à côté du canapé qu’il a déjà. Le téléphone détecte le sol, y pose le modèle, et le client tourne autour ou le déplace du doigt.
+
+Une fois que tu as saisi sa largeur, sa profondeur ou sa hauteur dans l’onglet Taille de son rendu Easy Render, le client voit le meuble à la taille réelle indiquée. Sans ces dimensions, le modèle s’ouvre à une taille arbitraire, et le client l’ajuste en pinçant l’écran.
 
 ## Quelle voie de réalité augmentée s’ouvre sur chaque téléphone ?
 
@@ -73,14 +75,14 @@ Note le téléphone, le navigateur, la variante et ce que tu as vu à chaque ess
 
 La plupart des défauts viennent du fichier, pas du téléphone. La [spécification glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) fixe les règles que suit tout GLB : +Y vers le haut, l’avant du modèle tourné vers +Z, et une unité égale à un mètre.
 
-| Ce que tu vois                              | Cause habituelle                                                       | Ce qu’il faut corriger                                                                  |
-| ------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Le meuble apparaît de côté                  | L’avant du modèle ne regardait pas vers +Z à l’export                  | Fais-le pivoter dans Blender, applique la rotation et exporte de nouveau                |
-| Les pieds flottent au-dessus du sol         | Le point le plus bas du modèle est au-dessus de son origine            | Déplace le modèle pour que sa base repose à la hauteur zéro                             |
-| Le meuble paraît minuscule ou énorme        | Mauvaises unités à l’export                                            | Vérifie l’échelle dans Blender, applique-la et exporte à nouveau                        |
-| La finition change d’un téléphone à l’autre | L’USDZ et le GLB viennent de versions différentes du modèle            | Recrée l’USDZ à partir du GLB actuel et teste de nouveau les deux                       |
-| La mauvaise couleur s’ouvre                 | Le QR code ou le bouton pointe vers la variante par défaut             | Associe chaque variante à son propre modèle et à son propre lien                        |
-| La caméra ne trouve jamais le sol           | Peu de lumière, un sol uni et brillant, ou un téléphone non compatible | Teste à la lumière du jour sur un sol texturé, et garde les photos en solution de repli |
+| Ce que tu vois                              | Cause habituelle                                                       | Ce qu’il faut corriger                                                                                                               |
+| ------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Le meuble apparaît de côté                  | L’avant du modèle ne regardait pas vers +Z à l’export                  | Fais-le pivoter dans Blender, applique la rotation et exporte de nouveau                                                             |
+| Les pieds flottent au-dessus du sol         | Le point le plus bas du modèle est au-dessus de son origine            | Déplace le modèle pour que sa base repose à la hauteur zéro                                                                          |
+| Le meuble paraît minuscule ou énorme        | Aucune dimension saisie, ou mauvaises unités à l’export                | Modèle Easy Render : saisis ses dimensions dans l’onglet Taille. Autre fichier : vérifie l’échelle dans Blender et exporte à nouveau |
+| La finition change d’un téléphone à l’autre | L’USDZ et le GLB viennent de versions différentes du modèle            | Recrée l’USDZ à partir du GLB actuel et teste de nouveau les deux                                                                    |
+| La mauvaise couleur s’ouvre                 | Le QR code ou le bouton pointe vers la variante par défaut             | Associe chaque variante à son propre modèle et à son propre lien                                                                     |
+| La caméra ne trouve jamais le sol           | Peu de lumière, un sol uni et brillant, ou un téléphone non compatible | Teste à la lumière du jour sur un sol texturé, et garde les photos en solution de repli                                              |
 
 Pour lire un fichier avant de le publier, dépose le GLB dans la visionneuse 3D en ligne d’Easy Render, une page en anglais. Elle ouvre le modèle dans le navigateur sans l’envoyer sur un serveur, et tu vois dans quel sens il regarde et si sa base repose à plat.
 

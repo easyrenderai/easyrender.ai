@@ -76,7 +76,7 @@ O componente open source [model-viewer](https://modelviewer.dev/), da Google, tr
 
 ![Dois caminhos para o AR Quick Look num iPhone, uma página do Safari com uma imagem de pré-visualização com o ícone de RA ou um ficheiro USDZ tocado nas Mensagens, no Mail ou nos Ficheiros, e ambos abrem a vista de objeto e a vista de RA](diagram:quick-look-path "Os dois caminhos acabam nas mesmas duas vistas.")
 
-O AR Quick Look põe o modelo com o tamanho guardado no ficheiro. Se esse tamanho nunca foi medido, o objeto pode aparecer maior ou mais pequeno do que o verdadeiro, e o cliente pode sempre ajustá-lo com dois dedos.
+O AR Quick Look põe o modelo com o tamanho guardado no ficheiro. Se esse tamanho nunca foi medido, o objeto pode aparecer maior ou mais pequeno do que o verdadeiro, e o cliente pode sempre ajustá-lo com dois dedos. O Easy Render escreve nos ficheiros que serve as medidas que introduzes no separador Tamanho.
 
 ## Como se cria um ficheiro USDZ?
 

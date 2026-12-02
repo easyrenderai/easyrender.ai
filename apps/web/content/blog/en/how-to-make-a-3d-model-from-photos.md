@@ -120,6 +120,8 @@ A GLB opens in Blender (File, Import, glTF 2.0) and in free browser viewers such
 
 Easy Render gives you both files for every finished model. The USDZ is converted from the GLB in your browser when you download it, so the two always match. AR is included.
 
+Add the piece's real width, depth or height in the Size tab, and the GLB, the USDZ and the AR view all use that size.
+
 What is inside each file is explained in [what a GLB file is](/learn/glb-file) and [what a USDZ file is](/learn/usdz-file).
 
 ## What goes wrong, and how do you fix it?

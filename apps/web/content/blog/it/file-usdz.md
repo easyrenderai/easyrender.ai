@@ -78,6 +78,8 @@ Il componente open source [model-viewer](https://modelviewer.dev/) di Google ges
 
 AR Quick Look mette il modello nella stanza con la dimensione salvata nel file. Se quella dimensione non è mai stata misurata, l'oggetto può apparire più grande o più piccolo di quello vero, e chi compra può comunque ridimensionarlo con due dita.
 
+Con Easy Render, la larghezza, la profondità o l'altezza che inserisci nella scheda Dimensioni finiscono nei file che scarichi, GLB e USDZ, e Quick Look apre il pezzo a quella grandezza.
+
 ## Come si crea un file USDZ?
 
 Ci sono quattro strade comuni, che cambiano per dove girano e per cosa fanno bene.

@@ -5,7 +5,7 @@ topic: stores
 title: "Ajouter un visualiseur 3D à tes produits WooCommerce"
 description: "Ajoute un visualiseur 3D à WooCommerce depuis un GLB, ou crée les modèles à partir de tes photos produit avec un bouton de réalité augmentée et un QR code."
 date: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "visualiseur 3D WooCommerce"
@@ -61,6 +61,8 @@ Le connecteur WooCommerce d’Easy Render transforme tes photos produit en modè
 5. Suis la nouvelle colonne 3D de la liste des produits, où chaque produit affiche son état.
 
 Le connecteur utilise la photo principale de chaque produit. Les produits sans photo en HTTPS sont ignorés et comptés, pour que tu saches combien en ont encore besoin.
+
+Il envoie aussi les dimensions du produit, saisies dans l’onglet Expédition de WooCommerce (longueur, largeur, hauteur). Le modèle démarre donc à la taille du produit, dans la vue en réalité augmentée comme dans les téléchargements. Si tu changes ensuite ces dimensions dans la boutique, reporte-les dans l’onglet Taille du rendu.
 
 Les crédits sont dépensés au moment où chaque modèle commence à se construire, jamais avant ton clic. Un modèle terminé coûte {{renderCredits}} crédits, comme l’indiquent les [tarifs d’Easy Render](/fr/tarifs). Pendant le traitement, une tâche de fond vérifie toutes les cinq minutes et copie l’état de chaque produit dans WooCommerce : tu peux fermer la page.
 

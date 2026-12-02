@@ -22,6 +22,8 @@ Augmented reality lets a shopper place a 3D model of a chair or a table on their
 
 It shows the piece in their room: its shape, its finish and how it looks next to the sofa they already own. The phone finds the floor, places the model on it, and the shopper walks round it or moves it about with a finger.
 
+How big it looks depends on the file. Once the seller adds the piece's width, depth or height in Easy Render's Size tab, the shopper sees it at its real size. Without them, the model opens at an arbitrary size and the shopper resizes it with a pinch.
+
 ## Which AR route opens on each phone?
 
 Each platform has its own native viewer, and each one wants its own file. Apple's [AR Quick Look](https://developer.apple.com/quick-look-gallery/) opens USDZ files from Safari on iPhone and iPad. Google's [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) opens GLB or glTF files on Android phones that support ARCore, the Google Play Services for AR.
@@ -69,14 +71,14 @@ Write down the phone, the browser, the variant and what you saw for each run. A 
 
 Most AR faults come from the file, not the phone. The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) sets the rules every GLB follows: +Y is up, the front of a model faces +Z, and one unit is one metre.
 
-| What you see                      | Usual cause                                                         | What to fix                                                               |
-| --------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| The piece starts turned sideways  | The model's front was not facing +Z when it was exported            | Rotate it in Blender, apply the rotation and export again                 |
-| The feet float above the floor    | The lowest point of the model sits above its origin                 | Move the model so its base rests at height zero                           |
-| The piece looks tiny or huge      | The units were wrong at export                                      | Check the scale in Blender, apply it and export again                     |
-| The finish differs between phones | The USDZ and the GLB were made from different versions of the model | Make the USDZ from the current GLB and test both again                    |
-| The wrong colour opens            | The QR code or button points at the default variant                 | Map each variant to its own model and link                                |
-| The camera never finds the floor  | Low light, a plain glossy floor, or a phone without AR support      | Test in daylight on a textured floor, and keep the photos as the fallback |
+| What you see                      | Usual cause                                                         | What to fix                                                                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The piece starts turned sideways  | The model's front was not facing +Z when it was exported            | Rotate it in Blender, apply the rotation and export again                                                                                        |
+| The feet float above the floor    | The lowest point of the model sits above its origin                 | Move the model so its base rests at height zero                                                                                                  |
+| The piece looks tiny or huge      | No dimensions were added, or the units were wrong at export         | For an Easy Render model, add its width, depth or height in the Size tab; for other files, check the scale in Blender, apply it and export again |
+| The finish differs between phones | The USDZ and the GLB were made from different versions of the model | Make the USDZ from the current GLB and test both again                                                                                           |
+| The wrong colour opens            | The QR code or button points at the default variant                 | Map each variant to its own model and link                                                                                                       |
+| The camera never finds the floor  | Low light, a plain glossy floor, or a phone without AR support      | Test in daylight on a textured floor, and keep the photos as the fallback                                                                        |
 
 To read a file before you ship it, drop the GLB into the [Easy Render 3D viewer](/3d-viewer). It opens the model in the browser without uploading it, so you can see which way it faces and whether its base sits flat.
 

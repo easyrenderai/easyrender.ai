@@ -92,6 +92,8 @@ Easy Render builds a model from one photo. The angle preview is free with a free
 
 For a whole catalogue, the Easy Render Shopify app works differently: it builds models from your product photos and adds a View in your room button and a QR code through a theme block. Access is by invitation and needs an Online Store 2.0 theme, as [Easy Render for online stores](/ecommerce) explains.
 
+Shopify has no built-in dimensions field for products, so neither route brings the piece's size with it. Add its width, depth or height in the render's Size tab before you download the files or publish the model, and the GLB, the USDZ and AR use that size.
+
 What 3D adds to a product page, and where photos still do the work, is in [3D models for ecommerce](/learn/3d-models-for-ecommerce).
 
 ## FAQ

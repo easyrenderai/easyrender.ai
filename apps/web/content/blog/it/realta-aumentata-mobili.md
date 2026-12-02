@@ -22,6 +22,8 @@ La realtà aumentata permette a chi compra di posare il modello 3D di una sedia 
 
 Mostra il pezzo nella sua stanza: la forma, la finitura e l’effetto accanto al divano che ha già. Il telefono trova il pavimento, ci posa il modello, e il cliente ci gira intorno o lo sposta con un dito.
 
+La grandezza dipende dalle misure. Se aggiungi la larghezza, la profondità o l’altezza del pezzo nella scheda Dimensioni di Easy Render, chi compra lo vede alle dimensioni reali che hai inserito. Senza misure la grandezza è arbitraria, e il cliente la regola stringendo o allargando due dita.
+
 ## Quale visualizzatore si apre su ogni telefono?
 
 Ogni piattaforma ha il suo visualizzatore nativo, e ognuno vuole il suo file. [AR Quick Look](https://developer.apple.com/quick-look-gallery/) di Apple apre i file USDZ da Safari su iPhone e iPad. [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) di Google apre file GLB o glTF sui telefoni Android che supportano ARCore, cioè i Google Play Services per AR.
@@ -69,14 +71,14 @@ Per ogni prova annota telefono, browser, variante e che cosa hai visto. Una brev
 
 Quasi tutti i difetti in realtà aumentata vengono dal file, non dal telefono. La [specifica glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) fissa le regole che ogni GLB segue: l’alto è +Y, il fronte del modello guarda verso +Z e un’unità corrisponde a un metro.
 
-| Che cosa vedi                               | Causa più frequente                                                      | Che cosa correggere                                                                     |
-| ------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| Il pezzo compare girato di lato             | Il fronte del modello non guardava verso +Z al momento dell’esportazione | Ruotalo in Blender, applica la rotazione ed esporta di nuovo                            |
-| I piedi galleggiano sopra il pavimento      | Il punto più basso del modello sta sopra la sua origine                  | Sposta il modello in modo che la base poggi all’altezza zero                            |
-| Il pezzo sembra minuscolo o enorme          | Le unità erano sbagliate in esportazione                                 | Controlla la scala in Blender, applicala ed esporta di nuovo                            |
-| La finitura cambia da un telefono all’altro | USDZ e GLB sono nati da versioni diverse del modello                     | Crea l’USDZ dal GLB attuale e prova di nuovo entrambi                                   |
-| Si apre il colore sbagliato                 | Il codice QR o il pulsante puntano alla variante predefinita             | Collega ogni variante al suo modello e al suo link                                      |
-| La fotocamera non trova mai il pavimento    | Poca luce, pavimento lucido e uniforme o telefono senza AR               | Prova alla luce del giorno su un pavimento con texture e tieni le foto come alternativa |
+| Che cosa vedi                               | Causa più frequente                                                      | Che cosa correggere                                                                                                                               |
+| ------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Il pezzo compare girato di lato             | Il fronte del modello non guardava verso +Z al momento dell’esportazione | Ruotalo in Blender, applica la rotazione ed esporta di nuovo                                                                                      |
+| I piedi galleggiano sopra il pavimento      | Il punto più basso del modello sta sopra la sua origine                  | Sposta il modello in modo che la base poggi all’altezza zero                                                                                      |
+| Il pezzo sembra minuscolo o enorme          | Il modello non ha misure, o le unità erano sbagliate in esportazione     | Per un modello Easy Render aggiungi le misure nella scheda Dimensioni; per gli altri controlla la scala in Blender, applicala ed esporta di nuovo |
+| La finitura cambia da un telefono all’altro | USDZ e GLB sono nati da versioni diverse del modello                     | Crea l’USDZ dal GLB attuale e prova di nuovo entrambi                                                                                             |
+| Si apre il colore sbagliato                 | Il codice QR o il pulsante puntano alla variante predefinita             | Collega ogni variante al suo modello e al suo link                                                                                                |
+| La fotocamera non trova mai il pavimento    | Poca luce, pavimento lucido e uniforme o telefono senza AR               | Prova alla luce del giorno su un pavimento con texture e tieni le foto come alternativa                                                           |
 
 Per leggere un file prima di pubblicarlo, aprilo in un visualizzatore 3D sul computer. Guarda da che parte è girato e se la base appoggia piatta prima di provarlo sul telefono. Se la finitura cambia tra iPhone e Android, [GLB o USDZ](/it/guide/glb-vs-usdz) spiega come tenere allineati i due file.
 

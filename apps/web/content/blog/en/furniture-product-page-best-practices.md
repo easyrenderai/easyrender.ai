@@ -90,7 +90,7 @@ A 3D view earns its place when the shopper needs to see a side the photos do not
 
 Shopify takes GLB and USDZ files as product media, so a model shows in the gallery and opens in AR on a phone. The [Easy Render online 3D viewer](/3d-viewer) lets you check a GLB in the browser before it goes live. [Adding 3D models to Shopify](/learn/shopify-3d-models) and [adding a 3D product viewer to WooCommerce](/learn/woocommerce-3d-models) cover the upload.
 
-Keep the dimensions block as the place where size is stated. [Augmented reality for furniture](/learn/augmented-reality-furniture) explains how shoppers open a model in their room.
+Keep the dimensions block as the place where size is stated. Enter the same numbers in the Size tab of an Easy Render model, and the AR view opens the piece at that size. [Augmented reality for furniture](/learn/augmented-reality-furniture) explains how shoppers open a model in their room.
 
 If you have no model yet, Easy Render builds a GLB and a USDZ from one product photo. You check the angle sheet for free with a free account, no card, and spend {{renderCredits}} credits only when you build the model. For other ways to get one, read [how to make a 3D model](/learn/how-to-make-a-3d-model).
 

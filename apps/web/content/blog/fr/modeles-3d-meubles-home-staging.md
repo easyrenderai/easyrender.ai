@@ -5,7 +5,7 @@ topic: making
 title: "Modèles 3D de meubles en home staging : bien les placer"
 description: "Place des modèles 3D de meubles dans une scène de home staging : oriente et dimensionne chaque pièce, pose-la au sol, accorde la lumière et vérifie la vue."
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "modèles 3d de meubles pour home staging"
@@ -50,6 +50,8 @@ Prépare chaque pièce une seule fois, dans son propre fichier, et enregistre le
 5. **Nomme-le et marque-le comme asset.** Renomme l’objet avec le produit et la finition, fais un clic droit et choisis Mark as Asset. L’[Asset Browser](https://docs.blender.org/manual/fr/5.2/editors/asset_browser.html) te permet ensuite de le glisser dans n’importe quel fichier de pièce, sous forme de copie ajoutée.
 
 Les mesures viennent de la fiche du fabricant ou de ton propre mètre ruban, jamais d’une estimation dans la vue 3D. Un home stager qui saisit 210 cm pour un canapé de 196 cm montre dans la pièce un canapé qui n’existe pas.
+
+Un GLB Easy Render téléchargé après avoir saisi sa largeur, sa profondeur ou sa hauteur dans l’onglet Taille du rendu arrive déjà à ces dimensions. L’étape 4 devient alors une simple vérification dans Item → Dimensions.
 
 ## Comment placer la pièce pour qu’elle paraisse réelle ?
 

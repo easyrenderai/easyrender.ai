@@ -90,7 +90,7 @@ Una vista 3D se gana su sitio cuando el cliente necesita ver un lado que las fot
 
 Shopify acepta archivos GLB y USDZ como contenido del producto, así que el modelo sale en la galería y se abre en realidad aumentada en el móvil. El [visor 3D online de Easy Render](/es/visor-3d) abre un GLB en el navegador para revisar el modelo antes de publicarlo, y [cómo añadir modelos 3D a Shopify](/es/guias/modelos-3d-shopify) explica la subida.
 
-Deja el bloque de medidas como el lugar donde se dice el tamaño. [Cómo revisar un mueble en realidad aumentada](/es/guias/realidad-aumentada-muebles) explica cómo lo abre el cliente en su casa.
+Deja el bloque de medidas como el lugar donde se dice el tamaño. Si el modelo es de Easy Render, escribe esas mismas cifras de ancho, fondo y alto en su pestaña Tamaño, y la realidad aumentada usará ese tamaño. [Cómo revisar un mueble en realidad aumentada](/es/guias/realidad-aumentada-muebles) explica cómo lo abre el cliente en su casa.
 
 Si aún no tienes modelo, Easy Render genera un GLB y un USDZ a partir de una foto del producto. Revisas la hoja de ángulos gratis, con una cuenta gratuita y sin tarjeta, y solo gastas {{renderCredits}} créditos al generarlo. Otras vías, en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d); su coste, en [cuánto cuesta un modelo 3D de producto](/es/guias/cuanto-cuesta-un-modelo-3d).
 

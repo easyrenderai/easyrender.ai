@@ -22,6 +22,8 @@ Mit Augmented Reality stellen Kunden ein 3D-Modell eines Stuhls oder Tischs übe
 
 Sie zeigt das Möbel im eigenen Raum: seine Form, seine Oberfläche und wie es neben dem Sofa wirkt, das schon dasteht. Das Smartphone erkennt den Boden, stellt das Modell darauf, und man kann darum herumgehen oder es mit dem Finger verschieben.
 
+Bei Easy Render zeigt AR das Möbel in echter Größe, sobald du im Tab „Größe“ der Render-Seite seine Breite, Tiefe oder Höhe in cm einträgst. Ohne diese Maße öffnet sich das Modell in einer beliebigen Größe, und Kunden passen es mit zwei Fingern an.
+
 ## Welcher AR-Weg öffnet sich auf welchem Gerät?
 
 Jede Plattform hat ihren eigenen Viewer, und jeder will seine eigene Datei. Apples [AR Quick Look](https://developer.apple.com/quick-look-gallery/) öffnet USDZ-Dateien aus Safari auf iPhone und iPad. Googles [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=de) öffnet GLB- oder glTF-Dateien auf Android-Smartphones mit ARCore, also den Google Play-Diensten für AR.
@@ -69,14 +71,14 @@ Schreib für jeden Durchlauf Smartphone, Browser, Variante und Beobachtung auf. 
 
 Die meisten AR-Fehler kommen aus der Datei, nicht vom Smartphone. Die [glTF-Spezifikation](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) legt die Regeln fest, denen jede GLB folgt: +Y ist oben, die Vorderseite zeigt nach +Z, und eine Einheit ist ein Meter.
 
-| Was du siehst                              | Häufige Ursache                                                      | Was du korrigierst                                                             |
-| ------------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Das Möbel steht zuerst seitlich            | Die Vorderseite zeigte beim Export nicht nach +Z                     | In Blender drehen, die Rotation anwenden und neu exportieren                   |
-| Die Füße schweben über dem Boden           | Der tiefste Punkt des Modells liegt über seinem Ursprung             | Das Modell so verschieben, dass die Basis auf Höhe null steht                  |
-| Das Möbel wirkt winzig oder riesig         | Falsche Einheiten beim Export                                        | Maßstab in Blender prüfen, anwenden und neu exportieren                        |
-| Die Oberfläche unterscheidet sich je Gerät | USDZ und GLB stammen aus verschiedenen Versionen des Modells         | Die USDZ aus der aktuellen GLB erzeugen und beide neu testen                   |
-| Die falsche Farbe öffnet sich              | QR-Code oder Button zeigen auf die Standardvariante                  | Jeder Variante ihr eigenes Modell und ihren eigenen Link zuordnen              |
-| Die Kamera findet den Boden nie            | Wenig Licht, ein glänzender einfarbiger Boden oder ein Gerät ohne AR | Bei Tageslicht auf strukturiertem Boden testen, Fotos als Ausweichweg behalten |
+| Was du siehst                              | Häufige Ursache                                                      | Was du korrigierst                                                                                                          |
+| ------------------------------------------ | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Das Möbel steht zuerst seitlich            | Die Vorderseite zeigte beim Export nicht nach +Z                     | In Blender drehen, die Rotation anwenden und neu exportieren                                                                |
+| Die Füße schweben über dem Boden           | Der tiefste Punkt des Modells liegt über seinem Ursprung             | Das Modell so verschieben, dass die Basis auf Höhe null steht                                                               |
+| Das Möbel wirkt winzig oder riesig         | Keine echten Maße eingetragen oder falsche Einheiten beim Export     | Bei Easy Render Breite, Tiefe oder Höhe im Tab „Größe“ eintragen, sonst den Maßstab in Blender anwenden und neu exportieren |
+| Die Oberfläche unterscheidet sich je Gerät | USDZ und GLB stammen aus verschiedenen Versionen des Modells         | Die USDZ aus der aktuellen GLB erzeugen und beide neu testen                                                                |
+| Die falsche Farbe öffnet sich              | QR-Code oder Button zeigen auf die Standardvariante                  | Jeder Variante ihr eigenes Modell und ihren eigenen Link zuordnen                                                           |
+| Die Kamera findet den Boden nie            | Wenig Licht, ein glänzender einfarbiger Boden oder ein Gerät ohne AR | Bei Tageslicht auf strukturiertem Boden testen, Fotos als Ausweichweg behalten                                              |
 
 Um eine Datei vor dem Ausrollen zu lesen, öffne die GLB in einem 3D-Viewer, etwa in Blender oder im Browser. Dort siehst du, in welche Richtung sie zeigt und ob ihre Basis flach aufliegt.
 

@@ -21,20 +21,20 @@ own models or exports. Internal findings go to the product team as a bug list, n
 A generic fact about a format or a method passes only when it is phrased generically, never as a
 defect of our output.
 
-| #   | Item              | Passes when                                                                                                                                                             |
-| --- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Methods           | Every method the brief lists is taught as steps with real settings and decisions, not described from a distance                                                         |
-| 2   | Goals             | The reader's goals are named, each with a way to measure it                                                                                                             |
-| 3   | Errors            | At least six specific symptom → cause → fix entries for this topic                                                                                                      |
-| 4   | Own point of view | easyrender's own numbers from repo files or experiments, and at least one thing we learned or would advise, never a weakness of our own output (item 12)                |
-| 5   | Sourced data      | Every outside fact has an inline link to official docs, a spec or primary research; open three at random and check the fact is on the page                              |
-| 6   | No padding        | No paragraph you could delete without losing a step, a number, a decision or an example; no recap, no throat-clearing                                                   |
-| 7   | Originality       | At least two things the top 5 results do not cover, named                                                                                                               |
-| 8   | Comparisons       | Each comparison states its criteria and gives a verdict per case, or there is none                                                                                      |
-| 9   | Tone              | Reads like a seller who has done it: second person, short paragraphs, no AI phrasing (5b)                                                                               |
-| 10  | Claims            | Nothing claims.md forbids: no real size or scale, no 3D printing or STL offer, no embed promise, no own conversion or return figures; AR is included, said without size |
-| 11  | Creatives         | The hero is right under the first paragraph, and the explanatory creatives each teach something                                                                         |
-| 12  | Own output        | No weakness or limitation of easyrender's own models or exports anywhere: prose, alt, captions, tables, FAQ, diagram labels. Findings go to product as a bug list       |
+| #   | Item              | Passes when                                                                                                                                                                                                                                          |
+| --- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Methods           | Every method the brief lists is taught as steps with real settings and decisions, not described from a distance                                                                                                                                      |
+| 2   | Goals             | The reader's goals are named, each with a way to measure it                                                                                                                                                                                          |
+| 3   | Errors            | At least six specific symptom → cause → fix entries for this topic                                                                                                                                                                                   |
+| 4   | Own point of view | easyrender's own numbers from repo files or experiments, and at least one thing we learned or would advise, never a weakness of our own output (item 12)                                                                                             |
+| 5   | Sourced data      | Every outside fact has an inline link to official docs, a spec or primary research; open three at random and check the fact is on the page                                                                                                           |
+| 6   | No padding        | No paragraph you could delete without losing a step, a number, a decision or an example; no recap, no throat-clearing                                                                                                                                |
+| 7   | Originality       | At least two things the top 5 results do not cover, named                                                                                                                                                                                            |
+| 8   | Comparisons       | Each comparison states its criteria and gives a verdict per case, or there is none                                                                                                                                                                   |
+| 9   | Tone              | Reads like a seller who has done it: second person, short paragraphs, no AI phrasing (5b)                                                                                                                                                            |
+| 10  | Claims            | Nothing claims.md forbids: real size only tied to the dimensions the owner adds (Size tab or store sync), never "will it fit", no 3D printing or STL offer, no embed promise, no own conversion or return figures; AR is included, said without size |
+| 11  | Creatives         | The hero is right under the first paragraph, and the explanatory creatives each teach something                                                                                                                                                      |
+| 12  | Own output        | No weakness or limitation of easyrender's own models or exports anywhere: prose, alt, captions, tables, FAQ, diagram labels. Findings go to product as a bug list                                                                                    |
 
 ## Verdict
 

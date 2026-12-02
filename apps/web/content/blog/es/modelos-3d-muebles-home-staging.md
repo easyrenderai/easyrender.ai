@@ -51,6 +51,8 @@ Prepara cada pieza una vez, en su propio archivo, y guarda el resultado como la 
 
 Las medidas salen de la ficha del fabricante o de tu metro, nunca de calcular a ojo en el visor. Si escribes 210 cm para un sofá que mide 196 cm, el salón que enseñas tiene un sofá que no existe.
 
+Si el mueble es un GLB de Easy Render descargado después de añadir su ancho, fondo o alto en la pestaña Tamaño, llega ya a ese tamaño. Entonces el paso 4 no pide escalar: solo comprobar el ancho en Dimensiones.
+
 ## ¿Cómo colocas la pieza para que parezca real?
 
 Casi todo lo que hace que un mueble parezca pegado encima ocurre donde toca el suelo. Una pieza que flota unos centímetros proyecta una sombra que empieza lejos de sus patas, y el ojo nota ese hueco antes que la tela.

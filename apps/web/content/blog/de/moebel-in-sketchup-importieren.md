@@ -55,6 +55,8 @@ Diese Schritte folgen SketchUps [Anleitung zur Arbeit mit glTF-Dateien](https://
 5. **Die Größe prüfen.** Miss Breite, Tiefe und Höhe mit dem Maßband. Weichen sie vom Datenblatt ab, skalier das Modell gleichmäßig mit dem Werkzeug Skalieren: Zieh an einem Eckgriff und tipp den Faktor ein, gemessene Breite geteilt durch importierte Breite.
 6. **Die Ausrichtung prüfen.** Liegt das Stück auf dem Rücken, dreh es mit dem Werkzeug Drehen um 90 Grad um die rote Achse. Schaut es zur Wand, dreh es um die blaue Achse.
 
+Kommt die GLB von Easy Render und hast du vorher Breite, Tiefe oder Höhe im Tab „Größe“ eingetragen, kommt sie in dieser Größe an. Schritt 5 ist dann nur noch eine Kontrolle.
+
 Speichere diese Datei als saubere Vorlage des Stücks. Alles danach, von Komponenten bis zu Materialänderungen, passiert an einer Kopie.
 
 ## Wie machst du das Möbel zu einer wiederverwendbaren Komponente?

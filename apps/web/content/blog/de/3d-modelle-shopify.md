@@ -92,6 +92,8 @@ Easy Render baut ein Modell aus einem Foto. Die Vorschau der Blickwinkel ist mit
 
 Für einen ganzen Katalog arbeitet die Easy-Render-App für Shopify anders: Sie baut Modelle aus deinen Produktfotos und fügt über einen Theme-Block eine Schaltfläche „View in your room“ und einen QR-Code hinzu. Der Zugang läuft auf Einladung und setzt ein Online-Store-2.0-Theme voraus.
 
+Shopify hat kein eigenes Feld für Abmessungen, das Easy Render lesen könnte. Trag Breite, Tiefe oder Höhe deshalb im Tab „Größe“ der Render-Seite ein, bevor du die Dateien herunterlädst oder das Modell veröffentlichst; dann zeigt AR das Stück in echter Größe.
+
 Was 3D auf einer Produktseite bringt und wo Fotos die Arbeit machen, steht im [Ratgeber zu 3D-Modellen für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops).
 
 ## FAQ

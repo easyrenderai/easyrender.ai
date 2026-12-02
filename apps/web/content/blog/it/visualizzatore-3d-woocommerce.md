@@ -62,6 +62,8 @@ Il connettore di Easy Render per WooCommerce trasforma le foto dei tuoi prodotti
 
 Il connettore usa la foto principale di ogni prodotto. I prodotti senza una foto in HTTPS vengono saltati e contati, così sai quanti ne hanno ancora bisogno.
 
+Con la foto il connettore invia anche le dimensioni del prodotto, cioè lunghezza, larghezza e altezza della scheda Spedizione di WooCommerce, così il modello parte a quella grandezza. Le misure cambiate dopo nel negozio non passano al modello: correggile nella scheda Dimensioni della sua pagina su Easy Render.
+
 I crediti si spendono quando ogni modello inizia a essere costruito, mai prima del tuo clic. Un modello completato costa {{renderCredits}} crediti, come riportano i [prezzi di Easy Render](/it/prezzi). Finché c’è lavoro in sospeso, un processo in background controlla ogni cinque minuti e copia lo stato di ogni prodotto in WooCommerce, quindi puoi chiudere la pagina.
 
 Nel pannello di WordPress gli stati compaiono con l’etichetta in inglese, come il testo del pulsante «View in your room» nella scheda. La tabella riporta l’etichetta che vedi e che cosa vuol dire.

@@ -118,6 +118,8 @@ Un GLB si apre in Blender (File, Importa, glTF 2.0) e in visualizzatori gratuiti
 
 Easy Render ti dà entrambi i file per ogni modello finito. Lo USDZ viene convertito dal GLB nel tuo browser al momento del download, quindi i due derivano dallo stesso modello. La realtà aumentata è inclusa.
 
+Aggiungi la larghezza, la profondità o l'altezza del pezzo nella scheda Dimensioni, senza costi in crediti: il GLB, lo USDZ e la realtà aumentata useranno quella grandezza.
+
 Cosa c'è dentro ciascun file è spiegato in [GLB o glTF per consegnare un modello 3D](/it/guide/glb-vs-gltf) e [cos'è un file USDZ](/it/guide/file-usdz).
 
 ## Cosa va storto, e come si rimedia?

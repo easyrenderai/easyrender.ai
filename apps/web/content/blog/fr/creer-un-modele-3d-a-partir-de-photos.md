@@ -118,7 +118,9 @@ Les six modèles de notre galerie vont de 14 590 triangles pour un vase en argil
 
 Un GLB s'ouvre dans Blender via File, Import, glTF 2.0 et dans des visionneuses gratuites comme [Babylon.js Sandbox](https://sandbox.babylonjs.com/). Dans Blender, active Statistics dans les superpositions de la vue pour lire le nombre de triangles. Ouvre toujours le fichier avant de l'utiliser et fais-le tourner lentement.
 
-Easy Render fournit les deux fichiers pour chaque modèle terminé. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). Le fichier USDZ est converti depuis le GLB dans ton navigateur au téléchargement : ils correspondent donc toujours. La réalité augmentée est incluse.
+Easy Render fournit les deux fichiers pour chaque modèle terminé. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). Le fichier USDZ est converti depuis le GLB dans ton navigateur au téléchargement : ils correspondent donc toujours.
+
+La réalité augmentée est incluse. Ajoute la largeur, la profondeur ou la hauteur réelles du meuble dans l’onglet Taille du rendu, et le GLB, l’USDZ et la vue en réalité augmentée prennent cette taille.
 
 Le contenu de chaque format est expliqué dans [le guide du fichier GLB](/fr/guides/fichier-glb) et [celui du fichier USDZ](/fr/guides/fichier-usdz).
 

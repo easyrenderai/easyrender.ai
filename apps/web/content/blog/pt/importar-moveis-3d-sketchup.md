@@ -52,7 +52,7 @@ Estes passos seguem o [guia do SketchUp para trabalhar com ficheiros glTF](https
 2. **Escolhe File → Import.** Seleciona o ficheiro `.glb` e abre Options.
 3. **Deixa Preserve Drawing Origin ligado.** Vem ligado por defeito e usa a origem guardada no ficheiro. Desliga-o só se quiseres colocar a peça com o cursor.
 4. **Carrega em Import e coloca-a.** Dá uma volta à peça com o Orbit num estilo sombreado com texturas.
-5. **Confere o tamanho.** Mede a largura, a profundidade e a altura com a ferramenta Tape Measure. Se não coincidirem com a ficha técnica, escala o modelo de forma uniforme com a ferramenta Scale: arrasta uma pega de canto e escreve o fator, largura medida a dividir pela largura importada.
+5. **Confere o tamanho.** Mede a largura, a profundidade e a altura com a ferramenta Tape Measure. Se não coincidirem com a ficha técnica, escala o modelo de forma uniforme com a ferramenta Scale: arrasta uma pega de canto e escreve o fator, largura medida a dividir pela largura importada. Se o GLB veio do Easy Render com as medidas juntas no separador Tamanho, entra já à escala delas e este passo é só uma verificação.
 6. **Confere a orientação.** Se a peça estiver deitada de costas, roda-a 90 graus em torno do eixo vermelho com a ferramenta Rotate. Se estiver virada para a parede, roda-a em torno do eixo azul.
 
 Grava este ficheiro como o original limpo da peça. Tudo o que vem a seguir, dos componentes às alterações de materiais, faz-se numa cópia.

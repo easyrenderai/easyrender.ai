@@ -5,7 +5,7 @@ topic: stores
 title: "Vendre des meubles vintage en ligne : sites, photos, envoi"
 description: "Vendre des meubles vintage en ligne : où publier, fixer le prix d’après les ventes réalisées, photographier les défauts, rédiger l’annonce et expédier."
 date: 2026-11-14
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: vendre des meubles vintage
@@ -131,6 +131,8 @@ Les places de marché ont leurs propres règles pour les fichiers 3D. En pratiqu
 Le choix entre un modeleur et une seule photo est traité dans [modeleur 3D ou IA](/fr/comparatifs/modeleur-3d-ou-ia).
 
 Tes modèles sont privés par défaut. Si tu publies un modèle terminé dans la galerie Easy Render, tu peux partager le lien vers sa page. Ajoute-le dans ta réponse à l’acheteur, à côté des gros plans et de tes mesures au mètre ruban, qui restent dans l’annonce.
+
+Reporte les mêmes mesures dans l’onglet Taille du modèle. Quand l’acheteur ouvre sa page en réalité augmentée, il voit le meuble à ces dimensions.
 
 L’aperçu des angles ne coûte rien avec un compte gratuit, donc tu vois si la forme tient avant de dépenser quoi que ce soit. Un modèle terminé coûte {{renderCredits}} crédits, selon les [tarifs d’Easy Render](/fr/tarifs). Garde-le pour les pièces dont les acheteurs réclament sans cesse d’autres angles.
 

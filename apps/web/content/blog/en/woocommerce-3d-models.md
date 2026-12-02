@@ -62,6 +62,8 @@ The [Easy Render WooCommerce connector](/ecommerce) turns your product photos in
 
 The connector uses each product’s main photo. Products without an HTTPS photo are skipped and counted, so you know how many still need one.
 
+It also sends the length, width and height from each product's Shipping tab, so the model starts at the product's size in AR and in the downloads. A product without them gets a model at an arbitrary size: fill them in before the run, or add them later in the render's Size tab.
+
 Credits are spent as each model starts building, never before your click. A finished model costs {{renderCredits}} credits, as the [Easy Render pricing page](/pricing) lists. While work is pending, a background job checks every five minutes and copies each product’s state into WooCommerce, so you can close the page.
 
 | State in the 3D column | What it means                                             | What to do                                                         |

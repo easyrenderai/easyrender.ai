@@ -51,6 +51,8 @@ Bereite jedes Stück einmal in einer eigenen Datei vor und speichere das Ergebni
 
 Die Maße kommen aus dem Datenblatt des Herstellers oder von deinem eigenen Maßband, nie aus Schätzungen im Viewport. Wer für ein Sofa mit 196 cm einfach 210 cm eintippt, stellt ein Sofa in den Raum, das es so nicht gibt.
 
+Kommt das Modell von Easy Render, trag diese Maße vor dem Download im Tab „Größe“ der Render-Seite ein. Die GLB kommt dann schon in dieser Größe an, und Schritt 4 wird zur Kontrolle statt zur Skalierung.
+
 ## Wie platzierst du das Stück, damit es echt wirkt?
 
 Das meiste, was gestagte Möbel aufgeklebt wirken lässt, passiert dort, wo sie den Boden berühren. Ein Stück, das ein paar Zentimeter schwebt, wirft einen Schatten, der neben seinen Füßen beginnt, und das Auge sieht diese Lücke, bevor es den Stoff sieht.

@@ -90,7 +90,7 @@ Eine 3D-Ansicht lohnt sich, wenn der Käufer eine Seite sehen muss, die die Foto
 
 Shopify nimmt GLB- und USDZ-Dateien als Produktmedien an, das Modell erscheint also in der Galerie und öffnet sich auf dem Handy in AR. Prüf das Modell vor dem Livegang in einem 3D-Viewer im Browser. Wie der Upload geht, beschreibt [3D-Modelle zu Shopify-Produkten hinzufügen](/de/ratgeber/3d-modelle-shopify).
 
-Der Maßblock bleibt der Ort, an dem die Größe steht. Wie Käufer ein Modell in ihrem Raum öffnen, erklärt [Augmented Reality für Möbel](/de/ratgeber/moebel-augmented-reality).
+Der Maßblock bleibt der Ort, an dem die Größe steht. Trägst du dieselben Maße bei Easy Render im Tab „Größe“ ein, zeigt die AR-Ansicht das Stück in dieser Größe. Wie Käufer ein Modell in ihrem Raum öffnen, erklärt [Augmented Reality für Möbel](/de/ratgeber/moebel-augmented-reality).
 
 Hast du noch kein Modell, baut Easy Render aus einem Produktfoto eine GLB- und eine USDZ-Datei. Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust; die Tarife stehen in den [Easy-Render-Preisen](/de/preise). Andere Wege zum Modell beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 

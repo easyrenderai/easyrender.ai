@@ -171,8 +171,9 @@ a fixed one still on its list.
 
 The English guides also pass `lib/blog/content.test.ts` (opening answer, paragraph and FAQ sizes,
 tone guide, claims). Its claims and register check runs in every language, with each language's
-wording: no real size or "to scale" (`a tamaño real`, `in Originalgröße`, `à l'échelle`,
-`a grandezza reale`, `em tamanho real`), no AR "coming soon", no "no account" (`sin cuenta`,
+wording: real size (`a tamaño real`, `in Originalgröße`, `à l'échelle`, `a grandezza reale`,
+`em tamanho real`, "to scale") only in a sentence that names the dimensions the owner adds (Size
+tab, or synced from the store; Jorge, 2-dec-2026), never "will it fit?", no AR "coming soon", no "no account" (`sin cuenta`,
 `ohne Konto`, `sans compte`, `senza account`, `sem conta`), and never the formal you (`usted`,
 `Sie`, `vous`, `Lei`, `você`).
 

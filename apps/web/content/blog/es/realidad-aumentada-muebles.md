@@ -22,6 +22,8 @@ La realidad aumentada permite al comprador colocar el modelo 3D de una silla o u
 
 Le enseña la pieza en su casa: la forma, el acabado y cómo queda junto al sofá que ya tiene. El móvil detecta el suelo, coloca el modelo encima, y el comprador lo rodea o lo desplaza con el dedo.
 
+Si añades el ancho, el fondo o el alto de la pieza en la pestaña Tamaño de Easy Render, la realidad aumentada la muestra al tamaño real que has introducido. Sin esas medidas, el modelo se abre con un tamaño arbitrario, de alrededor de un metro en su lado más largo, y el comprador lo ajusta pellizcando la pantalla.
+
 ## ¿Qué visor se abre en cada móvil?
 
 Cada plataforma tiene su visor nativo, y cada uno pide su archivo. [AR Quick Look](https://developer.apple.com/quick-look-gallery/), de Apple, abre archivos USDZ desde Safari en iPhone y iPad. [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), de Google, abre GLB o glTF en los móviles Android compatibles con ARCore, los Servicios de Google Play para RA.
@@ -69,14 +71,14 @@ Anota el móvil, el navegador, la variante y lo que viste en cada prueba. Una gr
 
 Casi todos los fallos de realidad aumentada vienen del archivo, no del móvil. La [especificación glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) fija las reglas que sigue todo GLB: +Y es arriba, el frente del modelo mira hacia +Z y una unidad equivale a un metro.
 
-| Qué ves                              | Causa habitual                                             | Qué arreglar                                                                |
-| ------------------------------------ | ---------------------------------------------------------- | --------------------------------------------------------------------------- |
-| La pieza aparece girada de lado      | El frente del modelo no miraba hacia +Z al exportarlo      | Gíralo en Blender, aplica la rotación y vuelve a exportar                   |
-| Las patas flotan sobre el suelo      | El punto más bajo del modelo queda por encima de su origen | Mueve el modelo para que la base quede a altura cero                        |
-| La pieza sale diminuta o enorme      | Unidades mal puestas al exportar                           | Revisa la escala en Blender, aplícala y vuelve a exportar                   |
-| El acabado cambia de un móvil a otro | El USDZ y el GLB salen de versiones distintas del modelo   | Genera el USDZ a partir del GLB actual y vuelve a probar los dos            |
-| Se abre el color equivocado          | El QR o el botón apuntan a la variante por defecto         | Asigna a cada variante su propio modelo y su enlace                         |
-| La cámara nunca encuentra el suelo   | Poca luz, un suelo liso y brillante, o un móvil sin RA     | Prueba de día sobre un suelo con textura, y deja las fotos como alternativa |
+| Qué ves                              | Causa habitual                                                    | Qué arreglar                                                                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| La pieza aparece girada de lado      | El frente del modelo no miraba hacia +Z al exportarlo             | Gíralo en Blender, aplica la rotación y vuelve a exportar                                                                                     |
+| Las patas flotan sobre el suelo      | El punto más bajo del modelo queda por encima de su origen        | Mueve el modelo para que la base quede a altura cero                                                                                          |
+| La pieza sale diminuta o enorme      | Al modelo le faltan sus medidas, o las unidades se exportaron mal | En Easy Render, añade su ancho, fondo o alto en la pestaña Tamaño; en otro archivo, revisa la escala en Blender, aplícala y vuelve a exportar |
+| El acabado cambia de un móvil a otro | El USDZ y el GLB salen de versiones distintas del modelo          | Genera el USDZ a partir del GLB actual y vuelve a probar los dos                                                                              |
+| Se abre el color equivocado          | El QR o el botón apuntan a la variante por defecto                | Asigna a cada variante su propio modelo y su enlace                                                                                           |
+| La cámara nunca encuentra el suelo   | Poca luz, un suelo liso y brillante, o un móvil sin RA            | Prueba de día sobre un suelo con textura, y deja las fotos como alternativa                                                                   |
 
 Para revisar un archivo antes de publicarlo, arrastra el GLB al [visor 3D de Easy Render](/es/visor-3d). Lo abre en el navegador sin subirlo, así que ves hacia dónde mira y si la base apoya plana.
 

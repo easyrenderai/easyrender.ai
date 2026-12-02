@@ -66,7 +66,7 @@ La texture mancante è il caso pericoloso. Blender ha aperto il vaso senza prote
 
 Il buffer mancante, invece, si nota subito. Il JSON dice dove si trova ogni vertice ma non ne contiene nessuno, quindi l'importazione si ferma.
 
-Un GLB non può perdere un pezzo in questo modo, perché è un solo file. Può però arrivare troncato dopo un download interrotto, ed è per questo che un visualizzatore attento confronta la lunghezza dell'intestazione con la dimensione reale.
+Un GLB non può perdere un pezzo in questo modo, perché è un solo file. Può però arrivare troncato dopo un download interrotto, ed è per questo che un visualizzatore attento confronta la lunghezza dell'intestazione con i byte arrivati.
 
 ## Come provi una consegna prima di inviarla?
 

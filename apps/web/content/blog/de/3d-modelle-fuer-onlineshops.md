@@ -47,7 +47,7 @@ Ein Foto zeigt die Ansicht, die du gewählt hast. Bei einem 3D-Modell wählt der
 
 Auf iPhone und iPad öffnet sich eine USDZ-Datei in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) und stellt das Objekt über die Kamera in den Raum. Auf Android macht Googles [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) dasselbe mit einer GLB-Datei.
 
-AR zeigt, wie ein Stück im Raum wirkt.
+AR zeigt, wie ein Stück im Raum wirkt. Bei einem Modell von Easy Render sehen Käufer es in echter Größe, sobald du im Tab „Größe“ seine Breite, Tiefe oder Höhe einträgst.
 
 ## Wie misst du, ob sich 3D lohnt?
 
@@ -189,4 +189,4 @@ Das hängt vom Weg ab. Artists rechnen pro Modell nach Komplexität ab, Scan-App
 
 ### Können Käufer ein 3D-Produkt in AR sehen?
 
-Ja, auf den meisten aktuellen Handys. iPhone und iPad öffnen eine USDZ in AR Quick Look, Android-Handys eine GLB in Scene Viewer. Auf deiner eigenen Website bietet die Komponente model-viewer beide Wege mit einem Snippet, und bei Shopify fügt das Theme den AR-Button hinzu, sobald ein Produkt ein 3D-Modell hat.
+Ja, auf den meisten aktuellen Handys. iPhone und iPad öffnen eine USDZ in AR Quick Look, Android-Handys eine GLB in Scene Viewer. Auf deiner eigenen Website bietet model-viewer beide Wege, und bei Shopify fügt das Theme den AR-Button hinzu. Trägst du bei Easy Render die echten Maße im Tab „Größe“ ein, zeigt AR das Stück in dieser Größe.

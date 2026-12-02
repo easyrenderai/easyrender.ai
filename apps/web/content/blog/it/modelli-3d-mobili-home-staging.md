@@ -51,6 +51,8 @@ Prepara ogni pezzo una volta sola, nel suo file, e salva il risultato come versi
 
 Le misure arrivano dalla scheda del produttore o dal tuo metro, mai da una stima a occhio nella viewport. Chi digita 210 cm per un divano che ne misura 196 venderà la stanza con un divano che non c’è. Sono le stesse misure che chi compra cerca nella [scheda prodotto di un mobile](/it/guide/scheda-prodotto-arredamento).
 
+Un GLB di Easy Render scaricato dopo aver inserito larghezza, profondità o altezza nella scheda Dimensioni della sua pagina arriva già a quella grandezza: il passaggio 4 diventa un controllo, senza scalarlo a mano.
+
 ## Come posizioni il pezzo perché sembri vero?
 
 Quasi tutto ciò che fa sembrare un mobile incollato sulla scena succede dove tocca il pavimento. Un pezzo sollevato di pochi centimetri proietta un’ombra che parte lontano dai piedi, e l’occhio nota quello stacco prima ancora del tessuto.

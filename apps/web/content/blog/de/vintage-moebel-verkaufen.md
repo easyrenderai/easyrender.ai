@@ -132,6 +132,8 @@ Ob du einen Modellierer beauftragst oder mit einem Foto startest, vergleicht [3D
 
 Deine Modelle sind zunächst privat. Veröffentlichst du ein fertiges Modell in der Galerie, kannst du seine Seite per Link teilen. Schick ihn in deiner Antwort an den Käufer mit, neben den Nahaufnahmen und deinen gemessenen Maßen, die im Inserat bleiben.
 
+Trag dieselben Maße im Tab „Größe“ der Render-Seite ein. Das Modell, das du teilst, öffnet sich in AR dann in dieser Größe statt in einer beliebigen.
+
 Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, du siehst also, ob die Form stimmt, bevor du etwas ausgibst. Ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen. Heb es dir für die Stücke auf, bei denen Käufer immer wieder nach mehr Ansichten fragen.
 
 ## Woran erkennst du, dass ein Inserat funktioniert?

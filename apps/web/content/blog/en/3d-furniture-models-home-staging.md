@@ -51,6 +51,8 @@ Prepare each piece once, in its own file, and save the result as the version you
 
 The measurements come from the manufacturer's sheet or your own tape measure, never from guessing in the viewport. A stager who types 210 cm for a sofa that measures 196 cm will sell the room a sofa it does not have.
 
+An Easy Render GLB downloaded after you add those measurements in its Size tab comes in at that size, so step 4 becomes a check rather than a rescale.
+
 ## How do you place the piece so it looks real?
 
 Most of what makes staged furniture look pasted in happens where it meets the floor. A piece that hovers a few centimetres casts a shadow that starts away from its feet, and the eye reads that gap before it reads the fabric.

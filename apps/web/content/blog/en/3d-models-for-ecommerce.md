@@ -22,9 +22,9 @@ cta: Pick one piece with depth, a sideboard or a swivel chair, and check every a
 
 Use this repeatable workflow for one product before starting a batch. The Shopify steps follow [Shopify's product-media documentation](https://help.shopify.com/en/manual/products/product-media/add-media).
 
-1. Choose a sharp three-quarter photo showing the whole piece, including its feet. Keep the original product dimensions separately.
+1. Choose a sharp three-quarter photo showing the whole piece, including its feet. Keep the product's width, depth and height to hand for step 3.
 2. Upload it to Easy Render and inspect the available preview. Check the back, leg count and open spaces before building the full model.
-3. Download the GLB. Rotate the finished file and compare visible details with your source photo; reject an incorrect model even if generation succeeded.
+3. Add those dimensions in the Size tab, then download the GLB. Rotate the finished file and compare visible details with your source photo; reject an incorrect model even if generation succeeded.
 4. In Shopify, open Products, select the product, then add the GLB in Media using Upload new. Wait for processing.
 5. Check that your theme supports 3D media. Open the actual storefront on mobile and desktop, and verify texture, rotation and loading. Test AR separately on a compatible phone.
 
@@ -47,7 +47,7 @@ A photo shows the view you chose. A 3D model lets the shopper choose: the back o
 
 On iPhone and iPad, a USDZ file opens in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) and places the object in the room through the camera. On Android, Google's [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) does the same with a GLB.
 
-AR shows how a piece looks in a room.
+AR shows how a piece looks in a room. Once you add its real width, depth or height in Easy Render's Size tab, it also shows the piece at that size.
 
 ## How do you measure whether 3D is worth it?
 
@@ -189,4 +189,4 @@ It depends on the route. Artists quote per model by complexity, scanning apps us
 
 ### Can shoppers see a 3D product in AR?
 
-Yes, on most recent phones. iPhones and iPads open a USDZ in AR Quick Look, and Android phones open a GLB in Scene Viewer. On your own site, the model-viewer component offers both from one snippet, and on Shopify the theme adds the AR button when a product has a 3D model.
+Yes, on most recent phones: iPhones and iPads open a USDZ in AR Quick Look, and Android phones a GLB in Scene Viewer. On your own site, model-viewer offers both, and on Shopify the theme adds the AR button. Add the real width, depth or height in Easy Render's Size tab, and AR shows the piece at that size.

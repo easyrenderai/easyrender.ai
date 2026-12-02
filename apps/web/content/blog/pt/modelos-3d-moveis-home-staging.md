@@ -91,6 +91,8 @@ Do lado do negócio, conta as rondas de revisão por divisão e o tempo para ent
 
 Quem faz home staging tem muitas vezes só uma fotografia: o sofá do próprio cliente, um aparador vintage, um candeeiro do catálogo de um fornecedor. O Easy Render transforma uma fotografia de produto num GLB e num USDZ, que depois passam pelos mesmos passos de preparação de qualquer modelo da biblioteca.
 
+Se juntares a largura, a profundidade ou a altura da peça no separador Tamanho antes de descarregar, o GLB chega já à escala dessas medidas. O passo 4, dimensionar pela ficha técnica, passa então a ser só uma verificação.
+
 Vês a folha de ângulos de graça, com uma conta gratuita e sem cartão, e só gastas {{renderCredits}} créditos quando crias o modelo, como indicam os [preços do Easy Render](/pt/precos). Como deve ser a fotografia está em [como fazer o modelo 3D de um móvel a partir de uma fotografia](/pt/guias/modelo-3d-movel-a-partir-de-fotografia).
 
 Os outros caminhos, da fotogrametria a um artista 3D, estão comparados em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d). Se editares a peça no Blender e precisares de a enviar como GLB, [como exportar um GLB do Blender com texturas](/pt/guias/exportar-glb-blender) cobre as definições de exportação.

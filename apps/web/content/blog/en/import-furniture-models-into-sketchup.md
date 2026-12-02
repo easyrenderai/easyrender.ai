@@ -55,6 +55,8 @@ These steps follow SketchUp's [guide to working with glTF files](https://help.sk
 5. **Check the size.** Measure width, depth and height with the Tape Measure tool. If they differ from the spec sheet, scale the model uniformly with the Scale tool: drag a corner grip and type the factor, measured width divided by imported width.
 6. **Check the orientation.** If the piece lies on its back, rotate it 90 degrees about the red axis with the Rotate tool. If it faces the wall, rotate it about the blue axis.
 
+A GLB from Easy Render whose width, depth or height you added in the Size tab imports at that size, so step 5 becomes a check rather than a rescale.
+
 Save this file as the clean master of the piece. Everything after this point, from components to material edits, happens on a copy.
 
 ## How do you turn the furniture into a reusable component?

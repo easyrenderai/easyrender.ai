@@ -5,7 +5,7 @@ topic: formats
 title: "Importer un meuble 3D en GLB dans SketchUp"
 description: "Importe un meuble en GLB dans SketchUp : quelle édition le lit, les étapes d’import, les contrôles de taille et de matériaux, et un composant réutilisable."
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "importer glb dans sketchup"
@@ -52,7 +52,7 @@ Ces étapes suivent le [guide SketchUp sur les fichiers glTF](https://help.sketc
 2. **Choisis Fichier → Importer.** Sélectionne le fichier `.glb` et ouvre les Options.
 3. **Laisse activée l’option Conserver l’origine du dessin** (Preserve Drawing Origin). Elle est active par défaut et reprend l’origine enregistrée dans le fichier. Ne la désactive que si tu veux placer le meuble avec le curseur.
 4. **Clique sur Importer et place-le.** Fais-en le tour une fois avec l’outil Orbite (Orbit), dans un style ombré avec textures.
-5. **Vérifie la taille.** Mesure largeur, profondeur et hauteur avec l’outil Mètre (Tape Measure). Si elles diffèrent de la fiche technique, redimensionne le modèle uniformément avec l’outil Échelle (Scale) : tire une poignée d’angle et saisis le facteur, largeur mesurée divisée par largeur importée.
+5. **Vérifie la taille.** Mesure largeur, profondeur et hauteur avec l’outil Mètre (Tape Measure). Si elles diffèrent de la fiche technique, redimensionne le modèle uniformément avec l’outil Échelle (Scale) : tire une poignée d’angle et saisis le facteur, largeur mesurée divisée par largeur importée. Un GLB Easy Render dont tu as saisi les dimensions dans l’onglet Taille arrive à cette taille : l’étape sert alors de vérification.
 6. **Vérifie l’orientation.** Si le meuble est couché sur le dos, fais-le pivoter de 90 degrés autour de l’axe rouge avec l’outil Rotation (Rotate). S’il regarde le mur, fais-le pivoter autour de l’axe bleu.
 
 Enregistre ce fichier comme l’original propre du meuble. Tout ce qui suit, des composants aux retouches de matériaux, se fait sur une copie.
@@ -127,7 +127,7 @@ Oui, si la licence autorise ton usage. Importe d’abord le modèle dans un fich
 
 ### Pourquoi mon modèle arrive-t-il à la mauvaise taille ?
 
-En général, une conversion a mal lu les unités, ou le modèle n’a jamais eu les dimensions du vrai meuble. Le glTF stocke des mètres : une étape qui les lit comme des pouces ou des centimètres change la taille. Mesure la largeur avec l’outil Mètre, compare-la à la fiche et applique ce rapport à tout le meuble.
+En général, une conversion a mal lu les unités, ou le modèle n’a jamais eu les dimensions du vrai meuble. Le glTF stocke des mètres, qu’une étape peut lire comme des pouces. Mesure la largeur avec l’outil Mètre et applique le rapport à tout le meuble. Pour un modèle Easy Render, saisis d’abord ses dimensions dans l’onglet Taille.
 
 ### Faut-il éclater le modèle importé ?
 

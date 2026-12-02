@@ -66,7 +66,7 @@ A textura em falta é o caso perigoso. O Blender abriu a jarra sem qualquer avis
 
 O buffer em falta, pelo contrário, nota-se logo. O JSON diz onde fica cada vértice mas não guarda nenhum, por isso a importação para.
 
-Um GLB não pode perder uma peça desta forma, porque é um só ficheiro. Pode, no entanto, chegar cortado depois de uma descarga interrompida, e é por isso que um visualizador cuidadoso compara o comprimento do cabeçalho com o tamanho real.
+Um GLB não pode perder uma peça desta forma, porque é um só ficheiro. Pode, no entanto, chegar cortado depois de uma descarga interrompida, e é por isso que um visualizador cuidadoso compara o comprimento do cabeçalho com os bytes que chegaram.
 
 ## Como testar uma entrega antes de a enviar?
 

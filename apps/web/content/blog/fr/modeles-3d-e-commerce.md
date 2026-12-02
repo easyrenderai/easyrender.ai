@@ -22,7 +22,7 @@ Faire de la 3D en e-commerce, c’est donner à un produit un modèle 3D, en gé
 
 Suis ce déroulé reproductible avec un seul produit avant de lancer un lot. Les étapes Shopify suivent [la documentation de Shopify sur les médias produit](https://help.shopify.com/fr/manual/products/product-media/add-media).
 
-1. Choisis une photo nette de trois-quarts qui montre tout le meuble, pieds compris. Garde à part les dimensions réelles du produit.
+1. Choisis une photo nette de trois-quarts qui montre tout le meuble, pieds compris. Garde à part les dimensions réelles du produit : tu les saisiras dans l’onglet Taille du rendu.
 2. Importe-la dans Easy Render et regarde l’aperçu. Vérifie l’arrière, le nombre de pieds et les vides avant de créer le modèle complet.
 3. Télécharge le GLB. Fais tourner le fichier terminé et compare les détails visibles avec ta photo de départ ; écarte un modèle faux même si la génération a réussi.
 4. Dans Shopify, ouvre Produits, choisis le produit, puis ajoute le GLB dans la section Médias en important un nouveau fichier. Attends la fin du traitement.
@@ -49,7 +49,7 @@ Une photo montre le point de vue que tu as choisi. Un modèle 3D laisse l’ache
 
 Sur iPhone et iPad, un fichier USDZ s’ouvre dans [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) et place l’objet dans la pièce à travers la caméra. Sur Android, [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) de Google fait de même avec un GLB.
 
-La réalité augmentée montre l’allure d’un meuble dans une pièce.
+La réalité augmentée montre l’allure d’un meuble dans une pièce. Avec Easy Render, saisis sa largeur, sa profondeur ou sa hauteur dans l’onglet Taille du rendu, et la vue en réalité augmentée le montre à ces dimensions.
 
 ## Comment savoir si la 3D est rentable pour toi ?
 
@@ -191,4 +191,4 @@ Cela dépend de la voie. Les modeleurs facturent au modèle selon la complexité
 
 ### Les clients peuvent-ils voir un produit 3D en réalité augmentée ?
 
-Oui, sur la plupart des téléphones récents. L’iPhone et l’iPad ouvrent un USDZ dans AR Quick Look, et les téléphones Android un GLB dans Scene Viewer. Sur ton propre site, le composant model-viewer propose les deux avec un seul extrait de code, et sur Shopify le thème ajoute le bouton de réalité augmentée quand le produit a un modèle 3D.
+Oui, sur la plupart des téléphones. L’iPhone et l’iPad ouvrent un USDZ dans AR Quick Look, et les téléphones Android un GLB dans Scene Viewer. Sur ton site, model-viewer propose les deux, et sur Shopify le thème ajoute le bouton. Avec Easy Render, saisis les vraies dimensions dans l’onglet Taille : la réalité augmentée le montre alors à cette taille.

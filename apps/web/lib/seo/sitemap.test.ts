@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { LOCALES } from '@/i18n/config';
 import { NOINDEX_PREFIXES } from './noindex';
 import { ROUTES } from './routes';
@@ -15,6 +15,13 @@ const ALL_WEEK_1_GUIDES_OUT = new Date('2026-12-01T00:00:00Z');
 const NOW = new Date('2026-12-02T12:00:00Z');
 
 describe('the per-language sitemaps', () => {
+  // The first call parses every guide in six languages (cached after that). Under a full preflight
+  // the CPU is shared with every other workspace, so that one read gets its own budget instead of
+  // eating the 5 s of whichever test happens to run first.
+  beforeAll(() => {
+    sitemapLocales(NOW);
+  }, 30_000);
+
   it('exist for every language with a live home', () => {
     expect(sitemapLocales(NOW)).toEqual(['en', 'es', 'de', 'fr', 'it', 'pt']);
   });

@@ -62,6 +62,8 @@ O conector WooCommerce do Easy Render transforma as fotografias dos produtos em 
 
 O conector usa a fotografia principal de cada produto. Os produtos sem fotografia HTTPS ficam de fora e são contados, para saberes quantos ainda precisam de uma.
 
+O conector também envia as medidas do produto, o comprimento, a largura e a altura do campo Dimensões no separador Envio dos dados do produto. Assim, o modelo começa à escala dessas medidas, e podes corrigi-las no separador Tamanho do Easy Render.
+
 Os créditos gastam-se quando cada modelo começa a ser construído, nunca antes do teu clique. Um modelo concluído custa {{renderCredits}} créditos, como indicam os [preços do Easy Render](/pt/precos). Enquanto houver trabalho pendente, uma tarefa em segundo plano verifica de cinco em cinco minutos e copia o estado de cada produto para o WooCommerce, por isso podes fechar a página.
 
 | Estado na coluna 3D  | O que significa                                                 | O que fazer                                                                     |

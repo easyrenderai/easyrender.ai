@@ -134,6 +134,8 @@ Contratar um modelador ou partir de uma fotografia compara-se em [contratar um m
 
 Os modelos são privados por predefinição. Se publicares um modelo concluído na galeria Easy Render, podes partilhar a ligação para a respetiva página. Envia-a ao comprador junto com as fotografias de pormenor e mantém no anúncio as medidas que tiraste.
 
+Antes de partilhares a ligação, põe as mesmas medidas da fita métrica, a largura, a profundidade ou a altura, no separador Tamanho do modelo. Quem o abrir em realidade aumentada vê a peça à escala dessas medidas.
+
 A pré-visualização dos ângulos é gratuita com uma conta gratuita, por isso vê se a forma se aguenta antes de gastares alguma coisa. Um modelo concluído custa {{renderCredits}} créditos, como indicam os [preços do Easy Render](/pt/precos). Guarda-o para as peças em que os compradores pedem sempre mais ângulos.
 
 ## Como sabes se um anúncio está a resultar?

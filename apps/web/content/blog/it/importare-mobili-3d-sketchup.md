@@ -55,6 +55,8 @@ Questi passaggi seguono la [guida di SketchUp ai file glTF](https://help.sketchu
 5. **Controlla le dimensioni.** Misura larghezza, profondità e altezza con lo strumento Tape Measure. Se non corrispondono alla scheda tecnica, scala il modello in modo uniforme con lo strumento Scale: trascina una maniglia d’angolo e digita il fattore, larghezza misurata divisa per larghezza importata.
 6. **Controlla l’orientamento.** Se il pezzo è sdraiato sul retro, ruotalo di 90 gradi attorno all’asse rosso con lo strumento Rotate. Se guarda verso il muro, ruotalo attorno all’asse blu.
 
+Se il modello viene da Easy Render e hai inserito le sue misure nella scheda Dimensioni prima di scaricarlo, si importa a quella grandezza e il passaggio 5 diventa un controllo.
+
 Salva questo file come master pulito del pezzo. Tutto ciò che viene dopo, dai componenti alle modifiche dei materiali, si fa su una copia.
 
 ## Come trasformi il mobile in un componente riutilizzabile?

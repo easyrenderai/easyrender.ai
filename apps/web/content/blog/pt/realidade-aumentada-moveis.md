@@ -22,6 +22,8 @@ A realidade aumentada deixa o comprador pousar o modelo 3D de uma cadeira ou mes
 
 Mostra a peça na sala dele: a forma, o acabamento e o aspeto ao lado do sofá que já tem. O telemóvel encontra o chão, pousa o modelo e o comprador dá a volta à peça ou mexe-a com o dedo.
 
+Num modelo do Easy Render, o comprador vê a peça em tamanho real quando o vendedor junta a largura, a profundidade ou a altura dela no separador Tamanho. Sem essas medidas, o modelo abre com um tamanho arbitrário e o comprador ajusta-o com dois dedos.
+
 ## Que caminho de realidade aumentada abre em cada telemóvel?
 
 Cada plataforma tem o seu visualizador nativo, e cada um quer o seu ficheiro. O [AR Quick Look](https://developer.apple.com/quick-look-gallery/) da Apple abre ficheiros USDZ a partir do Safari no iPhone e no iPad. O [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) da Google abre ficheiros GLB ou glTF nos telemóveis Android compatíveis com o ARCore, os Google Play Services para RA.
@@ -69,14 +71,14 @@ Anota o telemóvel, o navegador, a variante e o que viste em cada teste. Uma gra
 
 A maioria das falhas em realidade aumentada vem do ficheiro, não do telemóvel. A [especificação glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) define as regras que qualquer GLB segue: +Y é para cima, a frente do modelo fica virada para +Z e uma unidade é um metro.
 
-| O que vês                                    | Causa habitual                                                         | O que corrigir                                                                     |
-| -------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| A peça aparece virada de lado                | A frente do modelo não estava virada para +Z na exportação             | Roda-o no Blender, aplica a rotação e exporta outra vez                            |
-| Os pés flutuam acima do chão                 | O ponto mais baixo do modelo está acima da origem                      | Move o modelo para a base ficar à altura zero                                      |
-| A peça parece minúscula ou enorme            | As unidades estavam erradas na exportação                              | Verifica a escala no Blender, aplica-a e exporta de novo                           |
-| O acabamento muda de um telemóvel para outro | O USDZ e o GLB saíram de versões diferentes do modelo                  | Gera o USDZ a partir do GLB atual e volta a testar os dois                         |
-| Abre a cor errada                            | O código QR ou o botão aponta para a variante predefinida              | Associa cada variante ao seu modelo e à sua ligação                                |
-| A câmara nunca encontra o chão               | Pouca luz, um chão liso e brilhante, ou um telemóvel sem suporte de RA | Testa com luz do dia num chão com textura e mantém as fotografias como alternativa |
+| O que vês                                    | Causa habitual                                                         | O que corrigir                                                                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| A peça aparece virada de lado                | A frente do modelo não estava virada para +Z na exportação             | Roda-o no Blender, aplica a rotação e exporta outra vez                                                                            |
+| Os pés flutuam acima do chão                 | O ponto mais baixo do modelo está acima da origem                      | Move o modelo para a base ficar à altura zero                                                                                      |
+| A peça parece minúscula ou enorme            | O modelo não tem medidas, ou as unidades estavam erradas na exportação | Num modelo do Easy Render, junta as medidas no separador Tamanho; noutro, verifica a escala no Blender, aplica-a e exporta de novo |
+| O acabamento muda de um telemóvel para outro | O USDZ e o GLB saíram de versões diferentes do modelo                  | Gera o USDZ a partir do GLB atual e volta a testar os dois                                                                         |
+| Abre a cor errada                            | O código QR ou o botão aponta para a variante predefinida              | Associa cada variante ao seu modelo e à sua ligação                                                                                |
+| A câmara nunca encontra o chão               | Pouca luz, um chão liso e brilhante, ou um telemóvel sem suporte de RA | Testa com luz do dia num chão com textura e mantém as fotografias como alternativa                                                 |
 
 Para o GLB e o USDZ mostrarem sempre o mesmo acabamento, [GLB para USDZ](/pt/guias/glb-vs-usdz) explica a regra de um ficheiro mestre por revisão e como converter.
 

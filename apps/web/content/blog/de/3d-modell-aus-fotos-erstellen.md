@@ -118,6 +118,8 @@ Eine GLB öffnest du in Blender über File, Import, glTF 2.0 oder in kostenlosen
 
 Easy Render liefert beide Dateien zu jedem fertigen Modell. Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise). Die USDZ entsteht beim Herunterladen in deinem Browser aus der GLB, sodass beide übereinstimmen. AR ist inklusive.
 
+Trägst du im Tab „Größe“ der Render-Seite die echte Breite, Tiefe oder Höhe des Stücks in cm ein, werden GLB, USDZ und die AR-Ansicht auf diese Maße skaliert. Das kostet keine Credits.
+
 Was in den Dateien steckt, erklären [die GLB-Datei](/de/ratgeber/glb-datei) und [die USDZ-Datei](/de/ratgeber/usdz-datei).
 
 ## Was geht schief, und wie behebst du es?

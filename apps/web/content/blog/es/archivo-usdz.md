@@ -78,6 +78,8 @@ El componente de código abierto [model-viewer](https://modelviewer.dev/) de Goo
 
 AR Quick Look coloca el modelo con el tamaño guardado en el archivo. Si ese tamaño no se midió nunca, el objeto puede verse más grande o más pequeño que el real, y el comprador puede hacer el gesto de pellizco para cambiarle el tamaño de todos modos.
 
+Easy Render escribe en los archivos que sirve el ancho, el fondo o el alto que añades en la pestaña Tamaño del modelo. Así, el GLB y el USDZ que descargas llevan ese tamaño, y Quick Look coloca la pieza con él.
+
 ## ¿Cómo se crea un archivo USDZ?
 
 Hay cuatro caminos habituales, y cambian en dónde funcionan y en qué hacen bien.
@@ -141,7 +143,7 @@ Sí. Importa el USDZ en Blender 3.5 o posterior y expórtalo como glTF 2.0 en el
 
 ### ¿Por qué un modelo USDZ se ve del tamaño equivocado en realidad aumentada?
 
-AR Quick Look usa el tamaño guardado en el archivo. Si el modelo se exportó con unidades equivocadas, o se escaló en el editor sin aplicar la escala, puede verse mucho más grande o más pequeño que la pieza real. Ábrelo en Blender, aplica la escala, revisa las dimensiones y vuelve a exportarlo.
+AR Quick Look usa el tamaño guardado en el archivo. Sin medidas, o exportado con unidades equivocadas, un modelo puede verse mucho más grande o más pequeño que la pieza. En Easy Render, añade su ancho, fondo o alto en la pestaña Tamaño y descárgalo de nuevo; en otro modelo, aplica la escala en Blender y vuelve a exportarlo.
 
 ### ¿Por qué un USDZ pesa más que el GLB del que sale?
 

@@ -133,6 +133,8 @@ Se conviene incaricare un modellatore o partire da una foto è il tema di [model
 
 I modelli sono privati per impostazione predefinita. Se pubblichi un modello completato nella galleria di Easy Render, puoi condividere il link alla sua pagina. Mettilo nella risposta a chi compra, accanto ai primi piani e alle misure prese con il metro, che restano nell'annuncio.
 
+Inserisci le stesse misure nella scheda Dimensioni del modello: chi lo apre in realtà aumentata vede il pezzo a quella grandezza.
+
 L'anteprima delle angolazioni è gratuita con un account gratuito, così vedi se la forma regge prima di spendere qualcosa. Un modello completato costa {{renderCredits}} crediti, come riportano i [prezzi di Easy Render](/it/prezzi). Tienilo per i pezzi per cui chi compra continua a chiedere altre angolazioni.
 
 ## Come capisci se un annuncio funziona?

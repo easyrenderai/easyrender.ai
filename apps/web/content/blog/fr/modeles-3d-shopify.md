@@ -5,7 +5,7 @@ topic: stores
 title: "Ajouter des modèles 3D aux produits Shopify"
 description: "Modèles 3D dans Shopify : formats et tailles acceptés, étapes d’import, vérification du thème et ouverture du modèle en réalité augmentée par tes clients."
 date: 2026-11-20
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "modèles 3D Shopify"
@@ -89,6 +89,8 @@ Teste l’aller-retour complet, pas seulement l’ouverture. Un client qui ouvre
 La plupart des catalogues commencent avec des photos seulement. Easy Render construit un modèle à partir d’une seule photo produit. L’aperçu des angles est gratuit avec un compte gratuit, et un modèle terminé coûte {{renderCredits}} crédits, selon les [tarifs d’Easy Render](/fr/tarifs).
 
 Chaque modèle terminé se télécharge en GLB et en USDZ, donc l’un ou l’autre peut aller directement dans la section des médias. Avant l’import, ouvre-le dans une visionneuse comme n’importe quel autre fichier.
+
+Shopify n’a pas de champ de dimensions que l’application Easy Render puisse lire. Avant de télécharger ou de publier, saisis la largeur, la profondeur ou la hauteur du produit dans l’onglet Taille du rendu : le GLB, l’USDZ et la réalité augmentée suivent alors ces dimensions, sans dépenser de crédit.
 
 Pour un catalogue entier, l’application Easy Render pour Shopify fonctionne autrement : elle crée les modèles à partir de tes photos produit et ajoute, via un bloc de thème, un bouton « View in your room » et un QR code. L’accès se fait sur invitation et demande un thème Online Store 2.0.
 
