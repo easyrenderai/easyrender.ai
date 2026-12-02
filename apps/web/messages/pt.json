@@ -3620,7 +3620,8 @@
       "atRisk": "Em risco",
       "idle": "Inativo",
       "lead": "Lead",
-      "toContact": "A contactar"
+      "toContact": "A contactar",
+      "buyers": "Compradores"
     },
     "contact": "Acompanhamento",
     "contactTitle": "Acompanhamento",
@@ -3634,6 +3635,46 @@
     "lastContacted": "Último contacto: {date}",
     "save": "Guardar",
     "saveError": "Não foi possível guardar. Tente novamente.",
-    "privateNote": "Nota privada"
+    "privateNote": "Nota privada",
+    "rating": "Avaliação",
+    "paid": "Pago"
+  },
+  "BuyerOutreach": {
+    "write": "Escrever",
+    "template": "Modelo de email",
+    "language": "Idioma",
+    "subject": "Assunto",
+    "message": "Mensagem",
+    "openGmail": "Abrir no Gmail",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "unhappy": "Descontente",
+    "noModel": "Sem modelo",
+    "noSignal": "Sem avaliação",
+    "happy": "Contente",
+    "email": {
+      "greeting": "Olá {name},",
+      "greetingPlain": "Olá,",
+      "model": "o teu modelo de «{piece}»",
+      "modelPlain": "o teu modelo 3D",
+      "piece": "«{piece}»",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nSou o Jorge, da easyrender. Vi {model} e que não te convenceu{hasReason, select, yes { ({reason})} other {}}. Tens razão, não ficou como devia, e quis escrever-te eu.\n\nContas-me o que esperavas e o que falhou? Ajuda-me muito a corrigi-lo.\n\nEntretanto, pus créditos na tua conta para o refazeres. Se quiseres, envia-me a foto em resposta a este email e eu processo-a primeiro, para ver se fica melhor.\n\nObrigado pela paciência,\nJorge\n\nSe preferires que não te volte a escrever, diz-me e não o faço mais."
+      },
+      "noModel": {
+        "subject": "posso ajudar-te com o primeiro modelo?",
+        "body": "{greeting}\n\nSou o Jorge, da easyrender. Obrigado pela compra. Vi que ainda não geraste nenhum modelo e queria saber se alguma coisa te travou: as vistas não ficavam bem, não tinhas a foto certa, ou simplesmente ainda não tiveste tempo?\n\nSe quiseres, envia-me uma foto do produto em resposta a este email e preparo-te eu o primeiro.\n\nJorge\n\nSe preferires que não te volte a escrever, diz-me e não o faço mais."
+      },
+      "noSignal": {
+        "subject": "como ficou {piece} em 3D?",
+        "subjectPlain": "como ficaram os teus modelos 3D?",
+        "body": "{greeting}\n\nSou o Jorge, da easyrender. Obrigado pela compra. Escrevo-te para pedir a tua opinião sincera sobre os modelos, sobretudo se for má:\n\n- Parecem-se com as tuas peças reais? O que falha?\n- Onde os estás a usar?\n\nE se algum não ficou como esperavas, diz-me e ponho-te créditos para o refazeres. Não quero que pagues por um modelo que não te serve.\n\nObrigado,\nJorge\n\nSe preferires que não te volte a escrever, diz-me e não o faço mais."
+      },
+      "happy": {
+        "subject": "obrigado, e uma pergunta",
+        "body": "{greeting}\n\nSou o Jorge, da easyrender. Vi que avaliaste bem {piece} e quis agradecer-te.\n\nContas-me para que o estás a usar? Loja online, catálogo, outra coisa? E se houver alguma coisa a mais ou a menos, também me interessa.\n\nMais uma coisa: importas-te que cite a tua opinião no site, com ou sem o teu nome?\n\nObrigado,\nJorge\n\nSe preferires que não te volte a escrever, diz-me e não o faço mais."
+      }
+    }
   }
 }

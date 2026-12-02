@@ -1,7 +1,17 @@
-import { CUSTOMER_FILTERS } from '@easyrender/core/admin-analytics';
+import {
+  type AdminCustomer,
+  CUSTOMER_FILTERS,
+  greetingName,
+  outreachLocale,
+} from '@easyrender/core/admin-analytics';
 import { Download, Search } from 'lucide-react';
 import Link from 'next/link';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
+import {
+  type OutreachCopy,
+  OutreachProvider,
+  WriteEmailDialog,
+} from '@/components/admin-analytics/buyer-outreach';
 import { ContactDialog } from '@/components/admin-analytics/contact-dialog';
 import { CopyEmailButton } from '@/components/admin-analytics/copy-email';
 import { AdminNavigation } from '@/components/admin-analytics/dashboard';
@@ -17,8 +27,26 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { isLocale, LOCALES, type Locale } from '@/i18n/config';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
 import { customersData } from '@/lib/admin-analytics/customers';
+import { reasonText } from '@/lib/admin-analytics/outreach-email';
+
+/** The language to write to a customer in: theirs in the app, else their country's, else English. */
+function customerLocale(customer: AdminCustomer): Locale {
+  const code = outreachLocale(customer.locale, customer.country, LOCALES);
+  return isLocale(code) ? code : 'en';
+}
+
+/** Every language's buyer emails and rating reasons, sent to the page once. */
+async function outreachCopy(): Promise<OutreachCopy> {
+  const copy = {} as OutreachCopy;
+  for (const code of LOCALES) {
+    const messages = await getMessages({ locale: code });
+    copy[code] = { email: messages.BuyerOutreach.email, reasons: messages.ModelFeedback.reasons };
+  }
+  return copy;
+}
 
 export async function generateMetadata() {
   return { title: (await getTranslations('AdminCustomers'))('title') };
@@ -32,7 +60,19 @@ export default async function AdminCustomersPage({
   await requireAdmin();
   const search = await searchParams;
   const t = await getTranslations('AdminCustomers');
-  const labels = (await getMessages()).AdminAnalytics.labels as Record<string, string>;
+  const messages = await getMessages();
+  const labels = messages.AdminAnalytics.labels as Record<string, string>;
+  const current = await getLocale();
+  const displayLocale = isLocale(current) ? current : 'en';
+  const { email: _templates, ...outreachLabels } = messages.BuyerOutreach;
+  const copy = await outreachCopy();
+  const money = (amounts: Record<string, number>) =>
+    Object.entries(amounts)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([currency, cents]) =>
+        new Intl.NumberFormat(displayLocale, { style: 'currency', currency }).format(cents / 100),
+      )
+      .join(' + ') || '—';
   const data = await customersData(
     typeof search.page === 'string' ? search.page : undefined,
     typeof search.q === 'string' ? search.q : undefined,
@@ -107,94 +147,144 @@ export default async function AdminCustomersPage({
         {t('count', { total: data.total })}
       </p>
       {data.customers.length ? (
-        <Card className="min-w-0 py-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t('email')}</TableHead>
-                <TableHead>{t('signedUp')}</TableHead>
-                <TableHead>{t('plan')}</TableHead>
-                <TableHead className="text-right">{t('credits')}</TableHead>
-                <TableHead className="text-right">{t('used30d')}</TableHead>
-                <TableHead className="text-right">{t('renders')}</TableHead>
-                <TableHead>{t('lastActive')}</TableHead>
-                <TableHead>{t('segmentColumn')}</TableHead>
-                <TableHead>{t('marketing')}</TableHead>
-                <TableHead>{t('contact')}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.customers.map((customer) => (
-                <TableRow key={customer.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-1">
-                      <span className="select-all truncate">{customer.email}</span>
-                      <CopyEmailButton email={customer.email} />
-                    </div>
-                    {customer.name && (
-                      <p className="max-w-64 truncate text-xs text-muted-foreground">
-                        {customer.name}
-                      </p>
-                    )}
-                  </TableCell>
-                  <TableCell className="tabular-nums">
-                    <time dateTime={customer.createdAt}>{customer.createdAt.slice(0, 10)}</time>
-                  </TableCell>
-                  <TableCell>
-                    {customer.plan ? (
-                      <span className="flex flex-wrap items-center gap-2">
-                        {customer.plan}
-                        {customer.subscriptionStatus && (
-                          <Badge
-                            variant={
-                              customer.subscriptionStatus === 'active' ? 'secondary' : 'outline'
-                            }
-                          >
-                            {customer.subscriptionStatus}
-                          </Badge>
-                        )}
-                      </span>
-                    ) : (
-                      '—'
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">{customer.credits}</TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {customer.planCredits !== null
-                      ? t('usedOfPlan', {
-                          used: customer.creditsUsed30d,
-                          plan: customer.planCredits,
-                        })
-                      : customer.creditsUsed30d}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">{customer.renders}</TableCell>
-                  <TableCell className="tabular-nums">
-                    {customer.lastActiveAt ? (
-                      <time dateTime={customer.lastActiveAt}>
-                        {customer.lastActiveAt.slice(0, 10)}
-                      </time>
-                    ) : (
-                      '—'
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={customer.segment === 'atRisk' ? 'destructive' : 'outline'}>
-                      {t(`segment.${customer.segment}`)}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={customer.marketing === 'subscribed' ? 'secondary' : 'outline'}>
-                      {t(`consent.${customer.marketing}`)}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <ContactDialog customer={customer} />
-                  </TableCell>
+        <OutreachProvider
+          copy={copy}
+          displayLocale={displayLocale}
+          labels={{ ...outreachLabels, giftCredits: labels.giftCredits }}
+        >
+          <Card className="min-w-0 py-0">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('email')}</TableHead>
+                  <TableHead>{t('signedUp')}</TableHead>
+                  <TableHead>{t('plan')}</TableHead>
+                  <TableHead className="text-right">{t('paid')}</TableHead>
+                  <TableHead className="text-right">{t('credits')}</TableHead>
+                  <TableHead className="text-right">{t('used30d')}</TableHead>
+                  <TableHead className="text-right">{t('renders')}</TableHead>
+                  <TableHead>{t('lastActive')}</TableHead>
+                  <TableHead>{t('segmentColumn')}</TableHead>
+                  <TableHead>{t('rating')}</TableHead>
+                  <TableHead>{t('marketing')}</TableHead>
+                  <TableHead>{t('contact')}</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
+              </TableHeader>
+              <TableBody>
+                {data.customers.map((customer) => (
+                  <TableRow key={customer.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-1">
+                        <span className="select-all truncate">{customer.email}</span>
+                        <CopyEmailButton email={customer.email} />
+                      </div>
+                      <p className="max-w-64 truncate text-xs text-muted-foreground">
+                        {[customer.name, customer.country, customerLocale(customer).toUpperCase()]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </p>
+                    </TableCell>
+                    <TableCell className="tabular-nums">
+                      <time dateTime={customer.createdAt}>{customer.createdAt.slice(0, 10)}</time>
+                    </TableCell>
+                    <TableCell>
+                      {customer.plan ? (
+                        <span className="flex flex-wrap items-center gap-2">
+                          {customer.plan}
+                          {customer.subscriptionStatus && (
+                            <Badge
+                              variant={
+                                customer.subscriptionStatus === 'active' ? 'secondary' : 'outline'
+                              }
+                            >
+                              {customer.subscriptionStatus}
+                            </Badge>
+                          )}
+                        </span>
+                      ) : (
+                        '—'
+                      )}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {money(customer.paid)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">{customer.credits}</TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {customer.planCredits !== null
+                        ? t('usedOfPlan', {
+                            used: customer.creditsUsed30d,
+                            plan: customer.planCredits,
+                          })
+                        : customer.creditsUsed30d}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">{customer.renders}</TableCell>
+                    <TableCell className="tabular-nums">
+                      {customer.lastActiveAt ? (
+                        <time dateTime={customer.lastActiveAt}>
+                          {customer.lastActiveAt.slice(0, 10)}
+                        </time>
+                      ) : (
+                        '—'
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={customer.segment === 'atRisk' ? 'destructive' : 'outline'}>
+                        {t(`segment.${customer.segment}`)}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="max-w-64 whitespace-normal">
+                      {customer.feedback ? (
+                        <>
+                          <p className="tabular-nums">{customer.feedback.worstRating}/5</p>
+                          {customer.feedback.reasons.length > 0 && (
+                            <p className="text-xs text-muted-foreground">
+                              {reasonText(customer.feedback.reasons, copy[displayLocale].reasons)}
+                            </p>
+                          )}
+                          {customer.feedback.comments.map((comment) => (
+                            <p key={comment} className="line-clamp-2 text-xs text-muted-foreground">
+                              “{comment}”
+                            </p>
+                          ))}
+                        </>
+                      ) : (
+                        '—'
+                      )}
+                      {customer.piece && (
+                        <p className="truncate text-xs text-muted-foreground">{customer.piece}</p>
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={customer.marketing === 'subscribed' ? 'secondary' : 'outline'}
+                      >
+                        {t(`consent.${customer.marketing}`)}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-1">
+                        <ContactDialog customer={customer} />
+                        {customer.outreach && (
+                          <WriteEmailDialog
+                            buyer={{
+                              id: customer.id,
+                              email: customer.email,
+                              greeting: greetingName(customer.name),
+                              locale: customerLocale(customer),
+                              piece: customer.piece,
+                              reasons: customer.feedback?.reasons ?? [],
+                              segment: customer.outreach,
+                            }}
+                          />
+                        )}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
+        </OutreachProvider>
       ) : (
         <Card>
           <CardHeader>{t('empty')}</CardHeader>
