@@ -89,6 +89,9 @@ alone is not proof of a specific refund. Preserve the job and request IDs for su
 public cancel/refund API. Polling timeout is not a job failure, and an unknown provider outcome
 must not trigger a duplicate paid submission.
 
+While a render is `drafting` or `rendering`, it also carries `stageStartedAt`: when the step now
+running started. Show the time since then if you show progress; there is no percentage.
+
 ## Upload and preview
 
 `POST /api/uploads` accepts authenticated multipart `image`: JPEG, PNG, WebP or AVIF (AVIF is stored as JPEG), at most **4 MiB**.

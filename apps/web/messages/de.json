@@ -621,7 +621,8 @@
       "paidSheetBody": "Hier kannst du die Ansichten prüfen, sobald sie fertig sind.",
       "photoOnlyTitle": "Dein Foto ist bereit",
       "photoOnlyBody": "Bei diesem Projekt kannst du das 3D-Modell direkt aus dem Foto erstellen.",
-      "creditBalance": "Du hast {balance} Credits. Für dieses Modell brauchst du {credits}."
+      "creditBalance": "Du hast {balance} Credits. Für dieses Modell brauchst du {credits}.",
+      "elapsed": "Läuft seit {time}"
     },
     "modelLoading": "3D-Modell wird geladen…",
     "modelLoadError": "Das 3D-Modell konnte nicht geladen werden. Lade die Seite erneut.",

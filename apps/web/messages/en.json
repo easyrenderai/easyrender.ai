@@ -621,7 +621,8 @@
       "paidSheetBody": "You can review the views here when they’re ready.",
       "photoOnlyTitle": "Your photo is ready",
       "photoOnlyBody": "This project can build a 3D model directly from your photo.",
-      "creditBalance": "You have {balance} credits. This model needs {credits}."
+      "creditBalance": "You have {balance} credits. This model needs {credits}.",
+      "elapsed": "Running for {time}"
     },
     "modelLoading": "Loading 3D model…",
     "modelLoadError": "The 3D model could not load. Reload the page to try again.",
