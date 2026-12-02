@@ -631,7 +631,8 @@
     "inconsistentStructureFailure": "Les angles générés ont modifié la forme de votre objet. Essayez une autre photo. Les crédits débités ont été remboursés.",
     "downloadGlb": "Télécharger le GLB",
     "downloadUsdz": "USDZ pour Apple",
-    "downloadAs": "Télécharger en",
+    "downloadFormat": "Télécharger en {format}",
+    "otherFormats": "Autres formats",
     "rebuildStandard": "Refaire en Standard, {credits, number} crédits remboursés",
     "rebuildStandardHint": "Si ce modèle ne convient pas, refaites-le gratuitement en Standard. Nous rendons la différence en crédits, une seule fois."
   },

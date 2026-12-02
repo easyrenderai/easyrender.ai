@@ -631,7 +631,8 @@
     "inconsistentStructureFailure": "Os ângulos gerados alteraram a forma do seu objeto. Tente outra foto. Os créditos cobrados foram devolvidos.",
     "downloadGlb": "Descarregar GLB",
     "downloadUsdz": "USDZ para Apple",
-    "downloadAs": "Transferir como",
+    "downloadFormat": "Transferir {format}",
+    "otherFormats": "Outros formatos",
     "rebuildStandard": "Refazer em Padrão, {credits, number} créditos de volta",
     "rebuildStandardHint": "Se este modelo não parecer certo, refaça-o em Padrão sem custo. Devolvemos a diferença em créditos, uma só vez."
   },
