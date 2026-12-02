@@ -4010,6 +4010,33 @@
     "pageCount": "Page {page} of {pages}",
     "loading": "Loading customers…",
     "loadError": "Customers could not be loaded.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "used30d": "Used, 30 days",
+    "usedOfPlan": "{used} of {plan}",
+    "lastActive": "Last active",
+    "segmentColumn": "Status",
+    "segmentFilter": "Filter by status",
+    "segmentNote": "New: signed up this week. Active: built or spent credits in the last 30 days. At risk: subscribed but idle for 30 days or using under a fifth of the plan. Idle: used it once, quiet for 30 days. Lead: signed up, never built, never paid.",
+    "segment": {
+      "new": "New",
+      "active": "Active",
+      "atRisk": "At risk",
+      "idle": "Idle",
+      "lead": "Lead",
+      "toContact": "To contact"
+    },
+    "contact": "Follow-up",
+    "contactTitle": "Follow-up",
+    "contactStatusLabel": "Follow-up status",
+    "contactStatus": {
+      "none": "Not flagged",
+      "to_contact": "To contact",
+      "contacted": "Contacted",
+      "snoozed": "Later"
+    },
+    "lastContacted": "Last contacted {date}",
+    "save": "Save",
+    "saveError": "Could not save. Try again.",
+    "privateNote": "Private note"
   }
 }

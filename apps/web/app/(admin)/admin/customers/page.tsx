@@ -1,6 +1,8 @@
+import { CUSTOMER_FILTERS } from '@easyrender/core/admin-analytics';
 import { Download, Search } from 'lucide-react';
 import Link from 'next/link';
 import { getMessages, getTranslations } from 'next-intl/server';
+import { ContactDialog } from '@/components/admin-analytics/contact-dialog';
 import { CopyEmailButton } from '@/components/admin-analytics/copy-email';
 import { AdminNavigation } from '@/components/admin-analytics/dashboard';
 import { Badge } from '@/components/ui/badge';
@@ -34,10 +36,19 @@ export default async function AdminCustomersPage({
   const data = await customersData(
     typeof search.page === 'string' ? search.page : undefined,
     typeof search.q === 'string' ? search.q : undefined,
+    typeof search.segment === 'string' ? search.segment : undefined,
   );
-  const href = (page: number) =>
-    `/admin/customers?${new URLSearchParams({ page: String(page), ...(data.query ? { q: data.query } : {}) })}`;
-  const exportHref = `/admin/customers/export${data.query ? `?${new URLSearchParams({ q: data.query })}` : ''}`;
+  const params = (page: number, segment: string | null = data.filter ?? null) =>
+    new URLSearchParams({
+      page: String(page),
+      ...(data.query ? { q: data.query } : {}),
+      ...(segment ? { segment } : {}),
+    });
+  const href = (page: number, segment: string | null = data.filter ?? null) =>
+    `/admin/customers?${params(page, segment)}`;
+  const exportParams = params(1);
+  exportParams.delete('page');
+  const exportHref = `/admin/customers/export${exportParams.size ? `?${exportParams}` : ''}`;
   return (
     <div className="space-y-6">
       <header className="space-y-2">
@@ -45,9 +56,31 @@ export default async function AdminCustomersPage({
         <p className="text-sm text-muted-foreground">{t('note')}</p>
       </header>
       <AdminNavigation labels={labels} section="customers" />
+      <nav aria-label={t('segmentFilter')} className="flex flex-wrap gap-2">
+        <Button asChild size="sm" variant={data.filter ? 'outline' : 'secondary'}>
+          <Link href={href(1, null)} aria-current={data.filter ? undefined : 'page'}>
+            {labels.all}
+          </Link>
+        </Button>
+        {CUSTOMER_FILTERS.map((key) => (
+          <Button
+            key={key}
+            asChild
+            size="sm"
+            variant={data.filter === key ? 'secondary' : 'outline'}
+          >
+            <Link href={href(1, key)} aria-current={data.filter === key ? 'page' : undefined}>
+              {t(`segment.${key}`)}
+              <span className="tabular-nums text-muted-foreground">{data.counts[key]}</span>
+            </Link>
+          </Button>
+        ))}
+      </nav>
+      <p className="text-xs text-muted-foreground">{t('segmentNote')}</p>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <search>
           <form action="/admin/customers" className="flex flex-wrap items-center gap-2">
+            {data.filter && <Input type="hidden" name="segment" value={data.filter} />}
             <Input
               type="search"
               name="q"
@@ -79,12 +112,15 @@ export default async function AdminCustomersPage({
             <TableHeader>
               <TableRow>
                 <TableHead>{t('email')}</TableHead>
-                <TableHead>{t('name')}</TableHead>
                 <TableHead>{t('signedUp')}</TableHead>
                 <TableHead>{t('plan')}</TableHead>
                 <TableHead className="text-right">{t('credits')}</TableHead>
+                <TableHead className="text-right">{t('used30d')}</TableHead>
                 <TableHead className="text-right">{t('renders')}</TableHead>
+                <TableHead>{t('lastActive')}</TableHead>
+                <TableHead>{t('segmentColumn')}</TableHead>
                 <TableHead>{t('marketing')}</TableHead>
+                <TableHead>{t('contact')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -95,8 +131,12 @@ export default async function AdminCustomersPage({
                       <span className="select-all truncate">{customer.email}</span>
                       <CopyEmailButton email={customer.email} />
                     </div>
+                    {customer.name && (
+                      <p className="max-w-64 truncate text-xs text-muted-foreground">
+                        {customer.name}
+                      </p>
+                    )}
                   </TableCell>
-                  <TableCell className="max-w-48 truncate">{customer.name || '—'}</TableCell>
                   <TableCell className="tabular-nums">
                     <time dateTime={customer.createdAt}>{customer.createdAt.slice(0, 10)}</time>
                   </TableCell>
@@ -119,11 +159,36 @@ export default async function AdminCustomersPage({
                     )}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{customer.credits}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {customer.planCredits !== null
+                      ? t('usedOfPlan', {
+                          used: customer.creditsUsed30d,
+                          plan: customer.planCredits,
+                        })
+                      : customer.creditsUsed30d}
+                  </TableCell>
                   <TableCell className="text-right tabular-nums">{customer.renders}</TableCell>
+                  <TableCell className="tabular-nums">
+                    {customer.lastActiveAt ? (
+                      <time dateTime={customer.lastActiveAt}>
+                        {customer.lastActiveAt.slice(0, 10)}
+                      </time>
+                    ) : (
+                      '—'
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant={customer.segment === 'atRisk' ? 'destructive' : 'outline'}>
+                      {t(`segment.${customer.segment}`)}
+                    </Badge>
+                  </TableCell>
                   <TableCell>
                     <Badge variant={customer.marketing === 'subscribed' ? 'secondary' : 'outline'}>
                       {t(`consent.${customer.marketing}`)}
                     </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <ContactDialog customer={customer} />
                   </TableCell>
                 </TableRow>
               ))}

@@ -3633,6 +3633,33 @@
     "pageCount": "Page {page} sur {pages}",
     "loading": "Chargement des clients…",
     "loadError": "Impossible de charger les clients.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "used30d": "Utilisés, 30 jours",
+    "usedOfPlan": "{used} sur {plan}",
+    "lastActive": "Dernière activité",
+    "segmentColumn": "Statut",
+    "segmentFilter": "Filtrer par statut",
+    "segmentNote": "Nouveau : inscrit cette semaine. Actif : a créé ou dépensé des crédits ces 30 derniers jours. À risque : abonné mais inactif depuis 30 jours ou utilisant moins d'un cinquième de l'offre. Inactif : a essayé une fois, silencieux depuis 30 jours. Lead : inscrit, n'a jamais créé ni payé.",
+    "segment": {
+      "new": "Nouveau",
+      "active": "Actif",
+      "atRisk": "À risque",
+      "idle": "Inactif",
+      "lead": "Lead",
+      "toContact": "À contacter"
+    },
+    "contact": "Suivi",
+    "contactTitle": "Suivi",
+    "contactStatusLabel": "Statut du suivi",
+    "contactStatus": {
+      "none": "Non marqué",
+      "to_contact": "À contacter",
+      "contacted": "Contacté",
+      "snoozed": "Plus tard"
+    },
+    "lastContacted": "Dernier contact : {date}",
+    "save": "Enregistrer",
+    "saveError": "Enregistrement impossible. Réessayez.",
+    "privateNote": "Note privée"
   }
 }

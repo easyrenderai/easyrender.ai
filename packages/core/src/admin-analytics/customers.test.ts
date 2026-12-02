@@ -3,6 +3,7 @@ import {
   type AdminCustomer,
   CUSTOMER_CSV_COLUMNS,
   customerFilters,
+  customerSegment,
   customersCsv,
   marketingConsent,
 } from './customers';
@@ -17,7 +18,12 @@ const customer = (overrides: Partial<AdminCustomer> = {}): AdminCustomer => ({
   credits: 120,
   renders: 4,
   lastRenderAt: '2026-11-20T08:30:00.000Z',
+  lastActiveAt: '2026-11-21T09:00:00.000Z',
+  creditsUsed30d: 300,
+  planCredits: 5500,
+  segment: 'atRisk',
   marketing: 'subscribed',
+  contact: { status: 'to_contact', note: 'private', lastContactedAt: null },
   ...overrides,
 });
 
@@ -35,10 +41,52 @@ describe('marketing consent', () => {
 
 describe('customer filters', () => {
   it('normalizes paging and trims the search', () => {
-    expect(customerFilters('-2', '  jane  ')).toEqual({ page: 1, query: 'jane' });
-    expect(customerFilters('3.5')).toEqual({ page: 1, query: undefined });
-    expect(customerFilters('4', '   ')).toEqual({ page: 4, query: undefined });
+    expect(customerFilters('-2', '  jane  ')).toEqual({
+      page: 1,
+      query: 'jane',
+      filter: undefined,
+    });
+    expect(customerFilters('3.5')).toEqual({ page: 1, query: undefined, filter: undefined });
+    expect(customerFilters('4', '   ', 'atRisk')).toEqual({
+      page: 4,
+      query: undefined,
+      filter: 'atRisk',
+    });
+    expect(customerFilters('1', undefined, 'toContact').filter).toBe('toContact');
+    expect(customerFilters('1', undefined, 'bogus').filter).toBeUndefined();
     expect(customerFilters('1', 'x'.repeat(300)).query).toHaveLength(100);
+  });
+});
+
+describe('customer segments', () => {
+  const now = new Date('2026-12-02T12:00:00Z');
+  const ago = (days: number) => new Date(+now - days * 86_400_000);
+  const base = {
+    now,
+    createdAt: ago(90),
+    lastActiveAt: null as Date | null,
+    isSubscribed: false,
+    hasPaid: false,
+    creditsUsed30d: 0,
+    planCredits: null as number | null,
+  };
+  it('puts a subscriber who went quiet or barely uses the plan at risk', () => {
+    const subscriber = { ...base, isSubscribed: true, hasPaid: true, planCredits: 5500 };
+    expect(customerSegment({ ...subscriber, lastActiveAt: ago(45) })).toBe('atRisk');
+    expect(customerSegment({ ...subscriber })).toBe('atRisk');
+    expect(customerSegment({ ...subscriber, lastActiveAt: ago(2), creditsUsed30d: 500 })).toBe(
+      'atRisk',
+    );
+    expect(customerSegment({ ...subscriber, lastActiveAt: ago(2), creditsUsed30d: 3000 })).toBe(
+      'active',
+    );
+  });
+  it('separates new, active, lead and idle accounts', () => {
+    expect(customerSegment({ ...base, lastActiveAt: ago(3) })).toBe('active');
+    expect(customerSegment({ ...base, createdAt: ago(2) })).toBe('new');
+    expect(customerSegment({ ...base })).toBe('lead');
+    expect(customerSegment({ ...base, hasPaid: true })).toBe('idle');
+    expect(customerSegment({ ...base, lastActiveAt: ago(60) })).toBe('idle');
   });
 });
 
@@ -50,8 +98,9 @@ describe('customers CSV', () => {
     expect(lines).toHaveLength(3);
     expect(lines[0]).toBe(CUSTOMER_CSV_COLUMNS.map((column) => `"${column}"`).join(','));
     expect(lines[1]).toBe(
-      '"jane@example.test","Jane ""J"" Doe","2026-11-02T10:00:00.000Z","pro","active","120","4","2026-11-20T08:30:00.000Z","subscribed"',
+      '"jane@example.test","Jane ""J"" Doe","2026-11-02T10:00:00.000Z","atRisk","pro","active","120","300","4","2026-11-20T08:30:00.000Z","2026-11-21T09:00:00.000Z","to_contact","","subscribed"',
     );
+    expect(lines.join('')).not.toContain('private');
   });
   it('leaves empty plan and render dates blank and defuses spreadsheet formulas', () => {
     const [, row] = customersCsv([
@@ -60,10 +109,12 @@ describe('customers CSV', () => {
         plan: null,
         subscriptionStatus: null,
         lastRenderAt: null,
+        lastActiveAt: null,
+        contact: null,
         marketing: 'none',
       }),
     ]).split('\r\n');
     expect(row).toContain(`"'=HYPERLINK(""http://evil.test"")"`);
-    expect(row).toContain('"","","120","4","","none"');
+    expect(row).toContain('"","","120","300","4","","","","","none"');
   });
 });

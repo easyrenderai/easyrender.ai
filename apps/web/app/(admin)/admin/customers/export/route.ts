@@ -4,8 +4,11 @@ import { requireAdmin } from '@/lib/admin-analytics/auth';
 /** Admin-only CSV of customers. The guard runs before any query, and the file is never cached. */
 export async function GET(request: Request) {
   await requireAdmin();
-  const query = new URL(request.url).searchParams.get('q') ?? undefined;
-  const { customers, isTruncated } = await loadAdminCustomerExport(query);
+  const params = new URL(request.url).searchParams;
+  const { customers, isTruncated } = await loadAdminCustomerExport(
+    params.get('q') ?? undefined,
+    params.get('segment') ?? undefined,
+  );
   return new Response(`﻿${customersCsv(customers)}`, {
     headers: {
       'Cache-Control': 'private, no-store',

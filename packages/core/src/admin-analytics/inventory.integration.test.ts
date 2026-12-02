@@ -3,7 +3,7 @@ import { db } from '@easyrender/db';
 import { afterAll, describe, expect, it } from 'vitest';
 import { grantCredits, spendCredits } from '../credits';
 import { loadBuyers } from './buyers';
-import { loadAdminCustomerExport, loadAdminCustomers } from './customers';
+import { loadAdminCustomerExport, loadAdminCustomers, setCustomerContact } from './customers';
 import { loadAdminRenders, renderFilters } from './renders';
 
 const scratch = process.env.TEST_DATABASE_URL;
@@ -150,5 +150,48 @@ describe.skipIf(!scratch)('admin inventory on scratch Postgres', () => {
     expect(exported.customers.map((row) => row.id)).toEqual([userId]);
     expect(exported.isTruncated).toBe(false);
     expect((await loadAdminCustomers('1', `nobody-${run}`)).customers).toEqual([]);
+    expect(listed.customers[0].segment).toBe('atRisk');
+    expect((await loadAdminCustomers('1', `john-${run}`, 'atRisk')).total).toBe(1);
+    expect((await loadAdminCustomers('1', `john-${run}`, 'lead')).total).toBe(0);
+  });
+  it('flags a customer to contact, stamps contact time and clears the flag', async () => {
+    const query = `john-${run}`;
+    expect(
+      await setCustomerContact({
+        userId: userId,
+        adminId: 'admin',
+        status: 'to_contact',
+        note: ' call back ',
+      }),
+    ).toBe('saved');
+    let row = (await loadAdminCustomers('1', query, 'toContact')).customers[0];
+    expect(row.contact).toEqual({ status: 'to_contact', note: 'call back', lastContactedAt: null });
+    expect(
+      await setCustomerContact({ userId, adminId: 'admin', status: 'contacted', note: 'emailed' }),
+    ).toBe('saved');
+    row = (await loadAdminCustomers('1', query)).customers[0];
+    expect(row.contact?.status).toBe('contacted');
+    expect(row.contact?.lastContactedAt).not.toBeNull();
+    expect((await loadAdminCustomers('1', query, 'toContact')).total).toBe(0);
+    expect(
+      await setCustomerContact({
+        userId: 'missing',
+        adminId: 'admin',
+        status: 'to_contact',
+        note: '',
+      }),
+    ).toBe('not_found');
+    expect(
+      await setCustomerContact({
+        userId,
+        adminId: 'admin',
+        status: 'to_contact',
+        note: 'x'.repeat(2001),
+      }),
+    ).toBe('invalid');
+    expect(await setCustomerContact({ userId, adminId: 'admin', status: 'none', note: '' })).toBe(
+      'saved',
+    );
+    expect((await loadAdminCustomers('1', query)).customers[0].contact).toBeNull();
   });
 });
