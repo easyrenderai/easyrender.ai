@@ -49,6 +49,9 @@ and `packages/harness` import no Next.js. Route handlers stay thin and call into
 - `DESIGN.md`: the design system. Read it before any UI change.
 - `.agents/memory/MEMORY.md`: the memory map. Read the entries relevant to your task.
 - `.agents/memory/system/CRITICAL-NEVER-DO.md`: production-breaking mistakes.
+- The private vault repo (`easyrenderai/vault`): read its `AGENTS.md` and `rules/` first. They hold
+  the owner's standing working rules, kept out of this public repo. Never copy secrets or ids from
+  it into this repo.
 
 Research before editing: never change code you have not read, and look at two or three similar
 places before writing something new.
