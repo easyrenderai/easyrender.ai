@@ -10,6 +10,7 @@ const copy = (balance: { label: string; number: string } | null): AccountMenuCop
   creditsLinkLabel: 'Credits',
   buyCreditsLabel: 'Buy credits',
   menuLabel: 'Account menu',
+  signOutLabel: 'Log out',
 });
 
 const markup = (

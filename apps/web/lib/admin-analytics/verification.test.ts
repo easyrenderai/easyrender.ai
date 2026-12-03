@@ -81,7 +81,7 @@ it.each([
   fixture.user = user;
   vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
   await expect(AdminVerificationPage({ searchParams: Promise.resolve({}) })).rejects.toThrow(
-    user ? 'notFound' : 'redirect:/sign-in?next=',
+    user ? 'redirect:/dashboard' : 'redirect:/sign-in?next=',
   );
 });
 

@@ -28,6 +28,7 @@
     "upload": "Provalo gratis",
     "account": "Il mio account",
     "accountMenu": "Menu account",
+    "signOut": "Esci",
     "creditsLink": "Crediti",
     "buyCredits": "Acquista crediti",
     "creditsBalance": "{count, plural, one {# credito} other {# crediti}}"
