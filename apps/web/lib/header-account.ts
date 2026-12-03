@@ -27,5 +27,6 @@ export async function loadHeaderAccount(userId: string, locale?: Locale): Promis
     creditsLinkLabel: t('creditsLink'),
     buyCreditsLabel: t('buyCredits'),
     menuLabel: t('accountMenu'),
+    signOutLabel: t('signOut'),
   };
 }

@@ -9,13 +9,13 @@ credits, modify billing, or write to Stripe.
 ## Access and configuration
 
 The proxy rejects missing session cookies without initializing auth or the database. Session
-lookup failures also redirect to sign-in. It checks the Better Auth session and allowlist before response streaming, so an
-unauthorized signed-in request receives a literal HTTP 404. The admin layout, every exported
+lookup failures also redirect to sign-in. It checks the Better Auth session and allowlist before response streaming, so a
+signed-in user outside the list is redirected (307) to `/dashboard`, the app's Overview, and never sees the admin shell. The admin layout, every exported
 data entry point, and the Refresh server action independently check the session before
 entering a cache. `ADMIN_EMAILS` is a comma-separated allowlist,
 trimmed and lowercased; unset or empty grants nobody access. An anonymous request redirects
-to `/sign-in?next=...` with an admin return path; a signed-in user outside the list receives
-404. Email/password sign-up does not verify addresses, so the guard also requires
+to `/sign-in?next=...` with an admin return path; a signed-in user outside the list is
+redirected to `/dashboard`. Email/password sign-up does not verify addresses, so the guard also requires
 `emailVerified = true`: otherwise anyone could register an allowlisted address that has no
 account yet. In practice admins sign in with Google, which marks the email verified; an
 unverified allowlisted account is redirected to `/sign-in/admin`, which explains verification and
@@ -29,7 +29,7 @@ so choosing another Google account cannot create a second user. Direct Google ID
 is rejected in favor of the state/PKCE/nonce-protected redirect flow. This page independently checks
 the session and allowlist. Google success returns to the original admin path and report filters;
 OAuth failure offers a retry. Admin data, actions and APIs still require a verified email, and
-non-admin sessions still receive 404 on pages. Google sign-in is only offered when configured.
+non-admin sessions are still redirected to `/dashboard` on pages, and the JSON and file endpoints answer 401 or 403. Google sign-in is only offered when configured.
 
 `/admin` bypasses locale rewriting. Its layout declares `noindex,nofollow`; the proxy supplies
 `X-Robots-Tag: noindex, nofollow` and `Cache-Control: private, no-store`. Robots disallows the

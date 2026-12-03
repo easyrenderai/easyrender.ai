@@ -21,6 +21,7 @@
     "dashboard": "Overview",
     "account": "My account",
     "accountMenu": "Account menu",
+    "signOut": "Sign out",
     "creditsLink": "Credits",
     "buyCredits": "Buy credits",
     "creditsBalance": "{count, plural, one {# credit} other {# credits}}",

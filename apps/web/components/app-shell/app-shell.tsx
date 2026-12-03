@@ -164,9 +164,10 @@ export function AppShell({
   );
 
   return (
-    // svh, not dvh: on iPhone Safari the dynamic viewport still reaches under the bottom toolbar
-    // when the document itself does not scroll, which hides the tab labels.
-    <div className="flex h-svh flex-col overflow-x-clip bg-muted/40 md:flex-row">
+    // Fixed to the viewport, not h-svh or h-dvh: the shell always fills exactly what is visible, so
+    // the document never scrolls, no band of body shows under it, and only the page column scrolls.
+    // On iPhone Safari a fixed box stops at the bottom toolbar, which keeps the tab labels visible.
+    <div className="fixed inset-0 flex flex-col overflow-x-clip bg-muted/40 md:flex-row">
       {/* Rail: the destinations as icons. Desktop only; phones get the bottom bar. */}
       <aside
         aria-label={t('navLabel')}

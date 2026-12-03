@@ -28,6 +28,7 @@
     "upload": "Experimente grátis",
     "account": "Minha conta",
     "accountMenu": "Menu da conta",
+    "signOut": "Terminar sessão",
     "creditsLink": "Créditos",
     "buyCredits": "Comprar créditos",
     "creditsBalance": "{count, plural, one {# crédito} other {# créditos}}"

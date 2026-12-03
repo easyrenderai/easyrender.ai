@@ -28,6 +28,7 @@
     "upload": "Essai gratuit",
     "account": "Mon compte",
     "accountMenu": "Menu du compte",
+    "signOut": "Se déconnecter",
     "creditsLink": "Crédits",
     "buyCredits": "Acheter des crédits",
     "creditsBalance": "{count, plural, =0 {# crédits} one {# crédit} other {# crédits}}"

@@ -67,9 +67,9 @@ export function adminDecision(
   user: { email: string; emailVerified?: boolean } | null,
   allowlist: string,
   requiresVerification = false,
-): 'allow' | 'signin' | 'verify' | 'notFound' {
+): 'allow' | 'signin' | 'verify' | 'forbidden' {
   if (!user) return 'signin';
-  if (!parseEmails(allowlist).includes(user.email.toLowerCase())) return 'notFound';
+  if (!parseEmails(allowlist).includes(user.email.toLowerCase())) return 'forbidden';
   if (requiresVerification && user.emailVerified !== true) return 'verify';
   return 'allow';
 }

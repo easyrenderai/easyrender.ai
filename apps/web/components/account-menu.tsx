@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown, Coins, Plus, UserRound } from 'lucide-react';
+import { ChevronDown, Coins, LogOut, Plus, UserRound } from 'lucide-react';
 import Link from 'next/link';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { MenuTrigger, useMenu } from '@/components/menu-trigger';
@@ -21,6 +21,8 @@ export type AccountMenuCopy = {
   /** Buy action in the app menu, where the account page is already in the left drawer. */
   buyCreditsLabel: string;
   menuLabel: string;
+  /** Last line of the menu: a plain link to /logout. */
+  signOutLabel: string;
 };
 
 export type AccountMenuPlacement = 'marketing' | 'app';
@@ -159,6 +161,18 @@ export function AccountMenu({
             {copy.accountLabel}
           </MenuLink>
         )}
+        {/* A plain anchor, not a Link: /logout is a route handler that clears the session cookie, so
+            the router must never prefetch it or fetch it client side. */}
+        <a
+          role="menuitem"
+          href="/logout"
+          tabIndex={-1}
+          aria-label={copy.signOutLabel}
+          className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm whitespace-nowrap outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+        >
+          <LogOut aria-hidden className="size-4" />
+          {copy.signOutLabel}
+        </a>
       </div>
     </div>
   );

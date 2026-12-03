@@ -51,7 +51,7 @@ const request = (path = '/api/admin/renders/r1/assets/glb') =>
 
 it.each([
   [null, 401, 'REDIRECT:/sign-in'],
-  [{ email: 'reader@example.test', emailVerified: true }, 403, 'NOT_FOUND'],
+  [{ email: 'reader@example.test', emailVerified: true }, 403, 'REDIRECT:/dashboard'],
   [{ email: 'owner@example.test', emailVerified: false }, 403, 'REDIRECT:/sign-in/admin'],
 ])(
   'rejects unauthorized users on both data loaders and both asset routes',
