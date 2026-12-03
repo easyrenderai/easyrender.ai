@@ -34,6 +34,7 @@ plugins/        Shopify, WooCommerce and PrestaShop store plugins, and the e2e p
 examples/       REST API examples (TypeScript and Python)
 tools/          Content tooling (blog and guide renders)
 skills/         Agent skill packs published to agents
+brand/          Logo direction options (SVG and PNG) and a contact sheet
 docs/           API reference, runbooks, benchmarks, analytics notes
 scripts/        Repo checks (preflight, UI guards, secrets, effect ratchet, docs) and one-off tools
 ```
