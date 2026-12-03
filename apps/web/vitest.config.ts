@@ -6,6 +6,13 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('.', import.meta.url)) } },
   // Content/sitemap suites parse the six-language corpus. Bound parallel disk/CPU work when
-  // preflight also runs the core and harness suites; keep the normal test timeout unchanged.
-  test: { environment: 'node', include: ['lib/**/*.test.ts'], maxWorkers: 2 },
+  // preflight also runs the core and harness suites. The first test in a file pays for importing
+  // that corpus, which passes 5 s on a loaded CI runner and failed CI and Release with timeouts
+  // (never an assertion), so the timeout is 20 s.
+  test: {
+    environment: 'node',
+    include: ['lib/**/*.test.ts'],
+    maxWorkers: 2,
+    testTimeout: 20_000,
+  },
 });
