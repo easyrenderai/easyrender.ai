@@ -25,9 +25,11 @@ a line here. Keep this map short.
   [PBR values](context/materials-pbr-reference.md). Code: `packages/harness/src/materials.ts`.
 - **Material edits (owner swaps shine and tint, part pipeline next):** [material edits](context/material-edits.md).
 - **Render page speed (viewing copy of the GLB, resized sheet, what stays original):** [render viewing copy](context/render-viewing-copy.md).
+- **Rename, archive, delete a render (soft flags, what reads filter them):** [render actions](context/render-actions.md).
 - **Redrawing one tile of the preview sheet (pinned comments, cost, tile_busy):** [sheet tile redraw](context/sheet-tile-redraw.md).
 - **Real size (Render.sizeCm, AR at true size, store sync):** [real size](context/real-size.md).
 - **Render models and cost (sheet model, TRELLIS build, bake-off results):** [render models](context/render-models.md); results in `docs/benchmarks/`.
+- **Lumpy Low builds (sheet views disagree, pose rule, Lite hedge, flat-slab guard):** [low build sheet](context/low-build-sheet.md); results in `docs/benchmarks/2026-12-low-recipe.md`.
 - **Staged room scenes, lived-in look:** [staging rules](context/staging-lived-in-rooms.md).
 - **Upscaling (the paid Upscale action, which model and why):** [upscalers](context/upscalers.md).
 - **Referral program (share link, cookie, payout rules):** [referrals](context/referrals.md).

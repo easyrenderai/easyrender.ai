@@ -3,6 +3,7 @@ import { getLocale, getMessages, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Analytics } from '@/components/analytics';
 import { DocumentLanguage } from '@/components/document-language';
+import { NoBrowserTranslate } from '@/components/no-browser-translate';
 import { HTML_LANG, type Locale } from '@/i18n/config';
 import { pickClientMessages } from '@/lib/client-messages';
 
@@ -33,7 +34,12 @@ export async function IntlBoundary({
   const messages = await getMessages({ locale: resolved });
   return (
     <NextIntlClientProvider locale={resolved} messages={pickClientMessages(messages)}>
-      {locale ? null : <FollowRequestLanguage locale={resolved} />}
+      {locale ? null : (
+        <>
+          <FollowRequestLanguage locale={resolved} />
+          <NoBrowserTranslate />
+        </>
+      )}
       {children}
       <Analytics />
     </NextIntlClientProvider>

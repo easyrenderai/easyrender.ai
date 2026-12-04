@@ -19,6 +19,7 @@ import {
   tileStates,
   withDrawingTiles,
 } from './renders-tiles';
+import { SAFETY_REFUSAL_ERROR } from './safety-refusal';
 
 // Reads a render and its lists. Only `getRender` moves a pipeline: it nudges a running render.
 const POLL_INTERVAL_MS = 5000;
@@ -29,7 +30,7 @@ export type RenderView = {
   prompt: string | null;
   name: string | null;
   error: string | null;
-  failureReason?: 'repeated_views' | 'inconsistent_structure';
+  failureReason?: 'repeated_views' | 'inconsistent_structure' | 'safety_refusal';
   failedStep?: 'preview' | 'model';
   refundedCredits?: number;
   refundedCorrectionCredits?: number;
@@ -63,16 +64,21 @@ export type RenderView = {
   isPublic: boolean;
   source: RenderSource;
   createdAt: string;
+  // When the step now running (preview or 3D build) started, for an elapsed time on the page. Only
+  // while drafting or rendering: updatedAt is that step's deadline and does not move while it runs.
+  stageStartedAt?: string;
 };
 
 export function toView(render: RenderWithTiles): RenderView {
   const failureReason =
     render.status === 'failed'
-      ? render.error?.includes('sheet_repeated_views')
-        ? 'repeated_views'
-        : render.error?.includes('sheet_inconsistent_structure')
-          ? 'inconsistent_structure'
-          : undefined
+      ? render.error === SAFETY_REFUSAL_ERROR
+        ? 'safety_refusal'
+        : render.error?.includes('sheet_repeated_views')
+          ? 'repeated_views'
+          : render.error?.includes('sheet_inconsistent_structure')
+            ? 'inconsistent_structure'
+            : undefined
       : undefined;
   const quality = storedQuality(render);
   const refundedCorrectionCredits =
@@ -88,7 +94,9 @@ export function toView(render: RenderWithTiles): RenderView {
           ? 'The generated angles changed the object structure. Try another photo. Credits, if any, were refunded.'
           : failureReason === 'repeated_views'
             ? 'We could not generate distinct angles. Try another photo. Credits, if any, were refunded.'
-            : 'Generation failed. Credits, if any, were refunded.'
+            : failureReason === 'safety_refusal'
+              ? 'We could not create this from that photo. Try another photo. Credits, if any, were refunded.'
+              : 'Generation failed. Credits, if any, were refunded.'
         : null,
     ...(failureReason ? { failureReason } : {}),
     ...(render.status === 'failed' && quality.failedStep ? { failedStep: quality.failedStep } : {}),
@@ -119,6 +127,9 @@ export function toView(render: RenderWithTiles): RenderView {
     isPublic: render.isPublic,
     source: render.source as RenderSource,
     createdAt: render.createdAt.toISOString(),
+    ...(render.status === 'drafting' || render.status === 'rendering'
+      ? { stageStartedAt: render.updatedAt.toISOString() }
+      : {}),
   };
 }
 
@@ -220,6 +231,7 @@ export async function listRenderPage(userId: string, input: RenderPageInput = {}
   const rows = await db().render.findMany({
     where: {
       userId,
+      deletedAt: null,
       ...(input.status ? { status: input.status } : {}),
       ...(cursor
         ? {
@@ -251,7 +263,7 @@ export async function listRenderPage(userId: string, input: RenderPageInput = {}
 // library makes progress even where Replicate cannot call the webhook (local dev).
 export async function listLibrary(userId: string, take = 500): Promise<Render[]> {
   const renders = await db().render.findMany({
-    where: { userId },
+    where: { userId, deletedAt: null, archivedAt: null },
     orderBy: { createdAt: 'desc' },
     take,
   });
@@ -283,12 +295,36 @@ export async function setVisibility(id: string, actor: Actor, isPublic: boolean)
 export function listPublicRendersByIds(ids: readonly string[]) {
   if (ids.length === 0) return Promise.resolve([]);
   return db().render.findMany({
-    where: { id: { in: [...ids] }, isPublic: true, status: 'ready', glbKey: { not: null } },
+    where: {
+      id: { in: [...ids] },
+      isPublic: true,
+      status: 'ready',
+      glbKey: { not: null },
+      deletedAt: null,
+    },
   });
 }
 
+// The owner's latest renders for the app's side list: archived and deleted ones stay out.
 export function listRenders(userId: string, take = 24) {
-  return db().render.findMany({ where: { userId }, orderBy: { createdAt: 'desc' }, take });
+  return db().render.findMany({
+    where: { userId, deletedAt: null, archivedAt: null },
+    orderBy: { createdAt: 'desc' },
+    take,
+  });
+}
+
+// What the owner archived, newest first, for the "Archived" view.
+export function listArchivedRenders(userId: string, take = 100) {
+  return db().render.findMany({
+    where: { userId, deletedAt: null, archivedAt: { not: null } },
+    orderBy: { archivedAt: 'desc' },
+    take,
+  });
+}
+
+export function countArchivedRenders(userId: string) {
+  return db().render.count({ where: { userId, deletedAt: null, archivedAt: { not: null } } });
 }
 
 export type DashboardStats = {
@@ -302,7 +338,7 @@ export type DashboardStats = {
 export async function getDashboardStats(userId: string): Promise<DashboardStats> {
   const groups = await db().render.groupBy({
     by: ['status', 'source'],
-    where: { userId },
+    where: { userId, deletedAt: null },
     _count: { _all: true },
   });
   const stats: DashboardStats = { total: 0, ready: 0, inFlight: 0, byAgent: 0 };

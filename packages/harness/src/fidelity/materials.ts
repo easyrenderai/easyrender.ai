@@ -28,6 +28,16 @@ export type MaterialPass = {
   warnings: string[];
 };
 const SIZE = 256;
+
+// A model too big for the material pass (a 4096 texture from the High build, a scene of many
+// materials). The input decides this, not a fault, so the caller keeps the original model and
+// does not report it as an error.
+export class MaterialBudgetError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'MaterialBudgetError';
+  }
+}
 const clamp = (n: number) => Math.max(0, Math.min(255, Math.round(n)));
 
 // Deterministic fine variation, no broad grooves/bands. An unchanged source yields identical maps.
@@ -49,7 +59,7 @@ export async function improveMaterials(
   const measures: MaterialMeasure[] = [];
   const warnings: string[] = [];
   if (!doc.json.materials?.length) throw new Error('No explicit GLB materials');
-  if (doc.json.materials.length > 64) throw new Error('Material budget exceeded');
+  if (doc.json.materials.length > 64) throw new MaterialBudgetError('Material budget exceeded');
   for (const [index, material] of doc.json.materials.entries()) {
     if (Date.now() - startedAt > 10_000) throw new Error('Material processing budget exceeded');
     const decision = detectMaterial(material.name ?? '', context);
@@ -73,7 +83,8 @@ export async function improveMaterials(
     const metadata = image ? await sharp(image).metadata() : null;
     const width = Math.max(256, metadata?.width ?? SIZE),
       height = Math.max(256, metadata?.height ?? SIZE);
-    if (width * height > 4_194_304) throw new Error('Material texture budget exceeded');
+    if (width * height > 4_194_304)
+      throw new MaterialBudgetError('Material texture budget exceeded');
     const area = width * height;
     const color = baseInfo ? await pixels(textureBytes(doc, baseInfo.index), width, height) : null;
     const previous = originalInfo

@@ -171,13 +171,33 @@ export async function startSheetPrediction(
     quality: withQuality(render, {
       sheetHedge: isFallback ? true : undefined,
       sheetHedgeId: undefined,
+      sheetRejected: undefined,
     }),
   });
 }
 
 // A free sheet slower than this is also drawn by the faster model, and whichever comes back first
-// and passes the checks is used. Measured: Nano Banana 2.1 took 31 to 54 s, Lite about 6 s.
+// and passes the checks is used; the other draw is only stopped once that sheet has passed. Measured: Nano Banana 2.1 took 31 to 54 s, Lite about 6 s.
 export const SHEET_HEDGE_MS = 25_000;
+
+// Only the free preview is hedged. A paid sheet or a paid redraw is the buyer's choice of the
+// better model: the faster, weaker draw must not replace it. A redraw keeps the sheet it replaces,
+// and a paid sheet carries its credits.
+export const isHedgeableSheet = (render: Pick<Render, 'sheetKey' | 'credits'>): boolean =>
+  !render.sheetKey && render.credits === 0;
+
+// Remembers that one draw of a hedged sheet failed the checks, so the next poll waits for the other
+// one instead of downloading and checking the same bad sheet again. It writes with SQL so
+// `updatedAt`, the render's timeout deadline, stays put.
+export async function rejectSheetDraw(
+  render: Render,
+  rejected: { id: string; reason: string },
+): Promise<void> {
+  await db().$executeRaw`UPDATE "Render"
+    SET "quality" = COALESCE("quality", '{}'::jsonb) || jsonb_build_object('sheetRejected', ${JSON.stringify(rejected)}::jsonb)
+    WHERE "id" = ${render.id} AND "status" = 'drafting'
+      AND "sheetPredictionId" = ${render.sheetPredictionId}`;
+}
 
 // Starts the second, faster draw of a slow sheet. The claim is one conditional update on the
 // stored measurements, so polls, webhooks and the recovery pass that all see the same slow sheet

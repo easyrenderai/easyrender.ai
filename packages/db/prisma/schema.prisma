@@ -58,6 +58,7 @@ model User {
   libraryFolders LibraryFolder[]
   upscales  Upscale[]
   firstModelEnrollment FirstModelEnrollment?
+  customerContact CustomerContact?
 
   // Referral program: a lazily issued share code, and the referral that brought this user in.
   referralCode      String?    @unique
@@ -65,6 +66,21 @@ model User {
   referralReceived  Referral?  @relation("ReferralReferred")
 
   @@map("user")
+}
+
+// Admin-only CRM follow-up for one account: who to contact, what was said, when. Written only
+// through the admin guard; never shown to the customer and never sent to analytics.
+model CustomerContact {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // to_contact | contacted | snoozed. No row means nothing is flagged.
+  status String
+  note String @default("")
+  lastContactedAt DateTime?
+  updatedById String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status])
 }
 
 // One row per new account that signed up through a referral link. referredUserId is unique, so a
@@ -260,6 +276,12 @@ model Render {
   // Immutable successful GLB completion; null for historical rows with no observed time.
   completedAt       DateTime?
   previewCompletedAt DateTime?
+  // The owner hid it from their lists. Reversible; nothing else about the render changes.
+  archivedAt        DateTime?
+  // The owner deleted it. Every read treats it as gone (and its public and link-shared access
+  // stops), but the row stays so credit ledger rows, daily preview counts and analytics keep
+  // matching what happened.
+  deletedAt         DateTime?
   edits             RenderEdit[]
   sheetTiles        SheetTile[]
   feedback          ModelFeedback?
@@ -481,6 +503,9 @@ model CreditLedger {
   reason     String
   // One spend and one refund per render, one grant per purchase.
   idempotencyKey String @unique
+  // Plain references, not foreign keys, on purpose: the ledger is the financial record and must
+  // outlive the render or purchase it points at. Deleting a render only hides it (deletedAt), and
+  // a user's cascade delete is the only thing that removes ledger rows.
   renderId   String?
   purchaseId String?
   createdAt  DateTime @default(now())

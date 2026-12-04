@@ -356,13 +356,15 @@ export function RenderView({
               ? t('repeatedViewsFailure')
               : render.failureReason === 'inconsistent_structure'
                 ? t('inconsistentStructureFailure')
-                : t(
-                    render.failedStep === 'preview'
-                      ? 'errors.previewFailed'
-                      : render.failedStep === 'model'
-                        ? 'errors.modelFailed'
-                        : 'errors.generationFailed',
-                  )}
+                : render.failureReason === 'safety_refusal'
+                  ? t('safetyRefusalFailure')
+                  : t(
+                      render.failedStep === 'preview'
+                        ? 'errors.previewFailed'
+                        : render.failedStep === 'model'
+                          ? 'errors.modelFailed'
+                          : 'errors.generationFailed',
+                    )}
             {Boolean(render.refundedCredits) &&
               !render.failureReason &&
               ` ${t('errors.creditsReturned', { credits: render.refundedCredits ?? 0 })}`}
@@ -802,7 +804,10 @@ export function RenderView({
     <>
       <RenderDetail
         isInApp={signedIn}
-        isReviewingAngles={render.status === 'preview_ready'}
+        // The angles stay in the middle until the model replaces them, so a build shows what it is made from.
+        isReviewingAngles={
+          render.status === 'preview_ready' || (owner && render.status === 'rendering')
+        }
         activity={
           owner ? (
             <RenderJourneyStatus
@@ -812,6 +817,7 @@ export function RenderView({
               isPaidSheet={isPaidSheet}
               isPhotoOnly={render.status === 'preview_ready' && !render.hasSheet}
               hasConnectionError={hasConnectionError}
+              stageStartedAt={render.stageStartedAt}
             />
           ) : undefined
         }

@@ -1,8 +1,9 @@
 // A valid binary glTF that clears the harness GLB guardrail (version 2, a matching declared
-// length and at least 20 KB). It holds one triangle, padded with an unused buffer region.
+// length, at least 20 KB, and a thickness over the flat-slab limit). It holds one triangle that
+// spans a unit cube's diagonal, padded with an unused buffer region.
 export function minimalGlb(totalBytes = 24_576): Buffer {
   const positions = Buffer.alloc(36);
-  for (const [index, value] of [0, 0, 0, 1, 0, 0, 0, 1, 0].entries()) {
+  for (const [index, value] of [0, 0, 0, 1, 0, 0, 0, 1, 1].entries()) {
     positions.writeFloatLE(value, index * 4);
   }
   const json = Buffer.from(
@@ -20,7 +21,7 @@ export function minimalGlb(totalBytes = 24_576): Buffer {
           count: 3,
           type: 'VEC3',
           min: [0, 0, 0],
-          max: [1, 1, 0],
+          max: [1, 1, 1],
         },
       ],
       bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 36 }],

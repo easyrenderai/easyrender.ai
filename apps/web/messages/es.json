@@ -18,9 +18,10 @@
       "try": "Pruébalo",
       "pricing": "Precios"
     },
-    "dashboard": "App",
+    "dashboard": "Resumen",
     "account": "Mi cuenta",
     "accountMenu": "Menú de la cuenta",
+    "signOut": "Cerrar sesión",
     "creditsLink": "Créditos",
     "buyCredits": "Comprar créditos",
     "creditsBalance": "{count, plural, one {# crédito} other {# créditos}}",
@@ -46,7 +47,7 @@
       "faq": "Preguntas frecuentes",
       "mcp": "Servidor MCP",
       "apiKeys": "Claves de API",
-      "dashboard": "Dashboard",
+      "dashboard": "Resumen",
       "signUp": "Crear cuenta",
       "signIn": "Iniciar sesión",
       "guides": "Guías",
@@ -621,7 +622,8 @@
       "paidSheetBody": "Podrás revisar las vistas aquí cuando estén listas.",
       "photoOnlyTitle": "Tu foto está lista",
       "photoOnlyBody": "Este proyecto permite crear un modelo 3D directamente desde tu foto.",
-      "creditBalance": "Tienes {balance} créditos. Este modelo requiere {credits}."
+      "creditBalance": "Tienes {balance} créditos. Este modelo requiere {credits}.",
+      "elapsed": "En curso desde hace {time}"
     },
     "modelLoading": "Cargando modelo 3D…",
     "modelLoadError": "No se pudo cargar el modelo 3D. Recarga la página para volver a intentarlo.",
@@ -629,8 +631,11 @@
     "sheetLoadError": "No se pudo cargar la hoja de ángulos. Recarga la página para volver a intentarlo.",
     "repeatedViewsFailure": "No hemos podido generar ángulos distintos. Prueba con otra foto. Los créditos cobrados se han devuelto.",
     "inconsistentStructureFailure": "Los ángulos generados cambiaron la forma de tu objeto. Prueba con otra foto. Los créditos cobrados se han devuelto.",
+    "safetyRefusalFailure": "No hemos podido crear esto a partir de esa foto. Prueba con otra foto. Los créditos cobrados se han devuelto.",
     "downloadGlb": "Descargar GLB",
     "downloadUsdz": "USDZ para Apple",
+    "downloadFormat": "Descargar {format}",
+    "otherFormats": "Otros formatos",
     "rebuildStandard": "Rehacer en Estándar, te devolvemos {credits, number} créditos",
     "rebuildStandardHint": "Si este modelo no te convence, rehazlo en Estándar gratis. Te devolvemos la diferencia en créditos, una sola vez."
   },
@@ -895,7 +900,30 @@
       "ready": "Listos",
       "inProgress": "En curso",
       "needsAttention": "Requieren atención",
-      "empty": "Tus renders aparecerán aquí a medida que los crees."
+      "empty": "Tus renders aparecerán aquí a medida que los crees.",
+      "archived": "Archivados",
+      "archivedEmpty": "No hay nada archivado.",
+      "archivedButton": "Archivados ({count})",
+      "actions": {
+        "openNewTab": "Abrir en una pestaña nueva",
+        "rename": "Renombrar",
+        "archive": "Archivar",
+        "unarchive": "Desarchivar",
+        "delete": "Eliminar",
+        "archiveAll": "Archivar todo",
+        "more": "Acciones para {name}",
+        "back": "Volver a los renders",
+        "loading": "Cargando…",
+        "error": "No ha funcionado. Inténtalo de nuevo.",
+        "busy": "Este render aún se está dibujando. Elimínalo cuando termine.",
+        "renameTitle": "Renombrar render",
+        "nameLabel": "Nombre",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "deleteTitle": "¿Eliminar «{name}»?",
+        "deleteBody": "Sale de tu cuenta y sus enlaces dejan de funcionar. Los créditos que gastaste o recuperaste no cambian.",
+        "untitled": "Sin título"
+      }
     },
     "preview": {
       "open": "Abrir",
@@ -940,7 +968,13 @@
       "upload": "No se pudo subir. Inténtalo de nuevo.",
       "unreadable": "No se pudo leer esta foto."
     },
-    "costNote": "Vista previa gratis. Crear el modelo 3D cuesta créditos."
+    "costNote": "Vista previa gratis. Crear el modelo 3D cuesta créditos.",
+    "freeLeft": "Vistas previas gratis hoy: {left} de {limit}",
+    "freeUsedUp": "Hoy no te quedan vistas previas gratis.",
+    "buyCredits": "Comprar créditos",
+    "recent": "Recientes",
+    "viewAll": "Ver todo",
+    "connectAgent": "Conectar un agente"
   },
   "NotFound": {
     "title": "Página no encontrada",
@@ -948,42 +982,7 @@
     "home": "Ir al inicio"
   },
   "Dashboard": {
-    "metaTitle": "Panel · Easy Render",
-    "title": "Panel",
-    "description": "Todo lo que han generado tus agentes y tú, en un solo lugar.",
-    "openLibrary": "Abrir biblioteca",
-    "justNow": "ahora mismo",
-    "tiles": {
-      "credits": "Créditos",
-      "models": "Modelos 3D",
-      "inProgress": "En curso",
-      "byAgent": "Hechos por tus agentes"
-    },
-    "connect": {
-      "title": "Conecta tu agente",
-      "noKey": "Crea una clave en la página de Conectores, pega el fragmento en tu agente y pídele modelos 3D. Aparecerán aquí.",
-      "unused": "Tienes una clave, pero ningún agente la ha usado todavía. Pega el fragmento en tu agente con tu clave.",
-      "createKey": "Crear mi clave",
-      "manageKeys": "Gestionar claves"
-    },
-    "recent": {
-      "title": "Generaciones recientes",
-      "description": "De tus agentes, la API y la app web.",
-      "empty": "Todavía no hay nada. Pide un modelo 3D a tu agente o <link>sube fotos a tu biblioteca</link>."
-    },
-    "untitled": "Render sin título",
-    "source": {
-      "mcp": "Agente",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Dibujando ángulos",
-      "preview_ready": "Vista previa lista",
-      "rendering": "Construyendo 3D",
-      "ready": "3D listo",
-      "failed": "Error"
-    }
+    "metaTitle": "Resumen · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Conectores · Easy Render",
@@ -1543,9 +1542,9 @@
       "hull": "Envolvente convexa"
     },
     "engines": {
-      "trellis": "TRELLIS",
-      "trellisSheet": "TRELLIS + hoja de ángulos",
-      "tripo": "Tripo H3.1"
+      "trellis": "3D estándar",
+      "trellisSheet": "3D estándar + hoja de ángulos",
+      "tripo": "3D detallado"
     }
   },
   "Hub": {
@@ -1686,7 +1685,7 @@
     "eyebrow": "Modelos",
     "title": "Cómo se genera un modelo 3D a partir de tu foto",
     "description": "Primero generamos una vista previa gratuita desde varios ángulos. Si decides crear el modelo, volvemos a generar las vistas con mayor resolución y las usamos para crear el archivo 3D con texturas.",
-    "provider": "Los tres modelos funcionan en Replicate.",
+    "provider": "Usamos los mejores modelos de imagen y 3D disponibles y los cambiamos cuando salen otros mejores.",
     "stepLabel": "Paso {number}",
     "settingsTitle": "Ajustes",
     "sheet": {
@@ -1771,7 +1770,6 @@
       "emptyBody": "Aquí publicaremos los resultados de la primera prueba.",
       "photos": "{photos} fotos",
       "overall": "Tasa de aprobados global",
-      "models": "{sheet}, luego {build}",
       "passed": "{passed} de {total}",
       "report": "Informe completo"
     },
@@ -2189,7 +2187,8 @@
       "checkoutWithoutPayment": "Checkout de créditos sin pago posterior",
       "paidAfterCheckout": "Cuentas con pago posterior",
       "paidSignupFunnelScope": "Cuentas nuevas de búsqueda de pago en el periodo, agrupadas por campaña de primera visita. Cuenta cuentas únicas hasta el final del periodo. Una preview reclamada puede ser anterior al registro. Checkout significa una sesión de compra de créditos creada después del registro y de la preview; no demuestra que se abrió Stripe. No incluye los inicios de checkout de suscripción. Pago posterior es cualquier pago positivo después de ese checkout, no necesariamente de esa sesión. No se infiere una tasa de conversión de visitantes anónimos.",
-      "renderGallery": "Galería de renders"
+      "renderGallery": "Galería de renders",
+      "customers": "Clientes"
     }
   },
   "CreditInvite": {
@@ -3764,10 +3763,10 @@
   },
   "BuildQuality": {
     "label": "Calidad",
-    "low": "Baja",
+    "low": "Estándar",
     "medium": "Media",
     "high": "Alta",
-    "lowHint": "Creación estándar. Rápida y adecuada para la mayoría de productos.",
+    "lowHint": "Rápida y adecuada para la mayoría de productos.",
     "mediumHint": "Color y forma más cercanos a tu foto. Tarda unos minutos más.",
     "highHint": "El mayor detalle y el archivo más grande. Es la más lenta.",
     "credits": "{credits, number} créditos"
@@ -3852,7 +3851,7 @@
       "create_render": "Crear vista previa",
       "get_render": "Revisar render",
       "render_3d": "Crear modelo 3D",
-      "rebuild_standard": "Rehacer en calidad Baja",
+      "rebuild_standard": "Rehacer en calidad Estándar",
       "get_credits": "Ver créditos",
       "list_renders": "Buscar renders",
       "set_render_visibility": "Cambiar visibilidad",
@@ -3871,7 +3870,7 @@
   "AdminInventory": {
     "renders": "Galería de renders",
     "buyers": "Compradores · histórico",
-    "buyerEmail": "Correo enmascarado",
+    "buyerEmail": "Correo electrónico",
     "buyerPurchases": "Compras",
     "buyerPurchased": "Créditos comprados",
     "buyerGifted": "Créditos regalados (netos)",
@@ -3961,5 +3960,115 @@
     "thanks": "¡Gracias por tu valoración!",
     "close": "Cerrar valoración",
     "error": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "AdminCustomers": {
+    "title": "Clientes",
+    "note": "Todas las cuentas con su correo completo. Solo para administradores. Copia una dirección o exporta la lista en CSV. El consentimiento de marketing indica si la persona aceptó recibir correos promocionales: solo «Suscrito» puede recibirlos.",
+    "search": "Buscar por correo o nombre",
+    "searchAction": "Buscar",
+    "exportCsv": "Exportar CSV",
+    "count": "{total} clientes",
+    "email": "Correo",
+    "name": "Nombre",
+    "signedUp": "Registro",
+    "plan": "Plan",
+    "credits": "Créditos",
+    "renders": "Renders",
+    "marketing": "Consentimiento de marketing",
+    "consent": {
+      "subscribed": "Suscrito",
+      "paused": "En pausa",
+      "pending": "Pendiente",
+      "unsubscribed": "Dado de baja",
+      "suppressed": "Bloqueado",
+      "none": "Nunca aceptó"
+    },
+    "copy": "Copiar correo",
+    "copied": "Correo copiado",
+    "copyFailed": "No se pudo copiar",
+    "empty": "Ningún cliente coincide con esta búsqueda.",
+    "pagination": "Paginación",
+    "pageCount": "Página {page} de {pages}",
+    "loading": "Cargando clientes…",
+    "loadError": "No se pudieron cargar los clientes.",
+    "retry": "Reintentar",
+    "used30d": "Usados, 30 días",
+    "usedOfPlan": "{used} de {plan}",
+    "lastActive": "Última actividad",
+    "segmentColumn": "Estado",
+    "segmentFilter": "Filtrar por estado",
+    "segmentNote": "Nuevo: registrado esta semana. Activo: creó o gastó créditos en los últimos 30 días. En riesgo: suscrito pero inactivo 30 días o con menos de una quinta parte del plan. Inactivo: lo usó una vez y lleva 30 días sin actividad. Lead: se registró, nunca creó nada ni pagó.",
+    "segment": {
+      "new": "Nuevo",
+      "active": "Activo",
+      "atRisk": "En riesgo",
+      "idle": "Inactivo",
+      "lead": "Lead",
+      "toContact": "Por contactar",
+      "buyers": "Compradores"
+    },
+    "contact": "Seguimiento",
+    "contactTitle": "Seguimiento",
+    "contactStatusLabel": "Estado del seguimiento",
+    "contactStatus": {
+      "none": "Sin marcar",
+      "to_contact": "Por contactar",
+      "contacted": "Contactado",
+      "snoozed": "Más tarde"
+    },
+    "lastContacted": "Último contacto: {date}",
+    "save": "Guardar",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "privateNote": "Nota privada",
+    "rating": "Valoración",
+    "paid": "Pagado"
+  },
+  "BuyerOutreach": {
+    "write": "Escribir",
+    "template": "Plantilla",
+    "language": "Idioma",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "unhappy": "Descontento",
+    "noModel": "Sin modelo",
+    "noSignal": "Sin valoración",
+    "happy": "Contento",
+    "from": "De",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sentShort": "Enviado",
+    "sent": "Correo enviado y cliente marcado como contactado.",
+    "error_unconfigured": "El envío no está configurado aquí.",
+    "error_invalid": "Revisa el asunto y el mensaje.",
+    "error_not_found": "Esta cuenta ya no existe.",
+    "error_suppressed": "Esta dirección rebotó o marcó un correo como spam: no se le puede escribir.",
+    "error_blocked": "Esta dirección no está en la lista de destinatarios de prueba.",
+    "error_failed": "No se pudo enviar. Inténtalo de nuevo.",
+    "email": {
+      "greeting": "Hola, {name}:",
+      "greetingPlain": "Hola:",
+      "model": "tu modelo de «{piece}»",
+      "modelPlain": "tu modelo 3D",
+      "piece": "«{piece}»",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nSoy Jorge, de easyrender. He visto {model} y que no te convenció{hasReason, select, yes { ({reason})} other {}}. Tienes razón, no quedó como debería, y quería escribirte yo.\n\n¿Me cuentas qué esperabas y qué falló? Me sirve mucho para arreglarlo.\n\nMientras tanto te he puesto en la cuenta créditos para rehacerlo. Si quieres, mándame la foto respondiendo a este correo y lo paso yo antes, para ver si sale mejor.\n\nGracias por la paciencia,\nJorge\n\nSi prefieres que no te escriba, dímelo y no lo hago más."
+      },
+      "noModel": {
+        "subject": "¿te ayudo con el primer modelo?",
+        "body": "{greeting}\n\nSoy Jorge, de easyrender. Gracias por la compra. He visto que todavía no has generado ningún modelo y quería saber si algo te ha frenado: ¿las vistas no salían bien, no tenías la foto adecuada, o simplemente no has tenido tiempo?\n\nSi quieres, mándame la foto del producto respondiendo a este correo y te preparo yo el primero.\n\nJorge\n\nSi prefieres que no te escriba, dímelo y no lo hago más."
+      },
+      "noSignal": {
+        "subject": "¿qué tal {piece} en 3D?",
+        "subjectPlain": "¿qué tal tus modelos 3D?",
+        "body": "{greeting}\n\nSoy Jorge, de easyrender. Gracias por la compra. Te escribo para pedirte tu opinión sincera sobre los modelos, sobre todo si es mala:\n\n- ¿Se parecen a tus piezas reales? ¿Qué falla?\n- ¿Dónde los estás usando?\n\nY si alguno no quedó como esperabas, dímelo y te pongo créditos para rehacerlo. No quiero que pagues por un modelo que no te sirve.\n\nGracias,\nJorge\n\nSi prefieres que no te escriba, dímelo y no lo hago más."
+      },
+      "happy": {
+        "subject": "gracias, y una pregunta",
+        "body": "{greeting}\n\nSoy Jorge, de easyrender. He visto que le diste buena nota a {piece} y quería darte las gracias.\n\n¿Me cuentas para qué lo estás usando? ¿Tienda online, catálogo, otra cosa? Y si hay algo que te sobre o te falte, también me interesa.\n\nUna cosa más: ¿te importaría que citara tu opinión, con tu nombre o sin él, en la web?\n\nGracias,\nJorge\n\nSi prefieres que no te escriba, dímelo y no lo hago más."
+      }
+    }
   }
 }

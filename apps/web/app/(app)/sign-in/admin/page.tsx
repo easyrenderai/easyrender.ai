@@ -2,10 +2,10 @@ import { adminDecision } from '@easyrender/core/admin-analytics/helpers';
 import { db } from '@easyrender/db';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { notFound, redirect } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { getLocale } from 'next-intl/server';
 import { AdminVerification } from '@/components/admin-verification';
-import { adminReturnPath } from '@/lib/admin-analytics/navigation';
+import { ADMIN_DENIED_PATH, adminReturnPath } from '@/lib/admin-analytics/navigation';
 import { adminSession } from '@/lib/admin-analytics/session';
 import en from '@/messages/en.json';
 import es from '@/messages/es.json';
@@ -27,7 +27,7 @@ export default async function AdminVerificationPage({ searchParams }: Props) {
   const session = await adminSession(await headers());
   const decision = adminDecision(session?.user ?? null, process.env.ADMIN_EMAILS ?? '', true);
   if (!session || decision === 'signin') redirect(`/sign-in?next=${encodeURIComponent(next)}`);
-  if (decision === 'notFound') notFound();
+  if (decision === 'forbidden') redirect(ADMIN_DENIED_PATH);
   if (decision === 'allow') redirect(next);
   const hasGoogleAccount = Boolean(
     await db().account.findFirst({

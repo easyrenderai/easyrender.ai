@@ -41,6 +41,8 @@ export const renderSchema = {
   isPublic: z.boolean(),
   source: z.enum(['web', 'mcp', 'api']),
   createdAt: z.string(),
+  // When the step now running started; only while drafting or rendering.
+  stageStartedAt: z.string().optional(),
   pending_credits: z.number().nonnegative(),
   links: z.object({
     page: z.string().url().optional(),
