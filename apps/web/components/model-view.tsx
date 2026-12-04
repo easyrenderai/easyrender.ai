@@ -67,7 +67,7 @@ export function ModelView({
   nextStepsHref?: string;
   /** Admin asset links require a browser session, which native AR apps cannot carry. */
   isArEnabled?: boolean;
-  /** Optional owner feedback, next to delivery and before the editing tools. */
+  /** Optional owner feedback, below the editing tools so it never pushes them down the page. */
   feedback?: ReactNode;
 }) {
   const t = useTranslations('Render');
@@ -206,7 +206,6 @@ export function ModelView({
         />
       </div>
       {downloads}
-      {feedback}
       {editableRenderId && nextStepsHref ? (
         <Tabs defaultValue="materials" className="gap-4">
           <TabsList className="grid w-full grid-cols-3">
@@ -233,6 +232,7 @@ export function ModelView({
           </>
         )
       )}
+      {feedback}
     </div>
   );
 }

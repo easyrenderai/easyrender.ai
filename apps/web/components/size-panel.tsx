@@ -3,6 +3,7 @@
 import { MAX_SIDE_CM, MIN_SIDE_CM, type RealSize } from '@easyrender/harness/glb';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -47,6 +48,7 @@ export function SizePanel({
   onSaved?: (version: number) => void;
 }) {
   const t = useTranslations('Render.size');
+  const router = useRouter();
   const client = useQueryClient();
   const queryKey = ['size', renderId];
   const query = useQuery({
@@ -85,6 +87,8 @@ export function SizePanel({
       captureBrowser(size ? 'model_size_saved' : 'model_size_removed');
       setMessage({ tone: 'saved', text: t(size ? 'saved' : 'removed') });
       onSaved?.(next.version);
+      // The history on the render page lists this change.
+      router.refresh();
     } else {
       setMessage({ tone: 'error', text: t('saveFailed') });
     }

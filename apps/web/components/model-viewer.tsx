@@ -128,7 +128,25 @@ function ModelViewerInstance({
   // use-effect-audit: ignore listens to events on the model-viewer element, a widget outside React
   useEffect(() => {
     const element = viewer.current;
-    if (!ready || !element) return;
+    const container = box.current;
+    if (!ready || !element || !container) return;
+    // The wheel zooms the model only with ctrl or cmd held (which is also how a trackpad pinch
+    // arrives) or once the viewer has been clicked, until the pointer leaves it. Otherwise the
+    // event never reaches <model-viewer>, so the page scrolls as it would anywhere else. Touch is
+    // untouched: pan-y lets a vertical swipe scroll the page and a pinch still zooms.
+    let isZoomArmed = false;
+    const arm = () => {
+      isZoomArmed = true;
+    };
+    const disarm = () => {
+      isZoomArmed = false;
+    };
+    const handleWheel = (event: WheelEvent) => {
+      if (!isZoomArmed && !event.ctrlKey && !event.metaKey) event.stopPropagation();
+    };
+    element.addEventListener('pointerdown', arm);
+    container.addEventListener('pointerleave', disarm);
+    container.addEventListener('wheel', handleWheel, { capture: true, passive: true });
     const handleLoad = () => {
       setStatus('loaded');
       onLoadRef.current?.(element);
@@ -144,6 +162,9 @@ function ModelViewerInstance({
     // Cached models can finish before the effect attaches its listeners.
     if ('loaded' in element && element.loaded === true) handleLoad();
     return () => {
+      element.removeEventListener('pointerdown', arm);
+      container.removeEventListener('pointerleave', disarm);
+      container.removeEventListener('wheel', handleWheel, { capture: true });
       element.removeEventListener('load', handleLoad);
       element.removeEventListener('error', handleError);
       element.removeEventListener('click', handleClick);

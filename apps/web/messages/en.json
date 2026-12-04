@@ -451,6 +451,7 @@
         "sheet_redraw": "View correction started",
         "build": "3D build started",
         "material": "Materials changed",
+        "size": "Size changed",
         "sheet_redraw_refund": "View correction refunded",
         "rebuild_standard": "Rebuilt in Standard, credits returned",
         "sheet_tile": "View redrawn",

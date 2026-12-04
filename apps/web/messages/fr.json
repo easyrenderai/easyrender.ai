@@ -451,6 +451,7 @@
         "sheet_redraw": "Correction des vues lancée",
         "build": "Création 3D lancée",
         "material": "Matières modifiées",
+        "size": "Taille modifiée",
         "sheet_redraw_refund": "Correction des vues remboursée",
         "rebuild_standard": "Refait en Standard, crédits remboursés",
         "sheet_tile": "Vue redessinée",

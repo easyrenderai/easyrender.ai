@@ -653,6 +653,7 @@ export const openapi = {
             },
             roughness: { type: 'number', minimum: 0, maximum: 1 },
             metalness: { type: 'number', minimum: 0, maximum: 1 },
+            hasShine: { type: 'boolean' },
           }),
         ),
         edits: array(ref('MaterialEdit')),

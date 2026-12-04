@@ -189,6 +189,12 @@ export function MaterialPanel({ renderId, viewer }: Props) {
             const look = draft[material.index];
             if (!look) return null;
             const id = `material-${material.index}`;
+            // A file that does not state its shine has no real roughness or metalness to show, so
+            // the sliders wait until a finish is chosen (or a saved edit sets one).
+            const isShineShown =
+              material.hasShine ||
+              look.roughness !== material.roughness ||
+              look.metalness !== material.metalness;
             return (
               <div key={material.index} className="space-y-3 rounded-lg border p-3">
                 <p className="truncate text-sm font-medium">
@@ -229,7 +235,7 @@ export function MaterialPanel({ renderId, viewer }: Props) {
                     }}
                   />
                 </div>
-                {(['roughness', 'metalness'] as const).map((field) => (
+                {(isShineShown ? (['roughness', 'metalness'] as const) : []).map((field) => (
                   <div key={field} className="space-y-1.5">
                     <div className="flex items-center justify-between text-sm">
                       <span id={`${id}-${field}`}>{t(field)}</span>
