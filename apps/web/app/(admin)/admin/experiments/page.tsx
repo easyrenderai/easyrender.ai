@@ -1,6 +1,5 @@
 import { firstModelReport } from '@easyrender/core';
 import { RENDER_COST_USD, SHEET_COST_USD } from '@easyrender/harness';
-import Link from 'next/link';
 import { getLocale } from 'next-intl/server';
 import { FirstModelControls } from '@/components/first-model-controls';
 import { Button } from '@/components/ui/button';
@@ -31,9 +30,6 @@ export default async function ExperimentsPage() {
   return (
     <div className="space-y-6" lang={locale}>
       <header className="space-y-3">
-        <Button variant="ghost" asChild>
-          <Link href="/admin/analytics">← {t.back}</Link>
-        </Button>
         <h1 className="text-2xl font-semibold">{t.title}</h1>
         <p className="text-muted-foreground">{t.description}</p>
       </header>

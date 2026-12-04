@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { getMessages, getTranslations } from 'next-intl/server';
-import { AdminNavigation } from '@/components/admin-analytics/dashboard';
 import { AdminRenderCard } from '@/components/admin-analytics/render-card';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader } from '@/components/ui/card';
@@ -36,7 +35,6 @@ export default async function AdminRendersPage({
         <h1 className="text-2xl font-semibold tracking-tight">{t('renders')}</h1>
         <p className="text-sm text-muted-foreground">{t('rendersNote')}</p>
       </header>
-      <AdminNavigation labels={labels} section="renderGallery" />
       <nav aria-label={t('statusFilter')} className="flex flex-wrap gap-2">
         {(['', 'ready', 'failed', 'rendering', 'drafting', 'preview_ready'] as const).map(
           (status) => (

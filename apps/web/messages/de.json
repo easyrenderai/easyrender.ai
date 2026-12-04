@@ -1945,9 +1945,6 @@
   },
   "AdminAnalytics": {
     "title": "Admin analytics",
-    "eyebrow": "Easy Render / internal intelligence",
-    "description": "Acquisition, revenue and product health. Every number carries its source.",
-    "internal": "Internal · restricted access",
     "labels": {
       "overview": "Overview",
       "revenue": "Revenue",
@@ -1958,6 +1955,9 @@
       "health": "Data sources & health",
       "giftCredits": "Credits verschenken",
       "adminNav": "Admin navigation",
+      "experiments": "Experimente",
+      "backToApp": "Zurück zur App",
+      "more": "Mehr",
       "all": "All",
       "auto": "Auto",
       "day": "Day",
@@ -2984,7 +2984,6 @@
     "cost": "Up to {amount} USD in estimated provider cost for the free-model group, including previews. Retries and infrastructure are additional.",
     "error": "Could not update the experiment. Check verification email availability and try again.",
     "busy": "Saving…",
-    "back": "Analytics",
     "window": "Observation window",
     "days": "{days} days",
     "variant": "Group",

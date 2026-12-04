@@ -1,19 +1,13 @@
 import { type Range, SECTIONS, type Section } from '@easyrender/core/admin-analytics/helpers';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { BuyersTable } from '@/components/admin-analytics/buyers';
 import { OverviewChart } from '@/components/admin-analytics/charts';
-import {
-  AdminControls,
-  AdminNavigation,
-  DashboardView,
-} from '@/components/admin-analytics/dashboard';
+import { AdminControls, DashboardView } from '@/components/admin-analytics/dashboard';
 import { EmailStats } from '@/components/admin-analytics/emails';
 import { SpendImport } from '@/components/admin-analytics/spend-import';
 import { AnalyticsTable } from '@/components/admin-analytics/table';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
 import {
@@ -165,27 +159,10 @@ export default async function AnalyticsPage({
     Object.entries(await searchParams).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]),
   );
   const range = await adminRange(search);
-  const trialText = await getTranslations('FirstModelAdmin');
-  const t = await getTranslations('AdminAnalytics');
   const labels = (await getMessages()).AdminAnalytics.labels as Record<string, string>;
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="mb-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            {t('eyebrow')}
-          </p>
-          <h1 className="text-2xl font-semibold tracking-tight">{labels[section]}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{t('description')}</p>
-        </div>
-        <span className="rounded-full border px-3 py-1 text-xs text-muted-foreground">
-          {t('internal')}
-        </span>
-      </header>
-      <Button variant="outline" asChild>
-        <Link href="/admin/experiments">{trialText('title')}</Link>
-      </Button>
-      <AdminNavigation labels={labels} section={section} />
+      <h1 className="text-2xl font-semibold tracking-tight">{labels[section]}</h1>
       <AdminControls labels={labels} range={range} />
       {section === 'attribution' && <SpendImport labels={labels} />}
       {section === 'overview' && (

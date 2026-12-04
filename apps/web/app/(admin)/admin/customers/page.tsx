@@ -15,7 +15,6 @@ import {
 } from '@/components/admin-analytics/buyer-outreach';
 import { ContactDialog } from '@/components/admin-analytics/contact-dialog';
 import { CopyEmailButton } from '@/components/admin-analytics/copy-email';
-import { AdminNavigation } from '@/components/admin-analytics/dashboard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader } from '@/components/ui/card';
@@ -96,7 +95,6 @@ export default async function AdminCustomersPage({
         <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
         <p className="text-sm text-muted-foreground">{t('note')}</p>
       </header>
-      <AdminNavigation labels={labels} section="customers" />
       <nav aria-label={t('segmentFilter')} className="flex flex-wrap gap-2">
         <Button asChild size="sm" variant={data.filter ? 'outline' : 'secondary'}>
           <Link href={href(1, null)} aria-current={data.filter ? undefined : 'page'}>
