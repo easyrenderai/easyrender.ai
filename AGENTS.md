@@ -34,6 +34,7 @@ plugins/        Shopify, WooCommerce and PrestaShop store plugins, and the e2e p
 examples/       REST API examples (TypeScript and Python)
 tools/          Content tooling (blog and guide renders)
 skills/         Agent skill packs published to agents
+brand/          Logo direction options (SVG and PNG) and a contact sheet
 docs/           API reference, runbooks, benchmarks, analytics notes
 scripts/        Repo checks (preflight, UI guards, secrets, effect ratchet, docs) and one-off tools
 ```
@@ -49,6 +50,9 @@ and `packages/harness` import no Next.js. Route handlers stay thin and call into
 - `DESIGN.md`: the design system. Read it before any UI change.
 - `.agents/memory/MEMORY.md`: the memory map. Read the entries relevant to your task.
 - `.agents/memory/system/CRITICAL-NEVER-DO.md`: production-breaking mistakes.
+- The private vault repo (`easyrenderai/vault`): read its `AGENTS.md` and `rules/` first. They hold
+  the owner's standing working rules, kept out of this public repo. Never copy secrets or ids from
+  it into this repo.
 
 Research before editing: never change code you have not read, and look at two or three similar
 places before writing something new.
@@ -80,11 +84,12 @@ bun run test                      # vitest in web, core, harness, mcp and db
 bun run lint                      # biome check . --error-on-warnings
 bun run format                    # biome check --write .
 bun run check:ui-guards           # no raw HTML controls in apps/web
+bun run check:admin-strings       # no hard-coded user-visible text in the admin (apps/web)
 bun run check:use-effects         # useEffect ratchet; --prune after removing effects, --report to list
 bun run check:knip               # unused files, exports and types (knip.json); --prune after deleting code
 bun run check:env                # every process.env.X read is in .env.example and turbo.json; --prune after fixing
 bun run check:docs                # AGENTS.md layout and language list match the repo
-bun run preflight                 # what CI runs: biome, ui guards, secrets, effect ratchet, knip, env, docs, typecheck, tests, promotion contract, examples/rest
+bun run preflight                 # what CI runs: biome, ui guards, admin strings, secrets, effect ratchet, knip, env, docs, typecheck, tests, promotion contract, examples/rest
 bun run test:db                   # scratch Postgres, then core and web tests with none skipped; stops it after
 bun run --cwd apps/web e2e        # browser tests: paid flow + specs, on `next dev`, mock Replicate; needs a
                                   # scratch Postgres in DATABASE_URL with the schema (db:push) and Chromium
@@ -136,7 +141,9 @@ uses that database as is. Pass a filter after `--`: `bun run test:db -- credits`
    guard's allowlist only shrinks.
 8. Semantic tokens only (`bg-background`, `text-muted-foreground`). No hex values, no palette
    colours, no new `dark:` variants in product code. See `DESIGN.md`.
-9. Copy lives in `apps/web/messages/{en,es,de,fr,it,pt}.json`. Add every new string to all six
+9. Copy lives in `apps/web/messages/{en,es,de,fr,it,pt}.json`. The admin is translated too and
+   follows the language switch: `bun run check:admin-strings` fails on text hard-coded in an admin
+   file. Add every new string to all six
    (three email namespaces, `MailingEmails`, `MailingSystem` and `MailingUI`, are en and es only;
    `apps/web/lib/messages.test.ts` enforces both).
 10. Never hard-code a price or credit amount. Use `@easyrender/harness` pricing.
@@ -187,7 +194,7 @@ opening an issue: `gh issue list --state all --search "<keywords>"`. Full rules:
 - Kind of work is the native issue type (Bug, Feature, Task), set by the issue form. Never a label.
 - Priority is the native org Issue Field `Priority` (P0 to P3), shown on the board. Never a label.
   Every board item has one, epics included.
-- Status is the project field: Backlog, In Progress, Human Review, Done, Deferred.
+- Status is the project field: Backlog, In Progress, Review, Done, Deferred.
 - Parent and child use native sub-issues. An epic moves to In Progress when its first child starts.
 - File with the forms in `.github/ISSUE_TEMPLATE`. Acceptance criteria are EARS (`WHEN ... THE
   SYSTEM SHALL ...`). No YAML frontmatter in issue bodies.

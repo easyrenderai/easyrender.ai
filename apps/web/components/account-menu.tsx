@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown, Coins, Plus, UserRound } from 'lucide-react';
+import { ChevronDown, Coins, LogOut, Plus, UserRound } from 'lucide-react';
 import Link from 'next/link';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { MenuTrigger, useMenu } from '@/components/menu-trigger';
@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 export type AccountMenuCopy = {
   /** Full pluralized balance, for example "120 credits". Null when the read failed. */
   balanceLabel: string | null;
-  /** Locale-formatted number only, for the compact pill. Null when the read failed. */
+  /** Locale-formatted number only, for the marketing pill. Null when the read failed. */
   balanceNumber: string | null;
   accountLabel: string;
   /** Static credits link used when the balance itself could not be read. */
@@ -21,16 +21,11 @@ export type AccountMenuCopy = {
   /** Buy action in the app menu, where the account page is already in the left drawer. */
   buyCreditsLabel: string;
   menuLabel: string;
+  /** Last line of the menu: a plain link to /logout. */
+  signOutLabel: string;
 };
 
 export type AccountMenuPlacement = 'marketing' | 'app';
-
-// Marketing hides the control below sm (the phone row has no room) and spells the balance out
-// from md. The app shell always shows it: a number and icon below sm, the full balance from sm.
-const PILL = {
-  marketing: { compact: 'inline-flex items-center gap-1 md:hidden', full: 'hidden md:inline' },
-  app: { compact: 'inline-flex items-center gap-1 sm:hidden', full: 'hidden sm:inline' },
-} as const;
 
 function MenuLink({
   href,
@@ -57,9 +52,13 @@ function MenuLink({
   );
 }
 
-// The signed-in account control: a pill with the balance, and a menu whose first line links to
-// Credits. The second line buys more in the app and opens the account page in the marketing header.
-// A failed balance read leaves the pill out and keeps the Credits link, with no error.
+// The signed-in account control and a menu whose first line is the balance, linking to Credits.
+// The next line buys more in the app and opens the account page in the marketing header. The
+// marketing header also shows the balance on the button as a pill (hidden below sm, where the phone
+// menu carries it; the number alone below md). The app top bar shows the balance as its own pill
+// next to the language switch (CreditsPill, Vincent, 2026-12-04), so the app menu drops its balance
+// line while that pill is there. A failed balance read leaves the pill out and keeps the Credits
+// link in the menu, with no error.
 export function AccountMenu({
   copy,
   placement,
@@ -69,9 +68,11 @@ export function AccountMenu({
 }) {
   const menu = useMenu();
   const { isOpen, setIsOpen, rootRef, listRef, listId, items, focusItem, close } = menu;
-  const hasBalance = copy.balanceLabel !== null && copy.balanceNumber !== null;
+  const hasPill =
+    placement === 'marketing' && copy.balanceLabel !== null && copy.balanceNumber !== null;
   const creditsLabel = copy.balanceLabel ?? copy.creditsLinkLabel;
-  const pill = PILL[placement];
+  // In the app the balance pill links to Credits, so the menu line would only repeat it.
+  const hasCreditsLine = placement === 'marketing' || copy.balanceLabel === null;
 
   const onButtonKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -107,23 +108,23 @@ export function AccountMenu({
     >
       <MenuTrigger
         menu={menu}
-        aria-label={hasBalance ? `${copy.accountLabel}, ${copy.balanceLabel}` : copy.accountLabel}
+        aria-label={hasPill ? `${copy.accountLabel}, ${copy.balanceLabel}` : copy.accountLabel}
         className="gap-1.5 px-2 has-[>svg]:px-2"
         onClick={() => setIsOpen((open) => !open)}
         onKeyDown={onButtonKey}
       >
         <UserRound aria-hidden />
-        {hasBalance ? (
+        {hasPill ? (
           <Badge
             variant="secondary"
             aria-hidden
             className="rounded-full px-1.5 font-mono font-medium text-secondary-foreground tabular-nums"
           >
-            <span className={pill.compact}>
+            <span className="inline-flex items-center gap-1 md:hidden">
               <Coins aria-hidden className="size-3" />
               {copy.balanceNumber}
             </span>
-            <span className={pill.full}>{copy.balanceLabel}</span>
+            <span className="hidden md:inline">{copy.balanceLabel}</span>
           </Badge>
         ) : null}
         <ChevronDown
@@ -142,10 +143,12 @@ export function AccountMenu({
         )}
         onKeyDown={onListKey}
       >
-        <MenuLink href="/credits" label={creditsLabel} onChoose={() => setIsOpen(false)}>
-          <Coins aria-hidden className="size-4" />
-          <span className="font-mono tabular-nums">{creditsLabel}</span>
-        </MenuLink>
+        {hasCreditsLine && (
+          <MenuLink href="/credits" label={creditsLabel} onChoose={() => setIsOpen(false)}>
+            <Coins aria-hidden className="size-4" />
+            <span className="font-mono tabular-nums">{creditsLabel}</span>
+          </MenuLink>
+        )}
         {placement === 'app' ? (
           // Pay-as-you-go is the quickest way to add credits. The account page is one click away in
           // the left drawer, so the app menu spends its second line on buying.
@@ -163,6 +166,18 @@ export function AccountMenu({
             {copy.accountLabel}
           </MenuLink>
         )}
+        {/* A plain anchor, not a Link: /logout is a route handler that clears the session cookie, so
+            the router must never prefetch it or fetch it client side. */}
+        <a
+          role="menuitem"
+          href="/logout"
+          tabIndex={-1}
+          aria-label={copy.signOutLabel}
+          className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm whitespace-nowrap outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+        >
+          <LogOut aria-hidden className="size-4" />
+          {copy.signOutLabel}
+        </a>
       </div>
     </div>
   );

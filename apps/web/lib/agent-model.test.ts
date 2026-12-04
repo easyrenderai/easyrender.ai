@@ -37,6 +37,16 @@ describe('toRows', () => {
     ]);
   });
 
+  it('hides the page line the server adds for the model', () => {
+    const rows = toRows([
+      message('1', 'user', [
+        { type: 'text', text: 'Page context: the person has their render abc12345 open.' },
+        { type: 'text', text: 'Make the fabric darker' },
+      ]),
+    ]);
+    expect(rows[0]?.text).toBe('Make the fabric darker');
+  });
+
   it('does not draw a bubble for tool results', () => {
     const rows = toRows([
       message('1', 'user', [{ type: 'tool_result', tool_use_id: 't1', content: '{}' }]),

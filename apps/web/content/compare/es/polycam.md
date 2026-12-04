@@ -11,19 +11,19 @@ authorType: person
 cta: ¿Solo tienes una foto del producto? Revisa gratis sus ángulos generados y decide después si necesitas crear el modelo 3D de pago.
 ---
 
-La alternativa a Polycam depende de lo que tengas: **una foto de producto, el objeto delante o un espacio que escanear**. Empieza por easyrender para el primer caso, KIRI Engine o RealityScan Mobile para capturar objetos y Scaniverse para espacios. Comprueba el archivo descargable y sus derechos de uso antes de elegir.
+La alternativa a Polycam depende de lo que tengas: **una foto de producto, el objeto delante o un espacio que escanear**. Empieza por Easy Render para el primer caso, KIRI Engine o RealityScan Mobile para capturar objetos y Scaniverse para espacios. Comprueba el archivo descargable y sus derechos de uso antes de elegir.
 
 ## Qué alternativa resuelve tu problema
 
 | Herramienta            | Cuándo elegirla                                  | Acceso gratuito                              | Qué comprobar                                              |
 | ---------------------- | ------------------------------------------------ | -------------------------------------------- | ---------------------------------------------------------- |
-| **easyrender**         | Solo tienes una foto del producto                | Vista de ángulos; modelo por {{renderPrice}} | Revisa las caras generadas; GLB y USDZ                     |
+| **Easy Render**        | Solo tienes una foto del producto                | Vista de ángulos; modelo por {{renderPrice}} | Revisa las caras generadas; GLB y USDZ                     |
 | **KIRI Engine**        | Puedes fotografiar el objeto por todos los lados | Escaneos y exportaciones Basic               | Los modos avanzados requieren Pro                          |
 | **RealityScan Mobile** | Quieres captura guiada con el móvil              | Aplicación móvil gratuita                    | OBJ en iOS; GLB en Android                                 |
 | **Scaniverse**         | Capturas espacios o trabajas con un equipo       | Classic local; cupo Free en la nube          | Classic y la plataforma nueva tienen condiciones distintas |
 | **Polycam**            | Su captura y forma de compartir ya te sirven     | Capturas limitadas y exportación GLTF        | Más formatos requieren ampliar el plan                     |
 
-Condiciones consultadas el 16 de noviembre de 2026: [Polycam](https://poly.cam/pricing), [KIRI](https://www.kiriengine.app/pricing), [RealityScan Mobile](https://www.realityscan.com/mobile), [Scaniverse](https://www.nianticspatial.com/pricing) y [easyrender](/es/precios). Son flujos distintos, no una clasificación de calidad medida.
+Condiciones consultadas el 16 de noviembre de 2026: [Polycam](https://poly.cam/pricing), [KIRI](https://www.kiriengine.app/pricing), [RealityScan Mobile](https://www.realityscan.com/mobile), [Scaniverse](https://www.nianticspatial.com/pricing) y [Easy Render](/es/precios). Son flujos distintos, no una clasificación de calidad medida.
 
 > **Una foto y un escaneo responden a necesidades distintas.** El escaneo reconstruye superficies que capturas. La generación desde una imagen predice las partes que la foto no enseña.
 
@@ -37,14 +37,14 @@ Condiciones consultadas el 16 de noviembre de 2026: [Polycam](https://poly.cam/p
 
 ## Cuatro alternativas y sus límites
 
-### easyrender: una foto y revisión antes de generar
+### Easy Render: una foto y revisión antes de generar
 
 **Encaja si necesitas visualizar un producto desde una fotografía existente.** Sube la foto, revisa los ángulos generados y decide si construir un modelo con textura. Cuesta {{renderCredits}} créditos ({{renderPrice}}); la vista previa es gratis. Consulta el [flujo de foto a 3D](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
 
 Estas imágenes muestran nuestro ejemplo existente de un jarrón. La segunda contiene vistas generadas, no fotografías adicionales ni un resultado de Polycam. Sirven para explicar qué revisar, no para comparar la calidad de las herramientas.
 
 ![Fotografía de producto de un jarrón utilizada como entrada del ejemplo](/showcase/vase.jpg "Entrada: una fotografía del producto. Contrasta el borde, las asas y la base con las vistas generadas.")
-![Hoja de ángulos generados del mismo jarrón](/showcase/vase-angles.jpg "Vistas generadas: revisa silueta, aberturas y base. Las partes ocultas son predicciones; es una muestra existente de easyrender, no una prueba de Polycam.")
+![Hoja de ángulos generados del mismo jarrón](/showcase/vase-angles.jpg "Vistas generadas: revisa silueta, aberturas y base. Las partes ocultas son predicciones; es una muestra existente de Easy Render, no una prueba de Polycam.")
 
 **Su límite:** una fotografía no establece la geometría oculta ni las medidas reales. Si necesitas esos datos, utiliza captura física o modelado con referencias medidas. Descarga el GLB o USDZ y compruébalo en el visor de destino antes de producir un catálogo.
 
@@ -93,11 +93,11 @@ KIRI Basic incluye escaneos por fotos y exportaciones gratis; su documentación 
 
 ### ¿Puedo crear un modelo sin LiDAR?
 
-Sí. La reconstrucción por fotografías puede utilizar imágenes con solapamiento en lugar de LiDAR. Necesitas acceso al objeto y suficiente cobertura. Si solo tienes una foto, easyrender predice las vistas que faltan; es un flujo diferente, con límites distintos.
+Sí. La reconstrucción por fotografías puede utilizar imágenes con solapamiento en lugar de LiDAR. Necesitas acceso al objeto y suficiente cobertura. Si solo tienes una foto, Easy Render predice las vistas que faltan; es un flujo diferente, con límites distintos.
 
 ### ¿Qué opción funciona con una sola foto de producto?
 
-easyrender está diseñado para ese flujo: vista de ángulos gratis y modelo de pago opcional. Polycam también anuncia un generador con IA. Una foto y sus vistas generadas no demuestran la forma de las zonas ocultas. Contrasta el resultado con tu producto antes de usarlo.
+Easy Render está diseñado para ese flujo: vista de ángulos gratis y modelo de pago opcional. Polycam también anuncia un generador con IA. Una foto y sus vistas generadas no demuestran la forma de las zonas ocultas. Contrasta el resultado con tu producto antes de usarlo.
 
 ### ¿Un Gaussian splat es lo mismo que un modelo GLB?
 

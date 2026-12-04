@@ -5,6 +5,7 @@ import { grantCreditsInTransaction } from './credits';
 import { withQuality } from './render-quality';
 import { failureContext } from './renders-shared';
 import { reportError } from './report';
+import { isSafetyRefusal, SAFETY_REFUSAL_ERROR } from './safety-refusal';
 import { queueRenderServiceEmail } from './service-email';
 
 export async function fail(
@@ -12,16 +13,24 @@ export async function fail(
   error: unknown,
   expected?: Pick<Render, 'status' | 'updatedAt'>,
 ) {
-  const message = error instanceof Error ? error.message : String(error);
+  const isRefusal = isSafetyRefusal(error);
+  const message = isRefusal
+    ? SAFETY_REFUSAL_ERROR
+    : error instanceof Error
+      ? error.message
+      : String(error);
+  // A provider's safety refusal is an expected outcome: it is refunded and shown neutrally, and the
+  // provider's text (which can echo the prompt) is neither stored nor sent to the error tracker. It
+  // is counted in analytics below as a failure_reason.
   // A render that timed out or never started is an expected lifecycle end: it is refunded and
   // shown as failed, so it is a warning that names the stage, not an unhandled exception.
-  if (error instanceof TerminalRenderError) {
+  if (error instanceof TerminalRenderError && !isRefusal) {
     reportError(
       error,
       { renderId: id, stage: error.stage ?? 'render_terminal', ...failureContext(error) },
       'warning',
     );
-  } else {
+  } else if (!isRefusal) {
     reportError(error, { renderId: id, stage: 'render', ...failureContext(error) });
   }
   const render = await db().render.findUnique({ where: { id } });
@@ -73,7 +82,9 @@ export async function fail(
   if (!changed || (render.status === 'drafting' && render.sheetKey)) return;
   // A rejected sheet names its guard (`sheet rejected (sheet_repeated_views): ...`), so the rate of
   // each rejection can be read from analytics without sending it to the error tracker.
-  const failureReason = /^sheet rejected \((\w+)\)/.exec(message)?.[1] ?? 'generation_failed';
+  const failureReason = isRefusal
+    ? SAFETY_REFUSAL_ERROR
+    : (/^sheet rejected \((\w+)\)/.exec(message)?.[1] ?? 'generation_failed');
   await captureRender(
     render.status === 'drafting' ? 'preview_failed' : 'render_failed',
     render,
@@ -86,7 +97,7 @@ export async function fail(
         }
       : {
           model_id: render.id,
-          failure_reason: 'generation_failed',
+          failure_reason: isRefusal ? SAFETY_REFUSAL_ERROR : 'generation_failed',
           duration_ms: Date.now() - render.updatedAt.getTime(),
           credits_spent: render.credits,
           credits_refunded: render.userId ? render.credits : 0,

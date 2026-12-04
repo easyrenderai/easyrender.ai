@@ -7,6 +7,7 @@ import { spendCreditsInTransaction } from './credits';
 import {
   bindFirstModelEnrollment,
   configureFirstModelCampaign,
+  extendFirstModelCampaign,
   FIRST_MODEL_CAMPAIGN,
   firstModelOffer,
   firstModelReport,
@@ -246,6 +247,29 @@ describe.skipIf(!url)('first model pilot (real Postgres)', () => {
     await configureFirstModelCampaign({ isActive: false, maxOffers: 100 });
     const resumed = await configureFirstModelCampaign({ isActive: true, maxOffers: 100 });
     expect(resumed).toMatchObject({ startedAt: first?.startedAt, endsAt: first?.endsAt });
+  });
+  it('extends the deadline of a started pilot by seven days, also after it has ended', async () => {
+    await db().firstModelEnrollment.deleteMany();
+    await db().firstModelCampaign.deleteMany();
+    await expect(extendFirstModelCampaign(7)).rejects.toMatchObject({ code: 'trial_not_started' });
+    const started = await configureFirstModelCampaign({ isActive: true, maxOffers: 100 });
+    await expect(extendFirstModelCampaign(30)).rejects.toMatchObject({ code: 'bad_trial_config' });
+    const extended = await extendFirstModelCampaign(7);
+    expect(extended.endsAt.getTime()).toBe((started?.endsAt.getTime() ?? 0) + 7 * 86400000);
+    expect(extended).toMatchObject({ maxOffers: 100, isActive: true });
+    await db().firstModelCampaign.update({
+      where: { id: FIRST_MODEL_CAMPAIGN },
+      data: { endsAt: new Date(Date.now() - 86400000) },
+    });
+    const reopened = await extendFirstModelCampaign(7);
+    expect(reopened.endsAt.getTime()).toBeGreaterThan(Date.now() + 6 * 86400000);
+    await db().firstModelCampaign.update({
+      where: { id: FIRST_MODEL_CAMPAIGN },
+      data: { enrolled: 200 },
+    });
+    await expect(extendFirstModelCampaign(7)).rejects.toMatchObject({
+      code: 'trial_sample_complete',
+    });
   });
   it('never falls back to spending an existing balance when a free claim is not eligible', async () => {
     const { actor, render } = await treatment();

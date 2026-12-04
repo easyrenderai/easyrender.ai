@@ -19,6 +19,8 @@ const records = new Map<string, string>();
 vi.mock('@easyrender/db', () => ({
   db: () => ({
     verification: {
+      findUnique: async ({ where }: { where: { id: string } }) =>
+        records.has(where.id) ? { value: records.get(where.id) } : null,
       upsert: async ({ create }: { create: { id: string; value: string } }) => {
         if (!records.has(create.id)) records.set(create.id, create.value);
         return { value: records.get(create.id) };

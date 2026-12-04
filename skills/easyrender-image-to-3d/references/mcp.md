@@ -16,25 +16,26 @@ live schema and report material workflow/cost differences before spending. Full 
 
 ## Tools
 
-| Tool                       | Input and important behavior                                                                                                                                                                                          |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `create_render`            | Exactly one of `image_url`, `image_base64`, `upload_id`; `content_type` for base64; optional `prompt`, `name` (max 120 characters), `idempotency_key`, `is_public`. Starts the free preview.                          |
-| `get_render`               | `{id, export_format?}`; render view, `pending_credits` and links. `export_format` (`obj`, `fbx`, `blend`) on your own ready render adds `export` with a signed link valid about 10 minutes.                           |
-| `list_renders`             | Optional `cursor`, `limit` (1–100, default 25), `status`; returns `renders`, `next_cursor`.                                                                                                                           |
-| `get_credits`              | `{}`; balance and live account-specific pricing in its actual currency.                                                                                                                                               |
-| `render_3d`                | `{id,max_credits?,quality?}`; paid build. `quality` is `low` (default), `medium` or `high`; the price is `qualityCredits[quality]` minus `credits`. Supply an authorized ceiling even where optional for old clients. |
-| `rebuild_standard`         | `{id}`; free rebuild of a ready medium or high model in standard quality. The credit difference is returned once.                                                                                                     |
-| `set_render_visibility`    | `{id,is_public}`; explicit change to publication. Requires share capability and user authorization.                                                                                                                   |
-| `start_render_sheet`       | `{id,max_credits}`; paid angle sheet.                                                                                                                                                                                 |
-| `redraw_render_sheet`      | `{id,note,max_credits}`; paid revision.                                                                                                                                                                               |
-| `upscale_image`            | `kind:"sheet"` + `render_id`, or `kind:"view"` + `view_set_id` + `view`; also `max_credits`.                                                                                                                          |
-| `get_upscale`              | `{id}`; poll existing upscale.                                                                                                                                                                                        |
-| `create_product_views`     | Same exclusive image sources, optional `prompt`/`name`, and `max_credits`; paid view set.                                                                                                                             |
-| `get_product_views`        | `{id}`; poll view set and read operation costs.                                                                                                                                                                       |
-| `list_product_views`       | Optional `limit` (1–100, default 24); newest sets in `view_sets`, with ZIP links. Bounded list, no cursor.                                                                                                            |
-| `list_upscales`            | Exactly one of `render_id`, `view_set_id`; returns `upscales` with image links, bounded to 50 current sources.                                                                                                        |
-| `polish_product_view`      | `{id,view,note,max_credits}`; paid revision of one view. Each sequential revision is a new charge.                                                                                                                    |
-| `build_from_product_views` | `{id,max_credits}`; reuse/create a render from finished views and start the paid model build.                                                                                                                         |
+| Tool                        | Input and important behavior                                                                                                                                                                                          |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `create_render`             | Exactly one of `image_url`, `image_base64`, `upload_id`; `content_type` for base64; optional `prompt`, `name` (max 120 characters), `idempotency_key`, `is_public`. Starts the free preview.                          |
+| `get_render`                | `{id, export_format?}`; render view, `pending_credits` and links. `export_format` (`obj`, `fbx`, `blend`) on your own ready render adds `export` with a signed link valid about 10 minutes.                           |
+| `list_renders`              | Optional `cursor`, `limit` (1–100, default 25), `status`; returns `renders`, `next_cursor`.                                                                                                                           |
+| `get_credits`               | `{}`; balance and live account-specific pricing in its actual currency.                                                                                                                                               |
+| `render_3d`                 | `{id,max_credits?,quality?}`; paid build. `quality` is `low` (default), `medium` or `high`; the price is `qualityCredits[quality]` minus `credits`. Supply an authorized ceiling even where optional for old clients. |
+| `rebuild_standard`          | `{id}`; free rebuild of a ready medium or high model in standard quality. The credit difference is returned once.                                                                                                     |
+| `set_render_visibility`     | `{id,is_public}`; explicit change to publication. Requires share capability and user authorization.                                                                                                                   |
+| `start_render_sheet`        | `{id,max_credits}`; paid angle sheet.                                                                                                                                                                                 |
+| `redraw_render_sheet`       | `{id,note,max_credits}`; paid revision.                                                                                                                                                                               |
+| `redraw_render_sheet_tiles` | `{id,tiles:[{tile,comments}],max_credits}`; paid redraw of single sheet views, comments pinned per tile (`x`, `y` as shares of the tile).                                                                             |
+| `upscale_image`             | `kind:"sheet"` + `render_id`, or `kind:"view"` + `view_set_id` + `view`; also `max_credits`.                                                                                                                          |
+| `get_upscale`               | `{id}`; poll existing upscale.                                                                                                                                                                                        |
+| `create_product_views`      | Same exclusive image sources, optional `prompt`/`name`, and `max_credits`; paid view set.                                                                                                                             |
+| `get_product_views`         | `{id}`; poll view set and read operation costs.                                                                                                                                                                       |
+| `list_product_views`        | Optional `limit` (1–100, default 24); newest sets in `view_sets`, with ZIP links. Bounded list, no cursor.                                                                                                            |
+| `list_upscales`             | Exactly one of `render_id`, `view_set_id`; returns `upscales` with image links, bounded to 50 current sources.                                                                                                        |
+| `polish_product_view`       | `{id,view,note,max_credits}`; paid revision of one view. Each sequential revision is a new charge.                                                                                                                    |
+| `build_from_product_views`  | `{id,max_credits}`; reuse/create a render from finished views and start the paid model build.                                                                                                                         |
 
 Successes return `structuredContent` plus the same compact JSON in a text content block. Failures
 set `isError:true` and return `{error:{code,message,status,retryable,retry_after_seconds?}}`; these are not successful
@@ -42,7 +43,7 @@ render objects. Input arguments use snake_case as listed; core views retain came
 
 ### Photo input
 
-JPEG, PNG and WebP are supported. URL/upload inputs allow at most **4 MiB** (4 × 1024 × 1024 bytes).
+JPEG, PNG, WebP and AVIF are supported (AVIF is converted to JPEG on the server). URL/upload inputs allow at most **4 MiB** (4 × 1024 × 1024 bytes).
 Inline raw base64 is limited to **3 MiB minus 16 KiB decoded** to fit the MCP JSON envelope. It must
 be canonical base64, without a data-URL prefix, with the matching `content_type`. Exactly one source
 is required; submitting multiple sources is an error, not a precedence rule.

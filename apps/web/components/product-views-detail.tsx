@@ -6,6 +6,7 @@ import {
   Box,
   Download,
   FolderDown,
+  ImageOff,
   Loader2,
   RefreshCw,
   Sparkles,
@@ -34,6 +35,7 @@ import { UpscaleAction } from '@/components/upscale/upscale-action';
 import { latestUpscale, useUpscales } from '@/components/upscale/use-upscales';
 
 import { useActivationError } from '@/lib/activation-errors';
+import { cn } from '@/lib/utils';
 
 const RUNNING = new Set(['drafting', 'processing']);
 // Mirrors MAX_NOTE_LENGTH in the harness, which a client component cannot import (it pulls in sharp).
@@ -156,7 +158,12 @@ export function ProductViewsDetail({
         {set.views.map((view) => (
           <li key={view.view}>
             <Card className="gap-0 overflow-hidden py-0">
-              <div className="relative flex aspect-square items-center justify-center bg-white">
+              <div
+                className={cn(
+                  'relative flex aspect-square items-center justify-center',
+                  view.hasImage ? 'bg-white' : 'bg-muted/40',
+                )}
+              >
                 {view.hasImage ? (
                   // biome-ignore lint/performance/noImgElement: finished view served by our own API
                   <img
@@ -164,6 +171,8 @@ export function ProductViewsDetail({
                     alt={t(`views.${view.view}`)}
                     className="size-full object-contain"
                   />
+                ) : set.status === 'failed' ? (
+                  <ImageOff className="size-5 text-muted-foreground" />
                 ) : (
                   <Loader2 className="size-5 animate-spin text-muted-foreground" />
                 )}
@@ -235,8 +244,6 @@ export function ProductViewsDetail({
           </li>
         ))}
       </ul>
-
-      <p className="text-xs text-muted-foreground">{t('aiNote')}</p>
 
       {isReady && (
         <Card>

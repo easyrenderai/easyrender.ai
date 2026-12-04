@@ -1,6 +1,6 @@
 # Agent chat: spec
 
-The Agent area is a chat over easyrender's own MCP tools. A signed-in person talks to an agent; the
+The Agent is a chat over easyrender's own MCP tools. A signed-in person talks to an agent; the
 agent previews, checks and builds 3D models for them with the same tools an outside agent gets at
 `/api/mcp`. Credits are the only unit. This file records the decisions and the why. Prices and
 credit values live in `packages/harness/src/pricing.ts`; nothing here copies a number.
@@ -84,17 +84,23 @@ trimmed. Photos attach through the existing `/api/uploads`; the model gets the i
 - `POST /api/agent/chats/[id]/messages` runs a turn and streams server-sent events: text deltas,
   tool-call status, an approval card, the final message with credits used. `POST` on
   `.../approve` runs an approved paid tool.
-- Page `/agent` in the app shell (rail item Agent), laid out as the prototype: chat list on the
-  left with a New chat button, the conversation in the middle, composer at the bottom. Tool calls
-  render as small cards (a finished preview shows the angle sheet), approval as a button that
-  states its cost. Shadcn components only; states are loading, empty, success and error, and an
-  error says whether credits were refunded.
-- Below `md` the chat list moves behind a button, as the shell already does for drawers.
+- The Agent is a page again (2026-12-04, Vincent: the right sidebar and the top bar sparkle are
+  gone). It is the second icon in the rail and the second item in the phone bottom bar. The chat
+  list is the left drawer (New chat, then the chats, each with delete) and a Chats dialog below
+  `md`; the page is the thread and the composer. It has no intro or footnote. `/agent/{id}` is a
+  chat's address and follows the chat as it is made.
+- Page context: `POST .../messages` still accepts `page: { kind, renderId? }`. The server turns it
+  into one stored line ("Page context: ...") that the model reads as data about the screen, never as
+  an instruction; an unknown kind or a malformed id is dropped, so the line is never free text. The
+  chat does not show that line. The Agent page sends none today. Tool calls render as small cards
+  (a finished preview shows the angle sheet), approval as a button that states its cost. Shadcn
+  components only; states are loading, empty, success and error, and an error says whether credits
+  were refunded.
 
 ### Safety and keeping prod working
 
-- The Agent area is off until `OPENROUTER_API_KEY` is set. Without it the page shows an
-  unavailable state and the API answers 503. Nothing else changes.
+- The Agent is off until `OPENROUTER_API_KEY` is set. Without it the Agent page says it is not
+  available yet and the API answers 503. Nothing else changes.
 - Tool results are data, not instructions. The system prompt says so, and the tool list is only
   the MCP tools: no shell, no web, no file access.
 - Rate limit per user on turns, reusing `consumeApiRateLimit`.

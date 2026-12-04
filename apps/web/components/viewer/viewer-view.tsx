@@ -1,7 +1,9 @@
 import { getTranslations } from 'next-intl/server';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { FileViewer } from '@/components/viewer/file-viewer';
 import { ToolIntro, ToolPage } from '@/components/viewer/tool-page';
 import type { Locale } from '@/i18n/config';
+import { postsOnTopics } from '@/lib/blog/posts';
 import { ROUTES } from '@/lib/seo/routes';
 import { VIEWER_FORMATS } from '@/lib/viewer/formats';
 
@@ -32,12 +34,20 @@ export async function viewerFaqItems(locale: Locale) {
 
 /** The free 3D viewer of one language: the tool first, then what it opens and how. */
 export async function ViewerView({ locale }: { locale: Locale }) {
-  const [t, faq] = await Promise.all([
+  const [t, faq, blog] = await Promise.all([
     getTranslations({ locale, namespace: 'Viewer' }),
     viewerFaqItems(locale),
+    getTranslations({ locale, namespace: 'Blog' }),
   ]);
   return (
     <ToolPage
+      guides={
+        <TopicGuides
+          posts={postsOnTopics(locale, ['formats'])}
+          title={blog('topicGuides.title')}
+          headingId="viewer-guides"
+        />
+      }
       copy={{
         formats: {
           title: t('formats.title'),

@@ -1,9 +1,11 @@
 ---
 
 group: product-photography-for-ecommerce
-title: "Fotografia di prodotto per l’e-commerce: come allestire il set"
+topic: photography
+title: "Fotografia prodotto per l’e-commerce: come allestire il set"
 description: "Fotografia prodotto per l'ecommerce con poco budget: una luce morbida, uno sfondo semplice, una lista di scatti fissa e cosa chiedono Amazon e Shopify."
 date: 2026-11-15
+updated: 2026-11-30
 keyword: fotografia prodotto
 author: Jorge Rodríguez
 authorType: person
@@ -12,7 +14,7 @@ cta: Carica la foto principale del prodotto e guarda gratuitamente le viste gene
 
 Una buona fotografia di prodotto per l'ecommerce nasce da uno schema ripetibile: una luce grande e morbida, uno sfondo semplice, la fotocamera sul treppiede a metà altezza del prodotto e gli stessi scatti per ogni articolo. Ai piccoli negozi possono bastare una finestra, un pannello bianco e un telefono, senza flash da studio.
 
-![Illustrazione di un bollitore a collo d'oca, metà in smalto nero con manico e pomolo in rame, l'altra metà e il beccuccio in argilla grigia opaca con un reticolo bianco, su fondo scuro](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustrazione, non un risultato di easyrender: un bollitore disegnato metà nella sua finitura reale, metà come superficie in argilla con reticolo.")
+![Illustrazione di un bollitore a collo d'oca, metà in smalto nero con manico e pomolo in rame, l'altra metà e il beccuccio in argilla grigia opaca con un reticolo bianco, su fondo scuro](/blog/illustrations/product-photography-for-ecommerce/hero.webp "Illustrazione, non un risultato di Easy Render: un bollitore disegnato metà nella sua finitura reale, metà come superficie in argilla con reticolo.")
 
 ## Che attrezzatura serve per la fotografia prodotto?
 
@@ -20,7 +22,7 @@ Il treppiede conta più della fotocamera. Mantiene la fotocamera alla stessa alt
 
 Un telefono recente basta per le foto della scheda. Usa l'obiettivo 2x o 3x e fai un passo indietro. Il grandangolo 1x, usato da vicino, allunga ciò che gli sta più vicino: le gambe anteriori di un tavolino sembrano più lunghe di quelle posteriori.
 
-<!-- IMAGE PENDING: lo schema del post EN (obiettivo 1x da vicino: gambe anteriori più lunghe; 2x o 3x da più lontano: gambe uguali), con i testi in italiano. Didascalia: «Perché fare un passo indietro e zoomare. Più l'obiettivo è vicino, più crescono le parti vicine. Disegnato per questa guida.» -->
+![Lo stesso tavolino disegnato due volte: con l'obiettivo 1x da vicino le gambe anteriori sembrano molto più lunghe di quelle posteriori e il piano si restringe; con il 2x o il 3x da più lontano le gambe sembrano uguali](diagram:lens-distance "Perché fare un passo indietro e zoomare. Più l'obiettivo è vicino, più crescono le parti vicine. Disegnato per questa guida.")
 
 Il resto dell'attrezzatura costa poco:
 
@@ -49,7 +51,7 @@ Usa una sola fonte, grande e morbida. Una finestra senza sole diretto, in una gi
 
 Posiziona il prodotto in modo che la luce della finestra arrivi a circa 45 gradi rispetto al fronte e il pannello bianco dal lato opposto. Poi spegni le luci a soffitto. Se mescoli lampadine calde e luce del giorno, un divano bianco esce azzurro da una parte e giallo dall'altra.
 
-<!-- IMAGE PENDING: la pianta dall'alto del post EN (finestra senza sole diretto a 45°, pannello bianco opposto, telefono sul treppiede a metà altezza, luci a soffitto spente), con i testi in italiano. Didascalia: «Lo schema visto dall'alto, disegnato per questa guida. Il pannello schiarisce il lato in ombra e, a luci spente, ogni superficie riceve la stessa luce del giorno.» -->
+![Pianta dall'alto di uno schema con una finestra: la finestra a circa 45 gradi dal fronte del prodotto, un pannello bianco sul lato opposto che rimanda luce nell'ombra, il telefono sul treppiede davanti e la luce a soffitto spenta](diagram:window-light-setup "Lo schema visto dall'alto, disegnato per questa guida. Il pannello schiarisce il lato in ombra e, a luci spente, ogni superficie riceve la stessa luce del giorno.")
 
 Per regolare l'ombra, sposta il pannello, non il prodotto. Più vicino al prodotto, il lato in ombra si schiarisce e il pezzo sembra più piatto. Più lontano, l'ombra si fa più profonda e la forma si legge meglio.
 
@@ -79,7 +81,7 @@ Tieni lo stesso ordine per ogni prodotto. Chi compra impara dove guardare, e tu 
 L'immagine principale a tre quarti fa il lavoro più importante. Mostra insieme il fronte e un fianco, così chi guarda capisce la forma già dalla miniatura.
 
 ![Una poltrona lounge in bouclé senape con struttura in acciaio vista dritta di fronte: si leggono i cuscini, non la profondità della seduta](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Vista frontale: si leggono i cuscini, non la profondità. Tienila come immagine 2.")
-![La stessa poltrona a tre quarti, con il fronte, un fianco della struttura in acciaio e la profondità della seduta](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Tre quarti: fronte, fianco e profondità in un solo scatto. Questa è l'immagine principale. Le due viste sono riquadri della tavola delle angolazioni che easyrender ha disegnato da una foto di catalogo, non fotografie: per questo puoi confrontare due angolazioni dello stesso oggetto.")
+![La stessa poltrona a tre quarti, con il fronte, un fianco della struttura in acciaio e la profondità della seduta](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Tre quarti: fronte, fianco e profondità in un solo scatto. Questa è l'immagine principale. Le due viste sono riquadri della tavola delle angolazioni che Easy Render ha disegnato da una foto di catalogo, non fotografie: per questo puoi confrontare due angolazioni dello stesso oggetto.")
 
 Per una vista a tre quarti ruota il prodotto, non la fotocamera. Giralo di 30-45 gradi rispetto all'obiettivo, così un fianco si vede bene ma il fronte resta in primo piano.
 
@@ -107,7 +109,7 @@ Un divano non sta su un fondale di carta. Fotografalo contro un muro liscio, con
 
 Metti la fotocamera più o meno a metà altezza del pezzo, intorno all'altezza della seduta per una sedia. Se scatti dall'alto, in piedi, una madia sembra bassa e tozza.
 
-<!-- IMAGE PENDING: lo schema del post EN (fotocamera a metà altezza: proporzioni vere; ad altezza d'occhi: il pezzo sembra basso e tozzo), con i testi in italiano. Didascalia: «All'altezza del centro del pezzo le proporzioni reggono. Ad altezza d'occhi la fotocamera vede il piano e il fronte si accorcia. Disegnato per questa guida.» -->
+![Vista laterale di una credenza e due posizioni della fotocamera: una a metà altezza del mobile, in bolla, e una ad altezza d'occhi in piedi, che guarda il piano dall'alto](diagram:camera-height "All'altezza del centro del pezzo le proporzioni reggono. Ad altezza d'occhi la fotocamera vede il piano e il fronte si accorcia. Disegnato per questa guida.")
 
 I pezzi lunghi ti costringono ad arretrare. Allontanati finché la madia intera entra con margine a 2x, invece di passare all'1x per farcela stare, per ridurre la deformazione prospettica del lato più lontano.
 
@@ -127,11 +129,13 @@ Per provare un nuovo servizio fotografico, cambia solo le foto. Lascia invariati
 
 Sì, se seguono le stesse regole. Un'immagine principale nitida, a tre quarti e su sfondo semplice, è vicina a ciò che serve agli strumenti da immagine a 3D. I passi sono in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto), e tutte le altre strade in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
-L'esportazione da 2048 pixel qui sopra è più che sufficiente. easyrender rifiuta le foto con il lato corto sotto i 400 pixel e avvisa sotto gli 800, quindi il rischio è la miniatura di un fornitore, non la tua fotocamera.
+L'esportazione da 2048 pixel qui sopra è più che sufficiente. Easy Render rifiuta le foto con il lato corto sotto i 400 pixel e avvisa sotto gli 800, quindi il rischio è la miniatura di un fornitore, non la tua fotocamera.
 
 Un giro a 360 gradi è un'altra cosa: una serie di foto scattate su una base rotante, che chi compra scorre. Un modello 3D è un solo file che chi compra gira liberamente. [Fotografia a 360 gradi o modello 3D](/it/confronti/360-o-3d) spiega come si fa ciascuno, quanto costa e quando sceglierlo.
 
-easyrender costruisce un modello da una di quelle foto e prima ti mostra un'anteprima gratis di ogni angolazione. Funziona su pezzi singoli, come una lampada da terra o una poltrona, quindi carica la foto del pezzo da solo e non una stanza allestita. [Carica una foto](/it#try)
+Easy Render costruisce un modello da una di quelle foto e prima ti mostra un'anteprima gratis di ogni angolazione. Funziona su pezzi singoli, come una lampada da terra o una poltrona, quindi carica la foto del pezzo da solo e non una stanza allestita. [Carica una foto](/it#try)
+
+Quanti crediti costa un modello finito lo trovi nella pagina [prezzi di Easy Render](/it/prezzi).
 
 ## Quali sono gli errori più comuni?
 

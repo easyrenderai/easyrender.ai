@@ -11,9 +11,9 @@ authorType: person
 cta: Bevor du das Briefing schreibst, schick ein scharfes Foto des Stücks durch die kostenlose Vorschau und sieh dir jede Ansicht selbst an.
 ---
 
-Beauftrag einen 3D-Modellierer, wenn das Modell CAD-Zeichnungen entsprechen, sich bewegen oder in einer Game-Engine laufen muss. Ein Freelancer oder ein Studio baut es nach deinen Vorlagen von Hand, zu einem Festpreis und mit vereinbarten Korrekturschleifen. Gibt es das Produkt schon und hast du ein gutes Foto, kann KI daraus ein Modell erzeugen. Bei easyrender prüfst du vorher ein kostenloses Ansichtsblatt.
+Beauftrag einen 3D-Modellierer, wenn das Modell CAD-Zeichnungen entsprechen, sich bewegen oder in einer Game-Engine laufen muss. Ein Freelancer oder ein Studio baut es nach deinen Vorlagen von Hand, zu einem Festpreis und mit vereinbarten Korrekturschleifen. Gibt es das Produkt schon und hast du ein gutes Foto, kann KI daraus ein Modell erzeugen. Bei Easy Render prüfst du vorher ein kostenloses Ansichtsblatt.
 
-![Illustration einer kobaltblau glasierten Vase, zur Hälfte in echter glänzender Glasur, zur anderen Hälfte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/compare/illustrations/3d-modeler-vs-ai/hero.webp "Illustration, kein Ergebnis von easyrender: eine Vase, halb als Kobaltglasur, halb als Ton- und Drahtgittermodell gezeichnet.")
+![Illustration einer kobaltblau glasierten Vase, zur Hälfte in echter glänzender Glasur, zur anderen Hälfte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/compare/illustrations/3d-modeler-vs-ai/hero.webp "Illustration, kein Ergebnis von Easy Render: eine Vase, halb als Kobaltglasur, halb als Ton- und Drahtgittermodell gezeichnet.")
 
 ## Wie läuft die Beauftragung eines 3D-Modellierers ab?
 
@@ -33,7 +33,7 @@ Studios bündeln dieselben Schritte. [Omi](https://help.omi.so/en/articles/84437
 Es gibt kein Briefing und kein Angebot. Du gibst dem Werkzeug ein Foto, und es leitet die Seiten ab, die die Kamera nicht gesehen hat.
 
 1. Wähl ein scharfes Foto des ganzen Stücks, idealerweise schräg von vorn vor schlichtem Hintergrund. Welche Aufnahme funktioniert, steht in [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen).
-2. Lade es hoch. Bei easyrender bekommst du zuerst ein kostenloses Ansichtsblatt: neun Ansichten, acht rund um das Objekt und eine von oben.
+2. Lade es hoch. Bei Easy Render bekommst du zuerst ein kostenloses Ansichtsblatt: neun Ansichten, acht rund um das Objekt und eine von oben.
 3. Prüf auf diesem Blatt Rückseite, Beine und Griffe. Stimmt etwas nicht, probier ein anderes Foto. Ausgegeben hast du bis dahin nichts.
 4. Stimmt es, lässt du das Modell für {{renderCredits}} Credits ({{renderPrice}}) bauen und lädst die GLB- und die USDZ-Datei herunter.
 5. Füg die GLB-Datei mit den Werkzeugen deiner Plattform in den Shop ein. [Shopify nimmt GLB und USDZ](https://help.shopify.com/de/manual/products/product-media/product-media-types) als Produktmedien bis 500 MB an.
@@ -48,13 +48,13 @@ Freelance-Preise werden Stück für Stück festgelegt, die ehrliche Antwort ist 
 | ------------------------------- | -------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
 | Freelancer auf einem Marktplatz | Briefing, Fotos, Zeichnungen falls vorhanden | Stundensatz oder Festpreis pro Stück, plus Plattformgebühr | Profile mit 10 bis 30 $ pro Stunde auf der 3D-Modelling-Seite von Freelancer.com, 3 % Auftraggebergebühr, mindestens 3 $ | Was ihr im Vertrag vereinbart                       |
 | Studio oder Modellierdienst     | Fotos oder das Produkt, Vorlagen             | Pro Modell, nach Angebot                                   | Modelry (CGTrader): individuelle Modelle ab 60 $ pro Stück                                                               | Legt das Studio fest, bei Omi zwei Runden inklusive |
-| KI aus einem Foto (easyrender)  | Ein Foto                                     | Credits beim Start der Modellerstellung                    | {{renderPrice}} pro Modell, die Vorschau ist kostenlos                                                                   | Vor dem Bezahlen ein anderes Foto probieren         |
+| KI aus einem Foto (Easy Render) | Ein Foto                                     | Credits beim Start der Modellerstellung                    | {{renderPrice}} pro Modell, die Vorschau ist kostenlos                                                                   | Vor dem Bezahlen ein anderes Foto probieren         |
 
 Die Stundensätze von Freelancer.com sind die der ersten Profile auf der [Seite für 3D-Modellierer](https://www.freelancer.com/hire/3d-modelling) am 11. November 2026, keine Preisübersicht. Laut [Gebührenseite](https://www.freelancer.com/feesandcharges) zahlen Auftraggeber bei Festpreisprojekten 3 % oder 3 $, je nachdem, was höher ist. Die [Preis-FAQ von Modelry](https://www.modelry.ai/faq-category/plans-pricing) sagt, dass der Preis ab 60 $ Beratung und Qualitätskontrolle einschließt.
 
 Wie stark die Komplexität ein Angebot verschiebt, zeigen [Schätzungen, die Sketchfab im Oktober 2020 veröffentlicht hat](https://sketchfab.com/blogs/enterprise/create-3d-models-cost), von seinem Partner inVRsion: 40 bis 200 $ für ein einfaches Modell, 200 bis 1.000 $ für ein komplexes. Ein Designersofa lag bei 300 bis 350 $ und rund 16 Stunden. Das sind Preise von 2020, nutze sie zur Einordnung des Aufwands, nicht als aktuelles Angebot.
 
-Egal welcher Weg: Rechne die Gesamtkosten pro Artikel, also Angebot, Plattformgebühr und deine eigenen Stunden für Briefing und Prüfung. Bei easyrender kostet ein Credit {{creditPrice}} ab {{paygMinCredits}} Credits, oder du bekommst im Pro-Abo {{proCredits}} Credits im Monat für {{proPrice}}. Credits verfallen nicht. Die [Preisseite](/de/preise) listet alle Optionen.
+Egal welcher Weg: Rechne die Gesamtkosten pro Artikel, also Angebot, Plattformgebühr und deine eigenen Stunden für Briefing und Prüfung. Bei Easy Render kostet ein Credit {{creditPrice}} ab {{paygMinCredits}} Credits, oder du bekommst im Pro-Abo {{proCredits}} Credits im Monat für {{proPrice}}. Credits verfallen nicht. Die [Preisseite](/de/preise) listet alle Optionen.
 
 ## Wie lange dauert was?
 
@@ -83,7 +83,7 @@ Manche Aufträge brauchen einen Menschen, weil das Modell nach einer Vorgabe geb
 - **Animation.** Schubladen, die aufgehen, ein Klappmechanismus, eine Explosionsansicht für eine Anzeige.
 - **Spielfertige Assets.** Geriggte Modelle, Detailstufen und Einrichtung für Unity oder Unreal.
 - **Produkte, die es noch nicht gibt.** Ein Prototyp, den du vor dem ersten gefertigten Stück zeigen willst, hat kein Foto als Ausgangspunkt.
-- **Unveröffentlichte Produkte unter NDA.** Modelle von easyrender erscheinen standardmäßig in der öffentlichen Galerie, für einen Launch, den du noch nicht zeigen darfst, passt also ein Vertrag mit einem Modellierer.
+- **Unveröffentlichte Produkte unter NDA.** Modelle von Easy Render erscheinen standardmäßig in der öffentlichen Galerie, für einen Launch, den du noch nicht zeigen darfst, passt also ein Vertrag mit einem Modellierer.
 - **Ein einzelnes Hauptstück.** Baut eine ganze Kampagne auf einem Stuhl auf, lohnt es sich, für von Hand abgestimmte Materialien zu zahlen.
 
 ## Wann ist KI aus einem Foto die richtige Wahl?

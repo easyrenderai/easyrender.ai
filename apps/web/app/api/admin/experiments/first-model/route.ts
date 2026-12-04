@@ -1,6 +1,7 @@
 import {
   AppError,
   configureFirstModelCampaign,
+  extendFirstModelCampaign,
   firstModelReport,
   serviceEmailAvailable,
 } from '@easyrender/core';
@@ -39,6 +40,13 @@ export async function POST(request: Request) {
     } catch (error) {
       if (error instanceof AppError) throw error;
       throw new AppError('Invalid JSON', 400, 'bad_body');
+    }
+    if (input && typeof input === 'object' && 'extendDays' in input) {
+      if (typeof input.extendDays !== 'number')
+        throw new AppError('Invalid experiment configuration', 400, 'bad_body');
+      return Response.json(await extendFirstModelCampaign(input.extendDays), {
+        headers: { 'cache-control': 'no-store' },
+      });
     }
     if (
       !input ||

@@ -4,6 +4,7 @@ import {
   type Check,
   createReplicate,
   loadHarness,
+  normalizePhoto,
   type Passed,
   ProviderRequestError,
 } from '@easyrender/harness';
@@ -45,28 +46,42 @@ export function assertAuthorizedCredits(amount: number, actor: Actor) {
 export type RenderSource = 'web' | 'mcp' | 'api';
 
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
-export const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+export const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const MAX_ACTIVE_RENDERS = 5;
+
+// Turns an accepted photo into a type the render models read (an AVIF becomes a JPEG), or refuses
+// it when the bytes cannot be decoded.
+export async function acceptPhoto(photo: { bytes: Uint8Array; contentType: string }) {
+  const normalized = await normalizePhoto(photo.bytes, photo.contentType);
+  if (!normalized) throw new AppError('That file could not be read as a photo.', 422, 'bad_image');
+  return normalized;
+}
 
 export const harness = () => loadHarness({ token: config.harnessToken() });
 export const replicate = () => createReplicate(config.replicateToken());
 export const extension = (contentType: string) =>
   contentType.split('/')[1]?.replace('jpeg', 'jpg') ?? 'bin';
 
-export function canAccess(render: Pick<Render, 'userId' | 'anonId'>, actor: Actor): boolean {
+export function canAccess(
+  render: Pick<Render, 'userId' | 'anonId' | 'deletedAt'>,
+  actor: Actor,
+): boolean {
+  if (render.deletedAt) return false;
   if (render.userId) return render.userId === actor.userId;
   return Boolean(render.anonId && render.anonId === actor.anonId);
 }
 
 // Finished renders are in the public gallery unless their owner hid them.
-export const isListed = (render: Pick<Render, 'isPublic' | 'status' | 'glbKey'>) =>
-  render.isPublic && render.status === 'ready' && Boolean(render.glbKey);
+export const isListed = (render: Pick<Render, 'isPublic' | 'status' | 'glbKey' | 'deletedAt'>) =>
+  !render.deletedAt && render.isPublic && render.status === 'ready' && Boolean(render.glbKey);
 
 // A store's product page embeds its models by link, so a finished link-shared render is viewable
 // by anyone who has the link even though it is not in the gallery.
-export const isShared = (render: Pick<Render, 'isLinkShared' | 'status' | 'glbKey'>) =>
-  render.isLinkShared && render.status === 'ready' && Boolean(render.glbKey);
+export const isShared = (
+  render: Pick<Render, 'isLinkShared' | 'status' | 'glbKey' | 'deletedAt'>,
+) =>
+  !render.deletedAt && render.isLinkShared && render.status === 'ready' && Boolean(render.glbKey);
 
 export const canView = (render: Render, actor: Actor) =>
   canAccess(render, actor) || isListed(render) || isShared(render);
@@ -112,6 +127,18 @@ export async function assertGenerationConcurrency(actor: Actor, tx: Prisma.Trans
       'Too many active generations. Wait for one to finish.',
       429,
       'concurrent_limit',
+    );
+  }
+}
+
+// A tile redraw changes the sheet the 3D build and a whole-sheet redraw read, so they wait for it.
+export async function assertNoTilesDrawing(tx: Prisma.TransactionClient, renderId: string) {
+  const count = await tx.sheetTile.count({ where: { renderId, status: 'drawing' } });
+  if (count) {
+    throw new AppError(
+      'Wait for the tile redraws to finish before changing the sheet or building.',
+      409,
+      'tile_busy',
     );
   }
 }

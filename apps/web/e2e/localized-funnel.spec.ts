@@ -67,7 +67,7 @@ test('an active session can open the Spanish dashboard and change the product la
   await page.goto(`${base}/es`);
   await page.getByRole('link', { name: es.Header.dashboard, exact: true }).first().click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByRole('heading', { name: es.AppHome.heading })).toBeVisible();
+  await expect(page.getByRole('button', { name: es.Library.upload }).first()).toBeVisible();
   // `next dev` can paint the page before it is interactive: click again until the menu opens.
   await expect(async () => {
     await page.getByRole('button', { name: /Idioma/ }).click();
@@ -75,7 +75,7 @@ test('an active session can open the Spanish dashboard and change the product la
   }).toPass({ timeout: 30_000 });
   await page.getByRole('menuitem', { name: 'Français' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(page.getByRole('heading', { name: fr.AppHome.heading })).toBeVisible();
+  await expect(page.getByRole('button', { name: fr.Library.upload }).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');

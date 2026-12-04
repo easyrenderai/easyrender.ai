@@ -14,7 +14,12 @@ function createPrismaClient(): PrismaClient {
     'sslmode=verify-full',
   );
   return new PrismaClient({
-    adapter: new PrismaPg({ connectionString }),
+    adapter: new PrismaPg({
+      connectionString,
+      max: 5,
+      connectionTimeoutMillis: 10_000,
+      idleTimeoutMillis: 15_000,
+    }),
     log: ['error'],
   });
 }

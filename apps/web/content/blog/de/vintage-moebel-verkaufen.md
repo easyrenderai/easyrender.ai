@@ -1,10 +1,11 @@
 ---
 
 group: sell-vintage-furniture-online
+topic: stores
 title: "Vintage-Möbel verkaufen: Plattformen, Fotos, Versand"
 description: "Vintage-Möbel online verkaufen: wo du sie anbietest, wie du den Preis aus Verkäufen ableitest, Mängel fotografierst, das Inserat schreibst und versendest."
 date: 2026-11-15
-updated: 2026-11-15
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: vintage möbel verkaufen
@@ -13,7 +14,7 @@ cta: Mach ein Foto des Stücks bei Tageslicht, schräg von vorn, und sieh, wie d
 
 Um Vintage-Möbel zu verkaufen, wählst du eine Plattform, die zum Wert des Stücks passt, leitest den Preis aus verkauften Angeboten ab, fotografierst es bei Tageslicht von allen Seiten samt Mängeln und nennst im Inserat Hersteller, Epoche, Material und selbst gemessene Maße. Kuratierte Seiten wie Pamono passen zu Designerstücken, Kleinanzeigen und eBay zu Verkäufen vor Ort und günstigeren Stücken.
 
-![Illustration eines Mid-Century-Sideboards aus Teak mit Schiebetüren und konischen Beinen, links aus echtem Holz, das nach rechts in mattgrauen Ton mit weißem Drahtgitter übergeht, vor dunklem Hintergrund](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Illustration, kein Ergebnis von easyrender: ein Sideboard, auf der einen Seite als Teak, auf der anderen als Ton- und Drahtgittermodell gezeichnet.")
+![Illustration eines Mid-Century-Sideboards aus Teak mit Schiebetüren und konischen Beinen, links aus echtem Holz, das nach rechts in mattgrauen Ton mit weißem Drahtgitter übergeht, vor dunklem Hintergrund](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Illustration, kein Ergebnis von Easy Render: ein Sideboard, auf der einen Seite als Teak, auf der anderen als Ton- und Drahtgittermodell gezeichnet.")
 
 ## Wo kannst du Vintage-Möbel online verkaufen?
 
@@ -67,8 +68,6 @@ Dann fotografierst du jeden Mangel aus der Nähe: einen Wasserrand auf der Platt
 
 ![Acht Aufnahmen für ein Einzelstück als Kacheln gezeichnet: Front, schräg von vorn, Seite, Rückseite, das Innere jeder Schublade, das Herstelleretikett, Verbindungen und Reparaturen sowie jeder Mangel in Nahaufnahme, der hervorgehoben ist](diagram:vintage-shot-list "Der volle Satz in der Reihenfolge, in der du fotografierst. Für diesen Ratgeber gezeichnet.")
 
-<!-- IMAGE PENDING: eine echte Nahaufnahme eines Mangels an einem echten Vintage-Stück (Wasserrand oder Furnierabsplitterung), vom Team bei Tageslicht fotografiert. Kein Stockfoto. -->
-
 Kratzer zeigen sich am besten im Streiflicht. Dreh das Stück so, dass das Fensterlicht flach über die Platte streicht, dann wirft jeder Kratzer und jeder Rand einen kleinen Schatten. Zeig mit einer Bleistiftspitze auf den Mangel, damit der Käufer ihn am Stück wiederfindet.
 
 Halt die Fotos in einer festen Reihenfolge und nummerier sie. Dann kann die Beschreibung sagen: „Absplitterung am hinteren linken Bein, Foto 7“. So lässt sich die Beschreibung eindeutig dem Foto zuordnen. Licht und Aufbau erklärt [Produktfotografie für den Onlineshop](/de/ratgeber/produktfotografie-onlineshop).
@@ -104,7 +103,7 @@ Kleine Stücke gehen per Paketdienst, große per Spedition oder über einen Beil
 5. Sichere Schubladen und Türen mit Klebeband über den Möbeldecken.
 6. Fotografiere es vor dem Einpacken und noch einmal kurz vor dem Abtransport, für den Fall eines Transportschadens.
 
-![Illustration einer Vintage-Kommode aus Kiefer, die für den Transport vorbereitet wird: mit einer Möbeldecke umhüllt, die Beine abgeschraubt und eingewickelt, ein Beutel Schrauben in der obersten Schublade](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "Eine Illustration, kein Foto und kein Ergebnis von easyrender: Decken drauf, Beine ab, Schrauben im beschrifteten Beutel in einer Schublade.")
+![Illustration einer Vintage-Kommode aus Kiefer, die für den Transport vorbereitet wird: mit einer Möbeldecke umhüllt, die Beine abgeschraubt und eingewickelt, ein Beutel Schrauben in der obersten Schublade](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "Eine Illustration, kein Foto und kein Ergebnis von Easy Render: Decken drauf, Beine ab, Schrauben im beschrifteten Beutel in einer Schublade.")
 
 ## Antike Möbel verkaufen: Was ändert sich?
 
@@ -121,7 +120,7 @@ Ein Vintage-Stück hat kein Katalogshooting und kein zweites Exemplar. Du fotogr
 Ein 3D-Modell aus einem guten Foto lässt diesen Käufer das Stück am Bildschirm drehen. Wir haben es mit einem Nachttisch aus Massivholz ausprobiert, einmal von vorn fotografiert.
 
 ![Ein Nachttisch aus Massivholz mit zwei Schubladen, gerade von vorn vor weißem Hintergrund fotografiert](/showcase/bedside-table.jpg "Das Foto eines Nachttischs aus Massivholz.")
-![Das aus diesem Foto gebaute 3D-Modell, ein Holznachttisch in Drei-Viertel-Ansicht in einem Viewer](/showcase/bedside-table.glb "Das Modell, das easyrender daraus gebaut hat. Dreh es, um die Seiten und die Tiefe zu sehen, die das Frontfoto nicht zeigen konnte.")
+![Das aus diesem Foto gebaute 3D-Modell, ein Holznachttisch in Drei-Viertel-Ansicht in einem Viewer](/showcase/bedside-table.glb "Das Modell, das Easy Render daraus gebaut hat. Dreh es, um die Seiten und die Tiefe zu sehen, die das Frontfoto nicht zeigen konnte.")
 
 Beide haben im Inserat eine eigene Aufgabe. Das Modell beantwortet Fragen zur Form: welche Form die Platte hat, wie die Beine ausgestellt sind und wie die Seiten wirken. Der Zustand ist Sache der Fotos: Gebrauchsspuren, Reparaturen, ein Ast in der Maserung oder ein ersetzter Griff, jeweils aus der Nähe bei Tageslicht.
 
@@ -132,6 +131,8 @@ Marktplätze haben eigene Regeln für 3D-Dateien. In der Praxis schickst du eine
 Ob du einen Modellierer beauftragst oder mit einem Foto startest, vergleicht [3D-Modellierer oder KI](/de/vergleich/vergleich-3d-modellierer-oder-ki).
 
 Deine Modelle sind zunächst privat. Veröffentlichst du ein fertiges Modell in der Galerie, kannst du seine Seite per Link teilen. Schick ihn in deiner Antwort an den Käufer mit, neben den Nahaufnahmen und deinen gemessenen Maßen, die im Inserat bleiben.
+
+Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, du siehst also, ob die Form stimmt, bevor du etwas ausgibst. Ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen. Heb es dir für die Stücke auf, bei denen Käufer immer wieder nach mehr Ansichten fragen.
 
 ## Woran erkennst du, dass ein Inserat funktioniert?
 

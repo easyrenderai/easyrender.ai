@@ -15,7 +15,7 @@ export function AuthForm({ mode, recovery }: { mode: AuthMode; recovery?: { labe
   const router = useRouter();
   const params = useSearchParams();
   const requested = authReturnPath(params.get('next'));
-  const next = requested ?? '/dashboard';
+  const next = requested ?? '/library';
   const other = mode === 'sign-up' ? '/sign-in' : '/sign-up';
   const project = authProjectPath(requested);
   const forgot = new URLSearchParams({ locale });

@@ -1,6 +1,7 @@
 import { db, Prisma } from '@easyrender/db';
 import { type RealSize, sanitizeRealSize } from '@easyrender/harness';
 import { AppError, notFound } from './errors';
+import { recordEdit } from './render-edits';
 import { storedSize } from './render-materials';
 import { type Actor, canAccess, getRender } from './renders';
 
@@ -38,5 +39,6 @@ export async function saveRenderSize(
     where: { id },
     data: { sizeCm: size ?? Prisma.DbNull },
   });
+  await recordEdit(id, 'size');
   return { size: storedSize(updated), version: updated.updatedAt.getTime() };
 }

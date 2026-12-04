@@ -1,14 +1,6 @@
 'use client';
-import {
-  delta,
-  formatNumber,
-  type Range,
-  SECTIONS,
-  type Section,
-  type View,
-} from '@easyrender/core/admin-analytics/helpers';
+import { delta, type Range, type View } from '@easyrender/core/admin-analytics/helpers';
 import { ArrowDown, ArrowRight, ArrowUp, RefreshCw } from 'lucide-react';
-import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
@@ -19,48 +11,7 @@ import { Label } from '@/components/ui/label';
 import { refreshAnalytics } from '@/lib/admin-analytics/actions';
 import { AnalyticsChart } from './charts';
 import { AnalyticsTable } from './table';
-export function AdminNavigation({
-  labels,
-  section,
-}: {
-  labels: Record<string, string>;
-  section: Section | 'giftCredits' | 'renderGallery';
-}) {
-  const params = useSearchParams();
-  return (
-    <nav aria-label={labels.adminNav} className="flex flex-wrap gap-1 border-b pb-4">
-      {SECTIONS.map((key) => (
-        <Button key={key} asChild variant={key === section ? 'secondary' : 'ghost'} size="sm">
-          <Link
-            prefetch={false}
-            aria-current={key === section ? 'page' : undefined}
-            href={`/admin/analytics${key === 'overview' ? '' : `/${key}`}?${params}`}
-          >
-            {labels[key]}
-          </Link>
-        </Button>
-      ))}
-      <Button asChild variant={section === 'renderGallery' ? 'secondary' : 'ghost'} size="sm">
-        <Link
-          prefetch={false}
-          aria-current={section === 'renderGallery' ? 'page' : undefined}
-          href="/admin/renders"
-        >
-          {labels.renderGallery}
-        </Link>
-      </Button>
-      <Button asChild variant={section === 'giftCredits' ? 'secondary' : 'ghost'} size="sm">
-        <Link
-          prefetch={false}
-          aria-current={section === 'giftCredits' ? 'page' : undefined}
-          href="/admin/gift-credits"
-        >
-          {labels.giftCredits}
-        </Link>
-      </Button>
-    </nav>
-  );
-}
+import { useNumberFormat } from './use-number-format';
 export function AdminControls({ labels, range }: { labels: Record<string, string>; range: Range }) {
   const router = useRouter(),
     path = usePathname(),
@@ -156,29 +107,17 @@ export function AdminControls({ labels, range }: { labels: Record<string, string
         </Label>
       </div>
       <p className="text-xs text-muted-foreground">
-        {range.start.slice(0, 16).replace('T', ' ')} → {range.end.slice(0, 16).replace('T', ' ')}{' '}
-        UTC · {labels.buckets}: {range.timezone} · {labels[range.granularity]}
+        {labels.buckets}: {range.timezone} · {labels[range.granularity]}
       </p>
     </div>
   );
 }
 export function DashboardView({ view, labels }: { view: View; labels: Record<string, string> }) {
+  const formatNumber = useNumberFormat();
   const [hasCompare, setCompare] = useState(true);
   const label = (key: string) => labels[key] ?? key;
   return (
     <div className="space-y-6" data-testid="admin-report">
-      {view.notes.includes('profilePlanned') && (
-        <div className="grid gap-4 md:grid-cols-3">
-          {['businessType', 'storePlatform', 'selfReportedCatalog'].map((key) => (
-            <Card key={key}>
-              <CardHeader>
-                <CardTitle>{label(key)}</CardTitle>
-                <CardDescription>{label('profileDetails')}</CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
-      )}
       {view.notes
         .filter((n) =>
           [

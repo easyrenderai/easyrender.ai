@@ -1,20 +1,20 @@
 ---
 
 group: how-to-make-a-3d-model-from-photos
+topic: making
 title: Cómo generar un modelo 3D a partir de fotos
-description: Qué foto usar, cómo revisar los lados que la cámara no vio, qué archivos obtienes y qué no puede hacer un modelo hecho a partir de una sola foto.
+description: "Cómo generar un modelo 3D a partir de fotos: qué foto usar, cómo revisar los lados que la cámara no vio, qué archivos obtienes y sus límites."
 date: 2026-11-15
+updated: 2026-11-30
 keyword: generar modelo 3d a partir de fotos
 author: Jorge Rodríguez
 authorType: person
 cta: Elige una foto nítida de tu catálogo, una silla o un aparador de tres cuartos, y revísala desde todos los ángulos antes de gastar un crédito.
 ---
 
-Para generar un modelo 3D a partir de fotos te basta una foto nítida, con luz uniforme, de un solo objeto, y una herramienta de imagen a 3D que deduzca los lados que la cámara no vio.
+Para generar un modelo 3D a partir de fotos te basta una foto nítida, con luz uniforme, de un solo objeto, y una herramienta de imagen a 3D que deduzca los lados que la cámara no vio. La otra vía es la fotogrametría, que necesita al menos 20 fotos solapadas hechas alrededor de la pieza. En los dos casos, la foto decide casi todo el resultado.
 
-La otra vía es la fotogrametría, que necesita al menos 20 fotos solapadas hechas alrededor de la pieza. En los dos casos, la foto decide casi todo el resultado.
-
-<!-- IMAGE PENDING: reutilizar la ilustración EN de la regadera (mitad metal galvanizado, mitad malla de arcilla y alambre). Pie: «Ilustración, no es un resultado de easyrender: una regadera, mitad metal galvanizado y mitad malla 3D». -->
+![Ilustración de una regadera de metal galvanizado, con una mitad en su metal real y la otra en arcilla gris mate cubierta por una malla blanca, sobre un fondo oscuro](/blog/illustrations/how-to-make-a-3d-model-from-photos/hero.webp "Ilustración, no un resultado de Easy Render: una regadera dibujada mitad en metal galvanizado y mitad como modelo de arcilla con su malla.")
 
 > **¿Una foto o muchas?** Usa una foto existente para una representación visual. Captura fotografías solapadas para registrar la superficie real. En ambos casos, revisa la trasera, la base y las piezas finas.
 
@@ -26,7 +26,7 @@ La fotogrametría une fotos solapadas en un modelo. [Polycam](https://learn.poly
 
 El LiDAR de un iPhone Pro o un iPad Pro mide la profundidad mientras rodeas la pieza. Va rápido con formas grandes y lisas, y pierde los detalles finos, como los barrotes torneados de una silla.
 
-<!-- IMAGE PENDING: diagrama EN «Photogrammetry vs Image-to-3D» traducido. Alt: «La fotogrametría mide lo que vio la cámara; la imagen a 3D parte de una foto y deduce los lados que no se ven». -->
+![Dos vías una junto a otra: la fotogrametría toma de 20 a más de 100 fotos solapadas de un objeto que tienes delante y ve todas sus superficies; la imagen a 3D toma una foto y deduce los lados que no ve](diagram:photo-vs-photogrammetry "La fotogrametría mide lo que vio la cámara. La imagen a 3D parte de una foto, así que los lados que la cámara no vio se deducen de esa imagen. Cifras de fotos de la guía del modo objeto de Polycam.")
 
 Así elegiríamos nosotros, caso por caso:
 
@@ -41,13 +41,13 @@ Las ventajas e inconvenientes de cada vía están en [software de fotogrametría
 
 Las herramientas siguen uno de dos caminos. Unas pasan directamente de la foto al modelo. Otras dibujan primero el objeto desde varios ángulos y luego construyen el modelo a partir de esas vistas, lo que les da más información sobre los lados ocultos.
 
-easyrender sigue el segundo camino y combina varios modelos de IA: uno dibuja las vistas y otro construye la malla. Lo elegimos tras una prueba A/B con fichas reales. Aquella prueba usó un modelo de imagen más grande para la hoja de ángulos; hoy la dibuja uno más barato que aún no hemos probado de la misma forma.
+Easy Render sigue el segundo camino y combina varios modelos de IA: uno dibuja las vistas y otro construye la malla. Lo elegimos tras una prueba A/B con fichas reales.
 
 La primera fase es la hoja de ángulos: una imagen cuadrada dividida en una cuadrícula de 3 × 3. Ocho casillas rodean el objeto en pasos de 45 grados, y la novena lo mira desde arriba. Todas van sobre blanco, con luz suave y el objeto entero centrado.
 
 La segunda fase lee tu foto y esas nueve vistas y construye una malla con textura, es decir, la superficie 3D del objeto con su imagen de color encima.
 
-<!-- IMAGE PENDING: diagrama EN de las 5 fases (foto, hoja de ángulos, revisión, modelo, GLB y USDZ) traducido. Pie: «En easyrender la hoja de ángulos es una previsualización gratis; los créditos solo se gastan en el paso 4, si decides generar el modelo». -->
+![Los cinco pasos de la imagen a 3D en dos fases: una foto, una hoja de ángulos, tu revisión de la trasera y los laterales, y después la generación del modelo y los archivos GLB y USDZ; si la vista previa sale mal, se vuelve a una foto nueva](diagram:image-to-3d-pipeline "El camino en dos fases que siguen los pasos de abajo. En Easy Render la hoja de ángulos es una vista previa gratis, y los créditos solo se gastan en el paso 4, si decides generar el modelo.")
 
 La deducción acierta con la forma general y el color, y falla en lo que una foto no puede enseñar, como lo que hay detrás de un tejido calado. También tira de simetría. Nuestras instrucciones por defecto le piden deducir el lado oculto con prudencia, a partir de la construcción visible, y no inventar nunca logos, textos ni adornos.
 
@@ -59,7 +59,7 @@ La mejor foto muestra el objeto entero, nítido, con luz suave y uniforme, sobre
 
 En muebles, el ángulo de tres cuartos funciona mejor que una vista frontal. De frente, la foto de una butaca esconde lo hondo que es el asiento. De tres cuartos se ven el frente y un lateral a la vez, así que la herramienta tiene menos que deducir.
 
-<!-- IMAGE PENDING: foto de entrada EN (butaca entera, tres cuartos, fondo liso). Alt: «Una buena foto de partida: la butaca entera, de tres cuartos y con fondo liso». -->
+![Una butaca de bouclé con estructura de tubo de acero, fotografiada de tres cuartos sobre fondo blanco](/showcase/armchair.jpg "Una buena foto de partida: la butaca entera, de tres cuartos y con fondo liso.")
 
 El archivo tiene que ser JPEG, PNG o WebP y pesar menos de 4 MB.
 
@@ -86,7 +86,7 @@ Los recortes ayudan, con una pega. Un quitafondos puede dejar un halo claro en l
 
 Las sombras también cuentan como fondo. Una sombra dura bajo una mesa de centro puede convertirse en una losa oscura pegada a las patas, así que merece la pena esperar a un día nublado.
 
-## Paso 3: revisa la previsualización desde todos los ángulos
+## Paso 3: revisa la vista previa desde todos los ángulos
 
 Las buenas herramientas de imagen a 3D enseñan el objeto desde varios lados antes de construir el modelo final. Mira con atención la parte de atrás y los laterales, porque es justo lo que la foto no enseñaba.
 
@@ -94,15 +94,17 @@ Lee la hoja como una hoja de contactos. Cuenta patas, puertas y cajones en todas
 
 La vista cenital revela lo que las demás no muestran. Una pantalla redonda que se vuelve ovalada desde arriba, o un tablero más ancho por un extremo, se ven ahí primero.
 
-<!-- IMAGE PENDING: hoja de ángulos real EN sin retocar. Pie: «La hoja de ángulos gratis que easyrender dibujó a partir de esa foto, sin retocar. La parte de atrás y la vista cenital son deducciones». -->
+![Nueve vistas de la misma butaca de bouclé, de frente, de lado, por detrás y desde arriba, dibujadas a partir de la foto de arriba](/showcase/armchair-angles.jpg "La hoja de ángulos gratis que Easy Render dibujó a partir de esa foto, sin retocar. La parte de atrás y la vista desde arriba son deducciones.")
 
 Algunos fallos se descartan antes de que los veas. Nuestros controles rechazan una hoja de menos de 768 píxeles, una en la que el objeto falta en más de dos casillas y una en la que más de tres de las ocho vistas en círculo son casi copias.
 
 Ese último control salió de las pruebas. En copias pequeñas en escala de grises, dos vistas realmente distintas de un objeto difieren un 3 % o más, y una vista repetida, menos de un 1 %. Una hoja que pega la foto en todas las casillas no le da al modelo nada que reconstruir.
 
-La comprobación del número de piezas requiere una revisión humana. Cuenta puertas, cajones y patas en cada casilla frente a la pieza real antes de generar el modelo. Si la previsualización está mal, cambia la foto o añádele una nota en lugar de repetir con lo mismo.
+La comprobación del número de piezas requiere una revisión humana. Cuenta puertas, cajones y patas en cada casilla frente a la pieza real antes de generar el modelo. Si la vista previa está mal, cambia la foto o añádele una nota en lugar de repetir con lo mismo.
 
-easyrender acepta una nota corta con cada foto para lo que la foto esconde: «cuatro puertas», «trasera abierta», «tiradores de latón». La vista previa de ángulos es gratuita dentro de tu cupo diario. Puedes revisarla antes de decidir si generas el modelo 3D. La vista previa lleva una marca de agua; arriba se muestra un ejemplo finalizado. [Sube una foto](/es#try)
+Easy Render acepta una nota corta con cada foto para lo que la foto esconde: «cuatro puertas», «trasera abierta», «tiradores de latón». La hoja de arriba es una salida real de Easy Render a partir de la foto del paso 1. La vista previa es gratis, dos al día sin créditos, y solo gastas créditos si generas el modelo.
+
+Las vistas previas gratis llevan marca de agua; la de arriba es un ejemplo terminado. [Sube una foto](/es#try)
 
 ## Paso 4: genera el modelo y descarga los archivos
 
@@ -112,13 +114,13 @@ Nuestra generación pide una textura de 2048 píxeles y devuelve una sola malla 
 
 Los seis modelos de nuestro escaparate van de 14.590 triángulos en un jarrón de barro a 69.910 en una mesita de noche con cajones. Los seis quedan por debajo de los 100.000 triángulos que [Scene Viewer de Google](https://developers.google.com/ar/develop/scene-viewer) recomienda como máximo.
 
-<!-- IMAGE PENDING: visor 3D con el GLB EN de la butaca (25.879 triángulos, 608 KB). Pie: «El modelo que easyrender generó a partir de esa foto y su hoja de ángulos. Gíralo para revisar la parte de atrás y mira el tejido con luz neutra antes de publicarlo». -->
+![La butaca de bouclé como modelo 3D con textura, generado a partir de la foto del paso 1 y mostrado en un visor 3D](/showcase/armchair.glb "El modelo que Easy Render generó a partir de esa foto y su hoja de ángulos, con las texturas comprimidas para esta página: 25.879 triángulos, 608 KB. Gíralo para revisar la parte de atrás y mira el tejido con luz neutra antes de publicarlo.")
 
 Un GLB se abre en Blender (Archivo, Importar, glTF 2.0) y en visores gratuitos del navegador, como el [Babylon.js Sandbox](https://sandbox.babylonjs.com/). En Blender, activa Estadísticas en las superposiciones del visor para ver los triángulos. Ábrelo una vez antes de usarlo en ningún sitio y gíralo despacio.
 
-easyrender te da los dos archivos con cada modelo terminado. El USDZ se convierte a partir del GLB en tu navegador al descargarlo, así que los dos siempre coinciden. La realidad aumentada está incluida, y los visores de RA colocan el modelo con el tamaño guardado en el archivo, así que deja las medidas reales en el anuncio.
+Easy Render te da los dos archivos con cada modelo terminado. El USDZ se convierte a partir del GLB en tu navegador al descargarlo, así que los dos siempre coinciden. La realidad aumentada está incluida, y los visores de RA colocan el modelo con el tamaño guardado en el archivo, así que deja las medidas reales en el anuncio.
 
-Qué hay dentro de cada archivo lo explican [qué es un archivo GLB](/es/guias/archivo-glb) y [qué es un archivo USDZ](/es/guias/archivo-usdz).
+Qué hay dentro de cada archivo lo explican [qué es un archivo USDZ](/es/guias/archivo-usdz) y [GLB frente a glTF](/es/guias/glb-vs-gltf). Si solo quieres echar un vistazo, el [visor 3D de Easy Render](/es/visor-3d) abre el GLB en el navegador sin subirlo a ningún sitio.
 
 ## ¿Qué suele fallar y cómo se arregla?
 
@@ -145,7 +147,7 @@ Fija el listón antes de mirar, o todos los modelos te parecerán bien. Estas so
 4. El archivo se abre en un visor del navegador, en un iPhone y en un móvil Android.
 5. El archivo cumple los límites de la plataforma. [Shopify](https://help.shopify.com/es/manual/products/product-media/product-media-types) admite modelos 3D de hasta 500 MB, y Scene Viewer recomienda 10 MB y 100.000 triángulos.
 
-Si falla la 1 o la 2, vuelve al paso 1 con otra foto o con una nota. Si solo falla la 5, basta con comprimirlo, y la guía del GLB explica cómo.
+Si falla la 1 o la 2, vuelve al paso 1 con otra foto o con una nota. Si solo falla la 5, basta con comprimirlo, como explica [cómo comprimir un archivo GLB](/es/guias/comprimir-glb).
 
 ## Qué no puede hacer un modelo hecho con una sola foto
 
@@ -163,7 +165,7 @@ Una, para la imagen a 3D con IA, que deduce los lados que no ve. La fotogrametr�
 
 ### ¿Qué resolución debe tener la foto?
 
-Al menos 800 píxeles en el lado más corto, y más si los tienes. easyrender rechaza las fotos de menos de 400, avisa por debajo de 800 y revisa el desenfoque. A partir de ahí manda la nitidez: amplía un borde al 100 % y, si no se ve la veta o el trenzado, el modelo tampoco lo enseñará.
+Al menos 800 píxeles en el lado más corto, y más si los tienes. Easy Render rechaza las fotos de menos de 400, avisa por debajo de 800 y revisa el desenfoque. A partir de ahí manda la nitidez: amplía un borde al 100 % y, si no se ve la veta o el trenzado, el modelo tampoco lo enseñará.
 
 ### ¿La imagen a 3D es lo mismo que la fotogrametría?
 
@@ -171,8 +173,8 @@ No. La fotogrametría mide el objeto a partir de muchas fotos reales, así que c
 
 ### ¿Es gratis convertir una foto en un modelo 3D?
 
-Conviene distinguir la previsualización del archivo final. La mayoría de las herramientas tiene un plan gratuito o una previsualización gratis y luego cobra por modelo o por suscripción. En easyrender la previsualización es gratis, dos al día sin créditos, y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}), a {{creditPrice}} el crédito.
+Conviene distinguir la vista previa del archivo final. La mayoría de las herramientas tiene un plan gratuito o una vista previa gratis y luego cobra por modelo o por suscripción. En Easy Render la vista previa es gratis, dos al día sin créditos, y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}), a {{creditPrice}} el crédito, según la [página de precios de Easy Render](/es/precios).
 
 ### ¿Se puede imprimir en 3D un modelo hecho a partir de una foto?
 
-Tómalo como un modelo para pantallas, no para imprimir. La foto no enseñaba todos los lados y el modelo no trae un tamaño medido, así que la pieza impresa no coincidiría con la real. easyrender exporta GLB y USDZ para la web y la RA, no archivos de impresión. Para ese uso necesitas un modelo preparado específicamente para impresión.
+Tómalo como un modelo para pantallas, no para imprimir. La foto no enseñaba todos los lados y el modelo no trae un tamaño medido, así que la pieza impresa no coincidiría con la real. Easy Render exporta GLB y USDZ para la web y la RA, no archivos de impresión. Para ese uso necesitas un modelo preparado específicamente para impresión.

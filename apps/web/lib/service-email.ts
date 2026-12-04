@@ -41,6 +41,36 @@ export function authServiceUrl(
   if (project) url.searchParams.set('next', project);
   return url.href;
 }
+// The queue's refusals that are outcomes, not faults: the address hit the hourly limit, or it is
+// suppressed after a bounce or complaint (`service_email_unavailable`).
+const EXPECTED_QUEUE_REFUSALS = new Set([
+  'service_email_rate_limited',
+  'service_email_unavailable',
+]);
+
+export type ServiceEmailQueueFailure = {
+  // Safe to log: the queue's error code or the failing error's class, never the address or link.
+  reason: string;
+  isExpected: boolean;
+  isRateLimited: boolean;
+};
+
+// Classifies why `queueAuthServiceEmail` threw, so an expected refusal is answered honestly and
+// only a real fault reaches the error tracker, with a reason that says which one it was.
+export function serviceEmailQueueFailure(error: unknown): ServiceEmailQueueFailure {
+  const code =
+    error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
+      ? error.code
+      : null;
+  const name = error instanceof Error ? error.name : typeof error;
+  const isExpected = code !== null && EXPECTED_QUEUE_REFUSALS.has(code);
+  return {
+    reason: isExpected ? (code as string) : code ? `${name}:${code}` : name,
+    isExpected,
+    isRateLimited: code === 'service_email_rate_limited',
+  };
+}
+
 export async function queueAuthServiceEmail(
   purpose: 'verify_email' | 'reset_password',
   data: { user: { id: string; email: string }; token: string },

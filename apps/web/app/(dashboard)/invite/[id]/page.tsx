@@ -5,6 +5,7 @@ import {
   serviceEmailAvailable,
 } from '@easyrender/core';
 import { isCreditInviteId } from '@easyrender/core/credit-gift-policy';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -16,12 +17,20 @@ import { DEFAULT_LOCALE, isRoutableLocale } from '@/i18n/config';
 import { currentUser } from '@/lib/actor';
 import { localizedAuthPath } from '@/lib/app-locale';
 import { authServiceCopy } from '@/lib/auth-service-copy';
+import { SITE_NAME } from '@/lib/seo/site';
 
-export const metadata = { robots: { index: false, follow: false }, referrer: 'no-referrer' };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('DashboardNav');
+  return {
+    title: `${t('credits')} · ${SITE_NAME}`,
+    robots: { index: false, follow: false },
+    referrer: 'no-referrer',
+  };
+}
 
 async function redeem(id: string) {
   'use server';
-  if (!isCreditInviteId(id)) redirect('/dashboard');
+  if (!isCreditInviteId(id)) redirect('/library');
   const user = await currentUser();
   if (user) await redeemCreditInvite(id, user.id);
   redirect(`/invite/${id}`);
@@ -86,7 +95,7 @@ export default async function CreditInvitePage({ params }: PageProps<'/invite/[i
           )}
           {wasUsed && (
             <Button asChild>
-              <Link href="/dashboard">{t('createModel')}</Link>
+              <Link href="/library">{t('createModel')}</Link>
             </Button>
           )}
           {!details && user && <SignOutButton />}

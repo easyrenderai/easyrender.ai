@@ -1,10 +1,11 @@
 ---
 
 group: 3d-models-for-ecommerce
+topic: stores
 title: "Modèles 3D pour l’e-commerce : comment les obtenir"
 description: "La 3D en e-commerce : ce qu’un modèle 3D apporte à une fiche produit, les fichiers utiles (GLB et USDZ), quatre façons d’en obtenir un et les limites."
 date: 2026-11-13
-updated: 2026-11-13
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: modèle 3d pour ecommerce
@@ -13,14 +14,14 @@ cta: "Choisis un meuble qui a du volume, un fauteuil ou une enfilade, et regarde
 
 Faire de la 3D en e-commerce, c’est donner à un produit un modèle 3D, en général un GLB ou un USDZ, que l’acheteur fait tourner à l’écran et, sur téléphone, place dans sa pièce en réalité augmentée. On l’obtient de quatre façons : un modeleur 3D, les fichiers CAO du fabricant, un scan, ou l’IA à partir d’une photo.
 
-![Illustration d’un mocassin en cuir marron à côté de sa boîte, l’avant du mocassin en vrai cuir et le talon en argile grise mate sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustration, pas un résultat easyrender : un mocassin dessiné moitié en cuir, moitié en argile avec un maillage filaire, à côté de sa boîte.")
+![Illustration d’un mocassin en cuir marron à côté de sa boîte, l’avant du mocassin en vrai cuir et le talon en argile grise mate sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustration, pas un résultat Easy Render : un mocassin dessiné moitié en cuir, moitié en argile avec un maillage filaire, à côté de sa boîte.")
 
 ## Qu’apporte un modèle 3D à une fiche produit ?
 
 Une photo montre le point de vue que tu as choisi. Un modèle 3D laisse l’acheteur choisir : l’arrière d’une bibliothèque, le dessous d’une table basse, l’épaisseur du coussin d’un fauteuil bas.
 
 ![Un fauteuil pivotant gris capitonné sur sa photo de catalogue, vu de dos et de trois-quarts](/showcase/swivel-chair.jpg "La photo de catalogue : une seule vue, de dos, choisie par le photographe.")
-![Le même fauteuil pivotant gris sous forme de modèle 3D dans une visionneuse, que l’acheteur peut faire tourner pour voir la face et l’assise](/showcase/swivel-chair.glb "Le modèle qu’easyrender a construit à partir de cette photo : c’est l’acheteur qui choisit la vue. La face est une estimation, car la photo ne montre que le dos.")
+![Le même fauteuil pivotant gris sous forme de modèle 3D dans une visionneuse, que l’acheteur peut faire tourner pour voir la face et l’assise](/showcase/swivel-chair.glb "Le modèle qu’Easy Render a construit à partir de cette photo : c’est l’acheteur qui choisit la vue. La face est une estimation, car la photo ne montre que le dos.")
 
 Sur iPhone et iPad, un fichier USDZ s’ouvre dans [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) et place l’objet dans la pièce à travers la caméra. Sur Android, [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) de Google fait de même avec un GLB.
 
@@ -44,7 +45,7 @@ Un GLB pour le web et Android, un USDZ pour la réalité augmentée sur les appa
 
 ### Les modèles 3D sur Shopify
 
-[Shopify accepte les modèles 3D comme médias produit](https://help.shopify.com/fr/manual/products/product-media/product-media-types), en GLB ou en USDZ, jusqu’à 500 Mo, au même endroit que les photos. Au-delà de 15 Mo, la géométrie et les textures sont optimisées à l’import. Shopify convertit chaque modèle pour qu’il existe toujours une version GLB et une version USDZ.
+[Shopify accepte les modèles 3D comme médias produit](https://help.shopify.com/fr/manual/products/product-media/product-media-types), en GLB ou en USDZ, jusqu’à 500 Mo, au même endroit que les photos. Au-delà de 15 Mo, la géométrie et les textures sont optimisées à l’import. Shopify convertit chaque modèle pour qu’il existe toujours une version GLB et une version USDZ. Chaque étape de l’import, du thème à la réalité augmentée, est détaillée dans [ajouter des modèles 3D aux produits Shopify](/fr/guides/modeles-3d-shopify).
 
 ### WooCommerce et sites sur mesure
 
@@ -87,11 +88,11 @@ Verdict : la meilleure voie pour des pièces texturées qui sont dans ta réser
 
 ### Le générer avec l’IA à partir d’une photo
 
-Les outils d’image vers 3D comme Meshy, Tripo et easyrender partent d’une seule image. C’est la seule voie quand tu as une photo fournisseur et pas d’accès au produit. La photo ne montre qu’un côté : contrôle l’arrière dans l’aperçu avant de garder le modèle.
+Les outils d’image vers 3D comme Meshy, Tripo et Easy Render partent d’une seule image. C’est la seule voie quand tu as une photo fournisseur et pas d’accès au produit. La photo ne montre qu’un côté : contrôle l’arrière dans l’aperçu avant de garder le modèle.
 
-![Neuf vues d’un vase en grès mat, dessinées à partir d’une seule photo produit](/showcase/vase-angles.jpg "Une planche de vues qu’easyrender a dessinée à partir d’une photo d’un vase en grès, sans retouche. Les objets ronds et mats comme celui-ci sont le cas facile.")
+![Neuf vues d’un vase en grès mat, dessinées à partir d’une seule photo produit](/showcase/vase-angles.jpg "Une planche de vues qu’Easy Render a dessinée à partir d’une photo d’un vase en grès, sans retouche. Les objets ronds et mats comme celui-ci sont le cas facile.")
 
-Verdict : la voie pour un catalogue construit à partir de photos fournisseur. Les logos fins, les tressages ajourés et une face que la photo n’a jamais montrée se lisent plus difficilement sur une seule image. Chaque voie, avec ce qu’elle demande et là où elle échoue, est détaillée dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
+Verdict : la voie pour un catalogue construit à partir de photos fournisseur. Les logos fins, les tressages ajourés et une face que la photo n’a jamais montrée se lisent plus difficilement sur une seule image. Quelle que soit la voie, le fichier livré se contrôle de la même façon : [le fichier GLB : l’ouvrir, le vérifier, l’alléger](/fr/guides/fichier-glb) détaille ces vérifications.
 
 Le choix entre faire appel à quelqu’un et partir d’une photo est traité dans [modeleur 3D ou IA](/fr/comparatifs/modeleur-3d-ou-ia). Deux de ces outils sont examinés de plus près dans [Meshy](/fr/comparatifs/meshy) et [Tripo](/fr/comparatifs/tripo).
 
@@ -110,7 +111,7 @@ Pour un grand catalogue, compare les options de traitement par lots et le prix p
 Voici l’ordre que nous suivrions pour un premier lot :
 
 1. Choisis cinq produits avec les quatre questions ci-dessus.
-2. Faites chaque modèle par la voie qui lui convient.
+2. Fais chaque modèle par la voie qui lui convient.
 3. Contrôle chaque modèle : le nombre de pieds et de portes, l’arrière, la texture en plein écran.
 4. Adapte chaque fichier aux limites de la visionneuse : textures de 2 048 pixels ou moins, géométrie compressée si ta visionneuse le permet.
 5. Importe avec les outils de la plateforme, comme les médias produit de Shopify.
@@ -165,7 +166,7 @@ Assez léger pour un téléphone en données mobiles. Scene Viewer de Google rec
 
 ### Combien coûte un modèle 3D pour l’e-commerce ?
 
-Cela dépend de la voie. Les modeleurs facturent au modèle selon la complexité, les applications de scan fonctionnent le plus souvent par abonnement, et les outils d’IA facturent au modèle ou au mois. Chez easyrender, l’aperçu est gratuit et un modèle terminé coûte {{renderCredits}} crédits ({{renderPrice}}) ; les crédits s’achètent à l’unité, ou {{proCredits}} par mois avec Pro pour {{proPrice}}.
+Cela dépend de la voie. Les modeleurs facturent au modèle selon la complexité, les applications de scan fonctionnent le plus souvent par abonnement, et les outils d’IA facturent au modèle ou au mois. Chez Easy Render, l’aperçu est gratuit et un modèle terminé coûte {{renderCredits}} crédits ({{renderPrice}}) ; les crédits s’achètent à l’unité, ou {{proCredits}} par mois avec Pro pour {{proPrice}}, comme l’indique la [page des tarifs d’Easy Render](/fr/tarifs).
 
 ### Peut-on se fier aux dimensions du modèle en réalité augmentée ?
 

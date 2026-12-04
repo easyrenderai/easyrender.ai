@@ -51,11 +51,14 @@ export function ModelViewer({ id, version }: { id: string; version: string }) {
     setPhase('downloading');
     (async () => {
       try {
-        const file = new File(new Directory(Paths.cache), `render-${id}-${version}.glb`);
-        const saved = await File.downloadFileAsync(modelUrl(id), file, {
-          headers: await authHeaders(),
-          idempotent: true,
-        });
+        const file = new File(new Directory(Paths.cache), `render-${id}-${version}-view.glb`);
+        const saved =
+          file.exists && file.size > 0
+            ? file
+            : await File.downloadFileAsync(modelUrl(id), file, {
+                headers: await authHeaders(),
+                idempotent: true,
+              });
         const base64 = await saved.base64();
         if (!controller.signal.aborted) {
           setDataUrl(`data:model/gltf-binary;base64,${base64}`);

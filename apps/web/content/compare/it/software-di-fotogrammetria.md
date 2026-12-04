@@ -12,7 +12,7 @@ cta: Se del pezzo hai solo una foto di catalogo, guardalo gratis da ogni angolaz
 
 Un software di fotogrammetria costruisce un modello 3D da molte foto sovrapposte di un oggetto che hai davanti. Le scelte più comuni sono RealityScan, Agisoft Metashape, Meshroom, Polycam e 3DF Zephyr. Se hai una sola foto, come lo scatto di catalogo di un fornitore, non puoi usare la fotogrammetria, e la strada è uno strumento da immagine a 3D.
 
-![Illustrazione di un busto in marmo incrinato, metà nella sua pietra reale e metà in argilla grigia opaca coperta da un reticolo bianco, con sottili piramidi di ripresa bianche intorno, su fondo scuro](/compare/illustrations/photogrammetry-software/hero.webp "Illustrazione, non un risultato di easyrender: un busto in marmo disegnato metà come pietra scolpita, metà come superficie in argilla con reticolo, con le piramidi di ripresa delle fotocamere intorno.")
+![Illustrazione di un busto in marmo incrinato, metà nella sua pietra reale e metà in argilla grigia opaca coperta da un reticolo bianco, con sottili piramidi di ripresa bianche intorno, su fondo scuro](/compare/illustrations/photogrammetry-software/hero.webp "Illustrazione, non un risultato di Easy Render: un busto in marmo disegnato metà come pietra scolpita, metà come superficie in argilla con reticolo, con le piramidi di ripresa delle fotocamere intorno.")
 
 ## Ti serve davvero un software di fotogrammetria?
 
@@ -58,7 +58,7 @@ Polycam è un'opzione per cominciare se vuoi scansionare dal telefono, e i suoi 
 
 Il metodo da immagine a 3D parte da una sola foto e stima i lati che la fotocamera non ha visto. Non fa corrispondere punti tra foto, quindi non gli servono sovrapposizione, giri o base rotante. Gli serve uno scatto nitido e ben illuminato dell'oggetto intero su sfondo semplice.
 
-easyrender lavora così, in due fasi. Prima disegna una tavola delle angolazioni gratuita: nove viste dell'oggetto, otto intorno a passi di 45 gradi e una dall'alto. Controlli la tavola, e spendi crediti solo quando ti convince.
+Easy Render lavora così, in due fasi. Prima disegna una tavola delle angolazioni gratuita: nove viste dell'oggetto, otto intorno a passi di 45 gradi e una dall'alto. Controlli la tavola, e spendi crediti solo quando ti convince.
 
 Poi il sistema usa quelle nove viste e crea un unico modello con texture, da scaricare in GLB e USDZ. Un modello costa {{renderCredits}} crediti ({{renderPrice}}), e la [pagina dei prezzi](/it/prezzi) elenca i pacchetti. [Carica una foto](/it#try) per vedere gratis la tavola delle angolazioni.
 

@@ -4,6 +4,29 @@ import {
   redactMailingTokens,
   type TelemetryEvent,
 } from './mailing-privacy';
+import { isForeignStackOverflow } from './sentry-noise';
+
+function isFeedbackLocation(value: unknown): boolean {
+  return typeof value === 'string' && /\/api\/renders\/[^/?\s]+\/feedback(?:[?\s]|$)/.test(value);
+}
+
+// Feedback may contain contact details despite the form's hint. Exclude the whole request,
+// including error payloads and spans, so the SDK never exports its body.
+function filterPrivateTelemetry<T extends TelemetryEvent>(event: T): T | null {
+  const locations = [
+    event.request?.url,
+    event.transaction,
+    ...Object.values(event.contexts?.trace?.data ?? {}),
+  ];
+  if (locations.some(isFeedbackLocation)) return null;
+  return filterMailingTelemetry(event);
+}
+
+function filterPrivateBreadcrumb<T>(crumb: T): T | null {
+  const data = (crumb as { data?: Record<string, unknown> }).data;
+  if (Object.values(data ?? {}).some(isFeedbackLocation)) return null;
+  return redactMailingTokens(crumb);
+}
 
 // Options every Sentry runtime (server, edge) shares so a private link never leaves the app.
 //
@@ -14,9 +37,9 @@ import {
 // filter below (dropped on a token route, token redacted everywhere else).
 export const mailingPrivacyOptions = {
   traceLifecycle: 'static',
-  beforeSend: filterMailingTelemetry,
-  beforeSendTransaction: filterMailingTelemetry,
-  beforeBreadcrumb: redactMailingTokens,
+  beforeSend: filterPrivateTelemetry,
+  beforeSendTransaction: filterPrivateTelemetry,
+  beforeBreadcrumb: filterPrivateBreadcrumb,
 } as const;
 
 /**
@@ -28,10 +51,11 @@ export function browserPrivacyOptions(getHref: () => string) {
   return {
     enabled: !isTokenPage(),
     traceLifecycle: 'static',
-    beforeSend: <T extends TelemetryEvent>(event: T) =>
-      isTokenPage() ? null : filterMailingTelemetry(event),
+    beforeSend: <T extends TelemetryEvent & Parameters<typeof isForeignStackOverflow>[0]>(
+      event: T,
+    ) => (isTokenPage() || isForeignStackOverflow(event) ? null : filterPrivateTelemetry(event)),
     beforeSendTransaction: <T extends TelemetryEvent>(event: T) =>
-      isTokenPage() ? null : filterMailingTelemetry(event),
-    beforeBreadcrumb: <T>(crumb: T) => (isTokenPage() ? null : redactMailingTokens(crumb)),
+      isTokenPage() ? null : filterPrivateTelemetry(event),
+    beforeBreadcrumb: <T>(crumb: T) => (isTokenPage() ? null : filterPrivateBreadcrumb(crumb)),
   } as const;
 }

@@ -1,10 +1,11 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Fichas de producto con n8n: imágenes, texto y 3D"
 description: "Prepara fichas de producto con n8n: datos verificados, imágenes, un modelo 3D revisado y un borrador en tu tienda, con aprobación antes de gastar."
 date: 2026-11-18
-updated: 2026-11-18
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "n8n fichas de producto"
@@ -13,7 +14,7 @@ cta: "Empieza con la foto de un producto. Revisa la previsualización gratis ant
 
 Para crear fichas de producto con n8n, conecta los datos verificados del catálogo con dos ramas: texto y contenido visual. Genera las imágenes, revísalas, construye el modelo 3D aprobado y reúne todo por SKU en un borrador de tu tienda. Conserva por separado las autorizaciones de gasto y publicación para saber qué se ha aceptado.
 
-![Ilustración de lámpara de mesa, mitad sólida y mitad en malla](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Ilustración editorial hecha en Blender.")
+![Ilustración de una lámpara de mesa con pantalla melocotón y base de terracota, la mitad izquierda en color y la derecha en arcilla gris bajo una malla alámbrica blanca, sobre fondo oscuro](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Ilustración, no un resultado de Easy Render: una lámpara de mesa dibujada mitad en color y mitad como modelo de arcilla con su malla.")
 
 > **Una ficha completa necesita más que una descripción.** Guarda juntos los datos del producto, las imágenes, el modelo 3D y el estado de publicación. Una generación terminada es un paso hacia una ficha aprobada.
 
@@ -35,9 +36,9 @@ La [plantilla de n8n para crear fichas en Shopify](https://n8n.io/workflows/1169
 
 ## Así queda una ficha antes de pasar por n8n
 
-Usa un producto conocido para revisar la salida que quieres obtener. En este ejemplo, la foto y el GLB públicos del jarrón permiten comprobar el tipo de archivo que llegará a la ficha. Lo que sigue es una muestra de revisión de medios, con una hoja de ángulos y un modelo existentes de easyrender.
+Usa un producto conocido para revisar la salida que quieres obtener. En este ejemplo, la foto y el GLB públicos del jarrón permiten comprobar el tipo de archivo que llegará a la ficha. Lo que sigue es una muestra de revisión de medios, con una hoja de ángulos y un modelo existentes de Easy Render.
 
-![Foto original del jarrón, hoja de ángulos y captura del modelo 3D, de izquierda a derecha](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Activos de ejemplo de easyrender. La hoja contiene vistas generadas. La imagen de la derecha es una captura del modelo.")
+![Foto original del jarrón, hoja de ángulos y captura del modelo 3D, de izquierda a derecha](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Activos de ejemplo de Easy Render. La hoja contiene vistas generadas. La imagen de la derecha es una captura del modelo.")
 
 | Campo a revisar           | Muestra                                               |
 | ------------------------- | ----------------------------------------------------- |
@@ -59,7 +60,7 @@ En n8n 2.48.5 cambiamos a propósito el orden de los archivos de tres SKU de eje
 | TABLE-DEMO-01 | v3                | Borrador con GLB de 326.872 bytes |
 | CHAIR-DEMO-01 | v3 con modelo v2  | Pendiente de revisión             |
 
-La ejecución cubre la unión y validación de archivos existentes. La generación de imágenes, la construcción 3D de pago y la publicación en tienda requieren su propia prueba. [Importar el flujo de ejemplo](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json), [ver el resultado de la ejecución](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
+Esta ejecución comprueba cómo se unen las ramas y cómo se validan los archivos antes de gastar ningún crédito. [Importa el flujo de ejemplo](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) en tu instancia y compara tu ejecución con el [resultado registrado de la ejecución](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
 
 ## ¿Qué información debe venir del catálogo?
 
@@ -105,7 +106,9 @@ Utiliza el nodo [HTTP Request de n8n](https://docs.n8n.io/integrations/builtin/c
 
 Los campos y rutas están en el [esquema de la API desplegada](https://easyrender.ai/api/openapi.json). La petición REST de imágenes no ofrece el campo `maxCredits` de la construcción 3D. Controla su autorización en el flujo y utiliza una clave dedicada con un límite de créditos.
 
-Si quieres empezar sin pagar un conjunto de imágenes, usa la [API de previsualización gratuita](https://easyrender.ai/api/openapi.json). El flujo llama a `POST /api/renders`, se detiene para revisar y mantiene separada la construcción posterior. Es la ruta adecuada para evaluar una pieza antes de preparar la ficha completa.
+Si quieres empezar sin pagar un conjunto de imágenes, usa la ruta de previsualización gratuita de la [API de imagen a 3D de Easy Render](/es/api-imagen-a-3d). El flujo llama a `POST /api/renders`, se detiene para revisar y mantiene separada la construcción posterior. Es la ruta adecuada para evaluar una pieza antes de preparar la ficha completa.
+
+La guía para [integrar el 3D en un flujo de n8n](/es/guias/integrar-3d-flujo-n8n) monta esa ruta nodo a nodo, con consultas acotadas y reintentos seguros. Si prefieres que una persona describa la tarea en un chat, el [servidor MCP de Easy Render](/es/mcp) ofrece la misma previsualización y la misma construcción como herramientas para agentes.
 
 ## ¿Cómo mantienes unidos el texto y las imágenes correctos?
 
@@ -123,7 +126,7 @@ No presentes las vistas generadas como nuevas fotografías de la lámpara físic
 
 ## ¿Cómo llegan los archivos a Shopify u otra tienda?
 
-Un endpoint privado del modelo no es una URL pública de contenido multimedia. Descarga el archivo desde n8n con autenticación y súbelo después mediante el flujo admitido por la plataforma. La credencial de easyrender debe quedarse en sus propias peticiones, nunca en el escaparate, el nombre del archivo o una petición a Shopify.
+Un endpoint privado del modelo no es una URL pública de contenido multimedia. Descarga el archivo desde n8n con autenticación y súbelo después mediante el flujo admitido por la plataforma. La credencial de Easy Render debe quedarse en sus propias peticiones, nunca en el escaparate, el nombre del archivo o una petición a Shopify.
 
 La [documentación multimedia de Shopify](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) separa subida, procesamiento y asociación al producto. Sigue esa secuencia para la versión de API de tu tienda. Guarda los identificadores devueltos y confirma que el procesamiento ha terminado antes de marcar la entrega como completada.
 
@@ -159,9 +162,9 @@ Puede coordinar el trabajo, pero una foto no verifica las especificaciones del p
 
 La previsualización gratuita y el conjunto de imágenes de pago son rutas distintas. Las vistas de producto consumen créditos y la construcción 3D posterior tiene su propio cargo pendiente. Consulta el presupuesto de la cuenta antes de cada operación e incluye los costes del modelo de lenguaje y del alojamiento de n8n.
 
-### ¿Necesito un nodo nativo de easyrender en n8n?
+### ¿Necesito un nodo nativo de Easy Render en n8n?
 
-Puedes empezar con los nodos HTTP Request incluidos en n8n y el contrato REST publicado por easyrender. Configura el método, los encabezados y la respuesta de cada petición. Después valora un nodo específico según las operaciones que necesites y su disponibilidad en tu entorno.
+Puedes empezar con los nodos HTTP Request incluidos en n8n y el contrato REST publicado por Easy Render. Configura el método, los encabezados y la respuesta de cada petición. Después valora un nodo específico según las operaciones que necesites y su disponibilidad en tu entorno.
 
 ### ¿El flujo publicará los productos automáticamente?
 

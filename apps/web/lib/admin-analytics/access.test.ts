@@ -20,8 +20,8 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 describe('admin HTTP access before streaming', () => {
-  it.each(['/admin/analytics', '/admin/renders'])(
-    'returns an actual 404 to signed-in non-admins on %s',
+  it.each(['/admin/analytics', '/admin/renders', '/admin/customers', '/admin/customers/export'])(
+    'redirects signed-in non-admins to the app on %s',
     async (path) => {
       vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
       session.user = { email: 'reader@example.test' };
@@ -30,12 +30,13 @@ describe('admin HTTP access before streaming', () => {
           headers: { cookie: 'better-auth.session_token=local-fixture' },
         }),
       );
-      expect(response.status).toBe(404);
+      expect(response.status).toBe(307);
+      expect(response.headers.get('location')).toBe('http://localhost:3207/dashboard');
       expect(response.headers.get('x-robots-tag')).toBe('noindex, nofollow');
       expect(response.headers.get('cache-control')).toBe('private, no-store');
     },
   );
-  it('returns an actual 404 to non-admins on the gift credits page', async () => {
+  it('redirects non-admins on the gift credits page', async () => {
     vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
     session.user = { email: 'reader@example.test', emailVerified: true };
     const response = await proxy(
@@ -43,7 +44,8 @@ describe('admin HTTP access before streaming', () => {
         headers: { cookie: 'better-auth.session_token=local-fixture' },
       }),
     );
-    expect(response.status).toBe(404);
+    expect(response.status).toBe(307);
+    expect(response.headers.get('location')).toBe('http://localhost:3207/dashboard');
   });
   it('redirects anonymous requests with the requested range', async () => {
     const response = await proxy(

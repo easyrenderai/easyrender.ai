@@ -8,12 +8,16 @@ import { getFile, putFile } from './storage';
 
 /**
  * Stores the viewing copy of a model and returns its key: the original's key when the file could
- * not be made lighter, and null when storing failed (the copy is then made on first view).
+ * not be made lighter, and null when storing failed (the copy is then made on first view). The
+ * original's key may still be on its way (its upload runs alongside this work).
  */
-export async function storeViewModel(original: Uint8Array, glbKey: string): Promise<string | null> {
+export async function storeViewModel(
+  original: Uint8Array,
+  glbKey: string | Promise<string>,
+): Promise<string | null> {
   try {
     const light = await optimizeGlbForViewing(original);
-    if (!light) return glbKey;
+    if (!light) return await glbKey;
     return await putFile('models/model-view.glb', light, 'model/gltf-binary');
   } catch (error) {
     reportError(error, { stage: 'view_model' });

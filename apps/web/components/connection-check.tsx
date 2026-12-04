@@ -61,7 +61,6 @@ export function ConnectionCheck({ apiKey }: { apiKey?: string | null }) {
       <h3 id={`${id}-title`} className="text-sm font-medium">
         {t('title')}
       </h3>
-      <p className="text-xs text-muted-foreground">{t('description')}</p>
       {apiKey && (
         <Button
           variant="outline"

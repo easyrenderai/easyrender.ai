@@ -9,10 +9,19 @@ import { ROUTES } from './lib/seo/routes';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
-const STATIC_MEDIA_PATHS = ['/studio/:path*', '/showcase/:path*'];
+const STATIC_MEDIA_PATHS = [
+  '/studio/:path*',
+  '/showcase/:path*',
+  '/motion/:path*',
+  '/blog/:path*',
+  '/compare/:path*',
+];
 
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_GA_MEASUREMENT_ID: gaMeasurementId() },
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'recharts', 'radix-ui'],
+  },
   images: {
     qualities: [75, 85],
     localPatterns: [

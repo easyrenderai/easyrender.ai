@@ -37,20 +37,47 @@ export const setUnauthorizedHandler = (handler: (() => void) | null) => {
 };
 
 // better-auth checks the Origin of cookie requests; native fetch sends none, so send the site's own.
-const ORIGIN = API_URL.startsWith('http://localhost') ? API_URL : 'https://easyrender.ai';
+const ORIGIN = (() => {
+  try {
+    return new URL(API_URL).origin;
+  } catch {
+    return 'https://easyrender.ai';
+  }
+})();
 
 export async function authHeaders(): Promise<Record<string, string>> {
   const cookie = await getCookie();
   return { origin: ORIGIN, ...(cookie ? { cookie } : {}) };
 }
 
-async function call(path: string, init: RequestInit = {}): Promise<Response> {
-  const response = await fetch(`${API_URL}${path}`, {
-    ...init,
-    // The cookie is managed by hand; keep the native cookie jar out of it.
-    credentials: 'omit',
-    headers: { ...(await authHeaders()), ...(init.headers as Record<string, string>) },
-  });
+// Proves the request comes from the app, not a browser: the server skips BotID for it only when the
+// key matches (apps/web/lib/bot-check.ts). Unset in local builds, then BotID applies as for any client.
+const APP_KEY = process.env.EXPO_PUBLIC_APP_KEY;
+const DEFAULT_TIMEOUT_MS = 15_000;
+
+async function call(
+  path: string,
+  init: RequestInit = {},
+  timeoutMs = DEFAULT_TIMEOUT_MS,
+): Promise<Response> {
+  const controller = init.signal ? null : new AbortController();
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      ...init,
+      signal: init.signal ?? controller?.signal,
+      // The cookie is managed by hand; keep the native cookie jar out of it.
+      credentials: 'omit',
+      headers: {
+        ...(await authHeaders()),
+        ...(APP_KEY ? { 'x-easyrender-app-key': APP_KEY } : {}),
+        ...(init.headers as Record<string, string>),
+      },
+    });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
   if (!response.ok) {
     const body = (await response.json().catch(() => ({}))) as {
       error?: string;
@@ -133,7 +160,7 @@ export async function uploadPhoto(input: {
   } as unknown as Blob);
   if (input.name) form.append('name', input.name);
   if (input.prompt) form.append('prompt', input.prompt);
-  return json(await call('/api/renders', { method: 'POST', body: form }));
+  return json(await call('/api/renders', { method: 'POST', body: form }, 60_000));
 }
 
 export async function startBuild(id: string): Promise<RenderView> {
@@ -154,6 +181,7 @@ export async function setPublic(id: string, isPublic: boolean): Promise<RenderVi
   );
 }
 
-export const previewUrl = (id: string) => `${API_URL}/api/renders/${id}/preview`;
-export const modelUrl = (id: string) => `${API_URL}/api/renders/${id}/model`;
+// Resized WebP preview and lighter viewer GLB keep mobile bandwidth and memory low.
+export const previewUrl = (id: string) => `${API_URL}/api/renders/${id}/preview?w=512`;
+export const modelUrl = (id: string) => `${API_URL}/api/renders/${id}/model?view=1`;
 export const shareUrl = (id: string) => `${API_URL}/r/${id}`;

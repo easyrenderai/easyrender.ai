@@ -1,5 +1,4 @@
-import { getMessages, getTranslations } from 'next-intl/server';
-import { AdminNavigation } from '@/components/admin-analytics/dashboard';
+import { getTranslations } from 'next-intl/server';
 import { GiftCreditsPanel } from '@/components/admin-gifts/gift-credits-panel';
 import { OutreachInvites } from '@/components/admin-gifts/outreach-invites';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
@@ -19,8 +18,6 @@ export default async function GiftCreditsPage({
   const campaign = typeof query.campaign === 'string' ? query.campaign.trim().slice(0, 120) : '';
   const page = typeof query.page === 'string' ? Number(query.page) : 1;
   const t = await getTranslations('AdminGift');
-  const messages = await getMessages();
-  const labels = messages.AdminAnalytics.labels as Record<string, string>;
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -35,7 +32,6 @@ export default async function GiftCreditsPage({
           {t('internal')}
         </span>
       </header>
-      <AdminNavigation labels={labels} section="giftCredits" />
       <OutreachInvites campaign={campaign} page={page} />
       <GiftCreditsPanel />
     </div>

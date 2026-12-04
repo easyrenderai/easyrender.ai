@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { measureGlb } from './glb';
 import { cleanNote } from './note';
 import { cutCells, VIEWS } from './sheet';
 import { inconsistentOppositeViews } from './sheet-structure';
@@ -16,6 +17,10 @@ export type SheetMeasures = {
   // `closestViews` is the smallest difference between any two (0 identical, 0.03+ distinct).
   repeatedViews: number;
   closestViews: number;
+  // The thinnest side of the drawn object over its largest, read from the nine cells (1 is as
+  // thick as it is long). A mirror, a rug or a framed print draws well under 0.1. Absent on renders
+  // whose sheet was checked before this was measured.
+  thinness?: number;
 };
 export type GlbMeasures = { bytes: number };
 
@@ -39,6 +44,20 @@ export const LIMITS = {
   minSheetSide: 768,
   maxEmptyCells: 2,
   minGlbBytes: 20_000,
+  // A build that came back as a flat slab (a photo pasted on a plate) has a thinnest side that is
+  // a small share of its longest. Measured: real models of a dog, chairs, tables, vases and
+  // statues are 0.28 or thicker; TRELLIS.2 Medium drew a squatting dog as a 0.036 slab. Real flat
+  // products are thin too (a framed print, a mirror or a tray reach 0.02 to 0.1, a rug 0.01 or
+  // less), so thickness alone cannot tell them apart, and the angle sheet decides in between:
+  //   under `degenerateGlbThickness`  a plane with no body at all: always refused.
+  //   under `flatGlbThickness`        a rug, mat or sheet: always kept.
+  //   under `thinGlbThickness`        kept when the sheet drew a flat product, refused when the
+  //                                   sheet drew a solid one (`solidSheetThinness` or thicker).
+  // With no sheet to ask, a thin model is kept: refusing a real product is the worse mistake.
+  degenerateGlbThickness: 0.001,
+  flatGlbThickness: 0.01,
+  thinGlbThickness: 0.05,
+  solidSheetThinness: 0.25,
   // Two views count as the same picture when their 64px greyscale copies differ by less than
   // this fraction. Measured: distinct turnaround views differ by 0.03+, a sheet that repeats one
   // view differs by under 0.01.
@@ -80,21 +99,28 @@ export function checkNote(note: string | null | undefined): Check {
 
 const round = (value: number) => Math.round(value * 10_000) / 10_000;
 
-type Stats = { mean: number; stdev: number };
-
-async function brightness(image: Uint8Array | Buffer, size: number): Promise<Stats> {
-  const { channels } = await sharp(image).greyscale().resize(size, size, { fit: 'inside' }).stats();
-  return { mean: channels[0]?.mean ?? 0, stdev: channels[0]?.stdev ?? 0 };
-}
-
-// Variance of a 3x3 Laplacian over a small greyscale copy: low means the photo is out of focus.
-async function sharpness(image: Uint8Array): Promise<number> {
+// Brightness spread and 3x3 Laplacian variance from a single 256px greyscale decode.
+async function photoSpreadAndSharpness(
+  image: Uint8Array,
+): Promise<{ stdev: number; focus: number }> {
   const { data, info } = await sharp(image)
     .greyscale()
     .resize(256, 256, { fit: 'inside' })
     .raw()
     .toBuffer({ resolveWithObject: true });
   const { width, height } = info;
+  const pixels = width * height;
+  let lumSum = 0;
+  let lumSq = 0;
+  for (let i = 0; i < pixels; i++) {
+    const v = data[i] as number;
+    lumSum += v;
+    lumSq += v * v;
+  }
+  const lumMean = pixels > 0 ? lumSum / pixels : 0;
+  const stdev = pixels > 0 ? Math.sqrt(Math.max(0, lumSq / pixels - lumMean * lumMean)) : 0;
+  if (stdev < LIMITS.minPhotoSpread) return { stdev, focus: 0 };
+
   let sum = 0;
   let sumSq = 0;
   let n = 0;
@@ -112,8 +138,9 @@ async function sharpness(image: Uint8Array): Promise<number> {
       n++;
     }
   }
-  const mean = sum / n;
-  return sumSq / n - mean * mean;
+  const mean = n > 0 ? sum / n : 0;
+  const focus = n > 0 ? sumSq / n - mean * mean : 0;
+  return { stdev, focus };
 }
 
 export async function checkPhoto(bytes: Uint8Array): Promise<Check<PhotoMeasures>> {
@@ -141,12 +168,11 @@ export async function checkPhoto(bytes: Uint8Array): Promise<Check<PhotoMeasures
   if (longest / shortest > LIMITS.maxAspect) {
     return reject('photo_aspect', 'The photo is too narrow. Use one that shows the whole product.');
   }
-  const { stdev } = await brightness(bytes, 256);
+  const { stdev, focus } = await photoSpreadAndSharpness(bytes);
   if (stdev < LIMITS.minPhotoSpread) {
     return reject('photo_blank', 'The photo looks empty. Upload a clear photo of the product.');
   }
   const warnings: string[] = [];
-  const focus = await sharpness(bytes);
   if (shortest < LIMITS.goodPhotoSide) warnings.push('low_resolution');
   if (focus < 8) warnings.push('blurry');
   return ok({ width, height, spread: round(stdev), sharpness: round(focus) }, warnings);
@@ -213,6 +239,33 @@ async function isRoundProduct(top: Uint8Array, limits: Limits): Promise<boolean>
   return turnedOverlap(mask, 45) >= limits.roundTopOverlap;
 }
 
+// How many pixels a row or column of the footprint counts for the object's extent: a line of
+// two or fewer off-white pixels is a speck or an edge, not the object.
+const SPECK = 2;
+
+// The extent of the object along one axis of a cell, from the object pixels in each row or column.
+function objectSpan(counts: number[]): number {
+  const first = counts.findIndex((count) => count > SPECK);
+  if (first < 0) return 0;
+  return (
+    counts.length -
+    counts
+      .slice()
+      .reverse()
+      .findIndex((count) => count > SPECK) -
+    first
+  );
+}
+
+// The thinnest side the nine cells show, over the largest side any of them shows. The camera
+// circles the object at one elevation, so a mirror turns to a sliver in its side views and a rug
+// or tray is short in all of them.
+function sheetThinness(cells: number[][]): number | undefined {
+  const thinnest = Math.min(...cells.map((sides) => Math.min(...sides)));
+  const longest = Math.max(...cells.map((sides) => Math.max(...sides)));
+  return longest > 0 && Number.isFinite(thinnest) ? round(thinnest / longest) : undefined;
+}
+
 // The sheet must be a usable 3x3 grid: big enough, with an object in nearly every cell.
 export async function checkSheet(
   sheet: Uint8Array,
@@ -229,27 +282,41 @@ export async function checkSheet(
     return reject('sheet_small', 'The angle sheet came back too small.');
 
   const cells = await cutCells(sheet);
-  let empty = 0;
-  const signatures: Uint8Array[] = [];
-  for (const cell of cells) {
-    const { data, info } = await sharp(cell)
-      .resize(64, 64, { fit: 'fill' })
-      .removeAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    // Background is the white of the cell border; anything clearly off-white is object.
-    let object = 0;
-    for (let i = 0; i < data.length; i += info.channels) {
-      const min = Math.min(data[i] as number, data[i + 1] as number, data[i + 2] as number);
-      if (min < 235) object++;
-    }
-    if (object / (info.width * info.height) < 0.005) empty++;
-    signatures.push(
-      new Uint8Array(
-        await sharp(cell).greyscale().resize(64, 64, { fit: 'fill' }).raw().toBuffer(),
-      ),
-    );
-  }
+  // The nine cells are measured together: sharp decodes on its own threads, and the order of the
+  // results is the order of the views.
+  const measured = await Promise.all(
+    cells.map(async (cell) => {
+      const { data, info } = await sharp(cell)
+        .resize(64, 64, { fit: 'fill' })
+        .removeAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      // Background is the white of the cell border; anything clearly off-white is object.
+      // Derive the greyscale signature from the same RGB buffer instead of decoding each cell twice.
+      let object = 0;
+      const columns = new Array<number>(info.width).fill(0);
+      const rows = new Array<number>(info.height).fill(0);
+      const signature = new Uint8Array(info.width * info.height);
+      for (let p = 0, i = 0; i < data.length; p++, i += info.channels) {
+        const r = data[i] as number;
+        const g = data[i + 1] as number;
+        const b = data[i + 2] as number;
+        signature[p] = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
+        if (Math.min(r, g, b) < 235) {
+          object++;
+          columns[p % info.width]++;
+          rows[Math.floor(p / info.width)]++;
+        }
+      }
+      return {
+        isEmpty: object / (info.width * info.height) < 0.005,
+        sides: [objectSpan(columns), objectSpan(rows)],
+        signature,
+      };
+    }),
+  );
+  const empty = measured.filter((cell) => cell.isEmpty).length;
+  const signatures = measured.map((cell) => cell.signature);
   if (empty > limits.maxEmptyCells) {
     return reject('sheet_empty', `The angle sheet is missing the object in ${empty} of 9 views.`);
   }
@@ -282,7 +349,13 @@ export async function checkSheet(
     );
   }
   return ok(
-    { side, emptyCells: empty, repeatedViews: repeated, closestViews: round(Math.min(...nearest)) },
+    {
+      side,
+      emptyCells: empty,
+      repeatedViews: repeated,
+      closestViews: round(Math.min(...nearest)),
+      thinness: sheetThinness(measured.filter((cell) => !cell.isEmpty).map((cell) => cell.sides)),
+    },
     [
       ...(empty > 0 ? ['empty_cell'] : []),
       ...(isRound ? ['same_from_every_side'] : repeated > 0 ? ['similar_views'] : []),
@@ -291,7 +364,14 @@ export async function checkSheet(
 }
 
 // A binary glTF: magic, version 2, and a declared length that matches the file.
-export function checkGlb(bytes: Uint8Array): Check<GlbMeasures> {
+// A model whose thinnest side is a small share of its longest is a flat product (a mirror, a rug,
+// a framed print) or a broken build (a photo pasted on a plate); `sheetThinness` is what the
+// angle sheet drew and tells which, see `LIMITS`.
+export function checkGlb(
+  bytes: Uint8Array,
+  context: { sheetThinness?: number } = {},
+  limits: Limits = LIMITS,
+): Check<GlbMeasures> {
   if (bytes.byteLength < LIMITS.minGlbBytes)
     return reject('glb_small', 'The 3D model came back empty.');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -301,6 +381,18 @@ export function checkGlb(bytes: Uint8Array): Check<GlbMeasures> {
     return reject('glb_version', 'The 3D model file is not valid.');
   if (view.getUint32(8, true) !== bytes.byteLength) {
     return reject('glb_truncated', 'The 3D model download was cut short.');
+  }
+  const size = measureGlb(bytes);
+  if (size) {
+    const sides = [size.width, size.height, size.depth].sort((a, b) => a - b);
+    const thickness = (sides[2] ?? 0) > 0 ? (sides[0] ?? 0) / (sides[2] ?? 1) : 1;
+    const isSolidSheet = (context.sheetThinness ?? 0) >= limits.solidSheetThinness;
+    if (
+      thickness < limits.degenerateGlbThickness ||
+      (thickness >= limits.flatGlbThickness && thickness < limits.thinGlbThickness && isSolidSheet)
+    ) {
+      return reject('glb_flat', 'The 3D model came back as a flat slab instead of a solid object.');
+    }
   }
   return ok({ bytes: bytes.byteLength });
 }

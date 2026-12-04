@@ -1,9 +1,11 @@
 ---
 
 group: how-to-make-a-3d-model
+topic: making
 title: "Cómo hacer un modelo 3D: cinco métodos"
-description: Cinco formas de hacer un modelo 3D, de Blender a una sola foto. Qué necesita cada una, cuánto cuesta aprenderla, dónde falla y cómo elegir.
+description: "Cómo hacer un modelo 3D de cinco formas, de Blender a una sola foto: qué pide cada método, cuánto tiempo lleva, dónde falla y cómo elegir el tuyo."
 date: 2026-11-15
+updated: 2026-11-30
 keyword: como hacer un modelo 3d
 author: Jorge Rodríguez
 authorType: person
@@ -12,109 +14,181 @@ cta: Si tienes una foto nítida de una silla, una lámpara o un aparador, puedes
 
 Puedes hacer un modelo 3D de cinco maneras: construirlo en un programa como Blender, escanearlo con fotogrametría o con el LiDAR del móvil, generarlo con IA a partir de una foto, o encargárselo a un artista 3D. Cuál encaja depende de si el objeto existe, de si lo tienes a mano y del tiempo del que dispones.
 
-<!-- IMAGE PENDING: creativo original obligatorio (tono §5c). Propuesta: esquema de los cinco métodos (programa, fotogrametría, LiDAR, IA desde una foto, artista) con lo que pide cada uno. Si se usa una imagen generada, pie «Ilustración, no es un resultado de easyrender». -->
+![Ilustración de un caballo de ajedrez de nogal, con la cara y el frente en madera tallada y la parte de atrás en arcilla gris mate con una malla blanca, sobre un fondo oscuro](/blog/illustrations/how-to-make-a-3d-model/hero.webp "Ilustración, no un resultado de Easy Render: un caballo de ajedrez dibujado mitad en nogal y mitad como modelo de arcilla con su malla.")
 
-> **Empieza por lo que tienes.** Una foto permite generar con IA; un objeto que puedes rodear permite escanear. Si necesitas medidas y geometría exactas, utiliza modelado con referencias medidas.
+> **Empieza por lo que tienes.** Una foto lleva a la imagen a 3D; un objeto que puedes rodear lleva al escaneo. Si las medidas y la geometría oculta tienen que ser exactas, modela a partir de medidas reales.
 
 ## ¿Qué método te conviene?
 
 Si el objeto aún no existe, modélalo en un programa o encárgaselo a un artista. Si existe y lo tienes delante, escanéalo. Si solo tienes una foto, usa imagen a 3D.
 
-A grandes rasgos, cuanto más trabajo, más fidelidad. Un artista que trabaja a partir de medidas da el modelo más exacto. Un modelo generado a partir de una foto permite partir de esa imagen, pero su parte de atrás es una estimación.
+![Árbol de decisión: si el objeto aún no existe, modélalo en un programa o encárgaselo a un artista; si existe pero solo tienes una foto, usa IA de imagen a 3D; si lo tienes delante, LiDAR para formas grandes y sencillas y fotogrametría para superficies con detalle](diagram:method-decision-tree "Las tres preguntas detrás de la tabla de abajo. Un artista 3D también es la respuesta cuando el modelo tiene que ser exacto.")
 
-| Lo que tienes                                    | Método a considerar          | Qué debes comprobar                              |
-| ------------------------------------------------ | ---------------------------- | ------------------------------------------------ |
-| **Una foto del proveedor**                       | Imagen a 3D                  | Trasera, base y piezas que la foto no muestra    |
-| **El objeto y acceso a todos sus lados**         | Fotogrametría                | Cobertura y superficies brillantes o sin textura |
-| **Una pieza grande y un dispositivo compatible** | LiDAR                        | Detalles finos y escala antes de usar el archivo |
-| **Medidas y una forma que debe ser exacta**      | Modelado manual o un artista | Cotas, materiales y formato de entrega           |
+A grandes rasgos, la fidelidad sigue al esfuerzo. Un artista que trabaja con medidas da el modelo más exacto. Un modelo generado a partir de una foto es el más rápido de conseguir, y los lados que la foto no enseña se deducen de esa imagen.
+
+| Método                   | Qué necesitas                                     | Tu tiempo                                             | Ideal para                                       | Ojo con                                                  |
+| ------------------------ | ------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------- |
+| Modelar en un programa   | Semanas de práctica, fotos de referencia, medidas | Un día o más por pieza, cuando ya manejas el programa | Objetos que aún no existen                       | Proporciones, texturas y mapeado UV                      |
+| Fotogrametría            | El objeto delante, de 20 a más de 100 fotos       | Una o dos horas de fotos, más el procesado            | Detalle real de la superficie                    | Superficies blancas lisas, cristal, metal pulido         |
+| LiDAR con el móvil       | Un iPhone Pro o iPad Pro y el objeto delante      | Unos minutos dando vueltas a la pieza                 | Formas grandes y sencillas, como un sofá         | Menos detalle: patas torneadas, asientos de rejilla      |
+| IA a partir de una foto  | Una foto nítida                                   | Revisar la vista previa y el modelo                   | La foto del proveedor de una pieza que no tienes | La foto enseña un solo lado y el archivo no trae medidas |
+| Encargar a un artista 3D | Fotos, medidas y presupuesto                      | Redactar el encargo y revisar borradores              | Modelos exactos, o uno en varios tamaños         | El tiempo de encargo y de entrega                        |
+
+Nada de esto cubre la impresión 3D. Esta guía trata de modelos para pantallas, fichas de producto y realidad aumentada. Una pieza para imprimir necesita un modelo CAD hecho con medidas reales, que es otro trabajo.
+
+Sea cual sea el método, apunta al mismo objetivo. Para una ficha de producto o la realidad aumentada en el móvil, el [Scene Viewer de Google](https://developers.google.com/ar/develop/scene-viewer) recomienda como mucho 100.000 triángulos, mejor entre 30.000 y 50.000, texturas de 2048 píxeles como máximo y un archivo de 10 MB o menos.
 
 ## Método 1: modelarlo tú en un programa
 
-Blender es gratis, de código abierto, y exporta GLB, FBX, OBJ y USD. SketchUp resulta más cómodo para muebles y edificios, porque dibujas líneas y empujas las caras hasta convertirlas en volúmenes. Tinkercad, que funciona en el navegador, es el punto de partida más sencillo para aprender las formas básicas.
+Blender es gratis, de código abierto, y exporta GLB, FBX, OBJ y USD. SketchUp resulta más cómodo para muebles y edificios, porque [empujas y estiras caras planas](https://help.sketchup.com/en/sketchup/pushing-and-pulling-shapes-3d) hasta convertirlas en volúmenes. [Tinkercad](https://www.tinkercad.com/help-center/what-is-tinkercad), gratis y en el navegador, es el sitio más sencillo para aprender las formas básicas.
 
-Necesitarás práctica para que una silla modelada por ti se vea bien. Lo más difícil para quien empieza son las proporciones y las texturas. El mapeado UV, que despliega una superficie en plano para pintarle una imagen encima, es donde más gente se queda atascada.
+Cuenta con semanas de práctica antes de que una silla modelada por ti se vea bien. Lo más difícil al empezar son las proporciones y las texturas. El mapeado UV, que despliega una superficie en plano para pintarle una imagen encima, es donde más gente se atasca.
 
 Para una pieza sencilla, como una mesa auxiliar, el flujo queda así:
 
-1. Reúne referencias: una foto de frente, una de perfil y las medidas reales.
-2. Encaja los volúmenes principales con cajas y cilindros: tablero, patas, faldón.
-3. Suaviza un poco los cantos, para que las esquinas capten la luz como la madera de verdad.
-4. Añade materiales: una textura de madera en el tablero, un acabado metálico en los tiradores, si los hay.
-5. Revísalo desde todos los lados, incluido por debajo, y expórtalo como GLB.
+1. Reúne referencias: una foto de frente, otra de perfil y las medidas reales.
+2. Encaja los volúmenes principales con cajas y cilindros: tablero, patas y faldón.
+3. Bisela un poco los cantos, para que las esquinas capten la luz como la madera de verdad.
+4. Despliega los UV y añade materiales: una textura de madera en el tablero y un acabado metálico en los tiradores, si los hay.
+5. Aplica la escala y la rotación del objeto, para que el archivo exportado conserve el tamaño que modelaste.
+6. Revísala desde todos los lados, también por debajo, y expórtala como GLB.
+
+![Una mesa auxiliar modelada en tres fases: cajas y cilindros en bruto para el tablero y las patas, las mismas formas con los cantos biselados y, por último, con textura de madera antes de exportar](diagram:blockout-side-table "Los pasos 2 a 6 aplicados a una mesa sencilla. Dibujado para esta guía.")
+
+Dos ajustes salvan la mayoría de los primeros modelos. En Blender, Objeto, Aplicar, Todas las transformaciones antes de exportar evita que la mesa llegue girada o con otro tamaño a un visor. Y una textura de cuadros antes de la definitiva enseña al momento dónde se estira un desplegado UV.
 
 ## Método 2: fotogrametría
 
-La fotogrametría construye un modelo a partir de muchas fotos superpuestas. Das vueltas al objeto en dos o tres anillos a distinta altura, solapando cada toma con la anterior unos dos tercios, con luz suave y uniforme.
+La fotogrametría construye un modelo a partir de muchas fotos solapadas. La [guía de Polycam](https://learn.poly.cam/hc/en-us/articles/27425185907348-How-to-Use-Object-Mode) pide al menos 20, con cerca de un 70 % de solape entre tomas, hechas en anillos a distintas alturas y con luz suave y uniforme. Los objetos con mucho detalle necesitan 100 o más.
 
-RealityScan y Polycam lo hacen en el móvil; Meshroom y la versión de escritorio de RealityScan (antes RealityCapture), en el ordenador. Captura bien el detalle real de la superficie. Se resiste a las superficies blancas lisas, al cristal y al metal pulido, porque necesita textura visible para encajar una foto con la siguiente.
+![Una lámpara de pie rodeada de posiciones de cámara a tres alturas, baja, media y alta mirando hacia abajo, con dos tomas vecinas cuyos encuadres se solapan](diagram:photogrammetry-rings "Cómo se hace una captura de fotogrametría: anillos a varias alturas, y cada foto comparte cerca del 70 % del encuadre con la siguiente, como pide la guía de Polycam.")
 
-Las diferencias entre programas, con precios y límites de fotos, están en [software de fotogrametría o IA con una foto](/es/comparativas/software-de-fotogrametria).
+Una captura que sale bien sigue siempre las mismas reglas:
+
+1. Usa luz suave y pareja: un día nublado en exterior, o una habitación sin sol directo.
+2. Bloquea la exposición del móvil, para que el brillo no cambie entre fotos.
+3. Haz un anillo bajo, uno medio y uno alto mirando hacia abajo, avanzando un paso cada vez.
+4. Que el objeto ocupe mucho encuadre: [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobile/realityscan-step-by-step-guide) pide que llene al menos la mitad de cada imagen.
+5. No muevas nunca el objeto durante la sesión. Muévete tú.
+
+RealityScan empieza a procesar a partir de 20 imágenes y admite hasta 300. Su guía resume bien el límite principal: lo que no se ve en varias imágenes no aparecerá en el modelo.
+
+RealityScan y Polycam lo hacen en el móvil, y el programa libre [Meshroom](https://alicevision.org/) lo hace en el ordenador. Captura bien el detalle real de la superficie. Se resiste a las superficies blancas lisas, al cristal y al metal pulido, porque necesita textura visible para encajar una foto con la siguiente.
+
+Cuándo compensa montar esta captura, frente a una sola foto, lo explicamos en [software de fotogrametría o IA con una foto](/es/comparativas/software-de-fotogrametria).
 
 ## Método 3: escaneo LiDAR con el móvil
 
-Los iPhone Pro y los iPad Pro tienen un sensor LiDAR que mide la profundidad de forma directa. Aplicaciones como Polycam y Scaniverse lo usan para construir un modelo mientras das la vuelta al objeto.
+Los iPhone Pro desde el iPhone 12 Pro, y los iPad Pro recientes, llevan un [sensor LiDAR](https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/) que mide la profundidad de forma directa. Aplicaciones como Polycam lo usan para construir un modelo mientras das la vuelta al objeto.
 
 El LiDAR es rápido y se defiende bien con formas grandes y sencillas, como un sofá. Registra menos detalle que la fotogrametría, así que las patas torneadas y los asientos de rejilla salen deformes.
 
+Camina despacio, a la misma distancia, y con la habitación bien iluminada: la profundidad la da el sensor, pero el color sale de la cámara. Un sofá pegado a la pared hay que separarlo antes, o su respaldo simplemente no aparece.
+
 ## Método 4: generarlo con IA
 
-Las herramientas de IA hacen un modelo a partir de una foto, lo que se llama imagen a 3D, o a partir de una descripción escrita, texto a 3D. La imagen a 3D conserva el aspecto de un producto real. El texto a 3D inventa uno, lo cual vale para un concepto y no para algo que vendes.
+Las herramientas de IA hacen un modelo a partir de una foto, lo que se llama imagen a 3D, o a partir de una descripción escrita, texto a 3D. La imagen a 3D conserva el aspecto de un producto real. El texto a 3D se lo inventa, lo cual vale para un concepto y no para algo que vendes.
 
-El método es el mismo en todas las herramientas: una foto nítida del objeto entero sobre un fondo liso, y una revisión de los lados ocultos antes de quedarte el resultado. Cada paso está en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
+El método es el mismo en todas las herramientas: una foto nítida del objeto entero sobre un fondo liso, y una revisión de los lados ocultos antes de quedarte con el resultado. Cada paso está en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
 
-easyrender es una de estas herramientas. Muestra una previsualización gratis de todos los ángulos, y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}), según la [página de precios](/es/precios). Modela objetos sueltos, como muebles, decoración y fachadas, no habitaciones enteras, y los logos pequeños pierden definición.
+![Un jarrón de gres mate en su foto de catálogo, de frente y sobre fondo blanco](/showcase/vase.jpg "La foto de partida.")
+![El modelo 3D que Easy Render generó a partir de esa foto, un jarrón de gres claro en un visor que se puede girar](/showcase/vase.glb "El modelo que Easy Render generó a partir de ella, pasando por una hoja de ángulos gratis, con las texturas comprimidas para esta página: 16.708 triángulos. Gíralo y mira la parte de atrás, que la foto nunca enseñó.")
 
-[Sube una foto](/es#try)
+Easy Render es una de estas herramientas. Primero dibuja una hoja gratis con nueve vistas, ocho alrededor del objeto cada 45 grados y una desde arriba, y luego construye el modelo a partir de esas vistas. Un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). [Sube una foto](/es#try)
 
-Meshy y Tripo también convierten imágenes en modelos 3D y añaden texto a 3D, cada una con sus propios precios; las comparamos en [Meshy](/es/comparativas/meshy) y [Tripo](/es/comparativas/tripo). Prueba la misma foto en dos herramientas antes de elegir una para un catálogo.
+Modela un objeto cada vez, como muebles, decoración o fachadas, no habitaciones enteras, y los logos pequeños pierden definición. Meshy y Tripo también convierten imágenes en modelos 3D y añaden texto a 3D, cada una con sus precios. Las comparamos en [alternativa a Meshy para fotos de producto](/es/comparativas/meshy) y [alternativa a Tripo para fotos de producto](/es/comparativas/tripo).
+
+Para comparar herramientas, pasa la misma foto por dos de ellas y juzga cinco cosas a la vez:
+
+1. La trasera y la base: ¿verosímiles o claramente inventadas?
+2. Los recuentos: patas, puertas, cajones, tiradores.
+3. La textura a pantalla completa.
+4. El archivo: triángulos y peso frente al presupuesto de arriba.
+5. El coste por modelo terminado, y si puedes ver una vista previa antes de pagar.
 
 ## Método 5: encargárselo a un artista 3D
 
 Un artista modela el objeto a partir de tus fotos y tus medidas. Es la elección correcta cuando el modelo tiene que ser exacto, por ejemplo un sofá que se vende en tres anchos, o cuando necesitas un modelo muy cuidado para una campaña.
 
-Pásale un encargo bien detallado: fotos de todos los lados, cotas, primeros planos de cada material, y el formato y el peso máximo que admite la plataforma de destino. Para una ficha de producto, pide GLB y USDZ. En Fiverr y Upwork hay modeladores de producto, y conviene pedir una muestra antes de un catálogo entero.
+Un buen encargo ahorra casi todas las idas y venidas. Incluye esto:
+
+- Fotos de todos los lados y primeros planos de cada material y acabado.
+- Las medidas, tomadas con cinta métrica.
+- Los formatos: GLB y USDZ para una ficha de producto.
+- El presupuesto técnico: de 30.000 a 50.000 triángulos, texturas de 2048 píxeles o menos, y los menos materiales que admita la pieza.
+- El archivo fuente, como el .blend, para poder hacer cambios después.
+
+En Fiverr y Upwork hay modeladores de producto. Pide un modelo de muestra, o uno anterior de la misma categoría, antes de encargar un catálogo entero. Coste, plazos y cuándo conviene un artista frente a partir de una foto están en [¿modelador 3D o IA?](/es/comparativas/modelador-3d-o-ia).
+
+## ¿Cuánto cuesta un modelo 3D?
+
+El software gratis cuesta tiempo. Un artista presupuesta por modelo, según la complejidad. Las aplicaciones de escaneo y las herramientas de IA cobran por modelo o por suscripción, a menudo después de un nivel gratis o de una vista previa gratis.
+
+En Easy Render, cada crédito cuesta {{creditPrice}} y pagas según usas, desde {{paygMinCredits}} créditos. El plan Pro cuesta {{proPrice}} al mes por {{proCredits}} créditos, y los créditos no caducan. Las dos opciones, y lo que cuesta un modelo en créditos, están en la [página de precios de Easy Render](/es/precios).
 
 ## ¿Cómo se revisa un modelo terminado?
 
-Sea cual sea el método, abre el modelo en un visor y mira por debajo y por detrás, que es donde se esconden los errores. Amplía las texturas a pantalla completa, porque un tejido que se ve bien en miniatura puede estar borroso de cerca.
+Sea cual sea el método, abre el modelo en un visor y mira por debajo y por detrás, que es donde se esconden los errores. Después repasa siempre la misma lista:
 
-Luego ábrelo en un móvil con datos, no con wifi, para ver si el archivo pesa demasiado.
+1. Gíralo despacio a pantalla completa y párate en la trasera y en la base.
+2. Cuenta las piezas frente a la pieza real.
+3. Amplía las texturas, porque un tejido que se ve bien en miniatura puede estar borroso de cerca.
+4. Lee los triángulos y el peso del archivo, y compáralos con el presupuesto de arriba.
+5. Ábrelo en el móvil con datos, no con wifi, y prueba la realidad aumentada en un iPhone y en un Android.
 
-Para las fichas de producto casi siempre hacen falta dos archivos: GLB para la web y Android, USDZ para la realidad aumentada en dispositivos de Apple. [Qué es un archivo GLB](/es/guias/archivo-glb) explica cómo abrirlo, revisarlo y comprimirlo.
+Para un primer vistazo, arrastra el GLB al [visor 3D de Easy Render](/es/visor-3d), que lo abre en el navegador. Las fichas de producto suelen necesitar dos archivos: GLB para la web y Android, y USDZ para la realidad aumentada en dispositivos de Apple.
+
+Qué formato pide cada sitio lo explica [formatos de archivo 3D](/es/guias/formatos-de-archivo-3d), y [qué es un archivo USDZ](/es/guias/archivo-usdz) cubre la parte de Apple. Si el GLB pesa demasiado, [cómo comprimir un archivo GLB](/es/guias/comprimir-glb) enseña a reducirlo sin rehacerlo.
 
 ## Un ejemplo práctico: una lámpara de pie, de tres maneras
 
-Toma una lámpara de pie con pantalla de lino y pie de latón. En Blender, quien empieza puede encajar los volúmenes del pie y la pantalla. Hacer que el lino parezca lino lleva bastante más.
+Toma una lámpara de pie con pantalla de lino y pie de latón. En Blender, quien empieza puede encajar los volúmenes del pie y la pantalla en una tarde. Que el lino parezca lino lleva bastante más.
 
-La fotogrametría se resiste al latón pulido, que refleja la habitación y confunde el encaje de las fotos. Quien se dedica al escaneo reduce el brillo de las partes relucientes con un spray mate temporal, algo que no harías con una pieza de almacén.
+La fotogrametría se atasca con el latón pulido, que refleja la habitación y confunde el encaje de las fotos. Quien escanea por oficio apaga el brillo de las partes relucientes con un spray mate temporal, algo que no harías con una pieza de tu almacén.
 
-La imagen a 3D, a partir de una foto de catálogo limpia, acierta la forma general y el color de la pantalla. El pie fino es la parte a revisar, porque las piezas delgadas pueden salir torcidas o más gruesas de lo que son. Para esta lámpara, un modelo de IA o un artista son las vías realistas.
+La imagen a 3D, a partir de una foto de catálogo limpia, acierta la forma general y el color de la pantalla. El pie fino es lo que hay que revisar, porque las piezas delgadas pueden salir torcidas o más gruesas de lo que son.
+
+Nuestro veredicto para esa lámpara: imagen a 3D si solo tienes la foto del proveedor, fotogrametría con el latón tapado si la tienes en el almacén, y un artista si es la lámpara sobre la que gira toda tu campaña.
+
+## ¿Qué falla con cada método?
+
+Cada método falla a su manera, y cada fallo tiene una causa habitual. Esta es la lista con la que contrastar un mal resultado.
+
+| Método          | Qué ves                                    | Causa                                           | Solución                                                          |
+| --------------- | ------------------------------------------ | ----------------------------------------------- | ----------------------------------------------------------------- |
+| Programa        | El modelo llega girado o con otro tamaño   | No se aplicaron la escala ni la rotación        | Aplica todas las transformaciones y vuelve a exportar             |
+| Programa        | La veta de la madera se estira en una cara | Un desplegado UV deficiente                     | Revísalo con una textura de cuadros y despliega esa cara otra vez |
+| Fotogrametría   | Agujeros en un tablero blanco liso         | No hay nada que emparejar entre fotos           | Fotografíalo en un día nublado, o elige otro método               |
+| Fotogrametría   | Falta la base o se funde con el suelo      | Nunca se fotografió la parte de abajo           | Acéptalo, o haz una segunda sesión con la pieza tumbada           |
+| LiDAR           | Las patas finas salen deformes o no salen  | Son más finas de lo que resuelve el sensor      | Usa fotogrametría para esa pieza                                  |
+| IA con una foto | La trasera no se parece a la pieza         | La foto nunca enseñó ese lado                   | Usa una foto de tres cuartos o añade una nota sobre la trasera    |
+| IA con una foto | Un logo o una etiqueta salen borrosos      | Detalle fino a partir de una sola foto          | Deja el logo en tus fotos, no en el modelo                        |
+| Artista         | El modelo llega tarde o mal                | Un encargo sin medidas, formatos ni presupuesto | Manda fotos, medidas, formatos y triángulos desde el principio    |
 
 ## ¿Cuáles son los límites de cada método?
 
-Los modelos hechos a partir de una foto no traen un tamaño medido. Los escaneos omiten lo que la cámara no pudo ver, como la parte de abajo de un sofá que apoya plano en el suelo. Los que construyes tú piden tiempo de aprendizaje, y los de un artista, tiempo de encargo.
+Los modelos hechos a partir de una foto no traen un tamaño medido. Los escaneos se pierden lo que la cámara no vio, como la parte de abajo de un sofá que apoya plano en el suelo. Los que construyes tú piden tiempo de aprendizaje, y los de un artista, tiempo de encargo.
 
-Aquí nos centramos en piezas sueltas. Los modelos de easyrender no cubren habitaciones amuebladas enteras. Para vender muebles y decoración, [modelos 3D para ecommerce](/es/guias/modelos-3d-para-ecommerce) compara las vías para un catálogo, y [cómo vender muebles vintage online](/es/guias/vender-muebles-vintage) cubre las piezas únicas.
+Los cinco métodos hacen un objeto cada vez, y una habitación amueblada entera es otro trabajo. Para vender muebles y decoración, [modelos 3D para ecommerce](/es/guias/modelos-3d-para-ecommerce) compara las vías para un catálogo, y [cómo vender muebles vintage online](/es/guias/vender-muebles-vintage) cubre las piezas únicas.
 
 ## Preguntas frecuentes
 
-### ¿Cuál es la forma más sencilla de hacer un modelo 3D?
+### ¿Hace falta aprender Blender para hacer un modelo 3D?
 
-Si tienes una foto del objeto, la imagen a 3D, porque no pide saber modelar. Si tienes el objeto mismo, una aplicación de escaneo en el móvil. Para algo que aún no existe, empieza con Tinkercad en el navegador o con SketchUp, y pasa a Blender cuando las formas básicas se te den bien.
-
-### ¿Se puede hacer un modelo 3D sin pagar?
-
-Sí: Blender y Meshroom son gratis y de código abierto, y algunas aplicaciones ofrecen una previsualización gratis antes de cobrar por las exportaciones. El software gratis cuesta tiempo: Blender requiere práctica para que un modelo de mueble se vea bien, así que cuenta también las horas.
+No: las aplicaciones de escaneo y la imagen a 3D producen un modelo sin modelar a mano. Sigue haciendo falta buen ojo, porque revisar la trasera, las texturas y las piezas finas es lo que separa un modelo aprovechable de uno raro. Blender compensa si a menudo necesitas modelos exactos y editables de cosas que aún no existen.
 
 ### ¿Cuánto se tarda en hacer un modelo 3D?
 
-Varía más por el método que por el objeto: la imagen a 3D y los escaneos con el móvil te quitan menos tiempo, y la fotogrametría exige una sesión de fotos y el procesado posterior. Modelar una silla en Blender requiere tiempo de trabajo y aprendizaje. Los artistas fijan sus propios plazos.
+Varía más por el método que por el objeto. La imagen a 3D y los escaneos con el móvil te quitan menos tiempo, y la fotogrametría pide una o dos horas de fotos más el procesado. Modelar una silla en Blender puede llevar un día cuando ya manejas el programa, tras semanas de aprendizaje. Los artistas fijan sus plazos.
 
-### ¿Hace falta saber modelar para hacer un modelo 3D?
+### ¿Se puede hacer un modelo 3D con una sola foto?
 
-No: el escaneo y la imagen a 3D producen un modelo sin que tengas que modelarlo a mano. Sigue haciendo falta buen ojo, porque revisar la parte de atrás, las texturas y las piezas finas es lo que separa un modelo aprovechable de uno raro. Aprender Blender compensa si a menudo necesitas modelos exactos y editables.
+Sí, con una herramienta de imagen a 3D, y los lados que la cámara no vio se deducen de esa imagen. Revisa la trasera y los detalles finos en la vista previa, sobre todo donde la foto no llegaba. Funciona mejor con una foto nítida de tres cuartos de un solo objeto sobre un fondo liso.
 
-### ¿En qué formato debería estar un modelo 3D?
+### ¿Es lo mismo que hacer un modelo para impresión 3D?
 
-GLB para la web, Android y la mayoría de las herramientas 3D, y USDZ para la realidad aumentada en iPhone y iPad. Para las fichas de producto, quédate con los dos. Si una plataforma u otro programa pide otra cosa, convierte el GLB en Blender en lugar de volver a hacer el modelo.
+No. Un modelo para pantallas y realidad aumentada tiene que verse bien, y uno para imprimir necesita medidas exactas y una forma cerrada e imprimible. La imagen a 3D y casi todos los escaneos dan lo primero, y Easy Render, por ejemplo, exporta GLB y USDZ, no STL. Para una pieza impresa, usa un programa CAD y medidas reales.
+
+### ¿Cuántos triángulos debe tener un modelo 3D?
+
+Para una ficha de producto o la realidad aumentada en el móvil, apunta a entre 30.000 y 50.000, el rango ideal que da el Scene Viewer de Google, y quédate por debajo de su límite recomendado de 100.000. Nuestros modelos de muestra van de 14.590 triángulos en un jarrón a 69.910 en una mesilla con cajones.
