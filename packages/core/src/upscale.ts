@@ -7,7 +7,6 @@ import {
   enlargeRequest,
   imageSide,
   isSettled,
-  ProviderRequestError,
   sheetOutputUrl,
   UPSCALE_CREDITS,
 } from '@easyrender/harness';
@@ -21,6 +20,7 @@ import {
   assertGenerationConcurrency,
   lockRenderActor,
 } from './renders';
+import { failureContext, isUncertainStart } from './renders-shared';
 import { reportError } from './report';
 import { getFile, putFile } from './storage';
 
@@ -196,8 +196,8 @@ export async function startUpscale(target: UpscaleTarget, actor: Actor): Promise
     });
     return await db().upscale.findUniqueOrThrow({ where: { id: row.id } });
   } catch (error) {
-    reportError(error, { upscaleId: row.id, stage: 'upscale_start' });
-    if (hasStarted || (error instanceof ProviderRequestError && error.isAmbiguous)) return row;
+    reportError(error, { upscaleId: row.id, stage: 'upscale_start', ...failureContext(error) });
+    if (hasStarted || isUncertainStart(error)) return row;
     await failUpscale(row);
     throw new AppError(
       'Could not upscale this picture. Your credits were refunded.',
