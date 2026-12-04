@@ -107,6 +107,32 @@ export const photoVsPhotogrammetry = defineDiagram(
       ],
       needs: 'Serve',
     },
+    de: {
+      lanes: [
+        {
+          heading: 'Fotogrammetrie',
+          input: 'Das Objekt steht vor dir',
+          steps: [
+            { title: '20 bis 100+ überlappende Fotos', note: 'Rund um den Gegenstand' },
+            { title: 'Software gleicht Bildpunkte ab', note: 'Jede Fläche auf 2+ Fotos' },
+            { title: 'Jede Fläche fotografiert', note: 'Details, die die Kamera erfasst hat' },
+          ],
+        },
+        {
+          heading: '3D aus einem Foto',
+          input: 'Ein Foto, auch vom Lieferanten',
+          steps: [
+            { title: '1 Foto einer Seite', note: 'Scharf, schlichter Hintergrund' },
+            {
+              title: 'Nicht gezeigte Seiten ableiten',
+              note: 'Dein Foto liefert die Anhaltspunkte',
+            },
+            { title: 'Prüfe die Rückseite', note: 'Diese Seite fehlt auf dem Foto' },
+          ],
+        },
+      ],
+      needs: 'Du brauchst',
+    },
   },
   function PhotoVsPhotogrammetry({ t }) {
     const icons = [
@@ -193,6 +219,22 @@ export const imageTo3dPipeline = defineDiagram(
       preview: 'Anteprima',
       build: 'Modello',
       loop: 'Errore al passo 3: cambia la foto, non le impostazioni.',
+    },
+    de: {
+      steps: [
+        { tag: '1', title: 'Ein Foto', note: 'Ganzes Objekt, Dreiviertelansicht' },
+        { tag: '2', title: 'Ansichtenraster', note: 'Das Objekt aus mehreren Blickwinkeln' },
+        {
+          tag: '3',
+          title: 'Vorschau prüfen',
+          note: 'Im Foto nicht zu sehen: Rückseite, Seiten, Oberseite',
+        },
+        { tag: '4', title: 'Modell erstellen', note: 'Mesh mit Textur aus diesen Ansichten' },
+        { tag: '5', title: 'GLB und USDZ', note: 'Web und Android, iPhone und iPad' },
+      ],
+      preview: 'Vorschau',
+      build: 'Modell',
+      loop: 'Falsche Vorschau in Schritt 3: Ändere das Foto, nicht die Einstellungen.',
     },
   },
   function ImageTo3dPipeline({ t }) {

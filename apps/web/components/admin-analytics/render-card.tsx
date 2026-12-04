@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { CopyEmailButton } from '@/components/admin-analytics/copy-email';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -79,9 +80,12 @@ export function AdminRenderCard({
           </span>
         </div>
         <div className="space-y-1 text-sm">
-          <p className="truncate font-medium">
-            {render.email === '—' ? t('anonymous') : render.email}
-          </p>
+          <div className="flex items-center gap-1">
+            <p className="select-all truncate font-medium">
+              {render.email === '—' ? t('anonymous') : render.email}
+            </p>
+            {render.email !== '—' && <CopyEmailButton email={render.email} />}
+          </div>
           <time className="text-xs tabular-nums text-muted-foreground" dateTime={render.createdAt}>
             {render.createdAt.slice(0, 16).replace('T', ' ')} UTC
           </time>

@@ -563,8 +563,9 @@ async function onCheckoutCompleted(session: Stripe.Checkout.Session, paidAt: Dat
     return;
   }
 
-  const purchase = await db().purchase.findUnique({ where: { stripeSessionId: session.id } });
-  if (!purchase) throw new Error(`unknown checkout session ${session.id}`);
+  const purchase =
+    (await db().purchase.findUnique({ where: { stripeSessionId: session.id } })) ??
+    (await reconcileMissingPurchase(session));
   if (
     purchase.packId.startsWith('topup_') &&
     (session.amount_total !== purchase.amountCents ||
@@ -586,6 +587,51 @@ async function onCheckoutCompleted(session: Stripe.Checkout.Session, paidAt: Dat
   await db().purchase.updateMany({ where: { id: purchase.id, paidAt: null }, data: { paidAt } });
   await enqueueGooglePurchase(purchase.id);
   await capturePurchase(purchase.id, false, { checkout: session });
+}
+
+// The Purchase row is written right after Stripe creates the session. If that write was lost (a
+// crash or a database error in between), the buyer has still paid, so the verified webhook rebuilds
+// the row from the metadata this server put on the session. Every field is checked against the
+// price list and the paid amount; anything that does not add up is refused, never guessed.
+async function reconcileMissingPurchase(session: Stripe.Checkout.Session) {
+  const refuse = () =>
+    new AppError('Paid checkout does not match a known purchase', 400, 'purchase_mismatch');
+  const metadata = session.metadata ?? {};
+  const userId = session.client_reference_id;
+  const variant: PricingVariant = metadata.pricing_variant === 'test' ? 'test' : 'control';
+  const credits = Number(metadata.credits);
+  const currency = session.currency;
+  if (
+    !userId ||
+    metadata.userId !== userId ||
+    metadata.plan !== 'payg' ||
+    !isValidPaygCredits(credits, variant) ||
+    (currency !== 'usd' && currency !== 'eur') ||
+    typeof session.amount_total !== 'number'
+  )
+    throw refuse();
+  const isTopup = Boolean(metadata.topup_plan);
+  const expectedCents = isTopup
+    ? Number(metadata.amount_cents)
+    : unitAmountCents('payg', variant, currency) * credits;
+  if (
+    session.amount_total !== expectedCents ||
+    (isTopup && metadata.currency !== currency) ||
+    !(await db().user.findUnique({ where: { id: userId }, select: { id: true } }))
+  )
+    throw refuse();
+  return db().purchase.upsert({
+    where: { stripeSessionId: session.id },
+    update: {},
+    create: {
+      userId,
+      stripeSessionId: session.id,
+      packId: purchasePackId(isTopup ? `topup_${metadata.topup_plan}` : 'payg', variant),
+      credits,
+      amountCents: session.amount_total,
+      currency,
+    },
+  });
 }
 
 async function onInvoicePaid(invoice: Stripe.Invoice, eventAt: Date) {

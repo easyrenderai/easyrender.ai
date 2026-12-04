@@ -1,7 +1,7 @@
 export { type ColorMatchReport, matchColorToPhoto } from './color-match';
 export { type CorrectionReport, correctFidelity } from './correction';
 export { assertGeometryUnchanged, geometryHash } from './glb-document';
-export { improveMaterials } from './materials';
+export { improveMaterials, MaterialBudgetError } from './materials';
 export {
   assessFidelity,
   FIDELITY_THRESHOLDS,

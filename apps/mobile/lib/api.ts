@@ -44,12 +44,20 @@ export async function authHeaders(): Promise<Record<string, string>> {
   return { origin: ORIGIN, ...(cookie ? { cookie } : {}) };
 }
 
+// Proves the request comes from the app, not a browser: the server skips BotID for it only when the
+// key matches (apps/web/lib/bot-check.ts). Unset in local builds, then BotID applies as for any client.
+const APP_KEY = process.env.EXPO_PUBLIC_APP_KEY;
+
 async function call(path: string, init: RequestInit = {}): Promise<Response> {
   const response = await fetch(`${API_URL}${path}`, {
     ...init,
     // The cookie is managed by hand; keep the native cookie jar out of it.
     credentials: 'omit',
-    headers: { ...(await authHeaders()), ...(init.headers as Record<string, string>) },
+    headers: {
+      ...(await authHeaders()),
+      ...(APP_KEY ? { 'x-easyrender-app-key': APP_KEY } : {}),
+      ...(init.headers as Record<string, string>),
+    },
   });
   if (!response.ok) {
     const body = (await response.json().catch(() => ({}))) as {

@@ -79,12 +79,8 @@ export async function EvalsView({ locale }: { locale: Locale }) {
                         {format.dateTime(new Date(run.date), DATE_FORMAT)}
                       </time>
                     </CardTitle>
-                    <CardDescription>
-                      {t('results.photos', { photos: run.photos })} ·{' '}
-                      <span className="font-mono text-xs">
-                        {t('results.models', { sheet: run.sheetModel, build: run.buildModel })}
-                      </span>
-                    </CardDescription>
+                    {/* The engines a run used stay in the data, not on the page: no vendor names in public. */}
+                    <CardDescription>{t('results.photos', { photos: run.photos })}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="space-y-2">

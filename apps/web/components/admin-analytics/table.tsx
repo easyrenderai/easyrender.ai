@@ -26,6 +26,8 @@ const percentColumns = new Set([
   'dropoff',
   'visitSignup',
   'signupPayer',
+  'emailBuiltRate',
+  'emailBoughtRate',
   ...Array.from({ length: 9 }, (_, i) => `w${i}`),
 ]);
 export function AnalyticsTable({

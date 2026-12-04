@@ -18,9 +18,10 @@
       "try": "Try it",
       "pricing": "Pricing"
     },
-    "dashboard": "App",
+    "dashboard": "Overview",
     "account": "My account",
     "accountMenu": "Account menu",
+    "signOut": "Sign out",
     "creditsLink": "Credits",
     "buyCredits": "Buy credits",
     "creditsBalance": "{count, plural, one {# credit} other {# credits}}",
@@ -46,7 +47,7 @@
       "faq": "FAQ",
       "mcp": "MCP server",
       "apiKeys": "API keys",
-      "dashboard": "Dashboard",
+      "dashboard": "Overview",
       "signUp": "Sign up",
       "signIn": "Sign in",
       "guides": "Guides",
@@ -451,7 +452,9 @@
         "build": "3D build started",
         "material": "Materials changed",
         "sheet_redraw_refund": "View correction refunded",
-        "rebuild_standard": "Rebuilt in Standard, credits returned"
+        "rebuild_standard": "Rebuilt in Standard, credits returned",
+        "sheet_tile": "View redrawn",
+        "sheet_tile_refund": "View redraw refunded"
       },
       "credits": "{credits} credits"
     },
@@ -489,6 +492,49 @@
       "back": "Edit instructions",
       "note": "Other changes (optional)",
       "refunded": "We couldn’t regenerate the views. Your previous preview is still there and we returned {credits, number} credits."
+    },
+    "tiles": {
+      "open": "Fix one view",
+      "title": "Fix a view",
+      "hint": "Click a spot or drag a box, then say what to change. Only the views you pick are redrawn.",
+      "views": {
+        "front": "Front",
+        "frontRight": "Front right",
+        "right": "Right",
+        "backRight": "Back right",
+        "back": "Back",
+        "backLeft": "Back left",
+        "left": "Left",
+        "frontLeft": "Front left",
+        "top": "Top"
+      },
+      "comments": "Comments",
+      "empty": "Nothing pinned yet. Click a spot on a view.",
+      "placeholder": "What should change here?",
+      "add": "Add comment",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "remove": "Remove",
+      "point": "Point",
+      "area": "Area",
+      "commentLabel": "Comment {number}",
+      "redrawTile": "Draw {view} again",
+      "pinTile": "Add a comment on {view}",
+      "drawAgain": "Draw this view again",
+      "submit": "Redraw {count, plural, one {# view} other {# views}}, {credits} credits",
+      "buy": "Buy credits to redraw",
+      "drawing": "Redrawing",
+      "drawingCount": "Redrawing {count, plural, one {# view} other {# views}}",
+      "failedTile": "Couldn’t redraw. Credits returned.",
+      "dismiss": "Dismiss",
+      "tooMany": "A view takes up to {max} comments.",
+      "errors": {
+        "start": "We couldn’t start the redraw. Try again.",
+        "startRefunded": "We couldn’t start the redraw. Your credits were returned.",
+        "busy": "That view is already being redrawn.",
+        "failed": "A view could not be redrawn. Your credits were returned and the old view is still there."
+      }
     },
     "nextSteps": {
       "choose": "How would you like to use it?",
@@ -576,7 +622,8 @@
       "paidSheetBody": "You can review the views here when they’re ready.",
       "photoOnlyTitle": "Your photo is ready",
       "photoOnlyBody": "This project can build a 3D model directly from your photo.",
-      "creditBalance": "You have {balance} credits. This model needs {credits}."
+      "creditBalance": "You have {balance} credits. This model needs {credits}.",
+      "elapsed": "Running for {time}"
     },
     "modelLoading": "Loading 3D model…",
     "modelLoadError": "The 3D model could not load. Reload the page to try again.",
@@ -584,8 +631,11 @@
     "sheetLoadError": "The angle sheet could not load. Reload the page to try again.",
     "repeatedViewsFailure": "We could not generate distinct angles. Try another photo. Any credits charged were refunded.",
     "inconsistentStructureFailure": "The generated angles changed the shape of your object. Try another photo. Any credits charged were refunded.",
+    "safetyRefusalFailure": "We couldn’t create this from that photo. Try another photo. Any credits charged were refunded.",
     "downloadGlb": "Download GLB",
     "downloadUsdz": "USDZ for Apple",
+    "downloadFormat": "Download {format}",
+    "otherFormats": "Other formats",
     "rebuildStandard": "Rebuild in Standard, {credits, number} credits back",
     "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once."
   },
@@ -597,7 +647,7 @@
       "prepare": "Preparing your 3D preview"
     },
     "errors": {
-      "type": "Attach a JPEG, PNG or WebP photo.",
+      "type": "Attach a JPEG, PNG, WebP or AVIF photo.",
       "noPhoto": "Attach a photo of the object or building first.",
       "upload": "We couldn’t upload the photo. Try again.",
       "unreadable": "Could not read this photo",
@@ -752,7 +802,7 @@
     "title": "Product photos",
     "subtitle": "Turn one photo into nine product images on a white background.",
     "choose": "Choose a product photo",
-    "chooseHint": "JPEG, PNG or WebP. Show the whole product.",
+    "chooseHint": "JPEG, PNG, WebP or AVIF. Show the whole product.",
     "noteLabel": "Describe the product (optional)",
     "notePlaceholder": "Matte black metal frame, oak seat",
     "create": "Create product photos · {credits} credits",
@@ -850,7 +900,30 @@
       "ready": "Ready",
       "inProgress": "In progress",
       "needsAttention": "Needs attention",
-      "empty": "Renders show up here as you make them."
+      "empty": "Renders show up here as you make them.",
+      "archived": "Archived",
+      "archivedEmpty": "Nothing archived.",
+      "archivedButton": "Archived ({count})",
+      "actions": {
+        "openNewTab": "Open in new tab",
+        "rename": "Rename",
+        "archive": "Archive",
+        "unarchive": "Unarchive",
+        "delete": "Delete",
+        "archiveAll": "Archive all",
+        "more": "Actions for {name}",
+        "back": "Back to renders",
+        "loading": "Loading…",
+        "error": "That didn’t work. Try again.",
+        "busy": "This render is still being drawn. Delete it when it finishes.",
+        "renameTitle": "Rename render",
+        "nameLabel": "Name",
+        "save": "Save",
+        "cancel": "Cancel",
+        "deleteTitle": "Delete “{name}”?",
+        "deleteBody": "It leaves your account and its links stop working. Credits you spent or got back stay as they are.",
+        "untitled": "Untitled"
+      }
     },
     "preview": {
       "open": "Open",
@@ -887,15 +960,21 @@
   "AppHome": {
     "upload": "Upload a photo",
     "heading": "Create a 3D model from a photo",
-    "hint": "JPG, PNG or WebP, up to 4 MB. You can also paste.",
+    "hint": "JPG, PNG, WebP or AVIF, up to 4 MB. You can also paste.",
     "dropOverlay": "Drop photo to attach",
     "uploading": "Uploading…",
     "errors": {
-      "type": "Use a JPG, PNG or WebP photo.",
+      "type": "Use a JPG, PNG, WebP or AVIF photo.",
       "upload": "The upload failed. Try again.",
       "unreadable": "Could not read this photo."
     },
-    "costNote": "Free preview. Creating the 3D model uses credits."
+    "costNote": "Free preview. Creating the 3D model uses credits.",
+    "freeLeft": "Free previews left today: {left} of {limit}",
+    "freeUsedUp": "No free previews left today.",
+    "buyCredits": "Buy credits",
+    "recent": "Recent",
+    "viewAll": "View all",
+    "connectAgent": "Connect an agent"
   },
   "NotFound": {
     "title": "Page not found",
@@ -903,42 +982,7 @@
     "home": "Go to the home page"
   },
   "Dashboard": {
-    "metaTitle": "Dashboard · Easy Render",
-    "title": "Dashboard",
-    "description": "Everything your agents and you have generated, in one place.",
-    "openLibrary": "Open library",
-    "justNow": "just now",
-    "tiles": {
-      "credits": "Credits",
-      "models": "3D models",
-      "inProgress": "In progress",
-      "byAgent": "Made by your agents"
-    },
-    "connect": {
-      "title": "Connect your agent",
-      "noKey": "Create a key on the Connectors page, paste the snippet into your agent, then ask it for 3D models. They will show up here.",
-      "unused": "You have a key but no agent has used it yet. Paste the snippet into your agent with your key.",
-      "createKey": "Create my key",
-      "manageKeys": "Manage keys"
-    },
-    "recent": {
-      "title": "Recent generations",
-      "description": "From your agents, the API and the web app.",
-      "empty": "Nothing yet. Ask your agent for a 3D model, or <link>upload photos to your library</link>."
-    },
-    "untitled": "Untitled render",
-    "source": {
-      "mcp": "Agent",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Drawing angles",
-      "preview_ready": "Preview ready",
-      "rendering": "Building 3D",
-      "ready": "3D ready",
-      "failed": "Failed"
-    }
+    "metaTitle": "Overview · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Connectors · Easy Render",
@@ -1498,9 +1542,9 @@
       "hull": "Convex hull"
     },
     "engines": {
-      "trellis": "TRELLIS",
-      "trellisSheet": "TRELLIS + angle sheet",
-      "tripo": "Tripo H3.1"
+      "trellis": "Standard 3D",
+      "trellisSheet": "Standard 3D + angle sheet",
+      "tripo": "Detailed 3D"
     }
   },
   "Hub": {
@@ -1638,7 +1682,7 @@
     "eyebrow": "Models",
     "title": "How Easy Render turns your photo into a 3D model",
     "description": "First we generate a free preview from several angles. When you choose to create the 3D model, we redraw the views at higher resolution and use them to build the textured file.",
-    "provider": "All three models run on Replicate.",
+    "provider": "We use the best image and 3D models available and switch when better ones ship.",
     "stepLabel": "Step {number}",
     "settingsTitle": "Settings",
     "sheet": {
@@ -1723,7 +1767,6 @@
       "emptyBody": "We’ll publish the results of our first test here.",
       "photos": "{photos} photos",
       "overall": "Overall pass rate",
-      "models": "{sheet}, then {build}",
       "passed": "{passed} of {total}",
       "report": "Full report"
     },
@@ -1851,7 +1894,7 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Gift credits",
       "adminNav": "Admin navigation",
       "all": "All",
       "auto": "Auto",
@@ -2141,7 +2184,8 @@
       "checkoutWithoutPayment": "Credit checkout without later payment",
       "paidAfterCheckout": "Accounts with later payment",
       "paidSignupFunnelScope": "New paid-search accounts in the selected window, grouped by first-touch campaign. Counts unique accounts through period end. A claimed preview may precede signup. Checkout means a credit-purchase session created after signup and preview; it does not prove Stripe was opened. Subscription checkout starts are not stored here. Later payment means any positive payment after that credit checkout, not necessarily payment for that session. No anonymous-visitor conversion rate is inferred.",
-      "renderGallery": "Renders gallery"
+      "renderGallery": "Renders gallery",
+      "customers": "Customers"
     }
   },
   "CreditInvite": {
@@ -2192,7 +2236,7 @@
     "legacyOfferDescription": "Use the email that received the invitation. Verify it to claim your credits."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
+    "title": "Gift credits",
     "eyebrow": "Easy Render / administración",
     "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
     "internal": "Interno · acceso restringido",
@@ -3180,6 +3224,26 @@
       "action": "Review my project",
       "lang": "en",
       "footerReason": "An update about your easyrender account or project. Need help? Reply to this email."
+    },
+    "preview_followup": {
+      "subject": "What stopped you from building your 3D model?",
+      "title": "Your views are still saved",
+      "preheader": "A quick question: what was missing before you built the model?",
+      "body": "Hi, I'm Jorge from easyrender.\n\n{seen} I'd like to know why, straight up:\n\n· Did the views not look enough like your product?\n· The price?\n· Weren't you sure what to do with the model afterwards?\n\nReply to this email with one line. I read every reply myself.\n\n{category}\n\nYour views are still in your account, so you can build the model whenever you like.\n\nJorge",
+      "seen": "I saw you uploaded a photo and got as far as your product's angle views, but didn't build the 3D model.",
+      "seenPiece": "I saw you uploaded a photo {piece} and got as far as its angle views, but didn't build the 3D model.",
+      "action": "Back to my views",
+      "lang": "en",
+      "footerReason": "I'm writing once because you started this project. You won't get more emails like this one.",
+      "categories": {
+        "general": "What works best is a sharp photo with the whole piece in frame, good light and a plain background.",
+        "furniture": "For furniture, this is what sells: with the real dimensions, your customers see the piece in their own room, at true size, from their phone.",
+        "jewelry": "Jewellery and watches are the hardest, because polished metal reflects whatever surrounds it in the photo. Soft, diffuse light helps a lot.",
+        "apparel": "For clothing and shoes, a three-quarter photo of the whole piece usually works better than a straight-on one.",
+        "bags": "For bags, a three-quarter photo that shows the gusset and handles usually works better than a straight-on one.",
+        "electronics": "For electronics, if the views showed a button, port or logo your product doesn't have, tell me: that's exactly what we watch most closely.",
+        "glass": "Transparent things like glass and bottles are the hardest for any tool like this. If the views didn't convince you, tell me and I'll say honestly whether it's worth it."
+      }
     }
   },
   "LandingIntent": {
@@ -3453,7 +3517,7 @@
   },
   "ActivationErrors": {
     "unreadable": "We couldn’t read this photo. Choose another file.",
-    "photoType": "Choose a JPEG, PNG or WebP photo.",
+    "photoType": "Choose a JPEG, PNG, WebP or AVIF photo.",
     "large": "Choose a smaller photo and try again.",
     "small": "Use the original photo at a higher resolution.",
     "aspect": "Choose a photo that shows the whole product.",
@@ -3693,10 +3757,10 @@
   },
   "BuildQuality": {
     "label": "Quality",
-    "low": "Low",
+    "low": "Standard",
     "medium": "Medium",
     "high": "High",
-    "lowHint": "Standard build. Quick, and right for most products.",
+    "lowHint": "Quick, and right for most products.",
     "mediumHint": "Colour and shape closer to your photo. Takes a few minutes longer.",
     "highHint": "The most detail and the biggest file. Takes the longest.",
     "credits": "{credits, number} credits"
@@ -3766,7 +3830,7 @@
       },
       "upload_failed": {
         "title": "The photo did not upload",
-        "body": "Use a JPEG, PNG or WebP under 4 MB and try again."
+        "body": "Use a JPEG, PNG, WebP or AVIF under 4 MB and try again."
       },
       "chat_full": {
         "title": "This chat is full",
@@ -3781,7 +3845,7 @@
       "create_render": "Create preview",
       "get_render": "Check render",
       "render_3d": "Build 3D model",
-      "rebuild_standard": "Rebuild at Low quality",
+      "rebuild_standard": "Rebuild at Standard quality",
       "get_credits": "Check credits",
       "list_renders": "Find renders",
       "set_render_visibility": "Change visibility",
@@ -3800,7 +3864,7 @@
   "AdminInventory": {
     "renders": "Renders gallery",
     "buyers": "Buyers · lifetime",
-    "buyerEmail": "Masked email",
+    "buyerEmail": "Email",
     "buyerPurchases": "Purchases",
     "buyerPurchased": "Purchased credits",
     "buyerGifted": "Gifted credits (net)",
@@ -3841,6 +3905,38 @@
     "renderCount": "{total} renders",
     "pageCount": "Page {page} of {pages}"
   },
+  "AdminEmails": {
+    "emailDeliveries": "Emails sent",
+    "emailDeliveriesNote": "Emails created in the range. Opens and clicks are not tracked. The cancellation reason for the follow-up is read from the account afterwards.",
+    "emailFollowup": "Follow-up outcome",
+    "emailFollowupNote": "Builds and purchases within 14 days. The baseline is accounts with a first preview in the range that did not get the email, measured from 24 hours after that preview. It is not a randomised test.",
+    "emailPurpose": "Email",
+    "emailTotal": "Total",
+    "emailPending": "Pending",
+    "emailAccepted": "Sent, no receipt",
+    "emailDelivered": "Delivered",
+    "emailUndelivered": "Bounced or failed",
+    "emailCancelled": "Cancelled",
+    "emailCancelledBought": "Cancelled: bought",
+    "emailCancelledBuilt": "Cancelled: built",
+    "emailCancelledUnsubscribed": "Cancelled: unsubscribed",
+    "emailHeld": "Held",
+    "emailGroup": "Group",
+    "emailAccounts": "Accounts",
+    "emailOpenWindow": "Window open",
+    "emailMature": "Window closed",
+    "emailBuilt": "Built",
+    "emailBuiltRate": "Built %",
+    "emailBought": "Bought",
+    "emailBoughtRate": "Bought %",
+    "emailFollowupSent": "Got the follow-up",
+    "emailFollowupBaseline": "Baseline, no email",
+    "verify_email": "Email verification",
+    "reset_password": "Password reset",
+    "render_ready": "Model ready",
+    "render_failed": "Render failed",
+    "preview_followup": "Preview follow-up"
+  },
   "ModelFeedback": {
     "title": "How did your 3D model turn out?",
     "stars": "{rating} out of 5 stars",
@@ -3858,5 +3954,115 @@
     "thanks": "Thanks for your feedback!",
     "close": "Close feedback",
     "error": "Could not save. Please try again."
+  },
+  "AdminCustomers": {
+    "title": "Customers",
+    "note": "Every account with its full email. Admins only. Copy an address or export the list as CSV. Marketing consent shows whether the person opted in to promotional email: only “Subscribed” may receive it.",
+    "search": "Search by email or name",
+    "searchAction": "Search",
+    "exportCsv": "Export CSV",
+    "count": "{total} customers",
+    "email": "Email",
+    "name": "Name",
+    "signedUp": "Signed up",
+    "plan": "Plan",
+    "credits": "Credits",
+    "renders": "Renders",
+    "marketing": "Marketing consent",
+    "consent": {
+      "subscribed": "Subscribed",
+      "paused": "Paused",
+      "pending": "Pending",
+      "unsubscribed": "Unsubscribed",
+      "suppressed": "Suppressed",
+      "none": "Never opted in"
+    },
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Could not copy",
+    "empty": "No customers match this search.",
+    "pagination": "Pagination",
+    "pageCount": "Page {page} of {pages}",
+    "loading": "Loading customers…",
+    "loadError": "Customers could not be loaded.",
+    "retry": "Retry",
+    "used30d": "Used, 30 days",
+    "usedOfPlan": "{used} of {plan}",
+    "lastActive": "Last active",
+    "segmentColumn": "Status",
+    "segmentFilter": "Filter by status",
+    "segmentNote": "New: signed up this week. Active: built or spent credits in the last 30 days. At risk: subscribed but idle for 30 days or using under a fifth of the plan. Idle: used it once, quiet for 30 days. Lead: signed up, never built, never paid.",
+    "segment": {
+      "new": "New",
+      "active": "Active",
+      "atRisk": "At risk",
+      "idle": "Idle",
+      "lead": "Lead",
+      "toContact": "To contact",
+      "buyers": "Buyers"
+    },
+    "contact": "Follow-up",
+    "contactTitle": "Follow-up",
+    "contactStatusLabel": "Follow-up status",
+    "contactStatus": {
+      "none": "Not flagged",
+      "to_contact": "To contact",
+      "contacted": "Contacted",
+      "snoozed": "Later"
+    },
+    "lastContacted": "Last contacted {date}",
+    "save": "Save",
+    "saveError": "Could not save. Try again.",
+    "privateNote": "Private note",
+    "rating": "Rating",
+    "paid": "Paid"
+  },
+  "BuyerOutreach": {
+    "write": "Write",
+    "template": "Template",
+    "language": "Language",
+    "subject": "Subject",
+    "message": "Message",
+    "copy": "Copy",
+    "copied": "Copied",
+    "unhappy": "Unhappy",
+    "noModel": "No model yet",
+    "noSignal": "No rating",
+    "happy": "Happy",
+    "from": "From",
+    "send": "Send",
+    "sending": "Sending…",
+    "sentShort": "Sent",
+    "sent": "Email sent and customer marked as contacted.",
+    "error_unconfigured": "Sending is not set up here.",
+    "error_invalid": "Check the subject and the message.",
+    "error_not_found": "This account no longer exists.",
+    "error_suppressed": "This address bounced or reported spam, so it cannot be emailed.",
+    "error_blocked": "This address is not on the test recipients list.",
+    "error_failed": "The email could not be sent. Try again.",
+    "email": {
+      "greeting": "Hi {name},",
+      "greetingPlain": "Hi,",
+      "model": "your “{piece}” model",
+      "modelPlain": "your 3D model",
+      "piece": "“{piece}”",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. I saw {model} and that it didn't work for you{hasReason, select, yes { ({reason})} other {}}. You're right, it didn't come out as it should, and I wanted to write to you myself.\n\nCould you tell me what you expected and what went wrong? It really helps us fix it.\n\nIn the meantime I've added credits to your account so you can redo it. Or reply with the photo and I'll run it myself first to see if it comes out better.\n\nThanks for your patience,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "noModel": {
+        "subject": "can I help with your first model?",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. Thanks for your purchase. I noticed you haven't generated a model yet and wanted to ask if something got in the way: the views didn't look right, you didn't have the right photo, or you just haven't had time?\n\nIf you like, reply with a photo of the product and I'll prepare the first one for you.\n\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "noSignal": {
+        "subject": "how did {piece} turn out in 3D?",
+        "subjectPlain": "how did your 3D models turn out?",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. Thanks for your purchase. I'm writing to ask for your honest opinion of the models, especially if it's bad:\n\n- Do they look like your real pieces? What's off?\n- Where are you using them?\n\nAnd if any of them didn't come out the way you expected, tell me and I'll add credits so you can redo it. I don't want you paying for a model you can't use.\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "happy": {
+        "subject": "thank you, and a question",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. I saw you rated {piece} well and wanted to say thanks.\n\nWhat are you using it for? An online store, a catalogue, something else? And if there's anything you'd change or add, I'd love to hear it.\n\nOne more thing: would you mind if I quoted your opinion on the website, with or without your name?\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      }
+    }
   }
 }

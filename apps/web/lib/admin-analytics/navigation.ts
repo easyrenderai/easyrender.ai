@@ -1,3 +1,6 @@
+/** Where a signed-in user who is not an admin lands when they open an admin page: the app's Overview. */
+export const ADMIN_DENIED_PATH = '/dashboard';
+
 /** Keep OAuth return paths on admin pages, including the requested report filters. */
 export function adminReturnPath(raw?: unknown): string {
   const fallback = '/admin/analytics';

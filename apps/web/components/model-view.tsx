@@ -1,6 +1,6 @@
 'use client';
 
-import { Download, Loader2 } from 'lucide-react';
+import { Check, ChevronDown, Download, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { MaterialPanel } from '@/components/material-panel';
@@ -8,6 +8,13 @@ import { ModelViewer } from '@/components/model-viewer';
 import { RenderNextSteps } from '@/components/render-next-steps';
 import { SizePanel } from '@/components/size-panel';
 import { Button } from '@/components/ui/button';
+import { ButtonGroup } from '@/components/ui/button-group';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { captureBrowser } from '@/lib/analytics/browser';
 import { captureArOpened } from '@/lib/analytics/funnel';
@@ -36,6 +43,7 @@ async function exportUsdz(glbUrl: string): Promise<Blob> {
 // OBJ, FBX and BLEND are converted on the server, one file per click.
 const EXPORT_FORMATS = ['obj', 'fbx', 'blend'] as const;
 type ExportFormat = (typeof EXPORT_FORMATS)[number];
+type DownloadFormat = 'glb' | 'usdz' | ExportFormat;
 
 // The interactive 3D viewer with AR, plus the downloads the owner is allowed.
 export function ModelView({
@@ -69,6 +77,7 @@ export function ModelView({
   const [converting, setConverting] = useState<ExportFormat | null>(null);
   const [exportError, setExportError] = useState<'usdz' | 'converted' | null>(null);
   const [viewer, setViewer] = useState<HTMLElement | null>(null);
+  const [format, setFormat] = useState<DownloadFormat>('glb');
 
   async function exportAs(format: ExportFormat) {
     if (!exportsUrl) return;
@@ -92,56 +101,86 @@ export function ModelView({
     }
   }
 
+  // One button downloads the chosen format, GLB unless the owner picked another from the arrow.
+  const formats: DownloadFormat[] = ['glb', 'usdz', ...(exportsUrl ? EXPORT_FORMATS : [])];
+  const isBusy = exporting || converting !== null;
+  async function download(format: DownloadFormat) {
+    if (!downloadUrl) return;
+    if (format === 'glb') {
+      captureBrowser('model_download_requested', { format: 'glb' });
+      window.location.assign(downloadUrl);
+    } else if (format === 'usdz') {
+      setExporting(true);
+      setExportError(null);
+      try {
+        // From the full model, not the lighter copy the viewer shows.
+        save(await exportUsdz(downloadUrl), `easyrender-${name}.usdz`);
+        captureBrowser('model_exported', { format: 'usdz' });
+      } catch {
+        setExportError('usdz');
+      } finally {
+        setExporting(false);
+      }
+    } else {
+      await exportAs(format);
+    }
+  }
+  const label = t('downloadFormat', { format: format.toUpperCase() });
+
   const downloads = downloadUrl ? (
     <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
-        <Button variant={nextStepsHref ? 'default' : 'outline'} size="sm" asChild>
-          <a
-            href={downloadUrl}
-            download
-            onClick={() => captureBrowser('model_download_requested', { format: 'glb' })}
-          >
-            <Download />
-            {t('downloadGlb')}
-          </a>
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={exporting || converting !== null}
-          aria-busy={exporting}
-          onClick={async () => {
-            setExporting(true);
-            setExportError(null);
-            try {
-              // From the full model, not the lighter copy the viewer shows.
-              save(await exportUsdz(downloadUrl), `easyrender-${name}.usdz`);
-              captureBrowser('model_exported', { format: 'usdz' });
-            } catch {
-              setExportError('usdz');
-            } finally {
-              setExporting(false);
-            }
-          }}
-        >
-          {exporting ? <Loader2 className="animate-spin" /> : <Download />}
-          {t('downloadUsdz')}
-        </Button>
-        {exportsUrl &&
-          EXPORT_FORMATS.map((format) => (
-            <Button
-              key={format}
-              variant="outline"
-              size="sm"
-              disabled={exporting || converting !== null}
-              aria-busy={converting === format}
-              onClick={() => exportAs(format)}
+      <ButtonGroup>
+        {format === 'glb' ? (
+          <Button variant={nextStepsHref ? 'default' : 'outline'} size="sm" asChild>
+            <a
+              href={downloadUrl}
+              download
+              onClick={() => captureBrowser('model_download_requested', { format: 'glb' })}
             >
-              {converting === format ? <Loader2 className="animate-spin" /> : <Download />}
-              {format.toUpperCase()}
+              <Download />
+              {label}
+            </a>
+          </Button>
+        ) : (
+          <Button
+            variant={nextStepsHref ? 'default' : 'outline'}
+            size="sm"
+            disabled={isBusy}
+            aria-busy={isBusy}
+            onClick={() => void download(format)}
+          >
+            {isBusy ? <Loader2 className="animate-spin" /> : <Download />}
+            {label}
+          </Button>
+        )}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant={nextStepsHref ? 'default' : 'outline'}
+              size="icon-sm"
+              disabled={isBusy}
+              aria-label={t('otherFormats')}
+              className={nextStepsHref ? 'border-l border-primary-foreground/20' : undefined}
+            >
+              <ChevronDown />
             </Button>
-          ))}
-      </div>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start">
+            {formats.map((option) => (
+              <DropdownMenuItem
+                key={option}
+                onSelect={() => {
+                  setFormat(option);
+                  void download(option);
+                }}
+              >
+                {option === format ? <Check /> : <span className="size-4" aria-hidden />}
+                {option === 'usdz' ? t('downloadUsdz') : option.toUpperCase()}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </ButtonGroup>
       {exportError && (
         <p role="alert" className="text-sm text-destructive">
           {t(exportError === 'usdz' ? 'errors.usdz' : 'errors.export')}

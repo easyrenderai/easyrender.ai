@@ -28,6 +28,16 @@ export type MaterialPass = {
   warnings: string[];
 };
 const SIZE = 256;
+
+// A model too big for the material pass (a 4096 texture from the High build, a scene of many
+// materials). The input decides this, not a fault, so the caller keeps the original model and
+// does not report it as an error.
+export class MaterialBudgetError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'MaterialBudgetError';
+  }
+}
 const clamp = (n: number) => Math.max(0, Math.min(255, Math.round(n)));
 
 // Deterministic fine variation, no broad grooves/bands. An unchanged source yields identical maps.
@@ -49,7 +59,7 @@ export async function improveMaterials(
   const measures: MaterialMeasure[] = [];
   const warnings: string[] = [];
   if (!doc.json.materials?.length) throw new Error('No explicit GLB materials');
-  if (doc.json.materials.length > 64) throw new Error('Material budget exceeded');
+  if (doc.json.materials.length > 64) throw new MaterialBudgetError('Material budget exceeded');
   for (const [index, material] of doc.json.materials.entries()) {
     if (Date.now() - startedAt > 10_000) throw new Error('Material processing budget exceeded');
     const decision = detectMaterial(material.name ?? '', context);
@@ -73,7 +83,8 @@ export async function improveMaterials(
     const metadata = image ? await sharp(image).metadata() : null;
     const width = Math.max(256, metadata?.width ?? SIZE),
       height = Math.max(256, metadata?.height ?? SIZE);
-    if (width * height > 4_194_304) throw new Error('Material texture budget exceeded');
+    if (width * height > 4_194_304)
+      throw new MaterialBudgetError('Material texture budget exceeded');
     const area = width * height;
     const color = baseInfo ? await pixels(textureBytes(doc, baseInfo.index), width, height) : null;
     const previous = originalInfo
@@ -100,25 +111,30 @@ export async function improveMaterials(
       warnings.push(`material_${index}:missing_uvs_cannot_add_variation`);
       continue;
     }
-    const oldRoughness = Array.from(
-      { length: area },
-      (_, p) => (previous ? previous.data[p * 4 + 1] / 255 : 1) * (pbr.roughnessFactor ?? 1),
-    );
+    const oldRoughness: number[] = new Array(area);
+    for (let p = 0; p < area; p++)
+      oldRoughness[p] =
+        (previous ? previous.data[p * 4 + 1] / 255 : 1) * (pbr.roughnessFactor ?? 1);
     const hasVariation = statistics(oldRoughness).std >= FIDELITY_THRESHOLDS.roughnessStd;
     const map = new Uint8Array(area * 4);
     const normals = new Uint8Array(map.length);
     let metalCount = 0;
     let expectedCount = 0;
     const roughness: number[] = [];
+    // With no colour texture every texel has the same colour (the base colour factor, as sRGB).
+    const rgb: number[] = color
+      ? [0, 0, 0]
+      : (pbr.baseColorFactor ?? [1, 1, 1, 1])
+          .slice(0, 3)
+          .map((v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
     for (let p = 0; p < area; p++) {
       const offset = p * 4;
-      const rgb = color
-        ? [...color.data.subarray(offset, offset + 3)].map(
-            (c, i) => 255 * srgb(linear(c / 255) * (pbr.baseColorFactor?.[i] ?? 1)),
-          )
-        : (pbr.baseColorFactor ?? [1, 1, 1, 1])
-            .slice(0, 3)
-            .map((v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+      // Neither branch allocates: this runs once per texel, millions of times on a 2048 texture.
+      if (color) {
+        for (let c = 0; c < 3; c++)
+          rgb[c] =
+            255 * srgb(linear(color.data[offset + c] / 255) * (pbr.baseColorFactor?.[c] ?? 1));
+      }
       const isExpectedMetal =
         hasSourceEvidence && hasMatchingUvs && isMetalColor(rgb, decision.kind);
       if (isExpectedMetal) expectedCount++;
@@ -142,10 +158,16 @@ export async function improveMaterials(
           : Math.max(0.08, Math.min(0.9, pbr.roughnessFactor ?? 0.65));
         rough = center + grain(x, y) * 0.06;
       }
-      map.set([255, clamp(rough * 255), clamp(metallic), 255], offset);
+      map[offset] = 255;
+      map[offset + 1] = clamp(rough * 255);
+      map[offset + 2] = clamp(metallic);
+      map[offset + 3] = 255;
       roughness.push(map[offset + 1] / 255);
       // Fine satin micro-streaks, max tangent displacement ~0.024, only on metal texels.
-      normals.set([isMetal ? clamp(128 + grain(x, 0) * 6) : 128, 128, 255, 255], offset);
+      normals[offset] = isMetal ? clamp(128 + grain(x, 0) * 6) : 128;
+      normals[offset + 1] = 128;
+      normals[offset + 2] = 255;
+      normals[offset + 3] = 255;
     }
     // Two flat roughness values on different substrates are not surface detail. Check each
     // substrate independently, and keep the original detail when it already varies.
