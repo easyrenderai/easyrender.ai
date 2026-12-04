@@ -33,6 +33,7 @@ import {
   canAccess,
   enforce,
   extension,
+  failureContext,
   harness,
   isUncertainStart,
   lockRenderActor,
@@ -231,6 +232,12 @@ async function startTile(render: Render, row: SheetTile) {
   } catch (error) {
     // Only a server error Replicate actually returned is retried, on the sturdier model.
     if (!(error instanceof ProviderRequestError) || (error.status ?? 0) < 500) throw error;
+    reportError(error, {
+      renderId: render.id,
+      tile: String(row.tile),
+      stage: 'sheet_tile_start_fallback',
+      ...failureContext(error),
+    });
     const fallback = tileRequest(sourceUrl, tileUrl, marksUrl, prompt, FALLBACK_SHEET_SETTINGS);
     predictionId = (await client.start(fallback.path, fallback.body, webhook(render.id))).id;
   }
@@ -319,7 +326,12 @@ async function pasteAndFinish(row: SheetTile, bytes: Uint8Array) {
 async function failTile(row: SheetTile, error: unknown, costUsd = 0) {
   reportError(
     error,
-    { renderId: row.renderId, tile: String(row.tile), stage: 'sheet_tile_failed' },
+    {
+      renderId: row.renderId,
+      tile: String(row.tile),
+      stage: 'sheet_tile_failed',
+      ...failureContext(error),
+    },
     'warning',
   );
   await db().$transaction(async (tx) => {
