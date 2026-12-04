@@ -4,6 +4,7 @@ import {
   redactMailingTokens,
   type TelemetryEvent,
 } from './mailing-privacy';
+import { isForeignStackOverflow } from './sentry-noise';
 
 function isFeedbackLocation(value: unknown): boolean {
   return typeof value === 'string' && /\/api\/renders\/[^/?\s]+\/feedback(?:[?\s]|$)/.test(value);
@@ -50,8 +51,9 @@ export function browserPrivacyOptions(getHref: () => string) {
   return {
     enabled: !isTokenPage(),
     traceLifecycle: 'static',
-    beforeSend: <T extends TelemetryEvent>(event: T) =>
-      isTokenPage() ? null : filterPrivateTelemetry(event),
+    beforeSend: <T extends TelemetryEvent & Parameters<typeof isForeignStackOverflow>[0]>(
+      event: T,
+    ) => (isTokenPage() || isForeignStackOverflow(event) ? null : filterPrivateTelemetry(event)),
     beforeSendTransaction: <T extends TelemetryEvent>(event: T) =>
       isTokenPage() ? null : filterPrivateTelemetry(event),
     beforeBreadcrumb: <T>(crumb: T) => (isTokenPage() ? null : filterPrivateBreadcrumb(crumb)),
