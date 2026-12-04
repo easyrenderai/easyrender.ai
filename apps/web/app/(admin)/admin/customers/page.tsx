@@ -15,6 +15,7 @@ import {
 } from '@/components/admin-analytics/buyer-outreach';
 import { ContactDialog } from '@/components/admin-analytics/contact-dialog';
 import { CopyEmailButton } from '@/components/admin-analytics/copy-email';
+import { InfoTip } from '@/components/admin-analytics/info-tip';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader } from '@/components/ui/card';
@@ -91,10 +92,7 @@ export default async function AdminCustomersPage({
   const exportHref = `/admin/customers/export${exportParams.size ? `?${exportParams}` : ''}`;
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="text-sm text-muted-foreground">{t('note')}</p>
-      </header>
+      <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
       <nav aria-label={t('segmentFilter')} className="flex flex-wrap gap-2">
         <Button asChild size="sm" variant={data.filter ? 'outline' : 'secondary'}>
           <Link href={href(1, null)} aria-current={data.filter ? undefined : 'page'}>
@@ -114,8 +112,8 @@ export default async function AdminCustomersPage({
             </Link>
           </Button>
         ))}
+        <InfoTip label={labels.definition}>{t('segmentNote')}</InfoTip>
       </nav>
-      <p className="text-xs text-muted-foreground">{t('segmentNote')}</p>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <search>
           <form action="/admin/customers" className="flex flex-wrap items-center gap-2">
@@ -164,9 +162,19 @@ export default async function AdminCustomersPage({
                   <TableHead className="text-right">{t('used30d')}</TableHead>
                   <TableHead className="text-right">{t('renders')}</TableHead>
                   <TableHead>{t('lastActive')}</TableHead>
-                  <TableHead>{t('segmentColumn')}</TableHead>
+                  <TableHead>
+                    <span className="inline-flex items-center gap-1">
+                      {t('segmentColumn')}
+                      <InfoTip label={labels.definition}>{t('segmentNote')}</InfoTip>
+                    </span>
+                  </TableHead>
                   <TableHead>{t('rating')}</TableHead>
-                  <TableHead>{t('marketing')}</TableHead>
+                  <TableHead>
+                    <span className="inline-flex items-center gap-1">
+                      {t('marketing')}
+                      <InfoTip label={labels.definition}>{t('marketingNote')}</InfoTip>
+                    </span>
+                  </TableHead>
                   <TableHead>{t('contact')}</TableHead>
                 </TableRow>
               </TableHeader>

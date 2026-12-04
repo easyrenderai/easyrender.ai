@@ -2245,7 +2245,8 @@
       "paidAfterCheckout": "Contas com pagamento posterior",
       "paidSignupFunnelScope": "Novas contas de pesquisa paga no período, por campanha do primeiro contacto. Contas únicas até ao fim do período. Uma pré-visualização reclamada pode anteceder o registo. Checkout indica uma sessão de compra de créditos criada após o registo e a pré-visualização; não comprova a abertura do Stripe. Os inícios de checkout de subscrição não são registados aqui. Pagamento posterior significa qualquer pagamento positivo após esse checkout, não necessariamente dessa sessão. Não se infere uma taxa de conversão de visitantes anónimos.",
       "renderGallery": "Galeria de renders",
-      "customers": "Clientes"
+      "customers": "Clientes",
+      "definition": "O que significa"
     }
   },
   "McpLanding": {
@@ -2967,7 +2968,6 @@
   },
   "FirstModelAdmin": {
     "title": "First model experiment",
-    "description": "A: free angles, paid 3D. B: one free 3D model after account verification. Enrollment starts at the angle preview, before signup.",
     "start": "Start 14-day pilot",
     "pause": "Pause new offers",
     "resume": "Resume enrollment",
@@ -2979,7 +2979,7 @@
     "ended": "Enrollment closed",
     "rule": "The sample is twice the offer cap, assigned 50/50. Pausing honors existing offers. The cap is fixed once started; the deadline can be extended.",
     "extend": "Extend 7 days",
-    "cost": "Up to {amount} USD in estimated provider cost for the free-model group, including previews. Retries and infrastructure are additional.",
+    "cost": "Up to {amount} in estimated provider cost for the free-model group, including previews. Retries and infrastructure are additional.",
     "error": "Could not update the experiment. Check verification email availability and try again.",
     "busy": "Saving…",
     "window": "Observation window",
@@ -2998,14 +2998,15 @@
     "economics": "Pilot totals to date",
     "enrolled": "Assigned",
     "granted": "Free grants",
-    "providerCost": "Recorded render cost (USD)",
+    "providerCost": "Recorded render cost",
     "revenue": "Collected revenue",
-    "net": "Revenue minus recorded render cost (USD)",
+    "net": "Revenue minus recorded render cost",
     "costCaveat": "These totals have unequal follow-up times and are diagnostic only. Render costs are estimates, may omit failed provider work, and exclude fees and infrastructure. Currencies are kept separate; no mixed-currency margin is calculated.",
     "download": "Download detailed report",
     "pricing": "The report also splits cohorts by the existing pricing experiment.",
     "unknown": "Not available",
-    "end": "Enrollment deadline"
+    "end": "Enrollment deadline",
+    "groupNote": "A: free angles, paid 3D. B: one free 3D model after account verification. Enrollment starts at the angle preview, before signup."
   },
   "AuthService": {
     "forgotLink": "Esqueceste-te da palavra-passe?",
@@ -3555,7 +3556,6 @@
   },
   "AdminCustomers": {
     "title": "Clientes",
-    "note": "Todas as contas com o e-mail completo. Só para administradores. Copie um endereço ou exporte a lista em CSV. O consentimento de marketing mostra se a pessoa aceitou e-mails promocionais: só «Subscrito» pode recebê-los.",
     "search": "Pesquisar por e-mail ou nome",
     "searchAction": "Pesquisar",
     "exportCsv": "Exportar CSV",
@@ -3613,7 +3613,8 @@
     "saveError": "Não foi possível guardar. Tenta novamente.",
     "privateNote": "Nota privada",
     "rating": "Avaliação",
-    "paid": "Pago"
+    "paid": "Pago",
+    "marketingNote": "O consentimento de marketing mostra se a pessoa aceitou e-mails promocionais: só «Subscrito» pode recebê-los."
   },
   "BuyerOutreach": {
     "write": "Escrever",

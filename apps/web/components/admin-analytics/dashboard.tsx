@@ -111,8 +111,7 @@ export function AdminControls({ labels, range }: { labels: Record<string, string
         </Label>
       </div>
       <p className="text-xs text-muted-foreground">
-        {range.start.slice(0, 16).replace('T', ' ')} → {range.end.slice(0, 16).replace('T', ' ')}{' '}
-        UTC · {labels.buckets}: {range.timezone} · {labels[range.granularity]}
+        {labels.buckets}: {range.timezone} · {labels[range.granularity]}
       </p>
     </div>
   );
@@ -122,18 +121,6 @@ export function DashboardView({ view, labels }: { view: View; labels: Record<str
   const label = (key: string) => labels[key] ?? key;
   return (
     <div className="space-y-6" data-testid="admin-report">
-      {view.notes.includes('profilePlanned') && (
-        <div className="grid gap-4 md:grid-cols-3">
-          {['businessType', 'storePlatform', 'selfReportedCatalog'].map((key) => (
-            <Card key={key}>
-              <CardHeader>
-                <CardTitle>{label(key)}</CardTitle>
-                <CardDescription>{label('profileDetails')}</CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
-      )}
       {view.notes
         .filter((n) =>
           [

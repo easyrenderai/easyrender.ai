@@ -1,6 +1,8 @@
 'use client';
+import { formatNumber } from '@easyrender/core/admin-analytics/helpers';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { InfoTip } from '@/components/admin-analytics/info-tip';
 import { Button } from '@/components/ui/button';
 import type en from '@/messages/en.json';
 
@@ -8,6 +10,7 @@ export function FirstModelControls({
   campaign,
   unitCostUsd,
   copy,
+  definition,
 }: {
   campaign: {
     isActive: boolean;
@@ -17,6 +20,7 @@ export function FirstModelControls({
   } | null;
   unitCostUsd: number;
   copy: typeof en.FirstModelAdmin;
+  definition: string;
 }) {
   const router = useRouter();
   const [cap, setCap] = useState(String(campaign?.maxOffers ?? 250));
@@ -45,7 +49,10 @@ export function FirstModelControls({
   return (
     <div className="space-y-4">
       <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">{copy.cap}</legend>
+        <legend className="flex items-center gap-1 text-sm font-medium">
+          {copy.cap}
+          <InfoTip label={definition}>{copy.rule}</InfoTip>
+        </legend>
         <div className="flex flex-wrap gap-2">
           {[100, 250, 500].map((value) => (
             <Button
@@ -62,9 +69,8 @@ export function FirstModelControls({
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        {copy.cost.replace('{amount}', (Number(cap) * unitCostUsd).toFixed(2))}
+        {copy.cost.replace('{amount}', formatNumber(Number(cap) * unitCostUsd, 'currency', 'USD'))}
       </p>
-      <p className="text-sm text-muted-foreground">{copy.rule}</p>
       <div className="flex flex-wrap gap-2">
         <Button
           onClick={() => send({ isActive: !campaign?.isActive, maxOffers: Number(cap) })}
