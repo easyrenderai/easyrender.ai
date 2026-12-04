@@ -24,7 +24,7 @@ export default async function DashboardPage() {
   // Both reads are extras: a failure hides them and keeps the uploader.
   const [allowance, recent] = await Promise.all([
     previewAllowance({ userId: user.id }).catch(() => null),
-    listRenders(user.id, 3).catch(() => []),
+    listRenders(user.id, 3, { isFailedHidden: true }).catch(() => []),
   ]);
   return (
     <HomeComposer

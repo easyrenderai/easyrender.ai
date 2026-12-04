@@ -10,6 +10,7 @@ export {
   getRenderQuality,
   listArchivedRenders,
   listEdits,
+  listFailedRenderIds,
   listLibrary,
   listPublicRendersByIds,
   listRenderPage,

@@ -54,6 +54,22 @@ run('render actions: rename, archive, delete (real database)', () => {
     expect(stored.deletedAt).toBeNull();
   });
 
+  it('folds failed renders out of the side list into one count, for the owner only', async () => {
+    const { actions, read } = await load();
+    const userId = await newUser();
+    const other = await newUser();
+    const ok = await newRender(userId);
+    const failed = await newRender(userId, { status: 'failed' });
+    const archived = await newRender(userId, { status: 'failed' });
+    await newRender(other, { status: 'failed' });
+    await actions.setArchived(userId, [archived], true);
+
+    const latest = await read.listRenders(userId, 12, { isFailedHidden: true });
+    expect(latest.map((r) => r.id)).toEqual([ok]);
+    expect((await read.listRenders(userId)).map((r) => r.id).sort()).toEqual([ok, failed].sort());
+    expect(await read.listFailedRenderIds(userId)).toEqual([failed]);
+  });
+
   it('archives out of the lists and brings the render back on unarchive', async () => {
     const { actions, read } = await load();
     const userId = await newUser();

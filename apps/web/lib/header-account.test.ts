@@ -59,6 +59,7 @@ const shell: ShellData = {
   name: 'A',
   stats: { total: 0, ready: 0, inFlight: 0, byAgent: 0 },
   renders: [],
+  failedIds: [],
   archivedCount: 0,
   now: 0,
 };

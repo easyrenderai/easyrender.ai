@@ -68,6 +68,7 @@ import { captureBuildBlocked, captureGateDialog, captureTryCta } from '@/lib/ana
 import { localizedAuthPath } from '@/lib/app-locale';
 import { newRenderHref } from '@/lib/new-render-href';
 import { startRenderPolling } from '@/lib/render-polling';
+import { renderTitle } from '@/lib/render-title';
 import { ROUTES } from '@/lib/seo/routes';
 import { correctionNote, SHEET_ISSUES, type SheetIssue } from '@/lib/sheet-correction';
 
@@ -374,7 +375,7 @@ export function RenderView({
   // An angle sheet bought earlier already counts toward the price.
   const owed = Math.max(0, render.qualityCredits[quality] - render.credits);
   const base = `/api/renders/${render.id}`;
-  const title = render.name || render.prompt || t('untitled');
+  const title = renderTitle(render) || t('untitled');
 
   // Why it failed, then whether credits came back. The sheet guards already say they were refunded.
   const failureText =
