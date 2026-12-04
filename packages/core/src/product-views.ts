@@ -292,6 +292,27 @@ export async function createViewSet(input: {
   return (await loadSet(id)) as ViewSetWithViews;
 }
 
+// Product photos for a render the person owns: the same set, drawn from the photo that render was
+// made from, so the photo is not uploaded again. Charged and started like any other set.
+export async function createViewSetFromRender(
+  renderId: string,
+  actor: Actor,
+): Promise<ViewSetWithViews> {
+  if (!actor.userId) throw new AppError('Sign in to make product photos', 401, 'sign_in');
+  const render = await db().render.findUnique({ where: { id: renderId } });
+  // Someone else's render answers like a missing one.
+  if (!render || render.deletedAt || render.userId !== actor.userId) throw notFound();
+  if (render.sourceKey.startsWith('pending:')) {
+    throw new AppError('This render has no photo yet', 409, 'no_photo');
+  }
+  return createViewSet({
+    actor,
+    bytes: await getFile(render.sourceKey),
+    contentType: contentTypeOf(render.sourceKey),
+    name: render.name,
+  });
+}
+
 // --- Moving a set forward ------------------------------------------------------------------
 
 // Called by polling and by the Replicate webhook. It always re-reads predictions from Replicate,

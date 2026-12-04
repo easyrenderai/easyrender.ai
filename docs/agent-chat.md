@@ -1,6 +1,6 @@
 # Agent chat: spec
 
-The Agent area is a chat over easyrender's own MCP tools. A signed-in person talks to an agent; the
+The Agent is a chat over easyrender's own MCP tools. A signed-in person talks to an agent; the
 agent previews, checks and builds 3D models for them with the same tools an outside agent gets at
 `/api/mcp`. Credits are the only unit. This file records the decisions and the why. Prices and
 credit values live in `packages/harness/src/pricing.ts`; nothing here copies a number.
@@ -84,17 +84,26 @@ trimmed. Photos attach through the existing `/api/uploads`; the model gets the i
 - `POST /api/agent/chats/[id]/messages` runs a turn and streams server-sent events: text deltas,
   tool-call status, an approval card, the final message with credits used. `POST` on
   `.../approve` runs an approved paid tool.
-- Page `/agent` in the app shell (rail item Agent), laid out as the prototype: chat list on the
-  left with a New chat button, the conversation in the middle, composer at the bottom. Tool calls
-  render as small cards (a finished preview shows the angle sheet), approval as a button that
-  states its cost. Shadcn components only; states are loading, empty, success and error, and an
-  error says whether credits were refunded.
-- Below `md` the chat list moves behind a button, as the shell already does for drawers.
+- The Agent is a sidebar, not a page (2026-12-04, Vincent: bring it higher in the page hierarchy and
+  make it useful in the context of the page it is opened on). A sparkle icon in the app top bar
+  toggles a right sidebar on every page, admin included. It is the right drawer at `xl` (about 340px,
+  resizable), an overlay on the right below `xl`, and a full-width sheet above the bottom bar below
+  `md`. Its top row has New chat and a Chats dialog (the chat list, with delete) and Close; it has no
+  intro or footnote. The old `/agent` and `/agent/{id}` addresses redirect to Overview with the
+  sidebar open (`?agent=1`, `?agent={chatId}`). Which chat is open is kept in the browser tab, so the
+  sidebar survives moving between a render and the rest of the app.
+- Page context: each message carries `page: { kind, renderId? }`. The server turns it into one stored
+  line ("Page context: ...") that the model reads as data about the screen, never as an instruction;
+  an unknown kind or a malformed id is dropped, so the line is never free text. The chat does not
+  show that line. The sidebar names the page in a chip and offers suggestions for it, each of which
+  the agent can do with its tools. Tool calls render as small cards (a finished preview shows the
+  angle sheet), approval as a button that states its cost. Shadcn components only; states are
+  loading, empty, success and error, and an error says whether credits were refunded.
 
 ### Safety and keeping prod working
 
-- The Agent area is off until `OPENROUTER_API_KEY` is set. Without it the page shows an
-  unavailable state and the API answers 503. Nothing else changes.
+- The Agent is off until `OPENROUTER_API_KEY` is set. Without it the top bar has no Agent button and
+  the API answers 503. Nothing else changes.
 - Tool results are data, not instructions. The system prompt says so, and the tool list is only
   the MCP tools: no shell, no web, no file access.
 - Rate limit per user on turns, reusing `consumeApiRateLimit`.

@@ -72,6 +72,8 @@ export type Row = {
 };
 
 const PHOTO_LINE = /^Photo attached, upload_id: \S+\n?/;
+// The line the server adds to say which page the sidebar was open on. It is for the model only.
+const PAGE_LINE = /^Page context: .*\n?/;
 
 const isBlock = (value: unknown): value is Block =>
   typeof value === 'object' && value !== null && typeof (value as Block).type === 'string';
@@ -121,7 +123,7 @@ export function toRows(messages: StoredMessage[]): Row[] {
         .map((block) => {
           const value = String(block.text ?? '');
           if (PHOTO_LINE.test(value)) hasPhoto = true;
-          return value.replace(PHOTO_LINE, '');
+          return value.replace(PHOTO_LINE, '').replace(PAGE_LINE, '');
         })
         .join('\n')
         .trim();

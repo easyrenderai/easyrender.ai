@@ -464,7 +464,8 @@
       "history": "Historique",
       "materials": "Matériaux",
       "use": "L’utiliser",
-      "size": "Taille"
+      "size": "Taille",
+      "photos": "Photos"
     },
     "review": {
       "title": "Que vérifier avant de créer le modèle 3D ?",
@@ -800,13 +801,8 @@
   "ProductViews": {
     "metaTitle": "Photos · Easy Render",
     "title": "Photos produit",
-    "choose": "Choisir une photo du produit",
-    "noteLabel": "Décrire le produit (facultatif)",
-    "notePlaceholder": "Structure en métal noir mat, assise en chêne",
     "create": "Créer les photos produit · {credits} crédits",
     "buyCredits": "Acheter des crédits pour créer les photos",
-    "recents": "Tes photos produit",
-    "empty": "Aucune photo produit pour l’instant. Importe une photo pour commencer.",
     "untitled": "Produit sans titre",
     "viewsReady": "{count} vues prêtes",
     "progress": "{ready} vues prêtes sur {total}",
@@ -854,7 +850,6 @@
       "duplicate": "vue très proche d’une autre"
     },
     "errors": {
-      "unreadable": "Impossible de lire la photo.",
       "create": "Les photos n’ont pas pu être créées. Réessaie.",
       "polish": "La photo n’a pas pu être corrigée. Réessaie.",
       "render": "La création du modèle 3D n’a pas pu démarrer.",
@@ -871,10 +866,8 @@
     "connectors": "Connecteurs",
     "credits": "Crédits",
     "account": "Compte",
-    "views": "Photos",
     "profile": "Profil",
-    "admin": "Administration",
-    "agent": "Agent"
+    "admin": "Administration"
   },
   "AppShell": {
     "navLabel": "Navigation de l’app",
@@ -939,8 +932,7 @@
       "byAgents": "Par agents",
       "balance": "Solde",
       "sheet": "Planche d’angles",
-      "build": "Créer le 3D",
-      "agent": "Demande avec tes mots. Les aperçus sont gratuits et les étapes payantes demandent ton accord."
+      "build": "Créer le 3D"
     },
     "toggleContext": "Afficher ou masquer le panneau des éléments",
     "context": {
@@ -3381,19 +3373,35 @@
     "step3": "Voir tous les angles"
   },
   "Agent": {
-    "metaTitle": "Agent · Easy Render",
+    "title": "Agent",
+    "close": "Fermer",
+    "loading": "Chargement…",
     "chats": "Discussions",
     "newChat": "Nouvelle discussion",
     "noChats": "Aucune discussion pour l’instant",
+    "page": {
+      "overview": "Vue d’ensemble",
+      "library": "Bibliothèque",
+      "render": "Rendu",
+      "renderNamed": "Rendu · {name}",
+      "credits": "Crédits",
+      "account": "Compte",
+      "connectors": "Connecteurs",
+      "admin": "Administration",
+      "other": "Easy Render"
+    },
     "untitled": "Nouvelle discussion",
     "deleteChat": "Supprimer la discussion",
     "deleteTitle": "Supprimer cette discussion ?",
     "deleteBody": "Les messages sont supprimés. Les rendus créés par l’agent restent dans ta Bibliothèque.",
     "cancel": "Annuler",
-    "emptyTitle": "Que faisons-nous ?",
     "suggestions": {
+      "latest": "Montre mes derniers rendus",
       "credits": "Que puis-je faire avec mes crédits ?",
-      "library": "Montre mes derniers rendus"
+      "building": "Lesquels de mes rendus sont encore en cours ?",
+      "status": "Où en est ce rendu ?",
+      "next": "Quelle est la prochaine étape et combien coûte-t-elle ?",
+      "balance": "Combien de crédits me reste-t-il ?"
     },
     "attach": "Joindre une photo",
     "removePhoto": "Retirer la photo",
@@ -3415,9 +3423,6 @@
     "approveFree": "{action}",
     "decline": "Pas maintenant",
     "addCredits": "Ajouter des crédits",
-    "unavailableTitle": "L’agent n’est pas encore disponible",
-    "unavailableBody": "La discussion avec l’agent est en cours de mise en place. Le reste de l’application fonctionne normalement.",
-    "toLibrary": "Ouvrir la Bibliothèque",
     "errors": {
       "insufficient_credits": {
         "title": "Tu n’as plus de crédits",

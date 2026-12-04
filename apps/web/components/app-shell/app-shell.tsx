@@ -1,11 +1,13 @@
 'use client';
 
-import { PanelRight } from 'lucide-react';
+import { PanelRight, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, Suspense, useCallback, useEffect, useState } from 'react';
 import { useDefaultLayout, usePanelRef } from 'react-resizable-panels';
+import { AgentSidebar } from '@/components/agent/agent-sidebar';
+import { useAgent } from '@/components/agent/use-agent';
 import { AppLocalePicker } from '@/components/app-locale-picker';
 import { BrandMark } from '@/components/brand-mark';
 import { Button } from '@/components/ui/button';
@@ -24,12 +26,14 @@ import {
   usePanelSlotState,
   XL_QUERY,
 } from './shell-context';
-import { isInFlight, type ShellData } from './types';
+import { displayName, isInFlight, type ShellData } from './types';
 
 const LAYOUT_KEY = 'er-shell';
+// With no page context to show, the right drawer holds only the Agent and remembers its own width.
+const AGENT_LAYOUT_KEY = 'er-shell-agent';
 // Drawer widths are in pixels. The page keeps at least MAIN_MIN, so the drawers cannot crowd it out.
 const LEFT = { initial: 288, min: 220, max: 480 };
-const RIGHT = { initial: 360, min: 280, max: 560 };
+const RIGHT = { initial: 340, min: 280, max: 560 };
 const MAIN_MIN = 360;
 // Opening or closing a drawer slides it over 250ms with the studio easing. Only motion-safe users
 // get the transition; with reduced motion the drawers snap as before.
@@ -58,24 +62,25 @@ const layoutStorage = {
   },
 };
 
-type RailKind = 'overview' | 'library' | 'agent' | 'account';
+type RailKind = 'overview' | 'library' | 'account';
 const RAIL_KINDS: Record<string, RailKind> = {
   overview: 'overview',
   library: 'library',
-  agent: 'agent',
   account: 'account',
 };
 
 // The signed-in app: a thin rail of destinations that peek at their page on hover, then the page
 // in one rounded block. Left drawer: the renders list. Right drawer: what a page offers as its
-// context (a render's parts). Both drawers resize by dragging, remember their width, and collapse.
-// Settings pages (Account, Credits, Connectors) put their own list in the left drawer. Overview is a
-// full page with no drawers. Below `md` the rail becomes a bottom bar and the drawers
-// are hidden.
+// context (a render's parts), or the Agent while it is open, on every page. Both drawers resize by
+// dragging, remember their width, and collapse. Settings pages (Account, Credits, Connectors) put
+// their own list in the left drawer. Overview has no left drawer. Below `xl` the Agent opens over
+// the page instead (full width below `md`, above the bottom bar), and below `md` the rail becomes a
+// bottom bar and the drawers are hidden.
 export function AppShell({
   data,
   account = null,
   credits = null,
+  isAgentAvailable = false,
   children,
 }: {
   data: ShellData;
@@ -83,22 +88,29 @@ export function AppShell({
   account?: ReactNode;
   // The balance pill, rendered by the server frame from the same read. Null when the read failed.
   credits?: ReactNode;
+  // False when the agent is not set up, and then the top bar has no Agent button.
+  isAgentAvailable?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations('AppShell');
   const nav = useTranslations('DashboardNav');
+  const agentT = useTranslations('Agent');
+  const agent = useAgent(isAgentAvailable);
   const pathname = usePathname();
   const isMd = useMediaQuery(MD_QUERY);
   const isXl = useMediaQuery(XL_QUERY);
   const { setLeftNode, setRightNode, setTabsNode, hasRightContext, slot } = usePanelSlotState();
   const isLibrary = pathname === '/library' || pathname.startsWith('/library/');
-  const isAgent = pathname === '/agent' || pathname.startsWith('/agent/');
   // Overview is one focused upload, so it has no renders drawer (that list was a second scrollbar
   // beside the page; the Library has the renders).
   const isOverview = pathname === '/dashboard';
   const isSettings = isSettingsPath(pathname);
   const hasLeft = isMd && !isOverview;
-  const hasRight = isXl && !isOverview && hasRightContext;
+  const hasPageContext = !isOverview && hasRightContext;
+  const hasRight = isXl && (hasPageContext || agent.isOpen);
+  // Below xl there is no room for a drawer beside the page, so the Agent covers its right side.
+  const isAgentOverlay = agent.isOpen && !isXl;
+  const layoutKey = hasPageContext ? LAYOUT_KEY : AGENT_LAYOUT_KEY;
 
   const leftRef = usePanelRef();
   const rightRef = usePanelRef();
@@ -106,7 +118,7 @@ export function AppShell({
   const [isRightOpen, setIsRightOpen] = useState(true);
   const panelIds = ['main', ...(hasLeft ? ['left'] : []), ...(hasRight ? ['right'] : [])].sort();
   const { defaultLayout, onLayoutChanged } = useDefaultLayout({
-    id: LAYOUT_KEY,
+    id: layoutKey,
     panelIds,
     storage: layoutStorage,
   });
@@ -135,11 +147,35 @@ export function AppShell({
     return () => window.removeEventListener('keydown', onKey);
   }, [toggle, leftRef]);
 
-  // A tab in the top bar switches what the right drawer shows, so it opens the drawer first.
+  // A tab in the top bar switches what the right drawer shows, so it opens the drawer first, and
+  // gives the drawer back to the page's context when the Agent was in it.
+  const closeAgent = agent.close;
   const reveal = useCallback(() => {
+    closeAgent();
     if (rightRef.current?.isCollapsed()) toggle(rightRef);
-  }, [toggle, rightRef]);
+  }, [closeAgent, toggle, rightRef]);
   const panelSlot = { ...slot, reveal };
+
+  // The Agent button opens the sidebar, and brings back a drawer that was dragged shut. Pressed
+  // again with the sidebar showing, it closes it.
+  const toggleAgent = () => {
+    if (agent.isOpen && (isRightOpen || !hasRight)) {
+      agent.close();
+      return;
+    }
+    if (rightRef.current?.isCollapsed()) toggle(rightRef);
+    agent.open();
+  };
+  const pageRender = data.renders.find((render) => render.id === agent.page.renderId);
+  const agentPanel = (
+    <AgentSidebar
+      page={agent.page}
+      pageName={pageRender ? displayName(pageRender) : null}
+      requestedChatId={agent.requestedChatId}
+      onShown={agent.isRequested ? agent.open : undefined}
+      onClose={agent.close}
+    />
+  );
 
   const inFlight = data.renders.filter((render) => isInFlight(render.status)).length;
   const accountNav = ACCOUNT_NAV;
@@ -243,6 +279,18 @@ export function AppShell({
           {/* Page tabs, centred. Pages that have none leave it empty. */}
           <div ref={setTabsNode} className="shrink-0 empty:hidden" />
           <div className="flex shrink-0 items-center justify-end gap-1 xl:flex-1 xl:basis-0">
+            {isAgentAvailable && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                onClick={toggleAgent}
+                aria-label={agentT('title')}
+                aria-pressed={agent.isOpen}
+                title={agentT('title')}
+              >
+                <Sparkles />
+              </Button>
+            )}
             {credits}
             {/* Account is in the bottom bar on phones, so the top bar drops its icon there. */}
             <div className="max-md:hidden">{account}</div>
@@ -251,7 +299,7 @@ export function AppShell({
                 <AppLocalePicker />
               </Suspense>
             </div>
-            {hasRight && (
+            {hasRight && hasPageContext && !agent.isOpen && (
               <Button
                 variant="ghost"
                 size="icon-sm"
@@ -266,12 +314,12 @@ export function AppShell({
           </div>
         </header>
 
-        <div className="flex min-h-0 flex-1 overflow-hidden border-t bg-background md:mr-2 md:mb-2 md:rounded-lg md:border">
+        <div className="relative flex min-h-0 flex-1 overflow-hidden border-t bg-background md:mr-2 md:mb-2 md:rounded-lg md:border">
           <PanelSlotProvider value={panelSlot}>
-            {isMd && !isOverview ? (
+            {hasLeft || hasRight ? (
               <ResizablePanelGroup
                 orientation="horizontal"
-                id={LAYOUT_KEY}
+                id={layoutKey}
                 defaultLayout={defaultLayout}
                 onLayoutChanged={onLayoutChanged}
                 data-toggling={isToggling || undefined}
@@ -281,39 +329,43 @@ export function AppShell({
                   if (event.propertyName === 'flex-grow') setIsToggling(false);
                 }}
               >
-                <ResizablePanel
-                  id="left"
-                  panelRef={leftRef}
-                  defaultSize={LEFT.initial}
-                  minSize={LEFT.min}
-                  maxSize={LEFT.max}
-                  collapsible
-                  collapsedSize={0}
-                  groupResizeBehavior="preserve-pixel-size"
-                  style={CLIP}
-                  onResize={(size) => setIsLeftOpen(size.inPixels > 0)}
-                >
-                  <aside
-                    aria-label={t('panel.title')}
-                    inert={!isLeftOpen}
-                    className="h-full min-w-55 overflow-hidden"
-                  >
-                    {isSettings ? (
-                      <SettingsPanel />
-                    ) : isLibrary || isAgent ? (
-                      // The library draws its own filters and folders here, the agent its chats.
-                      <div ref={setLeftNode} className="h-full overflow-y-auto" />
-                    ) : (
-                      <RendersPanel
-                        renders={data.renders}
-                        failedIds={data.failedIds}
-                        now={data.now}
-                        archivedCount={data.archivedCount}
-                      />
-                    )}
-                  </aside>
-                </ResizablePanel>
-                <ResizableHandle />
+                {hasLeft && (
+                  <>
+                    <ResizablePanel
+                      id="left"
+                      panelRef={leftRef}
+                      defaultSize={LEFT.initial}
+                      minSize={LEFT.min}
+                      maxSize={LEFT.max}
+                      collapsible
+                      collapsedSize={0}
+                      groupResizeBehavior="preserve-pixel-size"
+                      style={CLIP}
+                      onResize={(size) => setIsLeftOpen(size.inPixels > 0)}
+                    >
+                      <aside
+                        aria-label={t('panel.title')}
+                        inert={!isLeftOpen}
+                        className="h-full min-w-55 overflow-hidden"
+                      >
+                        {isSettings ? (
+                          <SettingsPanel />
+                        ) : isLibrary ? (
+                          // The library draws its own filters and folders here.
+                          <div ref={setLeftNode} className="h-full overflow-y-auto" />
+                        ) : (
+                          <RendersPanel
+                            renders={data.renders}
+                            failedIds={data.failedIds}
+                            now={data.now}
+                            archivedCount={data.archivedCount}
+                          />
+                        )}
+                      </aside>
+                    </ResizablePanel>
+                    <ResizableHandle />
+                  </>
+                )}
                 <ResizablePanel id="main" minSize={MAIN_MIN}>
                   {page}
                 </ResizablePanel>
@@ -333,11 +385,18 @@ export function AppShell({
                       onResize={(size) => setIsRightOpen(size.inPixels > 0)}
                     >
                       <aside
-                        aria-label={t('context.title')}
+                        aria-label={agent.isOpen ? agentT('title') : t('context.title')}
                         inert={!isRightOpen}
-                        ref={setRightNode}
-                        className="h-full min-w-70 overflow-y-auto"
-                      />
+                        className="h-full min-w-70 overflow-hidden"
+                      >
+                        {/* The page's context stays mounted under the Agent, so its tabs and
+                            edits are where they were when the Agent closes. */}
+                        <div
+                          ref={setRightNode}
+                          className={cn('h-full overflow-y-auto', agent.isOpen && 'hidden')}
+                        />
+                        {agent.isOpen && agentPanel}
+                      </aside>
                     </ResizablePanel>
                   </>
                 )}
@@ -346,6 +405,14 @@ export function AppShell({
               page
             )}
           </PanelSlotProvider>
+          {isAgentOverlay && (
+            <aside
+              aria-label={agentT('title')}
+              className="absolute inset-y-0 right-0 z-20 w-full border-l bg-background shadow-lg md:w-85"
+            >
+              {agentPanel}
+            </aside>
+          )}
         </div>
       </div>
 

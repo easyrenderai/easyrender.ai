@@ -22,10 +22,7 @@ async function newUser(context: import('@playwright/test').BrowserContext, label
   return ((await signup.json()) as { user: { id: string } }).user.id;
 }
 
-test('an account with nothing in it has one action in the Library and a clear Agent chat list', async ({
-  page,
-  context,
-}) => {
+test('an account with nothing in it has one action in the Library', async ({ page, context }) => {
   test.setTimeout(240_000);
   await newUser(context, 'empty-states');
   await page.setViewportSize({ width: 375, height: 800 });
@@ -33,8 +30,6 @@ test('an account with nothing in it has one action in the Library and a clear Ag
   await expect(page.getByText('Drop your catalog photos here')).toBeVisible({ timeout: 90_000 });
   // Nothing to generate: there is no dead Generate button beside Upload.
   await expect(page.getByRole('button', { name: /^Generate/ })).toHaveCount(0);
-  await page.goto(`${APP_ORIGIN}/views`);
-  await expect(page.getByText('No product photos yet')).toBeVisible({ timeout: 60_000 });
 });
 
 test('a failed set, a stalled refresh, a failed delete and a double revoke each say what happened', async ({
@@ -46,8 +41,9 @@ test('a failed set, a stalled refresh, a failed delete and a double revoke each 
   seed('seed-library-tidy', userId);
   seed('seed-states-sweep', userId);
 
-  // Product photos: a failed set says its credits came back, and shows no spinner.
-  await page.goto(`${APP_ORIGIN}/views`);
+  // Product photos are tiles in the Library: a failed set says its credits came back, and shows no
+  // spinner.
+  await page.goto(`${APP_ORIGIN}/library`);
   const failedSet = page.getByRole('link', { name: /Failed vase/ });
   await expect(failedSet).toContainText('Failed. Credits refunded.', { timeout: 90_000 });
   await expect(failedSet.locator('svg.animate-spin')).toHaveCount(0);
@@ -74,15 +70,17 @@ test('a failed set, a stalled refresh, a failed delete and a double revoke each 
     timeout: 30_000,
   });
 
-  // Agent: a delete that fails keeps the dialog open and says so.
+  // Agent (the sidebar, opened by its old address): a delete that fails keeps the dialog open and
+  // says so.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.route('**/api/agent/chats/*', async (route) => {
     if (route.request().method() === 'DELETE') return route.fulfill({ status: 500 });
     return route.continue();
   });
   await page.goto(`${APP_ORIGIN}/agent`);
-  await page.getByRole('button', { name: 'Delete chat' }).first().click({ timeout: 90_000 });
-  const dialog = page.getByRole('dialog');
+  await page.getByRole('button', { name: 'Chats' }).click({ timeout: 90_000 });
+  await page.getByRole('button', { name: 'Delete chat' }).first().click();
+  const dialog = page.getByRole('dialog').last();
   await dialog.getByRole('button', { name: 'Delete chat' }).click();
   await expect(dialog.getByRole('alert')).toContainText('Couldn’t delete the chat');
   await expect(dialog).toBeVisible();

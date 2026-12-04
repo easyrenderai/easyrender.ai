@@ -11,7 +11,10 @@ const session = vi.hoisted(() => ({
 }));
 vi.mock('@/components/use-viewer', () => ({ useViewer: () => ({ data: session.viewer }) }));
 vi.mock('next/server', () => ({ connection: async () => {} }));
-vi.mock('next/navigation', () => ({ usePathname: () => session.path }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => session.path,
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock('next-intl', () => ({
   useLocale: () => 'en',
   useTranslations: () => (key: string) => key,

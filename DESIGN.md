@@ -141,14 +141,14 @@ previous period is dashed.
 ## Layout
 
 - The signed-in app has its own shell (`components/app-shell`): a thin icon rail (Overview,
-  Library, Product views, Account), a left drawer with the renders list (thumbnails, grouped by
+  Library, Account), a left drawer with the renders list (thumbnails, grouped by
   state), the page in one rounded block, and a right drawer that a page may fill with its context
   (a render's Views tab: photo, angle sheet, details; and its History tab) through `ShellPanel`. The left
   drawer on a render page is only the renders list. A page's tabs for that drawer are icons, centred in
   the top bar (`ShellTabs`, the bar has no text) where the drawer is open, and labelled tabs above the
   content where it is not. Choosing one opens a closed drawer. It has no marketing
-  header; below `md` the rail becomes a bottom bar and the drawers are hidden (a page's context
-  then follows the page content). Both drawers resize by dragging the handle (shadcn
+  header; below `md` the rail becomes a bottom bar (Overview, Library, Account) and the drawers are
+  hidden (a page's context then follows the page content). Both drawers resize by dragging the handle (shadcn
   `Resizable`, widths in pixels, saved per browser), snap shut when dragged below their minimum,
   and toggle from the top bar. Overview (one focused upload) and admin are full pages with no
   drawers. Marketing pages use the site header and footer (`site-chrome.tsx`).
@@ -164,6 +164,17 @@ previous period is dashed.
   the pill is there and keeps it only when the balance could not be read. The marketing header
   shows the balance as a pill on the account menu, and below the `sm` breakpoint in the phone
   menu, because that row has no room for another control. The rail does not repeat it.
+- The Agent is not a page. A sparkle icon in the app top bar, before the balance pill, toggles a
+  right sidebar on every page, the admin included. At `xl` it is the right drawer (about 340px,
+  resizable, remembered per browser); on a render page it replaces the Views and History panel while
+  it is open, and choosing one of their tabs hands the drawer back. Below `xl` it opens over the
+  right side of the page, and below `md` it fills the page above the bottom bar. It knows the page it
+  is on: a chip names it (the render, the Library, Credits) and a few suggestions fit it. It has
+  no intro and no footnote. The chat list sits behind a button in its top row. `/agent` redirects to
+  Overview with the sidebar open.
+- Product photos have no page of their own. A render's Photos tab (next to Materials, Size and Use
+  it) makes them from the render's photo, with the cost on its button, and each set is a tile in the
+  Library that opens its nine views.
 - The rail peek is a shadcn `HoverCard`: short delays, closes on click and navigation, and never
   opens for the active item.
 - Product pages sit in a centred column inside that shell. Do not choose columns from viewport

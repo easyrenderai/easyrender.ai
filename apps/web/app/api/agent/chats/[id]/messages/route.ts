@@ -5,7 +5,8 @@ import { apiHandle, apiOptions } from '@/lib/api-http';
 
 export const maxDuration = 60;
 
-// Body: { "text": string, "uploadId"?: string }. Runs one turn and streams it as server-sent events.
+// Body: { "text": string, "uploadId"?: string, "page"?: { "kind": string, "renderId"?: string } }.
+// `page` says which page the chat sidebar is open on. Runs one turn and streams it as server-sent events.
 export const POST = (
   request: Request,
   { params }: RouteContext<'/api/agent/chats/[id]/messages'>,
@@ -27,6 +28,7 @@ export const POST = (
         chatId: id,
         text: body.text,
         uploadId: body.uploadId,
+        page: typeof body.page === 'object' && body.page !== null ? body.page : undefined,
         emit,
         deps: {},
       }),

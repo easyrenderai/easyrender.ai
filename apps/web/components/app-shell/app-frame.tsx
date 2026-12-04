@@ -4,6 +4,7 @@ import {
   listFailedRenderIds,
   listRenders,
 } from '@easyrender/core';
+import { agentAvailable } from '@easyrender/mcp/agent';
 import type { ReactNode } from 'react';
 import { AccountMenu } from '@/components/account-menu';
 import { SiteChrome } from '@/components/site-chrome';
@@ -63,6 +64,7 @@ export async function AppFrame({
   return (
     <AppShell
       data={data}
+      isAgentAvailable={agentAvailable()}
       account={<AccountMenu placement="app" copy={account} />}
       credits={
         account.balanceLabel !== null && account.balanceNumber !== null ? (

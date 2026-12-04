@@ -464,7 +464,8 @@
       "history": "Histórico",
       "materials": "Materiais",
       "use": "Usar",
-      "size": "Tamanho"
+      "size": "Tamanho",
+      "photos": "Fotos"
     },
     "review": {
       "title": "O que verificar antes de criar o 3D?",
@@ -800,13 +801,8 @@
   "ProductViews": {
     "metaTitle": "Fotos · Easy Render",
     "title": "Fotografias de produto",
-    "choose": "Escolher uma fotografia do produto",
-    "noteLabel": "Descrever o produto (opcional)",
-    "notePlaceholder": "Estrutura de metal preto mate, assento de carvalho",
     "create": "Criar fotografias de produto · {credits} créditos",
     "buyCredits": "Comprar créditos para criar as fotografias",
-    "recents": "As tuas fotografias de produto",
-    "empty": "Ainda não tens fotografias de produto. Carrega uma para começares.",
     "untitled": "Produto sem título",
     "viewsReady": "{count} vistas prontas",
     "progress": "{ready} de {total} vistas prontas",
@@ -854,7 +850,6 @@
       "duplicate": "muito parecida com outra vista"
     },
     "errors": {
-      "unreadable": "Não foi possível ler a fotografia.",
       "create": "Não foi possível criar as fotografias. Tenta novamente.",
       "polish": "Não foi possível corrigir a fotografia. Tenta novamente.",
       "render": "Não foi possível iniciar o modelo 3D.",
@@ -871,10 +866,8 @@
     "connectors": "Ligações",
     "credits": "Créditos",
     "account": "Conta",
-    "views": "Fotos",
     "profile": "Perfil",
-    "admin": "Administração",
-    "agent": "Agente"
+    "admin": "Administração"
   },
   "AppShell": {
     "navLabel": "Navegação da app",
@@ -939,8 +932,7 @@
       "byAgents": "Por agentes",
       "balance": "Saldo",
       "sheet": "Folha de ângulos",
-      "build": "Criar 3D",
-      "agent": "Pede por palavras tuas. As pré-visualizações são grátis e os passos pagos pedem a tua autorização."
+      "build": "Criar 3D"
     },
     "toggleContext": "Mostrar ou ocultar o painel de partes",
     "context": {
@@ -3381,19 +3373,35 @@
     "step3": "Vê todos os ângulos"
   },
   "Agent": {
-    "metaTitle": "Agente · Easy Render",
+    "title": "Agente",
+    "close": "Fechar",
+    "loading": "A carregar…",
     "chats": "Conversas",
     "newChat": "Nova conversa",
     "noChats": "Ainda não há conversas",
+    "page": {
+      "overview": "Visão geral",
+      "library": "Biblioteca",
+      "render": "Render",
+      "renderNamed": "Render · {name}",
+      "credits": "Créditos",
+      "account": "Conta",
+      "connectors": "Ligações",
+      "admin": "Administração",
+      "other": "Easy Render"
+    },
     "untitled": "Nova conversa",
     "deleteChat": "Eliminar conversa",
     "deleteTitle": "Eliminar esta conversa?",
     "deleteBody": "As mensagens são removidas. Os renders que o agente criou continuam na tua Biblioteca.",
     "cancel": "Cancelar",
-    "emptyTitle": "O que vamos criar?",
     "suggestions": {
+      "latest": "Mostra os meus últimos renders",
       "credits": "O que posso fazer com os meus créditos?",
-      "library": "Mostra os meus últimos renders"
+      "building": "Quais dos meus renders ainda estão a ser criados?",
+      "status": "Como está este render?",
+      "next": "Qual é o próximo passo e quanto custa?",
+      "balance": "Quantos créditos tenho?"
     },
     "attach": "Anexar uma foto",
     "removePhoto": "Remover a foto",
@@ -3415,9 +3423,6 @@
     "approveFree": "{action}",
     "decline": "Agora não",
     "addCredits": "Adicionar créditos",
-    "unavailableTitle": "O agente ainda não está disponível",
-    "unavailableBody": "A conversa com o agente está a ser preparada. O resto da app funciona como sempre.",
-    "toLibrary": "Abrir a Biblioteca",
     "errors": {
       "insufficient_credits": {
         "title": "Ficaste sem créditos",

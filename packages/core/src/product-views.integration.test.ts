@@ -232,6 +232,27 @@ run('product views (real database, scripted models)', { timeout: 15_000 }, () =>
     await db().$disconnect();
   });
 
+  it('makes product photos from the photo of a render the person owns, and no one else’s', async () => {
+    const { views } = await load();
+    const userId = await newUser(PRODUCT_VIEWS_CREDITS + 5);
+    const sourceKey = 'fake:sources/source.png:render';
+    fake.files.set(sourceKey, await picture(800, 400, COLOUR));
+    const render = await db().render.create({
+      data: { userId, sourceKey, name: 'Lounge armchair', status: 'ready' },
+    });
+    const set = await views.createViewSetFromRender(render.id, { userId });
+    expect(set.name).toBe('Lounge armchair');
+    expect(set.status).toBe('drafting');
+    expect(await balance(userId)).toBe(5);
+    expect((await settle(set.id, userId)).views).toHaveLength(9);
+
+    const other = await newUser(PRODUCT_VIEWS_CREDITS);
+    await expect(views.createViewSetFromRender(render.id, { userId: other })).rejects.toMatchObject(
+      { status: 404 },
+    );
+    expect(await balance(other)).toBe(PRODUCT_VIEWS_CREDITS);
+  });
+
   it('keeps a drafting set paid and recoverable during a temporary provider read outage', async () => {
     const { views } = await load();
     const userId = await newUser(PRODUCT_VIEWS_CREDITS);
