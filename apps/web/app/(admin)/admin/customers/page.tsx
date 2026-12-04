@@ -41,11 +41,17 @@ function customerLocale(customer: AdminCustomer): Locale {
 
 /** Every language's buyer emails and rating reasons, sent to the page once. */
 async function outreachCopy(): Promise<OutreachCopy> {
+  const entries = await Promise.all(
+    LOCALES.map(async (code) => {
+      const messages = await getMessages({ locale: code });
+      return [
+        code,
+        { email: messages.BuyerOutreach.email, reasons: messages.ModelFeedback.reasons },
+      ] as const;
+    }),
+  );
   const copy = {} as OutreachCopy;
-  for (const code of LOCALES) {
-    const messages = await getMessages({ locale: code });
-    copy[code] = { email: messages.BuyerOutreach.email, reasons: messages.ModelFeedback.reasons };
-  }
+  for (const [code, entry] of entries) copy[code] = entry;
   return copy;
 }
 
@@ -60,13 +66,20 @@ export default async function AdminCustomersPage({
 }) {
   await requireAdmin();
   const search = await searchParams;
-  const t = await getTranslations('AdminCustomers');
-  const messages = await getMessages();
+  const [t, messages, current, copy, data] = await Promise.all([
+    getTranslations('AdminCustomers'),
+    getMessages(),
+    getLocale(),
+    outreachCopy(),
+    customersData(
+      typeof search.page === 'string' ? search.page : undefined,
+      typeof search.q === 'string' ? search.q : undefined,
+      typeof search.segment === 'string' ? search.segment : undefined,
+    ),
+  ]);
   const labels = messages.AdminAnalytics.labels as Record<string, string>;
-  const current = await getLocale();
   const displayLocale = isLocale(current) ? current : 'en';
   const { email: _templates, ...outreachLabels } = messages.BuyerOutreach;
-  const copy = await outreachCopy();
   const money = (amounts: Record<string, number>) =>
     Object.entries(amounts)
       .sort(([a], [b]) => a.localeCompare(b))
@@ -74,11 +87,6 @@ export default async function AdminCustomersPage({
         new Intl.NumberFormat(displayLocale, { style: 'currency', currency }).format(cents / 100),
       )
       .join(' + ') || '—';
-  const data = await customersData(
-    typeof search.page === 'string' ? search.page : undefined,
-    typeof search.q === 'string' ? search.q : undefined,
-    typeof search.segment === 'string' ? search.segment : undefined,
-  );
   const params = (page: number, segment: string | null = data.filter ?? null) =>
     new URLSearchParams({
       page: String(page),

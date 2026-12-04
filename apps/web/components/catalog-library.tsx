@@ -205,7 +205,9 @@ export function CatalogLibrary({
   // use-effect-audit: ignore polls the list while a render is in flight; the refresh keeps a local-version guard against stale responses
   useEffect(() => {
     if (!inFlight && !building) return;
-    const timer = setInterval(() => refresh(), POLL_MS);
+    const timer = setInterval(() => {
+      if (!document.hidden) void refresh();
+    }, POLL_MS);
     return () => clearInterval(timer);
   }, [inFlight, building, refresh]);
 
@@ -1167,7 +1169,7 @@ function ModelPane({
           <>
             {/* biome-ignore lint/performance/noImgElement: authenticated API image, not optimizable */}
             <img
-              src={`/api/renders/${item.id}/preview`}
+              src={`/api/renders/${item.id}/preview?w=512&v=${item.modelVersion}`}
               alt={t('sheetAlt', { name: item.name ?? t('untitled') })}
               loading="lazy"
               className="absolute inset-0 size-full bg-white object-cover"

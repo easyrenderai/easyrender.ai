@@ -138,24 +138,27 @@ const reportCached = unstable_cache(
         id && ids.has(id) ? id : customer ? (byCustomer.get(customer) ?? null) : null;
       finance = {
         isStripe: true,
-        payments: [
-          ...stripe.transactions.flatMap((p) => {
-            const userId = resolve(p.userId, p.customerId);
-            if (!range.includeTeam && !userId) return [];
-            return [
-              {
-                ...p,
-                userId,
-                credits: null,
-                country:
-                  p.country === 'unknown'
-                    ? (s.attribution.find((a) => a.id === userId)?.geo_country ?? 'unknown')
-                    : p.country,
-              },
-            ];
-          }),
-          ...shopifyPayments(s),
-        ],
+        payments: (() => {
+          const countryByUser = new Map(s.attribution.map((a) => [a.id, a.geo_country]));
+          return [
+            ...stripe.transactions.flatMap((p) => {
+              const userId = resolve(p.userId, p.customerId);
+              if (!range.includeTeam && !userId) return [];
+              return [
+                {
+                  ...p,
+                  userId,
+                  credits: null,
+                  country:
+                    p.country === 'unknown'
+                      ? ((userId ? countryByUser.get(userId) : null) ?? 'unknown')
+                      : p.country,
+                },
+              ];
+            }),
+            ...shopifyPayments(s),
+          ];
+        })(),
         refunds: stripe.refunds.flatMap((r) => {
           const userId = resolve(null, r.customerId);
           return !range.includeTeam && !userId ? [] : [{ ...r, userId }];

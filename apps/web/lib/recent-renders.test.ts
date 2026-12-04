@@ -26,9 +26,9 @@ it('links each recent render, with its preview once there is one', () => {
   ]);
   expect(markup).toContain('href="/r/a"');
   expect(markup).toContain('mcp a');
-  expect(markup).toContain('src="/api/renders/a/preview"');
-  expect(markup).not.toContain('src="/api/renders/b/preview"');
-  expect(markup).not.toContain('src="/api/renders/c/preview"');
+  expect(markup).toContain('src="/api/renders/a/preview?w=512"');
+  expect(markup).not.toContain('/api/renders/b/preview');
+  expect(markup).not.toContain('/api/renders/c/preview');
   expect(markup).toContain('status.ready');
   expect(markup).toContain('href="/library"');
 });

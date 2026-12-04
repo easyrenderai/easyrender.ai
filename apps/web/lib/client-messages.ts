@@ -52,11 +52,80 @@ export const CLIENT_NAMESPACES = [
   'Studio.wheel',
 ] as const;
 
+export type ClientMessageScope = 'all' | 'marketing' | 'app' | 'admin';
+
+// Static marketing, pricing, tool and blog pages: excludes dashboard, library, agent, shopify,
+// admin and render-editor copy so edge-cached HTML stays lean.
+const MARKETING_CLIENT_NAMESPACES = [
+  'ActivationErrors',
+  'Analytics',
+  'Auth',
+  'BuyButton',
+  'Catalog',
+  'Converter.app',
+  'Gallery',
+  'Hub',
+  'LocaleSwitcher',
+  'McpSetup',
+  'PaygPicker',
+  'Pricing.calculator',
+  'PromptBar',
+  'Render.modelLoading',
+  'Render.modelLoadError',
+  'Render.nextSteps',
+  'Showcase',
+  'Studio.hero',
+  'Studio.industries',
+  'Studio.lens',
+  'Studio.pipeline',
+  'Studio.shelf',
+  'Studio.tools',
+  'Studio.wheel',
+  'Viewer.app',
+] as const;
+
+const ADMIN_ONLY_NAMESPACES = new Set(['AdminCustomers', 'AdminGift', 'AdminInventory']);
+const STUDIO_ONLY_NAMESPACES = new Set([
+  'Studio.hero',
+  'Studio.industries',
+  'Studio.lens',
+  'Studio.pipeline',
+  'Studio.shelf',
+  'Studio.tools',
+  'Studio.wheel',
+]);
+
+// Signed-in app, render, auth and account routes: omits admin-only and landing studio strings.
+const APP_CLIENT_NAMESPACES = CLIENT_NAMESPACES.filter(
+  (path) => !ADMIN_ONLY_NAMESPACES.has(path) && !STUDIO_ONLY_NAMESPACES.has(path),
+);
+
+// Admin routes: only the shell, switcher, agent sidebar, analytics consent and admin panels.
+const ADMIN_CLIENT_NAMESPACES = [
+  'Agent',
+  'Analytics',
+  'AppShell',
+  'AppState',
+  'AdminCustomers',
+  'AdminGift',
+  'AdminInventory',
+  'DashboardNav',
+  'LocaleSwitcher',
+] as const;
+
+const SCOPED_NAMESPACES: Record<ClientMessageScope, readonly string[]> = {
+  all: CLIENT_NAMESPACES,
+  marketing: MARKETING_CLIENT_NAMESPACES,
+  app: APP_CLIENT_NAMESPACES,
+  admin: ADMIN_CLIENT_NAMESPACES,
+};
+
 // Copies each listed path (a top-level namespace or a dotted sub-namespace) into a new tree.
 export function pickClientMessages(
   messages: Messages,
-  paths: readonly string[] = CLIENT_NAMESPACES,
+  pathsOrScope: readonly string[] | ClientMessageScope = CLIENT_NAMESPACES,
 ) {
+  const paths = typeof pathsOrScope === 'string' ? SCOPED_NAMESPACES[pathsOrScope] : pathsOrScope;
   const picked: Messages = {};
   for (const path of paths) {
     const keys = path.split('.');

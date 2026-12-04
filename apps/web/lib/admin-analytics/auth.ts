@@ -2,10 +2,12 @@ import 'server-only';
 import { adminDecision } from '@easyrender/core/admin-analytics/helpers';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { cache } from 'react';
 import { ADMIN_DENIED_PATH, adminVerificationPath } from './navigation';
 import { adminSession } from './session';
 
-export async function requireAdmin() {
+// Deduplicated per server request so layout, page and nested admin server components share one session check.
+export const requireAdmin = cache(async () => {
   const h = await headers();
   const session = await adminSession(h);
   // Email/password sign-up does not verify addresses, so anyone could register an allowlisted
@@ -20,4 +22,4 @@ export async function requireAdmin() {
   if (decision === 'verify') redirect(adminVerificationPath(h.get('x-admin-return')));
   if (decision !== 'allow') redirect(ADMIN_DENIED_PATH);
   return session?.user;
-}
+});

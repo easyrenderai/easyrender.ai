@@ -10,6 +10,10 @@ export function startRenderPolling(
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout>;
   const poll = async () => {
+    if (typeof document !== 'undefined' && document.hidden) {
+      if (isActive) timer = setTimeout(poll, 3000);
+      return;
+    }
     try {
       const response = await fetch(`/api/renders/${encodeURIComponent(id)}`, {
         cache: 'no-store',

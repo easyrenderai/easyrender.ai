@@ -101,6 +101,8 @@ function toInvalidParams(payload: unknown): unknown {
 async function withClientErrors(response: Response): Promise<Response> {
   if (!response.headers.get('content-type')?.includes('application/json')) return response;
   const text = await response.text();
+  // Fast-path healthy responses and non-internal errors without parsing potentially large payloads.
+  if (!text.includes('-32603')) return new Response(text, response);
   try {
     const payload: unknown = JSON.parse(text);
     const rewritten = toInvalidParams(payload);

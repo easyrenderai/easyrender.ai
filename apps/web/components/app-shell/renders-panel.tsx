@@ -57,7 +57,7 @@ function RenderRow({
           {hasPreview ? (
             // biome-ignore lint/performance/noImgElement: private, auth-gated preview route
             <img
-              src={`/api/renders/${render.id}/preview`}
+              src={`/api/renders/${render.id}/preview?w=128`}
               alt=""
               className="size-full object-cover"
               loading="lazy"
@@ -149,7 +149,9 @@ export function RendersPanel({
   // use-effect-audit: ignore timer that refreshes the server data while a render is in flight
   useEffect(() => {
     if (!hasInFlight) return;
-    const timer = setInterval(() => router.refresh(), REFRESH_MS);
+    const timer = setInterval(() => {
+      if (!document.hidden) router.refresh();
+    }, REFRESH_MS);
     return () => clearInterval(timer);
   }, [hasInFlight, router]);
 

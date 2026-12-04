@@ -294,10 +294,12 @@ model Render {
 
   @@unique([requestScope, requestKey])
   @@index([userId, createdAt])
+  @@index([userId, status])
   @@index([userId, folderId])
   @@index([anonId, createdAt])
   @@index([ipHash, createdAt])
   @@index([isPublic, status, createdAt])
+  @@index([createdAt, id])
   @@index([completedAt, id])
   @@index([previewCompletedAt, id])
   // The recovery worker lists renders in flight, oldest first.
@@ -372,6 +374,7 @@ model SheetTile {
   updatedAt    DateTime        @updatedAt
 
   @@index([renderId, status])
+  @@index([status, createdAt])
 }
 
 // Product views: one photo in, nine packshots out on white, with no 3D build. A set is paid for
@@ -414,6 +417,7 @@ model ViewSet {
   views             ProductView[]
 
   @@index([userId, createdAt])
+  @@index([status, updatedAt])
 }
 
 model ProductView {
@@ -480,6 +484,7 @@ model Upscale {
   @@index([userId, createdAt])
   @@index([renderId])
   @@index([viewSetId, view])
+  @@index([status, updatedAt])
 }
 
 model CreditInvite {
@@ -561,6 +566,7 @@ model Purchase {
   paidAt          DateTime?
   googleDelivery GooglePurchaseDelivery?
   @@index([paidAt, id])
+  @@index([userId, status, createdAt])
 }
 
 model ImageUpload {
@@ -639,6 +645,8 @@ model CatalogItem {
 
   @@unique([userId, platform, store, externalId])
   @@index([userId, platform, store, state])
+  @@index([userId, state])
+  @@index([platform, store])
   @@index([renderId])
 }
 
@@ -683,6 +691,7 @@ model ShopifyPurchase {
 
   @@index([shop, status])
   @@index([userId])
+  @@index([isTest, creditedAt])
 }
 
 // Consent-scoped linkage for a single checkout; never sent to Stripe as metadata.
@@ -699,6 +708,7 @@ model GoogleCheckout {
   revokedAt   DateTime?
   delivery    GooglePurchaseDelivery?
   @@index([userId])
+  @@index([expiresAt])
 }
 
 // Durable purchase outbox. Its stable transaction ID also deduplicates uncertain network retries.
@@ -736,6 +746,7 @@ model PosthogDelivery {
   deadAt        DateTime?
   lastError     String?
   @@index([deliveredAt, deadAt, nextAttemptAt])
+  @@index([deadAt])
   @@index([event, subjectId])
   @@index([userId])
 }

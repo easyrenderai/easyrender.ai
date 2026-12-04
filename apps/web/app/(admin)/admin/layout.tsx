@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   // The guard above has already sent anyone who is not a verified admin away.
   if (!user) notFound();
   return (
-    <IntlBoundary>
+    <IntlBoundary scope="admin">
       <AdminFrame userId={user.id}>{children}</AdminFrame>
     </IntlBoundary>
   );

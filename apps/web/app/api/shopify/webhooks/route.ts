@@ -16,7 +16,13 @@ export async function POST(request: Request) {
   // A pack was approved, declined or expired. The payload is only a pointer: the charge is read back
   // from Shopify before anything is credited.
   if (topic === 'app_purchases_one_time/update') {
-    const chargeId = JSON.parse(raw)?.app_purchase_one_time?.admin_graphql_api_id;
+    let payload: { app_purchase_one_time?: { admin_graphql_api_id?: unknown } } | null = null;
+    try {
+      payload = JSON.parse(raw);
+    } catch {
+      return new NextResponse('Invalid JSON', { status: 400 });
+    }
+    const chargeId = payload?.app_purchase_one_time?.admin_graphql_api_id;
     if (typeof chargeId === 'string') await settleShopifyPurchase(chargeId);
   }
   return NextResponse.json({ ok: true });
