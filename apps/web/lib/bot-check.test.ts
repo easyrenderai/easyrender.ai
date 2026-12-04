@@ -22,7 +22,10 @@ vi.mock('@easyrender/core', () => {
 import { assertNotBot, isBlockedBot } from '@/lib/bot-check';
 import { BOTID_CHECK_LEVEL, BOTID_PROTECTED_ROUTES } from '@/lib/botid-routes';
 
+const appHeaders = (key: string) => new Headers({ 'x-easyrender-app-key': key });
+
 beforeEach(() => {
+  vi.unstubAllEnvs();
   mocks.check.mockReset();
   mocks.report.mockReset();
 });
@@ -66,6 +69,28 @@ describe('BotID check', () => {
     mocks.check.mockResolvedValue({ isBot: true, isVerifiedBot: false });
     await expect(assertNotBot({ isApiCaller: true })).resolves.toBeUndefined();
     expect(mocks.check).not.toHaveBeenCalled();
+  });
+
+  it('lets the Expo app through with the right key, without asking BotID', async () => {
+    vi.stubEnv('MOBILE_APP_KEY', 'app-key-1');
+    mocks.check.mockResolvedValue({ isBot: true, isVerifiedBot: false });
+    expect(await isBlockedBot(appHeaders('app-key-1'))).toBe(false);
+    await expect(
+      assertNotBot({ isApiCaller: false, headers: appHeaders('app-key-1') }),
+    ).resolves.toBeUndefined();
+    expect(mocks.check).not.toHaveBeenCalled();
+  });
+
+  it('falls back to BotID when the app key is wrong, missing or not configured', async () => {
+    mocks.check.mockResolvedValue({ isBot: true, isVerifiedBot: false });
+    vi.stubEnv('MOBILE_APP_KEY', 'app-key-1');
+    expect(await isBlockedBot(appHeaders('nope'))).toBe(true);
+    expect(await isBlockedBot(new Headers())).toBe(true);
+    expect(await isBlockedBot()).toBe(true);
+    vi.stubEnv('MOBILE_APP_KEY', '');
+    expect(await isBlockedBot(appHeaders(''))).toBe(true);
+    expect(await isBlockedBot(appHeaders('anything'))).toBe(true);
+    expect(mocks.check).toHaveBeenCalledTimes(5);
   });
 
   it('protects sign-up, sign-in and the free-preview upload, and nothing else', () => {

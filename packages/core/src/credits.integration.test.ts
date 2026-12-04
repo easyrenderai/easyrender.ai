@@ -1,6 +1,12 @@
 import { deflateSync } from 'node:zlib';
 import { db } from '@easyrender/db';
-import { RENDER_CREDITS, SHEET_CREDITS, topupAmountCents, topupPricing } from '@easyrender/harness';
+import {
+  RENDER_CREDITS,
+  SHEET_CREDITS,
+  topupAmountCents,
+  topupPricing,
+  unitAmountCents,
+} from '@easyrender/harness';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Runs against a real Postgres: set TEST_DATABASE_URL (a scratch database with the schema pushed).
@@ -816,6 +822,62 @@ run('credits and generation billing (real database)', () => {
       expect(
         (await db().purchase.findUniqueOrThrow({ where: { stripeSessionId: sessionId } })).status,
       ).toBe('paid');
+    });
+
+    describe('a paid checkout whose Purchase row was never written', () => {
+      const lostPurchase = async (overrides: Record<string, unknown> = {}) => {
+        const userId = await newUser(0);
+        const sessionId = `cs_lost_${userId}`;
+        const credits = 2500;
+        const event = {
+          id: `evt_lost_${userId}`,
+          object: 'event',
+          type: 'checkout.session.completed',
+          data: {
+            object: {
+              id: sessionId,
+              object: 'checkout.session',
+              mode: 'payment',
+              payment_status: 'paid',
+              currency: 'usd',
+              amount_total: unitAmountCents('payg', 'control', 'usd') * credits,
+              client_reference_id: userId,
+              customer: `cus_${userId}`,
+              metadata: { userId, plan: 'payg', credits: String(credits) },
+              ...overrides,
+            },
+          },
+        };
+        return { userId, sessionId, credits, event };
+      };
+
+      it('is rebuilt from validated metadata and credited exactly once', async () => {
+        const { userId, sessionId, credits, event } = await lostPurchase();
+        await send(event);
+        await send(event);
+        expect(await balance(userId)).toBe(credits);
+        const purchase = await db().purchase.findUniqueOrThrow({
+          where: { stripeSessionId: sessionId },
+        });
+        expect(purchase).toMatchObject({ userId, credits, status: 'paid', packId: 'payg' });
+      });
+
+      it('is refused, with nothing granted, when the paid amount does not match', async () => {
+        const { userId, sessionId, event } = await lostPurchase({ amount_total: 1 });
+        await expect(send(event)).rejects.toMatchObject({ code: 'purchase_mismatch' });
+        expect(await balance(userId)).toBe(0);
+        expect(
+          await db().purchase.findUnique({ where: { stripeSessionId: sessionId } }),
+        ).toBeNull();
+      });
+
+      it('is refused when the metadata names a different user', async () => {
+        const { userId, event } = await lostPurchase({
+          metadata: { userId: 'someone-else', plan: 'payg', credits: '2500' },
+        });
+        await expect(send(event)).rejects.toMatchObject({ code: 'purchase_mismatch' });
+        expect(await balance(userId)).toBe(0);
+      });
     });
 
     it.each(['creator', 'pro', 'scale'])(

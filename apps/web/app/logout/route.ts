@@ -15,7 +15,16 @@ export async function GET(request: NextRequest) {
       response.headers.append('Set-Cookie', cookie);
   } catch {
     for (const cookie of request.cookies.getAll()) {
-      if (/session_token|session_data/.test(cookie.name)) response.cookies.delete(cookie.name);
+      if (!/session_token|session_data/.test(cookie.name)) continue;
+      // Same attributes Better Auth set the cookie with. Without Secure a browser ignores the
+      // expiry of a __Secure- cookie, so the prod session would survive the logout.
+      response.cookies.set(cookie.name, '', {
+        maxAge: 0,
+        path: '/',
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: cookie.name.startsWith('__Secure-'),
+      });
     }
   }
   return response;

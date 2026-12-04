@@ -3864,7 +3864,7 @@
   "AdminInventory": {
     "renders": "Renders gallery",
     "buyers": "Buyers · lifetime",
-    "buyerEmail": "Masked email",
+    "buyerEmail": "Email",
     "buyerPurchases": "Purchases",
     "buyerPurchased": "Purchased credits",
     "buyerGifted": "Gifted credits (net)",

@@ -8,10 +8,14 @@ if (url) process.env.DATABASE_URL = url;
 
 const provider = vi.hoisted(() => ({ get: vi.fn() }));
 const reported = vi.hoisted(() => ({ calls: [] as { id: unknown; stage: unknown }[] }));
+const glbChecks = vi.hoisted(() => ({ contexts: [] as unknown[] }));
 
 vi.mock('@easyrender/harness', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@easyrender/harness')>()),
-  checkGlb: () => ({ ok: true, warnings: [], measures: { bytes: 50000 } }),
+  checkGlb: (_bytes: Uint8Array, context: unknown) => {
+    glbChecks.contexts.push(context);
+    return { ok: true, warnings: [], measures: { bytes: 50000 } };
+  },
   download: async () => new Uint8Array(50000),
   createReplicate: () => ({ upload: vi.fn(), start: vi.fn(), get: provider.get }),
 }));
@@ -58,6 +62,7 @@ run('render recovery (real database)', () => {
     vi.setSystemTime(new Date(Date.now() - CLOCK_OFFSET_MS));
     provider.get.mockReset();
     reported.calls.length = 0;
+    glbChecks.contexts.length = 0;
     process.env.REPLICATE_API_TOKEN = 'test';
   });
 
@@ -90,6 +95,24 @@ run('render recovery (real database)', () => {
       expect((await db().render.findUniqueOrThrow({ where: { id: render.id } })).status).toBe(
         'rendering',
       );
+  });
+
+  it('checks the finished model against how thin the angle sheet drew the product', async () => {
+    const { advance } = await load();
+    const userId = await newUser();
+    const render = await inFlight(userId, 'mirror', 10);
+    await db().render.update({
+      where: { id: render.id },
+      data: { quality: { draftSheet: { side: 900, thinness: 0.04, warnings: [] } } },
+    });
+    provider.get.mockResolvedValue({
+      status: 'succeeded',
+      output: 'https://provider.invalid/model.glb',
+    });
+
+    expect((await advance(render.id))?.status).toBe('ready');
+
+    expect(glbChecks.contexts).toEqual([{ sheetThinness: 0.04 }]);
   });
 
   it('reports a retryable poll failure once per render and keeps its timeout deadline', async () => {

@@ -3487,7 +3487,7 @@
   "AdminInventory": {
     "renders": "Render-Galerie",
     "buyers": "Käufer · gesamter Zeitraum",
-    "buyerEmail": "Maskierte E-Mail",
+    "buyerEmail": "E-Mail",
     "buyerPurchases": "Käufe",
     "buyerPurchased": "Gekaufte Credits",
     "buyerGifted": "Geschenkte Credits (netto)",
