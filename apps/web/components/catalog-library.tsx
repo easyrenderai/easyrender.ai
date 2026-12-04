@@ -4,9 +4,14 @@ import type { LibraryFolderView, LibraryItemView, RenderView } from '@easyrender
 import {
   AlertCircle,
   Box,
+  Check,
+  ChevronDown,
   ChevronsLeftRight,
+  Folder,
   FolderInput,
   Grid3x3,
+  ImageIcon,
+  ImageOff,
   ImageUp,
   Loader2,
   RotateCcw,
@@ -34,6 +39,13 @@ import {
 } from '@/components/library-folder-dialogs';
 import { type FolderScope, LibraryPanel } from '@/components/library-panel';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { useActivationError } from '@/lib/activation-errors';
 import {
   attribution,
@@ -75,6 +87,11 @@ const FILTERS: { id: Filter; match: (item: RenderView) => boolean }[] = [
 ];
 
 const VIEWS: View[] = ['photo', '3d', 'compare'];
+const VIEW_ICONS: Record<View, ReactNode> = {
+  photo: <ImageIcon />,
+  '3d': <Box />,
+  compare: <ChevronsLeftRight />,
+};
 
 const baseName = (file: File) => file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
 
@@ -443,13 +460,15 @@ export function CatalogLibrary({
     () => Object.fromEntries(FILTERS.map((f) => [f.id, scoped.filter(f.match).length])),
     [scoped],
   ) as Record<Filter, number>;
+  // Failed attempts live behind their own filter, so the folder counts leave them out too.
+  const listed = useMemo(() => items.filter((item) => item.status !== 'failed'), [items]);
   const folderCounts = useMemo(() => {
     const byFolder: Record<string, number> = {};
-    for (const item of items)
+    for (const item of listed)
       if (item.folderId) byFolder[item.folderId] = (byFolder[item.folderId] ?? 0) + 1;
     return byFolder;
-  }, [items]);
-  const noneCount = items.filter((item) => item.folderId === null).length;
+  }, [listed]);
+  const noneCount = listed.filter((item) => item.folderId === null).length;
   const visible = scoped
     .filter(FILTERS.find((f) => f.id === filter)?.match ?? (() => true))
     .filter((item) => !retried.includes(item.id));
@@ -517,7 +536,10 @@ export function CatalogLibrary({
   }
   const total = items.length + uploads.length;
 
-  const filterOptions = FILTERS.map((f) => ({
+  // A status with nothing in it is not offered, unless it is the one being looked at.
+  const filterOptions = FILTERS.filter(
+    (f) => f.id === 'all' || f.id === filter || counts[f.id] > 0,
+  ).map((f) => ({
     id: f.id,
     label: t(`filters.${f.id}`),
     count: counts[f.id],
@@ -536,7 +558,7 @@ export function CatalogLibrary({
           onView={setView}
           folders={folders}
           folderCounts={folderCounts}
-          allCount={items.length}
+          allCount={listed.length}
           noneCount={noneCount}
           scope={activeScope}
           onScope={setScope}
@@ -645,46 +667,47 @@ export function CatalogLibrary({
             </p>
           )}
 
-          {/* Wide screens have these in the side panel. */}
-          <div className="flex flex-col gap-3 md:hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Segmented
+          {/* Wide screens have these in the side panel. Here they are one row: the status and the
+              folder are menus, the view is three icons. */}
+          <div className="flex items-center gap-2 md:hidden">
+            {filterOptions.length > 1 && (
+              <PickMenu
                 value={filter}
                 onChange={setFilter}
-                options={filterOptions.map((o) => ({ id: o.id, label: `${o.label} ${o.count}` }))}
+                options={filterOptions.map((o) => ({ id: o.id, label: o.label, count: o.count }))}
               />
-              <Segmented value={view} onChange={setView} options={viewOptions} />
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Segmented
-                value={activeScope}
-                onChange={setScope}
-                options={[
-                  { id: 'all', label: t('folders.all') },
-                  { id: 'none', label: t('folders.unfiled') },
-                  ...folders.map((folder) => ({ id: folder.id, label: folder.name })),
-                ]}
-              />
-              <Button variant="outline" size="sm" onClick={() => setNameDialog({ mode: 'create' })}>
-                <FolderInput className="size-4" />
-                {t('folders.new')}
-              </Button>
+            )}
+            <PickMenu
+              value={activeScope}
+              onChange={setScope}
+              icon={<Folder className="size-4" />}
+              options={[
+                { id: 'all', label: t('folders.all'), count: listed.length },
+                { id: 'none', label: t('folders.unfiled'), count: noneCount },
+                ...folders.map((folder) => ({
+                  id: folder.id,
+                  label: folder.name,
+                  count: folderCounts[folder.id] ?? 0,
+                })),
+              ]}
+              footer={
+                <DropdownMenuItem onSelect={() => setNameDialog({ mode: 'create' })}>
+                  <FolderInput />
+                  {t('folders.new')}
+                </DropdownMenuItem>
+              }
+            />
+            <div className="ml-auto">
+              <ViewToggle value={view} onChange={setView} options={viewOptions} />
             </div>
           </div>
 
-          <div
-            className={cn(
-              'gap-4',
-              view === 'compare'
-                ? 'columns-2 md:columns-3 xl:columns-4'
-                : 'columns-2 md:columns-3 xl:columns-4',
-            )}
-          >
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
             <Button
               type="button"
               variant="outline"
               onClick={() => input.current?.click()}
-              className="mb-4 h-auto w-full break-inside-avoid flex-col gap-2 border-dashed bg-muted/40 py-10 whitespace-normal text-muted-foreground hover:bg-muted"
+              className="hidden h-auto w-full flex-col gap-2 border-dashed bg-muted/40 whitespace-normal text-muted-foreground hover:bg-muted md:flex"
             >
               <ImageUp className="size-6" />
               <span className="font-medium text-foreground">{t('addMore.title')}</span>
@@ -789,38 +812,96 @@ export function CatalogLibrary({
   );
 }
 
-function Segmented<T extends string>({
+function ViewToggle({
   value,
   onChange,
   options,
 }: {
-  value: T;
-  onChange: (next: T) => void;
-  options: { id: T; label: string }[];
+  value: View;
+  onChange: (next: View) => void;
+  options: { id: View; label: string }[];
 }) {
   return (
-    <div className="flex flex-wrap gap-1 rounded-lg bg-muted p-1">
+    <div className="flex gap-1 rounded-lg bg-muted p-1">
       {options.map((option) => (
         <Button
           key={option.id}
           type="button"
-          size="sm"
+          size="icon-sm"
           variant="ghost"
           aria-pressed={value === option.id}
+          aria-label={option.label}
+          title={option.label}
           onClick={() => onChange(option.id)}
           className={cn(
-            'h-7 px-3 text-xs text-muted-foreground pointer-coarse:h-9',
+            'size-7 text-muted-foreground pointer-coarse:size-9',
             value === option.id && 'bg-background text-foreground shadow-xs hover:bg-background',
           )}
         >
-          {option.label}
+          {VIEW_ICONS[option.id]}
         </Button>
       ))}
     </div>
   );
 }
 
-// A catalog card. The photo sets the card's height (that's what makes the grid masonry);
+// One choice out of a few, as a menu: the button shows the current one with its count.
+function PickMenu<T extends string>({
+  value,
+  onChange,
+  options,
+  icon,
+  footer,
+}: {
+  value: T;
+  onChange: (next: T) => void;
+  options: { id: T; label: string; count: number }[];
+  icon?: ReactNode;
+  footer?: ReactNode;
+}) {
+  const current = options.find((option) => option.id === value) ?? options[0];
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="min-w-0 justify-between gap-2 pointer-coarse:h-9"
+        >
+          {icon}
+          <span className="truncate">{current.label}</span>
+          <span className="text-xs tabular-nums text-muted-foreground">{current.count}</span>
+          <ChevronDown className="size-4 text-muted-foreground" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="min-w-44">
+        {options.map((option) => (
+          <DropdownMenuItem
+            key={option.id}
+            aria-current={option.id === value || undefined}
+            onSelect={() => onChange(option.id)}
+            className="justify-between pointer-coarse:py-2.5"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <Check className={cn('size-4', option.id !== value && 'invisible')} />
+              <span className="truncate">{option.label}</span>
+            </span>
+            <span className="text-xs tabular-nums text-muted-foreground">{option.count}</span>
+          </DropdownMenuItem>
+        ))}
+        {footer && (
+          <>
+            <DropdownMenuSeparator />
+            {footer}
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+// A catalog card. The photo sits in a square frame, so the cards of a row are one height;
 // the 3D pane sits beside it, or on top of it in 3D view. A failed item shows its photo and a
 // Retry button only: no pane, no slider.
 function Tile({
@@ -875,23 +956,40 @@ function Tile({
       box.current.releasePointerCapture(event.pointerId);
     }
   };
-  const image = (
+  // Every card shows its photo in the same square frame, so the grid has no gaps and a photo that
+  // cannot be read still leaves the pane and the handle somewhere to sit.
+  const [isPhotoMissing, setIsPhotoMissing] = useState(false);
+  const image = isPhotoMissing ? (
+    <div role="img" aria-label={title} className="absolute inset-0">
+      <ImageOff className="absolute top-3 left-3 size-5 text-muted-foreground" />
+    </div>
+  ) : (
     // biome-ignore lint/performance/noImgElement: authenticated API image, not optimizable
-    <img src={photo} alt={title} loading="lazy" className="block h-auto w-full" />
+    <img
+      src={photo}
+      alt={title}
+      loading="lazy"
+      // The photo can fail before this page is interactive, so read the result when it mounts too.
+      ref={(node) => {
+        if (node?.complete && node.naturalWidth === 0) setIsPhotoMissing(true);
+      }}
+      onError={() => setIsPhotoMissing(true)}
+      className="absolute inset-0 block size-full object-contain"
+    />
   );
   const isCompare = view === 'compare' && !alwaysPane && !isFailed;
   return (
-    <figure className="mb-4 break-inside-avoid overflow-hidden rounded-lg border bg-card shadow-xs">
+    <figure className="flex flex-col overflow-hidden rounded-lg border bg-card shadow-xs">
       {alwaysPane ? (
-        <div className="grid grid-cols-2 gap-px bg-border">
-          <div className="bg-muted/40">{image}</div>
+        <div className="grid aspect-square grid-cols-2 gap-px bg-border">
+          <div className="relative bg-muted/40">{image}</div>
           <div className="relative bg-muted/40">{pane}</div>
         </div>
       ) : (
         <div
           ref={box}
           className={cn(
-            'relative bg-muted/40',
+            'relative aspect-square bg-muted/40',
             isCompare && 'touch-pan-y cursor-ew-resize select-none',
           )}
           onPointerDown={isCompare ? startDrag : undefined}
@@ -942,7 +1040,7 @@ function Tile({
           )}
         </div>
       )}
-      <figcaption className="space-y-1.5 px-3 py-2 text-sm">
+      <figcaption className="mt-auto space-y-1.5 px-3 py-2 text-sm">
         <div className="flex items-center justify-between gap-2">
           {href ? (
             <Link href={href} className="truncate py-1 font-medium capitalize hover:underline">
