@@ -1,56 +1,82 @@
 ---
 
 group: "shopify-3d-models"
+topic: stores
 title: "How to add 3D models to Shopify products"
-description: "Upload a product model in Shopify, check your theme and test how shoppers see it on web and mobile."
+description: "Add 3D models to Shopify products: the formats and size limits Shopify accepts, the upload steps, the theme check and how shoppers open the model in AR."
 date: 2026-11-20
-updated: 2026-11-24
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "shopify 3d models"
-cta: "Try an angle preview from a product photo."
+cta: "Upload one product photo, check the free angle preview, then add the GLB to a draft Shopify product."
 ---
 
-Add a GLB or USDZ to the media gallery of a Shopify product and preview it with the storefront theme you use. Check it on a phone as well as desktop. Keep a product photo as the first media item so the listing works while the model loads.
+To add 3D models to Shopify products, upload a GLB or USDZ file in the Media section of the product in Shopify admin. Shopify accepts files up to 500 MB and optimizes any model over 15 MB. Your theme has to support 3D media, and a clear photo should stay first in the gallery.
 
-![Editorial rendering: open shipping carton, half solid and half wireframe](/blog/illustrations/shopify-3d-models/hero.webp "Editorial illustration made in Blender.")
+![An open shipping box drawn half in green card and half as matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/shopify-3d-models/hero.webp "Illustration, not an Easy Render result: an open shipping box drawn in green card on one side and as a clay-and-wireframe mesh on the other.")
+
+## What does Shopify accept for 3D models?
+
+Shopify’s [product media types page](https://help.shopify.com/en/manual/products/product-media/product-media-types) sets the rules, which we checked on 30 November 2026. They fit in one table, so keep it next to you while you prepare the files.
+
+| Media    | Formats                                    | Limit per file                               | Note                                         |
+| -------- | ------------------------------------------ | -------------------------------------------- | -------------------------------------------- |
+| 3D model | GLB, USDZ                                  | 500 MB                                       | Files over 15 MB are optimized automatically |
+| Image    | PNG, JPEG, WebP, HEIC, GIF, TIFF, BMP, SVG | 20 MB, up to 5000 × 5000 px or 25 megapixels | PNG, then JPEG, suit most product photos     |
+| Video    | MP4, MOV, WebM                             | 1 GB, up to 10 minutes and 4K                | Served to shoppers as MP4 or HLS             |
+
+A product holds up to 250 media items in total, images, videos and 3D models together, according to [Shopify’s guide to adding media](https://help.shopify.com/en/manual/products/product-media/add-media). The first item is the featured media, which shows on collection pages, in the cart and at checkout.
+
+Shopify’s [developer documentation on product media](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) says it serves 3D models as GLB for the web and as USDZ for AR on iOS. A GLB is the file browsers display, and a [USDZ file](/learn/usdz-file) is Apple’s format for AR on iPhone and iPad.
 
 ## What should you check before upload?
 
-Pick one existing product with clear photos. Open the model in a standalone viewer to check orientation, surfaces and texture. Record the file size and choose a thumbnail that shows what the model adds.
+Pick one existing product with clear photos and a model you have already opened yourself. Open the GLB in a standalone viewer and turn it to the back and the underside. Check orientation, surfaces and textures, then write down the file size.
 
-Check the supported formats and upload limits in Shopify’s media guide. Upload to a draft product first, then use the theme preview to see if your theme displays 3D media.
+Orientation is the usual surprise. The [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) sets +Y as up and has the front of a model face +Z, so a file exported with another convention lies on its back in the viewer.
 
-## How do you find a missing viewer?
+![The swivel chair GLB that Easy Render built, reopened in Blender in a plain grey view](/blog/figures/shopify-3d-models/chair-inspection.webp "The swivel chair GLB that Easy Render built, reopened in Blender in a plain grey view to check its shape and orientation before upload.")
 
-Open the draft product in Shopify admin and [add the file under Media](https://help.shopify.com/en/manual/products/product-media/add-media). Save after processing finishes, then open the storefront preview. Select the model and turn it to the back and underside.
+Weight decides how long a shopper waits. Shopify optimizes anything over 15 MB, but if you [compress the GLB](/learn/compress-glb) yourself first, you choose what changes and can compare the result with the original.
 
-If the model works in the admin but not the storefront, inspect the theme’s product-media section first. Check the draft preview on a phone and use a private window if you have a visitor preview link. Where you enable AR, open it on a compatible device and go back to the shop.
+| What you check                                | Where to check it                     |
+| --------------------------------------------- | ------------------------------------- |
+| Orientation and textures of your source GLB   | Standalone model viewer before upload |
+| File size against the 15 MB optimization line | Your file manager before upload       |
+| Whether processing finished                   | Media section of the draft product    |
+| Thumbnail and gallery position                | Theme preview for the product         |
 
-## What should you check before publishing?
+## How do you add the model in Shopify admin?
+
+1. In Shopify admin, open **Products** and choose a product. For the first test, set its status to **Draft** so shoppers do not see it yet.
+2. In the **Media** section, click **Upload new** and select the GLB or USDZ file, or drag it onto the section. In the Shopify mobile app, the plus icon in the same section adds media.
+3. Wait for processing to finish, then save the product.
+4. Drag a clear photo to the first position. That featured item appears in collections, the cart and checkout, where a rotating model does not help.
+5. Open the product preview, select the model in the gallery and turn it to the back and the underside.
+
+If the upload is rejected, check the format and the size against the table above before anything else. Then reopen the file in your viewer, because a GLB that fails to open there will not process in Shopify either.
+
+## Does your theme show 3D models?
+
+The upload can work and the storefront can still show nothing. Shopify’s [product media page](https://help.shopify.com/en/manual/products/product-media) says you need a theme that supports 3D models and videos, and that older versions of some themes need an update.
+
+Check the theme’s feature list for product media or 3D models before you blame the file. A custom or heavily edited product template may only render images, so test that template rather than the theme’s default one.
 
 | What happens                                 | Where to look                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------ |
 | Upload rejected                              | Format and file limits                                             |
-| Admin preview works but no viewer appears    | Product media support in the theme                                 |
-| Viewer works but AR does not open            | Check the device, browser and processed AR file                    |
-| Shoppers see the model before the lead photo | Check the order in the Media section                               |
+| Admin preview works but no viewer appears    | Product media support in the theme and its version                 |
+| Viewer works but AR does not open            | The device, the browser and the processed AR file                  |
+| Shoppers see the model before the lead photo | The order in the Media section                                     |
 | The model opens but the finish changed       | Compare the processed model with the source under similar lighting |
-| Model is slow on a phone                     | Compare transfer size and time to first usable interaction         |
+| Model is slow on a phone                     | Transfer size and time until the model can be turned               |
 
-![EasyRender swivel chair GLB opened locally in Blender](/blog/figures/shopify-3d-models/chair-inspection.webp "We reopened the source GLB in Blender to inspect it before upload. Check Shopify processing and the gallery independently using your own store’s preview.")
+## How do shoppers open it in AR?
 
-## Check what Shopify accepts
+On an iPhone or iPad, a supported theme hands the model to [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), Apple’s viewer for USDZ. On Android, AR goes through Google’s Scene Viewer where the theme offers it.
 
-[Shopify’s media requirements](https://help.shopify.com/en/manual/products/product-media/product-media-types) list a 500 MB limit for GLB and USDZ uploads, with automatic optimisation above 15 MB. Record the source file size and compare the result after processing. The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) describes what a GLB can contain.
-
-| What you check                              | Where to check it                     |
-| ------------------------------------------- | ------------------------------------- |
-| Orientation and textures of your source GLB | Standalone model viewer before upload |
-| Whether processing finished                 | Media area for the draft product      |
-| Thumbnail and gallery position              | Theme preview for the product         |
-
-## Run the customer checks
+Test the round trip, not only the opening. A shopper who opens AR should land back on the product page with the variant they chose, without reloading.
 
 | Session                               | Expected result                                                     |
 | ------------------------------------- | ------------------------------------------------------------------- |
@@ -58,22 +84,30 @@ If the model works in the admin but not the storefront, inspect the theme’s pr
 | Phone, fresh session                  | The model loads after selection and the reader can return to photos |
 | Compatible Apple device               | Quick Look opens where enabled and returns to the listing           |
 
-**Source** [Shopify · product media](https://help.shopify.com/en/manual/products/product-media), [Shopify · media types](https://help.shopify.com/en/manual/products/product-media/product-media-types), [Shopify · managing product media](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media), [Apple · Quick Look](https://developer.apple.com/quick-look-gallery/).
+## What if you have photos but no model?
 
-[Related guide](/learn/3d-models-for-ecommerce)
+Most catalogues start with photos only. [How to make a 3D model](/learn/how-to-make-a-3d-model) compares the routes, from a 3D artist to photogrammetry to a model built from one product photo.
 
-[How to make a 3D model](/learn/how-to-make-a-3d-model)
+Easy Render builds a model from one photo. The angle preview is free with a free account, and a finished model costs {{renderCredits}} credits, as the [Easy Render pricing page](/pricing) lists. Every finished model downloads as GLB and USDZ, so either file can go into the Media section.
+
+For a whole catalogue, the Easy Render Shopify app works differently: it builds models from your product photos and adds a View in your room button and a QR code through a theme block. Access is by invitation and needs an Online Store 2.0 theme, as [Easy Render for online stores](/ecommerce) explains.
+
+What 3D adds to a product page, and where photos still do the work, is in [3D models for ecommerce](/learn/3d-models-for-ecommerce).
 
 ## FAQ
 
+### Which 3D file formats does Shopify accept?
+
+Shopify accepts GLB and USDZ for 3D models, up to 500 MB per file, and optimizes files over 15 MB automatically. Images go up to 20 MB and videos up to 1 GB. A product holds up to 250 media items in total, counting images, videos and 3D models together.
+
 ### Does every Shopify theme display 3D?
 
-Check Shopify’s list of themes with product-media support and confirm the version on your store. A custom product template may need changes. Preview a draft on a phone and make sure you can open the model from the gallery and return to the lead photo.
-
-### Which file should I upload?
-
-Upload GLB or USDZ and keep the original file for later fixes. Open the source in a standalone viewer before upload, then view the processed model in the storefront. Compare orientation and materials on both screens and reduce the file weight if it loads too slowly on your test phone.
+No. Shopify says you need a theme that supports 3D models and videos, and some older theme versions need an update first. A custom product template may also render only images, so preview a draft on a phone and check that the model opens from the gallery and returns to the photos.
 
 ### Should I replace the hero photo with a model?
 
-Keep a clear photo first and place the model after the pictures that explain the product most quickly. Check that readers can tell which gallery item is interactive. On a phone, select the model, rotate it and confirm that you can return to the photos without reloading the page.
+Keep a clear photo first and place the model after the pictures that explain the product most quickly. The first item also shows in collections, the cart and checkout. On a phone, select the model, rotate it and confirm that you can return to the photos without reloading the page.
+
+### Why does my model look different after upload?
+
+Shopify optimizes the geometry and textures of files over 15 MB while aiming to keep their look. Compare the processed model with your source under similar light. If something changed, compress the file yourself to below 15 MB, so you decide what is simplified, and upload it again.

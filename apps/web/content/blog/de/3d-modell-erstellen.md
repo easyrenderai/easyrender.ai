@@ -1,10 +1,11 @@
 ---
 
 group: how-to-make-a-3d-model
+topic: making
 title: "3D-Modell erstellen: fünf Wege, mit oder ohne Vorwissen"
 description: "3D-Modell erstellen auf fünf Wegen, von Blender bis zum einzelnen Foto: was jede Methode braucht, wie lange sie dauert, wo sie scheitert, wie du wählst."
 date: 2026-11-16
-updated: 2026-11-15
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: 3d modell erstellen
@@ -13,7 +14,7 @@ cta: Hast du ein scharfes Foto eines Stuhls, einer Lampe oder eines Sideboards, 
 
 Ein 3D-Modell erstellen kannst du auf fünf Wegen: selbst in Software wie Blender bauen, das Objekt per Photogrammetrie scannen, es mit dem LiDAR-Sensor eines Handys scannen, es mit KI aus einem Foto erzeugen oder einen 3D-Artist beauftragen. Was passt, hängt davon ab, ob das Objekt existiert, ob du es vor dir hast und wie viel Zeit du hast.
 
-![Illustration eines Springers aus Nussbaum, Kopf und Vorderseite aus echtem geschnitztem Holz, die Rückseite aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/how-to-make-a-3d-model/hero.webp "Illustration, kein Ergebnis von easyrender: ein Schachspringer, halb als Nussbaum, halb als Ton- und Drahtgittermodell gezeichnet.")
+![Illustration eines Springers aus Nussbaum, Kopf und Vorderseite aus echtem geschnitztem Holz, die Rückseite aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/how-to-make-a-3d-model/hero.webp "Illustration, kein Ergebnis von Easy Render: ein Schachspringer, halb als Nussbaum, halb als Ton- und Drahtgittermodell gezeichnet.")
 
 ## Welche Methode solltest du wählen?
 
@@ -86,12 +87,12 @@ Geh langsam, mit gleichbleibendem Abstand, und sorg für gutes Licht im Raum: Di
 
 KI-Werkzeuge erzeugen ein Modell aus einem Foto, das heißt Bild-zu-3D, oder aus einer Textbeschreibung, das heißt Text-zu-3D. Bild-zu-3D orientiert sich am Aussehen eines echten Produkts. Text-zu-3D erzeugt einen Entwurf, der sich nicht als Abbild eines konkreten Verkaufsartikels eignet.
 
-Das Grundprinzip ist bei diesen Werkzeugen ähnlich: ein scharfes Foto des ganzen Objekts vor schlichtem Hintergrund, dann die Prüfung der verdeckten Seiten, bevor du das Ergebnis behältst. Jeder Schritt steht in [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen).
+Das Grundprinzip ist bei diesen Werkzeugen ähnlich: ein scharfes Foto des ganzen Objekts vor schlichtem Hintergrund, dann die Prüfung der verdeckten Seiten, bevor du das Ergebnis behältst. Wie du so ein Foto machst, mit Licht, Hintergrund und Blickwinkel, steht in [Produktfotografie im Onlineshop](/de/ratgeber/produktfotografie-onlineshop).
 
 ![Eine matte Steinzeugvase auf ihrem Katalogfoto, frontal vor weißem Hintergrund](/showcase/vase.jpg "Das eine Foto.")
-![Das 3D-Modell, das easyrender aus diesem Foto gebaut hat, eine helle Steinzeugvase in einem Viewer, die sich drehen lässt](/showcase/vase.glb "Das Modell, das easyrender daraus gebaut hat, über ein kostenloses Ansichtsblatt, Texturen für diese Seite komprimiert: 16.708 Dreiecke. Dreh es und prüf die Rückseite, die das Foto nie gezeigt hat.")
+![Das 3D-Modell, das Easy Render aus diesem Foto gebaut hat, eine helle Steinzeugvase in einem Viewer, die sich drehen lässt](/showcase/vase.glb "Das Modell, das Easy Render daraus gebaut hat, über ein kostenloses Ansichtsblatt, Texturen für diese Seite komprimiert: 16.708 Dreiecke. Dreh es und prüf die Rückseite, die das Foto nie gezeigt hat.")
 
-easyrender ist eines dieser Werkzeuge. Es zeichnet zuerst kostenlos ein Blatt mit neun Ansichten, acht rund um das Objekt in 45-Grad-Schritten und eine von oben, und baut dann aus diesen Ansichten das Modell. Ein fertiges Modell kostet {{renderCredits}} Credits ({{renderPrice}}). [Foto hochladen](/de#try)
+Easy Render ist eines dieser Werkzeuge. Es zeichnet zuerst kostenlos ein Blatt mit neun Ansichten, acht rund um das Objekt in 45-Grad-Schritten und eine von oben, und baut dann aus diesen Ansichten das Modell. Ein fertiges Modell kostet {{renderCredits}} Credits ({{renderPrice}}). [Foto hochladen](/de#try)
 
 Es modelliert ein Objekt nach dem anderen, etwa Möbel, Deko und Gebäudefassaden. Meshy und Tripo machen aus Bildern ebenfalls 3D-Modelle und bieten dazu Text-zu-3D, jeweils mit eigenen Preisen. Genauer vorgestellt werden sie in [Alternative zu Meshy AI](/de/vergleich/vergleich-meshy) und [Alternative zu Tripo AI](/de/vergleich/vergleich-tripo).
 
@@ -121,7 +122,7 @@ Auf Freelance-Plattformen wie Fiverr und Upwork findest du Modellierer für Prod
 
 Kostenlose Software kostet Zeit. Ein Artist macht pro Modell ein Angebot, je nach Komplexität. Scan-Apps und KI-Werkzeuge rechnen pro Modell oder per Abo ab, oft nach einem kostenlosen Kontingent oder einer kostenlosen Vorschau.
 
-Bei easyrender kostet ein Credit {{creditPrice}}, du kaufst nach Bedarf ab {{paygMinCredits}} Credits. Das Pro-Abo kostet {{proPrice}} im Monat für {{proCredits}} Credits, und Credits verfallen nicht.
+Bei Easy Render kostet ein Credit {{creditPrice}}, du kaufst nach Bedarf ab {{paygMinCredits}} Credits. Das Pro-Abo kostet {{proPrice}} im Monat für {{proCredits}} Credits, und Credits verfallen nicht. Beide Varianten und was ein Modell in Credits kostet, findest du auf der [Easy-Render-Preisseite](/de/preise).
 
 ## Wie prüfst du ein fertiges Modell?
 
@@ -133,7 +134,7 @@ Egal welche Methode: Öffne das Modell in einem Viewer und schau darunter und da
 4. Lies Dreieckszahl und Dateigröße ab und vergleich sie mit dem Budget oben.
 5. Öffne es am Handy über mobile Daten und probier AR auf einem iPhone und einem Android-Handy aus.
 
-Für Produktseiten brauchst du meist zwei Dateien: GLB für Web und Android, USDZ für AR auf Apple-Geräten. [Was ist eine GLB-Datei?](/de/ratgeber/glb-datei) erklärt Öffnen, Prüfen und Komprimieren, [Was ist eine USDZ-Datei?](/de/ratgeber/usdz-datei) die Apple-Seite.
+Für Produktseiten brauchst du meist zwei Dateien: GLB für Web und Android, USDZ für AR auf Apple-Geräten. [GLB oder glTF](/de/ratgeber/glb-vs-gltf) erklärt, welche Variante wohin gehört, [Was ist eine USDZ-Datei?](/de/ratgeber/usdz-datei) die Apple-Seite.
 
 ## Ein Beispiel: eine Stehlampe, drei Wege
 
@@ -182,7 +183,7 @@ Ja, mit einem Bild-zu-3D-Werkzeug, das von einem Foto ausgeht. Die Seiten, die d
 
 ### Ist das dasselbe wie ein Modell für den 3D-Druck?
 
-Nein. Modelle für Bildschirm und AR müssen richtig aussehen, Modelle für den Druck brauchen exakte Maße und eine geschlossene, druckbare Form. Bild-zu-3D und die meisten Scans liefern Modelle für die Bildschirmdarstellung. easyrender etwa exportiert GLB und USDZ für Web und AR, kein STL. Für ein gedrucktes Teil nimmst du CAD-Software und echte Maße.
+Nein. Modelle für Bildschirm und AR müssen richtig aussehen, Modelle für den Druck brauchen exakte Maße und eine geschlossene, druckbare Form. Bild-zu-3D und die meisten Scans liefern Modelle für die Bildschirmdarstellung. Easy Render etwa exportiert GLB und USDZ für Web und AR, kein STL. Für ein gedrucktes Teil nimmst du CAD-Software und echte Maße.
 
 ### Wie viele Dreiecke sollte ein 3D-Modell haben?
 

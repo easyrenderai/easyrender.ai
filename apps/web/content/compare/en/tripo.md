@@ -11,39 +11,39 @@ author: Jorge Rodríguez
 authorType: person
 ---
 
-Looking for Tripo alternatives to turn your product photos into 3D? With easyrender, start with one photo of furniture or decor, review generated product views, then decide whether to generate the model with paid credits. The preview is free; the 3D file is not. [Try your product photo](/#try) or compare downloads, costs and limitations below.
+Looking for Tripo alternatives to turn your product photos into 3D? With Easy Render, start with one photo of furniture or decor, review generated product views, then decide whether to generate the model with paid credits. The preview is free; the 3D file is not. [Try your product photo](/#try) or compare downloads, costs and limitations below.
 
 ## Choose by the problem you need to solve
 
 | Tool                | Choose it for                                 | Published price                                      | Free limit                                |
 | ------------------- | --------------------------------------------- | ---------------------------------------------------- | ----------------------------------------- |
-| **easyrender**      | One product photo; review before paying       | {{renderPrice}} per model; {{renderCredits}} credits | Free angle sheet; paid 3D model           |
+| **Easy Render**     | One product photo; review before paying       | {{renderPrice}} per model; {{renderCredits}} credits | Free angle sheet; paid 3D model           |
 | **Meshy**           | Text, multiple photos and animation           | Pro: £16/month (GBP), billed monthly                 | 100 credits/month; check download access  |
 | **Rodin (Hyper3D)** | Multiple photos and material controls         | Creator: US$30/month, billed monthly                 | Exports limited to legacy models          |
 | **Sloyd**           | Frequent generation and editable templates    | Plus: US$15/month, billed monthly                    | 1 generation/day; community model exports |
 | **Tripo**           | Multiple views, segmentation and mesh control | Pro: US$20/month, billed US$240 yearly               | 200 credits/month; non-commercial use     |
 
-Prices and terms checked on 16 November 2026: [easyrender](/pricing), [Meshy](https://www.meshy.ai/pricing), [Tripo](https://www.tripo3d.ai/pricing), [Rodin](https://hyper3d.ai/pricing) and [Sloyd](https://www.sloyd.ai/pricing). Currencies and billing periods are as displayed on each site, not equivalent per-model costs. Credit units differ between services. API pricing is separate.
+Prices and terms checked on 16 November 2026: [Easy Render](/pricing), [Meshy](https://www.meshy.ai/pricing), [Tripo](https://www.tripo3d.ai/pricing), [Rodin](https://hyper3d.ai/pricing) and [Sloyd](https://www.sloyd.ai/pricing). Currencies and billing periods are as displayed on each site, not equivalent per-model costs. Credit units differ between services. API pricing is separate.
 
 > **Before you choose.** Generating, downloading and commercial use are three different permissions. Check all three before paying.
 
-![Illustration of a rattan stool with a woven oval seat and curved legs, one half in its real cane and the other half in matte grey clay covered by a white wireframe mesh, on a dark background](/compare/illustrations/tripo/hero.webp "Illustration, not an easyrender result: a rattan stool drawn half as woven cane, half as a clay-and-wireframe mesh.")
+![Illustration of a rattan stool with a woven oval seat and curved legs, one half in its real cane and the other half in matte grey clay covered by a white wireframe mesh, on a dark background](/compare/illustrations/tripo/hero.webp "Illustration, not an Easy Render result: a rattan stool drawn half as woven cane, half as a clay-and-wireframe mesh.")
 
 ## Is export, file size or missing detail the problem?
 
-| Your problem                            | What to try                                                 | Check before switching                                                          |
-| --------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| H3.1 export asks for an upgrade         | easyrender, Meshy or a Tripo plan covering that export      | Tripo Free lists 15 H2.5 exports, not exports from every model                  |
-| The GLB is too heavy for a product page | Mesh controls in Meshy, Rodin or Tripo                      | Measure file size and loading with your textures, not just polygons             |
-| Legs, handles or the back change        | easyrender’s angle sheet; multiple photos in Meshy or Rodin | Count parts and inspect hidden sides before accepting the model                 |
-| You generate many objects each week     | Sloyd Plus or volume plans                                  | Sloyd’s core generation is unlimited under fair use; advanced tools use credits |
+| Your problem                            | What to try                                                  | Check before switching                                                          |
+| --------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| H3.1 export asks for an upgrade         | Easy Render, Meshy or a Tripo plan covering that export      | Tripo Free lists 15 H2.5 exports, not exports from every model                  |
+| The GLB is too heavy for a product page | Mesh controls in Meshy, Rodin or Tripo                       | Measure file size and loading with your textures, not just polygons             |
+| Legs, handles or the back change        | Easy Render’s angle sheet; multiple photos in Meshy or Rodin | Count parts and inspect hidden sides before accepting the model                 |
+| You generate many objects each week     | Sloyd Plus or volume plans                                   | Sloyd’s core generation is unlimited under fair use; advanced tools use credits |
 
 ## The same photo: what we could inspect and download
 
-This is the photo we sent to Meshy and Tripo on 15 November 2026. Beside it is the angle sheet from our existing easyrender sample: generated views from one photo, not nine photographs of the object.
+This is the photo we sent to Meshy and Tripo on 15 November 2026. Beside it is the angle sheet from our existing Easy Render sample: generated views from one photo, not nine photographs of the object.
 
 ![Original yellow armchair photo with a metal frame](/showcase/armchair.jpg "Input for both trials: one armchair photo, not multiple real views.")
-![Nine generated views of the armchair in an easyrender angle sheet](/showcase/armchair-angles.jpg "easyrender sample: inspect the shape and count the parts before building 3D.")
+![Nine generated views of the armchair in an Easy Render angle sheet](/showcase/armchair-angles.jpg "Easy Render sample: inspect the shape and count the parts before building 3D.")
 
 ![Meshy 7 armchair model in an external viewer](/benchmarks/2026-11-15/meshy-viewer.jpg "Meshy 7 through Higgsfield: actual 2.82 MB GLB; PBR was off for this run.")
 ![Tripo H3.1 armchair model in an external viewer](/benchmarks/2026-11-15/tripo-viewer.jpg "Tripo H3.1 through Higgsfield: actual 3.85 MB GLB; PBR was on for this run.")
@@ -62,7 +62,7 @@ In the direct Meshy Workspace and Tripo Studio trials, those accounts requested 
 
 ## What you gain and give up with each alternative
 
-### easyrender: inspect a product before spending credits
+### Easy Render: inspect a product before spending credits
 
 **A fit for furniture or decor sellers starting from one photo.** Review the nine-view angle sheet, count parts and build only when it looks right. A model costs {{renderCredits}} credits ({{renderPrice}}), with GLB and USDZ output. The preview is free; the 3D file is paid.
 
@@ -90,13 +90,13 @@ Guest allows one daily generation, but exports are limited to community models. 
 
 ## Inputs and exports: will it fit your workflow?
 
-| Tool           | Input                                  | Relevant formats           |
-| -------------- | -------------------------------------- | -------------------------- |
-| **easyrender** | One photo and optional note            | GLB, USDZ                  |
-| **Meshy**      | Text or 1–4 photos                     | GLB, FBX, OBJ, USDZ, BLEND |
-| **Tripo**      | Text, one photo or 2–4 views           | GLB; FBX, OBJ, USDZ        |
-| **Rodin**      | Text or up to 5 API images             | GLB, USDZ, FBX, OBJ        |
-| **Sloyd**      | Text, image, multi-image and templates | GLB, FBX, OBJ, BLEND, USDZ |
+| Tool            | Input                                  | Relevant formats           |
+| --------------- | -------------------------------------- | -------------------------- |
+| **Easy Render** | One photo and optional note            | GLB, USDZ                  |
+| **Meshy**       | Text or 1–4 photos                     | GLB, FBX, OBJ, USDZ, BLEND |
+| **Tripo**       | Text, one photo or 2–4 views           | GLB; FBX, OBJ, USDZ        |
+| **Rodin**       | Text or up to 5 API images             | GLB, USDZ, FBX, OBJ        |
+| **Sloyd**       | Text, image, multi-image and templates | GLB, FBX, OBJ, BLEND, USDZ |
 
 These are documented formats, not a promise of free downloads on every plan. Tripo offers some through [format conversion](https://developers.tripo3d.com/en/docs/models-convert). Test a complete export in your destination tool before committing a catalogue.
 
@@ -114,7 +114,7 @@ On 15 November 2026, we uploaded our [public armchair photo](/showcase/armchair.
 
 The generated model appeared in the Studio viewer. The viewer reported 1,836,704 triangle faces and 998,795 vertices. Selecting GLB export at the current 4K texture resolution opened an upgrade requirement on this account. We therefore did not download the output or measure its file size, external-viewer compatibility or mobile loading.
 
-This tests one Studio workflow, not the API pricing. We have not run a simultaneous easyrender generation with the current pipeline, so it is not a controlled quality or speed comparison. The existing [easyrender armchair sample](/showcase/armchair.glb) remains available to inspect, but is a historical output with different settings.
+This tests one Studio workflow, not the API pricing. We have not run a simultaneous Easy Render generation with the current pipeline, so it is not a controlled quality or speed comparison. The existing [Easy Render armchair sample](/showcase/armchair.glb) remains available to inspect, but is a historical output with different settings.
 
 The practical lesson is to check export access as well as generation credits before choosing a free workflow. One trial cannot establish which tool produces better furniture models. A full benchmark still needs downloadable outputs, recorded versions and settings, repeat attempts, and the same acceptance checks for both tools.
 
@@ -135,21 +135,21 @@ The warning concerns a normal-mapped material without stored mesh tangents: the 
 The command took about 431 seconds, including request overhead, processing and polling every 10 seconds; the input image was already uploaded. This is one observed wait, not a provider execution time or a speed ranking. We have not tested this file in Shopify, on a physical phone or in AR.
 
 
-The [measurement record](/benchmarks/2026-11-15/measurements.json) includes input and output SHA-256 hashes, settings and the validation report. The separate [Meshy run](/compare/meshy) used the same photo but different material settings. Our easyrender sample is historical and has compressed WebP textures. None of these single runs establishes which current product is better, faster or cheaper per usable model.
+The [measurement record](/benchmarks/2026-11-15/measurements.json) includes input and output SHA-256 hashes, settings and the validation report. The separate [Meshy run](/compare/meshy) used the same photo but different material settings. Our Easy Render sample is historical and has compressed WebP textures. None of these single runs establishes which current product is better, faster or cheaper per usable model.
 
 ## FAQ
 
 ### Which Tripo alternative should I use for a store?
 
-Start with easyrender if you have one photo and want to review before paying. Compare Meshy, Tripo and Rodin if you need several real photo inputs. We have not established that one tool preserves every product better; test a representative item.
+Start with Easy Render if you have one photo and want to review before paying. Compare Meshy, Tripo and Rodin if you need several real photo inputs. We have not established that one tool preserves every product better; test a representative item.
 
 ### Is any alternative completely free?
 
-Separate preview, generation, export and commercial licensing. easyrender’s preview is free; its 3D model is paid. Meshy Free uses CC BY 4.0 with download limits. Tripo Free is non-commercial, and Sloyd Guest exports are limited to community models.
+Separate preview, generation, export and commercial licensing. Easy Render’s preview is free; its 3D model is paid. Meshy Free uses CC BY 4.0 with download limits. Tripo Free is non-commercial, and Sloyd Guest exports are limited to community models.
 
 ### Were all five tested on the same photo?
 
-We tested Meshy and Tripo with the same armchair photo. The screenshots show GLBs generated through Higgsfield. The easyrender sheet is an existing sample with other settings; Rodin and Sloyd were checked against official sources. This is not a controlled five-tool benchmark.
+We tested Meshy and Tripo with the same armchair photo. The screenshots show GLBs generated through Higgsfield. The Easy Render sheet is an existing sample with other settings; Rodin and Sloyd were checked against official sources. This is not a controlled five-tool benchmark.
 
 ### What if I need exact dimensions or editable parts?
 

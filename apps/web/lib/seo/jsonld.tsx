@@ -23,6 +23,11 @@ export function organization(): Thing {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
+    // Another company trades as easyrender.com. The domain and one sentence tell search and answer
+    // engines which Easy Render this is.
+    alternateName: 'easyrender.ai',
+    disambiguatingDescription:
+      'Easy Render (easyrender.ai) turns a product photo into a 3D model and AR. Not affiliated with easyrender.com.',
     url: SITE_URL,
     logo: absoluteUrl('/icon.svg'),
     sameAs: ['https://github.com/easyrenderai'],
@@ -34,6 +39,7 @@ export function website(locale: Locale): Thing {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: SITE_NAME,
+    alternateName: 'easyrender.ai',
     url: SITE_URL,
     inLanguage: HTML_LANG[locale],
     publisher: { '@id': ORGANIZATION_ID },

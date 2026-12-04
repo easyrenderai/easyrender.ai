@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model
+topic: making
 title: Comment faire un modèle 3D : cinq méthodes
 description: Comment faire un modèle 3D : compare cinq méthodes, de Blender à l'IA depuis une photo, selon ton objet, le temps disponible et les erreurs à éviter.
 date: 2026-11-16
@@ -13,7 +14,7 @@ cta: Si tu as une photo nette d'une chaise, d'une lampe ou d'un buffet, vérifie
 
 Tu peux créer un modèle 3D de cinq façons : le modéliser dans Blender, utiliser la photogrammétrie, scanner l'objet avec le LiDAR d'un téléphone, partir d'une photo avec l'IA ou faire appel à un artiste 3D. Le choix dépend de trois choses : l'objet existe-t-il, l'as-tu devant toi et combien de temps peux-tu y consacrer ?
 
-![Illustration d'un cavalier d'échecs en noyer, visage et avant en bois sculpté, dos en argile grise mate avec un maillage blanc, sur fond sombre](/blog/illustrations/how-to-make-a-3d-model/hero.webp "Illustration, pas un résultat easyrender : un cavalier d'échecs dessiné moitié en noyer, moitié en argile avec un maillage blanc.")
+![Illustration d'un cavalier d'échecs en noyer, visage et avant en bois sculpté, dos en argile grise mate avec un maillage blanc, sur fond sombre](/blog/illustrations/how-to-make-a-3d-model/hero.webp "Illustration, pas un résultat Easy Render : un cavalier d'échecs dessiné moitié en noyer, moitié en argile avec un maillage blanc.")
 
 ## Quelle méthode choisir ?
 
@@ -89,9 +90,9 @@ L'IA peut partir d'une photo, en image-vers-3D, ou d'une description écrite, en
 Dans tous les outils, pars d'une photo nette de l'objet entier sur fond uni, puis vérifie les côtés hors champ avant de garder le résultat. Les étapes figurent dans [la modélisation 3D à partir d'une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos).
 
 ![Un vase en grès mat photographié de face sur fond blanc pour le catalogue](/showcase/vase.jpg "La seule photo de départ.")
-![Le modèle 3D du vase en grès clair construit à partir de cette photo, dans une visionneuse](/showcase/vase.glb "Le modèle construit par easyrender via une planche de vues gratuite, textures compressées pour cette page : 16 708 triangles. Fais-le tourner pour vérifier le dos, absent de la photo.")
+![Le modèle 3D du vase en grès clair construit à partir de cette photo, dans une visionneuse](/showcase/vase.glb "Le modèle construit par Easy Render via une planche de vues gratuite, textures compressées pour cette page : 16 708 triangles. Fais-le tourner pour vérifier le dos, absent de la photo.")
 
-Parmi ces outils, easyrender dessine d'abord gratuitement neuf vues : huit autour de l'objet par pas de 45 degrés et une du dessus. Il construit ensuite le modèle, pour {{renderCredits}} crédits ({{renderPrice}}). [Envoie une photo](/fr)
+Parmi ces outils, Easy Render dessine d'abord gratuitement neuf vues : huit autour de l'objet par pas de 45 degrés et une du dessus. Il construit ensuite le modèle, pour {{renderCredits}} crédits ({{renderPrice}}). Le détail est sur la [page des tarifs d’Easy Render](/fr/tarifs). [Envoie une photo](/fr)
 
 Il traite un objet à la fois : meuble, objet de décoration ou extérieur de bâtiment. Meshy et Tripo transforment aussi les images en modèles 3D et ajoutent le texte-vers-3D, avec leurs propres tarifs. Les pages [alternative à Meshy pour les photos produit](/compare/meshy) et [alternative à Tripo](/compare/tripo) les examinent.
 
@@ -121,7 +122,7 @@ Fiverr et Upwork proposent des prestataires en modélisation produit. Demande un
 
 Un logiciel gratuit demande du temps. Un artiste facture au modèle selon la complexité. Applications de scan et outils IA facturent au modèle ou par abonnement, souvent après une formule ou une prévisualisation gratuite.
 
-Chez easyrender, un crédit coûte {{creditPrice}} ; l'achat à l'usage commence à {{paygMinCredits}} crédits. Pro coûte {{proPrice}} par mois pour {{proCredits}} crédits. Les crédits n'expirent pas.
+Chez Easy Render, un crédit coûte {{creditPrice}} ; l'achat à l'usage commence à {{paygMinCredits}} crédits. Pro coûte {{proPrice}} par mois pour {{proCredits}} crédits. Les crédits n'expirent pas.
 
 ## Comment vérifier un modèle terminé ?
 
@@ -182,7 +183,7 @@ Oui, avec un outil image-vers-3D : les côtés hors champ sont déduits de cette
 
 ### Est-ce la même chose qu'un modèle pour impression 3D ?
 
-Non : un modèle pour l'écran ou la réalité augmentée doit avoir un aspect fidèle ; l'impression exige des mesures exactes et un volume fermé. L'image-vers-3D et la plupart des scans visent le premier usage. easyrender exporte GLB et USDZ, pas de STL ; pour fabriquer une pièce, utilise la CAO avec des mesures.
+Non : un modèle pour l'écran ou la réalité augmentée doit avoir un aspect fidèle ; l'impression exige des mesures exactes et un volume fermé. L'image-vers-3D et la plupart des scans visent le premier usage. Easy Render exporte GLB et USDZ, pas de STL ; pour fabriquer une pièce, utilise la CAO avec des mesures.
 
 ### Combien de triangles doit avoir un modèle 3D ?
 

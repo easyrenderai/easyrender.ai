@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-ai-agent-3d-mcp"
+topic: automation
 title: "Agente de IA en n8n para crear modelos 3D con MCP"
 description: "Conecta un agente de n8n a herramientas 3D mediante MCP. Selecciona sus permisos, revisa la previsualización y aprueba el gasto antes de construir."
 date: 2026-12-02
@@ -13,7 +14,7 @@ cta: "Dale a tu agente una foto de producto y pide una previsualización gratis 
 
 Un agente de IA en n8n puede usar MCP para convertir una petición sobre un producto en llamadas a herramientas: crear una previsualización, consultar su estado y explicar el siguiente paso. Conecta solo las herramientas necesarias y separa la aprobación del gasto. Guarda el identificador del trabajo y el presupuesto autorizado fuera de la conversación.
 
-![Ilustración de tres esferas sobre un soporte, mitad sólida y mitad en malla](/blog/illustrations/n8n-ai-agent-3d-mcp/hero.webp "Ilustración editorial hecha en Blender.")
+![Ilustración de tres esferas sobre postes encima de una base común, una parte gris lisa y la otra en arcilla gris bajo una malla alámbrica blanca, sobre fondo oscuro](/blog/illustrations/n8n-ai-agent-3d-mcp/hero.webp "Ilustración, no un resultado de Easy Render: tres esferas sobre un soporte, dibujadas mitad como superficie lisa y mitad como modelo de arcilla con su malla.")
 
 > **El agente interpreta la petición. El flujo aplica la decisión.** Pedirle que espere sirve como instrucción. La credencial, las herramientas disponibles y la rama de aprobación determinan lo que puede hacer realmente.
 
@@ -31,7 +32,7 @@ Un agente resulta útil cuando alguien pide «prepara esta lámpara para la fich
 | Gastar créditos                | Proponer acción e importe          | Aplicar permisos y presupuesto    |
 | Publicar archivos              | Explicar qué está listo            | Ejecutar una entrega autorizada   |
 
-No hace falta un agente para llamar a la API. La [integración REST con n8n](/es/guias/integrar-3d-flujo-n8n) es más directa cuando conoces la secuencia. También sirve si tu cliente MCP instalado no admite el transporte que utiliza el servidor.
+No hace falta un agente para llamar a la API. La [integración REST con n8n](/es/guias/integrar-3d-flujo-n8n) es más directa cuando conoces la secuencia y llama sin intermediarios a la [API de imagen a 3D de Easy Render](/es/api-imagen-a-3d). También sirve si tu cliente MCP instalado no admite el transporte que utiliza el servidor.
 
 ## ¿Cómo conectas las herramientas MCP?
 
@@ -117,9 +118,9 @@ Un modelo 3D es un archivo distinto de una imagen o un vídeo; [Khronos document
 
 Empieza por consultar la cuenta y crear una previsualización. Prueba una fuente ambigua, una petición que exceda el presupuesto y una descripción que intente saltarse la revisión. Comprueba que la configuración bloquea acciones no autorizadas incluso si el agente las propone.
 
-Después prueba rechazo y vencimiento en la aprobación, con respuestas simuladas antes de gastar. Registra por separado lo que devolvió la herramienta y lo que dijo el agente. Una respuesta convincente en el chat no demuestra que se haya usado el trabajo correcto ni entregado un archivo.
+Después prueba rechazo y vencimiento en la aprobación, con respuestas de ejemplo antes de gastar. Registra por separado lo que devolvió la herramienta y lo que dijo el agente. Una respuesta convincente en el chat no demuestra que se haya usado el trabajo correcto ni entregado un archivo.
 
-Las herramientas se contrastaron mediante descubrimiento público. La ejecución autenticada desde n8n sigue siendo una prueba aparte. La [página de configuración MCP](/es/mcp) explica la conexión y [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) cubre las opciones de generación que hay detrás de la petición.
+Los nombres de las herramientas coinciden con el registro de descubrimiento público del 24 de noviembre de 2026. La [página de MCP de Easy Render](/es/mcp) explica la conexión y [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) cubre las opciones de generación que hay detrás de la petición.
 
 ## Preguntas frecuentes
 

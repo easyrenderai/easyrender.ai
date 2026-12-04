@@ -35,7 +35,7 @@ Los estudios organizan el servicio en torno a esos mismos pasos. [Omi](https://h
 No hay encargo ni presupuesto. Le das a la herramienta una foto y deduce los lados que la cámara no vio.
 
 1. Elige una foto nítida de la pieza entera, a ser posible de tres cuartos y con fondo liso. [Cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos) explica qué foto funciona.
-2. Súbela. En easyrender recibes primero una hoja de ángulos gratis: nueve vistas, ocho alrededor del objeto y una desde arriba.
+2. Súbela. En Easy Render recibes primero una hoja de ángulos gratis: nueve vistas, ocho alrededor del objeto y una desde arriba.
 3. Revisa en esa hoja la parte de atrás, las patas y los tiradores. Si algo no cuadra, prueba con otra foto. No has gastado nada.
 4. Si te convence, genera el modelo por {{renderCredits}} créditos ({{renderPrice}}) y descarga el GLB y el USDZ.
 5. Añade el GLB a tu tienda con las herramientas de tu plataforma. [Shopify acepta GLB y USDZ](https://help.shopify.com/es/manual/products/product-media/product-media-types) como contenido multimedia del producto, hasta 500 MB.
@@ -46,11 +46,11 @@ Para un catálogo, puedes subir las fotos por lotes desde tu biblioteca. Si una 
 
 Los precios de los autónomos se fijan pieza a pieza, así que la respuesta honesta es un rango, y los rangos se mueven. Estas son las cifras publicadas que pudimos leer, de noviembre de 2026 salvo que se indique otra fecha.
 
-| Vía                                  | Qué aportas                        | Cómo pagas                                                           | Un precio publicado                                                                                               | Revisiones                                  |
-| ------------------------------------ | ---------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| Autónomo en una plataforma           | Encargo, fotos y planos si los hay | Por horas o precio fijo por pieza, más una comisión de la plataforma | Perfiles de 10 a 30 $ la hora en la página de modelado 3D de Freelancer.com; comisión del 3 % para quien contrata | Las que acordéis en el contrato             |
-| Estudio o servicio de modelado       | Fotos o el producto, y referencias | Por modelo, con presupuesto                                          | Modelry (CGTrader): modelos a medida desde 60 $ cada uno                                                          | Las fija el estudio; Omi incluye dos rondas |
-| IA a partir de una foto (easyrender) | Una foto                           | Créditos, solo por el modelo que te quedas                           | {{renderPrice}} por modelo; la previsualización es gratis                                                         | Pruebas otra foto antes de pagar            |
+| Vía                                   | Qué aportas                        | Cómo pagas                                                           | Un precio publicado                                                                                               | Revisiones                                  |
+| ------------------------------------- | ---------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Autónomo en una plataforma            | Encargo, fotos y planos si los hay | Por horas o precio fijo por pieza, más una comisión de la plataforma | Perfiles de 10 a 30 $ la hora en la página de modelado 3D de Freelancer.com; comisión del 3 % para quien contrata | Las que acordéis en el contrato             |
+| Estudio o servicio de modelado        | Fotos o el producto, y referencias | Por modelo, con presupuesto                                          | Modelry (CGTrader): modelos a medida desde 60 $ cada uno                                                          | Las fija el estudio; Omi incluye dos rondas |
+| IA a partir de una foto (Easy Render) | Una foto                           | Créditos, solo por el modelo que te quedas                           | {{renderPrice}} por modelo; la previsualización es gratis                                                         | Pruebas otra foto antes de pagar            |
 
 Las tarifas de Freelancer.com son las de los primeros perfiles de su [página de modeladores 3D](https://www.freelancer.com/hire/3d-modelling) el 11 de noviembre de 2026, no una guía de tarifas.
 
@@ -60,7 +60,7 @@ Para hacerte una idea de cómo mueve la complejidad un presupuesto, [Sketchfab p
 
 Un sofá de diseño salió por 300 a 350 $ y unas 16 horas. Son precios de 2020, así que tómalos como proporciones, no como presupuesto.
 
-Sea cual sea la vía, cuenta el coste completo por referencia: el presupuesto, la comisión de la plataforma y tus horas con el encargo y las revisiones. En easyrender, los créditos sueltos cuestan {{creditPrice}} cada uno desde {{paygMinCredits}}, o tienes {{proCredits}} al mes con el plan Pro por {{proPrice}}, y no caducan. La [página de precios](/es/precios) recoge todas las opciones.
+Sea cual sea la vía, cuenta el coste completo por referencia: el presupuesto, la comisión de la plataforma y tus horas con el encargo y las revisiones. En Easy Render, los créditos sueltos cuestan {{creditPrice}} cada uno desde {{paygMinCredits}}, o tienes {{proCredits}} al mes con el plan Pro por {{proPrice}}, y no caducan. La [página de precios](/es/precios) recoge todas las opciones.
 
 ## ¿Cuánto tarda cada uno?
 
@@ -89,7 +89,7 @@ Algunos trabajos necesitan a una persona, porque el modelo se construye con una 
 - Animación. Cajones que se abren, un mecanismo plegable, una vista despiezada para un anuncio.
 - Recursos listos para videojuegos. Modelos con esqueleto, niveles de detalle y la configuración propia de Unity o Unreal.
 - Productos que aún no existen. Un prototipo que quieres enseñar antes de fabricar la primera unidad no tiene foto de la que partir.
-- Productos sin lanzar y bajo acuerdo de confidencialidad. Los modelos de easyrender aparecen por defecto en la galería pública, así que un contrato con un modelador encaja con un lanzamiento que aún no puedes enseñar.
+- Productos sin lanzar y bajo acuerdo de confidencialidad. Los modelos de Easy Render aparecen por defecto en la galería pública, así que un contrato con un modelador encaja con un lanzamiento que aún no puedes enseñar.
 - Una sola pieza estrella. Si toda una campaña gira en torno a una silla, pagar por unos materiales ajustados a mano puede compensar.
 
 ## ¿Cuándo conviene la IA a partir de una foto?

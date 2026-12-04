@@ -1,90 +1,119 @@
 ---
 
 group: "product-photography-angles"
+topic: photography
 title: "Qué ángulos mostrar en las fotos de un producto"
-description: "Elige una foto principal y vistas que expliquen la forma, los materiales y el uso de cada producto."
+description: "Ángulos en la fotografía de producto que resuelven dudas: cuál abre la galería, cuáles siguen, cuántas fotos hacer y cuál da más a un modelo 3D."
 date: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "angulos fotografia de producto"
-cta: "Prueba la vista previa de ángulos con una foto de producto."
+cta: "Sube tu foto principal de tres cuartos y mira la trasera, los laterales y la vista superior en la hoja de ángulos gratis."
 ---
 
-Asigna una pregunta a cada foto de producto. Empieza por una vista que explique la forma y añade ángulos que enseñen cómo está hecho o se usa. Una trasera, un detalle o una foto del producto abierto suelen responder más dudas que otro encuadre casi idéntico del frente.
+Elige cada ángulo de la fotografía de producto para resolver una duda que el comprador aclararía en tienda. Abre con un tres cuartos que enseñe forma y profundidad, y añade frontal, lateral, trasera y los detalles que explican cómo está hecho o cómo se usa. Un ángulo nuevo solo entra si enseña algo que los demás no enseñan.
 
-![Ilustración de mochila, mitad sólida y mitad en malla](/blog/illustrations/product-photography-angles/hero.webp "Ilustración editorial hecha en Blender.")
+![Ilustración de una mochila, una mitad con su tejido real y la otra en arcilla gris mate con una malla blanca, sobre fondo oscuro](/blog/illustrations/product-photography-angles/hero.webp "Ilustración, no es un resultado de Easy Render: una mochila dibujada mitad con su material real y mitad como malla de arcilla.")
 
 ## ¿Qué ángulo debe abrir la galería?
 
-Empieza por tres cuartos si la profundidad importa, como en un bolso o un sillón. Usa un frontal cuando el contorno, el acabado o la etiqueta identifiquen mejor el artículo. Comprueba el recorte a tamaño de miniatura. En Merchant Center, reserva el [campo de imagen principal](https://support.google.com/merchants/answer/6324350) para la vista que abre la ficha.
+Empieza con un tres cuartos en cualquier objeto donde importe la profundidad, como una silla, un bolso o una lámpara. Enseña el frente y un lateral en un solo encuadre, así que la forma se entiende incluso en miniatura.
 
-Deja margen alrededor de la pieza para el recorte de la tienda. Mantén la vista principal y el encuadre entre variantes. Añade detalles específicos cuando cambie el material o un mecanismo.
+Para conseguirlo, gira el producto, no la cámara. Rótalo entre 30 y 45 grados respecto al objetivo, de modo que un lateral se vea bien pero el frente siga mandando. Mantén la cámara nivelada a media altura del producto.
 
-## ¿Qué dudas debe resolver el resto?
+Usa un frontal cuando la cara del producto sea lo que lo identifica: una caja, un libro, una lámina enmarcada o una etiqueta que tiene que leerse. Una toma en diagonal deforma el texto impreso, y quien recorre una cuadrícula necesita leerlo de un vistazo.
 
-Escribe tres preguntas que haría quien no puede tocar el producto. Asigna una vista a cada una. Para una mochila, muestra la espalda, la abertura y el anclaje de la correa. Para un zapato, añade la suela.
+Elijas lo que elijas, usa el mismo ángulo principal en toda la colección. Shopify aconseja una sola proporción para todas las imágenes principales en su [guía de contenido multimedia](https://help.shopify.com/es/manual/products/product-media/product-media-types), y con el ángulo pasa lo mismo: una cuadrícula con vistas mezcladas se ve desordenada.
 
-Ordena las fotos por la importancia de la respuesta. Un primer plano funciona mejor si una toma general indica dónde está el detalle.
+## ¿Qué vistas forman una serie completa?
 
-## ¿Qué deberías revisar antes de publicar?
+Las marcas y los distribuidores que se intercambian imágenes de catálogo suelen seguir la [especificación de imágenes de producto de GS1](https://ref.gs1.org/standards/product-image-specification/4.4.0/), que nombra vistas estándar como frontal, trasera, izquierda, derecha, superior e inferior. Usar esos mismos nombres en tu lista de tomas hace que proveedor, fotógrafo y marketplace hablen de la misma foto.
 
-| Vista                          | Pregunta que responde                                                |
-| ------------------------------ | -------------------------------------------------------------------- |
-| Frontal o tres cuartos         | ¿Qué artículo es y qué forma tiene?                                  |
-| Trasera, lateral o base        | ¿Cómo está hecha la parte que no se ve?                              |
-| Abierto o en uso               | ¿Qué puedo hacer con él?                                             |
-| Detalle                        | ¿Cómo es el material o el mecanismo de cerca?                        |
-| Junto a un objeto conocido     | ¿Cómo se vería en uso? Las medidas se consultan en la ficha técnica. |
-| Mismo frontal en dos variantes | ¿Qué cambia si elijo otro acabado?                                   |
+| Vista                          | Pregunta que resuelve                                                       |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| Frontal o tres cuartos         | ¿Qué es y qué forma tiene?                                                  |
+| Trasera, lateral o base        | ¿Cómo está hecha la parte que no veo?                                       |
+| Abierto o en uso               | ¿Qué puedo hacer con él?                                                    |
+| Detalle                        | ¿Cómo es el material o el mecanismo de cerca?                               |
+| Junto a un objeto conocido     | ¿Cómo me lo imagino en uso? Las medidas reales van en las especificaciones. |
+| Mismo frontal en dos variantes | ¿Qué cambia al elegir otro acabado?                                         |
 
-![Vista generada de un sillón desde tres cuartos traseros](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Recorte de una hoja de vistas de EasyRender para planificar la toma. Fotografía la trasera real si el comprador necesita comprobar cómo se une el respaldo a la estructura.")
+No todos los productos necesitan todas las filas. Una taza de cerámica necesita el lado del asa y el interior; un sofá, la trasera y el detalle de las patas; una mochila, la parte superior abierta y las correas.
 
-## Elige el detalle que cambia la decisión
+## ¿Cómo eliges las siguientes fotos?
 
-En la vista generada del sillón se aprecian el respaldo y el tubo curvado a la vez. Úsala para planificar la sesión. Si la pieza real tiene un anclaje que esa vista no permite comprobar, haz una fotografía de la trasera antes de cerrar la ficha.
+Apunta las preguntas que haría el comprador sin poder tocar el producto y asigna una vista a cada una. Ordénalas por importancia, para que la segunda foto resuelva la duda más grande.
 
-| Producto                         | Segunda vista útil     | Qué explica                             |
-| -------------------------------- | ---------------------- | --------------------------------------- |
-| Sillón con estructura a la vista | Tres cuartos traseros  | Cómo se une el respaldo a la estructura |
-| Mochila con bolsillos exteriores | Vista superior abierta | Distribución y acceso                   |
-| Zapato con una suela marcada     | Vista inferior         | Dibujo de la suela y forma del talón    |
+| Producto                          | Segundo ángulo útil    | Qué explica                               |
+| --------------------------------- | ---------------------- | ----------------------------------------- |
+| Silla con estructura de contraste | Tres cuartos trasero   | Cómo se une la estructura al respaldo     |
+| Mochila con bolsillos exteriores  | Parte superior abierta | Cómo se reparten y se abren los bolsillos |
+| Zapatilla con suela dibujada      | Suela                  | El dibujo y la forma del talón            |
+| Lámpara de pie con regulador      | Detalle de la base     | Dónde está el interruptor                 |
+| Aparador con puertas correderas   | Una puerta abierta     | Baldas y profundidad interior             |
 
-## Revisa la galería a tamaño de ficha
+Un primer plano sirve más cuando una toma más amplia ya ha enseñado dónde está ese detalle. Coloca el detalle de la unión después del lateral de la misma silla, no antes.
 
-| Comprobación          | Acción                                                           |
-| --------------------- | ---------------------------------------------------------------- |
-| Recorte en miniatura  | Mantén dentro del encuadre el detalle que identifica el producto |
-| Imágenes consecutivas | Quita una vista cuando repite la información de la anterior      |
-| Variantes             | Repite el ángulo principal y enseña el cambio real en un detalle |
+## ¿Cómo ayuda imaginar una vuelta de cámara?
 
-## Corrige las vistas que dejan una duda abierta
+Imagina la cámara dando la vuelta al producto en pasos de 45 grados. Salen ocho posiciones: frontal, tres cuartos delantero derecho, lateral derecho, tres cuartos trasero derecho, trasera, tres cuartos trasero izquierdo, lateral izquierdo y tres cuartos delantero izquierdo, más una vista desde arriba.
 
-| Qué se ve                         | Causa probable                    | Qué hacer                                             |
-| --------------------------------- | --------------------------------- | ----------------------------------------------------- |
-| La primera foto aplana la silueta | El frontal oculta la profundidad  | Haz una toma en tres cuartos                          |
-| La etiqueta cuesta de leer        | La diagonal deforma el texto      | Haz un frontal recto                                  |
-| Dos fotos enseñan lo mismo        | El punto de vista apenas cambió   | Cambia una por una trasera o un detalle               |
-| No se sabe dónde está un detalle  | El recorte ha quitado el contexto | Coloca una vista general antes del detalle            |
-| Un cierre desaparece en móvil     | La miniatura corta el borde       | Deja margen y prueba el recorte                       |
-| Cuesta distinguir dos acabados    | Cambian el ángulo o la luz        | Repite el montaje y añade un detalle de cada material |
+Así está organizada la hoja de ángulos de Easy Render. Muestra nueve casillas del mismo producto a partir de una foto, y la usamos para planificar: te dice qué lados llevan información antes de montar la sesión.
 
-**Fuente** [Shopify · product photography](https://help.shopify.com/en/manual/products/product-media/product-photography), [Google Merchant Center · image link](https://support.google.com/merchants/answer/6324350), [GS1 · product image specification](https://ref.gs1.org/standards/product-image-specification/4.4.0/).
+![Vista generada de tres cuartos trasera de un sillón](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Recorte de una hoja de ángulos de Easy Render. La vista es una referencia generada para planificar. Fotografía la trasera o la estructura reales cuando el cliente necesite comprobar esos detalles.")
 
-[Guía relacionada](/es/guias/fotografia-de-producto-para-ecommerce)
+En esta vista generada del sillón se ven a la vez el respaldo y el tubo curvado. Eso te dice que el tres cuartos trasero merece una foto real. Si la silla tiene una fijación que una vista generada no puede confirmar, fotografía la trasera antes de terminar la ficha.
 
-[Cómo crear un modelo 3D](/es/guias/como-hacer-un-modelo-3d)
+## ¿Cuántas fotos debe tener una ficha de producto?
+
+Las que resuelvan las dudas, y ninguna más. Google Merchant Center admite hasta 10 imágenes adicionales por producto con el atributo de [enlace de imagen adicional](https://support.google.com/merchants/answer/6324370), además de la imagen principal.
+
+En la mayoría de los muebles y productos de decoración acabamos en cinco a siete: el tres cuartos principal, frontal, lateral, trasera, uno o dos detalles y una foto de ambiente. Quita cualquier vista que repita lo que ya contaba la anterior.
+
+Revisa la galería al tamaño de la ficha, en el móvil, antes de publicar.
+
+| Comprobación         | Acción                                                                        |
+| -------------------- | ----------------------------------------------------------------------------- |
+| Recorte en miniatura | Mantén el frente, la parte superior y el detalle que lo identifica a la vista |
+| Imágenes contiguas   | Quita una vista si repite la información de la anterior                       |
+| Variantes            | Repite el mismo ángulo principal y enseña la diferencia real en un detalle    |
+
+## ¿Qué fallos de ángulo conviene corregir antes de publicar?
+
+| Lo que ves                                | Causa probable                             | Solución                                           |
+| ----------------------------------------- | ------------------------------------------ | -------------------------------------------------- |
+| La primera foto muestra una silueta plana | El frontal esconde la profundidad          | Haz un encuadre de tres cuartos                    |
+| La etiqueta del envase cuesta de leer     | La toma en diagonal deforma el texto       | Haz un frontal recto                               |
+| Dos fotos enseñan lo mismo                | El punto de vista apenas cambió            | Sustituye una por la trasera o un detalle          |
+| Un primer plano no tiene contexto         | El recorte lo separa del objeto completo   | Pon antes una vista más amplia                     |
+| Un cierre desaparece en el móvil          | La miniatura recorta el borde              | Deja margen y prueba el recorte antes de exportar  |
+| Dos acabados se confunden                 | Cambian el ángulo o la luz entre variantes | Repite el montaje y enseña el detalle del material |
+
+## ¿Qué ángulo le da más información a un modelo 3D?
+
+El tres cuartos principal. Las herramientas de imagen a 3D leen una foto, y cada lado que se ve en ella es superficie real en lugar de algo que la herramienta tiene que deducir. Un tres cuartos da el frente y un lateral; un frontal da una sola cara y esconde la profundidad.
+
+Mantén el producto entero en el encuadre, con algo de margen, y la cámara a media altura. Una pata cortada o una tapa vista desde muy arriba obligan a la herramienta a adivinar la parte que falta.
+
+Easy Render convierte esa foto primero en la hoja de ángulos gratis, para que revises la trasera y los laterales antes de gastar créditos. Los pasos están en [cómo crear un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos), las demás vías en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d), y el coste del modelo terminado en los [precios de Easy Render](/es/precios).
+
+Para el resto de la galería, [fotografía de producto para ecommerce](/es/guias/fotografia-de-producto-para-ecommerce) explica el montaje y la guía de [iluminación para fotografía de producto](/es/guias/iluminacion-fotografia-de-producto) explica cada superficie.
 
 ## Preguntas frecuentes
 
-### ¿Cuántas fotos necesito?
+### ¿Cuántas fotos debo usar?
 
-Empieza por la toma que mejor identifica el producto. Añade una vista por cada duda que siga abierta y elimina las que repitan información. Una mochila puede necesitar la apertura y un detalle del anclaje, mientras que una etiqueta plana quizá se entienda con un solo frontal.
+Empieza con una vista principal y añade ángulos solo cuando respondan a otra pregunta. En una silla, suma el lateral, la trasera o un detalle según lo que el comprador aún necesite ver. Quita las fotos casi repetidas y revisa las normas de imagen de cada sitio donde vendas el producto, como Google Merchant Center.
 
-### ¿Cuándo funciona mejor el frontal?
+### ¿Cuándo es mejor un frontal recto?
 
-Usa un frontal cuando la silueta o la etiqueta sea la forma más rápida de reconocer el artículo. Por ejemplo, muestra de frente un envase que se distingue por su texto. Revisa la miniatura en la tienda y añade una vista lateral cuando también importe la profundidad.
+Usa un frontal recto cuando la cara, la forma o lo impreso identifican el producto más rápido, como en una caja o una lámina enmarcada. Mantén la cámara nivelada y centrada para que el texto no se deforme. Después revisa el recorte en miniatura y comprueba que el detalle que lo identifica no queda cortado.
 
-### ¿El 3D puede sustituir a la foto de la trasera?
+### ¿Una vista generada puede sustituir la foto de la trasera?
 
-Una foto de la trasera documenta esa parte del producto real. Un modelo sirve para explorar su representación. Mantén la foto si el comprador necesita comprobar conectores, costuras o cierres. Coloca ambos recursos en la galería cuando cada uno resuelva una duda distinta.
+No cuando la trasera tiene algo que el comprador necesita comprobar, como una fijación, una etiqueta o una reparación. Una vista generada sirve para planificar qué lados merecen una foto real. Fotografía la trasera de verdad siempre que lleve información y usa la misma luz que en el resto de la galería.
+
+### ¿Qué ángulo subo para crear un modelo 3D?
+
+Una foto nítida de tres cuartos del producto solo, a media altura y sobre un fondo liso. Enseña el frente y un lateral, lo que da a la herramienta más superficie real que un frontal. Mantén el producto entero en el encuadre y la imagen con al menos 800 píxeles en el lado más corto.

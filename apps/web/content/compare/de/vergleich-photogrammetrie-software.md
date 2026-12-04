@@ -13,7 +13,7 @@ cta: Hast du nur ein Katalogfoto des Stücks, sieh es dir kostenlos von allen Se
 
 Photogrammetrie-Software baut ein 3D-Modell aus vielen überlappenden Fotos eines Objekts, das vor dir steht. Verbreitet sind RealityScan, Agisoft Metashape, Meshroom, Polycam und 3DF Zephyr. Hast du nur ein Foto, etwa das Katalogfoto eines Lieferanten, kann die Photogrammetrie nicht starten, und ein Bild-zu-3D-Werkzeug ist der Weg.
 
-![Illustration einer gesprungenen Marmorbüste, zur Hälfte aus echtem Stein, zur anderen Hälfte aus mattgrauem Ton mit weißem Drahtgitter, umgeben von dünnen weißen Kamerakegeln vor dunklem Hintergrund](/compare/illustrations/photogrammetry-software/hero.webp "Illustration, kein Ergebnis von easyrender: eine Marmorbüste, halb als behauener Stein, halb als Ton- und Drahtgittermodell gezeichnet, mit Kamerakegeln darum.")
+![Illustration einer gesprungenen Marmorbüste, zur Hälfte aus echtem Stein, zur anderen Hälfte aus mattgrauem Ton mit weißem Drahtgitter, umgeben von dünnen weißen Kamerakegeln vor dunklem Hintergrund](/compare/illustrations/photogrammetry-software/hero.webp "Illustration, kein Ergebnis von Easy Render: eine Marmorbüste, halb als behauener Stein, halb als Ton- und Drahtgittermodell gezeichnet, mit Kamerakegeln darum.")
 
 ## Brauchst du überhaupt Photogrammetrie-Software?
 
@@ -57,7 +57,7 @@ Polycam ist ein einfacher Einstieg, wenn du mit dem Handy scannen willst, und di
 
 Bild-zu-3D startet mit einem einzigen Foto und leitet die Seiten ab, die die Kamera nicht gesehen hat. Es gleicht keine Punkte zwischen Fotos ab und braucht deshalb keine Überlappung, keine Ringe und keinen Drehteller. Es braucht ein scharfes, gleichmäßig beleuchtetes Foto des ganzen Objekts vor schlichtem Hintergrund.
 
-easyrender arbeitet so, in zwei Stufen. Zuerst zeichnet es ein kostenloses Ansichtsblatt: neun Ansichten des Objekts, acht in 45-Grad-Schritten rundherum und eine von oben. Du prüfst dieses Blatt und gibst Credits erst aus, wenn es stimmt.
+Easy Render arbeitet so, in zwei Stufen. Zuerst zeichnet es ein kostenloses Ansichtsblatt: neun Ansichten des Objekts, acht in 45-Grad-Schritten rundherum und eine von oben. Du prüfst dieses Blatt und gibst Credits erst aus, wenn es stimmt.
 
 Der Modellaufbau liest dann diese neun Ansichten und erstellt ein texturiertes Modell, das du als GLB und USDZ herunterlädst. Ein Modell kostet {{renderCredits}} Credits, also {{renderPrice}}, die [Preisseite](/de/preise) listet die Pakete. [Lade ein Foto hoch](/de#try) und sieh dir das Ansichtsblatt kostenlos an.
 

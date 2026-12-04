@@ -41,10 +41,17 @@ export type BlogAuthor = {
 
 export type FaqItem = { question: string; answer: string };
 
+/** What a guide helps with. Related guides and the product pages' guide lists read it. */
+export const TOPICS = ['photography', 'making', 'formats', 'stores', 'automation'] as const;
+export type Topic = (typeof TOPICS)[number];
+const isTopic = (value: unknown): value is Topic => TOPICS.includes(value as Topic);
+
 export type BlogPost = {
   locale: Locale;
   slug: string;
   group: string;
+  /** Missing only in a malformed file; `guide-limits.test.ts` requires it on every guide. */
+  topic?: Topic;
   title: string;
   description: string;
   /** Publication instant, ISO 8601. */
@@ -209,6 +216,7 @@ export function parsePost(
       locale,
       slug,
       group: data.group as string,
+      ...(isTopic(data.topic) ? { topic: data.topic } : {}),
       title: fillPrices(data.title as string),
       description: fillPrices(data.description as string),
       date,
@@ -289,10 +297,31 @@ export function getPost(locale: Locale, slug: string, now: Date = new Date()): B
   return listPosts(locale, now).find((post) => post.slug === slug) ?? null;
 }
 
-/** Other guides of the same language to read next, newest first, never the post itself. */
+/**
+ * Other guides of the same language to read next, never the post itself: the guides on the same
+ * topic first, then the ones this guide links to, then the newest. Newest first within each.
+ */
 export function relatedPosts(post: BlogPost, limit = 3, now: Date = new Date()): BlogPost[] {
+  const rank = (other: BlogPost) =>
+    (post.topic && other.topic === post.topic ? 0 : 2) +
+    (post.body.includes(`](${other.path})`) ? 0 : 1);
   return listPosts(post.locale, now)
     .filter((other) => other.slug !== post.slug)
+    .map((other, index) => ({ other, index }))
+    .sort((a, b) => rank(a.other) - rank(b.other) || a.index - b.index)
+    .slice(0, limit)
+    .map(({ other }) => other);
+}
+
+/** Published guides of one language on the given topics, newest first: for the product pages. */
+export function postsOnTopics(
+  locale: Locale,
+  topics: readonly Topic[],
+  limit = 3,
+  now: Date = new Date(),
+): BlogPost[] {
+  return listPosts(locale, now)
+    .filter((post) => post.topic && topics.includes(post.topic))
     .slice(0, limit);
 }
 

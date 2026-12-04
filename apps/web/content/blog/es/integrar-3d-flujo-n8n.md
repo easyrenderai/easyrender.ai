@@ -1,10 +1,11 @@
 ---
 
 group: "n8n-image-to-3d-workflow"
+topic: automation
 title: "Cómo integrar 3D en n8n con una API de imagen a 3D"
 description: "Conecta n8n a una API de imagen a 3D: crea la previsualización, guarda el ID, aprueba el modelo y descarga el GLB sin duplicar peticiones de pago."
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "integrar 3d en n8n"
@@ -13,7 +14,7 @@ cta: "Prueba una foto de producto con la previsualización gratis y conecta desp
 
 Para integrar la generación 3D en n8n, crea una previsualización con un nodo HTTP Request, guarda su identificador y consulta ese mismo trabajo hasta que esté disponible. Tras revisarlo, autoriza la construcción de pago y descarga el GLB. Separar creación, espera, aprobación y entrega evita reiniciar el proceso cuando una respuesta tarda o se pierde.
 
-![Ilustración de tarro facetado, mitad sólida y mitad en malla](/blog/illustrations/n8n-image-to-3d-workflow/hero.webp "Ilustración editorial hecha en Blender.")
+![Ilustración de un tarro hexagonal con tapa abombada, un lateral en terracota y el resto en arcilla gris bajo una malla alámbrica blanca, sobre fondo oscuro](/blog/illustrations/n8n-image-to-3d-workflow/hero.webp "Ilustración, no un resultado de Easy Render: un tarro hexagonal dibujado en parte en terracota y en parte como modelo de arcilla con su malla.")
 
 > **Guarda el identificador antes de automatizar más pasos.** Si sabes qué trabajo corresponde a la foto, puedes retomarlo. Una celda de resultado vacía no basta para decidir si debes empezar otra generación.
 
@@ -29,7 +30,7 @@ Utiliza REST cuando la secuencia esté definida. Añade un agente cuando necesit
 | Nodo comunitario                  | Operaciones admitidas con menos configuración       | Disponibilidad de instalación y acciones incluidas                |
 | Cliente MCP conectado a un agente | Peticiones que requieren elegir herramientas        | Transporte compatible, herramientas permitidas y control de gasto |
 
-Esta guía utiliza [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) y el [contrato REST de easyrender](/es/api-imagen-a-3d). No necesita una publicación en el marketplace. Para peticiones conversacionales, consulta la [guía de agentes n8n con MCP](/es/mcp).
+Esta guía utiliza [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) y el [contrato REST de Easy Render](/es/api-imagen-a-3d). No necesita una publicación en el marketplace. Para peticiones conversacionales, conecta un agente al [servidor MCP de Easy Render](/es/mcp), como explica la guía del [agente de IA en n8n con MCP](/es/guias/agente-ia-n8n-modelos-3d-mcp).
 
 ## ¿Qué necesitas antes de añadir el primer nodo?
 
@@ -113,7 +114,7 @@ Pasamos seis respuestas de ejemplo por un nodo Code en n8n 2.48.5. Cuando la vis
 | Listo con modelo disponible | Permitir el paso de descarga       |
 | Fallido                     | Detener el intento                 |
 
-La ejecución local valida las ramas con respuestas de ejemplo. Para probar tus credenciales y la generación real, ejecútalo desde tu instancia con un presupuesto aprobado. [Importa el ensayo local](/blog/figures/n8n-image-to-3d-workflow/polling-test-workflow.json) o [consulta los seis resultados](/blog/figures/n8n-image-to-3d-workflow/polling-test-result.json).
+Esta ejecución comprueba las ramas con respuestas de ejemplo antes de gastar ningún crédito. Después, repite las mismas ramas desde tu instancia de n8n con tus credenciales y un presupuesto aprobado. [Importa el ensayo local](/blog/figures/n8n-image-to-3d-workflow/polling-test-workflow.json) o [consulta los seis resultados](/blog/figures/n8n-image-to-3d-workflow/polling-test-result.json).
 
 ## Paso 4: ¿cómo descargas el GLB?
 
@@ -141,9 +142,9 @@ n8n documenta cómo [gestionar límites de peticiones](https://docs.n8n.io/integ
 
 Empieza por consultar la cuenta y crear una previsualización con una foto. Comprueba que el registro guarda el ID y que repetir la misma clave de creación no genera otro render. Detente en la revisión hasta disponer de una autorización concreta para la construcción.
 
-Después prueba las ramas con respuestas simuladas de `drafting`, `preview_ready`, `ready`, `failed` y un error de límite de peticiones. Eso valida las decisiones del flujo, no el servicio de generación. Para confirmar la integración completa sigue haciendo falta una ejecución autenticada con tu configuración de n8n.
+Después prueba las ramas con respuestas de ejemplo de `drafting`, `preview_ready`, `ready`, `failed` y un error de límite de peticiones. Eso valida las decisiones del flujo. Termina con una ejecución autenticada completa, de la foto al GLB descargado, dentro de un presupuesto aprobado y antes de programar el flujo.
 
-Los campos de esta guía se contrastaron con el esquema desplegado. No se ha utilizado una generación de pago para afirmar tiempos ni tasas de éxito.
+Esta guía no fija un tiempo de construcción. Ajusta el plazo de consulta a los tiempos que veas en tu propia cuenta y conserva el ID guardado cuando ese plazo venza.
 
 Para elegir el método de partida, consulta [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d). Amplía a lotes cuando un modelo aceptado llegue a su destino.
 

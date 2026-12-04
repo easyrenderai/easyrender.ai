@@ -1,6 +1,7 @@
 ---
 
 group: how-to-make-a-3d-model-from-photos
+topic: making
 title: "3D-Modell aus Fotos erstellen: So gehst du vor"
 description: "So erstellst du ein 3D-Modell aus Fotos: Wähle ein geeignetes Bild, prüfe die nicht fotografierten Seiten und lade GLB und USDZ herunter."
 date: 2026-11-11
@@ -13,7 +14,7 @@ cta: Wähle ein scharfes Katalogfoto, das einen Sessel oder ein Sideboard schrä
 
 Um ein 3D-Modell aus Fotos zu erstellen, lädst du ein scharfes, gleichmäßig beleuchtetes Foto eines einzelnen Gegenstands in ein KI-Tool hoch, das daraus auch die nicht fotografierten Seiten ableitet. Alternativ nutzt du Fotogrammetrie mit mindestens 20 überlappenden Aufnahmen rund um das Objekt. Bei beiden Methoden hängt das Ergebnis vor allem von den Fotos ab.
 
-![Illustration einer verzinkten Gießkanne, zur Hälfte aus Metall und zur Hälfte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/how-to-make-a-3d-model-from-photos/hero.webp "Illustration, kein easyrender-Ergebnis: eine Gießkanne, halb als verzinktes Metall, halb als Tonmodell mit Drahtgitter gezeichnet.")
+![Illustration einer verzinkten Gießkanne, zur Hälfte aus Metall und zur Hälfte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/how-to-make-a-3d-model-from-photos/hero.webp "Illustration, kein Easy-Render-Ergebnis: eine Gießkanne, halb als verzinktes Metall, halb als Tonmodell mit Drahtgitter gezeichnet.")
 
 ## 3D-Modell aus Fotos erstellen: ein Foto oder viele?
 
@@ -38,13 +39,13 @@ Die Unterschiede zwischen vielen Aufnahmen und einem Foto erklärt [Fotogrammetr
 
 Die Programme arbeiten auf zwei Arten. Manche erzeugen das Modell direkt aus dem Foto. Andere zeichnen den Gegenstand zuerst aus mehreren Blickwinkeln und bauen daraus das Modell, sodass für die verdeckten Seiten mehr Ansichten vorliegen.
 
-easyrender nutzt den zweiten Weg, den wir nach einem A/B-Vergleich mit echten Verkaufsanzeigen gewählt haben. Damals zeichnete ein größeres Bildmodell das Ansichtenraster. Heute übernimmt das ein günstigeres Modell, das wir noch nicht auf dieselbe Weise verglichen haben.
+Easy Render nutzt den zweiten Weg, den wir nach einem A/B-Vergleich mit echten Verkaufsanzeigen gewählt haben. Damals zeichnete ein größeres Bildmodell das Ansichtenraster. Heute übernimmt das ein günstigeres Modell, das wir noch nicht auf dieselbe Weise verglichen haben.
 
 Zuerst entsteht ein Ansichtenraster: ein quadratisches Bild mit 3 mal 3 Feldern, die den Gegenstand aus verschiedenen Blickwinkeln zeigen.
 
 Acht Felder zeigen das Objekt ringsum in 45-Grad-Schritten, von vorne bis vorne links; das neunte zeigt die Draufsicht. In jedem Feld steht es vollständig und mittig vor weißem Hintergrund bei weichem Licht. Im zweiten Schritt entsteht aus deinem Foto und diesen neun Ansichten ein zusammenhängendes Mesh mit Textur, also ein Netz aus Dreiecken, das die Oberfläche bildet.
 
-![Fünf Schritte in zwei Phasen: Foto, Ansichtenraster, Prüfung von Rückseite und Seiten, Modellberechnung und GLB sowie USDZ; bei falscher Vorschau geht es zurück zum Foto](diagram:image-to-3d-pipeline "Der zweistufige Weg dieser Anleitung. Bei easyrender ist das Ansichtenraster kostenlos; Credits werden erst in Schritt 4 eingesetzt, wenn du das Modell erstellen lässt.")
+![Fünf Schritte in zwei Phasen: Foto, Ansichtenraster, Prüfung von Rückseite und Seiten, Modellberechnung und GLB sowie USDZ; bei falscher Vorschau geht es zurück zum Foto](diagram:image-to-3d-pipeline "Der zweistufige Weg dieser Anleitung. Bei Easy Render ist das Ansichtenraster kostenlos; Credits werden erst in Schritt 4 eingesetzt, wenn du das Modell erstellen lässt.")
 
 Gesamtform und Farbe lassen sich aus einem Foto gut ableiten, verdeckte Stellen wie der Raum hinter einem offenen Geflecht dagegen nicht ablesen. Symmetrie dient dabei als Anhaltspunkt. Unsere Standardanweisung verlangt, verdeckte Seiten vorsichtig aus der sichtbaren Konstruktion abzuleiten und keine Logos, Texte oder Verzierungen hinzuzuerfinden.
 
@@ -91,7 +92,7 @@ Gehe das Ansichtenraster Feld für Feld durch. Zähle Beine, Türen und Schublad
 
 Die Draufsicht zeigt, was andere Ansichten verbergen. Ein von oben ovaler statt runder Lampenschirm oder eine an einem Ende breitere Tischplatte fallen dort zuerst auf.
 
-![Neun Ansichten desselben Bouclé-Sessels, vorne, seitlich, hinten und von oben, aus dem einzelnen Foto darüber erzeugt](/showcase/armchair-angles.jpg "Das kostenlose, unbearbeitete Ansichtenraster von easyrender aus diesem einen Foto. Rückseite und Draufsicht sind aus dem Foto abgeleitet.")
+![Neun Ansichten desselben Bouclé-Sessels, vorne, seitlich, hinten und von oben, aus dem einzelnen Foto darüber erzeugt](/showcase/armchair-angles.jpg "Das kostenlose, unbearbeitete Ansichtenraster von Easy Render aus diesem einen Foto. Rückseite und Draufsicht sind aus dem Foto abgeleitet.")
 
 Einige Fehler erkennen unsere Prüfungen vorab: ein Ansichtenraster unter 768 Pixeln, ein in mehr als zwei Feldern fehlendes Objekt oder mehr als drei der acht Rundumansichten, die nahezu gleich aussehen.
 
@@ -99,7 +100,7 @@ Die letzte Prüfung haben wir aus unseren Tests abgeleitet. Auf kleinen Graustuf
 
 Beine, Türen und Schubladen musst du selbst nachzählen. Vergleiche die Anzahl in jedem Feld mit dem echten Stück, bevor du das Modell erstellen lässt. Stimmt die Vorschau nicht, ändere das Foto oder ergänze einen Hinweis, statt denselben Ausgangspunkt erneut zu verwenden.
 
-Bei easyrender kannst du zum Foto einen kurzen Hinweis auf Details ergänzen, die darauf nicht zu sehen sind: „vier Türen“, „offene Rückseite“, „Messinggriffe“. Das Ansichtenraster oben ist ein echtes Ergebnis aus dem Foto in Schritt 1. Du kannst zweimal täglich kostenlos und ohne Credits eine Vorschau erstellen; Credits brauchst du erst für das Modell.
+Bei Easy Render kannst du zum Foto einen kurzen Hinweis auf Details ergänzen, die darauf nicht zu sehen sind: „vier Türen“, „offene Rückseite“, „Messinggriffe“. Das Ansichtenraster oben ist ein echtes Ergebnis aus dem Foto in Schritt 1. Du kannst zweimal täglich kostenlos und ohne Credits eine Vorschau erstellen; Credits brauchst du erst für das Modell.
 
 Die kostenlose Vorschau trägt ein Wasserzeichen „easyrender.ai preview“, das im Ansichtenraster oben fehlt. [Lade ein Foto hoch](/de)
 
@@ -111,11 +112,11 @@ Für die Berechnung geben wir eine Textur mit 2048 Pixeln vor. Das Ergebnis best
 
 Die sechs Modelle unserer Beispielgalerie reichen von 14.590 Dreiecken bei einer Tonvase bis 69.910 bei einem Nachttisch mit Schubladen. Alle bleiben unter den 100.000 Dreiecken, die [Googles Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) als Obergrenze empfiehlt.
 
-![Bouclé-Sessel als texturiertes 3D-Modell aus dem Foto in Schritt 1 in einem 3D-Betrachter](/showcase/armchair.glb "Das Modell, das easyrender aus dem Foto und dem Ansichtenraster erstellt hat, mit für diese Seite komprimierten Texturen: 25.879 Dreiecke, 538 KB. Ziehe zum Drehen, prüfe die Rückseite und betrachte den Stoff vor der Veröffentlichung bei neutralem Licht.")
+![Bouclé-Sessel als texturiertes 3D-Modell aus dem Foto in Schritt 1 in einem 3D-Betrachter](/showcase/armchair.glb "Das Modell, das Easy Render aus dem Foto und dem Ansichtenraster erstellt hat, mit für diese Seite komprimierten Texturen: 25.879 Dreiecke, 538 KB. Ziehe zum Drehen, prüfe die Rückseite und betrachte den Stoff vor der Veröffentlichung bei neutralem Licht.")
 
 Eine GLB öffnest du in Blender über File, Import, glTF 2.0 oder in kostenlosen Browser-Betrachtern wie der [Babylon.js Sandbox](https://sandbox.babylonjs.com/). Aktiviere in Blender Statistics in den Viewport Overlays, um die Dreieckszahl abzulesen. Öffne die Datei vor dem Einsatz einmal und drehe sie langsam.
 
-easyrender liefert beide Dateien zu jedem fertigen Modell. Die USDZ entsteht beim Herunterladen in deinem Browser aus der GLB, sodass beide übereinstimmen. AR kommt bald; AR-Betrachter verwenden die in der Datei gespeicherte Größe, deshalb gehören die gemessenen Abmessungen in deine Anzeige.
+Easy Render liefert beide Dateien zu jedem fertigen Modell. Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise). Die USDZ entsteht beim Herunterladen in deinem Browser aus der GLB, sodass beide übereinstimmen. AR ist inklusive, und AR-Betrachter zeigen das Modell in der in der Datei gespeicherten Größe, deshalb gehören die echten Abmessungen in deine Anzeige.
 
 Was in den Dateien steckt, erklären [die GLB-Datei](/de/ratgeber/glb-datei) und [die USDZ-Datei](/de/ratgeber/usdz-datei).
 
@@ -162,7 +163,7 @@ Für ein 3D-Modell mit KI reicht ein Foto, aus dem die nicht gezeigten Seiten ab
 
 ### Welche Auflösung sollte dein Foto haben?
 
-Mindestens 800 Pixel an der kürzesten Seite, gern mehr. easyrender lehnt Fotos unter 400 Pixeln ab, warnt unter 800 und prüft jeden Upload auf Unschärfe. Darüber zählt Schärfe mehr als Größe: Vergrößere eine Kante auf 100%; ist dort keine Maserung oder kein Gewebe sichtbar, fehlt diese Information auch für das Modell.
+Mindestens 800 Pixel an der kürzesten Seite, gern mehr. Easy Render lehnt Fotos unter 400 Pixeln ab, warnt unter 800 und prüft jeden Upload auf Unschärfe. Darüber zählt Schärfe mehr als Größe: Vergrößere eine Kante auf 100%; ist dort keine Maserung oder kein Gewebe sichtbar, fehlt diese Information auch für das Modell.
 
 ### Ist 3D aus einem Foto dasselbe wie Fotogrammetrie?
 
@@ -170,8 +171,8 @@ Nein, Fotogrammetrie vermisst das Objekt anhand vieler echter Aufnahmen, sodass 
 
 ### Ist es kostenlos, aus einem Foto ein 3D-Modell zu erstellen?
 
-Das Ausprobieren meist schon, die fertige Datei meist nicht: Viele Tools bieten einen kostenlosen Tarif oder eine Vorschau und berechnen Modelle einzeln oder im Abo. Bei easyrender kannst du zweimal täglich kostenlos und ohne Credits ein Ansichtenraster erstellen; ein fertiges Modell kostet {{renderCredits}} Credits, also {{renderPrice}} bei {{creditPrice}} pro Credit laut Preisseite.
+Das Ausprobieren meist schon, die fertige Datei meist nicht: Viele Tools bieten einen kostenlosen Tarif oder eine Vorschau und berechnen Modelle einzeln oder im Abo. Bei Easy Render kannst du zweimal täglich kostenlos und ohne Credits ein Ansichtenraster erstellen; ein fertiges Modell kostet {{renderCredits}} Credits, also {{renderPrice}} bei {{creditPrice}} pro Credit laut Preisseite.
 
 ### Kannst du ein Modell aus einem Foto in 3D drucken?
 
-Nutze es zur Darstellung am Bildschirm: Das Foto zeigt nicht jede Seite und liefert keine gemessenen Abmessungen, deshalb entspräche ein Druck nicht dem echten Stück. easyrender exportiert GLB und USDZ für Web und AR, nicht STL oder Druckdateien. Für ein gedrucktes Bauteil erstellst du stattdessen ein CAD-Modell anhand tatsächlich gemessener Maße.
+Nutze es zur Darstellung am Bildschirm: Das Foto zeigt nicht jede Seite und liefert keine gemessenen Abmessungen, deshalb entspräche ein Druck nicht dem echten Stück. Easy Render exportiert GLB und USDZ für Web und AR, nicht STL oder Druckdateien. Für ein gedrucktes Bauteil erstellst du stattdessen ein CAD-Modell anhand tatsächlich gemessener Maße.
