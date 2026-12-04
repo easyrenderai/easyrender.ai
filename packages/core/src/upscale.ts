@@ -7,7 +7,6 @@ import {
   enlargeRequest,
   imageSide,
   isSettled,
-  ProviderRequestError,
   sheetOutputUrl,
   UPSCALE_CREDITS,
 } from '@easyrender/harness';
@@ -21,6 +20,7 @@ import {
   assertGenerationConcurrency,
   lockRenderActor,
 } from './renders';
+import { failureContext, isUncertainStart } from './renders-shared';
 import { reportError } from './report';
 import { getFile, putFile } from './storage';
 
@@ -105,7 +105,8 @@ async function resolveSource(target: UpscaleTarget, userId: string): Promise<Sou
     }
     return { key: view.key, where: { viewSetId: set.id, view: view.view } };
   }
-  const render = await db().render.findUnique({ where: { id: target.renderId } });
+  // A deleted render reads as missing, like every other owner read.
+  const render = await db().render.findFirst({ where: { id: target.renderId, deletedAt: null } });
   if (!render || render.userId !== userId) throw notFound();
   // The sheet of a free preview carries a watermark on screen; only a paid one is enlarged clean.
   const isPaid = render.status === 'ready' || render.hasFinalSheet;
@@ -196,8 +197,8 @@ export async function startUpscale(target: UpscaleTarget, actor: Actor): Promise
     });
     return await db().upscale.findUniqueOrThrow({ where: { id: row.id } });
   } catch (error) {
-    reportError(error, { upscaleId: row.id, stage: 'upscale_start' });
-    if (hasStarted || (error instanceof ProviderRequestError && error.isAmbiguous)) return row;
+    reportError(error, { upscaleId: row.id, stage: 'upscale_start', ...failureContext(error) });
+    if (hasStarted || isUncertainStart(error)) return row;
     await failUpscale(row);
     throw new AppError(
       'Could not upscale this picture. Your credits were refunded.',

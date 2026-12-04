@@ -37,6 +37,7 @@ export * from './product-views';
 export * from './referral-code';
 export * from './referrals';
 export * from './remote-image';
+export * from './render-actions';
 export * from './render-edits';
 export * from './render-materials';
 export * from './render-quality';

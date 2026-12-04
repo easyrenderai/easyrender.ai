@@ -17,6 +17,7 @@ const core = vi.hoisted(() => ({
   setVisibility: vi.fn(),
   startSheet: vi.fn(),
   redrawSheet: vi.fn(),
+  redrawSheetTiles: vi.fn(),
   startUpscale: vi.fn(),
   getUpscale: vi.fn(),
   createViewSet: vi.fn(),
@@ -45,6 +46,7 @@ vi.mock('@easyrender/core', async (importOriginal) => {
       render_credits: 64,
       render_credits_by_quality: { low: 64, medium: 120, high: 180 },
       sheet_credits: 4,
+      tile_redraw_credits: 12,
       product_views_credits: 100,
       view_polish_credits: 2,
       upscale_credits: 1,
@@ -103,6 +105,9 @@ const render = {
   hasPreview: true,
   hasSheet: true,
   sheetNote: null,
+  sheetTilesDrawing: [],
+  sheetTilesFailed: [],
+  tileRedrawCredits: 12,
   hasModel: false,
   modelVersion: 1,
   credits: 0,
@@ -398,6 +403,28 @@ describe('MCP protocol contract', () => {
       structuredContent: { error: { code: 'budget_exceeded' } },
     });
     expect(core.redrawSheet).not.toHaveBeenCalled();
+  });
+  it('holds a tile redraw to the quoted price of every tile and passes the pinned comments on', async () => {
+    core.redrawSheetTiles.mockResolvedValue({ ...render, sheetTilesDrawing: [1, 4] });
+    const client = await connect();
+    const tiles = [
+      { tile: 1, comments: [{ note: 'Seat edge is flat', x: 0.6, y: 0.4 }] },
+      { tile: 4, comments: [] },
+    ];
+    expect(
+      await client.callTool({
+        name: 'redraw_render_sheet_tiles',
+        arguments: { id: 'r1', tiles, max_credits: 23 },
+      }),
+    ).toMatchObject({ isError: true, structuredContent: { error: { code: 'budget_exceeded' } } });
+    expect(core.redrawSheetTiles).not.toHaveBeenCalled();
+    expect(
+      await client.callTool({
+        name: 'redraw_render_sheet_tiles',
+        arguments: { id: 'r1', tiles, max_credits: 24 },
+      }),
+    ).toMatchObject({ structuredContent: { id: 'r1', sheetTilesDrawing: [1, 4] } });
+    expect(core.redrawSheetTiles).toHaveBeenCalledWith('r1', expect.anything(), tiles);
   });
   it('reuses existing angle sheets without needing another budget and supports approved redraws', async () => {
     core.getRender.mockResolvedValue({ ...render, sheetKey: 'sheet.png' });

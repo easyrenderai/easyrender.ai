@@ -585,7 +585,7 @@ export function CatalogLibrary({
           ref={input}
           type="file"
           multiple
-          accept="image/jpeg,image/png,image/webp"
+          accept="image/jpeg,image/png,image/webp,image/avif"
           className="hidden"
           onChange={(event) => {
             addFiles(event.target.files);

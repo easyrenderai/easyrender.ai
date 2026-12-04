@@ -83,7 +83,7 @@ function downloadPinned(url: URL, address: string, signal: AbortSignal): Promise
         path: `${url.pathname}${url.search}`,
         headers: {
           host: url.host,
-          accept: 'image/jpeg,image/png,image/webp',
+          accept: 'image/jpeg,image/png,image/webp,image/avif',
           'accept-encoding': 'identity',
         },
         signal,
@@ -104,7 +104,7 @@ function downloadPinned(url: URL, address: string, signal: AbortSignal): Promise
           incoming.destroy();
           reject(
             status >= 200 && status < 300
-              ? new AppError('Upload a JPEG, PNG or WebP photo', 415, 'bad_type')
+              ? new AppError('Upload a JPEG, PNG, WebP or AVIF photo', 415, 'bad_type')
               : badUrl(),
           );
           return;

@@ -1,5 +1,4 @@
 import { db, type Prisma, type RenderStatus } from '@easyrender/db';
-import { maskEmail } from './masking';
 
 export type AdminRender = {
   id: string;
@@ -76,7 +75,7 @@ export async function loadAdminRenders(page?: string, status?: string, grant?: s
       );
       const renders: AdminRender[] = rows.map((row) => ({
         id: row.id,
-        email: maskEmail(row.user?.email),
+        email: row.user?.email ?? '—',
         createdAt: row.createdAt.toISOString(),
         status: row.status,
         credits: row.credits,

@@ -1,0 +1,181 @@
+name: Release (daily)
+run-name: Release (daily${{ inputs.dry_run && ', dry run' || '' }})
+
+# Ships what is on main every night at 03:00 Paris time, once a person taps Approve.
+#
+#   check    is there anything new since the last release? If not, the run ends here.
+#   approve  waits on the `release-approval` environment (required reviewer). Nothing is
+#            built, bumped or deployed before someone approves.
+#   ship     opens a patch-bump PR, runs CI on it, merges it, then dispatches release.yml with the
+#            new tag. release.yml verifies the pinned commit again, stages, smokes and promotes.
+#
+# Patch bumps only. A minor or major version is a person's decision: bump it in a normal PR and
+# the next run ships that version as it is.
+#
+# Needs, once, on the repository (RELEASING.md, "Daily release"):
+#   - environment `release-approval` with the owner as required reviewer
+#   - variable DAILY_RELEASE=on (the schedule does nothing until it is set)
+#   - Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests"
+on:
+  schedule:
+    # 03:00 in Paris all year. GitHub schedules are UTC, so both candidate hours are listed and the
+    # check step lets through only the one that is 03:xx in Paris (01:00 UTC in summer, 02:00 in winter).
+    - cron: "0 1 * * *"
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only say what would ship; do not ask for approval, bump or deploy"
+        required: false
+        default: false
+        type: boolean
+
+# A run still waiting for approval is replaced by the next night's, never cancelled while shipping.
+concurrency:
+  group: release-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Anything new to ship?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_ship: ${{ steps.plan.outputs.should_ship }}
+      tag: ${{ steps.plan.outputs.tag }}
+      needs_bump: ${{ steps.plan.outputs.needs_bump }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+          ref: main
+
+      - name: Plan
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          DAILY_RELEASE: ${{ vars.DAILY_RELEASE }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          skip() { echo "should_ship=false" >> "$GITHUB_OUTPUT"; echo "::notice::$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+
+          if [ "${EVENT}" = "schedule" ]; then
+            [ "${DAILY_RELEASE}" = "on" ] || skip "DAILY_RELEASE is not 'on'; the schedule is off."
+            [ "$(TZ=Europe/Paris date +%H)" = "03" ] || skip "Not 03:xx in Paris; the other cron entry handles this night."
+          fi
+
+          last="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)"
+          [ -n "${last}" ] || skip "No release tag exists yet. Ship the first release by hand (RELEASING.md)."
+
+          # Anything on main since the last release other than the version bumps themselves.
+          new="$(git log "${last}..HEAD" --format='%s' | grep -vc '^chore(release): bump version' || true)"
+          [ "${new}" -gt 0 ] || skip "Nothing new on main since ${last}."
+
+          pkg="$(jq -r '.version' package.json)"
+          if git rev-parse -q --verify "refs/tags/v${pkg}" >/dev/null; then
+            IFS=. read -r major minor patch <<< "${pkg}"
+            tag="v${major}.${minor}.$((patch + 1))"
+            bump=true
+          else
+            # A person already bumped the version in a PR and merged it: ship that version as it is.
+            tag="v${pkg}"
+            bump=false
+          fi
+
+          {
+            echo "should_ship=true"
+            echo "tag=${tag}"
+            echo "needs_bump=${bump}"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### ${tag} is ready to ship"
+            echo "${new} change(s) on main since ${last}:"
+            echo
+            git log "${last}..HEAD" --format='- %s' | grep -v '^- chore(release): bump version' || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  approve:
+    name: Approve the release
+    needs: check
+    if: ${{ needs.check.outputs.should_ship == 'true' && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Required reviewers on this environment are the tap. The job itself does nothing.
+    environment: release-approval
+    steps:
+      - run: echo "Approved ${{ needs.check.outputs.tag }}"
+
+  ship:
+    name: Bump, merge and release
+    needs: [check, approve]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ needs.check.outputs.tag }}
+      NEEDS_BUMP: ${{ needs.check.outputs.needs_bump }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Bump the version in a PR, run CI on it and merge it
+        if: ${{ env.NEEDS_BUMP == 'true' }}
+        run: |
+          set -euo pipefail
+          branch="chore/release-${TAG}"
+          version="${TAG#v}"
+          jq --arg v "${version}" '.version = $v' package.json > package.json.tmp
+          mv package.json.tmp package.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${branch}"
+          git commit -am "chore(release): bump version to ${TAG}"
+          git push --force origin "${branch}"
+          sha="$(git rev-parse HEAD)"
+
+          pr="$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:${branch}" --jq '.[0].number // empty')"
+          if [ -z "${pr}" ]; then
+            pr="$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="chore(release): bump version to ${TAG}" \
+              -f head="${branch}" -f base=main \
+              -f body="Nightly patch bump to ${TAG}, opened by the Release (daily) workflow. It merges itself when CI Gate is green; release.yml then ships it." \
+              --jq .number)"
+          fi
+
+          # Pushes and PRs made with GITHUB_TOKEN start no workflow, so run CI on the branch by hand.
+          # Its "CI Gate" check attaches to this commit, which is what the ruleset on main requires.
+          gh workflow run ci.yml --ref "${branch}"
+
+          for _ in $(seq 1 90); do
+            result="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name == "CI Gate")] | last | (.status + ":" + (.conclusion // ""))' 2>/dev/null || true)"
+            case "${result}" in
+              completed:success) break ;;
+              completed:*) echo "::error::CI Gate on the bump PR #${pr} ended ${result#completed:}. Nothing was merged or released."; exit 1 ;;
+            esac
+            sleep 30
+          done
+          [ "${result}" = "completed:success" ] || { echo "::error::CI Gate on #${pr} did not finish in 45 minutes."; exit 1; }
+
+          gh api -X PUT "repos/${GITHUB_REPOSITORY}/pulls/${pr}/merge" -f merge_method=squash \
+            -f sha="${sha}" -f commit_title="chore(release): bump version to ${TAG} (#${pr})"
+          git push origin --delete "${branch}" || true
+
+      - name: Dispatch the Release workflow
+        run: |
+          set -euo pipefail
+          gh workflow run release.yml --ref main -f tag="${TAG}"
+          sleep 15
+          url="$(gh run list --workflow release.yml --branch main --limit 1 --json url --jq '.[0].url')"
+          echo "Release ${TAG} dispatched: ${url}" | tee -a "$GITHUB_STEP_SUMMARY"

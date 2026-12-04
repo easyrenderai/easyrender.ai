@@ -277,6 +277,26 @@ describe.skipIf(!url)('upscale (needs TEST_DATABASE_URL)', () => {
     expect(await balance(other)).toBe(50);
   });
 
+  it('treats the sheet of a deleted render as missing and charges nothing', async () => {
+    const { startUpscale } = await load();
+    const userId = await newUser(50);
+    fake.files.set('sheet-del', await flat(2048, 2048, 'png'));
+    const paid = await db().render.create({
+      data: {
+        userId,
+        sourceKey: 'src',
+        sheetKey: 'sheet-del',
+        status: 'ready',
+        deletedAt: new Date(),
+      },
+    });
+    await expect(
+      startUpscale({ kind: 'sheet', renderId: paid.id }, { userId }),
+    ).rejects.toMatchObject({ status: 404 });
+    expect(await balance(userId)).toBe(50);
+    expect(fake.starts).toHaveLength(0);
+  });
+
   it('enlarges the sheet of a paid render only, and hides an enlargement of a replaced picture', async () => {
     const { startUpscale, listUpscales } = await load();
     const userId = await newUser(50);

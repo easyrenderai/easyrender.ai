@@ -70,7 +70,7 @@ function createAuth() {
         // email is looked up, so a blocked request creates nothing and tells nothing.
         if (
           (ctx.path === '/sign-up/email' || ctx.path === '/sign-in/email') &&
-          (await isBlockedBot())
+          (await isBlockedBot(ctx.headers))
         )
           throw new APIError('FORBIDDEN', {
             code: BOT_BLOCKED_CODE.toUpperCase(),

@@ -1,6 +1,5 @@
 import { db } from '@easyrender/db';
 import { ROW_LIMIT } from './database';
-import { maskEmail } from './masking';
 
 type Purchase = {
   id: string;
@@ -63,7 +62,7 @@ export function aggregateBuyers(
     const at = date.toISOString();
     const buyer = buyers.get(userId) ?? {
       id: userId,
-      email: maskEmail(user.email),
+      email: user.email,
       purchases: 0,
       purchased: 0,
       gifted: 0,

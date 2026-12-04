@@ -24,8 +24,8 @@ describe('admin access and exclusions', () => {
     ]);
     expect(adminDecision(null, '')).toBe('signin');
     expect(adminDecision({ email: 'A@example.com' }, ' a@EXAMPLE.com ')).toBe('allow');
-    expect(adminDecision({ email: 'a@example.com' }, '')).toBe('notFound');
-    expect(adminDecision({ email: 'x@a@example.com' }, 'a@example.com')).toBe('notFound');
+    expect(adminDecision({ email: 'a@example.com' }, '')).toBe('forbidden');
+    expect(adminDecision({ email: 'x@a@example.com' }, 'a@example.com')).toBe('forbidden');
     expect(
       adminDecision({ email: 'a@example.com', emailVerified: false }, 'a@example.com', true),
     ).toBe('verify');

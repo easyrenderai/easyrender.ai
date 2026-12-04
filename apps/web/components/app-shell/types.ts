@@ -13,6 +13,8 @@ export type ShellData = {
   name: string;
   stats: { total: number; ready: number; inFlight: number; byAgent: number };
   renders: ShellRender[];
+  // How many renders the person archived (hidden from `renders`).
+  archivedCount: number;
   // When the server read this, in ms. Relative times use it so server and client markup agree.
   now: number;
 };

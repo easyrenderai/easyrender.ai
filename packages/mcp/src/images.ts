@@ -15,7 +15,7 @@ export const imageInputSchema = {
     .url()
     .max(4096)
     .optional()
-    .describe('Public HTTPS JPEG, PNG or WebP URL; up to 4 MiB'),
+    .describe('Public HTTPS JPEG, PNG, WebP or AVIF URL; up to 4 MiB'),
   image_base64: z
     .string()
     .max(4 * Math.ceil(MAX_INLINE_IMAGE_BYTES / 3))
@@ -23,7 +23,7 @@ export const imageInputSchema = {
     .describe(
       `Canonical base64, at most ${MAX_INLINE_IMAGE_BYTES} decoded bytes; requires content_type`,
     ),
-  content_type: z.enum(['image/jpeg', 'image/png', 'image/webp']).optional(),
+  content_type: z.enum(['image/jpeg', 'image/png', 'image/webp', 'image/avif']).optional(),
 };
 type ImageInput = {
   upload_id?: string;

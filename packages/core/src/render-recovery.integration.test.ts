@@ -8,10 +8,14 @@ if (url) process.env.DATABASE_URL = url;
 
 const provider = vi.hoisted(() => ({ get: vi.fn() }));
 const reported = vi.hoisted(() => ({ calls: [] as { id: unknown; stage: unknown }[] }));
+const glbChecks = vi.hoisted(() => ({ contexts: [] as unknown[] }));
 
 vi.mock('@easyrender/harness', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@easyrender/harness')>()),
-  checkGlb: () => ({ ok: true, warnings: [], measures: { bytes: 50000 } }),
+  checkGlb: (_bytes: Uint8Array, context: unknown) => {
+    glbChecks.contexts.push(context);
+    return { ok: true, warnings: [], measures: { bytes: 50000 } };
+  },
   download: async () => new Uint8Array(50000),
   createReplicate: () => ({ upload: vi.fn(), start: vi.fn(), get: provider.get }),
 }));
@@ -58,6 +62,7 @@ run('render recovery (real database)', () => {
     vi.setSystemTime(new Date(Date.now() - CLOCK_OFFSET_MS));
     provider.get.mockReset();
     reported.calls.length = 0;
+    glbChecks.contexts.length = 0;
     process.env.REPLICATE_API_TOKEN = 'test';
   });
 
@@ -92,6 +97,24 @@ run('render recovery (real database)', () => {
       );
   });
 
+  it('checks the finished model against how thin the angle sheet drew the product', async () => {
+    const { advance } = await load();
+    const userId = await newUser();
+    const render = await inFlight(userId, 'mirror', 10);
+    await db().render.update({
+      where: { id: render.id },
+      data: { quality: { draftSheet: { side: 900, thinness: 0.04, warnings: [] } } },
+    });
+    provider.get.mockResolvedValue({
+      status: 'succeeded',
+      output: 'https://provider.invalid/model.glb',
+    });
+
+    expect((await advance(render.id))?.status).toBe('ready');
+
+    expect(glbChecks.contexts).toEqual([{ sheetThinness: 0.04 }]);
+  });
+
   it('reports a retryable poll failure once per render and keeps its timeout deadline', async () => {
     const { advance } = await load();
     const userId = await newUser();
@@ -107,6 +130,19 @@ run('render recovery (real database)', () => {
     expect(stored.updatedAt.getTime()).toBe(render.updatedAt.getTime());
   });
 
+  it('does not report a download that only timed out', async () => {
+    const { advance } = await load();
+    const userId = await newUser();
+    const render = await inFlight(userId, 'slow-download', 10);
+    provider.get.mockRejectedValue(
+      new DOMException('The operation was aborted due to timeout', 'TimeoutError'),
+    );
+
+    expect((await advance(render.id))?.status).toBe('rendering');
+
+    expect(reported.calls).toEqual([]);
+  });
+
   it('reports each failing render once, not once per pass', async () => {
     const { recoverRenders } = await load();
     const userId = await newUser();
@@ -120,5 +156,44 @@ run('render recovery (real database)', () => {
     const ids = reported.calls.map((call) => call.id);
     expect(ids.filter((id) => id === first.id)).toHaveLength(1);
     expect(ids.filter((id) => id === second.id)).toHaveLength(1);
+  });
+
+  it('fails a safety refusal neutrally, refunds it once and keeps it out of the error tracker', async () => {
+    const { advance, getRender, toView } = await load();
+    const userId = await newUser();
+    const render = await inFlight(userId, 'refused', 10);
+    provider.get.mockResolvedValue({
+      status: 'failed',
+      error: 'The input or output was flagged as sensitive. (E005) secret prompt text',
+    });
+
+    expect((await advance(render.id))?.status).toBe('failed');
+    // A second poll or webhook must not settle it again.
+    await advance(render.id);
+
+    const stored = await db().render.findUniqueOrThrow({ where: { id: render.id } });
+    expect(stored.error).toBe('safety_refusal');
+    expect(reported.calls).toEqual([]);
+    expect((await db().user.findUniqueOrThrow({ where: { id: userId } })).credits).toBe(35);
+    expect(await db().creditLedger.count({ where: { renderId: render.id } })).toBe(1);
+    expect(toView(await getRender(render.id, { userId }))).toMatchObject({
+      status: 'failed',
+      failureReason: 'safety_refusal',
+      refundedCredits: 35,
+    });
+  });
+
+  it('still reports an unexpected provider failure', async () => {
+    const { advance } = await load();
+    const userId = await newUser();
+    const render = await inFlight(userId, 'broken', 10);
+    provider.get.mockResolvedValue({ status: 'failed', error: 'CUDA out of memory' });
+
+    expect((await advance(render.id))?.status).toBe('failed');
+
+    expect(reported.calls).toEqual([{ id: render.id, stage: 'render_terminal' }]);
+    expect((await db().render.findUniqueOrThrow({ where: { id: render.id } })).error).toBe(
+      'CUDA out of memory',
+    );
   });
 });
