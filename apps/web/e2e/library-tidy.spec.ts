@@ -45,24 +45,32 @@ test('the Library keeps its controls to one row on a phone and counts only what 
   await page.waitForTimeout(3000);
   await shoot('library-1440');
 
-  // Phone: the controls are one row, and the first tile follows it.
+  // Phone: upload, generate and the filters are one row, and the first tile follows it.
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto(`${APP_ORIGIN}/library`);
-  const row = page
-    .locator('div.md\\:hidden')
-    .filter({ has: page.getByRole('button', { name: 'Compare' }) });
-  await expect(row).toBeVisible({ timeout: 60_000 });
-  const rowBox = await row.boundingBox();
+  const filters = page.getByRole('button', { name: 'Library' });
+  await expect(filters).toBeVisible({ timeout: 60_000 });
+  const upload = page.getByRole('button', { name: 'Upload photos' });
+  const [uploadBox, filtersBox] = [await upload.boundingBox(), await filters.boundingBox()];
+  expect(uploadBox && filtersBox && Math.abs(uploadBox.y - filtersBox.y)).toBeLessThan(4);
   const tile = page.locator('figure').first();
   await expect(tile).toBeVisible();
   const tileBox = await tile.boundingBox();
-  expect(rowBox && tileBox && tileBox.y - (rowBox.y + rowBox.height)).toBeLessThanOrEqual(24);
-  expect(rowBox?.height).toBeLessThan(60);
+  expect(filtersBox && tileBox && tileBox.y - (filtersBox.y + filtersBox.height)).toBeLessThan(40);
+  await expect(page.getByText(/Build 3 items in 3D/)).toBeHidden();
   await page.waitForTimeout(3000);
   await shoot('library-375');
-  await row.getByRole('button', { name: /^Folders|^All items/ }).click();
-  await shoot('library-375-folders');
-  await page.keyboard.press('Escape');
+  await filters.click();
+  const menu = page.getByRole('menu');
+  await expect(menu.getByRole('menuitem', { name: /^Unfiled/ })).toContainText('4');
+  await expect(menu.getByRole('menuitem', { name: /^Needs 3D/ })).toContainText('3');
+  await shoot('library-375-menu');
+  await menu.getByRole('menuitem', { name: /^Living room/ }).click();
+  await expect(page.locator('figure')).toHaveCount(2);
+  await shoot('library-375-folder');
+  await filters.click();
+  await menu.getByRole('menuitem', { name: /^All items/ }).click();
+  await expect(page.locator('figure')).toHaveCount(6);
 
   // A photo that cannot be read still leaves a tile with room for its pane.
   const lost = page.locator('figure').filter({ hasText: 'Lost photo' });

@@ -5,16 +5,14 @@ import {
   AlertCircle,
   Box,
   Check,
-  ChevronDown,
   ChevronsLeftRight,
-  Folder,
   FolderInput,
   Grid3x3,
-  ImageIcon,
   ImageOff,
   ImageUp,
   Loader2,
   RotateCcw,
+  SlidersHorizontal,
   Sparkles,
   Upload,
   X,
@@ -43,6 +41,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -87,11 +86,6 @@ const FILTERS: { id: Filter; match: (item: RenderView) => boolean }[] = [
 ];
 
 const VIEWS: View[] = ['photo', '3d', 'compare'];
-const VIEW_ICONS: Record<View, ReactNode> = {
-  photo: <ImageIcon />,
-  '3d': <Box />,
-  compare: <ChevronsLeftRight />,
-};
 
 const baseName = (file: File) => file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
 
@@ -546,6 +540,29 @@ export function CatalogLibrary({
   }));
   const viewOptions = VIEWS.map((id) => ({ id, label: t(`views.${id}`) }));
 
+  // The build action. It says what it spends, and becomes a link to Credits when nothing is affordable.
+  const generate =
+    pending.length > 0 && affordable === 0 ? (
+      <Button asChild>
+        <Link href="/credits">
+          <Sparkles className="size-4" />
+          <span className="truncate">{t('buyToGenerate', { count: pending.length })}</span>
+        </Link>
+      </Button>
+    ) : (
+      <Button
+        disabled={building || affordable === 0}
+        onClick={() => build(pending.slice(0, affordable))}
+      >
+        {building ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+        <span className="truncate">
+          {affordable > 0
+            ? t('generateAllCount', { count: affordable, credits: format.number(totalOwed) })
+            : t('generateAll')}
+        </span>
+      </Button>
+    );
+
   return (
     <div className="space-y-6">
       <ShellPanel side="left" isInline={false}>
@@ -576,49 +593,106 @@ export function CatalogLibrary({
           </div>
         </div>
       )}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => input.current?.click()}>
-            <Upload className="size-4" />
-            {t('upload')}
-          </Button>
-          {pending.length > 0 && affordable === 0 ? (
-            <Button asChild>
-              <Link href="/credits">
-                <Sparkles className="size-4" />
-                {t('buyToGenerate', { count: pending.length })}
-              </Link>
-            </Button>
-          ) : (
-            <Button
-              disabled={building || affordable === 0}
-              onClick={() => build(pending.slice(0, affordable))}
-            >
-              {building ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Sparkles className="size-4" />
-              )}
-              {affordable > 0
-                ? t('generateAllCount', {
-                    count: affordable,
-                    credits: format.number(totalOwed),
-                  })
-                : t('generateAll')}
-            </Button>
-          )}
-        </div>
-        <input
-          ref={input}
-          type="file"
-          multiple
-          accept="image/jpeg,image/png,image/webp,image/avif"
-          className="hidden"
-          onChange={(event) => {
-            addFiles(event.target.files);
-            event.target.value = '';
-          }}
-        />
+      <input
+        ref={input}
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        className="hidden"
+        onChange={(event) => {
+          addFiles(event.target.files);
+          event.target.value = '';
+        }}
+      />
+      {/* Wide screens: the actions here, the filters in the side panel. */}
+      <div className="hidden flex-wrap gap-2 md:flex">
+        <Button variant="outline" onClick={() => input.current?.click()}>
+          <Upload className="size-4" />
+          {t('upload')}
+        </Button>
+        {generate}
+      </div>
+      {/* A phone: one row holds the actions and the filters, so the first tile is right below. */}
+      <div className="flex items-center gap-2 md:hidden">
+        <Button
+          variant="outline"
+          size="icon"
+          className="shrink-0"
+          aria-label={t('upload')}
+          title={t('upload')}
+          onClick={() => input.current?.click()}
+        >
+          <Upload />
+        </Button>
+        <div className="flex min-w-0 flex-1 *:min-w-0 *:flex-1">{generate}</div>
+        {total > 0 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="relative shrink-0"
+                aria-label={t('panel.title')}
+                title={t('panel.title')}
+              >
+                <SlidersHorizontal />
+                {(filter !== 'all' || activeScope !== 'all' || view !== 'compare') && (
+                  <span
+                    aria-hidden
+                    className="absolute top-1.5 right-1.5 size-2 rounded-full bg-foreground"
+                  />
+                )}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-52">
+              <DropdownMenuLabel>{t('panel.status')}</DropdownMenuLabel>
+              {filterOptions.map((option) => (
+                <PickItem
+                  key={option.id}
+                  isActive={filter === option.id}
+                  label={option.label}
+                  count={option.count}
+                  onSelect={() => setFilter(option.id)}
+                />
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>{t('folders.title')}</DropdownMenuLabel>
+              <PickItem
+                isActive={activeScope === 'all'}
+                label={t('folders.all')}
+                count={listed.length}
+                onSelect={() => setScope('all')}
+              />
+              <PickItem
+                isActive={activeScope === 'none'}
+                label={t('folders.unfiled')}
+                count={noneCount}
+                onSelect={() => setScope('none')}
+              />
+              {folders.map((folder) => (
+                <PickItem
+                  key={folder.id}
+                  isActive={activeScope === folder.id}
+                  label={folder.name}
+                  count={folderCounts[folder.id] ?? 0}
+                  onSelect={() => setScope(folder.id)}
+                />
+              ))}
+              <DropdownMenuItem onSelect={() => setNameDialog({ mode: 'create' })}>
+                <FolderInput />
+                {t('folders.new')}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>{t('panel.view')}</DropdownMenuLabel>
+              {viewOptions.map((option) => (
+                <DropdownMenuItem key={option.id} onSelect={() => setView(option.id)}>
+                  <Check className={cn('size-4', view !== option.id && 'invisible')} />
+                  {option.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
 
       {notice && (
@@ -647,7 +721,7 @@ export function CatalogLibrary({
       ) : (
         <>
           {(previewing > 0 || pending.length > 0 || shortBy > 0) && (
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm tabular-nums">
+            <p className="hidden flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm tabular-nums md:flex">
               <Sparkles className="size-4 shrink-0" />
               {previewing > 0 && <span>{t('estimate.previewing', { count: previewing })}</span>}
               {pending.length > 0 && (
@@ -666,41 +740,6 @@ export function CatalogLibrary({
               )}
             </p>
           )}
-
-          {/* Wide screens have these in the side panel. Here they are one row: the status and the
-              folder are menus, the view is three icons. */}
-          <div className="flex items-center gap-2 md:hidden">
-            {filterOptions.length > 1 && (
-              <PickMenu
-                value={filter}
-                onChange={setFilter}
-                options={filterOptions.map((o) => ({ id: o.id, label: o.label, count: o.count }))}
-              />
-            )}
-            <PickMenu
-              value={activeScope}
-              onChange={setScope}
-              icon={<Folder className="size-4" />}
-              options={[
-                { id: 'all', label: t('folders.all'), count: listed.length },
-                { id: 'none', label: t('folders.unfiled'), count: noneCount },
-                ...folders.map((folder) => ({
-                  id: folder.id,
-                  label: folder.name,
-                  count: folderCounts[folder.id] ?? 0,
-                })),
-              ]}
-              footer={
-                <DropdownMenuItem onSelect={() => setNameDialog({ mode: 'create' })}>
-                  <FolderInput />
-                  {t('folders.new')}
-                </DropdownMenuItem>
-              }
-            />
-            <div className="ml-auto">
-              <ViewToggle value={view} onChange={setView} options={viewOptions} />
-            </div>
-          </div>
 
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
             <Button
@@ -812,92 +851,30 @@ export function CatalogLibrary({
   );
 }
 
-function ViewToggle({
-  value,
-  onChange,
-  options,
+// One row of the phone's filter menu: a check for the current choice and its count.
+function PickItem({
+  label,
+  count,
+  isActive,
+  onSelect,
 }: {
-  value: View;
-  onChange: (next: View) => void;
-  options: { id: View; label: string }[];
+  label: string;
+  count: number;
+  isActive: boolean;
+  onSelect: () => void;
 }) {
   return (
-    <div className="flex gap-1 rounded-lg bg-muted p-1">
-      {options.map((option) => (
-        <Button
-          key={option.id}
-          type="button"
-          size="icon-sm"
-          variant="ghost"
-          aria-pressed={value === option.id}
-          aria-label={option.label}
-          title={option.label}
-          onClick={() => onChange(option.id)}
-          className={cn(
-            'size-7 text-muted-foreground pointer-coarse:size-9',
-            value === option.id && 'bg-background text-foreground shadow-xs hover:bg-background',
-          )}
-        >
-          {VIEW_ICONS[option.id]}
-        </Button>
-      ))}
-    </div>
-  );
-}
-
-// One choice out of a few, as a menu: the button shows the current one with its count.
-function PickMenu<T extends string>({
-  value,
-  onChange,
-  options,
-  icon,
-  footer,
-}: {
-  value: T;
-  onChange: (next: T) => void;
-  options: { id: T; label: string; count: number }[];
-  icon?: ReactNode;
-  footer?: ReactNode;
-}) {
-  const current = options.find((option) => option.id === value) ?? options[0];
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="min-w-0 justify-between gap-2 pointer-coarse:h-9"
-        >
-          {icon}
-          <span className="truncate">{current.label}</span>
-          <span className="text-xs tabular-nums text-muted-foreground">{current.count}</span>
-          <ChevronDown className="size-4 text-muted-foreground" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="min-w-44">
-        {options.map((option) => (
-          <DropdownMenuItem
-            key={option.id}
-            aria-current={option.id === value || undefined}
-            onSelect={() => onChange(option.id)}
-            className="justify-between pointer-coarse:py-2.5"
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <Check className={cn('size-4', option.id !== value && 'invisible')} />
-              <span className="truncate">{option.label}</span>
-            </span>
-            <span className="text-xs tabular-nums text-muted-foreground">{option.count}</span>
-          </DropdownMenuItem>
-        ))}
-        {footer && (
-          <>
-            <DropdownMenuSeparator />
-            {footer}
-          </>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <DropdownMenuItem
+      aria-current={isActive || undefined}
+      onSelect={onSelect}
+      className="justify-between pointer-coarse:py-2.5"
+    >
+      <span className="flex min-w-0 items-center gap-2">
+        <Check className={cn('size-4', !isActive && 'invisible')} />
+        <span className="truncate">{label}</span>
+      </span>
+      <span className="text-xs tabular-nums text-muted-foreground">{count}</span>
+    </DropdownMenuItem>
   );
 }
 
