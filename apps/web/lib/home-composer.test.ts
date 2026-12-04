@@ -29,6 +29,8 @@ it('says the free previews are used up and links to credits', () => {
   expect(markup).toContain('href="/credits"');
 });
 
-it('keeps the cost note for a balance that can pay for a build', () => {
-  expect(html(null)).toContain('costNote');
+it('shows no free preview line when there is no free allowance', () => {
+  const markup = html(null);
+  expect(markup).not.toContain('freeLeft');
+  expect(markup).not.toContain('freeUsedUp');
 });

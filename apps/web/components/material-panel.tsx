@@ -168,7 +168,6 @@ export function MaterialPanel({ renderId, viewer }: Props) {
     <Card className="gap-4 py-4">
       <CardHeader className="px-4">
         <CardTitle className="text-sm">{t('title')}</CardTitle>
-        <p className="text-xs text-muted-foreground">{t('hint')}</p>
       </CardHeader>
       <CardContent className="space-y-4 px-4">
         {status === 'loading' && (

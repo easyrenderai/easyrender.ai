@@ -68,10 +68,7 @@ export function ProductViewsStudio({
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-8 p-4 sm:p-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
-      </div>
+      <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
 
       <Card>
         <CardContent className="space-y-4">
@@ -90,7 +87,6 @@ export function ProductViewsStudio({
           >
             <ImagePlus className="size-6" />
             <span className="text-sm font-medium">{file ? file.name : t('choose')}</span>
-            <span className="text-xs font-normal text-muted-foreground">{t('chooseHint')}</span>
           </Button>
           <div className="space-y-2">
             <Label htmlFor="views-note">{t('noteLabel')}</Label>
@@ -121,7 +117,6 @@ export function ProductViewsStudio({
               </Button>
             </>
           )}
-          <p className="text-xs text-muted-foreground">{t('aiNote')}</p>
           {error && (
             <Alert variant="destructive">
               <AlertDescription>{error}</AlertDescription>

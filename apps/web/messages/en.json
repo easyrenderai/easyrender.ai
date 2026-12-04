@@ -272,10 +272,8 @@
     "claudeAi": {
       "one": "Open claude.ai → Settings → Connectors → Add custom connector.",
       "two": "Paste this URL as the connector URL.",
-      "three": "Click Connect, sign in to Easy Render and allow access. No key needed.",
-      "note": "The same sign-in flow works with any OAuth-capable MCP client. Each connection creates a key you can revoke from Connectors."
+      "three": "Click Connect, sign in to Easy Render and allow access. No key needed."
     },
-    "wallet": "Your web app, API and MCP use the same account wallet. Paid operations use credits from that wallet; connecting or checking your balance costs no Easy Render credits. Your AI client may charge separately.",
     "codexOauth": "These commands open browser sign-in through OAuth. Use the same Easy Render account as this dashboard; no API key needs to be pasted.",
     "firstPromptTitle": "Your first prompt",
     "firstPrompt": "Use Easy Render to check my credit balance and current operation costs. Do not generate anything or spend credits yet.",
@@ -414,7 +412,6 @@
     "buyToRedraw": "Buy credits to redraw",
     "materials": {
       "title": "Materials",
-      "hint": "Change how each material looks. Saved changes are included in the GLB and USDZ downloads.",
       "loading": "Reading the materials of this model",
       "loadFailed": "Could not read the materials of this model.",
       "empty": "This model has no materials to edit.",
@@ -700,8 +697,7 @@
     "stillWaiting": "{count, plural, one {# item is} other {# items are}} still waiting.",
     "empty": {
       "title": "Drop your catalog photos here",
-      "body": "One photo per product. Each one gets a free preview, then generate them all in 3D at once.",
-      "cost": "Previews are free. 3D costs {credits} credits per item."
+      "body": "One photo per product. Each one gets a free preview, then generate them all in 3D at once."
     },
     "filters": {
       "all": "All",
@@ -759,7 +755,6 @@
     "retrying": "Retrying…",
     "dismiss": "Dismiss",
     "estimate": {
-      "prices": "Previews are free. 3D costs {credits} credits per item.",
       "previewing": "{count, plural, one {# preview} other {# previews}} in progress.",
       "all": "Build {count, plural, one {# item} other {# items}} in 3D: {credits} of your {balance} credits.",
       "short": "Short by {credits} credits. Buy more"
@@ -802,14 +797,11 @@
   "ProductViews": {
     "metaTitle": "Product views · Easy Render",
     "title": "Product photos",
-    "subtitle": "Turn one photo into nine product images on a white background.",
     "choose": "Choose a product photo",
-    "chooseHint": "JPEG, PNG, WebP or AVIF. Show the whole product.",
     "noteLabel": "Describe the product (optional)",
     "notePlaceholder": "Matte black metal frame, oak seat",
     "create": "Create product photos · {credits} credits",
     "buyCredits": "Buy credits to make product views",
-    "aiNote": "Views are AI-generated from your photo. Hidden sides are inferred, so check each view against the real product and polish any that is off.",
     "recents": "Your product photos",
     "empty": "No product photos yet. Upload a photo to create your first set.",
     "untitled": "Untitled product",
@@ -953,16 +945,12 @@
       "title": "Parts"
     },
     "settings": {
-      "title": "Settings",
-      "profile": "Name, referral, emails",
-      "credits": "Balance and packs",
-      "connectors": "Agents, stores, automations"
+      "title": "Settings"
     }
   },
   "AppHome": {
     "upload": "Upload a photo",
     "heading": "Create a 3D model from a photo",
-    "hint": "JPG, PNG, WebP or AVIF, up to 4 MB. You can also paste.",
     "dropOverlay": "Drop photo to attach",
     "uploading": "Uploading…",
     "errors": {
@@ -970,7 +958,6 @@
       "upload": "The upload failed. Try again.",
       "unreadable": "Could not read this photo."
     },
-    "costNote": "Free preview. Creating the 3D model uses credits.",
     "freeLeft": "Free previews left today: {left} of {limit}",
     "freeUsedUp": "No free previews left today.",
     "buyCredits": "Buy credits",
@@ -995,17 +982,14 @@
     "soon": {
       "shopify": {
         "title": "Shopify",
-        "body": "Request access to the Shopify app to create models from product photos and add an AR block to your theme.",
         "status": "By invitation"
       },
       "woo": {
         "title": "WooCommerce and PrestaShop",
-        "body": "Package and install the plugin for your platform. Use an API key to create models and show them on product pages.",
         "status": "Manual installation"
       },
       "listings": {
-        "title": "Listing sites",
-        "body": "Push models to your real estate listings and portals."
+        "title": "Listing sites"
       }
     },
     "setup": "See setup",
@@ -1023,14 +1007,11 @@
     },
     "connect": {
       "title": "Connect your agent",
-      "created": "Your new key is filled into the API key snippets below. Copy it now: the key will not be shown again.",
-      "noKeys": "Use claude.ai or Codex to connect with browser sign-in. For the API key setup options, create a key and copy the snippet.",
-      "hasKeys": "For API key setup, replace {placeholder} with one of your keys. The claude.ai and Codex tabs use browser sign-in instead."
+      "created": "Your new key is filled into the API key snippets below. Copy it now: the key will not be shown again."
     },
     "createMyKey": "Create my key",
     "keys": {
       "title": "API keys",
-      "description": "One key per agent or tool, so you can see which one is in use and revoke it alone. Renders made with a key spend your credits.",
       "namePlaceholder": "Key name, e.g. Claude Code",
       "create": "Create",
       "none": "No keys yet.",
@@ -1076,13 +1057,11 @@
     "billing": "Billing",
     "referral": {
       "title": "Invite friends",
-      "description": "Share your link. When someone signs up with it and verifies their email, they get {welcome} credits. After that you earn {back, plural, one {# credit} other {# credits}} for every {spend} credits they spend.",
       "linkLabel": "Your referral link",
       "copy": "Copy link",
       "copied": "Copied",
       "copyError": "Could not copy. Select the link and copy it.",
       "stats": "{rewarded} joined · {pending} waiting to verify · {credits} credits earned",
-      "limit": "You earn from up to {max} friends.",
       "verifyFirst": "Verify your email to get your referral link."
     }
   },
@@ -1100,7 +1079,6 @@
     "bestValue": "Best value",
     "payg": {
       "title": "Pay as you go",
-      "description": "Buy the credits you need.",
       "note": "per credit",
       "features": {
         "downloads": "GLB and USDZ downloads",
@@ -1109,7 +1087,6 @@
       }
     },
     "pro": {
-      "description": "{credits} credits every month, about {count} models.",
       "note": "per month",
       "features": {
         "credits": "{credits} credits added each month",
@@ -1120,7 +1097,6 @@
     },
     "enterprise": {
       "title": "Enterprise",
-      "description": "Volume pricing, invoicing and a direct line to the team.",
       "price": "Custom",
       "features": {
         "volume": "Volume credit pricing",
@@ -1134,7 +1110,6 @@
     "metaDescription": "Previews are free. A finished 3D model costs {credits} credits ({price}) and credits never expire. Pay as you go, or go Pro for {proCredits} credits a month.",
     "topUp": {
       "title": "Top up credits",
-      "description": "Buy extra credits at your {plan} plan’s rate, without changing your plan. The total is rounded to the nearest cent.",
       "noExpiry": "Top-up credits never expire."
     },
     "checkoutConfirmed": "Payment confirmed. We added {credits} credits to your balance.",
@@ -2727,7 +2702,6 @@
   },
   "ConnectionCheck": {
     "title": "Check your API key",
-    "description": "Confirm which account and permissions this key uses. This check does not generate anything or spend credits.",
     "verifyNew": "Verify new key",
     "keyLabel": "Or paste an existing API key",
     "checking": "Checking…",
@@ -3792,7 +3766,6 @@
     "deleteBody": "The messages are removed. Renders the agent made stay in your Library.",
     "cancel": "Cancel",
     "emptyTitle": "What should we make?",
-    "emptyBody": "Attach a product photo and ask for a 3D model. The agent uses the same tools as any agent connected to Easy Render. Previews are free and every paid step asks you first.",
     "suggestions": {
       "credits": "What do my credits buy?",
       "library": "Show my latest renders"
@@ -3803,7 +3776,6 @@
     "placeholder": "Ask the agent",
     "send": "Send",
     "working": "Working",
-    "composerNote": "Messages cost a fraction of a credit. Previews are free and paid steps ask first.",
     "turnCost": "{credits, plural, one {# credit} other {# credits}} for this answer",
     "sheetAlt": "Angle sheet of the render",
     "openRender": "Open in Library",

@@ -272,10 +272,8 @@
     "claudeAi": {
       "one": "Ouvre claude.ai → Paramètres → Connecteurs → Ajouter un connecteur personnalisé.",
       "two": "Colle cette URL comme URL du connecteur.",
-      "three": "Clique sur Connecter, connecte-toi à Easy Render et autorise l'accès. Pas besoin de clé.",
-      "note": "La même connexion fonctionne avec n'importe quel client MCP compatible OAuth. Chaque connexion crée une clé que tu peux révoquer ci-dessous."
+      "three": "Clique sur Connecter, connecte-toi à Easy Render et autorise l'accès. Pas besoin de clé."
     },
-    "wallet": "L’application web, l’API et le MCP utilisent le même solde de compte. Les opérations payantes consomment ces crédits ; la connexion et la consultation du solde ne coûtent aucun crédit Easy Render. Ton client IA peut facturer séparément.",
     "codexOauth": "Ces commandes ouvrent la connexion OAuth dans le navigateur. Utilise le même compte Easy Render que dans ce tableau de bord ; aucune clé API à coller.",
     "firstPromptTitle": "Ton premier prompt",
     "firstPrompt": "Utilise Easy Render pour consulter mon solde de crédits et le coût actuel des opérations. Ne génère rien et ne dépense aucun crédit pour le moment.",
@@ -414,7 +412,6 @@
     "buyToRedraw": "Acheter des crédits pour recréer les vues",
     "materials": {
       "title": "Matériaux",
-      "hint": "Modifie l’aspect des matériaux. Les fichiers GLB et USDZ incluent les modifications enregistrées.",
       "loading": "Chargement des matériaux…",
       "loadFailed": "Impossible de charger les matériaux.",
       "empty": "Ce modèle n’a pas de matériaux modifiables.",
@@ -700,8 +697,7 @@
     "stillWaiting": "{count, plural, one {# article est encore en attente.} other {# articles sont encore en attente.}}",
     "empty": {
       "title": "Dépose tes photos produit ici",
-      "body": "Une photo par produit. Consulte les aperçus gratuits, puis choisis les modèles 3D à créer.",
-      "cost": "Les aperçus sont gratuits. Un modèle 3D coûte {credits} crédits."
+      "body": "Une photo par produit. Consulte les aperçus gratuits, puis choisis les modèles 3D à créer."
     },
     "filters": {
       "all": "Tous",
@@ -759,7 +755,6 @@
     "retrying": "Nouvel essai…",
     "dismiss": "Fermer",
     "estimate": {
-      "prices": "Les aperçus sont gratuits. Un modèle 3D coûte {credits} crédits.",
       "previewing": "{count, plural, one {# aperçu en cours.} other {# aperçus en cours.}}",
       "all": "Créer {count, plural, one {# modèle 3D} other {# modèles 3D}} : {credits} de tes {balance} crédits.",
       "short": "Il manque {credits} crédits. Acheter des crédits"
@@ -802,14 +797,11 @@
   "ProductViews": {
     "metaTitle": "Photos produit · Easy Render",
     "title": "Photos produit",
-    "subtitle": "Crée neuf images produit sur fond blanc à partir d’une photo.",
     "choose": "Choisir une photo du produit",
-    "chooseHint": "JPEG, PNG, WebP ou AVIF. Le produit doit être visible en entier.",
     "noteLabel": "Décrire le produit (facultatif)",
     "notePlaceholder": "Structure en métal noir mat, assise en chêne",
     "create": "Créer les photos produit · {credits} crédits",
     "buyCredits": "Acheter des crédits pour créer les photos",
-    "aiNote": "L’IA estime l’aspect des faces cachées. Compare chaque vue au produit et corrige-la si besoin.",
     "recents": "Tes photos produit",
     "empty": "Aucune photo produit pour l’instant. Importe une photo pour commencer.",
     "untitled": "Produit sans titre",
@@ -953,16 +945,12 @@
       "title": "Éléments"
     },
     "settings": {
-      "title": "Réglages",
-      "profile": "Nom, parrainage, e-mails",
-      "credits": "Solde et packs",
-      "connectors": "Agents, boutiques, automatisations"
+      "title": "Réglages"
     }
   },
   "AppHome": {
     "upload": "Importer une photo",
     "heading": "Crée un modèle 3D à partir d’une photo",
-    "hint": "JPG, PNG, WebP ou AVIF, 4 Mo maximum. Tu peux aussi la coller.",
     "dropOverlay": "Dépose la photo pour l’ajouter",
     "uploading": "Envoi en cours…",
     "errors": {
@@ -970,7 +958,6 @@
       "upload": "L’envoi a échoué. Réessaie.",
       "unreadable": "Impossible de lire cette photo."
     },
-    "costNote": "Aperçu gratuit. La création du modèle 3D coûte des crédits.",
     "freeLeft": "Aperçus gratuits restants aujourd’hui : {left} sur {limit}",
     "freeUsedUp": "Plus d’aperçu gratuit aujourd’hui.",
     "buyCredits": "Acheter des crédits",
@@ -995,17 +982,14 @@
     "soon": {
       "shopify": {
         "title": "Shopify",
-        "body": "Demande l’accès à l’application Shopify pour créer des modèles à partir de photos de produits et ajouter un bloc de réalité augmentée à ton thème.",
         "status": "Sur invitation"
       },
       "woo": {
         "title": "WooCommerce et PrestaShop",
-        "body": "Prépare et installe l’extension pour ta plateforme. Une clé API permet de créer des modèles et de les afficher sur tes fiches produit.",
         "status": "Installation manuelle"
       },
       "listings": {
-        "title": "Portails immobiliers",
-        "body": "Affiche des modèles dans tes annonces et sur les portails immobiliers."
+        "title": "Portails immobiliers"
       }
     },
     "setup": "Voir la configuration",
@@ -1023,14 +1007,11 @@
     },
     "connect": {
       "title": "Connecter ton agent",
-      "created": "Ta nouvelle clé figure dans les exemples de configuration par clé API. Copie-la maintenant : elle ne sera plus affichée.",
-      "noKeys": "Connecte claude.ai ou Codex en t’identifiant dans le navigateur. Pour la configuration par clé API, crée une clé et copie l’exemple.",
-      "hasKeys": "Pour la configuration par clé API, remplace {placeholder} par une de tes clés. Les onglets claude.ai et Codex utilisent la connexion dans le navigateur."
+      "created": "Ta nouvelle clé figure dans les exemples de configuration par clé API. Copie-la maintenant : elle ne sera plus affichée."
     },
     "createMyKey": "Créer une clé API",
     "keys": {
       "title": "Clés API",
-      "description": "Crée une clé par agent ou outil pour suivre son utilisation et pouvoir la révoquer séparément. Les créations payantes lancées avec une clé utilisent tes crédits.",
       "namePlaceholder": "Par exemple, Claude Code",
       "create": "Créer",
       "none": "Aucune clé pour le moment.",
@@ -1076,13 +1057,11 @@
     "billing": "Facturation",
     "referral": {
       "title": "Inviter des amis",
-      "description": "Partage ton lien. Quand quelqu'un s'inscrit avec et vérifie son e-mail, cette personne reçoit {welcome} crédits. Ensuite, tu gagnes {back, plural, one {# crédit} other {# crédits}} pour chaque tranche de {spend} crédits qu'elle dépense.",
       "linkLabel": "Ton lien de parrainage",
       "copy": "Copier le lien",
       "copied": "Copié",
       "copyError": "Copie impossible. Sélectionne le lien et copie-le.",
       "stats": "{rewarded} inscrits · {pending} en attente de vérification · {credits} crédits gagnés",
-      "limit": "Tu gagnes avec jusqu'à {max} amis.",
       "verifyFirst": "Vérifie ton e-mail pour obtenir ton lien de parrainage."
     }
   },
@@ -1100,7 +1079,6 @@
     "bestValue": "Meilleur tarif",
     "payg": {
       "title": "À l’usage",
-      "description": "Achète des crédits selon tes besoins.",
       "note": "par crédit",
       "features": {
         "downloads": "Téléchargements GLB et USDZ",
@@ -1109,7 +1087,6 @@
       }
     },
     "pro": {
-      "description": "{credits} crédits par mois, soit environ {count} modèles 3D.",
       "note": "par mois",
       "features": {
         "credits": "{credits} crédits ajoutés chaque mois",
@@ -1120,7 +1097,6 @@
     },
     "enterprise": {
       "title": "Entreprise",
-      "description": "Tarifs dégressifs, facturation et contact direct avec l’équipe.",
       "price": "Sur devis",
       "features": {
         "volume": "Tarifs dégressifs sur les crédits",
@@ -1134,7 +1110,6 @@
     "metaDescription": "Un modèle 3D coûte {credits} crédits ({price}). Achète des crédits selon tes besoins ou choisis Pro avec {proCredits} crédits par mois.",
     "topUp": {
       "title": "Recharger des crédits",
-      "description": "Achète des crédits au tarif de ton offre {plan}. Le total est arrondi au centime.",
       "noExpiry": "Les crédits achetés en plus n’expirent pas."
     },
     "checkoutConfirmed": "Paiement confirmé. Nous avons ajouté {credits} crédits à ton solde.",
@@ -2727,7 +2702,6 @@
   },
   "ConnectionCheck": {
     "title": "Vérifier ta clé API",
-    "description": "Confirme le compte et les autorisations de cette clé. Cette vérification ne génère rien et ne consomme aucun crédit.",
     "verifyNew": "Vérifier la nouvelle clé",
     "keyLabel": "Ou colle une clé API existante",
     "checking": "Vérification…",
@@ -3415,7 +3389,6 @@
     "deleteBody": "Les messages sont supprimés. Les rendus créés par l’agent restent dans ta Bibliothèque.",
     "cancel": "Annuler",
     "emptyTitle": "Que faisons-nous ?",
-    "emptyBody": "Joins une photo de produit et demande un modèle 3D. L’agent utilise les mêmes outils que n’importe quel agent connecté à Easy Render. Les aperçus sont gratuits et chaque étape payante te demande ton accord avant.",
     "suggestions": {
       "credits": "Que puis-je faire avec mes crédits ?",
       "library": "Montre mes derniers rendus"
@@ -3426,7 +3399,6 @@
     "placeholder": "Demander à l’agent",
     "send": "Envoyer",
     "working": "En cours",
-    "composerNote": "Un message coûte une fraction de crédit. Les aperçus sont gratuits et les étapes payantes demandent ton accord.",
     "turnCost": "{credits, plural, one {# crédit} other {# crédits}} pour cette réponse",
     "sheetAlt": "Planche d’angles du rendu",
     "openRender": "Ouvrir dans la Bibliothèque",
