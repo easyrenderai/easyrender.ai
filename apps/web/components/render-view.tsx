@@ -9,6 +9,7 @@ import type {
 import type { BuildQuality, PricingVariant, topupPricing } from '@easyrender/harness/pricing';
 import { useQuery } from '@tanstack/react-query';
 import {
+  ArrowLeft,
   Box,
   CircleCheck,
   Download,
@@ -16,10 +17,12 @@ import {
   Grid3x3,
   Loader2,
   Lock,
+  Maximize2,
   RefreshCw,
   RotateCcw,
   Save,
   Sparkles,
+  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -31,6 +34,7 @@ import { ModelFeedback } from '@/components/model-feedback';
 import { ModelView } from '@/components/model-view';
 import { PaygPicker } from '@/components/payg-picker';
 import { PurchaseConversion } from '@/components/purchase-conversion';
+import { RenderActionsMenu } from '@/components/render-actions-menu';
 import { DATE_FORMAT, RenderDetail } from '@/components/render-detail';
 import { RenderHistory } from '@/components/render-history';
 import { RenderJourneyStatus } from '@/components/render-journey-status';
@@ -44,6 +48,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -79,6 +84,7 @@ const NOTE_MAX_LENGTH = 500;
 type Confirmation = NonNullable<Awaited<ReturnType<typeof confirmedPurchase>>>;
 
 export function RenderView({
+  layout = 'page',
   initial,
   edits,
   now,
@@ -93,6 +99,8 @@ export function RenderView({
   checkout = null,
   hasFeedback = false,
 }: {
+  /** In the dialog over the Library or on the render's own page: the same layout, different chrome. */
+  layout?: 'page' | 'modal';
   initial: View;
   hasFeedback?: boolean;
   // The owner's history of this render, read on the server. A new step refreshes it.
@@ -273,7 +281,9 @@ export function RenderView({
         source: 'render_retry',
         has_prompt: Boolean(render.prompt),
       });
-      router.push(`/r/${data.id}`);
+      // From the dialog the new render takes its place, so Back still returns to the Library.
+      if (layout === 'modal') router.replace(`/library/${data.id}`);
+      else router.push(`/r/${data.id}`);
     } catch {
       setError(t('errors.retryPhoto'));
     } finally {
@@ -735,7 +745,7 @@ export function RenderView({
   const galleryToggle =
     signedIn && owner && !isGated && render.status !== 'failed' ? (
       <div className="flex items-center gap-2">
-        <Label htmlFor="public" className="text-muted-foreground">
+        <Label htmlFor="public" className="text-muted-foreground max-sm:sr-only">
           {t('showInGallery')}
         </Label>
         <Switch
@@ -750,6 +760,50 @@ export function RenderView({
         </span>
       </div>
     ) : undefined;
+
+  // The header's ends. The dialog has the expand and close icons. The page has a way back to the
+  // Library before the title. The owner can rename or delete from either.
+  const isModal = layout === 'modal';
+  const menu =
+    signedIn && owner ? (
+      <RenderActionsMenu
+        renderId={render.id}
+        name={renderTitle(render)}
+        isBusy={RUNNING.has(render.status)}
+        onRenamed={(name) => setRender((current) => ({ ...current, name: name || null }))}
+        onDeleted={() => {
+          router.replace('/library');
+          router.refresh();
+        }}
+      />
+    ) : null;
+  const leading =
+    !isModal && signedIn && owner ? (
+      <Button variant="ghost" size="icon-sm" className="-ms-1" asChild>
+        <Link href="/library" aria-label={t('backToLibrary')} title={t('backToLibrary')}>
+          <ArrowLeft />
+        </Link>
+      </Button>
+    ) : undefined;
+  const trailing = (
+    <>
+      {menu}
+      {isModal && (
+        <>
+          <Button variant="ghost" size="icon-sm" asChild>
+            <Link href={`/r/${render.id}`} aria-label={t('openFullPage')} title={t('openFullPage')}>
+              <Maximize2 />
+            </Link>
+          </Button>
+          <DialogClose asChild>
+            <Button variant="ghost" size="icon-sm" aria-label={t('close')} title={t('close')}>
+              <X />
+            </Button>
+          </DialogClose>
+        </>
+      )}
+    </>
+  );
 
   // The owner's action card is only drawn when something in it shows: a finished model with nothing
   // to rebuild has no actions left, and an empty card would be a stray box.
@@ -870,6 +924,9 @@ export function RenderView({
     <>
       <RenderDetail
         isInApp={signedIn}
+        isModal={isModal}
+        leading={leading}
+        trailing={trailing}
         // The angles stay in the middle until the model replaces them, so a build shows what it is made from.
         isReviewingAngles={
           render.status === 'preview_ready' || (owner && render.status === 'rendering')

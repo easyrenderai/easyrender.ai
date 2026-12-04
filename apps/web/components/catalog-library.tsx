@@ -578,7 +578,7 @@ export function CatalogLibrary({
 
   return (
     <div className="space-y-6">
-      <ShellPanel side="left" isInline={false}>
+      <ShellPanel isInline={false}>
         <LibraryPanel
           filters={filterOptions}
           filter={filter}
@@ -810,7 +810,7 @@ export function CatalogLibrary({
               <Tile
                 key={item.id}
                 view={view}
-                href={`/r/${item.id}`}
+                href={`/library/${item.id}`}
                 photo={`/api/renders/${item.id}/source`}
                 title={renderTitle(item) || t('untitled')}
                 status={item.status === 'failed' ? t('failedNote') : t(`status.${item.status}`)}

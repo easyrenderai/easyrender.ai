@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { StatusDot } from './status-dot';
 import { displayName, type ShellData } from './types';
 
-type Kind = 'overview' | 'library' | 'account';
+type Kind = 'library' | 'account';
 
 function Kpi({ value, label }: { value: string; label: string }) {
   return (
@@ -52,13 +52,7 @@ export function RailPreview({
   let caption: string | null = null;
   let lines: ReactNode = null;
 
-  if (kind === 'overview') {
-    kpis = [
-      { value: num(stats.total), label: t('preview.models') },
-      { value: num(stats.inFlight), label: t('preview.inProgress') },
-      { value: num(stats.ready), label: t('preview.ready') },
-    ];
-  } else if (kind === 'library') {
+  if (kind === 'library') {
     kpis = [
       { value: num(stats.total), label: t('preview.models') },
       { value: num(stats.inFlight), label: t('preview.building') },

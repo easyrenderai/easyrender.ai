@@ -70,17 +70,15 @@ test('a failed set, a stalled refresh, a failed delete and a double revoke each 
     timeout: 30_000,
   });
 
-  // Agent (the sidebar, opened by its old address): a delete that fails keeps the dialog open and
-  // says so.
+  // Agent: a delete that fails keeps the dialog open and says so.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.route('**/api/agent/chats/*', async (route) => {
     if (route.request().method() === 'DELETE') return route.fulfill({ status: 500 });
     return route.continue();
   });
   await page.goto(`${APP_ORIGIN}/agent`);
-  await page.getByRole('button', { name: 'Chats' }).click({ timeout: 90_000 });
-  await page.getByRole('button', { name: 'Delete chat' }).first().click();
-  const dialog = page.getByRole('dialog').last();
+  await page.getByRole('button', { name: 'Delete chat' }).first().click({ timeout: 90_000 });
+  const dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: 'Delete chat' }).click();
   await expect(dialog.getByRole('alert')).toContainText('Couldn’t delete the chat');
   await expect(dialog).toBeVisible();

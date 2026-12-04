@@ -460,7 +460,6 @@
       "credits": "{credits} créditos"
     },
     "tabs": {
-      "views": "Vistas",
       "history": "Historial",
       "materials": "Materiales",
       "use": "Usarlo",
@@ -638,7 +637,10 @@
     "downloadFormat": "Descargar {format}",
     "otherFormats": "Otros formatos",
     "rebuildStandard": "Rehacer en Estándar, te devolvemos {credits, number} créditos",
-    "rebuildStandardHint": "Si este modelo no te convence, rehazlo en Estándar gratis. Te devolvemos la diferencia en créditos, una sola vez."
+    "rebuildStandardHint": "Si este modelo no te convence, rehazlo en Estándar gratis. Te devolvemos la diferencia en créditos, una sola vez.",
+    "backToLibrary": "Volver a la biblioteca",
+    "openFullPage": "Abrir en página completa",
+    "close": "Cerrar"
   },
   "PromptBar": {
     "steps": {
@@ -867,7 +869,8 @@
     "credits": "Créditos",
     "account": "Cuenta",
     "profile": "Perfil",
-    "admin": "Admin"
+    "admin": "Admin",
+    "agent": "Agente"
   },
   "AppShell": {
     "navLabel": "Navegación de la app",
@@ -886,23 +889,10 @@
     },
     "panel": {
       "title": "Renders",
-      "ready": "Listos",
-      "inProgress": "En curso",
-      "needsAttention": "Requieren atención",
-      "empty": "Tus renders aparecerán aquí a medida que los crees.",
-      "archived": "Archivados",
-      "archivedEmpty": "No hay nada archivado.",
-      "archivedButton": "Archivados ({count})",
       "actions": {
-        "openNewTab": "Abrir en una pestaña nueva",
         "rename": "Renombrar",
-        "archive": "Archivar",
-        "unarchive": "Desarchivar",
         "delete": "Eliminar",
-        "archiveAll": "Archivar todo",
         "more": "Acciones para {name}",
-        "back": "Volver a los renders",
-        "loading": "Cargando…",
         "error": "No ha funcionado. Inténtalo de nuevo.",
         "busy": "Este render aún se está dibujando. Elimínalo cuando termine.",
         "renameTitle": "Renombrar render",
@@ -922,8 +912,6 @@
       "neverUsed": "Sin usar",
       "signedIn": "Sesión iniciada",
       "credits": "Créditos",
-      "inProgress": "En curso",
-      "ready": "Listos",
       "models": "Modelos",
       "building": "En proceso",
       "needYou": "Te esperan",
@@ -934,38 +922,14 @@
       "sheet": "Hoja de ángulos",
       "build": "Crear 3D"
     },
-    "toggleContext": "Mostrar u ocultar el panel de partes",
-    "context": {
-      "title": "Partes"
-    },
     "settings": {
       "title": "Ajustes"
     }
-  },
-  "AppHome": {
-    "upload": "Subir una foto",
-    "heading": "Crea un modelo 3D desde una foto",
-    "dropOverlay": "Suelta la foto para adjuntarla",
-    "uploading": "Subiendo…",
-    "errors": {
-      "type": "Usa una foto JPG, PNG, WebP o AVIF.",
-      "upload": "No se pudo subir. Inténtalo de nuevo.",
-      "unreadable": "No se pudo leer esta foto."
-    },
-    "freeLeft": "Vistas previas gratis hoy: {left} de {limit}",
-    "freeUsedUp": "Hoy no te quedan vistas previas gratis.",
-    "buyCredits": "Comprar créditos",
-    "recent": "Recientes",
-    "viewAll": "Ver todo",
-    "connectAgent": "Conectar un agente"
   },
   "NotFound": {
     "title": "Página no encontrada",
     "description": "Esa página no existe o se ha movido.",
     "home": "Ir al inicio"
-  },
-  "Dashboard": {
-    "metaTitle": "Resumen · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Conectores · Easy Render",
@@ -3750,35 +3714,17 @@
     "step3": "Mira todos los ángulos"
   },
   "Agent": {
-    "title": "Agente",
-    "close": "Cerrar",
-    "loading": "Cargando…",
     "chats": "Chats",
     "newChat": "Chat nuevo",
     "noChats": "Aún no hay chats",
-    "page": {
-      "overview": "Resumen",
-      "library": "Biblioteca",
-      "render": "Render",
-      "renderNamed": "Render · {name}",
-      "credits": "Créditos",
-      "account": "Cuenta",
-      "connectors": "Conectores",
-      "admin": "Admin",
-      "other": "Easy Render"
-    },
     "untitled": "Chat nuevo",
     "deleteChat": "Eliminar chat",
     "deleteTitle": "¿Eliminar este chat?",
     "deleteBody": "Se borran los mensajes. Los renders que creó el agente siguen en tu Biblioteca.",
     "cancel": "Cancelar",
     "suggestions": {
-      "latest": "Muestra mis últimos renders",
       "credits": "¿Qué puedo hacer con mis créditos?",
-      "building": "¿Cuáles de mis renders siguen en proceso?",
-      "status": "¿Cómo va este render?",
-      "next": "¿Cuál es el siguiente paso y cuánto cuesta?",
-      "balance": "¿Cuántos créditos tengo?"
+      "library": "Muestra mis últimos renders"
     },
     "attach": "Adjuntar una foto",
     "removePhoto": "Quitar la foto",
@@ -3845,7 +3791,12 @@
       "polish_product_view": "Corregir una foto de producto",
       "build_from_product_views": "Crear 3D desde fotos de producto"
     },
-    "deleteFailed": "No se pudo eliminar el chat. Inténtalo de nuevo."
+    "deleteFailed": "No se pudo eliminar el chat. Inténtalo de nuevo.",
+    "metaTitle": "Agente · Easy Render",
+    "emptyTitle": "¿Qué hacemos hoy?",
+    "unavailableTitle": "El agente aún no está disponible",
+    "unavailableBody": "Estamos preparando el chat con el agente. El resto de la app funciona con normalidad.",
+    "toLibrary": "Abrir la Biblioteca"
   },
   "AdminInventory": {
     "renders": "Galería de renders",

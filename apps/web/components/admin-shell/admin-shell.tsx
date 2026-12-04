@@ -1,15 +1,10 @@
 'use client';
 
-import { ArrowLeft, Ellipsis, Sparkles } from 'lucide-react';
+import { ArrowLeft, Ellipsis } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
 import { type ReactNode, Suspense } from 'react';
-import { useDefaultLayout } from 'react-resizable-panels';
-import { AgentSidebar } from '@/components/agent/agent-sidebar';
-import { useAgent } from '@/components/agent/use-agent';
 import { AppLocalePicker } from '@/components/app-locale-picker';
-import { useMediaQuery, XL_QUERY } from '@/components/app-shell/shell-context';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -17,7 +12,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { cn } from '@/lib/utils';
 import {
   ADMIN_BAR_KEYS,
@@ -27,10 +21,7 @@ import {
   isActiveAdminPath,
 } from './nav';
 
-const APP_HREF = '/dashboard';
-const LAYOUT_KEY = 'er-admin';
-const AGENT = { initial: 340, min: 280, max: 560 };
-const MAIN_MIN = 360;
+const APP_HREF = '/library';
 
 export type AdminShellLabels = Record<AdminNavKey | 'admin' | 'nav' | 'backToApp' | 'more', string>;
 
@@ -40,23 +31,13 @@ export type AdminShellLabels = Record<AdminNavKey | 'admin' | 'nav' | 'backToApp
 export function AdminShell({
   labels,
   account,
-  isAgentAvailable = false,
   children,
 }: {
   labels: AdminShellLabels;
   // The signed-in account control, rendered by the server frame so the balance stays a server read.
   account: ReactNode;
-  // False when the agent is not set up, and then the top bar has no Agent button.
-  isAgentAvailable?: boolean;
   children: ReactNode;
 }) {
-  const agentT = useTranslations('Agent');
-  const agent = useAgent(isAgentAvailable);
-  const isXl = useMediaQuery(XL_QUERY);
-  const { defaultLayout, onLayoutChanged } = useDefaultLayout({
-    id: LAYOUT_KEY,
-    panelIds: agent.isOpen && isXl ? ['agent', 'main'] : ['main'],
-  });
   const pathname = usePathname();
   const params = useSearchParams().toString();
   const hrefOf = (item: AdminNavItem) =>
@@ -64,25 +45,6 @@ export function AdminShell({
   const bar = ADMIN_NAV.filter((item) => ADMIN_BAR_KEYS.includes(item.key));
   const rest = ADMIN_NAV.filter((item) => !ADMIN_BAR_KEYS.includes(item.key));
   const isRestActive = rest.some((item) => isActiveAdminPath(pathname, item));
-
-  // overflow-x is clip, not auto: a chart or tooltip that paints past the column must not open a
-  // horizontal scroller.
-  const page = (
-    <main className="h-full w-full min-w-0 overflow-x-clip overflow-y-auto">
-      <div className="mx-auto flex min-h-full min-w-0 max-w-[90rem] flex-col px-4 py-6 sm:px-6 lg:py-8">
-        {children}
-      </div>
-    </main>
-  );
-  const agentPanel = (
-    <AgentSidebar
-      page={agent.page}
-      pageName={null}
-      requestedChatId={agent.requestedChatId}
-      onShown={agent.isRequested ? agent.open : undefined}
-      onClose={agent.close}
-    />
-  );
 
   return (
     <div className="fixed inset-0 flex flex-col overflow-x-clip bg-muted/40 md:flex-row">
@@ -128,18 +90,6 @@ export function AdminShell({
           </Button>
           <p className="min-w-0 flex-1 truncate text-sm font-medium">{labels.admin}</p>
           <div className="flex shrink-0 items-center justify-end gap-1">
-            {isAgentAvailable && (
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={agent.isOpen ? agent.close : agent.open}
-                aria-label={agentT('title')}
-                aria-pressed={agent.isOpen}
-                title={agentT('title')}
-              >
-                <Sparkles />
-              </Button>
-            )}
             {account}
             <div className="relative">
               <Suspense>
@@ -149,45 +99,14 @@ export function AdminShell({
           </div>
         </header>
 
-        <div className="relative flex min-h-0 flex-1 overflow-hidden border-t bg-background md:mr-2 md:mb-2 md:rounded-lg md:border">
-          {isXl ? (
-            <ResizablePanelGroup
-              orientation="horizontal"
-              id={LAYOUT_KEY}
-              defaultLayout={defaultLayout}
-              onLayoutChanged={onLayoutChanged}
-            >
-              <ResizablePanel id="main" minSize={MAIN_MIN}>
-                {page}
-              </ResizablePanel>
-              {agent.isOpen && (
-                <>
-                  <ResizableHandle />
-                  <ResizablePanel
-                    id="agent"
-                    defaultSize={AGENT.initial}
-                    minSize={AGENT.min}
-                    maxSize={AGENT.max}
-                    groupResizeBehavior="preserve-pixel-size"
-                  >
-                    <aside aria-label={agentT('title')} className="h-full min-w-70 overflow-hidden">
-                      {agentPanel}
-                    </aside>
-                  </ResizablePanel>
-                </>
-              )}
-            </ResizablePanelGroup>
-          ) : (
-            page
-          )}
-          {agent.isOpen && !isXl && (
-            <aside
-              aria-label={agentT('title')}
-              className="absolute inset-y-0 right-0 z-20 w-full border-l bg-background shadow-lg md:w-85"
-            >
-              {agentPanel}
-            </aside>
-          )}
+        <div className="flex min-h-0 flex-1 overflow-hidden border-t bg-background md:mr-2 md:mb-2 md:rounded-lg md:border">
+          {/* overflow-x is clip, not auto: a chart or tooltip that paints past the column must not
+              open a horizontal scroller. */}
+          <main className="h-full w-full min-w-0 overflow-x-clip overflow-y-auto">
+            <div className="mx-auto flex min-h-full min-w-0 max-w-[90rem] flex-col px-4 py-6 sm:px-6 lg:py-8">
+              {children}
+            </div>
+          </main>
         </div>
       </div>
 

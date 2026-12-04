@@ -3,11 +3,7 @@
   "apps/web/components/blog/post-card.tsx": ["export PostMeta"],
   "apps/web/components/prompt-bar.tsx": ["export prepare"],
   "apps/web/components/ui/badge.tsx": ["export badgeVariants"],
-  "apps/web/components/ui/dialog.tsx": [
-    "export DialogClose",
-    "export DialogOverlay",
-    "export DialogPortal"
-  ],
+  "apps/web/components/ui/dialog.tsx": ["export DialogOverlay", "export DialogPortal"],
   "apps/web/components/ui/table.tsx": ["export TableCaption", "export TableFooter"],
   "apps/web/i18n/config.ts": ["export INTL_LOCALE"],
   "apps/web/lib/actor.ts": ["export ANON_COOKIE"],

@@ -14,6 +14,7 @@ import { CatalogLibrary } from '@/components/catalog-library';
 import { currentUser } from '@/lib/actor';
 import { localizedSignInPath } from '@/lib/app-locale';
 import { isLibraryFilter } from '@/lib/library-filter';
+import { libraryKey } from '@/lib/library-key';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,8 +39,9 @@ export default async function LibraryPage({
   ]);
   return (
     <CatalogLibrary
-      // A new filter in the address (the drawer's Failed row) starts the page over.
-      key={filter}
+      // A new filter in the address starts the page over, and so does a render that was renamed,
+      // built or deleted from its dialog: the list is read again from the server.
+      key={libraryKey(filter, renders)}
       initialFilter={isLibraryFilter(filter) ? filter : 'all'}
       initial={renders.map(toLibraryView)}
       initialFolders={folders}
