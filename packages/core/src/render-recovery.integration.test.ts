@@ -157,4 +157,43 @@ run('render recovery (real database)', () => {
     expect(ids.filter((id) => id === first.id)).toHaveLength(1);
     expect(ids.filter((id) => id === second.id)).toHaveLength(1);
   });
+
+  it('fails a safety refusal neutrally, refunds it once and keeps it out of the error tracker', async () => {
+    const { advance, getRender, toView } = await load();
+    const userId = await newUser();
+    const render = await inFlight(userId, 'refused', 10);
+    provider.get.mockResolvedValue({
+      status: 'failed',
+      error: 'The input or output was flagged as sensitive. (E005) secret prompt text',
+    });
+
+    expect((await advance(render.id))?.status).toBe('failed');
+    // A second poll or webhook must not settle it again.
+    await advance(render.id);
+
+    const stored = await db().render.findUniqueOrThrow({ where: { id: render.id } });
+    expect(stored.error).toBe('safety_refusal');
+    expect(reported.calls).toEqual([]);
+    expect((await db().user.findUniqueOrThrow({ where: { id: userId } })).credits).toBe(35);
+    expect(await db().creditLedger.count({ where: { renderId: render.id } })).toBe(1);
+    expect(toView(await getRender(render.id, { userId }))).toMatchObject({
+      status: 'failed',
+      failureReason: 'safety_refusal',
+      refundedCredits: 35,
+    });
+  });
+
+  it('still reports an unexpected provider failure', async () => {
+    const { advance } = await load();
+    const userId = await newUser();
+    const render = await inFlight(userId, 'broken', 10);
+    provider.get.mockResolvedValue({ status: 'failed', error: 'CUDA out of memory' });
+
+    expect((await advance(render.id))?.status).toBe('failed');
+
+    expect(reported.calls).toEqual([{ id: render.id, stage: 'render_terminal' }]);
+    expect((await db().render.findUniqueOrThrow({ where: { id: render.id } })).error).toBe(
+      'CUDA out of memory',
+    );
+  });
 });
