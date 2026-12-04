@@ -738,7 +738,8 @@
       "outOfCredits": "Acquista altri crediti per creare i modelli rimanenti.",
       "someFailed": "Non è stato possibile avviare alcuni progetti.",
       "connection": "Controlla la connessione e riprova.",
-      "sheetOutOfCredits": "Non hai abbastanza crediti per creare le viste."
+      "sheetOutOfCredits": "Non hai abbastanza crediti per creare le viste.",
+      "refresh": "Non siamo riusciti ad aggiornare i tuoi render. Riproviamo."
     },
     "generateSheet": "Crea le viste · {credits}",
     "sheetAlt": "Viste generate di {name}",
@@ -792,7 +793,8 @@
         "generic": "Impossibile salvare la cartella. Riprova.",
         "move": "Impossibile spostare l’elemento. Riprova."
       }
-    }
+    },
+    "failedNote": "Non riuscito. Gli eventuali crediti addebitati sono stati restituiti."
   },
   "ProductViews": {
     "metaTitle": "Foto di prodotto · Easy Render",
@@ -859,7 +861,8 @@
       "polishRefunded": "Non siamo riusciti a correggere la foto. Ti abbiamo restituito i crediti."
     },
     "creditBalance": "Hai {balance} crediti. Per questo passaggio ne servono {credits}.",
-    "buyToBuild": "Acquista crediti per creare il modello 3D"
+    "buyToBuild": "Acquista crediti per creare il modello 3D",
+    "failedShort": "Non riuscito. Crediti restituiti."
   },
   "DashboardNav": {
     "overview": "Panoramica",
@@ -3458,7 +3461,8 @@
       "list_upscales": "Cerca ingrandimenti",
       "polish_product_view": "Correggi una foto prodotto",
       "build_from_product_views": "Crea 3D dalle foto prodotto"
-    }
+    },
+    "deleteFailed": "Impossibile eliminare la chat. Riprova."
   },
   "AdminInventory": {
     "renders": "Galleria dei render",
@@ -3663,5 +3667,10 @@
         "body": "{greeting}\n\nsono Jorge di easyrender. Ho visto che hai valutato bene {piece} e volevo ringraziarti.\n\nMi racconti per cosa lo usi? Negozio online, catalogo, altro? E se c'è qualcosa di troppo o che ti manca, mi interessa.\n\nUn'ultima cosa: ti dispiace se cito il tuo parere sul sito, con o senza il tuo nome?\n\nGrazie,\nJorge\n\nSe preferisci che non ti scriva più, dimmelo e non lo farò."
       }
     }
+  },
+  "AppState": {
+    "loading": "Caricamento",
+    "loadError": "Impossibile caricare questa pagina",
+    "retry": "Riprova"
   }
 }

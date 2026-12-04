@@ -1,7 +1,7 @@
 'use client';
 
 import type { ViewSetView } from '@easyrender/core';
-import { ImagePlus, Loader2, Sparkles } from 'lucide-react';
+import { ImageOff, ImagePlus, Loader2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useActivationError } from '@/lib/activation-errors';
 import { prepare } from '@/lib/prepare-image';
+import { cn } from '@/lib/utils';
 
 // Mirrors MAX_NOTE_LENGTH in the harness, which a client component cannot import (it pulls in sharp).
 const NOTE_MAX_LENGTH = 500;
@@ -141,7 +142,13 @@ export function ProductViewsStudio({
                     href={`/views/${set.id}`}
                     className="block overflow-hidden rounded-lg border bg-card transition-colors hover:bg-muted/40"
                   >
-                    <div className="flex aspect-square items-center justify-center bg-white">
+                    {/* The paper canvas is for the picture; a set with no picture yet sits on the card. */}
+                    <div
+                      className={cn(
+                        'flex aspect-square items-center justify-center',
+                        cover?.hasImage ? 'bg-white' : 'bg-muted/40',
+                      )}
+                    >
                       {cover?.hasImage ? (
                         // biome-ignore lint/performance/noImgElement: finished view served by our own API
                         <img
@@ -150,9 +157,7 @@ export function ProductViewsStudio({
                           className="size-full object-contain"
                         />
                       ) : set.status === 'failed' ? (
-                        <span className="px-2 text-center text-xs text-muted-foreground">
-                          {t('status.failed')}
-                        </span>
+                        <ImageOff className="size-5 text-muted-foreground" />
                       ) : (
                         <Loader2 className="size-5 animate-spin text-muted-foreground" />
                       )}
@@ -163,7 +168,7 @@ export function ProductViewsStudio({
                         {set.status === 'ready'
                           ? t('viewsReady', { count: set.viewCount })
                           : set.status === 'failed'
-                            ? t('status.failed')
+                            ? t('failedShort')
                             : t('progress', { ready: set.readyCount, total: set.viewCount })}
                       </p>
                     </div>

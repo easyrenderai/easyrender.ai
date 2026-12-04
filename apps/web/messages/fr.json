@@ -738,7 +738,8 @@
       "outOfCredits": "Achète des crédits supplémentaires pour créer les modèles restants.",
       "someFailed": "Certains projets n’ont pas pu démarrer.",
       "connection": "Vérifie ta connexion et réessaie.",
-      "sheetOutOfCredits": "Tu n’as pas assez de crédits pour créer les vues."
+      "sheetOutOfCredits": "Tu n’as pas assez de crédits pour créer les vues.",
+      "refresh": "Impossible d’actualiser tes rendus. Nouvel essai en cours."
     },
     "generateSheet": "Créer les vues · {credits}",
     "sheetAlt": "Vues générées de {name}",
@@ -792,7 +793,8 @@
         "generic": "Impossible d’enregistrer le dossier. Réessaie.",
         "move": "Impossible de déplacer l’élément. Réessaie."
       }
-    }
+    },
+    "failedNote": "Échec. Les crédits débités ont été recrédités."
   },
   "ProductViews": {
     "metaTitle": "Photos produit · Easy Render",
@@ -859,7 +861,8 @@
       "polishRefunded": "Nous n’avons pas pu corriger la photo. Tes crédits ont été recrédités."
     },
     "creditBalance": "Tu as {balance} crédits. Il en faut {credits} pour cette étape.",
-    "buyToBuild": "Acheter des crédits pour créer le modèle 3D"
+    "buyToBuild": "Acheter des crédits pour créer le modèle 3D",
+    "failedShort": "Échec. Crédits recrédités."
   },
   "DashboardNav": {
     "overview": "Vue d’ensemble",
@@ -3458,7 +3461,8 @@
       "list_upscales": "Chercher des agrandissements",
       "polish_product_view": "Corriger une photo produit",
       "build_from_product_views": "Créer la 3D depuis les photos produit"
-    }
+    },
+    "deleteFailed": "Impossible de supprimer la discussion. Réessaie."
   },
   "AdminInventory": {
     "renders": "Galerie des rendus",
@@ -3663,5 +3667,10 @@
         "body": "{greeting}\n\nJe suis Jorge, d'easyrender. J'ai vu que tu as bien noté {piece} et je voulais te remercier.\n\nTu me racontes à quoi il te sert ? Boutique en ligne, catalogue, autre chose ? Et s'il y a quelque chose en trop ou qui te manque, ça m'intéresse aussi.\n\nUne dernière chose : est-ce que ça te dérange si je cite ton avis sur le site, avec ou sans ton nom ?\n\nMerci,\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
       }
     }
+  },
+  "AppState": {
+    "loading": "Chargement",
+    "loadError": "Cette page n’a pas pu se charger",
+    "retry": "Réessayer"
   }
 }

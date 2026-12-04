@@ -99,8 +99,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
-  .animate-float-slow {
+  .animate-float-slow,
+  .animate-pulse {
     animation: none;
+  }
+  /* A spinner is the only sign that work is running, so it slows down instead of stopping. */
+  .animate-spin {
+    animation-duration: 3s;
   }
 }
 
