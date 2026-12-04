@@ -503,6 +503,9 @@ model CreditLedger {
   reason     String
   // One spend and one refund per render, one grant per purchase.
   idempotencyKey String @unique
+  // Plain references, not foreign keys, on purpose: the ledger is the financial record and must
+  // outlive the render or purchase it points at. Deleting a render only hides it (deletedAt), and
+  // a user's cascade delete is the only thing that removes ledger rows.
   renderId   String?
   purchaseId String?
   createdAt  DateTime @default(now())
