@@ -11,7 +11,7 @@ export default defineConfig({
   // (never an assertion), so the timeout is 20 s.
   test: {
     environment: 'node',
-    include: ['lib/**/*.test.ts'],
+    include: ['lib/**/*.test.ts', 'app/**/*.test.ts'],
     maxWorkers: 2,
     testTimeout: 20_000,
   },
