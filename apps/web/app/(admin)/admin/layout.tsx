@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { AppFrame } from '@/components/app-shell/app-frame';
+import { AdminFrame } from '@/components/admin-shell/admin-frame';
 import { IntlBoundary } from '@/components/intl-boundary';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
 export const dynamic = 'force-dynamic';
@@ -11,12 +12,13 @@ export const metadata: Metadata = {
   },
 };
 export default async function AdminLayout({ children }: { children: ReactNode }) {
-  await requireAdmin();
-  // The same shell as the signed-in app: one frame, never the marketing header. The guard above
-  // has already sent anyone who is not a verified admin away, so a user is always present here.
+  const user = await requireAdmin();
+  // The admin's own frame, with its own navigation: never the app's rail or the marketing header.
+  // The guard above has already sent anyone who is not a verified admin away.
+  if (!user) notFound();
   return (
     <IntlBoundary>
-      <AppFrame>{children}</AppFrame>
+      <AdminFrame userId={user.id}>{children}</AdminFrame>
     </IntlBoundary>
   );
 }

@@ -1859,9 +1859,6 @@
   },
   "AdminAnalytics": {
     "title": "Analítica de administración",
-    "eyebrow": "Easy Render / análisis interno",
-    "description": "Adquisición, ingresos y estado del producto. Cada cifra indica su fuente.",
-    "internal": "Interno · acceso restringido",
     "labels": {
       "overview": "Resumen",
       "revenue": "Ingresos",
@@ -1872,6 +1869,9 @@
       "health": "Fuentes y calidad",
       "giftCredits": "Regalar créditos",
       "adminNav": "Navegación de administración",
+      "experiments": "Experimentos",
+      "backToApp": "Volver a la app",
+      "more": "Más",
       "all": "Todo",
       "auto": "Auto",
       "day": "Día",
@@ -3467,7 +3467,6 @@
     "cost": "Hasta {amount} USD de coste estimado de proveedor para el grupo gratuito, incluidas las vistas previas. Reintentos e infraestructura van aparte.",
     "error": "No se pudo actualizar el experimento. Comprueba el envío de emails de verificación y vuelve a intentarlo.",
     "busy": "Guardando…",
-    "back": "Analítica",
     "window": "Ventana de observación",
     "days": "{days} días",
     "variant": "Grupo",
