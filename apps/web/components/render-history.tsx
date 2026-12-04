@@ -8,6 +8,8 @@ const ICONS: Record<RenderEditView['kind'], LucideIcon> = {
   sheet: Grid3x3,
   sheet_redraw: RefreshCw,
   sheet_redraw_refund: RefreshCw,
+  sheet_tile: RefreshCw,
+  sheet_tile_refund: RefreshCw,
   build: Box,
   rebuild_standard: RefreshCw,
   material: Palette,

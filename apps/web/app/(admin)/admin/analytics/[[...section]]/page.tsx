@@ -10,6 +10,7 @@ import {
   AdminNavigation,
   DashboardView,
 } from '@/components/admin-analytics/dashboard';
+import { EmailStats } from '@/components/admin-analytics/emails';
 import { SpendImport } from '@/components/admin-analytics/spend-import';
 import { AnalyticsTable } from '@/components/admin-analytics/table';
 import { Button } from '@/components/ui/button';
@@ -208,6 +209,11 @@ export default async function AnalyticsPage({
       {section === 'overview' && (
         <Suspense fallback={<Skeleton />}>
           <Traffic range={range} labels={labels} />
+        </Suspense>
+      )}
+      {section === 'funnel' && (
+        <Suspense fallback={<Skeleton />}>
+          <EmailStats range={range} labels={labels} />
         </Suspense>
       )}
     </div>

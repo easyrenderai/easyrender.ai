@@ -13,7 +13,10 @@ const FIRST_GUIDE_OUT = new Date('2026-11-11T12:00:00Z');
 const ALL_WEEK_1_GUIDES_OUT = new Date('2026-12-01T00:00:00Z');
 
 describe('the per-language sitemaps', () => {
-  it('exist for every language with a live home', () => {
+  // Building every locale's entries parses all guide and comparison files (about 1 s on an idle
+  // machine). Under the full parallel suite that passed the 5 s default and failed CI, so this
+  // test gets a timeout sized for the work.
+  it('exist for every language with a live home', { timeout: 20_000 }, () => {
     expect(sitemapLocales()).toEqual(['en', 'es', 'de', 'fr', 'it', 'pt']);
   });
 
@@ -94,7 +97,7 @@ describe('the per-language sitemaps', () => {
     const paths = (locale: (typeof LOCALES)[number]) =>
       localeEntries(locale, FIRST_GUIDE_OUT).map((entry) => entry.path);
     expect(paths('en')).toContain('/learn/how-to-make-a-3d-model-from-photos');
-    expect(paths('de')).not.toContain('/de/ratgeber/3d-modell-aus-fotos-erstellen');
+    expect(paths('de')).toContain('/de/ratgeber/3d-modell-aus-fotos-erstellen');
     expect(paths('pt')).toContain('/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias');
     expect(paths('fr')).not.toContain('/fr/guides/photographie-produit-e-commerce');
   });

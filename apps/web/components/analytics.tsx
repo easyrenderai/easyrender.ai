@@ -17,6 +17,7 @@ import {
   type ConsentChoice,
   readConsent,
 } from '@/lib/analytics/consent';
+import { isMeasuredPath } from '@/lib/analytics/measured-path';
 import { isMailingTokenLocation } from '@/lib/mailing-privacy';
 import { useSitePathname } from '@/lib/use-site-pathname';
 
@@ -66,6 +67,7 @@ export function Analytics() {
   // browser has it, and the first render of a hydrating page may not know it yet, which is
   // harmless: this component renders nothing on the server either way.
   const isPrivate =
+    !isMeasuredPath(pathname) ||
     isMailingTokenLocation(pathname) ||
     (typeof window !== 'undefined' && isMailingTokenLocation(window.location.href));
   // The pricing arm and experiment subject the browser analytics attach to every event.

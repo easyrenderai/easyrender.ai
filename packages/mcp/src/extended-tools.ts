@@ -12,6 +12,7 @@ import {
   listViewSets,
   polishView,
   redrawSheet,
+  redrawSheetTiles,
   setVisibility,
   startBuild,
   startSheet,
@@ -24,6 +25,7 @@ import {
   BUILD_FROM_VIEWS_CREDITS,
   PRODUCT_VIEWS_CREDITS,
   SHEET_CREDITS,
+  TILE_REDRAW_CREDITS,
   UPSCALE_CREDITS,
   VIEW_POLISH_CREDITS,
 } from '@easyrender/harness';
@@ -173,6 +175,45 @@ export function registerExtendedTools(server: McpServer, actor: Actor) {
       forActor(actor, 'spend', async () => {
         requireBudget(max_credits, SHEET_CREDITS);
         return result(await redrawSheet(id, paidActor(actor, max_credits), note));
+      }),
+  );
+  server.registerTool(
+    'redraw_render_sheet_tiles',
+    {
+      title: 'Redraw single views of an angle sheet',
+      description:
+        'Pay to redraw only some of the nine views of a preview sheet (tile 0 to 8 in reading order: front, front-right, right, back-right, back, back-left, left, front-left, top). Each tile can carry comments pinned at a spot: x and y are shares (0 to 1) of that tile from its top-left corner, and width and height (also shares) turn the spot into a box. The other views stay unchanged. Each tile costs tile_redraw_credits (see get_credits), is refunded if it cannot be drawn, and does not count toward the 3D cost. The tiles finish in a minute or so: read the render again until sheetTilesDrawing is empty. On timeout inspect the same render before repeating.',
+      inputSchema: {
+        id: idSchema,
+        tiles: z
+          .array(
+            z.object({
+              tile: z.number().int().min(0).max(8),
+              comments: z
+                .array(
+                  z.object({
+                    note: z.string().trim().min(1).max(500),
+                    x: z.number().min(0).max(1),
+                    y: z.number().min(0).max(1),
+                    width: z.number().gt(0).max(1).optional(),
+                    height: z.number().gt(0).max(1).optional(),
+                  }),
+                )
+                .max(5)
+                .default([]),
+            }),
+          )
+          .min(1)
+          .max(9),
+        max_credits: budgetSchema,
+      },
+      outputSchema: renderSchema,
+      annotations: modifies,
+    },
+    ({ id, tiles, max_credits }) =>
+      forActor(actor, 'spend', async () => {
+        requireBudget(max_credits, TILE_REDRAW_CREDITS * tiles.length);
+        return result(await redrawSheetTiles(id, paidActor(actor, max_credits), tiles));
       }),
   );
   server.registerTool(

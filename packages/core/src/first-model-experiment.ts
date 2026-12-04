@@ -40,6 +40,24 @@ export async function configureFirstModelCampaign(input: { isActive: boolean; ma
     });
   });
 }
+/** Moves the deadline of a started pilot later. The cap and the sample stay fixed. */
+export async function extendFirstModelCampaign(days: number) {
+  if (days !== 7) throw new AppError('Extend the pilot by 7 days', 400, 'bad_trial_config');
+  return db().$transaction(async (tx) => {
+    await lockCampaign(tx);
+    const existing = await tx.firstModelCampaign.findUnique({
+      where: { id: FIRST_MODEL_CAMPAIGN },
+    });
+    if (!existing) throw new AppError('The pilot has not started', 409, 'trial_not_started');
+    if (existing.enrolled >= existing.maxOffers * 2)
+      throw new AppError('The pilot sample is complete', 409, 'trial_sample_complete');
+    const from = Math.max(existing.endsAt.getTime(), Date.now());
+    return tx.firstModelCampaign.update({
+      where: { id: existing.id },
+      data: { endsAt: new Date(from + days * 86400000) },
+    });
+  });
+}
 export type FirstModelOffer = {
   variant: 'control' | 'free_model';
   state: 'signup' | 'verify' | 'ready' | 'used';

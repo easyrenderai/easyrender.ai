@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Easy Render | De la photo à la 3D",
-    "description": "Transformez toute photo de produit en modèle 3D"
+    "description": "Transformez une photo de produit en modèle 3D pour votre boutique, vos rendus ou votre jeu. Aperçu gratuit sans carte bancaire, export en GLB et USDZ."
   },
   "LocaleSwitcher": {
     "switchTo": "Passer en {language}",
@@ -18,7 +18,7 @@
       "mcp": "MCP",
       "api": "API"
     },
-    "dashboard": "App",
+    "dashboard": "Vue d’ensemble",
     "signIn": "Se connecter",
     "connect": "Connecter",
     "connectSuffix": "ton agent",
@@ -28,6 +28,7 @@
     "upload": "Essai gratuit",
     "account": "Mon compte",
     "accountMenu": "Menu du compte",
+    "signOut": "Se déconnecter",
     "creditsLink": "Crédits",
     "buyCredits": "Acheter des crédits",
     "creditsBalance": "{count, plural, =0 {# crédits} one {# crédit} other {# crédits}}"
@@ -46,7 +47,7 @@
       "faq": "FAQ",
       "mcp": "Serveur MCP",
       "apiKeys": "Clés API",
-      "dashboard": "Tableau de bord",
+      "dashboard": "Vue d’ensemble",
       "signUp": "Créer un compte",
       "signIn": "Se connecter",
       "guides": "Guides",
@@ -89,11 +90,11 @@
     },
     "try": {
       "title": "Transforme une photo en 3D, ici même",
-      "description": "Importez une photo de produit pour obtenir un aperçu gratuit sous différents angles. Aucun compte ni carte bancaire requis."
+      "description": "Importez une photo de produit pour obtenir un aperçu gratuit sous différents angles. Un compte gratuit suffit, sans carte bancaire."
     },
     "meta": {
       "title": "Easy Render | De la photo à la 3D",
-      "description": "Transformez toute photo de produit en modèle 3D"
+      "description": "Transformez une photo de produit en modèle 3D pour votre boutique, vos rendus ou votre jeu. Aperçu gratuit sans carte bancaire, export en GLB et USDZ."
     },
     "intro": {
       "eyebrow": "Image vers 3D",
@@ -193,7 +194,7 @@
         "audience": "Pour les grands catalogues avec accompagnement."
       },
       "tryFree": "Essayer l’aperçu gratuit",
-      "noCard": "Aucun compte ni carte bancaire requis pour l’aperçu."
+      "noCard": "Aperçu gratuit avec un compte gratuit. Aucune carte bancaire requise."
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -220,7 +221,7 @@
         },
         "freePreview": {
           "q": "Que comprend l’aperçu gratuit ?",
-          "a": "Plusieurs vues du produit sous différents angles. Examinez-les avant de créer le modèle 3D téléchargeable. L’aperçu est accessible sans compte ni carte bancaire, dans la limite quotidienne."
+          "a": "Plusieurs vues du produit sous différents angles. Examinez-les avant de créer le modèle 3D téléchargeable. L’aperçu est gratuit : un compte gratuit suffit, sans carte bancaire, dans la limite quotidienne."
         },
         "failed": {
           "q": "Et si un rendu échoue ?",
@@ -240,7 +241,7 @@
         },
         "formats": {
           "q": "Quels formats puis-je télécharger ?",
-          "a": "Deux : un GLB texturé, pour le web et la plupart des logiciels 3D, et un USDZ, pour les appareils Apple. Le modèle conserve sa forme et ses matières, mais pas les mesures réelles ni l'échelle."
+          "a": "Deux : un GLB texturé, pour le web et la plupart des logiciels 3D, et un USDZ, pour les appareils Apple. Le modèle conserve sa forme et ses matières. Si vous indiquez la largeur, la profondeur ou la hauteur réelles, les deux fichiers et l’AR utilisent cette taille réelle."
         },
         "ar": {
           "q": "Puis-je voir le modèle chez moi ?",
@@ -339,7 +340,7 @@
     "downloadAngles": "Télécharger la planche d’angles",
     "gate": {
       "locked": "Aperçu prêt",
-      "save": "Enregistrer ce modèle",
+      "save": "Enregistrer votre aperçu",
       "panelDescription": "Continuez avec Google ou votre e-mail.",
       "signIn": "Se connecter"
     },
@@ -451,7 +452,9 @@
         "build": "Création 3D lancée",
         "material": "Matières modifiées",
         "sheet_redraw_refund": "Correction des vues remboursée",
-        "rebuild_standard": "Refait en Standard, crédits remboursés"
+        "rebuild_standard": "Refait en Standard, crédits remboursés",
+        "sheet_tile": "Vue redessinée",
+        "sheet_tile_refund": "Redessin de vue remboursé"
       },
       "credits": "{credits} crédits"
     },
@@ -489,6 +492,49 @@
       "back": "Modifier les instructions",
       "note": "Autres changements (facultatif)",
       "refunded": "Nous n’avons pas pu recréer les vues. Vous conservez l’aperçu précédent et nous avons recrédité {credits, number} crédits."
+    },
+    "tiles": {
+      "open": "Corriger une vue",
+      "title": "Corriger une vue",
+      "hint": "Cliquez sur un point ou tracez un cadre, puis dites quoi changer. Seules les vues choisies sont redessinées.",
+      "views": {
+        "front": "Face",
+        "frontRight": "Face droite",
+        "right": "Droite",
+        "backRight": "Arrière droite",
+        "back": "Arrière",
+        "backLeft": "Arrière gauche",
+        "left": "Gauche",
+        "frontLeft": "Face gauche",
+        "top": "Dessus"
+      },
+      "comments": "Commentaires",
+      "empty": "Rien d’épinglé pour l’instant. Cliquez sur un point d’une vue.",
+      "placeholder": "Que faut-il changer ici ?",
+      "add": "Ajouter le commentaire",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "delete": "Supprimer",
+      "remove": "Retirer",
+      "point": "Point",
+      "area": "Zone",
+      "commentLabel": "Commentaire {number}",
+      "redrawTile": "Redessiner la vue {view}",
+      "pinTile": "Ajouter un commentaire sur la vue {view}",
+      "drawAgain": "Redessiner cette vue",
+      "submit": "Redessiner {count, plural, one {# vue} other {# vues}}, {credits} crédits",
+      "buy": "Acheter des crédits pour redessiner",
+      "drawing": "Redessin en cours",
+      "drawingCount": "Redessin de {count, plural, one {# vue} other {# vues}} en cours",
+      "failedTile": "Redessin impossible. Crédits restitués.",
+      "dismiss": "Fermer",
+      "tooMany": "Une vue accepte jusqu’à {max} commentaires.",
+      "errors": {
+        "start": "Impossible de lancer le redessin. Réessayez.",
+        "startRefunded": "Impossible de lancer le redessin. Vos crédits ont été restitués.",
+        "busy": "Cette vue est déjà en cours de redessin.",
+        "failed": "Une vue n’a pas pu être redessinée. Vos crédits ont été restitués et l’ancienne vue est conservée."
+      }
     },
     "nextSteps": {
       "choose": "Où souhaitez-vous l’utiliser ?",
@@ -543,7 +589,7 @@
           },
           "use": {
             "title": "Adaptez-le à la scène",
-            "body": "Vérifiez orientation, matériaux et échelle. Le modèle généré ne conserve pas les dimensions réelles."
+            "body": "Vérifiez l’orientation et les matériaux. Sans dimensions réelles, la taille est approximative : ajoutez-les dans l’onglet Taille pour exporter en taille réelle."
           }
         }
       },
@@ -576,7 +622,8 @@
       "paidSheetBody": "Vous pourrez vérifier les vues ici dès qu’elles seront prêtes.",
       "photoOnlyTitle": "Votre photo est prête",
       "photoOnlyBody": "Vous pouvez créer le modèle 3D de ce projet directement depuis votre photo.",
-      "creditBalance": "Vous avez {balance} crédits. Il en faut {credits} pour ce modèle."
+      "creditBalance": "Vous avez {balance} crédits. Il en faut {credits} pour ce modèle.",
+      "elapsed": "En cours depuis {time}"
     },
     "modelLoading": "Chargement du modèle 3D…",
     "modelLoadError": "Le modèle 3D n’a pas pu être chargé. Rechargez la page pour réessayer.",
@@ -584,8 +631,11 @@
     "sheetLoadError": "La planche de vues n’a pas pu être chargée. Rechargez la page pour réessayer.",
     "repeatedViewsFailure": "Nous n’avons pas pu générer des angles distincts. Essayez une autre photo. Les crédits débités ont été remboursés.",
     "inconsistentStructureFailure": "Les angles générés ont modifié la forme de votre objet. Essayez une autre photo. Les crédits débités ont été remboursés.",
+    "safetyRefusalFailure": "Nous n’avons pas pu créer ceci à partir de cette photo. Essayez une autre photo. Les crédits débités ont été remboursés.",
     "downloadGlb": "Télécharger le GLB",
     "downloadUsdz": "USDZ pour Apple",
+    "downloadFormat": "Télécharger en {format}",
+    "otherFormats": "Autres formats",
     "rebuildStandard": "Refaire en Standard, {credits, number} crédits remboursés",
     "rebuildStandardHint": "Si ce modèle ne convient pas, refaites-le gratuitement en Standard. Nous rendons la différence en crédits, une seule fois."
   },
@@ -597,7 +647,7 @@
       "prepare": "Préparation de ton aperçu 3D"
     },
     "errors": {
-      "type": "Ajoute une photo JPEG, PNG ou WebP.",
+      "type": "Ajoute une photo JPEG, PNG, WebP ou AVIF.",
       "noPhoto": "Ajoute d'abord une photo de l'objet ou du bâtiment.",
       "upload": "Nous n’avons pas pu importer la photo. Réessayez.",
       "unreadable": "Impossible de lire cette photo",
@@ -630,10 +680,10 @@
     "uploadingReal": "Envoi de la photo…",
     "uploadingHint": "Nous préparerons l’aperçu dès que votre photo sera importée.",
     "previewNote": "Consultez les vues gratuitement. La création du modèle 3D téléchargeable coûte des crédits.",
-    "guestNote": "Aperçu gratuit dans la limite quotidienne. Sans compte ni carte.",
+    "guestNote": "Aperçu gratuit dans la limite quotidienne. Compte gratuit, sans carte.",
     "seeExample": "Ou explorez un exemple terminé :",
     "startPreview": "Importer une photo",
-    "compactNote": "Aperçu gratuit, sans compte ni carte. La création du modèle 3D téléchargeable coûte des crédits.",
+    "compactNote": "Aperçu gratuit, sans carte. La création du modèle 3D téléchargeable coûte des crédits.",
     "tryNote": "Aperçu gratuit. Vous créez un compte gratuit pour voir le résultat."
   },
   "Library": {
@@ -752,7 +802,7 @@
     "title": "Photos produit",
     "subtitle": "Créez neuf images produit sur fond blanc à partir d’une photo.",
     "choose": "Choisir une photo du produit",
-    "chooseHint": "JPEG, PNG ou WebP. Le produit doit être visible en entier.",
+    "chooseHint": "JPEG, PNG, WebP ou AVIF. Le produit doit être visible en entier.",
     "noteLabel": "Décrire le produit (facultatif)",
     "notePlaceholder": "Structure en métal noir mat, assise en chêne",
     "create": "Créer les photos produit · {credits} crédits",
@@ -850,7 +900,30 @@
       "ready": "Prêts",
       "inProgress": "En cours",
       "needsAttention": "À traiter",
-      "empty": "Vos rendus apparaîtront ici au fur et à mesure."
+      "empty": "Vos rendus apparaîtront ici au fur et à mesure.",
+      "archived": "Archivés",
+      "archivedEmpty": "Rien d’archivé.",
+      "archivedButton": "Archivés ({count})",
+      "actions": {
+        "openNewTab": "Ouvrir dans un nouvel onglet",
+        "rename": "Renommer",
+        "archive": "Archiver",
+        "unarchive": "Désarchiver",
+        "delete": "Supprimer",
+        "archiveAll": "Tout archiver",
+        "more": "Actions pour {name}",
+        "back": "Retour aux rendus",
+        "loading": "Chargement…",
+        "error": "Ça n’a pas fonctionné. Réessayez.",
+        "busy": "Ce rendu est encore en cours de dessin. Supprimez-le une fois terminé.",
+        "renameTitle": "Renommer le rendu",
+        "nameLabel": "Nom",
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "deleteTitle": "Supprimer « {name} » ?",
+        "deleteBody": "Il quitte votre compte et ses liens cessent de fonctionner. Les crédits dépensés ou récupérés ne changent pas.",
+        "untitled": "Sans titre"
+      }
     },
     "preview": {
       "open": "Ouvrir",
@@ -887,15 +960,21 @@
   "AppHome": {
     "upload": "Importer une photo",
     "heading": "Créez un modèle 3D à partir d’une photo",
-    "hint": "JPG, PNG ou WebP, 4 Mo maximum. Vous pouvez aussi la coller.",
+    "hint": "JPG, PNG, WebP ou AVIF, 4 Mo maximum. Vous pouvez aussi la coller.",
     "dropOverlay": "Déposez la photo pour l’ajouter",
     "uploading": "Envoi en cours…",
     "errors": {
-      "type": "Utilisez une photo JPG, PNG ou WebP.",
+      "type": "Utilisez une photo JPG, PNG, WebP ou AVIF.",
       "upload": "L’envoi a échoué. Réessayez.",
       "unreadable": "Impossible de lire cette photo."
     },
-    "costNote": "Aperçu gratuit. La création du modèle 3D coûte des crédits."
+    "costNote": "Aperçu gratuit. La création du modèle 3D coûte des crédits.",
+    "freeLeft": "Aperçus gratuits restants aujourd’hui : {left} sur {limit}",
+    "freeUsedUp": "Plus d’aperçu gratuit aujourd’hui.",
+    "buyCredits": "Acheter des crédits",
+    "recent": "Récents",
+    "viewAll": "Tout voir",
+    "connectAgent": "Connecter un agent"
   },
   "NotFound": {
     "title": "Page introuvable",
@@ -903,42 +982,7 @@
     "home": "Aller à l’accueil"
   },
   "Dashboard": {
-    "metaTitle": "Tableau de bord · Easy Render",
-    "title": "Tableau de bord",
-    "description": "Tous vos modèles et ceux de vos agents au même endroit.",
-    "openLibrary": "Ouvrir la bibliothèque",
-    "justNow": "à l’instant",
-    "tiles": {
-      "credits": "Crédits",
-      "models": "Modèles 3D",
-      "inProgress": "En cours",
-      "byAgent": "Créés par vos agents"
-    },
-    "connect": {
-      "title": "Connectez votre agent",
-      "noKey": "Créez une clé dans Connecteurs, ajoutez la configuration à votre agent et demandez-lui des modèles 3D. Ils apparaîtront ici.",
-      "unused": "Votre clé n’a pas encore été utilisée. Ajoutez la configuration avec votre clé à votre agent.",
-      "createKey": "Créer ma clé",
-      "manageKeys": "Gérer mes clés"
-    },
-    "recent": {
-      "title": "Projets récents",
-      "description": "Depuis vos agents, l’API et l’application web.",
-      "empty": "Aucun projet pour l’instant. Demandez un modèle 3D à votre agent ou <link>importez des photos dans votre bibliothèque</link>."
-    },
-    "untitled": "Projet sans titre",
-    "source": {
-      "mcp": "Agent",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Aperçu en préparation",
-      "preview_ready": "Aperçu prêt",
-      "rendering": "Modèle 3D en cours",
-      "ready": "Modèle 3D prêt",
-      "failed": "Échec"
-    }
+    "metaTitle": "Vue d’ensemble · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Intégrations · Easy Render",
@@ -1123,7 +1167,7 @@
       "step": "Étape {number}",
       "preview": {
         "title": "Examinez l’aperçu gratuit",
-        "body": "Importez une photo et examinez gratuitement le produit sous différents angles, sans compte ni carte bancaire. Une limite quotidienne s’applique."
+        "body": "Importez une photo et examinez gratuitement le produit sous différents angles, avec un compte gratuit et sans carte bancaire. Une limite quotidienne s’applique."
       },
       "build": {
         "title": "Créez le modèle pour {credits} crédits",
@@ -1143,7 +1187,7 @@
         },
         "freePreview": {
           "q": "Que comprend l’aperçu gratuit ?",
-          "a": "Plusieurs vues du produit sous différents angles, à examiner sans compte ni carte bancaire dans la limite quotidienne. La création du modèle 3D téléchargeable se fait ensuite, séparément."
+          "a": "Plusieurs vues du produit sous différents angles, à examiner avec un compte gratuit et sans carte bancaire, dans la limite quotidienne. La création du modèle 3D téléchargeable se fait ensuite, séparément."
         },
         "plans": {
           "q": "À l’usage ou Pro ?",
@@ -1498,9 +1542,9 @@
       "hull": "Enveloppe convexe"
     },
     "engines": {
-      "trellis": "TRELLIS",
-      "trellisSheet": "TRELLIS + planche de vues",
-      "tripo": "Tripo H3.1"
+      "trellis": "3D standard",
+      "trellisSheet": "3D standard + planche de vues",
+      "tripo": "3D détaillé"
     }
   },
   "Hub": {
@@ -1638,7 +1682,7 @@
     "eyebrow": "Models",
     "title": "The models behind every render",
     "description": "Three models, one after the other: the first draws a quick draft of your photo from every side for free, the second redraws it at full size when you build, and the third builds the 3D file from those drawings. Here is which, with what settings, and what each step costs.",
-    "provider": "All three models run on Replicate.",
+    "provider": "Nous utilisons les meilleurs modèles d’image et 3D disponibles et en changeons dès que de meilleurs sortent.",
     "stepLabel": "Step {number}",
     "settingsTitle": "Settings",
     "sheet": {
@@ -1723,7 +1767,6 @@
       "emptyBody": "The first run is published here. Until then this page shows no scores, and none are made up.",
       "photos": "{photos} photos",
       "overall": "Overall pass rate",
-      "models": "{sheet}, then {build}",
       "passed": "{passed} of {total}",
       "report": "Full report"
     },
@@ -1886,7 +1929,7 @@
     "legacyOfferDescription": "Utilisez l’adresse qui a reçu l’invitation. Vérifiez-la pour obtenir vos crédits."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
+    "title": "Offrir des crédits",
     "eyebrow": "Easy Render / administración",
     "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
     "internal": "Interno · acceso restringido",
@@ -1935,7 +1978,7 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Offrir des crédits",
       "adminNav": "Admin navigation",
       "all": "All",
       "auto": "Auto",
@@ -2225,7 +2268,8 @@
       "checkoutWithoutPayment": "Paiement de crédits initié sans règlement ultérieur",
       "paidAfterCheckout": "Comptes avec règlement ultérieur",
       "paidSignupFunnelScope": "Nouveaux comptes issus de la recherche payante sur la période, par campagne de premier contact. Comptes uniques jusqu’à la fin de la période. Un aperçu revendiqué peut précéder l’inscription. Une session de paiement de crédits est créée après l’inscription et l’aperçu ; cela ne prouve pas que Stripe a été ouvert. Les débuts de paiement d’abonnement ne sont pas enregistrés ici. Un règlement ultérieur désigne tout paiement positif après cette session, pas forcément pour celle-ci. Aucun taux de conversion des visiteurs anonymes n’est déduit.",
-      "renderGallery": "Galerie des rendus"
+      "renderGallery": "Galerie des rendus",
+      "customers": "Clients"
     }
   },
   "McpLanding": {
@@ -2906,7 +2950,7 @@
         },
         "accuracy": {
           "q": "How close is the model to the real product?",
-          "a": "The model is generated from one photo, so the sides the photo does not show are estimated. Check each model before you rely on it, and treat sizes as approximate."
+          "a": "Le modèle part d’une seule photo et estime les faces qu’elle ne montre pas. Vérifiez chaque modèle avant de le montrer à vos clients. Les dimensions sont approximatives jusqu’à ce que vous saisissiez les vraies ; l’AR affiche alors l’objet en taille réelle."
         },
         "remove": {
           "q": "What happens if I uninstall it?",
@@ -2955,7 +2999,8 @@
     "active": "Enrolling",
     "paused": "Paused",
     "ended": "Enrollment closed",
-    "rule": "The sample is twice the offer cap, assigned 50/50. Pausing honors existing offers. The cap and deadline are fixed once started.",
+    "rule": "The sample is twice the offer cap, assigned 50/50. Pausing honors existing offers. The cap is fixed once started; the deadline can be extended.",
+    "extend": "Extend 7 days",
     "cost": "Up to {amount} USD in estimated provider cost for the free-model group, including previews. Retries and infrastructure are additional.",
     "error": "Could not update the experiment. Check verification email availability and try again.",
     "busy": "Saving…",
@@ -3071,11 +3116,31 @@
       "action": "Voir mon projet",
       "lang": "fr",
       "footerReason": "Un message à propos de votre compte ou projet Easy Render. Pour obtenir de l’aide, répondez à cet e-mail."
+    },
+    "preview_followup": {
+      "subject": "Qu’est-ce qui vous a retenu pour votre modèle 3D ?",
+      "title": "Vos vues sont toujours enregistrées",
+      "preheader": "Une question rapide : que vous a-t-il manqué pour générer le modèle ?",
+      "body": "Bonjour, je suis Jorge, d’easyrender.\n\n{seen} J’aimerais savoir pourquoi, franchement :\n\n· Les vues ne ressemblaient-elles pas assez à votre produit ?\n· Le prix ?\n· Vous ne saviez pas trop quoi faire du modèle ensuite ?\n\nRépondez à cet e-mail en une ligne. Je lis chaque réponse moi-même.\n\n{category}\n\nVos vues sont toujours dans votre compte : vous pouvez générer le modèle quand vous voulez.\n\nJorge",
+      "seen": "J’ai vu que vous aviez importé une photo et consulté les vues de votre produit, sans générer le modèle 3D.",
+      "seenPiece": "J’ai vu que vous aviez importé une photo {piece} et consulté ses vues, sans générer le modèle 3D.",
+      "action": "Revenir à mes vues",
+      "lang": "fr",
+      "footerReason": "Je vous écris une seule fois, parce que vous avez commencé ce projet. Vous ne recevrez pas d’autre e-mail de ce type.",
+      "categories": {
+        "general": "Ce qui marche le mieux : une photo nette, avec la pièce entière, bien éclairée et sur un fond uni.",
+        "furniture": "Pour le mobilier, c’est ce qui fait vendre : avec les dimensions réelles, vos clients voient la pièce dans leur salon, à sa taille, depuis leur téléphone.",
+        "jewelry": "Les bijoux et les montres sont les plus exigeants, car le métal poli reflète tout ce qui l’entoure sur la photo. Une lumière douce et diffuse aide beaucoup.",
+        "apparel": "Pour les vêtements et les chaussures, une photo de trois quarts de la pièce entière donne en général un meilleur résultat qu’une photo de face.",
+        "bags": "Pour les sacs, une photo de trois quarts qui montre le soufflet et les anses donne en général un meilleur résultat qu’une photo de face.",
+        "electronics": "Pour l’électronique, si les vues montraient un bouton, un port ou un logo que votre produit n’a pas, dites-le-moi : c’est exactement ce que nous surveillons le plus.",
+        "glass": "Les objets transparents, comme le verre ou les bouteilles, sont les plus difficiles pour tout outil de ce type. Si les vues ne vous ont pas convaincu, dites-le-moi et je vous dirai honnêtement si cela vaut la peine."
+      }
     }
   },
   "ActivationErrors": {
     "unreadable": "Nous n’avons pas pu lire cette photo. Choisissez un autre fichier.",
-    "photoType": "Choisissez une photo au format JPEG, PNG ou WebP.",
+    "photoType": "Choisissez une photo au format JPEG, PNG, WebP ou AVIF.",
     "large": "Choisissez une photo plus petite et réessayez.",
     "small": "Utilisez la photo originale en meilleure résolution.",
     "aspect": "Choisissez une photo où le produit est visible en entier.",
@@ -3315,10 +3380,10 @@
   },
   "BuildQuality": {
     "label": "Qualité",
-    "low": "Basse",
+    "low": "Standard",
     "medium": "Moyenne",
     "high": "Haute",
-    "lowHint": "Création standard. Rapide, et adaptée à la plupart des produits.",
+    "lowHint": "Rapide, et adaptée à la plupart des produits.",
     "mediumHint": "Couleur et forme plus proches de votre photo. Prend quelques minutes de plus.",
     "highHint": "Le plus de détails et le fichier le plus lourd. C’est la plus longue.",
     "credits": "{credits, number} crédits"
@@ -3388,7 +3453,7 @@
       },
       "upload_failed": {
         "title": "La photo n’a pas été envoyée",
-        "body": "Utilisez un JPEG, PNG ou WebP de moins de 4 Mo et réessayez."
+        "body": "Utilisez un JPEG, PNG, WebP ou AVIF de moins de 4 Mo et réessayez."
       },
       "chat_full": {
         "title": "Cette discussion est pleine",
@@ -3403,7 +3468,7 @@
       "create_render": "Créer l’aperçu",
       "get_render": "Vérifier le rendu",
       "render_3d": "Créer le modèle 3D",
-      "rebuild_standard": "Refaire en qualité Basse",
+      "rebuild_standard": "Refaire en qualité Standard",
       "get_credits": "Vérifier les crédits",
       "list_renders": "Chercher des rendus",
       "set_render_visibility": "Changer la visibilité",
@@ -3422,7 +3487,7 @@
   "AdminInventory": {
     "renders": "Galerie des rendus",
     "buyers": "Acheteurs · historique",
-    "buyerEmail": "E-mail masqué",
+    "buyerEmail": "E-mail",
     "buyerPurchases": "Achats",
     "buyerPurchased": "Crédits achetés",
     "buyerGifted": "Crédits offerts (nets)",
@@ -3440,6 +3505,8 @@
     "ready": "Réussi",
     "failed": "Échec",
     "statusFilter": "Filtrer par statut",
+    "firstModelFilter": "Pilote modèle gratuit",
+    "firstModelBadge": "Modèle gratuit · pilote",
     "previewAlt": "Aperçu du rendu",
     "noPreview": "Aucun aperçu disponible",
     "imageError": "Aperçu indisponible ou lien expiré",
@@ -3460,5 +3527,165 @@
     "charged": "{credits} crédits débités",
     "renderCount": "{total} rendus",
     "pageCount": "Page {page} sur {pages}"
+  },
+  "AdminEmails": {
+    "emailDeliveries": "E-mails envoyés",
+    "emailDeliveriesNote": "E-mails créés sur la période. Les ouvertures et les clics ne sont pas mesurés. Le motif d’annulation de la relance est déduit ensuite à partir du compte.",
+    "emailFollowup": "Résultat de la relance",
+    "emailFollowupNote": "Modèles générés et achats dans les 14 jours. La référence regroupe les comptes ayant eu leur premier aperçu sur la période sans recevoir l’e-mail, mesurés à partir de 24 heures après cet aperçu. Ce n’est pas un test aléatoire.",
+    "emailPurpose": "E-mail",
+    "emailTotal": "Total",
+    "emailPending": "En attente",
+    "emailAccepted": "Envoyés, sans accusé",
+    "emailDelivered": "Livrés",
+    "emailUndelivered": "Rejetés ou en échec",
+    "emailCancelled": "Annulés",
+    "emailCancelledBought": "Annulés : achat",
+    "emailCancelledBuilt": "Annulés : modèle généré",
+    "emailCancelledUnsubscribed": "Annulés : désinscription",
+    "emailHeld": "Retenus",
+    "emailGroup": "Groupe",
+    "emailAccounts": "Comptes",
+    "emailOpenWindow": "Fenêtre ouverte",
+    "emailMature": "Fenêtre close",
+    "emailBuilt": "Générés",
+    "emailBuiltRate": "% générés",
+    "emailBought": "Achats",
+    "emailBoughtRate": "% achats",
+    "emailFollowupSent": "Ont reçu la relance",
+    "emailFollowupBaseline": "Référence, sans e-mail",
+    "verify_email": "Vérification de l’e-mail",
+    "reset_password": "Réinitialisation du mot de passe",
+    "render_ready": "Modèle prêt",
+    "render_failed": "Rendu en échec",
+    "preview_followup": "Relance après aperçu"
+  },
+  "ModelFeedback": {
+    "title": "Que penses-tu de ton modèle 3D ?",
+    "stars": "{rating} étoiles sur 5",
+    "whatFailed": "Qu’est-ce qui n’a pas fonctionné ? (facultatif)",
+    "reasons": {
+      "shape": "Forme",
+      "texture": "Texture / couleurs",
+      "proportions": "Taille / proportions",
+      "other": "Autre"
+    },
+    "comment": "Commentaire (facultatif)",
+    "hint": "N’inclus pas de données personnelles ni de coordonnées.",
+    "submit": "Envoyer mon avis",
+    "saving": "Enregistrement…",
+    "thanks": "Merci pour ton avis !",
+    "close": "Fermer l’avis",
+    "error": "Impossible d’enregistrer. Réessaie."
+  },
+  "AdminCustomers": {
+    "title": "Clients",
+    "note": "Tous les comptes avec leur e-mail complet. Réservé aux administrateurs. Copiez une adresse ou exportez la liste en CSV. Le consentement marketing indique si la personne a accepté les e-mails promotionnels : seul « Abonné » peut en recevoir.",
+    "search": "Rechercher par e-mail ou nom",
+    "searchAction": "Rechercher",
+    "exportCsv": "Exporter en CSV",
+    "count": "{total} clients",
+    "email": "E-mail",
+    "name": "Nom",
+    "signedUp": "Inscription",
+    "plan": "Offre",
+    "credits": "Crédits",
+    "renders": "Rendus",
+    "marketing": "Consentement marketing",
+    "consent": {
+      "subscribed": "Abonné",
+      "paused": "En pause",
+      "pending": "En attente",
+      "unsubscribed": "Désabonné",
+      "suppressed": "Bloqué",
+      "none": "Jamais accepté"
+    },
+    "copy": "Copier l'e-mail",
+    "copied": "E-mail copié",
+    "copyFailed": "Copie impossible",
+    "empty": "Aucun client ne correspond à cette recherche.",
+    "pagination": "Pagination",
+    "pageCount": "Page {page} sur {pages}",
+    "loading": "Chargement des clients…",
+    "loadError": "Impossible de charger les clients.",
+    "retry": "Réessayer",
+    "used30d": "Utilisés, 30 jours",
+    "usedOfPlan": "{used} sur {plan}",
+    "lastActive": "Dernière activité",
+    "segmentColumn": "Statut",
+    "segmentFilter": "Filtrer par statut",
+    "segmentNote": "Nouveau : inscrit cette semaine. Actif : a créé ou dépensé des crédits ces 30 derniers jours. À risque : abonné mais inactif depuis 30 jours ou utilisant moins d'un cinquième de l'offre. Inactif : a essayé une fois, silencieux depuis 30 jours. Lead : inscrit, n'a jamais créé ni payé.",
+    "segment": {
+      "new": "Nouveau",
+      "active": "Actif",
+      "atRisk": "À risque",
+      "idle": "Inactif",
+      "lead": "Lead",
+      "toContact": "À contacter",
+      "buyers": "Acheteurs"
+    },
+    "contact": "Suivi",
+    "contactTitle": "Suivi",
+    "contactStatusLabel": "Statut du suivi",
+    "contactStatus": {
+      "none": "Non marqué",
+      "to_contact": "À contacter",
+      "contacted": "Contacté",
+      "snoozed": "Plus tard"
+    },
+    "lastContacted": "Dernier contact : {date}",
+    "save": "Enregistrer",
+    "saveError": "Enregistrement impossible. Réessayez.",
+    "privateNote": "Note privée",
+    "rating": "Note",
+    "paid": "Payé"
+  },
+  "BuyerOutreach": {
+    "write": "Écrire",
+    "template": "Modèle de mail",
+    "language": "Langue",
+    "subject": "Objet",
+    "message": "Message",
+    "copy": "Copier",
+    "copied": "Copié",
+    "unhappy": "Mécontent",
+    "noModel": "Pas encore de modèle",
+    "noSignal": "Pas de note",
+    "happy": "Content",
+    "from": "De",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "sentShort": "Envoyé",
+    "sent": "E-mail envoyé et client marqué comme contacté.",
+    "error_unconfigured": "L'envoi n'est pas configuré ici.",
+    "error_invalid": "Vérifie l'objet et le message.",
+    "error_not_found": "Ce compte n'existe plus.",
+    "error_suppressed": "Cette adresse a rejeté un e-mail ou l'a signalé comme spam : impossible de lui écrire.",
+    "error_blocked": "Cette adresse n'est pas dans la liste des destinataires de test.",
+    "error_failed": "L'e-mail n'a pas pu être envoyé. Réessaie.",
+    "email": {
+      "greeting": "Bonjour {name},",
+      "greetingPlain": "Bonjour,",
+      "model": "ton modèle de « {piece} »",
+      "modelPlain": "ton modèle 3D",
+      "piece": "« {piece} »",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nJe suis Jorge, d'easyrender. J'ai vu {model} et qu'il ne t'a pas plu{hasReason, select, yes { ({reason})} other {}}. Tu as raison, il n'est pas sorti comme il aurait dû, et je voulais t'écrire moi-même.\n\nTu me racontes ce que tu attendais et ce qui n'allait pas ? Ça m'aide beaucoup à le corriger.\n\nEn attendant, j'ai ajouté des crédits sur ton compte pour le refaire. Si tu veux, envoie-moi la photo en réponse à ce mail et je le lance moi-même avant, pour voir s'il sort mieux.\n\nMerci pour ta patience,\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
+      },
+      "noModel": {
+        "subject": "je t'aide avec ton premier modèle ?",
+        "body": "{greeting}\n\nJe suis Jorge, d'easyrender. Merci pour ton achat. J'ai vu que tu n'as encore généré aucun modèle et je voulais savoir si quelque chose t'a freiné : les vues ne rendaient pas bien, tu n'avais pas la bonne photo, ou tu n'as simplement pas eu le temps ?\n\nSi tu veux, envoie-moi une photo du produit en réponse à ce mail et je te prépare le premier.\n\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
+      },
+      "noSignal": {
+        "subject": "{piece} en 3D, ça te plaît ?",
+        "subjectPlain": "tes modèles 3D, ça te plaît ?",
+        "body": "{greeting}\n\nJe suis Jorge, d'easyrender. Merci pour ton achat. Je t'écris pour te demander ton avis sincère sur les modèles, surtout s'il est mauvais :\n\n- Est-ce qu'ils ressemblent à tes vraies pièces ? Qu'est-ce qui ne va pas ?\n- Où les utilises-tu ?\n\nEt si l'un d'eux n'est pas sorti comme tu l'attendais, dis-le-moi et je t'ajoute des crédits pour le refaire. Je ne veux pas que tu paies pour un modèle qui ne te sert pas.\n\nMerci,\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
+      },
+      "happy": {
+        "subject": "merci, et une question",
+        "body": "{greeting}\n\nJe suis Jorge, d'easyrender. J'ai vu que tu as bien noté {piece} et je voulais te remercier.\n\nTu me racontes à quoi il te sert ? Boutique en ligne, catalogue, autre chose ? Et s'il y a quelque chose en trop ou qui te manque, ça m'intéresse aussi.\n\nUne dernière chose : est-ce que ça te dérange si je cite ton avis sur le site, avec ou sans ton nom ?\n\nMerci,\nJorge\n\nSi tu préfères que je ne t'écrive plus, dis-le-moi et je ne le ferai plus."
+      }
+    }
   }
 }

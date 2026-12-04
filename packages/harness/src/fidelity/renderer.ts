@@ -184,9 +184,13 @@ function texel(texture: Pixels | null, uv: number[], info: TextureInfo | null): 
     texture.height - 1,
     Math.floor(wrap(v, info?.getWrapT() ?? 10497) * texture.height),
   );
+  const at = (y * texture.width + x) * 4;
   return [
-    ...texture.data.subarray((y * texture.width + x) * 4, (y * texture.width + x) * 4 + 4),
-  ].map((c) => c / 255);
+    texture.data[at] / 255,
+    texture.data[at + 1] / 255,
+    texture.data[at + 2] / 255,
+    texture.data[at + 3] / 255,
+  ];
 }
 
 export type FidelityCamera = { azimuth: number; elevation: number; distance?: number };
@@ -200,6 +204,49 @@ export type RenderView = {
   pixelWorldSize: number;
   project: (position: Vec) => Vec;
 };
+
+// What every camera shares: the vertex positions as one flat list, each face's normal, and the
+// box the object sits in. A search tries dozens of cameras on one scene, so this is worked out
+// once per scene instead of once per picture. A scene is never changed after it is read.
+type SceneGeometry = {
+  positions: Float64Array;
+  normals: Float64Array;
+  origin: Vec;
+  extent: number;
+};
+const geometries = new WeakMap<RenderScene, SceneGeometry>();
+
+function sceneGeometry(scene: RenderScene): SceneGeometry {
+  const known = geometries.get(scene);
+  if (known) return known;
+  const count = scene.triangles.length;
+  const positions = new Float64Array(count * 9);
+  const normals = new Float64Array(count * 3);
+  const low = [Infinity, Infinity, Infinity],
+    high = [-Infinity, -Infinity, -Infinity];
+  for (let t = 0; t < count; t++) {
+    const { vertices } = scene.triangles[t];
+    for (let k = 0; k < 3; k++)
+      for (let c = 0; c < 3; c++) {
+        const value = vertices[k].position[c];
+        positions[t * 9 + k * 3 + c] = value;
+        low[c] = Math.min(low[c], value);
+        high[c] = Math.max(high[c], value);
+      }
+    const n = normalize(
+      cross(
+        subtract(vertices[1].position, vertices[0].position),
+        subtract(vertices[2].position, vertices[0].position),
+      ),
+    );
+    normals.set(n, t * 3);
+  }
+  const origin = low.map((v, i) => (v + high[i]) / 2) as Vec;
+  const extent = Math.max(...high.map((v, i) => v - low[i]), 0.0001);
+  const geometry = { positions, normals, origin, extent };
+  geometries.set(scene, geometry);
+  return geometry;
+}
 
 // A bounded software rasterizer. Distance is in object-width units; omitted = orthographic.
 // Captured depth and triangle IDs allow visibility-checked transfer to the original UV atlas.
@@ -219,35 +266,42 @@ export function renderView(
   ];
   const right = normalize(cross([0, 1, 0], eye)),
     up = cross(eye, right);
-  const low = [Infinity, Infinity, Infinity],
-    high = [-Infinity, -Infinity, -Infinity];
-  for (const triangle of scene.triangles)
-    for (const v of triangle.vertices)
-      for (let c = 0; c < 3; c++) {
-        low[c] = Math.min(low[c], v.position[c]);
-        high[c] = Math.max(high[c], v.position[c]);
-      }
-  const origin = low.map((v, i) => (v + high[i]) / 2) as Vec;
-  const extent = Math.max(...high.map((v, i) => v - low[i]), 0.0001);
+  const geometry = sceneGeometry(scene);
+  const { positions, normals: faceNormals, origin, extent } = geometry;
   const distance = camera.distance ? Math.max(1, camera.distance) * extent : Infinity;
+  const isPerspective = Number.isFinite(distance);
+  const [ox, oy, oz] = origin;
+  // The same arithmetic as `dot(subtract(position, origin), axis)`, without allocating per vertex.
   const rawProject = (position: Vec): Vec => {
     const p = subtract(position, origin),
       z = dot(p, eye);
-    const perspective = Number.isFinite(distance) ? distance / (distance - z) : 1;
+    const perspective = isPerspective ? distance / (distance - z) : 1;
     return [dot(p, right) * perspective, dot(p, up) * perspective, z];
   };
+  // Raw projection of vertex `i` of the flat position list into `out` (x, y, z).
+  const rawInto = (i: number, out: Float64Array) => {
+    const p0 = positions[i * 3] - ox,
+      p1 = positions[i * 3 + 1] - oy,
+      p2 = positions[i * 3 + 2] - oz;
+    const z = p0 * eye[0] + p1 * eye[1] + p2 * eye[2];
+    const perspective = isPerspective ? distance / (distance - z) : 1;
+    out[0] = (p0 * right[0] + p1 * right[1] + p2 * right[2]) * perspective;
+    out[1] = (p0 * up[0] + p1 * up[1] + p2 * up[2]) * perspective;
+    out[2] = z;
+  };
+  const raw = new Float64Array(3);
   let minX = Infinity,
     maxX = -Infinity,
     minY = Infinity,
     maxY = -Infinity;
-  for (const triangle of scene.triangles)
-    for (const v of triangle.vertices) {
-      const [x, y] = rawProject(v.position);
-      minX = Math.min(minX, x);
-      maxX = Math.max(maxX, x);
-      minY = Math.min(minY, y);
-      maxY = Math.max(maxY, y);
-    }
+  const vertexCount = positions.length / 3;
+  for (let i = 0; i < vertexCount; i++) {
+    rawInto(i, raw);
+    minX = Math.min(minX, raw[0]);
+    maxX = Math.max(maxX, raw[0]);
+    minY = Math.min(minY, raw[1]);
+    maxY = Math.max(maxY, raw[1]);
+  }
   const scale = (size - 12) / Math.max(maxX - minX, maxY - minY, 0.0001);
   const center = [(minX + maxX) / 2, (minY + maxY) / 2];
   const project = (position: Vec): Vec => {
@@ -259,41 +313,47 @@ export function renderView(
   const triangleIds = new Int32Array(size * size).fill(-1);
   const gain = new Float32Array(size * size),
     bias = new Float32Array(size * size);
-  const edge = (a: Vec, b: Vec, x: number, y: number) =>
-    (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+  const half = size / 2;
+  const cx = center[0],
+    cy = center[1];
+  const screen = new Float64Array(9);
   for (let t = 0; t < scene.triangles.length; t++) {
     if (t % 1000 === 0 && Date.now() - start > 4000) throw new Error('QA raster budget exceeded');
     const { vertices, surface } = scene.triangles[t];
-    const v = vertices.map(({ position }) => project(position));
-    const area = edge(v[0], v[1], v[2][0], v[2][1]);
+    for (let k = 0; k < 3; k++) {
+      rawInto(t * 3 + k, raw);
+      screen[k * 3] = (raw[0] - cx) * scale + half;
+      screen[k * 3 + 1] = half - (raw[1] - cy) * scale;
+      screen[k * 3 + 2] = raw[2];
+    }
+    const [x0, y0, z0, x1, y1, z1, x2, y2, z2] = screen;
+    const area = (x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0);
     if (Math.abs(area) < 1e-8) continue;
-    const n = normalize(
-      cross(
-        subtract(vertices[1].position, vertices[0].position),
-        subtract(vertices[2].position, vertices[0].position),
-      ),
-    );
+    // The face normal does not depend on the camera: it is worked out once per scene.
+    const n: Vec = [faceNormals[t * 3], faceNormals[t * 3 + 1], faceNormals[t * 3 + 2]];
     if (!surface.isDoubleSided && dot(n, eye) <= 0) continue;
-    const bounds = [
-      Math.max(0, Math.floor(Math.min(...v.map((p) => p[0])))),
-      Math.min(size - 1, Math.ceil(Math.max(...v.map((p) => p[0])))),
-      Math.max(0, Math.floor(Math.min(...v.map((p) => p[1])))),
-      Math.min(size - 1, Math.ceil(Math.max(...v.map((p) => p[1])))),
-    ];
-    for (let y = bounds[2]; y <= bounds[3]; y++)
-      for (let x = bounds[0]; x <= bounds[1]; x++) {
-        let w = [
-          edge(v[1], v[2], x + 0.5, y + 0.5) / area,
-          edge(v[2], v[0], x + 0.5, y + 0.5) / area,
-          edge(v[0], v[1], x + 0.5, y + 0.5) / area,
-        ];
-        if (w.some((a) => a < 0)) continue;
-        if (Number.isFinite(distance)) {
-          w = w.map((a, i) => a / (distance - v[i][2]));
-          const total = w.reduce((sum, a) => sum + a, 0);
-          w = w.map((a) => a / total);
+    const boundX0 = Math.max(0, Math.floor(Math.min(x0, x1, x2))),
+      boundX1 = Math.min(size - 1, Math.ceil(Math.max(x0, x1, x2))),
+      boundY0 = Math.max(0, Math.floor(Math.min(y0, y1, y2))),
+      boundY1 = Math.min(size - 1, Math.ceil(Math.max(y0, y1, y2)));
+    for (let y = boundY0; y <= boundY1; y++)
+      for (let x = boundX0; x <= boundX1; x++) {
+        const px = x + 0.5,
+          py = y + 0.5;
+        let w0 = ((x2 - x1) * (py - y1) - (y2 - y1) * (px - x1)) / area,
+          w1 = ((x0 - x2) * (py - y2) - (y0 - y2) * (px - x2)) / area,
+          w2 = ((x1 - x0) * (py - y0) - (y1 - y0) * (px - x0)) / area;
+        if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+        if (isPerspective) {
+          w0 = w0 / (distance - z0);
+          w1 = w1 / (distance - z1);
+          w2 = w2 / (distance - z2);
+          const total = 0 + w0 + w1 + w2;
+          w0 = w0 / total;
+          w1 = w1 / total;
+          w2 = w2 / total;
         }
-        const z = w.reduce((sum, a, i) => sum + a * v[i][2], 0),
+        const z = 0 + w0 * z0 + w1 * z1 + w2 * z2,
           p = y * size + x;
         if (z <= depth[p]) continue;
         if (isMaskOnly && surface.isOpaque) {
@@ -302,6 +362,7 @@ export function renderView(
           triangleIds[p] = t;
           continue;
         }
+        const w = [w0, w1, w2];
         const interpolate = (key: 'uv' | 'mrUv') =>
           [0, 1].map((c) => w.reduce((sum, a, i) => sum + a * vertices[i][key][c], 0));
         const color = texel(surface.color, interpolate('uv'), surface.colorInfo);

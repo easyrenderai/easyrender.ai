@@ -5,6 +5,7 @@ import { ATTRIBUTION_KEYS, type Attribution, hasFirstTouch, pickAttribution } fr
 import { bindFirstModelEnrollment } from './first-model-experiment';
 import { assignedPricing, pricingSubject } from './pricing-experiment';
 import { reportError } from './report';
+import { queuePreviewFollowup } from './service-email';
 
 /** The existing anonymous ownership proof authorizes the preview, never stores attribution. */
 export async function signupAttribution(input: {
@@ -31,11 +32,16 @@ export async function signupAttribution(input: {
     where: { id: input.userId, AND: ATTRIBUTION_KEYS.map((key) => ({ [key]: null })) },
     data: attribution,
   });
-  if (preview)
+  if (preview) {
     await db().render.updateMany({
       where: { anonId: input.anonId, userId: null },
       data: { userId: input.userId },
     });
+    // A preview finished before signing up never planned its follow-up: it had no owner then.
+    await queuePreviewFollowup(preview.id).catch(() =>
+      reportError(new Error('Unable to plan the preview follow-up email'), { component: 'email' }),
+    );
+  }
   if (result.count) {
     try {
       const id = `analytics-signup:${input.userId}`;

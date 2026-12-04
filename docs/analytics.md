@@ -262,6 +262,44 @@ now assert no PostHog/GA collection, no GA config or cookies, and the denied bas
 
 ## Events and payment truth
 
+### Model feedback
+
+The authenticated owner's `/r/[id]` page shows an inline five-star rating below the finished
+3D viewer. Drafts, failed models, anonymous visitors and public-gallery viewers are excluded.
+Ratings 1–3 reveal optional reason chips (`shape`, `texture`, `proportions`, `other`); all ratings
+allow an optional comment of at most 1,000 characters. Only a successful explicit submission
+emits browser `model_feedback` through `captureBrowser`:
+
+| Property      | Meaning                                                   |
+| ------------- | --------------------------------------------------------- |
+| `model_id`    | The existing `Render.id` (also the render ID).            |
+| `rating`      | Integer from 1 to 5.                                      |
+| `reasons`     | Selected allowlisted reason codes; empty for ratings 4–5. |
+| `has_comment` | Whether trimmed free text was supplied.                   |
+
+The comment, account identity and contact information are never sent in this event. It uses the
+existing PostHog tool/consent gate, cookieless policy and sanitizer described above, with no new
+SDK, GA event or identity call. As with other browser product events, blocked/uninitialized
+analytics or closing the tab can prevent delivery; the database remains the source of truth.
+No event is emitted for a dismissal, failed save, reload or duplicate (`409 feedback_exists`).
+
+`POST /api/renders/[id]/feedback` delegates to framework-free core validation and persistence.
+It accepts `{ rating, reasons?, comment? }` or `{ dismissed: true }`, rejects unknown fields,
+and requires an authenticated owner and a ready model. The additive Prisma `ModelFeedback`
+table has `renderId` as its primary key and a cascading relation to `Render`; concurrent requests
+cannot create a second response. A null rating records dismissal, so both closure and submission
+stay remembered across sessions/devices. The page reads only a boolean; comments are absent
+from public render views and API receipts. Parameterized writes and generic failure messages
+keep submitted text out of application diagnostics. Sentry excludes feedback request events,
+traces and breadcrumbs so request bodies cannot export the comment. The table is created by the normal gated
+`prisma db push` release process; no data-loss override, backfill or new environment variable is
+needed. Rebuilding or editing the same render does not reset its feedback decision.
+
+Local coverage: core validation and Postgres integration tests exercise read-back, ownership,
+unfinished models and simultaneous submissions; route tests cover HTTP contracts; browser
+coverage exercises low/high ratings, optional details, keyboard control, retry, dismissal,
+reload, reduced motion and 375px/desktop layouts. Fixtures never call a paid render provider.
+
 Core transitions emit `preview_start`, `preview_ready` / `preview_failed`, `render_start`,
 `render_ready` / `render_failed`, `signup`, and `purchase`. Conditional database transitions
 allow only one terminal winner under polling/webhook races. The closed failure code is
@@ -298,6 +336,30 @@ produce a conversion. Subscription returns resolve their Stripe invoice read-onl
 a paid database record. The browser deduplicates purchase transaction IDs across reloads within
 the tab session. GA receives no application user ID. Amount and currency come from the paid
 Purchase snapshot; analytics does not change checkout prices or convert the charged currency.
+
+## Funnel events between preview and payment (#409)
+
+Browser events sent through `captureBrowser` (`apps/web/lib/analytics/funnel.ts`), so they follow
+the same consent, cookieless and pricing-variant rules as every other browser event, and send
+nothing without PostHog permission. Properties are ids, numbers and closed vocabularies: no
+emails, names or file names. They are not in the admin funnel, which counts database facts
+(signups, sheets, models, purchases); read them in PostHog.
+
+| Event                                | Where                                                                                                                      | Properties                               | Purpose                                                                                                   |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `try_cta_clicked`                    | A link into the try flow (`components/try-link.tsx`, header links, article CTAs)                                           | `placement`                              | Which entry point starts the free preview                                                                 |
+| `gate_viewed`                        | Render page, an anonymous owner's locked preview (`observeGate` in `browser.ts`)                                           | `render_id`                              | Visitors who reached the sign-up gate; once per render per tab, sent late if consent comes after the page |
+| `gate_dialog_opened`                 | Render page, the sign-up panel opened from the gate                                                                        | `render_id`, `trigger` (`save`, `build`) | Gate views that turn into a sign-up attempt, and which button                                             |
+| `build_blocked_insufficient_credits` | Render page "Add credits to build" (or the Credits link when packs are unavailable), library tile "Buy credits"            | `render_id`, `owed`, `balance`           | Signed-in owners who want a model and are short of credits                                                |
+| `ar_opened`                          | AR page "View in your room" and the viewer's own AR button (`ar_page`); the render page viewer's AR button (`render_page`) | `source`                                 | AR actually launched                                                                                      |
+| `ar_unavailable`                     | AR page, the button pressed where the browser cannot open AR                                                               | `device` (`ios`, `android`, `other`)     | Phones that miss AR                                                                                       |
+
+`placement` values: `hero` and `header` open `/try`; `header_nav` and `header_mobile` are the
+"Try" nav item on desktop and in the phone menu (also `/try`). `intro`, `closing`, `pricing`
+(pricing page and home pricing section), `ecommerce`, `article` and `render_page` (a public model,
+"Make your own") go to the home upload anchor (`#try`), whose hero button then opens `/try`, so one
+visitor can send two clicks: count users, not clicks, when chaining them. The page is in
+`$current_url`. The footer, hub, gallery and viewer tool links are not tracked.
 
 ## Export (read only)
 

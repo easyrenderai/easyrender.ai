@@ -3,7 +3,6 @@
   "apps/web/components/blog/post-card.tsx": ["export PostMeta"],
   "apps/web/components/prompt-bar.tsx": ["export prepare"],
   "apps/web/components/ui/badge.tsx": ["export badgeVariants"],
-  "apps/web/components/ui/button.tsx": ["export buttonVariants"],
   "apps/web/components/ui/dialog.tsx": [
     "export DialogClose",
     "export DialogOverlay",
@@ -23,7 +22,6 @@
   "apps/web/lib/seo/pages.ts": ["export MAX_TITLE_LENGTH"],
   "apps/web/lib/seo/routes.ts": ["export publishedLocales"],
   "apps/web/lib/service-email.ts": ["export authServiceUrl", "export serviceEmailLocale"],
-  "apps/web/lib/showcase.ts": ["type ShowcaseSlug"],
   "apps/web/lib/studio/catalog.ts": ["type EngineKey", "type Lod"],
   "apps/web/lib/studio/engine/studio.ts": ["export clamp01", "export cylinderWire"],
   "apps/web/lib/upscale-polling.ts": ["export UPSCALE_POLL_MS"],

@@ -50,7 +50,7 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
   await page.screenshot({ path: testInfo.outputPath('1-preview.png') });
 
   // 3. Saving the preview needs an account: one panel opens over the same page, no sign-up route.
-  await page.getByRole('button', { name: 'Save this model' }).click();
+  await page.getByRole('button', { name: 'Save your preview' }).click();
   const panel = page.getByRole('dialog');
   await expect(panel).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('1b-save-panel.png'), animations: 'disabled' });

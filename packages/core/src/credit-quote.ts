@@ -8,6 +8,7 @@ import {
   pricingFor,
   RENDER_CREDITS,
   SHEET_CREDITS,
+  TILE_REDRAW_CREDITS,
   UPSCALE_CREDITS,
   VIEW_POLISH_CREDITS,
 } from '@easyrender/harness';
@@ -34,6 +35,7 @@ export async function getCreditQuote(actor: Actor & { userId: string }) {
     render_credits: RENDER_CREDITS,
     render_credits_by_quality: { ...BUILD_QUALITY_CREDITS },
     sheet_credits: SHEET_CREDITS,
+    tile_redraw_credits: TILE_REDRAW_CREDITS,
     product_views_credits: PRODUCT_VIEWS_CREDITS,
     view_polish_credits: VIEW_POLISH_CREDITS,
     upscale_credits: UPSCALE_CREDITS,

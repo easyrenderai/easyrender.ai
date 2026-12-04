@@ -82,3 +82,14 @@ export function angleSheet(side = 1056): Buffer {
     return [tone, tone + ((localX | 0) % 40), 60 + index * 12];
   });
 }
+
+// One view on its own: a single block centred on white, like a tile the model draws again. It is
+// large enough, sharp enough and clear of the edges for the tile checks.
+export function tilePicture(side = 1024): Buffer {
+  return encodePng(side, side, (x, y) => {
+    const isObject = Math.abs(x - side / 2) < side * 0.3 && Math.abs(y - side / 2) < side * 0.32;
+    if (!isObject) return WHITE;
+    const shade = 90 + (((x >> 3) + (y >> 3)) % 2 ? 50 : 0);
+    return [shade + 60, Math.floor(shade * 0.7), 40];
+  });
+}

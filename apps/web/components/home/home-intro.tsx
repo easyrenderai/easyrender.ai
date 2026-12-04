@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { SiteLink as Link } from '@/components/site-link';
+import { TryLink } from '@/components/try-link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
@@ -23,10 +24,10 @@ export async function HomeIntro() {
         <p className="leading-relaxed text-muted-foreground text-pretty">{t('scope')}</p>
         <div className="flex flex-wrap gap-3 pt-1">
           <Button size="lg" asChild>
-            <Link href="#try">
+            <TryLink href="#try" placement="intro">
               {t('primaryCta')}
               <ArrowRight />
-            </Link>
+            </TryLink>
           </Button>
           <Button size="lg" variant="outline" asChild>
             <Link href="/explore">{t('secondaryCta')}</Link>
