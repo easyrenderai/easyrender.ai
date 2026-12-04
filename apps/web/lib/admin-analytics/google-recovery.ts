@@ -1,11 +1,8 @@
+import type { Locale } from '@/i18n/config';
 import { adminReturnPath, adminVerificationPath } from '@/lib/admin-analytics/navigation';
 import { authClient } from '@/lib/auth-client';
 
-export function startAdminGoogleRecovery(
-  hasGoogleAccount: boolean,
-  next: string,
-  locale: 'en' | 'es',
-) {
+export function startAdminGoogleRecovery(hasGoogleAccount: boolean, next: string, locale: Locale) {
   const target = adminReturnPath(next);
   const recovery = `${adminVerificationPath(target)}&locale=${locale}`;
   if (!hasGoogleAccount)

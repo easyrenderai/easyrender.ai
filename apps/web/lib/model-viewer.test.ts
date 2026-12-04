@@ -31,13 +31,15 @@ it('leaves an angle image below the model to load when it nears the screen', () 
   expect(html).toContain('decoding="async"');
 });
 
-it('labels the main download as an action and explains which format is for Apple', async () => {
+it('downloads GLB by default and keeps the other formats behind one arrow', async () => {
   const { ModelView } = await import('@/components/model-view');
   const html = renderToStaticMarkup(
     createElement(ModelView, { src: '/fixture.glb', name: 'Chair', downloadUrl: '/fixture.glb' }),
   );
   expect(html).toContain('href="/fixture.glb"');
-  expect(html).toContain('downloadGlb');
-  expect(html).toContain('downloadUsdz');
+  expect(html).toContain('downloadFormat');
+  expect(html).toContain('aria-label="otherFormats"');
+  // The other formats are in the menu, which only renders when it is opened.
+  expect(html).not.toContain('downloadUsdz');
   expect(html).not.toContain('BLEND');
 });

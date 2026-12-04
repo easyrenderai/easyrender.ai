@@ -18,9 +18,10 @@
       "try": "Try it",
       "pricing": "Pricing"
     },
-    "dashboard": "App",
+    "dashboard": "Overview",
     "account": "My account",
     "accountMenu": "Account menu",
+    "signOut": "Sign out",
     "creditsLink": "Credits",
     "buyCredits": "Buy credits",
     "creditsBalance": "{count, plural, one {# credit} other {# credits}}",
@@ -46,7 +47,7 @@
       "faq": "FAQ",
       "mcp": "MCP server",
       "apiKeys": "API keys",
-      "dashboard": "Dashboard",
+      "dashboard": "Overview",
       "signUp": "Sign up",
       "signIn": "Sign in",
       "guides": "Guides",
@@ -271,10 +272,8 @@
     "claudeAi": {
       "one": "Open claude.ai → Settings → Connectors → Add custom connector.",
       "two": "Paste this URL as the connector URL.",
-      "three": "Click Connect, sign in to Easy Render and allow access. No key needed.",
-      "note": "The same sign-in flow works with any OAuth-capable MCP client. Each connection creates a key you can revoke from Connectors."
+      "three": "Click Connect, sign in to Easy Render and allow access. No key needed."
     },
-    "wallet": "Your web app, API and MCP use the same account wallet. Paid operations use credits from that wallet; connecting or checking your balance costs no Easy Render credits. Your AI client may charge separately.",
     "codexOauth": "These commands open browser sign-in through OAuth. Use the same Easy Render account as this dashboard; no API key needs to be pasted.",
     "firstPromptTitle": "Your first prompt",
     "firstPrompt": "Use Easy Render to check my credit balance and current operation costs. Do not generate anything or spend credits yet.",
@@ -384,6 +383,8 @@
     },
     "render3d": "Create 3D model · {credits} credits",
     "tryAnother": "Try another photo",
+    "retry": "Retry",
+    "retrying": "Retrying…",
     "showInGallery": "Show in public gallery",
     "finishedOnly": "Finished models only",
     "errors": {
@@ -397,6 +398,7 @@
       "modelFailed": "We couldn’t create the 3D model.",
       "generationFailed": "We couldn’t finish this project.",
       "creditsReturned": "We’ve returned {credits, number} credits to your balance.",
+      "retryPhoto": "We couldn’t reuse the photo. Upload it again.",
       "buildStartRefunded": "We couldn’t start the 3D model. Any credits used to start it were returned.",
       "sheetStartRefunded": "We couldn’t start the new views. Your credits were returned.",
       "redrawStartRefunded": "We couldn’t regenerate the views. Your earlier preview is still there and your credits were returned.",
@@ -410,7 +412,6 @@
     "buyToRedraw": "Buy credits to redraw",
     "materials": {
       "title": "Materials",
-      "hint": "Change how each material looks. Saved changes are included in the GLB and USDZ downloads.",
       "loading": "Reading the materials of this model",
       "loadFailed": "Could not read the materials of this model.",
       "empty": "This model has no materials to edit.",
@@ -450,6 +451,7 @@
         "sheet_redraw": "View correction started",
         "build": "3D build started",
         "material": "Materials changed",
+        "size": "Size changed",
         "sheet_redraw_refund": "View correction refunded",
         "rebuild_standard": "Rebuilt in Standard, credits returned",
         "sheet_tile": "View redrawn",
@@ -458,11 +460,11 @@
       "credits": "{credits} credits"
     },
     "tabs": {
-      "views": "Views",
       "history": "History",
       "materials": "Materials",
       "use": "Use it",
-      "size": "Size"
+      "size": "Size",
+      "photos": "Photos"
     },
     "review": {
       "title": "What should I check before building?",
@@ -612,7 +614,6 @@
       "readyTitle": "Your 3D model is ready",
       "readyBody": "Rotate your model, check the materials and choose how to use it.",
       "failedTitle": "The project didn’t finish",
-      "failedBody": "See the details below.",
       "connection": "We couldn’t check the status. We’ll retry automatically.",
       "buildCost": "Creating the 3D model uses {credits} credits.",
       "correctingTitle": "Regenerating your views",
@@ -621,7 +622,8 @@
       "paidSheetBody": "You can review the views here when they’re ready.",
       "photoOnlyTitle": "Your photo is ready",
       "photoOnlyBody": "This project can build a 3D model directly from your photo.",
-      "creditBalance": "You have {balance} credits. This model needs {credits}."
+      "creditBalance": "You have {balance} credits. This model needs {credits}.",
+      "elapsed": "Running for {time}"
     },
     "modelLoading": "Loading 3D model…",
     "modelLoadError": "The 3D model could not load. Reload the page to try again.",
@@ -629,10 +631,16 @@
     "sheetLoadError": "The angle sheet could not load. Reload the page to try again.",
     "repeatedViewsFailure": "We could not generate distinct angles. Try another photo. Any credits charged were refunded.",
     "inconsistentStructureFailure": "The generated angles changed the shape of your object. Try another photo. Any credits charged were refunded.",
+    "safetyRefusalFailure": "We couldn’t create this from that photo. Try another photo. Any credits charged were refunded.",
     "downloadGlb": "Download GLB",
     "downloadUsdz": "USDZ for Apple",
+    "downloadFormat": "Download {format}",
+    "otherFormats": "Other formats",
     "rebuildStandard": "Rebuild in Standard, {credits, number} credits back",
-    "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once."
+    "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once.",
+    "backToLibrary": "Back to Library",
+    "openFullPage": "Open as a full page",
+    "close": "Close"
   },
   "PromptBar": {
     "steps": {
@@ -693,8 +701,7 @@
     "stillWaiting": "{count, plural, one {# item is} other {# items are}} still waiting.",
     "empty": {
       "title": "Drop your catalog photos here",
-      "body": "One photo per product. Each one gets a free preview, then generate them all in 3D at once.",
-      "cost": "Previews are free. 3D costs {credits} credits per item."
+      "body": "One photo per product. Each one gets a free preview, then generate them all in 3D at once."
     },
     "filters": {
       "all": "All",
@@ -735,7 +742,8 @@
       "outOfCredits": "Out of credits. Buy more to generate the rest.",
       "someFailed": "Some items could not start",
       "connection": "Some items could not start. Check your connection and try again.",
-      "sheetOutOfCredits": "Not enough credits for an angle sheet. Buy more to continue."
+      "sheetOutOfCredits": "Not enough credits for an angle sheet. Buy more to continue.",
+      "refresh": "We couldn’t refresh your renders. Trying again."
     },
     "generateSheet": "Angles · {credits}",
     "sheetAlt": "Every angle of {name}",
@@ -752,7 +760,6 @@
     "retrying": "Retrying…",
     "dismiss": "Dismiss",
     "estimate": {
-      "prices": "Previews are free. 3D costs {credits} credits per item.",
       "previewing": "{count, plural, one {# preview} other {# previews}} in progress.",
       "all": "Build {count, plural, one {# item} other {# items}} in 3D: {credits} of your {balance} credits.",
       "short": "Short by {credits} credits. Buy more"
@@ -790,21 +797,14 @@
         "generic": "Could not save the folder. Try again.",
         "move": "Could not move the item. Try again."
       }
-    }
+    },
+    "failedNote": "Failed. Any credits charged were refunded."
   },
   "ProductViews": {
-    "metaTitle": "Product views · Easy Render",
+    "metaTitle": "Photos · Easy Render",
     "title": "Product photos",
-    "subtitle": "Turn one photo into nine product images on a white background.",
-    "choose": "Choose a product photo",
-    "chooseHint": "JPEG, PNG, WebP or AVIF. Show the whole product.",
-    "noteLabel": "Describe the product (optional)",
-    "notePlaceholder": "Matte black metal frame, oak seat",
     "create": "Create product photos · {credits} credits",
     "buyCredits": "Buy credits to make product views",
-    "aiNote": "Views are AI-generated from your photo. Hidden sides are inferred, so check each view against the real product and polish any that is off.",
-    "recents": "Your product photos",
-    "empty": "No product photos yet. Upload a photo to create your first set.",
     "untitled": "Untitled product",
     "viewsReady": "{count} views ready",
     "progress": "{ready} of {total} views ready",
@@ -852,7 +852,6 @@
       "duplicate": "looks like another view"
     },
     "errors": {
-      "unreadable": "Could not read this photo",
       "create": "Could not make the product views. Try again in a minute.",
       "polish": "Could not polish this view. Try again in a minute.",
       "render": "Could not start the 3D render.",
@@ -860,7 +859,8 @@
       "polishRefunded": "We couldn’t correct this photo. Your credits were returned."
     },
     "creditBalance": "You have {balance} credits. This step needs {credits}.",
-    "buyToBuild": "Buy credits to create the 3D model"
+    "buyToBuild": "Buy credits to create the 3D model",
+    "failedShort": "Failed. Credits refunded."
   },
   "DashboardNav": {
     "overview": "Overview",
@@ -868,13 +868,11 @@
     "connectors": "Connectors",
     "credits": "Credits",
     "account": "Account",
-    "views": "Product photos",
     "profile": "Profile",
     "admin": "Admin",
     "agent": "Agent"
   },
   "AppShell": {
-    "model": "Model",
     "navLabel": "App navigation",
     "sidebar": "Sidebar",
     "collapseSidebar": "Collapse sidebar",
@@ -889,13 +887,22 @@
       "ready": "Ready",
       "failed": "Failed"
     },
-    "breadcrumb": "Breadcrumb",
     "panel": {
       "title": "Renders",
-      "ready": "Ready",
-      "inProgress": "In progress",
-      "needsAttention": "Needs attention",
-      "empty": "Renders show up here as you make them."
+      "actions": {
+        "rename": "Rename",
+        "delete": "Delete",
+        "more": "Actions for {name}",
+        "error": "That didn’t work. Try again.",
+        "busy": "This render is still being drawn. Delete it when it finishes.",
+        "renameTitle": "Rename render",
+        "nameLabel": "Name",
+        "save": "Save",
+        "cancel": "Cancel",
+        "deleteTitle": "Delete “{name}”?",
+        "deleteBody": "It leaves your account and its links stop working. Credits you spent or got back stay as they are.",
+        "untitled": "Untitled"
+      }
     },
     "preview": {
       "open": "Open",
@@ -905,8 +912,6 @@
       "neverUsed": "Not used yet",
       "signedIn": "Signed in",
       "credits": "Credits",
-      "inProgress": "In progress",
-      "ready": "Ready",
       "models": "Models",
       "building": "Building",
       "needYou": "Need you",
@@ -915,75 +920,16 @@
       "byAgents": "By agents",
       "balance": "Balance",
       "sheet": "Angle sheet",
-      "build": "Build 3D",
-      "agent": "Ask in plain words. Previews are free and paid steps ask first."
-    },
-    "toggleContext": "Toggle parts panel",
-    "context": {
-      "title": "Parts"
+      "build": "Build 3D"
     },
     "settings": {
-      "title": "Settings",
-      "profile": "Name, referral, emails",
-      "credits": "Balance and packs",
-      "connectors": "Agents, stores, automations"
+      "title": "Settings"
     }
-  },
-  "AppHome": {
-    "upload": "Upload a photo",
-    "heading": "Create a 3D model from a photo",
-    "hint": "JPG, PNG, WebP or AVIF, up to 4 MB. You can also paste.",
-    "dropOverlay": "Drop photo to attach",
-    "uploading": "Uploading…",
-    "errors": {
-      "type": "Use a JPG, PNG, WebP or AVIF photo.",
-      "upload": "The upload failed. Try again.",
-      "unreadable": "Could not read this photo."
-    },
-    "costNote": "Free preview. Creating the 3D model uses credits."
   },
   "NotFound": {
     "title": "Page not found",
     "description": "That page does not exist or has moved.",
     "home": "Go to the home page"
-  },
-  "Dashboard": {
-    "metaTitle": "Dashboard · Easy Render",
-    "title": "Dashboard",
-    "description": "Everything your agents and you have generated, in one place.",
-    "openLibrary": "Open library",
-    "justNow": "just now",
-    "tiles": {
-      "credits": "Credits",
-      "models": "3D models",
-      "inProgress": "In progress",
-      "byAgent": "Made by your agents"
-    },
-    "connect": {
-      "title": "Connect your agent",
-      "noKey": "Create a key on the Connectors page, paste the snippet into your agent, then ask it for 3D models. They will show up here.",
-      "unused": "You have a key but no agent has used it yet. Paste the snippet into your agent with your key.",
-      "createKey": "Create my key",
-      "manageKeys": "Manage keys"
-    },
-    "recent": {
-      "title": "Recent generations",
-      "description": "From your agents, the API and the web app.",
-      "empty": "Nothing yet. Ask your agent for a 3D model, or <link>upload photos to your library</link>."
-    },
-    "untitled": "Untitled render",
-    "source": {
-      "mcp": "Agent",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Drawing angles",
-      "preview_ready": "Preview ready",
-      "rendering": "Building 3D",
-      "ready": "3D ready",
-      "failed": "Failed"
-    }
   },
   "Connectors": {
     "metaTitle": "Connectors · Easy Render",
@@ -994,17 +940,14 @@
     "soon": {
       "shopify": {
         "title": "Shopify",
-        "body": "Request access to the Shopify app to create models from product photos and add an AR block to your theme.",
         "status": "By invitation"
       },
       "woo": {
         "title": "WooCommerce and PrestaShop",
-        "body": "Package and install the plugin for your platform. Use an API key to create models and show them on product pages.",
         "status": "Manual installation"
       },
       "listings": {
-        "title": "Listing sites",
-        "body": "Push models to your real estate listings and portals."
+        "title": "Listing sites"
       }
     },
     "setup": "See setup",
@@ -1022,14 +965,11 @@
     },
     "connect": {
       "title": "Connect your agent",
-      "created": "Your new key is filled into the API key snippets below. Copy it now: the key will not be shown again.",
-      "noKeys": "Use claude.ai or Codex to connect with browser sign-in. For the API key setup options, create a key and copy the snippet.",
-      "hasKeys": "For API key setup, replace {placeholder} with one of your keys. The claude.ai and Codex tabs use browser sign-in instead."
+      "created": "Your new key is filled into the API key snippets below. Copy it now: the key will not be shown again."
     },
     "createMyKey": "Create my key",
     "keys": {
       "title": "API keys",
-      "description": "One key per agent or tool, so you can see which one is in use and revoke it alone. Renders made with a key spend your credits.",
       "namePlaceholder": "Key name, e.g. Claude Code",
       "create": "Create",
       "none": "No keys yet.",
@@ -1075,13 +1015,11 @@
     "billing": "Billing",
     "referral": {
       "title": "Invite friends",
-      "description": "Share your link. When someone signs up with it and verifies their email, they get {welcome} credits. After that you earn {back, plural, one {# credit} other {# credits}} for every {spend} credits they spend.",
       "linkLabel": "Your referral link",
       "copy": "Copy link",
       "copied": "Copied",
       "copyError": "Could not copy. Select the link and copy it.",
       "stats": "{rewarded} joined · {pending} waiting to verify · {credits} credits earned",
-      "limit": "You earn from up to {max} friends.",
       "verifyFirst": "Verify your email to get your referral link."
     }
   },
@@ -1099,7 +1037,6 @@
     "bestValue": "Best value",
     "payg": {
       "title": "Pay as you go",
-      "description": "Buy the credits you need.",
       "note": "per credit",
       "features": {
         "downloads": "GLB and USDZ downloads",
@@ -1108,7 +1045,6 @@
       }
     },
     "pro": {
-      "description": "{credits} credits every month, about {count} models.",
       "note": "per month",
       "features": {
         "credits": "{credits} credits added each month",
@@ -1119,7 +1055,6 @@
     },
     "enterprise": {
       "title": "Enterprise",
-      "description": "Volume pricing, invoicing and a direct line to the team.",
       "price": "Custom",
       "features": {
         "volume": "Volume credit pricing",
@@ -1129,11 +1064,10 @@
       },
       "cta": "Book a call"
     },
-    "metaTitle": "Pricing: pay per 3D model · Easy Render",
+    "metaTitle": "Credits · Easy Render",
     "metaDescription": "Previews are free. A finished 3D model costs {credits} credits ({price}) and credits never expire. Pay as you go, or go Pro for {proCredits} credits a month.",
     "topUp": {
       "title": "Top up credits",
-      "description": "Buy extra credits at your {plan} plan’s rate, without changing your plan. The total is rounded to the nearest cent.",
       "noExpiry": "Top-up credits never expire."
     },
     "checkoutConfirmed": "Payment confirmed. We added {credits} credits to your balance.",
@@ -1277,7 +1211,7 @@
     },
     "google": "Continue with Google",
     "or": "or",
-    "legalNotice": "By creating an account, you agree to the <terms>Terms of Service</terms>. Read our <privacy>Privacy Policy</privacy> to understand how we use your data.",
+    "legalNotice": "By continuing, you agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
     "metaSignIn": "Sign in",
     "metaSignUp": "Create account",
     "referral": {
@@ -1543,9 +1477,9 @@
       "hull": "Convex hull"
     },
     "engines": {
-      "trellis": "TRELLIS",
-      "trellisSheet": "TRELLIS + angle sheet",
-      "tripo": "Tripo H3.1"
+      "trellis": "Standard 3D",
+      "trellisSheet": "Standard 3D + angle sheet",
+      "tripo": "Detailed 3D"
     }
   },
   "Hub": {
@@ -1686,7 +1620,7 @@
     "eyebrow": "Models",
     "title": "How Easy Render turns your photo into a 3D model",
     "description": "First we generate a free preview from several angles. When you choose to create the 3D model, we redraw the views at higher resolution and use them to build the textured file.",
-    "provider": "All three models run on Replicate.",
+    "provider": "We use the best image and 3D models available and switch when better ones ship.",
     "stepLabel": "Step {number}",
     "settingsTitle": "Settings",
     "sheet": {
@@ -1771,7 +1705,6 @@
       "emptyBody": "We’ll publish the results of our first test here.",
       "photos": "{photos} photos",
       "overall": "Overall pass rate",
-      "models": "{sheet}, then {build}",
       "passed": "{passed} of {total}",
       "report": "Full report"
     },
@@ -1829,9 +1762,7 @@
     "loading": "Loading…",
     "notInShopify": "Open this page from your Shopify admin.",
     "error": "Something went wrong: {message}",
-    "connectBody": "Connect your Easy Render account. Models for this store are paid with credits from that account.",
-    "connectButton": "Connect your Easy Render account",
-    "connectWaiting": "Finished? This page updates by itself.",
+    "connectButton": "Use an existing Easy Render account",
     "generate": "Generate 3D for {count} products ({credits} credits)",
     "starting": "Sending products… {count} sent",
     "balance": "Balance: {credits} credits",
@@ -1879,7 +1810,7 @@
   },
   "ShopifyConnect": {
     "title": "Connect {shop} to Easy Render",
-    "body": "Models for this store will be paid with credits from your Easy Render account.",
+    "body": "Models for this store will be paid with credits from your Easy Render account. Credits already bought for this store move to it.",
     "signIn": "Sign in to continue",
     "button": "Connect store",
     "done": "Connected. Go back to Shopify and open the app.",
@@ -1888,9 +1819,6 @@
   },
   "AdminAnalytics": {
     "title": "Admin analytics",
-    "eyebrow": "Easy Render / internal intelligence",
-    "description": "Acquisition, revenue and product health. Every number carries its source.",
-    "internal": "Internal · restricted access",
     "labels": {
       "overview": "Overview",
       "revenue": "Revenue",
@@ -1899,8 +1827,11 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Gift credits",
       "adminNav": "Admin navigation",
+      "experiments": "Experiments",
+      "backToApp": "Back to app",
+      "more": "More",
       "all": "All",
       "auto": "Auto",
       "day": "Day",
@@ -2189,7 +2120,9 @@
       "checkoutWithoutPayment": "Credit checkout without later payment",
       "paidAfterCheckout": "Accounts with later payment",
       "paidSignupFunnelScope": "New paid-search accounts in the selected window, grouped by first-touch campaign. Counts unique accounts through period end. A claimed preview may precede signup. Checkout means a credit-purchase session created after signup and preview; it does not prove Stripe was opened. Subscription checkout starts are not stored here. Later payment means any positive payment after that credit checkout, not necessarily payment for that session. No anonymous-visitor conversion rate is inferred.",
-      "renderGallery": "Renders gallery"
+      "renderGallery": "Renders gallery",
+      "customers": "Customers",
+      "definition": "What this means"
     }
   },
   "CreditInvite": {
@@ -2240,41 +2173,41 @@
     "legacyOfferDescription": "Use the email that received the invitation. Verify it to claim your credits."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
-    "eyebrow": "Easy Render / administración",
-    "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
-    "internal": "Interno · acceso restringido",
-    "findTitle": "Buscar cuenta",
-    "findDescription": "Introduce el correo electrónico exacto de la persona.",
-    "email": "Correo electrónico",
-    "find": "Buscar usuario",
-    "searching": "Buscando…",
-    "balance": "Saldo actual · créditos",
-    "recentLedger": "Últimos movimientos",
-    "noEntries": "No hay movimientos todavía.",
-    "date": "Fecha",
-    "movement": "Créditos",
-    "ledgerReason": "Motivo",
-    "emptyState": "Busca una cuenta para ver su saldo y sus últimos movimientos.",
-    "giftTitle": "Añadir créditos",
-    "giftDescription": "El saldo se actualiza al confirmar y el movimiento queda registrado.",
-    "amount": "Cantidad de créditos",
+    "title": "Gift credits",
+    "eyebrow": "Easy Render / admin",
+    "description": "Find an account, review its movements and add credits with a recorded reason.",
+    "internal": "Internal · restricted access",
+    "findTitle": "Find an account",
+    "findDescription": "Enter the person’s exact email address.",
+    "email": "Email",
+    "find": "Find user",
+    "searching": "Searching…",
+    "balance": "Current balance · credits",
+    "recentLedger": "Latest movements",
+    "noEntries": "No movements yet.",
+    "date": "Date",
+    "movement": "Credits",
+    "ledgerReason": "Reason",
+    "emptyState": "Find an account to see its balance and latest movements.",
+    "giftTitle": "Add credits",
+    "giftDescription": "The balance updates when you confirm, and the movement is recorded.",
+    "amount": "Number of credits",
     "amountHint": "Max {max} credits (≈{models} 3D models).",
-    "reason": "Motivo (obligatorio)",
-    "review": "Revisar regalo",
-    "confirmTitle": "Confirmar regalo de créditos",
-    "confirmDescription": "Comprueba la cuenta, la cantidad y el motivo antes de continuar.",
-    "cancel": "Cancelar",
-    "confirm": "Confirmar y regalar",
-    "granting": "Añadiendo…",
-    "success": "Créditos añadidos correctamente. Nuevo saldo: {balance} créditos.",
-    "duplicate": "Esta solicitud ya se había procesado. Saldo actual: {balance} créditos.",
-    "invalid_email": "Introduce un correo electrónico válido.",
+    "reason": "Reason (required)",
+    "review": "Review gift",
+    "confirmTitle": "Confirm credit gift",
+    "confirmDescription": "Check the account, the amount and the reason before continuing.",
+    "cancel": "Cancel",
+    "confirm": "Confirm and gift",
+    "granting": "Adding…",
+    "success": "Credits added. New balance: {balance} credits.",
+    "duplicate": "This request was already processed. Current balance: {balance} credits.",
+    "invalid_email": "Enter a valid email address.",
     "invalid_amount": "Enter a whole number between 1 and {max}.",
-    "invalid_reason": "Introduce un motivo de hasta 500 caracteres.",
-    "invalid_key": "La solicitud no es válida. Vuelve a revisar el regalo.",
-    "not_found": "No encontramos ninguna cuenta con ese correo.",
-    "requestFailed": "No se pudo completar la solicitud. Inténtalo de nuevo."
+    "invalid_reason": "Enter a reason of up to 500 characters.",
+    "invalid_key": "The request is not valid. Review the gift again.",
+    "not_found": "We could not find an account with that email.",
+    "requestFailed": "The request could not be completed. Try again."
   },
   "McpLanding": {
     "meta": {
@@ -2728,7 +2661,6 @@
   },
   "ConnectionCheck": {
     "title": "Check your API key",
-    "description": "Confirm which account and permissions this key uses. This check does not generate anything or spend credits.",
     "verifyNew": "Verify new key",
     "keyLabel": "Or paste an existing API key",
     "checking": "Checking…",
@@ -3481,7 +3413,6 @@
   },
   "FirstModelAdmin": {
     "title": "First model experiment",
-    "description": "A: free angles, paid 3D. B: one free 3D model after account verification. Enrollment starts at the angle preview, before signup.",
     "start": "Start 14-day pilot",
     "pause": "Pause new offers",
     "resume": "Resume enrollment",
@@ -3493,10 +3424,9 @@
     "ended": "Enrollment closed",
     "rule": "The sample is twice the offer cap, assigned 50/50. Pausing honors existing offers. The cap is fixed once started; the deadline can be extended.",
     "extend": "Extend 7 days",
-    "cost": "Up to {amount} USD in estimated provider cost for the free-model group, including previews. Retries and infrastructure are additional.",
+    "cost": "Up to {amount} in estimated provider cost for the free-model group, including previews. Retries and infrastructure are additional.",
     "error": "Could not update the experiment. Check verification email availability and try again.",
     "busy": "Saving…",
-    "back": "Analytics",
     "window": "Observation window",
     "days": "{days} days",
     "variant": "Group",
@@ -3513,14 +3443,15 @@
     "economics": "Pilot totals to date",
     "enrolled": "Assigned",
     "granted": "Free grants",
-    "providerCost": "Recorded render cost (USD)",
+    "providerCost": "Recorded render cost",
     "revenue": "Collected revenue",
-    "net": "Revenue minus recorded render cost (USD)",
+    "net": "Revenue minus recorded render cost",
     "costCaveat": "These totals have unequal follow-up times and are diagnostic only. Render costs are estimates, may omit failed provider work, and exclude fees and infrastructure. Currencies are kept separate; no mixed-currency margin is calculated.",
     "download": "Download detailed report",
     "pricing": "The report also splits cohorts by the existing pricing experiment.",
     "unknown": "Not available",
-    "end": "Enrollment deadline"
+    "end": "Enrollment deadline",
+    "groupNote": "A: free angles, paid 3D. B: one free 3D model after account verification. Enrollment starts at the angle preview, before signup."
   },
   "ActivationErrors": {
     "unreadable": "We couldn’t read this photo. Choose another file.",
@@ -3764,10 +3695,10 @@
   },
   "BuildQuality": {
     "label": "Quality",
-    "low": "Low",
+    "low": "Standard",
     "medium": "Medium",
     "high": "High",
-    "lowHint": "Standard build. Quick, and right for most products.",
+    "lowHint": "Quick, and right for most products.",
     "mediumHint": "Colour and shape closer to your photo. Takes a few minutes longer.",
     "highHint": "The most detail and the biggest file. Takes the longest.",
     "credits": "{credits, number} credits"
@@ -3783,7 +3714,6 @@
     "step3": "See every angle"
   },
   "Agent": {
-    "metaTitle": "Agent",
     "chats": "Chats",
     "newChat": "New chat",
     "noChats": "No chats yet",
@@ -3792,8 +3722,6 @@
     "deleteTitle": "Delete this chat?",
     "deleteBody": "The messages are removed. Renders the agent made stay in your Library.",
     "cancel": "Cancel",
-    "emptyTitle": "What should we make?",
-    "emptyBody": "Attach a product photo and ask for a 3D model. The agent uses the same tools as any agent connected to Easy Render. Previews are free and every paid step asks you first.",
     "suggestions": {
       "credits": "What do my credits buy?",
       "library": "Show my latest renders"
@@ -3804,7 +3732,6 @@
     "placeholder": "Ask the agent",
     "send": "Send",
     "working": "Working",
-    "composerNote": "Messages cost a fraction of a credit. Previews are free and paid steps ask first.",
     "turnCost": "{credits, plural, one {# credit} other {# credits}} for this answer",
     "sheetAlt": "Angle sheet of the render",
     "openRender": "Open in Library",
@@ -3819,9 +3746,6 @@
     "approveFree": "{action}",
     "decline": "Not now",
     "addCredits": "Add credits",
-    "unavailableTitle": "The agent is not available yet",
-    "unavailableBody": "Chat with the agent is being set up. Everything else in the app works as usual.",
-    "toLibrary": "Open Library",
     "errors": {
       "insufficient_credits": {
         "title": "You are out of credits",
@@ -3852,7 +3776,7 @@
       "create_render": "Create preview",
       "get_render": "Check render",
       "render_3d": "Build 3D model",
-      "rebuild_standard": "Rebuild at Low quality",
+      "rebuild_standard": "Rebuild at Standard quality",
       "get_credits": "Check credits",
       "list_renders": "Find renders",
       "set_render_visibility": "Change visibility",
@@ -3866,12 +3790,18 @@
       "list_upscales": "Find enlargements",
       "polish_product_view": "Fix a product photo",
       "build_from_product_views": "Build 3D from product photos"
-    }
+    },
+    "deleteFailed": "Couldn’t delete the chat. Try again.",
+    "metaTitle": "Agent · Easy Render",
+    "emptyTitle": "What should we make?",
+    "unavailableTitle": "The agent is not available yet",
+    "unavailableBody": "Chat with the agent is being set up. Everything else in the app works as usual.",
+    "toLibrary": "Open Library"
   },
   "AdminInventory": {
     "renders": "Renders gallery",
     "buyers": "Buyers · lifetime",
-    "buyerEmail": "Masked email",
+    "buyerEmail": "Email",
     "buyerPurchases": "Purchases",
     "buyerPurchased": "Purchased credits",
     "buyerGifted": "Gifted credits (net)",
@@ -3961,5 +3891,120 @@
     "thanks": "Thanks for your feedback!",
     "close": "Close feedback",
     "error": "Could not save. Please try again."
+  },
+  "AdminCustomers": {
+    "title": "Customers",
+    "search": "Search by email or name",
+    "searchAction": "Search",
+    "exportCsv": "Export CSV",
+    "count": "{total} customers",
+    "email": "Email",
+    "name": "Name",
+    "signedUp": "Signed up",
+    "plan": "Plan",
+    "credits": "Credits",
+    "renders": "Renders",
+    "marketing": "Marketing consent",
+    "consent": {
+      "subscribed": "Subscribed",
+      "paused": "Paused",
+      "pending": "Pending",
+      "unsubscribed": "Unsubscribed",
+      "suppressed": "Suppressed",
+      "none": "Never opted in"
+    },
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Could not copy",
+    "empty": "No customers match this search.",
+    "pagination": "Pagination",
+    "pageCount": "Page {page} of {pages}",
+    "loading": "Loading customers…",
+    "loadError": "Customers could not be loaded.",
+    "retry": "Retry",
+    "used30d": "Used, 30 days",
+    "usedOfPlan": "{used} of {plan}",
+    "lastActive": "Last active",
+    "segmentColumn": "Status",
+    "segmentFilter": "Filter by status",
+    "segmentNote": "New: signed up this week. Active: built or spent credits in the last 30 days. At risk: subscribed but idle for 30 days or using under a fifth of the plan. Idle: used it once, quiet for 30 days. Lead: signed up, never built, never paid.",
+    "segment": {
+      "new": "New",
+      "active": "Active",
+      "atRisk": "At risk",
+      "idle": "Idle",
+      "lead": "Lead",
+      "toContact": "To contact",
+      "buyers": "Buyers"
+    },
+    "contact": "Follow-up",
+    "contactTitle": "Follow-up",
+    "contactStatusLabel": "Follow-up status",
+    "contactStatus": {
+      "none": "Not flagged",
+      "to_contact": "To contact",
+      "contacted": "Contacted",
+      "snoozed": "Later"
+    },
+    "lastContacted": "Last contacted {date}",
+    "save": "Save",
+    "saveError": "Could not save. Try again.",
+    "privateNote": "Private note",
+    "rating": "Rating",
+    "paid": "Paid",
+    "marketingNote": "Marketing consent shows whether the person opted in to promotional email: only “Subscribed” may receive it."
+  },
+  "BuyerOutreach": {
+    "write": "Write",
+    "template": "Template",
+    "language": "Language",
+    "subject": "Subject",
+    "message": "Message",
+    "copy": "Copy",
+    "copied": "Copied",
+    "unhappy": "Unhappy",
+    "noModel": "No model yet",
+    "noSignal": "No rating",
+    "happy": "Happy",
+    "from": "From",
+    "send": "Send",
+    "sending": "Sending…",
+    "sentShort": "Sent",
+    "sent": "Email sent and customer marked as contacted.",
+    "error_unconfigured": "Sending is not set up here.",
+    "error_invalid": "Check the subject and the message.",
+    "error_not_found": "This account no longer exists.",
+    "error_suppressed": "This address bounced or reported spam, so it cannot be emailed.",
+    "error_blocked": "This address is not on the test recipients list.",
+    "error_failed": "The email could not be sent. Try again.",
+    "email": {
+      "greeting": "Hi {name},",
+      "greetingPlain": "Hi,",
+      "model": "your “{piece}” model",
+      "modelPlain": "your 3D model",
+      "piece": "“{piece}”",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. I saw {model} and that it didn't work for you{hasReason, select, yes { ({reason})} other {}}. You're right, it didn't come out as it should, and I wanted to write to you myself.\n\nCould you tell me what you expected and what went wrong? It really helps us fix it.\n\nIn the meantime I've added credits to your account so you can redo it. Or reply with the photo and I'll run it myself first to see if it comes out better.\n\nThanks for your patience,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "noModel": {
+        "subject": "can I help with your first model?",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. Thanks for your purchase. I noticed you haven't generated a model yet and wanted to ask if something got in the way: the views didn't look right, you didn't have the right photo, or you just haven't had time?\n\nIf you like, reply with a photo of the product and I'll prepare the first one for you.\n\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "noSignal": {
+        "subject": "how did {piece} turn out in 3D?",
+        "subjectPlain": "how did your 3D models turn out?",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. Thanks for your purchase. I'm writing to ask for your honest opinion of the models, especially if it's bad:\n\n- Do they look like your real pieces? What's off?\n- Where are you using them?\n\nAnd if any of them didn't come out the way you expected, tell me and I'll add credits so you can redo it. I don't want you paying for a model you can't use.\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "happy": {
+        "subject": "thank you, and a question",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. I saw you rated {piece} well and wanted to say thanks.\n\nWhat are you using it for? An online store, a catalogue, something else? And if there's anything you'd change or add, I'd love to hear it.\n\nOne more thing: would you mind if I quoted your opinion on the website, with or without your name?\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      }
+    }
+  },
+  "AppState": {
+    "loading": "Loading",
+    "loadError": "This page didn’t load",
+    "retry": "Try again"
   }
 }

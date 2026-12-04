@@ -9,6 +9,7 @@ import type {
 import type { BuildQuality, PricingVariant, topupPricing } from '@easyrender/harness/pricing';
 import { useQuery } from '@tanstack/react-query';
 import {
+  ArrowLeft,
   Box,
   CircleCheck,
   Download,
@@ -16,9 +17,12 @@ import {
   Grid3x3,
   Loader2,
   Lock,
+  Maximize2,
   RefreshCw,
+  RotateCcw,
   Save,
   Sparkles,
+  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -30,6 +34,7 @@ import { ModelFeedback } from '@/components/model-feedback';
 import { ModelView } from '@/components/model-view';
 import { PaygPicker } from '@/components/payg-picker';
 import { PurchaseConversion } from '@/components/purchase-conversion';
+import { RenderActionsMenu } from '@/components/render-actions-menu';
 import { DATE_FORMAT, RenderDetail } from '@/components/render-detail';
 import { RenderHistory } from '@/components/render-history';
 import { RenderJourneyStatus } from '@/components/render-journey-status';
@@ -43,6 +48,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -56,11 +62,18 @@ import { UpscaleAction } from '@/components/upscale/upscale-action';
 import { latestUpscale, useUpscales } from '@/components/upscale/use-upscales';
 import { isLocale } from '@/i18n/config';
 import { useActivationError } from '@/lib/activation-errors';
-import { captureBrowser, observeGate, observeRender } from '@/lib/analytics/browser';
+import {
+  attribution,
+  attributionHeaders,
+  captureBrowser,
+  observeGate,
+  observeRender,
+} from '@/lib/analytics/browser';
 import { captureBuildBlocked, captureGateDialog, captureTryCta } from '@/lib/analytics/funnel';
 import { localizedAuthPath } from '@/lib/app-locale';
 import { newRenderHref } from '@/lib/new-render-href';
 import { startRenderPolling } from '@/lib/render-polling';
+import { renderTitle } from '@/lib/render-title';
 import { ROUTES } from '@/lib/seo/routes';
 import { correctionNote, SHEET_ISSUES, type SheetIssue } from '@/lib/sheet-correction';
 
@@ -71,6 +84,7 @@ const NOTE_MAX_LENGTH = 500;
 type Confirmation = NonNullable<Awaited<ReturnType<typeof confirmedPurchase>>>;
 
 export function RenderView({
+  layout = 'page',
   initial,
   edits,
   now,
@@ -80,10 +94,13 @@ export function RenderView({
   canExport = false,
   sampleDownload,
   initialQuality = 'low',
+  photosCredits,
   packs = null,
   checkout = null,
   hasFeedback = false,
 }: {
+  /** In the dialog over the Library or on the render's own page: the same layout, different chrome. */
+  layout?: 'page' | 'modal';
   initial: View;
   hasFeedback?: boolean;
   // The owner's history of this render, read on the server. A new step refreshes it.
@@ -97,6 +114,8 @@ export function RenderView({
   sampleDownload?: string;
   /** The quality picked in the prompt bar, shown selected on the build button. */
   initialQuality?: BuildQuality;
+  /** What a set of product photos costs, from the price list. The Photos tab needs it. */
+  photosCredits?: number;
   /** What the build button needs to open the credit packs in place. Without it, it links to Credits. */
   packs?: { variant: PricingVariant; rate: ReturnType<typeof topupPricing> } | null;
   /** The owner's return from buying those packs: the result is read from the database on the server. */
@@ -116,6 +135,7 @@ export function RenderView({
   const [hasConnectionError, setHasConnectionError] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  const [isRetrying, setIsRetrying] = useState(false);
   const [quality, setQuality] = useState<BuildQuality>(initialQuality);
   const [saving, setSaving] = useState(false);
   const [redrawError, setRedrawError] = useState<string | null>(null);
@@ -234,6 +254,43 @@ export function RenderView({
     }
   }
 
+  // A failed render starts again from the photo it was made from, as a new render, like the
+  // Library's Retry. The new page opens once the preview is on its way.
+  async function retry() {
+    setIsRetrying(true);
+    setError(null);
+    try {
+      const source = await fetch(`${base}/source`);
+      if (!source.ok) throw new Error('source');
+      const body = new FormData();
+      body.append('attribution', JSON.stringify(attribution()));
+      body.append('image', await source.blob(), 'source.jpg');
+      if (render.name) body.append('name', render.name);
+      if (render.prompt) body.append('prompt', render.prompt);
+      const response = await fetch('/api/renders', {
+        method: 'POST',
+        body,
+        headers: attributionHeaders(),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setError(localizedError(data, t('errors.retryPhoto')));
+        return;
+      }
+      captureBrowser('render_preview_created', {
+        source: 'render_retry',
+        has_prompt: Boolean(render.prompt),
+      });
+      // From the dialog the new render takes its place, so Back still returns to the Library.
+      if (layout === 'modal') router.replace(`/library/${data.id}`);
+      else router.push(`/r/${data.id}`);
+    } catch {
+      setError(t('errors.retryPhoto'));
+    } finally {
+      setIsRetrying(false);
+    }
+  }
+
   // A Medium or High model rebuilt in Standard, free: the credit difference comes back once.
   async function rebuild() {
     setStarting(true);
@@ -331,7 +388,32 @@ export function RenderView({
   // An angle sheet bought earlier already counts toward the price.
   const owed = Math.max(0, render.qualityCredits[quality] - render.credits);
   const base = `/api/renders/${render.id}`;
-  const title = render.name || render.prompt || t('untitled');
+  const title = renderTitle(render) || t('untitled');
+
+  // Why it failed, then whether credits came back. The sheet guards already say they were refunded.
+  const failureText =
+    render.status === 'failed'
+      ? [
+          render.failureReason === 'repeated_views'
+            ? t('repeatedViewsFailure')
+            : render.failureReason === 'inconsistent_structure'
+              ? t('inconsistentStructureFailure')
+              : render.failureReason === 'safety_refusal'
+                ? t('safetyRefusalFailure')
+                : t(
+                    render.failedStep === 'preview'
+                      ? 'errors.previewFailed'
+                      : render.failedStep === 'model'
+                        ? 'errors.modelFailed'
+                        : 'errors.generationFailed',
+                  ),
+          render.refundedCredits && !render.failureReason
+            ? t('errors.creditsReturned', { credits: render.refundedCredits })
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+      : undefined;
 
   const viewer =
     render.status === 'ready' ? (
@@ -342,31 +424,21 @@ export function RenderView({
         exportsUrl={owner && signedIn && canExport ? `${base}/exports` : null}
         editableRenderId={owner ? render.id : undefined}
         nextStepsHref={owner ? newHref : undefined}
+        photos={
+          owner && signedIn && photosCredits !== undefined
+            ? { credits: photosCredits, balance }
+            : undefined
+        }
         feedback={
           owner && signedIn && !hasFeedback ? (
             <ModelFeedback key={render.id} renderId={render.id} />
           ) : undefined
         }
       />
-    ) : owner && RUNNING.has(render.status) ? null : (
+    ) : owner && (RUNNING.has(render.status) || render.status === 'failed') ? null : (
       <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-xl border bg-muted/40 p-6 text-center text-muted-foreground sm:aspect-[4/3]">
         {render.status === 'failed' ? (
-          <p className="text-sm">
-            {render.failureReason === 'repeated_views'
-              ? t('repeatedViewsFailure')
-              : render.failureReason === 'inconsistent_structure'
-                ? t('inconsistentStructureFailure')
-                : t(
-                    render.failedStep === 'preview'
-                      ? 'errors.previewFailed'
-                      : render.failedStep === 'model'
-                        ? 'errors.modelFailed'
-                        : 'errors.generationFailed',
-                  )}
-            {Boolean(render.refundedCredits) &&
-              !render.failureReason &&
-              ` ${t('errors.creditsReturned', { credits: render.refundedCredits ?? 0 })}`}
-          </p>
+          <p className="text-sm">{failureText}</p>
         ) : RUNNING.has(render.status) ? (
           <>
             <Loader2 className="size-6 animate-spin" />
@@ -673,7 +745,7 @@ export function RenderView({
   const galleryToggle =
     signedIn && owner && !isGated && render.status !== 'failed' ? (
       <div className="flex items-center gap-2">
-        <Label htmlFor="public" className="text-muted-foreground">
+        <Label htmlFor="public" className="text-muted-foreground max-sm:sr-only">
           {t('showInGallery')}
         </Label>
         <Switch
@@ -688,6 +760,50 @@ export function RenderView({
         </span>
       </div>
     ) : undefined;
+
+  // The header's ends. The dialog has the expand and close icons. The page has a way back to the
+  // Library before the title. The owner can rename or delete from either.
+  const isModal = layout === 'modal';
+  const menu =
+    signedIn && owner ? (
+      <RenderActionsMenu
+        renderId={render.id}
+        name={renderTitle(render)}
+        isBusy={RUNNING.has(render.status)}
+        onRenamed={(name) => setRender((current) => ({ ...current, name: name || null }))}
+        onDeleted={() => {
+          router.replace('/library');
+          router.refresh();
+        }}
+      />
+    ) : null;
+  const leading =
+    !isModal && signedIn && owner ? (
+      <Button variant="ghost" size="icon-sm" className="-ms-1" asChild>
+        <Link href="/library" aria-label={t('backToLibrary')} title={t('backToLibrary')}>
+          <ArrowLeft />
+        </Link>
+      </Button>
+    ) : undefined;
+  const trailing = (
+    <>
+      {menu}
+      {isModal && (
+        <>
+          <Button variant="ghost" size="icon-sm" asChild>
+            <Link href={`/r/${render.id}`} aria-label={t('openFullPage')} title={t('openFullPage')}>
+              <Maximize2 />
+            </Link>
+          </Button>
+          <DialogClose asChild>
+            <Button variant="ghost" size="icon-sm" aria-label={t('close')} title={t('close')}>
+              <X />
+            </Button>
+          </DialogClose>
+        </>
+      )}
+    </>
+  );
 
   // The owner's action card is only drawn when something in it shows: a finished model with nothing
   // to rebuild has no actions left, and an empty card would be a stray box.
@@ -766,9 +882,15 @@ export function RenderView({
         </div>
       )}
       {render.status === 'failed' && (
-        <Button variant="outline" className="w-full" asChild>
-          <SiteLink href={newHref}>{t('tryAnother')}</SiteLink>
-        </Button>
+        <>
+          <Button className="w-full" onClick={retry} disabled={isRetrying}>
+            {isRetrying ? <Loader2 className="animate-spin" /> : <RotateCcw />}
+            {isRetrying ? t('retrying') : t('retry')}
+          </Button>
+          <Button variant="outline" className="w-full" asChild>
+            <SiteLink href={newHref}>{t('tryAnother')}</SiteLink>
+          </Button>
+        </>
       )}
       {error && (
         <Alert variant="destructive">
@@ -802,7 +924,13 @@ export function RenderView({
     <>
       <RenderDetail
         isInApp={signedIn}
-        isReviewingAngles={render.status === 'preview_ready'}
+        isModal={isModal}
+        leading={leading}
+        trailing={trailing}
+        // The angles stay in the middle until the model replaces them, so a build shows what it is made from.
+        isReviewingAngles={
+          render.status === 'preview_ready' || (owner && render.status === 'rendering')
+        }
         activity={
           owner ? (
             <RenderJourneyStatus
@@ -812,6 +940,8 @@ export function RenderView({
               isPaidSheet={isPaidSheet}
               isPhotoOnly={render.status === 'preview_ready' && !render.hasSheet}
               hasConnectionError={hasConnectionError}
+              stageStartedAt={render.stageStartedAt}
+              failureText={failureText}
             />
           ) : undefined
         }
@@ -822,6 +952,7 @@ export function RenderView({
         isViewerFirst={render.status === 'ready'}
         input={`${base}/source`}
         angles={angles}
+        hasAngles={render.status !== 'failed'}
         anglesUrl={
           render.hasPreview && !isGated ? `${base}/preview?v=${render.modelVersion}` : null
         }

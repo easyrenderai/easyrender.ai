@@ -115,4 +115,20 @@ describe('loadHarness', () => {
     await loadHarness({ fetchImpl: counting, now: 2000 });
     expect(calls).toBe(1);
   });
+
+  it('deduplicates concurrent cold-start loads', async () => {
+    let calls = 0;
+    const slow = ((url: string) => {
+      calls++;
+      return new Promise<Response>((resolve) =>
+        setTimeout(() => resolve(fakeFetch(skillsRoutes)(url) as unknown as Response), 10),
+      );
+    }) as typeof fetch;
+    const [a, b] = await Promise.all([
+      loadHarness({ fetchImpl: slow, now: 1000 }),
+      loadHarness({ fetchImpl: slow, now: 1000 }),
+    ]);
+    expect(a).toEqual(b);
+    expect(calls).toBe(2); // skills.json + 1 skill file, shared by both callers
+  });
 });

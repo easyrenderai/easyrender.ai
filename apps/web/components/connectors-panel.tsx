@@ -1,7 +1,7 @@
 'use client';
 
 import type { ApiKeyScope } from '@easyrender/core';
-import { KeyRound, Trash2 } from 'lucide-react';
+import { KeyRound, Loader2, Trash2 } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { type FormEvent, useId, useState } from 'react';
 import { ConnectionCheck } from '@/components/connection-check';
@@ -49,6 +49,8 @@ export function ConnectorsPanel({ initial, mcpUrl }: { initial: KeyRow[]; mcpUrl
   const [keys, setKeys] = useState(initial);
   const [created, setCreated] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // The key being revoked: its button waits, so a second press cannot send a second request.
+  const [revoking, setRevoking] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   function clearValidationError(field: string) {
@@ -95,10 +97,13 @@ export function ConnectorsPanel({ initial, mcpUrl }: { initial: KeyRow[]; mcpUrl
   }
 
   async function revoke(id: string) {
+    if (revoking) return;
     setError(null);
+    setRevoking(id);
     const response = await fetch(`/api/keys?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
     }).catch(() => null);
+    setRevoking(null);
     if (!response?.ok) {
       setError(t('errors.revoke'));
       return;
@@ -112,13 +117,7 @@ export function ConnectorsPanel({ initial, mcpUrl }: { initial: KeyRow[]; mcpUrl
       <Card className="min-w-0">
         <CardHeader>
           <CardTitle>{t('connect.title')}</CardTitle>
-          <CardDescription>
-            {created
-              ? t('connect.created')
-              : keys.length === 0
-                ? t('connect.noKeys')
-                : t('connect.hasKeys', { placeholder: 'er_your_key' })}
-          </CardDescription>
+          {created && <CardDescription>{t('connect.created')}</CardDescription>}
         </CardHeader>
         <CardContent className="space-y-4">
           {keys.length === 0 && !created && (
@@ -135,7 +134,6 @@ export function ConnectorsPanel({ initial, mcpUrl }: { initial: KeyRow[]; mcpUrl
       <Card>
         <CardHeader>
           <CardTitle>{t('keys.title')}</CardTitle>
-          <CardDescription>{t('keys.description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <form onSubmit={create} className="space-y-3" aria-busy={busy}>
@@ -150,6 +148,7 @@ export function ConnectorsPanel({ initial, mcpUrl }: { initial: KeyRow[]; mcpUrl
                   disabled={busy}
                 />
                 <Button type="submit" disabled={busy}>
+                  {busy && <Loader2 className="animate-spin" />}
                   {t('keys.create')}
                 </Button>
               </div>
@@ -305,10 +304,15 @@ export function ConnectorsPanel({ initial, mcpUrl }: { initial: KeyRow[]; mcpUrl
                   <Button
                     variant="ghost"
                     size="sm"
+                    disabled={revoking !== null}
                     onClick={() => revoke(key.id)}
                     aria-label={t('keys.revoke', { name: key.name })}
                   >
-                    <Trash2 className="size-4" />
+                    {revoking === key.id ? (
+                      <Loader2 className="size-4 animate-spin" />
+                    ) : (
+                      <Trash2 className="size-4" />
+                    )}
                   </Button>
                 </li>
               );

@@ -84,7 +84,10 @@ test('inline model feedback: keyboard, errors, persistence, ownership and narrow
   await expect(page.getByText('Thanks for your feedback!', { exact: true })).toBeVisible();
   await expect(page.getByText('Thanks for your feedback!', { exact: true })).toBeFocused();
   await expect(page.getByLabel('Comment (optional)')).toHaveCount(0);
+  // Resizing keeps the thanks on screen until it is closed.
   await page.setViewportSize({ width: 375, height: 1000 });
+  await expect(page.getByText('Thanks for your feedback!', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Close feedback' }).click();
   await expect(prompt).toHaveCount(0);
   expect(
     (

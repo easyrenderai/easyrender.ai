@@ -63,19 +63,25 @@ export const replicate = () => createReplicate(config.replicateToken());
 export const extension = (contentType: string) =>
   contentType.split('/')[1]?.replace('jpeg', 'jpg') ?? 'bin';
 
-export function canAccess(render: Pick<Render, 'userId' | 'anonId'>, actor: Actor): boolean {
+export function canAccess(
+  render: Pick<Render, 'userId' | 'anonId' | 'deletedAt'>,
+  actor: Actor,
+): boolean {
+  if (render.deletedAt) return false;
   if (render.userId) return render.userId === actor.userId;
   return Boolean(render.anonId && render.anonId === actor.anonId);
 }
 
 // Finished renders are in the public gallery unless their owner hid them.
-export const isListed = (render: Pick<Render, 'isPublic' | 'status' | 'glbKey'>) =>
-  render.isPublic && render.status === 'ready' && Boolean(render.glbKey);
+export const isListed = (render: Pick<Render, 'isPublic' | 'status' | 'glbKey' | 'deletedAt'>) =>
+  !render.deletedAt && render.isPublic && render.status === 'ready' && Boolean(render.glbKey);
 
 // A store's product page embeds its models by link, so a finished link-shared render is viewable
 // by anyone who has the link even though it is not in the gallery.
-export const isShared = (render: Pick<Render, 'isLinkShared' | 'status' | 'glbKey'>) =>
-  render.isLinkShared && render.status === 'ready' && Boolean(render.glbKey);
+export const isShared = (
+  render: Pick<Render, 'isLinkShared' | 'status' | 'glbKey' | 'deletedAt'>,
+) =>
+  !render.deletedAt && render.isLinkShared && render.status === 'ready' && Boolean(render.glbKey);
 
 export const canView = (render: Render, actor: Actor) =>
   canAccess(render, actor) || isListed(render) || isShared(render);

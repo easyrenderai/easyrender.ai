@@ -19,7 +19,13 @@ import { storedQuality, withQuality } from './render-quality';
 import { storeViewModel } from './render-view-model';
 import { fail, TerminalRenderError } from './renders-fail';
 import { DAY_MS, harness, isUncertainStart, renderStage, replicate } from './renders-shared';
-import { SHEET_HEDGE_MS, startSheetHedge, startSheetPrediction } from './renders-sheet';
+import {
+  isHedgeableSheet,
+  rejectSheetDraw,
+  SHEET_HEDGE_MS,
+  startSheetHedge,
+  startSheetPrediction,
+} from './renders-sheet';
 import { recoverSheetTiles } from './renders-tiles';
 import { reportError } from './report';
 import { queuePreviewFollowup, queueRenderServiceEmail } from './service-email';
@@ -87,12 +93,19 @@ export async function advance(id: string): Promise<Render | null> {
             .get(storedQuality(render).sheetHedgeId as string)
             .catch(() => null)
         : null;
-      const chosen = chooseSheetPrediction(first, second);
+      // A draw that already failed the checks counts as failed, so the other one is waited for.
+      const rejected = storedQuality(render).sheetRejected;
+      const unlessRejected = (draw: Prediction): Prediction =>
+        rejected && draw.id === rejected.id
+          ? { ...draw, status: 'failed', error: rejected.reason }
+          : draw;
+      const chosen = chooseSheetPrediction(unlessRejected(first), second && unlessRejected(second));
       if (!chosen) {
-        // Still waiting. A slow first draw gets the faster model alongside it.
+        // Still waiting. A slow first draw of a free preview gets the faster model alongside it.
         if (
           !isSettled(first.status) &&
           !storedQuality(render).sheetHedge &&
+          isHedgeableSheet(render) &&
           age > SHEET_HEDGE_MS &&
           !stale
         )
@@ -101,15 +114,25 @@ export async function advance(id: string): Promise<Render | null> {
         return render;
       }
       const { prediction, other } = chosen;
-      // The draw that lost is not needed any more. Best effort: it is only a saving.
-      if (other && !isSettled(other.status))
-        await replicate()
-          .cancel(other.id)
-          .catch(() => null);
       const url = prediction.status === 'succeeded' ? sheetOutputUrl(prediction.output) : null;
       if (!url) throw new TerminalRenderError(prediction.error ?? `sheet ${prediction.status}`);
       const sheet = await download(url);
       const quality = await checkSheet(sheet, (await harness()).limits);
+      // The draw that lost is only stopped once the winner has passed the checks: a sheet that
+      // fails them must leave the other draw running as the way out. Best effort: it is only a
+      // saving.
+      if (quality.ok && other && !isSettled(other.status))
+        await replicate()
+          .cancel(other.id)
+          .catch(() => null);
+      if (!quality.ok && other && ['starting', 'processing', 'succeeded'].includes(other.status)) {
+        // Remember the bad draw, then take the other one: waiting for it, or checking it now.
+        await rejectSheetDraw(render, {
+          id: prediction.id,
+          reason: `sheet rejected (${quality.code}): ${quality.message}`,
+        });
+        return advance(id);
+      }
       if (
         !quality.ok &&
         ['sheet_repeated_views', 'sheet_inconsistent_structure'].includes(quality.code) &&
@@ -207,7 +230,12 @@ export async function advance(id: string): Promise<Render | null> {
             `${render.buildQuality ? BUILD_MODEL_2.name : BUILD_MODEL.name} ${prediction.status}`,
         );
       const glb = await download(url);
-      const quality = checkGlb(glb);
+      // The angle sheet says whether a thin model is a flat product or a broken slab. The paid
+      // redraw, when there is one, is the sheet the build ran from.
+      const sheets = storedQuality(render);
+      const quality = checkGlb(glb, {
+        sheetThinness: (sheets.finalSheet ?? sheets.draftSheet)?.thinness,
+      });
       if (!quality.ok)
         throw new TerminalRenderError(`model rejected (${quality.code}): ${quality.message}`);
       const finished = await finishMaterialFidelity(glb, render);
@@ -257,11 +285,18 @@ export async function advance(id: string): Promise<Render | null> {
       (current?.status === 'drafting' || current?.status === 'rendering')
     ) {
       await fail(id, error, render);
-    } else if (await claimPollFailureReport(id)) {
+    } else if (!isTransientTimeout(error) && (await claimPollFailureReport(id))) {
       reportError(error, { renderId: id, stage: 'render_poll_retryable' });
     }
   }
   return db().render.findUnique({ where: { id } });
+}
+
+// A fetch that hit its own AbortSignal.timeout (a slow provider download) clears on the next poll.
+// A render that never recovers goes stale and fails through fail(), which reports it, so the
+// timeout alone is not worth a Sentry event.
+function isTransientTimeout(error: unknown): boolean {
+  return error instanceof Error && error.name === 'TimeoutError';
 }
 
 // A retryable poll failure (provider read outage, a download that dropped) repeats on every poll

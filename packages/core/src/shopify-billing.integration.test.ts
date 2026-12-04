@@ -100,6 +100,8 @@ run('shopify billing (real database)', () => {
     process.env.BETTER_AUTH_SECRET = 'test-secret-test-secret-test-secret';
     await db().shopifyPurchase.deleteMany({ where: { shop: SHOP } });
     await db().shopifyShop.deleteMany({ where: { shop: SHOP } });
+    // Each test starts as a fresh install: the account an earlier test made for the shop is let go.
+    await db().user.updateMany({ where: { shopifyShop: SHOP }, data: { shopifyShop: null } });
   });
 
   afterAll(async () => {
@@ -238,18 +240,60 @@ run('shopify billing (real database)', () => {
     expect(await balance(userId)).toBe(0);
   });
 
-  it('refuses a pack that is not for sale and a shop with no easyrender account', async () => {
+  it('refuses a pack that is not for sale', async () => {
     const { createShopifyPurchase } = await import('./shopify-billing');
     const shopify = fakeShopify();
-    await openShop(shopify);
-    await expect(
-      createShopifyPurchase(SHOP, sessionToken(), { credits: pack }, shopify.impl),
-    ).rejects.toMatchObject({ code: 'not_linked' });
     await openShop(shopify, await newUser());
     await expect(
       createShopifyPurchase(SHOP, sessionToken(), { credits: pack + 1 }, shopify.impl),
     ).rejects.toMatchObject({ code: 'bad_pack' });
     expect(shopify.created).toHaveLength(0);
+  });
+
+  it('a store with no easyrender account buys a pack onto its own account', async () => {
+    const { createShopifyPurchase, settleShopifyPurchase } = await import('./shopify-billing');
+    const shopify = fakeShopify();
+    await openShop(shopify);
+    await createShopifyPurchase(SHOP, sessionToken(), { credits: pack }, shopify.impl);
+    const row = await db().shopifyPurchase.findFirstOrThrow({ where: { shop: SHOP } });
+    chargeOf(shopify, row.chargeId).status = 'ACTIVE';
+    expect(await settleShopifyPurchase(row.chargeId, shopify.impl)).toBe('active');
+    const own = await db().user.findUniqueOrThrow({ where: { shopifyShop: SHOP } });
+    expect(row.userId).toBe(own.id);
+    expect(own.credits).toBe(pack);
+  });
+
+  it('stops crediting test charges for the day once all stores together reached the limit', async () => {
+    const { createShopifyPurchase, settleShopifyPurchase } = await import('./shopify-billing');
+    const seedShop = 'seed-dev-stores.myshopify.com';
+    const seeder = await newUser();
+    // Twenty development stores already took their free test pack in the last day.
+    await db().shopifyPurchase.createMany({
+      data: Array.from({ length: 20 }, (_, index) => ({
+        shop: seedShop,
+        userId: seeder,
+        chargeId: `gid://shopify/AppPurchaseOneTime/seed-${seeder}-${index}`,
+        credits: pack,
+        amountCents: paygPriceCents(pack),
+        status: 'active',
+        isTest: true,
+        creditedAt: new Date(),
+      })),
+    });
+    try {
+      const shopify = fakeShopify({ isDevelopmentStore: true });
+      await openShop(shopify);
+      await createShopifyPurchase(SHOP, sessionToken(), { credits: pack }, shopify.impl);
+      const row = await db().shopifyPurchase.findFirstOrThrow({ where: { shop: SHOP } });
+      chargeOf(shopify, row.chargeId).status = 'ACTIVE';
+      expect(await settleShopifyPurchase(row.chargeId, shopify.impl)).toBe('active');
+      expect(await balance(row.userId)).toBe(0);
+      expect(
+        await db().shopifyPurchase.findUniqueOrThrow({ where: { chargeId: row.chargeId } }),
+      ).toMatchObject({ status: 'active', isTest: true, creditedAt: null });
+    } finally {
+      await db().shopifyPurchase.deleteMany({ where: { shop: seedShop } });
+    }
   });
 
   it('does not credit a charge whose price is not the pack price', async () => {
@@ -308,7 +352,7 @@ run('shopify billing (real database)', () => {
     const row = await db().shopifyPurchase.findFirstOrThrow({ where: { shop: SHOP } });
 
     const waiting = await shopifyOverview(SHOP, sessionToken(), impl);
-    expect(waiting).toMatchObject({ isLinked: true, balance: 5, hasPendingPurchase: true });
+    expect(waiting).toMatchObject({ account: 'linked', balance: 5, hasPendingPurchase: true });
     chargeOf(shopify, row.chargeId).status = 'ACTIVE';
     const done = await shopifyOverview(SHOP, sessionToken(), impl);
     expect(done).toMatchObject({ balance: 5 + pack, hasPendingPurchase: false });

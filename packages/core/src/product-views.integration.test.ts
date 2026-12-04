@@ -30,6 +30,8 @@ const fake = vi.hoisted(() => ({
   downloadGate: null as Promise<void> | null,
   onDownload: null as (() => void) | null,
   startGate: null as Promise<void> | null,
+  // HTTP statuses the next starts are rejected with, one per start, before any prediction exists.
+  startRejections: [] as number[],
   onStart: null as (() => void) | null,
   // What the next prediction of a kind answers with: 'succeeded' (default) or 'failed'.
   next: { sheet: [] as string[], redraw: [] as string[], upscale: [] as string[] },
@@ -38,61 +40,71 @@ const fake = vi.hoisted(() => ({
   makeUpscale: (() => new Uint8Array()) as () => Uint8Array,
 }));
 
-vi.mock('@easyrender/harness', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@easyrender/harness')>()),
-  loadHarness: async () => DEFAULT_HARNESS,
-  download: async (url: string) => {
-    fake.onDownload?.();
-    if (fake.downloadGate) await fake.downloadGate;
-    if (fake.hasDownloadFailure) throw new Error('temporary image download outage');
-    return fake.outputs.get(url) ?? new Uint8Array();
-  },
-  createReplicate: () => ({
-    upload: async () => `https://replicate.test/file/${++fake.counter}`,
-    start: async (path: string, body: { input?: Record<string, unknown>; version?: string }) => {
-      fake.starts.push({ path, body });
-      const id = `pred_${crypto.randomUUID()}`;
-      // Nano Banana 2.1 draws both the 2K set sheet and the 1K single-view redraws; Lite is the
-      // redraw's fallback.
-      const kind: Plan['kind'] = path.includes('nano-banana-2.1')
-        ? body.input?.resolution === '2K'
-          ? 'sheet'
-          : 'redraw'
-        : path.includes('nano-banana-2-lite')
-          ? 'redraw'
-          : path === ENLARGE_MODEL.path
-            ? 'upscale'
-            : 'build';
-      const queue = kind === 'build' ? [] : fake.next[kind];
-      const status = queue.shift() ?? 'succeeded';
-      fake.plans.set(id, { kind, status });
-      if (status === 'succeeded' && kind !== 'build') {
-        const bytes =
-          kind === 'sheet'
-            ? fake.makeSheet()
-            : kind === 'redraw'
-              ? fake.makeRedraw()
-              : fake.makeUpscale();
-        fake.outputs.set(`https://replicate.test/out/${id}`, bytes);
-      }
-      fake.onStart?.();
-      if (fake.startGate) await fake.startGate;
-      return { id };
+vi.mock('@easyrender/harness', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@easyrender/harness')>();
+  return {
+    ...original,
+    loadHarness: async () => DEFAULT_HARNESS,
+    download: async (url: string) => {
+      fake.onDownload?.();
+      if (fake.downloadGate) await fake.downloadGate;
+      if (fake.hasDownloadFailure) throw new Error('temporary image download outage');
+      return fake.outputs.get(url) ?? new Uint8Array();
     },
-    get: async (id: string) => {
-      fake.onRead?.();
-      if (fake.readGate) await fake.readGate;
-      if (fake.hasReadFailure) throw new Error('temporary provider outage');
-      const plan = fake.plans.get(id) as Plan;
-      return {
-        id,
-        status: plan.kind === 'build' ? 'processing' : plan.status,
-        output: `https://replicate.test/out/${id}`,
-        error: plan.status === 'failed' ? 'model error' : null,
-      };
-    },
-  }),
-}));
+    createReplicate: () => ({
+      upload: async () => `https://replicate.test/file/${++fake.counter}`,
+      start: async (path: string, body: { input?: Record<string, unknown>; version?: string }) => {
+        fake.starts.push({ path, body });
+        const rejection = fake.startRejections.shift();
+        if (rejection)
+          throw new original.ProviderRequestError(
+            `Replicate POST ${path}: ${rejection}`,
+            true,
+            rejection,
+          );
+        const id = `pred_${crypto.randomUUID()}`;
+        // Nano Banana 2.1 draws both the 2K set sheet and the 1K single-view redraws; Lite is the
+        // redraw's fallback.
+        const kind: Plan['kind'] = path.includes('nano-banana-2.1')
+          ? body.input?.resolution === '2K'
+            ? 'sheet'
+            : 'redraw'
+          : path.includes('nano-banana-2-lite')
+            ? 'redraw'
+            : path === ENLARGE_MODEL.path
+              ? 'upscale'
+              : 'build';
+        const queue = kind === 'build' ? [] : fake.next[kind];
+        const status = queue.shift() ?? 'succeeded';
+        fake.plans.set(id, { kind, status });
+        if (status === 'succeeded' && kind !== 'build') {
+          const bytes =
+            kind === 'sheet'
+              ? fake.makeSheet()
+              : kind === 'redraw'
+                ? fake.makeRedraw()
+                : fake.makeUpscale();
+          fake.outputs.set(`https://replicate.test/out/${id}`, bytes);
+        }
+        fake.onStart?.();
+        if (fake.startGate) await fake.startGate;
+        return { id };
+      },
+      get: async (id: string) => {
+        fake.onRead?.();
+        if (fake.readGate) await fake.readGate;
+        if (fake.hasReadFailure) throw new Error('temporary provider outage');
+        const plan = fake.plans.get(id) as Plan;
+        return {
+          id,
+          status: plan.kind === 'build' ? 'processing' : plan.status,
+          output: `https://replicate.test/out/${id}`,
+          error: plan.status === 'failed' ? 'model error' : null,
+        };
+      },
+    }),
+  };
+});
 
 vi.mock('./storage', () => ({
   getFile: async (key: string) => fake.files.get(key) ?? new Uint8Array(),
@@ -198,6 +210,7 @@ run('product views (real database, scripted models)', { timeout: 15_000 }, () =>
     fake.onDownload = null;
     fake.startGate = null;
     fake.onStart = null;
+    fake.startRejections = [];
     fake.files.clear();
     fake.outputs.clear();
     fake.plans.clear();
@@ -217,6 +230,27 @@ run('product views (real database, scripted models)', { timeout: 15_000 }, () =>
 
   afterAll(async () => {
     await db().$disconnect();
+  });
+
+  it('makes product photos from the photo of a render the person owns, and no one else’s', async () => {
+    const { views } = await load();
+    const userId = await newUser(PRODUCT_VIEWS_CREDITS + 5);
+    const sourceKey = 'fake:sources/source.png:render';
+    fake.files.set(sourceKey, await picture(800, 400, COLOUR));
+    const render = await db().render.create({
+      data: { userId, sourceKey, name: 'Lounge armchair', status: 'ready' },
+    });
+    const set = await views.createViewSetFromRender(render.id, { userId });
+    expect(set.name).toBe('Lounge armchair');
+    expect(set.status).toBe('drafting');
+    expect(await balance(userId)).toBe(5);
+    expect((await settle(set.id, userId)).views).toHaveLength(9);
+
+    const other = await newUser(PRODUCT_VIEWS_CREDITS);
+    await expect(views.createViewSetFromRender(render.id, { userId: other })).rejects.toMatchObject(
+      { status: 404 },
+    );
+    expect(await balance(other)).toBe(PRODUCT_VIEWS_CREDITS);
   });
 
   it('keeps a drafting set paid and recoverable during a temporary provider read outage', async () => {
@@ -528,6 +562,36 @@ run('product views (real database, scripted models)', { timeout: 15_000 }, () =>
     const done = await settle(set.id, userId);
     expect(done.status).toBe('ready');
     expect(done.views.every((view) => view.key)).toBe(true);
+  });
+
+  it('draws the sheet with the fallback model when Replicate answers 500, without a second charge', async () => {
+    const userId = await newUser(PRODUCT_VIEWS_CREDITS);
+    fake.startRejections = [500];
+    const set = await create(userId);
+    expect(fake.starts.map((s) => s.path)).toEqual([
+      expect.stringContaining('nano-banana-2.1/'),
+      expect.stringContaining('nano-banana-2-lite/'),
+    ]);
+    expect(set.sheetPredictionId).toBeTruthy();
+    expect(await balance(userId)).toBe(0);
+    expect((await settle(set.id, userId)).status).toBe('ready');
+  });
+
+  it('refunds the whole set when the fallback is rejected too', async () => {
+    const userId = await newUser(PRODUCT_VIEWS_CREDITS);
+    fake.startRejections = [500, 500];
+    await expect(create(userId)).rejects.toMatchObject({ status: 502, code: 'upstream' });
+    expect(await balance(userId)).toBe(PRODUCT_VIEWS_CREDITS);
+    const stored = await db().viewSet.findFirstOrThrow({ where: { userId } });
+    expect(stored.status).toBe('failed');
+  });
+
+  it('does not retry a request the provider rejects as invalid', async () => {
+    const userId = await newUser(PRODUCT_VIEWS_CREDITS);
+    fake.startRejections = [422];
+    await expect(create(userId)).rejects.toMatchObject({ status: 502 });
+    expect(fake.starts).toHaveLength(1);
+    expect(await balance(userId)).toBe(PRODUCT_VIEWS_CREDITS);
   });
 
   it('retries a rejected sheet once, then refunds the whole set', async () => {

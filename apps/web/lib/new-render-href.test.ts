@@ -3,7 +3,7 @@ import { newRenderHref } from './new-render-href';
 
 describe('newRenderHref', () => {
   it('sends a signed-in person back into the app, not the marketing home', () => {
-    expect(newRenderHref(true)).toBe('/dashboard');
+    expect(newRenderHref(true)).toBe('/library');
   });
 
   it('sends a visitor to the upload box on the home page', () => {

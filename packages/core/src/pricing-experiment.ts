@@ -21,6 +21,12 @@ export async function pricingIdentity(
 ): Promise<string | null> {
   if (!userId) return anonId;
   const key = `${PRICING_FLAG}:identity:${userId}`;
+  // Steady-state reads hit the primary key without issuing a write; only first assignment upserts.
+  const existing = await db().verification.findUnique({
+    where: { id: key },
+    select: { value: true },
+  });
+  if (existing) return existing.value;
   const stored = await db().verification.upsert({
     where: { id: key },
     update: { id: key },

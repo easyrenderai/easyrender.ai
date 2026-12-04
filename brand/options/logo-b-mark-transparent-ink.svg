@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">easyrender.ai — Architectural Datum — icon mark</title>
+  <desc id="description">Two offset square frames suggest a floor plan, paired with a lighter, widely tracked geometric wordmark. Original hand-drawn paths; flat monochrome artwork.</desc>
+  <g fill="#0A0A0B">
+  <g id="mark">
+    <path d="M20 20H82V32H32V82H20Z"/>
+    <path fill-rule="evenodd" d="M46 46H108V108H46ZM58 58V96H96V58Z"/>
+  </g>
+  </g>
+</svg>

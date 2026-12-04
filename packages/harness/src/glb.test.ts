@@ -36,9 +36,9 @@ function makeGlb(materials: object[], bin = new Uint8Array([1, 2, 3, 4, 5, 6, 7,
 }
 
 describe('reading the materials of a GLB', () => {
-  it('lists the one material of a generated model with the glTF defaults', () => {
+  it('lists the one material of a generated model with the glTF defaults, shine not stated', () => {
     expect(readGlbMaterials(showcase('armchair'))).toEqual([
-      { index: 0, name: null, baseColor: [1, 1, 1], roughness: 1, metalness: 1 },
+      { index: 0, name: null, baseColor: [1, 1, 1], roughness: 1, metalness: 1, hasShine: false },
     ]);
   });
 
@@ -55,10 +55,38 @@ describe('reading the materials of a GLB', () => {
       { name: 'Steel' },
     ]);
     expect(readGlbMaterials(glb)).toEqual([
-      { index: 0, name: 'Oak', baseColor: [0.5, 0.25, 0], roughness: 0.7, metalness: 0 },
-      { index: 1, name: 'Steel', baseColor: [1, 1, 1], roughness: 1, metalness: 1 },
+      {
+        index: 0,
+        name: 'Oak',
+        baseColor: [0.5, 0.25, 0],
+        roughness: 0.7,
+        metalness: 0,
+        hasShine: true,
+      },
+      {
+        index: 1,
+        name: 'Steel',
+        baseColor: [1, 1, 1],
+        roughness: 1,
+        metalness: 1,
+        hasShine: false,
+      },
     ]);
     expect(readGlbMaterials(new Uint8Array(64))).toEqual([]);
+  });
+
+  it('does not call a shine stated when a texture shapes it or only one factor is written', () => {
+    const glb = makeGlb([
+      {
+        pbrMetallicRoughness: {
+          roughnessFactor: 1,
+          metallicFactor: 1,
+          metallicRoughnessTexture: { index: 1 },
+        },
+      },
+      { pbrMetallicRoughness: { roughnessFactor: 1 } },
+    ]);
+    expect(readGlbMaterials(glb).map((material) => material.hasShine)).toEqual([false, false]);
   });
 });
 
@@ -69,8 +97,15 @@ describe('applying material edits', () => {
       { index: 1, roughness: 0.3, metalness: 0, baseColor: [0.2, 0.4, 0.6] },
     ]);
     expect(readGlbMaterials(edited)).toEqual([
-      { index: 0, name: 'Oak', baseColor: [1, 1, 1], roughness: 1, metalness: 1 },
-      { index: 1, name: 'Steel', baseColor: [0.2, 0.4, 0.6], roughness: 0.3, metalness: 0 },
+      { index: 0, name: 'Oak', baseColor: [1, 1, 1], roughness: 1, metalness: 1, hasShine: false },
+      {
+        index: 1,
+        name: 'Steel',
+        baseColor: [0.2, 0.4, 0.6],
+        roughness: 0.3,
+        metalness: 0,
+        hasShine: true,
+      },
     ]);
     expect(new DataView(edited.buffer).getUint32(8, true)).toBe(edited.byteLength);
     expect(edited.byteLength % 4).toBe(0);

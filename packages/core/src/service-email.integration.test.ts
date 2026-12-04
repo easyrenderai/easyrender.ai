@@ -621,7 +621,7 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
         preview_followup: followup,
       },
     };
-    for (const mode of ['ownership', 'status', 'verification']) {
+    for (const mode of ['ownership', 'status', 'verification', 'deleted']) {
       const u = await users();
       const r = await db().render.create({
         data: {
@@ -643,6 +643,8 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
         await db().render.update({ where: { id: r.id }, data: { status: 'failed' } });
       if (mode === 'verification')
         await db().user.update({ where: { id: u.id }, data: { emailVerified: false } });
+      if (mode === 'deleted')
+        await db().render.update({ where: { id: r.id }, data: { deletedAt: new Date() } });
       await runServiceEmails(messages, fake);
       expect(
         (await db().serviceEmailDelivery.findFirstOrThrow({ where: { userId: u.id } })).status,
@@ -859,6 +861,19 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
     vi.setSystemTime(new Date(+now + 25 * 3600000));
     await runServiceEmails(texts, fake);
     expect(provider.label).not.toHaveBeenCalled();
+    expect(fake).not.toHaveBeenCalled();
+  });
+
+  it('cancels the follow-up for a deleted preview, whose link would be a 404', async () => {
+    const u = await users();
+    const piece = await preview(u.id);
+    await queuePreviewFollowup(piece.id);
+    await db().render.update({ where: { id: piece.id }, data: { deletedAt: new Date() } });
+    vi.setSystemTime(new Date(+now + 25 * 3600000));
+    await runServiceEmails(texts, fake);
+    expect(
+      (await db().serviceEmailDelivery.findFirstOrThrow({ where: { userId: u.id } })).status,
+    ).toBe('cancelled');
     expect(fake).not.toHaveBeenCalled();
   });
 

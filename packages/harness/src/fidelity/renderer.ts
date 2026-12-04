@@ -36,6 +36,15 @@ const cross = (a: Vec, b: Vec): Vec => [
 ];
 const dot = (a: Vec, b: Vec) => a.reduce((sum, v, i) => sum + v * b[i], 0);
 
+let dracoDecoder: ReturnType<typeof draco.createDecoderModule> | undefined;
+const getDracoDecoder = () => {
+  dracoDecoder ??= draco.createDecoderModule().catch((error) => {
+    dracoDecoder = undefined;
+    throw error;
+  });
+  return dracoDecoder;
+};
+
 export async function readRenderScene(bytes: Uint8Array, textureSize = 256): Promise<RenderScene> {
   const raw = readDocument(bytes);
   if (raw.json.images?.some((image) => image.uri && !image.uri.startsWith('data:image/')))
@@ -49,7 +58,7 @@ export async function readRenderScene(bytes: Uint8Array, textureSize = 256): Pro
     throw new Error('QA decoded resource budget exceeded');
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
     'meshopt.decoder': MeshoptDecoder,
-    'draco3d.decoder': await draco.createDecoderModule(),
+    'draco3d.decoder': await getDracoDecoder(),
   });
   const doc = await io.readBinary(bytes);
   const textures = new Map<Texture, Pixels>();

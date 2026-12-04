@@ -10,6 +10,7 @@ import {
   verifyApiKeyPrincipal,
 } from '@easyrender/core';
 import { headers as nextHeaders } from 'next/headers';
+import { cache } from 'react';
 import { isRoutableLocale } from '@/i18n/config';
 import { privacyRegion } from '@/lib/analytics/privacy-region';
 import { APP_LOCALE_COOKIE } from '@/lib/app-locale';
@@ -36,14 +37,22 @@ function ipHash(headers: Headers): string | null {
     .slice(0, 32);
 }
 
+// One Better Auth session lookup per server request, shared by currentUser and resolveViewerActor.
+const requestSession = cache(async () => auth().api.getSession({ headers: await nextHeaders() }));
+
+// Reads the visitor's anonymous id and country from request headers without touching the session DB.
+export function requestVisitorMeta(headers: Headers) {
+  return {
+    anonId: readCookie(headers, ANON_COOKIE),
+    ipHash: ipHash(headers),
+    geoCountry: privacyRegion(headers).country,
+  };
+}
+
 // A request is made by an API key holder, a signed-in user, an anonymous visitor, or a mix.
 export async function resolveActor(headers?: Headers, scope: ApiKeyScope = 'read'): Promise<Actor> {
   const h = headers ?? (await nextHeaders());
-  const base = {
-    anonId: readCookie(h, ANON_COOKIE),
-    ipHash: ipHash(h),
-    geoCountry: privacyRegion(h).country,
-  };
+  const base = requestVisitorMeta(h);
   const token = bearerToken(h);
   if (h.has('authorization')) {
     const principal = await verifyApiKeyPrincipal(token);
@@ -59,7 +68,7 @@ export async function resolveActor(headers?: Headers, scope: ApiKeyScope = 'read
     await consumeApiRateLimit(`api:${principal.id}`, 120);
     return actor;
   }
-  const session = await auth().api.getSession({ headers: h });
+  const session = headers ? await auth().api.getSession({ headers: h }) : await requestSession();
   const locale = readCookie(h, APP_LOCALE_COOKIE);
   return {
     ...base,
@@ -72,8 +81,9 @@ export async function resolveActor(headers?: Headers, scope: ApiKeyScope = 'read
 // Pages are for people. A request with a stale or wrong Authorization header (a crawler, an agent
 // replaying a key) is shown the page as an anonymous visitor instead of failing the render with a
 // 500. API routes keep calling `resolveActor`, which still rejects a bad key.
-export async function resolveViewerActor(): Promise<Actor> {
+export const resolveViewerActor = cache(async (): Promise<Actor> => {
   const h = await nextHeaders();
+  if (!h.has('authorization')) return resolveActor();
   try {
     return await resolveActor(h);
   } catch (error) {
@@ -82,12 +92,12 @@ export async function resolveViewerActor(): Promise<Actor> {
     withoutKey.delete('authorization');
     return resolveActor(withoutKey);
   }
-}
+});
 
-export async function currentUser() {
-  const session = await auth().api.getSession({ headers: await nextHeaders() });
+export const currentUser = cache(async () => {
+  const session = await requestSession();
   return session?.user ?? null;
-}
+});
 
 // The signed-in person for a route that a browser session, never an API key, may call.
 export async function requireUser() {

@@ -1,6 +1,12 @@
 import { NextRequest } from 'next/server';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { proxy } from '@/proxy';
+
+vi.mock('@/lib/admin-analytics/session', () => ({
+  adminSession: async () => ({ user: { email: 'admin@example.test', emailVerified: true } }),
+}));
+vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
+
 import { authProjectPath, localizedAuthPath } from './app-locale';
 
 const request = (path: string, cookie = '') =>
@@ -34,6 +40,19 @@ it('keeps indexed pages in the language of their URL and honors an explicit app 
     const response = await proxy(request(path, preferred));
     expect(response.headers.get('x-middleware-request-x-easyrender-locale')).toBe(locale);
   }
+});
+
+it('opens the admin in the language of its picker, then the saved preference, and remembers it', async () => {
+  const header = 'x-middleware-request-x-easyrender-locale';
+  const picked = await proxy(request('/admin/analytics?locale=de', 'er_app_locale=es'));
+  expect(picked.headers.get(header)).toBe('de');
+  expect(picked.cookies.get('er_app_locale')?.value).toBe('de');
+  const saved = await proxy(request('/admin/customers', 'er_app_locale=fr'));
+  expect(saved.headers.get(header)).toBe('fr');
+  const fresh = await proxy(request('/admin'));
+  expect(fresh.headers.get(header)).toBe('en');
+  const unknown = await proxy(request('/admin/gift-credits?locale=xx', 'er_app_locale=it'));
+  expect(unknown.headers.get(header)).toBe('it');
 });
 
 it('only uses supported auth paths for the selected language', () => {

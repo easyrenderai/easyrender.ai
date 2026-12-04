@@ -121,12 +121,13 @@ export async function flushPosthogEvents(options: { eventIds?: string[]; userId?
     );
     if (options.eventIds) break;
   }
+  // Scope retention cleanup to the requested ids/user so single-event flushes never scan the table.
+  const retentionCutoff = new Date(Date.now() - RETENTION);
   const old = await db().posthogDelivery.findMany({
     where: {
-      OR: [
-        { deliveredAt: { lt: new Date(Date.now() - RETENTION) } },
-        { deadAt: { lt: new Date(Date.now() - RETENTION) } },
-      ],
+      ...(options.eventIds ? { id: { in: options.eventIds.slice(0, 10) } } : {}),
+      ...(options.userId ? { userId: options.userId } : {}),
+      OR: [{ deliveredAt: { lt: retentionCutoff } }, { deadAt: { lt: retentionCutoff } }],
     },
     select: { id: true },
     take: 100,

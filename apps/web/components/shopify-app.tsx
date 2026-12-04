@@ -53,29 +53,28 @@ const FILTER_STATUSES: Record<Exclude<Filter, 'all'>, ProductStatus[]> = {
   attention: ['failed', 'needs_info', 'no_photo'],
 };
 
-type Overview =
-  | { isLinked: false; linkUrl: string }
-  | {
-      isLinked: true;
-      eligible: number;
-      noPhoto: number;
-      quote: { creditsPerModel: number; totalCredits: number; missingCredits: number };
-      summary: Record<
-        | 'queued'
-        | 'drafting'
-        | 'building'
-        | 'ready'
-        | 'needs_credits'
-        | 'needs_info'
-        | 'failed'
-        | 'total',
-        number
-      >;
-      balance: number;
-      packs: { credits: number; priceCents: number }[];
-      hasPendingPurchase: boolean;
-      products: ProductRow[];
-    };
+type Overview = {
+  account: 'shop' | 'linked';
+  linkUrl: string | null;
+  eligible: number;
+  noPhoto: number;
+  quote: { creditsPerModel: number; totalCredits: number; missingCredits: number };
+  summary: Record<
+    | 'queued'
+    | 'drafting'
+    | 'building'
+    | 'ready'
+    | 'needs_credits'
+    | 'needs_info'
+    | 'failed'
+    | 'total',
+    number
+  >;
+  balance: number;
+  packs: { credits: number; priceCents: number }[];
+  hasPendingPurchase: boolean;
+  products: ProductRow[];
+};
 
 declare global {
   interface Window {
@@ -115,8 +114,9 @@ function statusVariant(status: ProductStatus) {
   return 'outline' as const;
 }
 
-// The app inside the Shopify admin: connect an account, see every product and whether it has a 3D
-// model, tick the ones to build, see the price, generate. Ready and running products are never rebuilt.
+// The app inside the Shopify admin: see every product and whether it has a 3D model, tick the ones to
+// build, see the price, generate. Ready and running products are never rebuilt. The store pays from
+// its own account, bought through Shopify; an existing easyrender customer may connect theirs instead.
 export function ShopifyApp() {
   const t = useTranslations('ShopifyApp');
   const format = useFormatter();
@@ -126,18 +126,20 @@ export function ShopifyApp() {
   const [filter, setFilter] = useState<Filter>('all');
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
+  const [isConnecting, setIsConnecting] = useState(false);
 
-  // The overview is kept current while models are being made, or while the merchant connects in
-  // another tab. Every poll also moves the shop's queue forward, so it stays quick while anything runs.
+  // The overview is kept current while models are being made, or after the merchant opened the
+  // connect page in another tab. Every poll also moves the shop's queue forward, so it stays quick
+  // while anything runs.
   const query = useQuery({
     queryKey: ['shopify-overview'],
     queryFn: () => api<Overview>('/api/shopify/overview'),
     refetchInterval: (current) => {
       const data = current.state.data;
-      if (data?.isLinked === false) return 5000;
-      if (data?.isLinked && data.hasPendingPurchase) return 4000;
-      if (data?.isLinked && data.summary.queued + data.summary.drafting + data.summary.building > 0)
-        return 4000;
+      if (!data) return false;
+      if (isConnecting && data.account === 'shop') return 5000;
+      if (data.hasPendingPurchase) return 4000;
+      if (data.summary.queued + data.summary.drafting + data.summary.building > 0) return 4000;
       return false;
     },
   });
@@ -145,7 +147,7 @@ export function ShopifyApp() {
   const isNotInShopify = query.error?.message === 'NOT_IN_SHOPIFY';
   const error = generateError ?? (query.error && !isNotInShopify ? query.error.message : null);
 
-  const rows = overview?.isLinked ? overview.products : [];
+  const rows = overview?.products ?? [];
   const counts = {
     all: rows.length,
     missing: rows.filter((row) => FILTER_STATUSES.missing.includes(row.status)).length,
@@ -159,9 +161,9 @@ export function ShopifyApp() {
   // A product that started since it was ticked drops out of the selection by itself.
   const selectedIds = selectableIds.filter((id) => ticked.has(id));
   const selectedCount = selectedIds.length;
-  const creditsPerModel = overview?.isLinked ? overview.quote.creditsPerModel : 0;
+  const creditsPerModel = overview?.quote.creditsPerModel ?? 0;
   const selectedCredits = selectedCount * creditsPerModel;
-  const missingCredits = overview?.isLinked ? Math.max(0, selectedCredits - overview.balance) : 0;
+  const missingCredits = overview ? Math.max(0, selectedCredits - overview.balance) : 0;
   const shownSelectable = shown.filter((row) => row.isSelectable);
   const isAllShownTicked =
     shownSelectable.length > 0 && shownSelectable.every((row) => ticked.has(row.id));
@@ -188,7 +190,7 @@ export function ShopifyApp() {
   }
 
   async function generate() {
-    if (!overview?.isLinked || selectedCount === 0) return;
+    if (!overview || selectedCount === 0) return;
     const approvedCredits = selectedCredits;
     const externalIds = selectedIds;
     setSent(0);
@@ -265,209 +267,196 @@ export function ShopifyApp() {
               <AlertDescription>{t('error', { message: error })}</AlertDescription>
             </Alert>
           )}
-          {!overview.isLinked ? (
-            <div className="space-y-3">
-              <p className="text-sm text-muted-foreground">{t('connectBody')}</p>
-              <Button asChild>
-                <a href={overview.linkUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink />
-                  {t('connectButton')}
-                </a>
-              </Button>
-              <p className="text-sm text-muted-foreground">{t('connectWaiting')}</p>
+          {withPhoto > 0 && (
+            <div className="space-y-2">
+              <Progress value={(counts.ready / withPhoto) * 100} />
+              <p className="text-sm tabular-nums" aria-live="polite">
+                {t('progress', {
+                  ready: format.number(counts.ready),
+                  running: format.number(counts.running),
+                  missing: format.number(counts.missing),
+                })}
+              </p>
             </div>
+          )}
+          {rows.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t('noProducts')}</p>
           ) : (
-            <>
-              {withPhoto > 0 && (
-                <div className="space-y-2">
-                  <Progress value={(counts.ready / withPhoto) * 100} />
-                  <p className="text-sm tabular-nums" aria-live="polite">
-                    {t('progress', {
-                      ready: format.number(counts.ready),
-                      running: format.number(counts.running),
-                      missing: format.number(counts.missing),
-                    })}
-                  </p>
-                </div>
-              )}
-              {rows.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t('noProducts')}</p>
-              ) : (
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Tabs value={filter} onValueChange={changeFilter}>
-                      <TabsList className="h-auto flex-wrap">
-                        {FILTERS.map((value) => (
-                          <TabsTrigger key={value} value={value} className="tabular-nums">
-                            {t(`filter.${value}`, { count: format.number(counts[value]) })}
-                          </TabsTrigger>
-                        ))}
-                      </TabsList>
-                    </Tabs>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        disabled={selectableIds.length === 0 || sent !== null}
-                        onClick={() => setTicked(new Set(selectableIds))}
-                      >
-                        {t('selectMissing', { count: format.number(selectableIds.length) })}
-                      </Button>
-                      {selectedCount > 0 && (
-                        <Button variant="ghost" size="sm" onClick={() => setTicked(new Set())}>
-                          {t('clear')}
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead className="w-8">
-                          <Checkbox
-                            aria-label={t('selectShown')}
-                            checked={isAllShownTicked}
-                            disabled={shownSelectable.length === 0 || sent !== null}
-                            onCheckedChange={(value) => toggleShown(value === true)}
-                          />
-                        </TableHead>
-                        <TableHead className="w-12">
-                          <span className="sr-only">{t('columnPhoto')}</span>
-                        </TableHead>
-                        <TableHead>{t('columnProduct')}</TableHead>
-                        <TableHead className="hidden text-right sm:table-cell">
-                          {t('columnStatus')}
-                        </TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {shown.slice(0, visible).map((row) => (
-                        <TableRow
-                          key={row.id}
-                          data-state={ticked.has(row.id) ? 'selected' : undefined}
-                        >
-                          <TableCell>
-                            <Checkbox
-                              aria-label={t('selectOne', { title: row.title })}
-                              checked={row.isSelectable && ticked.has(row.id)}
-                              disabled={!row.isSelectable || sent !== null}
-                              onCheckedChange={(value) => toggle(row.id, value === true)}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <div className="size-10 overflow-hidden rounded-md border bg-muted">
-                              {row.imageUrl && (
-                                // biome-ignore lint/performance/noImgElement: Shopify CDN thumbnail
-                                <img
-                                  src={row.imageUrl}
-                                  alt=""
-                                  loading="lazy"
-                                  className="size-full bg-white object-cover"
-                                />
-                              )}
-                            </div>
-                          </TableCell>
-                          <TableCell className="max-w-0 whitespace-normal">
-                            <p className="line-clamp-2 font-medium">{row.title}</p>
-                            {(row.stage || row.error) && (
-                              <p className="line-clamp-2 text-xs text-muted-foreground">
-                                {row.stage ? t(`stage.${row.stage}`) : row.error}
-                              </p>
-                            )}
-                            <Badge variant={statusVariant(row.status)} className="mt-1 sm:hidden">
-                              {IS_RUNNING.includes(row.status) && (
-                                <Loader2 className="animate-spin" />
-                              )}
-                              {t(`status.${row.status}`)}
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="hidden text-right sm:table-cell">
-                            <Badge variant={statusVariant(row.status)}>
-                              {IS_RUNNING.includes(row.status) && (
-                                <Loader2 className="animate-spin" />
-                              )}
-                              {t(`status.${row.status}`)}
-                            </Badge>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                  {shown.length === 0 && (
-                    <p className="text-sm text-muted-foreground">{t('emptyFilter')}</p>
-                  )}
-                  {shown.length > visible && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setVisible(visible + PAGE_SIZE)}
-                    >
-                      {t('showMore', { count: format.number(shown.length - visible) })}
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Tabs value={filter} onValueChange={changeFilter}>
+                  <TabsList className="h-auto flex-wrap">
+                    {FILTERS.map((value) => (
+                      <TabsTrigger key={value} value={value} className="tabular-nums">
+                        {t(`filter.${value}`, { count: format.number(counts[value]) })}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </Tabs>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={selectableIds.length === 0 || sent !== null}
+                    onClick={() => setTicked(new Set(selectableIds))}
+                  >
+                    {t('selectMissing', { count: format.number(selectableIds.length) })}
+                  </Button>
+                  {selectedCount > 0 && (
+                    <Button variant="ghost" size="sm" onClick={() => setTicked(new Set())}>
+                      {t('clear')}
                     </Button>
                   )}
                 </div>
+              </div>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-8">
+                      <Checkbox
+                        aria-label={t('selectShown')}
+                        checked={isAllShownTicked}
+                        disabled={shownSelectable.length === 0 || sent !== null}
+                        onCheckedChange={(value) => toggleShown(value === true)}
+                      />
+                    </TableHead>
+                    <TableHead className="w-12">
+                      <span className="sr-only">{t('columnPhoto')}</span>
+                    </TableHead>
+                    <TableHead>{t('columnProduct')}</TableHead>
+                    <TableHead className="hidden text-right sm:table-cell">
+                      {t('columnStatus')}
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {shown.slice(0, visible).map((row) => (
+                    <TableRow key={row.id} data-state={ticked.has(row.id) ? 'selected' : undefined}>
+                      <TableCell>
+                        <Checkbox
+                          aria-label={t('selectOne', { title: row.title })}
+                          checked={row.isSelectable && ticked.has(row.id)}
+                          disabled={!row.isSelectable || sent !== null}
+                          onCheckedChange={(value) => toggle(row.id, value === true)}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <div className="size-10 overflow-hidden rounded-md border bg-muted">
+                          {row.imageUrl && (
+                            // biome-ignore lint/performance/noImgElement: Shopify CDN thumbnail
+                            <img
+                              src={row.imageUrl}
+                              alt=""
+                              loading="lazy"
+                              className="size-full bg-white object-cover"
+                            />
+                          )}
+                        </div>
+                      </TableCell>
+                      <TableCell className="max-w-0 whitespace-normal">
+                        <p className="line-clamp-2 font-medium">{row.title}</p>
+                        {(row.stage || row.error) && (
+                          <p className="line-clamp-2 text-xs text-muted-foreground">
+                            {row.stage ? t(`stage.${row.stage}`) : row.error}
+                          </p>
+                        )}
+                        <Badge variant={statusVariant(row.status)} className="mt-1 sm:hidden">
+                          {IS_RUNNING.includes(row.status) && <Loader2 className="animate-spin" />}
+                          {t(`status.${row.status}`)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="hidden text-right sm:table-cell">
+                        <Badge variant={statusVariant(row.status)}>
+                          {IS_RUNNING.includes(row.status) && <Loader2 className="animate-spin" />}
+                          {t(`status.${row.status}`)}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              {shown.length === 0 && (
+                <p className="text-sm text-muted-foreground">{t('emptyFilter')}</p>
               )}
-              {rows.length > 0 && (
-                <div className="space-y-2 border-t pt-4">
+              {shown.length > visible && (
+                <Button variant="outline" size="sm" onClick={() => setVisible(visible + PAGE_SIZE)}>
+                  {t('showMore', { count: format.number(shown.length - visible) })}
+                </Button>
+              )}
+            </div>
+          )}
+          {rows.length > 0 && (
+            <div className="space-y-2 border-t pt-4">
+              <Button
+                onClick={generate}
+                disabled={sent !== null || selectedCount === 0}
+                className="h-10"
+              >
+                {sent !== null && <Loader2 className="animate-spin" />}
+                {sent !== null
+                  ? t('starting', { count: format.number(sent) })
+                  : selectedCount === 0
+                    ? t('pickSome')
+                    : t('generate', {
+                        count: format.number(selectedCount),
+                        credits: format.number(selectedCredits),
+                      })}
+              </Button>
+              <p className="text-sm text-muted-foreground tabular-nums">
+                {t('balance', { credits: format.number(overview.balance) })}
+                {missingCredits > 0 &&
+                  ` · ${t('missing', { credits: format.number(missingCredits) })}`}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {overview.packs.map((pack) => (
                   <Button
-                    onClick={generate}
-                    disabled={sent !== null || selectedCount === 0}
-                    className="h-10"
+                    key={pack.credits}
+                    variant="outline"
+                    size="sm"
+                    disabled={buying !== null}
+                    onClick={() => buy(pack.credits)}
                   >
-                    {sent !== null && <Loader2 className="animate-spin" />}
-                    {sent !== null
-                      ? t('starting', { count: format.number(sent) })
-                      : selectedCount === 0
-                        ? t('pickSome')
-                        : t('generate', {
-                            count: format.number(selectedCount),
-                            credits: format.number(selectedCredits),
-                          })}
+                    {buying === pack.credits && <Loader2 className="animate-spin" />}
+                    {t('pack', {
+                      credits: format.number(pack.credits),
+                      price: format.number(pack.priceCents / 100, {
+                        style: 'currency',
+                        currency: 'USD',
+                      }),
+                    })}
                   </Button>
-                  <p className="text-sm text-muted-foreground tabular-nums">
-                    {t('balance', { credits: format.number(overview.balance) })}
-                    {missingCredits > 0 &&
-                      ` · ${t('missing', { credits: format.number(missingCredits) })}`}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {overview.packs.map((pack) => (
-                      <Button
-                        key={pack.credits}
-                        variant="outline"
-                        size="sm"
-                        disabled={buying !== null}
-                        onClick={() => buy(pack.credits)}
-                      >
-                        {buying === pack.credits && <Loader2 className="animate-spin" />}
-                        {t('pack', {
-                          credits: format.number(pack.credits),
-                          price: format.number(pack.priceCents / 100, {
-                            style: 'currency',
-                            currency: 'USD',
-                          }),
-                        })}
-                      </Button>
-                    ))}
-                  </div>
-                  {overview.hasPendingPurchase && (
-                    <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Loader2 className="size-4 animate-spin" />
-                      {t('purchasePending')}
-                    </p>
-                  )}
-                </div>
+                ))}
+              </div>
+              {overview.hasPendingPurchase && (
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Loader2 className="size-4 animate-spin" />
+                  {t('purchasePending')}
+                </p>
               )}
-            </>
+            </div>
           )}
         </CardContent>
       </Card>
-      {overview.isLinked && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">{t('themeTitle')}</CardTitle>
-            <CardDescription>{t('themeBody')}</CardDescription>
-          </CardHeader>
-        </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">{t('themeTitle')}</CardTitle>
+          <CardDescription>{t('themeBody')}</CardDescription>
+        </CardHeader>
+      </Card>
+      {overview.linkUrl && (
+        <div className="flex justify-end">
+          <Button asChild variant="ghost" size="sm">
+            <a
+              href={overview.linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsConnecting(true)}
+            >
+              <ExternalLink />
+              {t('connectButton')}
+            </a>
+          </Button>
+        </div>
       )}
     </div>
   );
