@@ -11,6 +11,7 @@ export const RENDER_EDIT_KINDS = [
   'build',
   'rebuild_standard',
   'material',
+  'size',
 ] as const;
 export type RenderEditKind = (typeof RENDER_EDIT_KINDS)[number];
 

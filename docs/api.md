@@ -207,7 +207,9 @@ link that works for ten minutes; OBJ arrives as a zip with its MTL and textures.
 per hour per account, no credits. It answers `503 exports_unavailable` where exports are not
 configured. There is **no REST USDZ/STL export or conversion contract**.
 
-`GET .../{id}/materials` reads generated material definitions and saved edits.
+`GET .../{id}/materials` reads generated material definitions and saved edits. `hasShine` is true
+when the file itself states a material's roughness and metalness; when false they are the glTF
+defaults, not a measurement.
 `PUT .../{id}/materials` accepts `{edits:[{index,baseColor?,roughness?,metalness?}]}`.
 Color is RGB; color components, roughness and metalness are 0–1. The list replaces all edits;
 `{edits:[]}` resets the generated look. Inspect existing material indices before writing.
