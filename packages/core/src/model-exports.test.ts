@@ -198,6 +198,17 @@ describe('exporting a render to another 3D format', () => {
     expect(aws.conversions).toHaveLength(2);
   });
 
+  it('reuses the uploaded source.glb when exporting a second format of the same version', async () => {
+    const aws = fakeAws();
+    const putSpy = vi.spyOn(aws.gateway, 'put');
+
+    await createModelExport('r1', owner, 'obj', aws.gateway, NOW);
+    await createModelExport('r1', owner, 'fbx', aws.gateway, NOW);
+
+    expect(aws.conversions).toHaveLength(2);
+    expect(putSpy).toHaveBeenCalledTimes(1);
+  });
+
   it('converts again when the stored file is close to its one-day deletion', async () => {
     const aws = fakeAws();
     aws.at('2026-11-15T20:00:00Z');

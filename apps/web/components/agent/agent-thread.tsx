@@ -46,7 +46,7 @@ function ToolCard({ tool }: { tool: ToolView }) {
           <span className="overflow-hidden rounded-md border bg-white">
             {/* biome-ignore lint/performance/noImgElement: private, auth-gated preview route */}
             <img
-              src={`/api/renders/${tool.renderId}/preview`}
+              src={`/api/renders/${tool.renderId}/preview?w=512`}
               alt={t('sheetAlt')}
               loading="lazy"
               className="block aspect-square w-full object-contain"

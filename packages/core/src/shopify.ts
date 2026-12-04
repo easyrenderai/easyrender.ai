@@ -128,6 +128,7 @@ export async function exchangeSessionToken(
   const response = await fetchImpl(`https://${shop}/admin/oauth/access_token`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', accept: 'application/json' },
+    signal: AbortSignal.timeout(15_000),
     body: JSON.stringify({
       client_id: shopifyEnv.apiKey(),
       client_secret: shopifyEnv.apiSecret(),
@@ -296,6 +297,7 @@ export async function shopifyGraphql<T>(
     {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-shopify-access-token': accessToken },
+      signal: AbortSignal.timeout(15_000),
       body: JSON.stringify({ query, variables }),
     },
   );

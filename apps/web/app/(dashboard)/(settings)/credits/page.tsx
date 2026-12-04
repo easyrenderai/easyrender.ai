@@ -97,11 +97,16 @@ function PlanCard({
 }
 
 export default async function CreditsPage({ searchParams }: PageProps<'/credits'>) {
-  const [pricing, topup] = await Promise.all([viewerPricing(), currentTopupPricing()]);
+  const [pricing, topup, { status, next, session_id: session }, user, t, locale] =
+    await Promise.all([
+      viewerPricing(),
+      currentTopupPricing(),
+      searchParams,
+      currentUser(),
+      getTranslations('Credits'),
+      getLocale(),
+    ]);
   const { plans: SUBSCRIPTION_PLANS } = pricing;
-  const { status, next, session_id: session } = await searchParams;
-  const user = await currentUser();
-  const [t, locale] = await Promise.all([getTranslations('Credits'), getLocale()]);
   const number = (value: number, options?: Intl.NumberFormatOptions) =>
     new Intl.NumberFormat(intlLocale(locale), options).format(value);
   const sessionId =
@@ -111,11 +116,13 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
     /^cs_[A-Za-z0-9_-]{1,240}$/.test(session)
       ? session
       : null;
-  const confirmed =
-    user && sessionId ? await confirmedPurchase(user.id, sessionId).catch(() => null) : null;
-  const [balance, billing] = user
-    ? await Promise.all([getBalance(user.id), getBillingStatus(user.id)])
-    : [0, { plan: null, canManage: false }];
+  const [confirmed, balance, billing] = user
+    ? await Promise.all([
+        sessionId ? confirmedPurchase(user.id, sessionId).catch(() => null) : null,
+        getBalance(user.id),
+        getBillingStatus(user.id),
+      ])
+    : [null, 0, { plan: null, canManage: false }];
   const checkoutNotice = confirmed
     ? t('checkoutConfirmed', { credits: number(confirmed.issued_credits) })
     : status === 'success'

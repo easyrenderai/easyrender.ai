@@ -158,40 +158,51 @@ async function fetchHarness(token: string, fetchImpl: typeof fetch) {
 }
 
 let cache: { at: number; value: Harness } | null = null;
+let pending: Promise<Harness> | null = null;
 
 export function clearHarnessCache() {
   cache = null;
+  pending = null;
 }
 
 // The harness for the next render. Never throws: each part falls back to its default.
+// Concurrent cold-start callers share one in-flight fetch instead of stampeding GitHub.
 export async function loadHarness(
   options: { token?: string; fetchImpl?: typeof fetch; now?: number } = {},
 ): Promise<Harness> {
   const now = options.now ?? Date.now();
   if (cache && now - cache.at < TTL_MS) return cache.value;
+  if (pending) return pending;
   const fetchImpl = options.fetchImpl ?? fetch;
 
-  const [skills, harness] = await Promise.all([
-    fetchSkills(fetchImpl).catch((error) => {
-      console.warn('harness: skills repo unavailable, using bundled skills:', String(error));
-      return null;
-    }),
-    options.token
-      ? fetchHarness(options.token, fetchImpl).catch((error) => {
-          console.warn('harness: private harness unavailable, using defaults:', String(error));
-          return null;
-        })
-      : Promise.resolve(null),
-  ]);
+  const load = (async () => {
+    const [skills, harness] = await Promise.all([
+      fetchSkills(fetchImpl).catch((error) => {
+        console.warn('harness: skills repo unavailable, using bundled skills:', String(error));
+        return null;
+      }),
+      options.token
+        ? fetchHarness(options.token, fetchImpl).catch((error) => {
+            console.warn('harness: private harness unavailable, using defaults:', String(error));
+            return null;
+          })
+        : Promise.resolve(null),
+    ]);
 
-  const value: Harness = {
-    ...DEFAULT_HARNESS,
-    ...(harness ?? {}),
-    skills: skills ?? DEFAULT_HARNESS.skills,
-    source: { skills: skills ? 'remote' : 'default', harness: harness ? 'remote' : 'default' },
-  };
-  // One line per refresh (every five minutes at most) so the deploy logs show what is live.
-  console.info(`harness loaded: skills=${value.source.skills} harness=${value.source.harness}`);
-  cache = { at: now, value };
-  return value;
+    const value: Harness = {
+      ...DEFAULT_HARNESS,
+      ...(harness ?? {}),
+      skills: skills ?? DEFAULT_HARNESS.skills,
+      source: { skills: skills ? 'remote' : 'default', harness: harness ? 'remote' : 'default' },
+    };
+    // One line per refresh (every five minutes at most) so the deploy logs show what is live.
+    console.info(`harness loaded: skills=${value.source.skills} harness=${value.source.harness}`);
+    cache = { at: now, value };
+    return value;
+  })().finally(() => {
+    if (pending === load) pending = null;
+  });
+
+  pending = load;
+  return load;
 }

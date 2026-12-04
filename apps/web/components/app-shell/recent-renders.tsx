@@ -38,7 +38,7 @@ export function RecentRenders({ renders }: { renders: ShellRender[] }) {
                       {hasPreview ? (
                         // biome-ignore lint/performance/noImgElement: private, auth-gated preview route
                         <img
-                          src={`/api/renders/${render.id}/preview`}
+                          src={`/api/renders/${render.id}/preview?w=512`}
                           alt=""
                           className="size-full object-cover"
                           loading="lazy"

@@ -16,8 +16,11 @@ const MARK_OPACITY = 0.6;
 // nine views, so no single view is good enough to feed a 3D model elsewhere. The mark has a light
 // halo so it reads on the white ground and on the object alike.
 export async function watermark(image: Uint8Array): Promise<Uint8Array> {
-  const resized = await sharp(image).resize(1024, 1024, { fit: 'inside' }).toBuffer();
-  const { width = 1024, height = 1024 } = await sharp(resized).metadata();
+  const { data: resized, info } = await sharp(image)
+    .resize(1024, 1024, { fit: 'inside' })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width = 1024, height = 1024, channels } = info;
   const cellWidth = width / GRID;
   const cellHeight = height / GRID;
   const size = Math.min(cellWidth, cellHeight) * SIZE_RATIO;
@@ -33,7 +36,7 @@ export async function watermark(image: Uint8Array): Promise<Uint8Array> {
       `<g opacity="${MARK_OPACITY}" fill="#18181b" stroke="#18181b">${mark}</g>` +
       `</svg>`,
   );
-  const output = await sharp(resized)
+  const output = await sharp(resized, { raw: { width, height, channels } })
     .composite([{ input: overlay, top: 0, left: 0 }])
     .webp({ quality: 72 })
     .toBuffer();

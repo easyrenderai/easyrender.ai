@@ -288,36 +288,39 @@ export function OverviewChart({
                     }}
                   />
                 )}
-                {overviewKeys.map((key, i) => (
-                  <Line
-                    key={key}
-                    yAxisId={key === 'revenue' ? 'money' : 'count'}
-                    dataKey={key}
-                    name={seriesLabel(key)}
-                    hide={hidden.includes(key) || (key === 'visits' && Boolean(data.visitsNote))}
-                    stroke={colors[i]}
-                    strokeWidth={2}
-                    dot={{ r: 2 }}
-                    label={
-                      isWideChart
-                        ? (props: LineLabelProps) => (
-                            <PeakLabel
-                              {...props}
-                              at={peakIndex(data.rows, key)}
-                              total={data.rows.length}
-                              color={colors[i]}
-                              text={label(key)}
-                              lane={i}
-                            />
-                          )
-                        : false
-                    }
-                    activeDot={{ r: 4 }}
-                    connectNulls={false}
-                    isAnimationActive={false}
-                    type="linear"
-                  />
-                ))}
+                {overviewKeys.map((key, i) => {
+                  const at = peakIndex(data.rows, key);
+                  return (
+                    <Line
+                      key={key}
+                      yAxisId={key === 'revenue' ? 'money' : 'count'}
+                      dataKey={key}
+                      name={seriesLabel(key)}
+                      hide={hidden.includes(key) || (key === 'visits' && Boolean(data.visitsNote))}
+                      stroke={colors[i]}
+                      strokeWidth={2}
+                      dot={{ r: 2 }}
+                      label={
+                        isWideChart
+                          ? (props: LineLabelProps) => (
+                              <PeakLabel
+                                {...props}
+                                at={at}
+                                total={data.rows.length}
+                                color={colors[i]}
+                                text={label(key)}
+                                lane={i}
+                              />
+                            )
+                          : false
+                      }
+                      activeDot={{ r: 4 }}
+                      connectNulls={false}
+                      isAnimationActive={false}
+                      type="linear"
+                    />
+                  );
+                })}
               </ComposedChart>
             </ChartContainer>
             {!isWideChart && activeRow && (

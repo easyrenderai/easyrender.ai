@@ -75,6 +75,16 @@ function triangleCount(document: Awaited<ReturnType<NodeIO['readBinary']>>) {
   return count;
 }
 
+// Reuse one compiled Draco WASM decoder instance per process instead of re-instantiating per model.
+let dracoDecoder: ReturnType<typeof draco.createDecoderModule> | undefined;
+const getDracoDecoder = () => {
+  dracoDecoder ??= draco.createDecoderModule().catch((error) => {
+    dracoDecoder = undefined;
+    throw error;
+  });
+  return dracoDecoder;
+};
+
 /**
  * A lighter GLB for viewing, or null when the file is already light, cannot be read, or would not
  * get smaller. Never throws: the original keeps working when this cannot help.
@@ -84,7 +94,7 @@ export async function optimizeGlbForViewing(original: Uint8Array): Promise<Uint8
   try {
     const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
       'meshopt.decoder': MeshoptDecoder,
-      'draco3d.decoder': await draco.createDecoderModule(),
+      'draco3d.decoder': await getDracoDecoder(),
     });
     const document = await io.readBinary(original);
     const root = document.getRoot();
@@ -108,16 +118,18 @@ export async function optimizeGlbForViewing(original: Uint8Array): Promise<Uint8
       const isUsed = texture.listParents().some((parent) => parent !== root);
       if (!isUsed) texture.dispose();
     }
-    for (const texture of root.listTextures()) {
-      const role = roles.get(texture);
-      // Textures used by an extension (clearcoat, sheen...) are left exactly as they are.
-      if (!role) continue;
-      const result = await recompress(texture, role, opaque.get(texture) ?? true);
-      const before = texture.getImage()?.byteLength ?? 0;
-      if (result && result.bytes.byteLength < before) {
-        texture.setImage(result.bytes).setMimeType(result.mimeType);
-      }
-    }
+    await Promise.all(
+      root.listTextures().map(async (texture) => {
+        const role = roles.get(texture);
+        // Textures used by an extension (clearcoat, sheen...) are left exactly as they are.
+        if (!role) return;
+        const result = await recompress(texture, role, opaque.get(texture) ?? true);
+        const before = texture.getImage()?.byteLength ?? 0;
+        if (result && result.bytes.byteLength < before) {
+          texture.setImage(result.bytes).setMimeType(result.mimeType);
+        }
+      }),
+    );
 
     const triangles = triangleCount(document);
     if (triangles > MAX_TRIANGLES) {

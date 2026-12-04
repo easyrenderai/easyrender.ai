@@ -83,13 +83,19 @@ async function open(shop: string, sessionToken: string, fetchImpl: Fetch) {
   return { row, userId: row.userId, accessToken: decryptToken(row.accessToken) };
 }
 
-async function plan(scope: CatalogScope, products: ShopifyProduct[], only?: ReadonlySet<string>) {
+async function plan(
+  scope: CatalogScope,
+  products: ShopifyProduct[],
+  only?: ReadonlySet<string>,
+  knownItems?: readonly { externalId: string; state: string }[],
+) {
   const states = new Map(
     (
-      await db().catalogItem.findMany({
+      knownItems ??
+      (await db().catalogItem.findMany({
         where: scope,
         select: { externalId: true, state: true },
-      })
+      }))
     ).map((item) => [item.externalId, item.state]),
   );
   const items: CatalogInput[] = [];
@@ -181,10 +187,12 @@ export async function shopifyOverview(
   fetchImpl: Fetch = fetch,
 ): Promise<ShopifyOverview> {
   const { userId, accessToken } = await open(shop, sessionToken, fetchImpl);
-  const isOwn = await isShopAccount(shop, userId);
   const scope: CatalogScope = { userId, platform: 'shopify', store: shop };
   // A pack the merchant just approved in Shopify is credited before the balance is read.
-  const waitingPurchases = await settlePendingPurchases(shop, fetchImpl);
+  const [isOwn, waitingPurchases] = await Promise.all([
+    isShopAccount(shop, userId),
+    settlePendingPurchases(shop, fetchImpl),
+  ]);
   const [products, catalog] = await Promise.all([
     listShopProducts(shop, accessToken, fetchImpl),
     // Reading the catalogue also moves its queue forward.
@@ -201,7 +209,12 @@ export async function shopifyOverview(
   });
   if (finished.length > 0) await writeRenderMetafields(shop, accessToken, finished, fetchImpl);
 
-  const { items, noPhoto } = await plan(scope, products);
+  // Reuse the catalog items already fetched by listCatalog instead of querying catalogItem twice.
+  const { items, noPhoto } = await plan(scope, products, undefined, catalog.items);
+  const [quote, stages] = await Promise.all([
+    quoteCatalog(userId, items.length),
+    stagesOf(catalog.items),
+  ]);
   return {
     account: isOwn ? 'shop' : 'linked',
     linkUrl: isOwn
@@ -209,7 +222,7 @@ export async function shopifyOverview(
       : null,
     eligible: items.length,
     noPhoto,
-    quote: await quoteCatalog(userId, items.length),
+    quote,
     summary: catalog.summary,
     balance: catalog.balance,
     packs: shopifyPacks(),
@@ -218,7 +231,7 @@ export async function shopifyOverview(
       products,
       catalog.items,
       new Set(items.map((item) => item.externalId)),
-      await stagesOf(catalog.items),
+      stages,
     ),
   };
 }

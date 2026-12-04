@@ -99,21 +99,28 @@ export function checkNote(note: string | null | undefined): Check {
 
 const round = (value: number) => Math.round(value * 10_000) / 10_000;
 
-type Stats = { mean: number; stdev: number };
-
-async function brightness(image: Uint8Array | Buffer, size: number): Promise<Stats> {
-  const { channels } = await sharp(image).greyscale().resize(size, size, { fit: 'inside' }).stats();
-  return { mean: channels[0]?.mean ?? 0, stdev: channels[0]?.stdev ?? 0 };
-}
-
-// Variance of a 3x3 Laplacian over a small greyscale copy: low means the photo is out of focus.
-async function sharpness(image: Uint8Array): Promise<number> {
+// Brightness spread and 3x3 Laplacian variance from a single 256px greyscale decode.
+async function photoSpreadAndSharpness(
+  image: Uint8Array,
+): Promise<{ stdev: number; focus: number }> {
   const { data, info } = await sharp(image)
     .greyscale()
     .resize(256, 256, { fit: 'inside' })
     .raw()
     .toBuffer({ resolveWithObject: true });
   const { width, height } = info;
+  const pixels = width * height;
+  let lumSum = 0;
+  let lumSq = 0;
+  for (let i = 0; i < pixels; i++) {
+    const v = data[i] as number;
+    lumSum += v;
+    lumSq += v * v;
+  }
+  const lumMean = pixels > 0 ? lumSum / pixels : 0;
+  const stdev = pixels > 0 ? Math.sqrt(Math.max(0, lumSq / pixels - lumMean * lumMean)) : 0;
+  if (stdev < LIMITS.minPhotoSpread) return { stdev, focus: 0 };
+
   let sum = 0;
   let sumSq = 0;
   let n = 0;
@@ -131,8 +138,9 @@ async function sharpness(image: Uint8Array): Promise<number> {
       n++;
     }
   }
-  const mean = sum / n;
-  return sumSq / n - mean * mean;
+  const mean = n > 0 ? sum / n : 0;
+  const focus = n > 0 ? sumSq / n - mean * mean : 0;
+  return { stdev, focus };
 }
 
 export async function checkPhoto(bytes: Uint8Array): Promise<Check<PhotoMeasures>> {
@@ -160,12 +168,11 @@ export async function checkPhoto(bytes: Uint8Array): Promise<Check<PhotoMeasures
   if (longest / shortest > LIMITS.maxAspect) {
     return reject('photo_aspect', 'The photo is too narrow. Use one that shows the whole product.');
   }
-  const { stdev } = await brightness(bytes, 256);
+  const { stdev, focus } = await photoSpreadAndSharpness(bytes);
   if (stdev < LIMITS.minPhotoSpread) {
     return reject('photo_blank', 'The photo looks empty. Upload a clear photo of the product.');
   }
   const warnings: string[] = [];
-  const focus = await sharpness(bytes);
   if (shortest < LIMITS.goodPhotoSide) warnings.push('low_resolution');
   if (focus < 8) warnings.push('blurry');
   return ok({ width, height, spread: round(stdev), sharpness: round(focus) }, warnings);
@@ -285,23 +292,26 @@ export async function checkSheet(
         .raw()
         .toBuffer({ resolveWithObject: true });
       // Background is the white of the cell border; anything clearly off-white is object.
+      // Derive the greyscale signature from the same RGB buffer instead of decoding each cell twice.
       let object = 0;
       const columns = new Array<number>(info.width).fill(0);
       const rows = new Array<number>(info.height).fill(0);
-      for (let i = 0; i < data.length; i += info.channels) {
-        const min = Math.min(data[i] as number, data[i + 1] as number, data[i + 2] as number);
-        if (min < 235) {
+      const signature = new Uint8Array(info.width * info.height);
+      for (let p = 0, i = 0; i < data.length; p++, i += info.channels) {
+        const r = data[i] as number;
+        const g = data[i + 1] as number;
+        const b = data[i + 2] as number;
+        signature[p] = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
+        if (Math.min(r, g, b) < 235) {
           object++;
-          columns[(i / info.channels) % info.width]++;
-          rows[Math.floor(i / info.channels / info.width)]++;
+          columns[p % info.width]++;
+          rows[Math.floor(p / info.width)]++;
         }
       }
       return {
         isEmpty: object / (info.width * info.height) < 0.005,
         sides: [objectSpan(columns), objectSpan(rows)],
-        signature: new Uint8Array(
-          await sharp(cell).greyscale().resize(64, 64, { fit: 'fill' }).raw().toBuffer(),
-        ),
+        signature,
       };
     }),
   );

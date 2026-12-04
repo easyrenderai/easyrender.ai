@@ -5,7 +5,7 @@ import { Analytics } from '@/components/analytics';
 import { DocumentLanguage } from '@/components/document-language';
 import { NoBrowserTranslate } from '@/components/no-browser-translate';
 import { HTML_LANG, type Locale } from '@/i18n/config';
-import { pickClientMessages } from '@/lib/client-messages';
+import { type ClientMessageScope, pickClientMessages } from '@/lib/client-messages';
 
 /**
  * The translations of one part of the site, for server and browser components alike. The root layout
@@ -18,6 +18,7 @@ import { pickClientMessages } from '@/lib/client-messages';
 export async function IntlBoundary({
   locale,
   isFallback = false,
+  scope,
   children,
 }: {
   locale?: Locale;
@@ -27,13 +28,16 @@ export async function IntlBoundary({
    * page's own and Spanish pages would come out in English.
    */
   isFallback?: boolean;
+  /** Limits the browser message payload to the namespaces this route group uses. */
+  scope?: ClientMessageScope;
   children: ReactNode;
 }) {
   if (locale && !isFallback) setRequestLocale(locale);
   const resolved = locale ?? ((await getLocale()) as Locale);
   const messages = await getMessages({ locale: resolved });
+  const messageScope = scope ?? (locale ? 'marketing' : 'app');
   return (
-    <NextIntlClientProvider locale={resolved} messages={pickClientMessages(messages)}>
+    <NextIntlClientProvider locale={resolved} messages={pickClientMessages(messages, messageScope)}>
       {locale ? null : (
         <>
           <FollowRequestLanguage locale={resolved} />

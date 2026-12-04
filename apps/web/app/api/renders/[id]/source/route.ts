@@ -10,8 +10,11 @@ export const maxDuration = 60;
 export const GET = (request: Request, { params }: RouteContext<'/api/renders/[id]/source'>) =>
   apiHandle(request, async () => {
     const { id } = await params;
-    const render = await db().render.findUnique({ where: { id } });
-    if (!render || !canView(render, await resolveActor(request.headers))) throw notFound();
+    const [render, actor] = await Promise.all([
+      db().render.findUnique({ where: { id } }),
+      resolveActor(request.headers),
+    ]);
+    if (!render || !canView(render, actor)) throw notFound();
     if (render.sourceKey.startsWith('pending:')) throw notFound();
     const bytes = await getFile(render.sourceKey);
     const ext = render.sourceKey.split('.').pop();

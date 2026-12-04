@@ -142,18 +142,8 @@ export default async function RenderPage({ params, searchParams }: PageProps<'/r
     if (error instanceof AppError && error.status === 404) notFound();
     throw error;
   });
-  const balance = actor.userId ? await getBalance(actor.userId) : 0;
   const isOwner = canAccess(render, actor);
-  const hasFeedback =
-    actor.userId && render.userId === actor.userId ? await hasModelFeedback(id, actor) : true;
   const isTableExample = id === TABLE_EXAMPLE.id && isListed(render);
-  const initial = toView(render);
-  if (isTableExample && !isOwner) {
-    const t = await getTranslations('Showcase');
-    initial.name = t('items.table.title');
-  }
-  // The history is the owner's to read; a failed read leaves the tab empty rather than the page broken.
-  const edits = isOwner && actor.userId ? await listEdits(id, actor).catch(() => []) : [];
   // Credits bought from the build button come back here. The result is read from the database, never
   // from the query string, and only the owner sees it.
   const checkout =
@@ -168,17 +158,27 @@ export default async function RenderPage({ params, searchParams }: PageProps<'/r
               : null,
         }
       : null;
-  const confirmed =
+  // Fetch independent account, feedback, edit history, checkout confirmation and pricing together.
+  const [balance, hasFeedback, showcaseT, edits, confirmed, packs] = await Promise.all([
+    actor.userId ? getBalance(actor.userId) : 0,
+    actor.userId && render.userId === actor.userId ? hasModelFeedback(id, actor) : true,
+    isTableExample && !isOwner ? getTranslations('Showcase') : null,
+    // The history is the owner's to read; a failed read leaves the tab empty rather than the page broken.
+    isOwner && actor.userId ? listEdits(id, actor).catch(() => []) : [],
     checkout?.sessionId && actor.userId
-      ? await confirmedPurchase(actor.userId, checkout.sessionId).catch(() => null)
-      : null;
-  // The packs the build button opens when the balance is short. Without them it links to Credits.
-  const packs =
+      ? confirmedPurchase(actor.userId, checkout.sessionId).catch(() => null)
+      : null,
+    // The packs the build button opens when the balance is short. Without them it links to Credits.
     isOwner && actor.userId && render.status === 'preview_ready'
-      ? await Promise.all([viewerPricing(), currentTopupPricing()])
+      ? Promise.all([viewerPricing(), currentTopupPricing()])
           .then(([pricing, rate]) => ({ variant: pricing.variant, rate }))
           .catch(() => null)
-      : null;
+      : null,
+  ]);
+  const initial = toView(render);
+  if (showcaseT) {
+    initial.name = showcaseT('items.table.title');
+  }
   return (
     <RenderView
       hasFeedback={hasFeedback}
