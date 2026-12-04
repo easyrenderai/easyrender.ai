@@ -3,12 +3,12 @@ import { db } from '@easyrender/db';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getMessages } from 'next-intl/server';
 import { AdminVerification } from '@/components/admin-verification';
+import { isRoutableLocale, type RoutableLocale } from '@/i18n/config';
 import { ADMIN_DENIED_PATH, adminReturnPath } from '@/lib/admin-analytics/navigation';
 import { adminSession } from '@/lib/admin-analytics/session';
-import en from '@/messages/en.json';
-import es from '@/messages/es.json';
+import type en from '@/messages/en.json';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -38,7 +38,9 @@ export default async function AdminVerificationPage({ searchParams }: Props) {
       select: { id: true },
     }),
   );
-  const locale = (params.locale ?? (await getLocale())) === 'es' ? 'es' : 'en';
+  const chosen = Array.isArray(params.locale) ? params.locale[0] : params.locale;
+  const locale = isRoutableLocale(chosen) ? chosen : ((await getLocale()) as RoutableLocale);
+  const messages = await getMessages({ locale });
   return (
     <AdminVerification
       email={session.user.email}
@@ -47,7 +49,7 @@ export default async function AdminVerificationPage({ searchParams }: Props) {
       hasGoogleAccount={hasGoogleAccount}
       isGoogleAvailable={Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)}
       hasOAuthError={Boolean(params.error)}
-      copy={(locale === 'es' ? es : en).AuthService.adminAccess}
+      copy={messages.AuthService.adminAccess as unknown as typeof en.AuthService.adminAccess}
     />
   );
 }
