@@ -5,6 +5,7 @@ import { SiteChrome } from '@/components/site-chrome';
 import { currentUser } from '@/lib/actor';
 import { loadHeaderAccount } from '@/lib/header-account';
 import { AppShell } from './app-shell';
+import { CreditsPill } from './credits-pill';
 import type { ShellData } from './types';
 
 const LATEST = 12;
@@ -53,7 +54,15 @@ export async function AppFrame({
     now: Date.now(),
   };
   return (
-    <AppShell data={data} account={<AccountMenu placement="app" copy={account} />}>
+    <AppShell
+      data={data}
+      account={<AccountMenu placement="app" copy={account} />}
+      credits={
+        account.balanceLabel !== null && account.balanceNumber !== null ? (
+          <CreditsPill label={account.balanceLabel} value={account.balanceNumber} />
+        ) : null
+      }
+    >
       {children}
     </AppShell>
   );

@@ -873,7 +873,6 @@
     "agent": "Agente"
   },
   "AppShell": {
-    "model": "Modelo",
     "navLabel": "Navegação da app",
     "sidebar": "Barra lateral",
     "collapseSidebar": "Ocultar a barra lateral",
@@ -888,7 +887,6 @@
       "ready": "Pronto",
       "failed": "Falhou"
     },
-    "breadcrumb": "Caminho de navegação",
     "panel": {
       "title": "Renders",
       "ready": "Prontos",

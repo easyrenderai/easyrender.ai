@@ -154,10 +154,12 @@ chrome accents. Chart series also use labels, legends and dashed previous-period
   under it, the current page highlighted): the app has one kind of side list, not a second menu.
   Below `md`, where the drawers are hidden, the same list sits at the top of the page. Settings
   never use tabs.
-  The app top bar shows no balance: the account menu's first line is the balance, a link to
-  Credits. The marketing header shows it as a pill on the account menu, and below the `sm`
-  breakpoint in the phone menu, because that row has no room for another control. The rail does
-  not repeat it.
+  The app top bar is icons only: no page title and no breadcrumb, the rail's active item and the
+  page itself say where you are. It carries the balance as a pill (coin and number, a link to
+  Credits) next to the language switch and the account menu; the menu drops its balance line while
+  the pill is there and keeps it only when the balance could not be read. The marketing header
+  shows the balance as a pill on the account menu, and below the `sm` breakpoint in the phone
+  menu, because that row has no room for another control. The rail does not repeat it.
 - The rail peek is a shadcn `HoverCard`: short delays, closes on click and navigation, and never
   opens for the active item.
 - Product pages sit in a centred column inside that shell. Do not choose columns from viewport

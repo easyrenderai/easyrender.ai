@@ -19,14 +19,13 @@ const markup = (
 ) => renderToStaticMarkup(createElement(AccountMenu, { placement, copy: copy(balance) }));
 
 describe('account menu', () => {
-  it('keeps the balance out of the app top bar and shows it in the menu as the credits link', () => {
+  it('leaves the balance to the top bar pill and keeps the buy line in the app menu', () => {
     const html = markup('app', { label: '120 credits', number: '120' });
     expect(html).toContain('aria-label="My account"');
     expect(html).not.toContain('aria-label="My account,');
     expect(html).not.toContain('>120</span>');
-    expect(html).toContain('href="/credits"');
-    expect(html).toContain('aria-label="120 credits"');
-    expect(html).toContain('>120 credits</span>');
+    expect(html).not.toContain('120 credits');
+    expect(html).not.toContain('href="/credits"');
     expect(html).toContain('href="/credits#payg"');
     expect(html).toContain('aria-label="Buy credits"');
     expect(html).not.toContain('href="/account"');
