@@ -24,6 +24,7 @@ export function RenderDetail({
   actions,
   isInApp = false,
   isViewerFirst = true,
+  hasAngles = true,
   isReviewingAngles = false,
   activity,
   toolbar,
@@ -52,6 +53,8 @@ export function RenderDetail({
   // A finished model leads the page. Until there is one, the photo and its angles come first and
   // the viewer waits below them.
   isViewerFirst?: boolean;
+  // False when there are no angle views to show (a failed render), so no empty card is drawn.
+  hasAngles?: boolean;
 }) {
   const t = useTranslations('Render');
 
@@ -83,7 +86,7 @@ export function RenderDetail({
       </CardContent>
     </Card>
   );
-  const anglesCard = (
+  const anglesCard = !hasAngles ? null : (
     <Card className="gap-3 py-4">
       <CardHeader className="px-4">
         <CardTitle className="text-sm">{t('everyAngle')}</CardTitle>

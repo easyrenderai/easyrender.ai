@@ -17,6 +17,7 @@ import {
   Loader2,
   Lock,
   RefreshCw,
+  RotateCcw,
   Save,
   Sparkles,
 } from 'lucide-react';
@@ -56,7 +57,13 @@ import { UpscaleAction } from '@/components/upscale/upscale-action';
 import { latestUpscale, useUpscales } from '@/components/upscale/use-upscales';
 import { isLocale } from '@/i18n/config';
 import { useActivationError } from '@/lib/activation-errors';
-import { captureBrowser, observeGate, observeRender } from '@/lib/analytics/browser';
+import {
+  attribution,
+  attributionHeaders,
+  captureBrowser,
+  observeGate,
+  observeRender,
+} from '@/lib/analytics/browser';
 import { captureBuildBlocked, captureGateDialog, captureTryCta } from '@/lib/analytics/funnel';
 import { localizedAuthPath } from '@/lib/app-locale';
 import { newRenderHref } from '@/lib/new-render-href';
@@ -116,6 +123,7 @@ export function RenderView({
   const [hasConnectionError, setHasConnectionError] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  const [isRetrying, setIsRetrying] = useState(false);
   const [quality, setQuality] = useState<BuildQuality>(initialQuality);
   const [saving, setSaving] = useState(false);
   const [redrawError, setRedrawError] = useState<string | null>(null);
@@ -234,6 +242,41 @@ export function RenderView({
     }
   }
 
+  // A failed render starts again from the photo it was made from, as a new render, like the
+  // Library's Retry. The new page opens once the preview is on its way.
+  async function retry() {
+    setIsRetrying(true);
+    setError(null);
+    try {
+      const source = await fetch(`${base}/source`);
+      if (!source.ok) throw new Error('source');
+      const body = new FormData();
+      body.append('attribution', JSON.stringify(attribution()));
+      body.append('image', await source.blob(), 'source.jpg');
+      if (render.name) body.append('name', render.name);
+      if (render.prompt) body.append('prompt', render.prompt);
+      const response = await fetch('/api/renders', {
+        method: 'POST',
+        body,
+        headers: attributionHeaders(),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setError(localizedError(data, t('errors.retryPhoto')));
+        return;
+      }
+      captureBrowser('render_preview_created', {
+        source: 'render_retry',
+        has_prompt: Boolean(render.prompt),
+      });
+      router.push(`/r/${data.id}`);
+    } catch {
+      setError(t('errors.retryPhoto'));
+    } finally {
+      setIsRetrying(false);
+    }
+  }
+
   // A Medium or High model rebuilt in Standard, free: the credit difference comes back once.
   async function rebuild() {
     setStarting(true);
@@ -333,6 +376,31 @@ export function RenderView({
   const base = `/api/renders/${render.id}`;
   const title = render.name || render.prompt || t('untitled');
 
+  // Why it failed, then whether credits came back. The sheet guards already say they were refunded.
+  const failureText =
+    render.status === 'failed'
+      ? [
+          render.failureReason === 'repeated_views'
+            ? t('repeatedViewsFailure')
+            : render.failureReason === 'inconsistent_structure'
+              ? t('inconsistentStructureFailure')
+              : render.failureReason === 'safety_refusal'
+                ? t('safetyRefusalFailure')
+                : t(
+                    render.failedStep === 'preview'
+                      ? 'errors.previewFailed'
+                      : render.failedStep === 'model'
+                        ? 'errors.modelFailed'
+                        : 'errors.generationFailed',
+                  ),
+          render.refundedCredits && !render.failureReason
+            ? t('errors.creditsReturned', { credits: render.refundedCredits })
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+      : undefined;
+
   const viewer =
     render.status === 'ready' ? (
       <ModelView
@@ -348,27 +416,10 @@ export function RenderView({
           ) : undefined
         }
       />
-    ) : owner && RUNNING.has(render.status) ? null : (
+    ) : owner && (RUNNING.has(render.status) || render.status === 'failed') ? null : (
       <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-xl border bg-muted/40 p-6 text-center text-muted-foreground sm:aspect-[4/3]">
         {render.status === 'failed' ? (
-          <p className="text-sm">
-            {render.failureReason === 'repeated_views'
-              ? t('repeatedViewsFailure')
-              : render.failureReason === 'inconsistent_structure'
-                ? t('inconsistentStructureFailure')
-                : render.failureReason === 'safety_refusal'
-                  ? t('safetyRefusalFailure')
-                  : t(
-                      render.failedStep === 'preview'
-                        ? 'errors.previewFailed'
-                        : render.failedStep === 'model'
-                          ? 'errors.modelFailed'
-                          : 'errors.generationFailed',
-                    )}
-            {Boolean(render.refundedCredits) &&
-              !render.failureReason &&
-              ` ${t('errors.creditsReturned', { credits: render.refundedCredits ?? 0 })}`}
-          </p>
+          <p className="text-sm">{failureText}</p>
         ) : RUNNING.has(render.status) ? (
           <>
             <Loader2 className="size-6 animate-spin" />
@@ -768,9 +819,15 @@ export function RenderView({
         </div>
       )}
       {render.status === 'failed' && (
-        <Button variant="outline" className="w-full" asChild>
-          <SiteLink href={newHref}>{t('tryAnother')}</SiteLink>
-        </Button>
+        <>
+          <Button className="w-full" onClick={retry} disabled={isRetrying}>
+            {isRetrying ? <Loader2 className="animate-spin" /> : <RotateCcw />}
+            {isRetrying ? t('retrying') : t('retry')}
+          </Button>
+          <Button variant="outline" className="w-full" asChild>
+            <SiteLink href={newHref}>{t('tryAnother')}</SiteLink>
+          </Button>
+        </>
       )}
       {error && (
         <Alert variant="destructive">
@@ -818,6 +875,7 @@ export function RenderView({
               isPhotoOnly={render.status === 'preview_ready' && !render.hasSheet}
               hasConnectionError={hasConnectionError}
               stageStartedAt={render.stageStartedAt}
+              failureText={failureText}
             />
           ) : undefined
         }
@@ -828,6 +886,7 @@ export function RenderView({
         isViewerFirst={render.status === 'ready'}
         input={`${base}/source`}
         angles={angles}
+        hasAngles={render.status !== 'failed'}
         anglesUrl={
           render.hasPreview && !isGated ? `${base}/preview?v=${render.modelVersion}` : null
         }

@@ -16,6 +16,7 @@ export function RenderJourneyStatus({
   isPhotoOnly = false,
   hasConnectionError = false,
   stageStartedAt,
+  failureText,
 }: {
   status: RenderView['status'];
   hasPreview: boolean;
@@ -25,6 +26,8 @@ export function RenderJourneyStatus({
   hasConnectionError?: boolean;
   // When the running step started (RenderView.stageStartedAt).
   stageStartedAt?: string;
+  // Why a failed render failed, and whether credits came back. It takes the place of the body.
+  failureText?: string;
 }) {
   const t = useTranslations('Render.journey');
   const isRunning = status === 'drafting' || status === 'rendering';
@@ -37,6 +40,7 @@ export function RenderJourneyStatus({
         : status === 'preview_ready' && isPhotoOnly
           ? 'photoOnly'
           : status;
+  const body = stage === 'failed' ? failureText : t(`${stage}Body`);
   const current = status === 'ready' || status === 'rendering' ? 2 : 1;
   return (
     <section className="space-y-3" aria-label={t(`${stage}Title`)}>
@@ -87,7 +91,7 @@ export function RenderJourneyStatus({
         )}
         <div>
           <h2 className="text-base font-medium">{t(`${stage}Title`)}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`${stage}Body`)}</p>
+          {body && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>}
           {elapsed && (
             <p className="mt-2 font-mono text-xs text-muted-foreground tabular-nums">
               {t('elapsed', { time: elapsed })}
