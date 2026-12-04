@@ -1,10 +1,11 @@
 ---
 
 group: "n8n-image-to-3d-workflow"
+topic: automation
 title: "Image to 3D in n8n: build a workflow with the API"
 description: "Connect n8n to an image-to-3D API. Create a preview, save the job ID, approve the build and download the GLB with bounded polling and safe retries."
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "n8n image to 3d workflow"
@@ -13,7 +14,7 @@ cta: "Test one product photo with the free preview, then connect the reviewed re
 
 To integrate image-to-3D generation into n8n, create a preview through an HTTP Request node, save its job ID and poll that same job. After review, authorize the paid build and download the finished GLB. Separate creation, waiting, approval and delivery so a timeout does not restart work or spend credits twice.
 
-![Editorial rendering: faceted jar, half solid and half wireframe](/blog/illustrations/n8n-image-to-3d-workflow/hero.webp "Editorial illustration made in Blender.")
+![Illustration of a hexagonal jar with a domed lid, one side in terracotta and the rest in grey clay under a white wireframe mesh, on a dark background](/blog/illustrations/n8n-image-to-3d-workflow/hero.webp "Illustration, not an Easy Render result: a hexagonal jar drawn partly in terracotta, partly as a clay and wireframe model.")
 
 > **Persist the ID before adding automation.** If you know which job belongs to the photo, you can resume it. If the only record is a blank output cell, a rerun can create unnecessary work.
 
@@ -29,7 +30,7 @@ Use REST when the sequence is fixed. Use an agent when someone needs to interpre
 | Community node                  | Supported operations with simpler setup           | Installation availability and operation coverage       |
 | MCP client attached to an agent | Requests that need tool selection                 | Transport support, allowed tools and spending controls |
 
-This guide uses the [HTTP Request node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) and easyrender's [REST contract](/image-to-3d-api). It does not require a marketplace listing. For conversational selection, use the separate [MCP guide](/mcp).
+This guide uses the [HTTP Request node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) and Easy Render's [REST contract](/image-to-3d-api). It does not require a marketplace listing. For conversational selection, connect an agent to the [Easy Render MCP server](/mcp), as the [n8n AI agent guide](/learn/n8n-ai-agent-3d-mcp) explains.
 
 ## What do you need before adding the first node?
 
@@ -111,7 +112,7 @@ We ran six example responses through a Code node in n8n 2.48.5. In the preview c
 | Ready with a model    | Allow the download step |
 | Failed                | Stop the attempt        |
 
-This local run validates the routing with example responses. To test your credentials and model generation, run the live workflow from your own n8n instance with an approved build budget. [Import the local test](/blog/figures/n8n-image-to-3d-workflow/polling-test-workflow.json) or [check the six results](/blog/figures/n8n-image-to-3d-workflow/polling-test-result.json).
+This run checks the routing with example responses before any credit is spent. Then run the same branches from your own n8n instance with your credentials and an approved build budget. [Import the local test](/blog/figures/n8n-image-to-3d-workflow/polling-test-workflow.json) or [check the six results](/blog/figures/n8n-image-to-3d-workflow/polling-test-result.json).
 
 ## Step 4: how do you download the GLB?
 
@@ -139,9 +140,9 @@ For pacing, [n8n documents rate-limit handling](https://docs.n8n.io/integrations
 
 First test credential reading and preview creation with one photo. Verify that the record contains the returned ID and that rerunning with the same creation key does not create another render. Stop at review until you have an explicit budget for the build.
 
-Next check the branches using representative response fixtures: `drafting`, `preview_ready`, `ready`, `failed` and a rate-limit error. Fixture checks validate your routing, not the live rendering service. A final authenticated run is still needed to prove the complete configured n8n workflow works.
+Next check the branches using representative response fixtures: `drafting`, `preview_ready`, `ready`, `failed` and a rate-limit error. Fixture checks validate your routing. Finish with one authenticated run from photo to downloaded GLB, inside an approved budget, before any schedule feeds the workflow.
 
-The deployed schema was checked for this guide. No paid run was used to claim a completion time or success rate.
+This guide gives no completion time for a build. Set your polling deadline from the times you observe on your own account, and keep the saved ID when that deadline passes.
 
 For the underlying method choices, see [how to make a 3D model](/learn/how-to-make-a-3d-model). Expand to batches only after one accepted model reaches its intended destination.
 

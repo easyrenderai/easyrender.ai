@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { isArButtonClick } from '@/lib/ar-device';
 import { cn } from '@/lib/utils';
 import { hasWebGL } from '@/lib/webgl';
 
@@ -62,6 +63,8 @@ type Props = {
   autoRotate?: boolean;
   /** Called once the model has loaded and is drawn, with the <model-viewer> element. */
   onLoad?: (element: HTMLElement) => void;
+  /** Called when the viewer's own AR button is pressed, which opens the phone's AR. */
+  onArOpen?: () => void;
 };
 
 // Google's <model-viewer>, loaded on the client only, and only once its box comes near the
@@ -85,6 +88,7 @@ function ModelViewerInstance({
   cameraOrbit,
   autoRotate = true,
   onLoad,
+  onArOpen,
 }: Props) {
   const t = useTranslations('Render');
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
@@ -94,6 +98,8 @@ function ModelViewerInstance({
   // Read through a ref so a new callback on every render does not re-attach the listener.
   const onLoadRef = useRef(onLoad);
   onLoadRef.current = onLoad;
+  const onArOpenRef = useRef(onArOpen);
+  onArOpenRef.current = onArOpen;
   // use-effect-audit: ignore loads the model-viewer web component when the box nears the viewport (IntersectionObserver)
   useEffect(() => {
     const element = box.current;
@@ -122,19 +128,46 @@ function ModelViewerInstance({
   // use-effect-audit: ignore listens to events on the model-viewer element, a widget outside React
   useEffect(() => {
     const element = viewer.current;
-    if (!ready || !element) return;
+    const container = box.current;
+    if (!ready || !element || !container) return;
+    // The wheel zooms the model only with ctrl or cmd held (which is also how a trackpad pinch
+    // arrives) or once the viewer has been clicked, until the pointer leaves it. Otherwise the
+    // event never reaches <model-viewer>, so the page scrolls as it would anywhere else. Touch is
+    // untouched: pan-y lets a vertical swipe scroll the page and a pinch still zooms.
+    let isZoomArmed = false;
+    const arm = () => {
+      isZoomArmed = true;
+    };
+    const disarm = () => {
+      isZoomArmed = false;
+    };
+    const handleWheel = (event: WheelEvent) => {
+      if (!isZoomArmed && !event.ctrlKey && !event.metaKey) event.stopPropagation();
+    };
+    element.addEventListener('pointerdown', arm);
+    container.addEventListener('pointerleave', disarm);
+    container.addEventListener('wheel', handleWheel, { capture: true, passive: true });
     const handleLoad = () => {
       setStatus('loaded');
       onLoadRef.current?.(element);
     };
     const handleError = () => setStatus('error');
+    // The AR button lives in the element's shadow root; its click reaches the host composed.
+    const handleClick = (event: Event) => {
+      if (isArButtonClick(event.composedPath())) onArOpenRef.current?.();
+    };
     element.addEventListener('load', handleLoad);
     element.addEventListener('error', handleError);
+    element.addEventListener('click', handleClick);
     // Cached models can finish before the effect attaches its listeners.
     if ('loaded' in element && element.loaded === true) handleLoad();
     return () => {
+      element.removeEventListener('pointerdown', arm);
+      container.removeEventListener('pointerleave', disarm);
+      container.removeEventListener('wheel', handleWheel, { capture: true });
       element.removeEventListener('load', handleLoad);
       element.removeEventListener('error', handleError);
+      element.removeEventListener('click', handleClick);
     };
   }, [ready]);
 

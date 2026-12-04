@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 
 vi.mock('@easyrender/core', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@easyrender/core')>()),
@@ -7,6 +7,8 @@ vi.mock('@easyrender/core', async (importOriginal) => ({
   resourceMetadataUrl: () => 'https://easyrender.ai/.well-known/oauth-protected-resource/api/mcp',
 }));
 const { serveMcpRequest } = await import('./http');
+const { reportError } = await import('@easyrender/core');
+beforeEach(() => vi.clearAllMocks());
 const actor = async () => ({ userId: 'u1' });
 it('allows bearer-only browser preflights and exposes OAuth challenges', async () => {
   const preflight = await serveMcpRequest(
@@ -130,10 +132,51 @@ it('serves all tools on independent stateless HTTP requests', async () => {
   );
   expect(response.status).toBe(200);
   const body = await response.json();
-  expect(body.result.tools).toHaveLength(17);
+  expect(body.result.tools).toHaveLength(18);
   expect(body.result.tools).toEqual(
     expect.arrayContaining([
       expect.objectContaining({ name: 'polish_product_view', outputSchema: expect.any(Object) }),
     ]),
   );
+});
+
+const postHeaders = {
+  'content-type': 'application/json',
+  accept: 'application/json, text/event-stream',
+};
+const post = (body: string, headers: Record<string, string> = postHeaders) =>
+  serveMcpRequest(
+    new Request('https://easyrender.ai/api/mcp', { method: 'POST', headers, body }),
+    actor,
+  );
+it('answers an initialize with no params as invalid params for the same request id', async () => {
+  const response = await post(
+    JSON.stringify({ jsonrpc: '2.0', id: 7, method: 'initialize', params: {} }),
+  );
+  const body = await response.json();
+  expect(body).toMatchObject({ id: 7, error: { code: -32602, message: 'Invalid params' } });
+  expect(JSON.stringify(body.error.data.issues)).toContain('protocolVersion');
+  expect(response.headers.get('x-request-id')).toBeTruthy();
+  expect(reportError).not.toHaveBeenCalled();
+});
+it('answers invalid JSON with the parse error as a 400', async () => {
+  const response = await post('{bad json');
+  expect(response.status).toBe(400);
+  expect(await response.json()).toMatchObject({ id: null, error: { code: -32700 } });
+  expect(reportError).not.toHaveBeenCalled();
+});
+it('answers an unsupported content type with 415', async () => {
+  const response = await post('{}', { ...postHeaders, 'content-type': 'text/plain' });
+  expect(response.status).toBe(415);
+  expect(await response.json()).toMatchObject({
+    error: { message: expect.stringContaining('Unsupported Media Type') },
+  });
+  expect(reportError).not.toHaveBeenCalled();
+});
+it('keeps reporting a genuine internal failure', async () => {
+  const response = await serveMcpRequest(new Request('https://easyrender.ai/api/mcp'), async () => {
+    throw Error('db down');
+  });
+  expect(response.status).toBe(500);
+  expect(reportError).toHaveBeenCalled();
 });

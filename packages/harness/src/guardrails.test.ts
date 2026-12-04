@@ -45,6 +45,11 @@ describe('skills', () => {
     expect(prompt).toContain('Product guidance: This is furniture');
     expect(prompt.endsWith('Additional notes about the object: walnut')).toBe(true);
   });
+
+  it('keeps the pose the same in every cell, even when the harness swaps the template', () => {
+    expect(sheetPrompt(null)).toContain('Pose consistency: every cell shows the same pose');
+    expect(sheetPrompt(null, DEFAULT_SKILL, 'Custom template.')).toContain('Pose consistency');
+  });
 });
 
 describe('note guardrail', () => {
@@ -161,6 +166,13 @@ describe(
       expect(partial.ok && partial.warnings).toContain('empty_cell');
     });
 
+    it('reads how thin the drawn object is, so a flat product can be told from a solid one', async () => {
+      const armchair = await checkSheet(showcase('armchair-angles.jpg'));
+      expect(armchair.ok && armchair.measures.thinness).toBeGreaterThan(0.5);
+      const table = await checkSheet(showcase('table-angles.png'));
+      expect(table.ok && table.measures.thinness).toBeGreaterThan(0.25);
+    });
+
     it('accepts the vase, which looks the same from every side', async () => {
       const check = await checkSheet(showcase('vase-angles.jpg'));
       expect(check.ok && check.warnings).toEqual(['same_from_every_side']);
@@ -191,6 +203,41 @@ describe(
       const cells = await cellsOf(name);
       return assemble([...Array.from({ length: 8 }, () => cells[0] as Uint8Array), top]);
     };
+
+    it('reads a mirror as thin: wide in front and back, a sliver from the sides and the top', async () => {
+      // Width and height of the dark panel in the nine cells, a different size in each.
+      const panels = [
+        [240, 280],
+        [190, 280],
+        [12, 280],
+        [170, 280],
+        [220, 280],
+        [150, 280],
+        [30, 280],
+        [130, 280],
+        [240, 12],
+      ] as const;
+      const cell = 300;
+      const overlays = await Promise.all(
+        panels.map(async ([width, height], index) => ({
+          input: await sharp({
+            create: { width, height, channels: 3, background: '#303030' },
+          })
+            .png()
+            .toBuffer(),
+          left: (index % 3) * cell + Math.round((cell - width) / 2),
+          top: Math.floor(index / 3) * cell + Math.round((cell - height) / 2),
+        })),
+      );
+      const sheet = await sharp({
+        create: { width: 900, height: 900, channels: 3, background: '#ffffff' },
+      })
+        .composite(overlays)
+        .png()
+        .toBuffer();
+      const check = await checkSheet(new Uint8Array(sheet));
+      expect(check.ok && check.measures.thinness).toBeLessThan(0.1);
+    });
 
     it('rejects a real sheet whose front view is pasted into every cell', async () => {
       // A model that ignored the turnaround and drew the armchair's front nine times.
@@ -256,6 +303,75 @@ describe('glb guardrail', () => {
   it('measures the size of the model it checked', () => {
     const check = checkGlb(glb(50_000));
     expect(check.ok && check.measures).toEqual({ bytes: 50_000 });
+  });
+
+  // A GLB of one mesh whose bounding box has the given sides, padded past the size check.
+  const box = (sides: [number, number, number]) => {
+    const json = new TextEncoder().encode(
+      JSON.stringify({
+        asset: { version: '2.0' },
+        scene: 0,
+        scenes: [{ nodes: [0] }],
+        nodes: [{ mesh: 0 }],
+        meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+        accessors: [{ min: [0, 0, 0], max: sides }],
+      }),
+    );
+    const padded = Math.ceil(json.byteLength / 4) * 4;
+    const bin = new Uint8Array(30_000);
+    const out = new Uint8Array(12 + 8 + padded + 8 + bin.byteLength);
+    const view = new DataView(out.buffer);
+    view.setUint32(0, 0x46546c67, true);
+    view.setUint32(4, 2, true);
+    view.setUint32(8, out.byteLength, true);
+    view.setUint32(12, padded, true);
+    view.setUint32(16, 0x4e4f534a, true);
+    out.set(json, 20);
+    out.fill(0x20, 20 + json.byteLength, 20 + padded);
+    view.setUint32(20 + padded, bin.byteLength, true);
+    view.setUint32(24 + padded, 0x004e4942, true);
+    return out;
+  };
+
+  // What the angle sheet drew: a solid product (a dog, a chair) is 0.5 or thicker, a mirror, a rug
+  // or a framed print well under 0.1.
+  const solid = { sheetThinness: 0.5 };
+  const drawnFlat = { sheetThinness: 0.04 };
+
+  it('rejects a build that came back as a flat slab of a solid product', () => {
+    // The squatting dog TRELLIS.2 Medium drew as a plate: 0.036 x 0.436 x 0.998.
+    const check = checkGlb(box([0.998, 0.436, 0.036]), solid);
+    expect(check.ok).toBe(false);
+    expect(!check.ok && check.code).toBe('glb_flat');
+  });
+
+  it('keeps flat products whose sheet drew them flat: mirror, framed print, tray', () => {
+    expect(checkGlb(box([0.5, 1, 0.02]), drawnFlat).ok).toBe(true); // a mirror, 0.02
+    expect(checkGlb(box([1, 0.75, 0.03]), drawnFlat).ok).toBe(true); // a framed print, 0.03
+    expect(checkGlb(box([1, 0.7, 0.045]), drawnFlat).ok).toBe(true); // a tray, 0.045
+  });
+
+  it('keeps a rug or a mat even when the sheet looks solid from its camera angle', () => {
+    // Seen from above the horizon a rug reads thick on the sheet; its 3D thickness is the proof.
+    expect(checkGlb(box([1, 0.7, 0.005]), solid).ok).toBe(true);
+    expect(checkGlb(box([1, 0.7, 0.0099]), solid).ok).toBe(true);
+  });
+
+  it('keeps a thin model when there is no sheet to compare with', () => {
+    expect(checkGlb(box([0.5, 1, 0.02])).ok).toBe(true);
+    expect(checkGlb(box([0.998, 0.436, 0.036])).ok).toBe(true);
+  });
+
+  it('always rejects a plane with no body', () => {
+    for (const context of [solid, drawnFlat, {}]) {
+      const check = checkGlb(box([1, 0.7, 0.0005]), context);
+      expect(!check.ok && check.code).toBe('glb_flat');
+    }
+  });
+
+  it('accepts solid models, including a thin but real object', () => {
+    expect(checkGlb(box([0.806, 0.559, 0.251]), solid).ok).toBe(true); // the dog built from its sheet
+    expect(checkGlb(box([1, 1, 0.08]), solid).ok).toBe(true); // a framed picture
   });
 
   it('rejects empty, wrong-version, truncated and non-glTF files', () => {

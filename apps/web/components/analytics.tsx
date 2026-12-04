@@ -17,6 +17,7 @@ import {
   type ConsentChoice,
   readConsent,
 } from '@/lib/analytics/consent';
+import { isMeasuredPath } from '@/lib/analytics/measured-path';
 import { isMailingTokenLocation } from '@/lib/mailing-privacy';
 import { useSitePathname } from '@/lib/use-site-pathname';
 
@@ -42,18 +43,24 @@ export function chooseConsent(accepted: boolean, advertising = false) {
   document.cookie = `er_consent=${encodeURIComponent(JSON.stringify({ version: CONFIG_VERSION, date: new Date().toISOString(), accepted, advertising: accepted && advertising }))}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
   window.dispatchEvent(new Event('er-consent'));
 }
-export function ConsentControls({ isGranular = false }: { isGranular?: boolean } = {}) {
+export function ConsentControls({
+  isGranular = false,
+  size = 'default',
+}: {
+  isGranular?: boolean;
+  size?: 'default' | 'sm';
+} = {}) {
   const t = useTranslations('Analytics');
   return (
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" onClick={() => chooseConsent(true, true)}>
+      <Button variant="outline" size={size} onClick={() => chooseConsent(true, true)}>
         {t('accept')}
       </Button>
-      <Button variant="outline" onClick={() => chooseConsent(false)}>
+      <Button variant="outline" size={size} onClick={() => chooseConsent(false)}>
         {t('reject')}
       </Button>
       {isGranular && (
-        <Button variant="outline" onClick={() => chooseConsent(true)}>
+        <Button variant="outline" size={size} onClick={() => chooseConsent(true)}>
           {t('analyticsOnly')}
         </Button>
       )}
@@ -66,6 +73,7 @@ export function Analytics() {
   // browser has it, and the first render of a hydrating page may not know it yet, which is
   // harmless: this component renders nothing on the server either way.
   const isPrivate =
+    !isMeasuredPath(pathname) ||
     isMailingTokenLocation(pathname) ||
     (typeof window !== 'undefined' && isMailingTokenLocation(window.location.href));
   // The pricing arm and experiment subject the browser analytics attach to every event.
@@ -158,17 +166,24 @@ function EnabledAnalytics() {
   )
     return null;
   return (
+    // A slim bar along the bottom edge, not a card: in a short window it takes one row on a desktop
+    // and two on a phone, so the form above it (forgot password, create an account) stays in view.
     <aside
       aria-label={t('title')}
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-lg border bg-background p-4 text-sm shadow-lg"
+      className="fixed inset-x-0 bottom-0 z-50 border-t bg-background px-4 py-2 text-xs shadow-lg"
       data-testid="consent-banner"
     >
-      <p className="mb-3 text-muted-foreground">{t('banner')}</p>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <ConsentControls />
-        <Link href={cookiesPath(locale)} className="underline underline-offset-4">
-          {t('details')}
-        </Link>
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <p className="min-w-0 flex-1 basis-60 text-muted-foreground">{t('banner')}</p>
+        <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1">
+          <ConsentControls size="sm" />
+          <Link
+            href={cookiesPath(locale)}
+            className="inline-flex min-h-8 items-center underline underline-offset-4"
+          >
+            {t('details')}
+          </Link>
+        </div>
       </div>
     </aside>
   );

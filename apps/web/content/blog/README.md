@@ -32,7 +32,7 @@ Body in markdown. Supported: `##`/`###`/`####` headings, paragraphs, `-` and `1.
   from `@easyrender/harness`, the same source as the pricing page.
 - **Images**: `![Alt text that describes the picture](/showcase/armchair.jpg "Optional caption")`
   on a line of its own. Only paths listed in `lib/blog/images.ts` render (with `next/image`, their
-  real width and height, lazy loading; the hero is preloaded). Only real easyrender output, real
+  real width and height, lazy loading; the hero is preloaded). Only real Easy Render output, real
   screenshots, crops of them and drawn illustrations captioned as such go in that list. Any other
   path shows as text and fails `content.test.ts`.
 - **3D models**: the same syntax with a GLB, `![Alt text](/showcase/armchair.glb "Caption")`. Only
@@ -57,7 +57,7 @@ Body in markdown. Supported: `##`/`###`/`####` headings, paragraphs, `-` and `1.
   object, never one of the home demo objects (the armchair), and no image is reused across guides.
   It is at least 1200 pixels wide, registered in `BLOG_IMAGES`, and it is also the guide's
   BlogPosting and Open Graph image. Other illustrations live in the same folder, and every one
-  says in its caption that it is an illustration, never an easyrender result; an illustration is
+  says in its caption that it is an illustration, never an Easy Render result; an illustration is
   never presented as product output.
 - **Crops**: a second picture of an object already shown in another guide is its own file under
   `public/blog/figures/{slug}/`, cropped from the real asset and registered in `BLOG_IMAGES`, with
@@ -73,7 +73,7 @@ Body in markdown. Supported: `##`/`###`/`####` headings, paragraphs, `-` and `1.
 - **Missing images**: leave `<!-- IMAGE PENDING: what the picture must show -->`. Comments are
   stripped before rendering, structured data and llms-full.txt. A drawn illustration that is still
   to be generated is `<!-- ILLUSTRATION PENDING: target path, ratio, what it shows -->`; its caption
-  has to say it is an illustration, never an easyrender result, and it is only added once the file
+  has to say it is an illustration, never an Easy Render result, and it is only added once the file
   exists.
 - **FAQ**: a `## FAQ` section with one `### Question?` per item. It always renders as an accordion
   (the shadcn `Accordion`), with every answer mounted in the server HTML while closed and shown
@@ -97,26 +97,50 @@ translation once it carries its illustration.
 | Field         | Required | What it does                                                                                                                                                                                                          |
 | ------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `group`       | yes      | Ties the translations of one post together. The six files of the same post share it, and that is how hreflang and the language picker find each other. Keep it stable: changing it breaks the link between languages. |
+| `topic`       | yes      | One of `photography`, `making`, `formats`, `stores`, `automation`. "Keep reading" lists guides on the same topic first, and the product pages list the guides on their topics.                                        |
 | `title`       | yes      | The `<h1>` and the `<title>` (see title length below).                                                                                                                                                                |
 | `description` | yes      | The meta description, the Open Graph description and the card text.                                                                                                                                                   |
 | `date`        | yes      | Publication date, `YYYY-MM-DD` (00:00 UTC) or a full ISO instant.                                                                                                                                                     |
 | `updated`     | no       | Date of the last real change. Shown next to the date and used as `dateModified` and `lastmod` once it is later than `date`; an edit made before the publication day leaves both at the publication date.              |
 | `keyword`     | no       | The target query, for the record. Rendered only as `keywords` in the structured data.                                                                                                                                 |
-| `author`      | no       | The byline and the structured-data author. Defaults to `easyrender team`, published as an Organization.                                                                                                               |
+| `author`      | no       | The byline and the structured-data author. Defaults to `Easy Render team`, published as an Organization.                                                                                                              |
 | `authorType`  | no       | `organization` (default) or `person`. Use `person` only for a real person who has agreed to sign.                                                                                                                     |
 | `authorUrl`   | no       | Site-relative or absolute URL of the author's page.                                                                                                                                                                   |
 | `cta`         | no       | The sentence above the closing "Upload a photo" button.                                                                                                                                                               |
-| title length  | —        | The `<title>` is the title plus ` · easyrender` when that fits in 60 characters, and the title alone otherwise. Keep the title itself at 60 or fewer.                                                                 |
+| title length  | —        | The `<title>` is the title plus ` · Easy Render` when that fits in 60 characters, and the title alone otherwise. Keep the title itself at 60 or fewer.                                                                |
 
 ## Publishing one post a day in six languages
 
 `date` is a schedule, not a label. A post with a date in the future is invisible everywhere: not
 in the hub, not in the sitemap, and its own URL answers 404. On its day it appears by itself,
-with no deploy, because the pages are server rendered and the sitemaps revalidate every ten
-minutes.
+with no deploy. The page is built ahead of time as a 404 and only rebuilt when someone asks for it,
+so a daily cron (`/api/cron/publish`, 00:30 UTC, `lib/blog/publish.ts`) marks that day's guides,
+the other guides of their language, the hub, the sitemaps and `llms.txt` as stale and asks for the
+new pages, so the first crawler gets the guide and not the old 404.
 
 So a week of posts, in every language that has them reviewed, can be committed at once with
 seven different dates.
+
+## The floor every guide meets
+
+`lib/blog/guide-limits.test.ts` checks every guide in every language, published or scheduled, and
+fails the build below any of these (they came out of the 30-nov-2026 review):
+
+- At least 1,000 words of prose. Answer in the guide; never send the reader elsewhere for the
+  core answer.
+- Title at most 60 characters; description 120 to 155.
+- At least two links to other guides of the same language that exist, and one to a product page
+  published in that language (pricing, MCP, API, ecommerce, 3D viewer, converter, models,
+  comparisons), with link words that name the page: never "Related guide" or "here".
+- At least one real picture; an illustration's caption says what it shows.
+- Its own closing `cta` sentence, not one shared with another guide of its language.
+- No internal notes: no `IMAGE PENDING`, no links to CI runs or pull requests, nothing about what
+  was simulated or not tested yet.
+- The brand in prose is **Easy Render** (German compounds `Easy-Render-…`); the domain stays
+  `easyrender.ai`.
+
+The English guides also pass `lib/blog/content.test.ts` (opening answer, paragraph and FAQ sizes,
+tone guide, claims).
 
 ## What stops a language from going live
 

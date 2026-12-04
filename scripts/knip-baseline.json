@@ -3,12 +3,7 @@
   "apps/web/components/blog/post-card.tsx": ["export PostMeta"],
   "apps/web/components/prompt-bar.tsx": ["export prepare"],
   "apps/web/components/ui/badge.tsx": ["export badgeVariants"],
-  "apps/web/components/ui/button.tsx": ["export buttonVariants"],
-  "apps/web/components/ui/dialog.tsx": [
-    "export DialogClose",
-    "export DialogOverlay",
-    "export DialogPortal"
-  ],
+  "apps/web/components/ui/dialog.tsx": ["export DialogOverlay", "export DialogPortal"],
   "apps/web/components/ui/table.tsx": ["export TableCaption", "export TableFooter"],
   "apps/web/i18n/config.ts": ["export INTL_LOCALE"],
   "apps/web/lib/actor.ts": ["export ANON_COOKIE"],
@@ -23,7 +18,6 @@
   "apps/web/lib/seo/pages.ts": ["export MAX_TITLE_LENGTH"],
   "apps/web/lib/seo/routes.ts": ["export publishedLocales"],
   "apps/web/lib/service-email.ts": ["export authServiceUrl", "export serviceEmailLocale"],
-  "apps/web/lib/showcase.ts": ["type ShowcaseSlug"],
   "apps/web/lib/studio/catalog.ts": ["type EngineKey", "type Lod"],
   "apps/web/lib/studio/engine/studio.ts": ["export clamp01", "export cylinderWire"],
   "apps/web/lib/upscale-polling.ts": ["export UPSCALE_POLL_MS"],

@@ -1,5 +1,5 @@
 name: CI
-run-name: "CI · ${{ github.event.pull_request.title }}"
+run-name: "CI · ${{ github.event.pull_request.title || github.ref_name }}"
 
 # Merging to main deploys nothing: production ships through release.yml. This workflow only checks
 # (pull requests, and once more on the pinned commit when a release runs); it never deploys.
@@ -12,6 +12,9 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
   # Called by release.yml, which re-verifies the exact commit it is about to ship.
   workflow_call:
+  # Dispatched by release-daily.yml on its bump branch: a push made with GITHUB_TOKEN starts no
+  # workflow, and the ruleset on main needs "CI Gate" on the bump commit.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -56,6 +59,10 @@ jobs:
         run: bunx biome check . --error-on-warnings
       - name: UI guards
         run: bun run check:ui-guards
+      - name: Admin strings are translated
+        run: |
+          bun test scripts/check-admin-strings.test.ts
+          bun run check:admin-strings
       - name: Secrets
         run: bun run check:secrets
       - name: useEffect ratchet

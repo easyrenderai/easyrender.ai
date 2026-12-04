@@ -13,7 +13,7 @@ cta: Nimm das Hauptfoto eines Produkts, das du drehen lassen wolltest, und sieh 
 
 360-Grad-Produktfotografie ist eine Serie von 20 bis 80 Fotos vom Drehteller, durch die Käufer mit der Maus oder dem Finger blättern. Ein 3D-Modell ist eine einzige Datei, die Käufer frei drehen und am Handy in ihren Raum stellen. Nimm 360 Grad, wenn die fotografierte Oberfläche selbst das Stück verkauft. Nimm 3D, wenn du eine Datei für Shop, AR und Marktplätze willst.
 
-![Illustration einer Vintage-Messsucherkamera mit braunem Lederkörper und Chromkappe, zur Hälfte in echten Materialien, zur anderen Hälfte aus mattgrauem Ton mit weißem Drahtgitter, in einem dünnen weißen Orbitring vor dunklem Hintergrund](/compare/illustrations/360-vs-3d/hero.webp "Illustration, kein Ergebnis von easyrender: eine Messsucherkamera, halb als Leder und Chrom, halb als Ton- und Drahtgittermodell gezeichnet, mit einem Orbitring darum.")
+![Illustration einer Vintage-Messsucherkamera mit braunem Lederkörper und Chromkappe, zur Hälfte in echten Materialien, zur anderen Hälfte aus mattgrauem Ton mit weißem Drahtgitter, in einem dünnen weißen Orbitring vor dunklem Hintergrund](/compare/illustrations/360-vs-3d/hero.webp "Illustration, kein Ergebnis von Easy Render: eine Messsucherkamera, halb als Leder und Chrom, halb als Ton- und Drahtgittermodell gezeichnet, mit einem Orbitring darum.")
 
 ## Was ist der Unterschied zwischen einem 360-Grad-Spin und einem 3D-Modell?
 
@@ -41,7 +41,7 @@ Möbel machen all das schwieriger. Ein Sideboard braucht einen Drehteller für s
 
 Es gibt vier Wege: einen 3D-Artist, die CAD-Daten des Herstellers, einen Scan oder KI aus einem einzigen Foto. [3D-Modell für den Onlineshop](/de/ratgeber/3d-modelle-fuer-onlineshops) vergleicht sie für Shops, deshalb wiederholen wir das hier nicht.
 
-Der Weg über ein Foto braucht nur ein gutes Bild, keine Aufnahmeserie am Drehteller. Bei easyrender lädst du ein Foto schräg von vorn hoch, prüfst ein kostenloses Ansichtsblatt des Stücks von allen Seiten und gibst {{renderCredits}} Credits ({{renderPrice}}) nur aus, wenn es stimmt. Du lädst eine GLB- und eine USDZ-Datei herunter.
+Der Weg über ein Foto braucht nur ein gutes Bild, keine Aufnahmeserie am Drehteller. Bei Easy Render lädst du ein Foto schräg von vorn hoch, prüfst ein kostenloses Ansichtsblatt des Stücks von allen Seiten und gibst {{renderCredits}} Credits ({{renderPrice}}) nur aus, wenn es stimmt. Du lädst eine GLB- und eine USDZ-Datei herunter.
 
 Willst du lieber jemanden beauftragen, zeigt [3D-Modellierer oder KI](/de/vergleich/vergleich-3d-modellierer-oder-ki), was ein Artist kostet.
 
@@ -66,7 +66,7 @@ So schneiden die beiden bei den Punkten ab, die meist den Ausschlag geben. Preis
 | Shopify                | Kein eigener Medientyp, braucht eine App oder einen gehosteten Viewer   | Natives Produktmedium, GLB oder USDZ                                     |
 | Amazon                 | Das bisherige „View 360°“ wurde durch „View in 3D“ ersetzt              | GLB oder glTF für „View in 3D“                                           |
 | Beispiel Hostingkosten | Sirv: kostenloses Abo mit Logo auf den Spins, Business ab 19 $ im Monat | Die Produktmedien deiner Plattform                                       |
-| Produktion pro Artikel | Eine Aufnahmeserie am Drehteller plus Bearbeitung jedes Bilds           | Je nach Weg, {{renderPrice}} pro Modell aus einem Foto bei easyrender    |
+| Produktion pro Artikel | Eine Aufnahmeserie am Drehteller plus Bearbeitung jedes Bilds           | Je nach Weg, {{renderPrice}} pro Modell aus einem Foto bei Easy Render   |
 
 Für die Auswahl heißt das: Verkaufst du auf Shopify oder Amazon und willst AR, ist ein Modell das Format, das beide Plattformen nativ unterstützen. Ein Spin hat seinen Platz auf deiner eigenen Website, wenn die echte Oberfläche das Verkaufsargument ist.
 
@@ -76,7 +76,7 @@ Bei 360 Grad ist der große Posten deine Zeit pro Artikel. Dass WebRotate selbst
 
 Dazu kommt das Hosting. Laut [Preisseite von Sirv](https://sirv.com/pricing) gibt es ein kostenloses Abo, dessen 360-Grad-Player das Sirv-Logo zeigt, und ein Business-Abo für 19 $ im Monat ohne Logo. Auswertungen zu Spins gibt es nur in den bezahlten Abos.
 
-Beim Modell hängen die Kosten vom Weg ab. Aus einem Foto bei easyrender sind es {{renderPrice}} pro Modell, und die Vorschau ist kostenlos, du zahlst also nur für Artikel, bei denen es stimmt. Die [Preisseite](/de/preise) listet die Pakete.
+Beim Modell hängen die Kosten vom Weg ab. Aus einem Foto bei Easy Render sind es {{renderPrice}} pro Modell, und die Vorschau ist kostenlos, du zahlst also nur für Artikel, bei denen es stimmt. Die [Preisseite](/de/preise) listet die Pakete.
 
 ## Welche Ziele zählen, und wie misst du sie?
 
@@ -96,7 +96,7 @@ Er passt auch, wenn du schon ein Drehteller-Studio hast, deine Produkte klein ge
 
 ## Wann ist ein 3D-Modell die bessere Wahl?
 
-Wenn eine Datei an mehreren Orten funktionieren soll: in deinem Shopify-Shop, in Amazons „View in 3D“ und in AR am Handy. Bei easyrender ist die Ansicht im eigenen Raum am Handy dabei.
+Wenn eine Datei an mehreren Orten funktionieren soll: in deinem Shopify-Shop, in Amazons „View in 3D“ und in AR am Handy. Bei Easy Render ist die Ansicht im eigenen Raum am Handy dabei.
 
 Ein Modell bietet sich auch an, wenn das Produkt nicht bei dir ist. Ein Spin braucht das Stück auf dem Drehteller. Ein Modell aus einem Foto braucht nur das Katalogfoto des Lieferanten, etwa von einem Bouclé-Loungesessel, den du verkaufst, aber nie auf Lager hast. Es eignet sich auch für große Möbel, die kein Drehteller in deinen Räumen trägt.
 

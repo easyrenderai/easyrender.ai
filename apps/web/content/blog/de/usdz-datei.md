@@ -1,10 +1,11 @@
 ---
 
 group: usdz-file
+topic: formats
 title: "Was ist eine USDZ-Datei? AR Quick Look am iPhone erklärt"
 description: "Eine USDZ-Datei ist das 3D-Format, das iPhone und iPad in AR öffnen: was drin steckt, wie du sie öffnest und erstellst, warum sie falsch groß wirken kann."
 date: 2026-11-17
-updated: 2026-11-15
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: usdz datei
@@ -13,7 +14,7 @@ cta: Nimm ein scharfes Foto eines einzelnen Stücks, etwa eines Beistelltischs a
 
 Eine USDZ-Datei ist ein 3D-Modell im Format Universal Scene Description (USD) von Pixar, verpackt in einem unkomprimierten ZIP-Archiv. Apple nutzt sie für AR Quick Look: iPhone und iPad öffnen eine USDZ aus Safari, Dateien, Mail oder Nachrichten und stellen das Objekt über die Kamera in den Raum. Android öffnet USDZ nicht.
 
-![Illustration einer leuchtenden Pilz-Tischlampe neben einem flach liegenden Handy, die linke Hälfte der Lampe warm beleuchtet, die rechte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/usdz-file/hero.webp "Illustration, kein Ergebnis von easyrender: eine Lampe, halb beleuchtet, halb als Ton- und Drahtgittermodell gezeichnet, neben einem Handy.")
+![Illustration einer leuchtenden Pilz-Tischlampe neben einem flach liegenden Handy, die linke Hälfte der Lampe warm beleuchtet, die rechte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/usdz-file/hero.webp "Illustration, kein Ergebnis von Easy Render: eine Lampe, halb beleuchtet, halb als Ton- und Drahtgittermodell gezeichnet, neben einem Handy.")
 
 ## Was steckt in einer USDZ-Datei?
 
@@ -56,9 +57,7 @@ Das hängt vom Gerät ab:
 - Mac: Markier sie im Finder und drück die Leertaste für eine Quick-Look-Vorschau.
 - Windows und Android: Es gibt keinen eingebauten Viewer. [Blender ab Version 3.5](https://developer.blender.org/docs/release_notes/3.5/pipeline_assets_io/) importiert USDZ, dort kannst du sie öffnen.
 
-[Apples Seite zu Quick Look](https://developer.apple.com/augmented-reality/quick-look/) nennt Safari, Nachrichten, Mail, News und Notizen unter den Apps, die USDZ öffnen, ab iOS 12 und iPadOS 12. Brauchst du dasselbe Modell auf Android oder im Browser, nimm seine GLB-Version. Diese Seite erklärt [Was ist eine GLB-Datei?](/de/ratgeber/glb-datei).
-
-<!-- IMAGE PENDING: a real iPhone screenshot of an easyrender USDZ (for example the bouclé armchair) open in Quick Look's Object view, unretouched. Not the AR view until AR is tested on device (REQ-00). -->
+[Apples Seite zu Quick Look](https://developer.apple.com/augmented-reality/quick-look/) nennt Safari, Nachrichten, Mail, News und Notizen unter den Apps, die USDZ öffnen, ab iOS 12 und iPadOS 12. Brauchst du dasselbe Modell auf Android oder im Browser, nimm seine GLB-Version. Wann du die GLB als eine Datei und wann als getrennte glTF-Dateien weitergibst, erklärt der Ratgeber [GLB oder glTF](/de/ratgeber/glb-vs-gltf).
 
 ## Wie funktioniert AR Quick Look auf einer Webseite?
 
@@ -92,9 +91,11 @@ Reality Converter [wandelt Dateien wie OBJ, glTF, FBX und USD](https://developer
 
 Unser Fazit: Bearbeitest du Modelle, exportier aus Blender und prüf das Ergebnis in Quick Look auf einem Mac. Verkaufst du über Shopify, lad die GLB hoch und lass Shopify die USDZ erzeugen. Baust du deine eigene Website, kann ein Export im Browser auf derselben Quelldatei aufbauen. Vergleiche die Dateigröße der USDZ mit der GLB.
 
-Startest du mit einem Foto, exportieren manche Bild-zu-3D-Werkzeuge die USDZ gleich neben der GLB, dann sparst du dir die Umwandlung. Die Schritte stehen in [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen).
+Startest du mit einem Foto, exportieren manche Bild-zu-3D-Werkzeuge die USDZ gleich neben der GLB, dann sparst du dir die Umwandlung. Wie das Ausgangsfoto aussehen sollte, steht in [Produktfotografie für den Onlineshop](/de/ratgeber/produktfotografie-onlineshop).
 
-easyrender liefert zu jedem fertigen Modell beide Dateien. AR ist dabei: Du kannst das Stück am Handy öffnen und in deinem Raum sehen. Schreib die am echten Produkt gemessenen Maße in den Produkttext. Ein Modell aus einem Foto liefert keine verlässlichen Abmessungen.
+Easy Render liefert zu jedem fertigen Modell beide Dateien. Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, das fertige Modell kostet Credits, wie die [Easy-Render-Preise](/de/preise) zeigen.
+
+AR ist dabei: Du kannst das Stück am Handy öffnen und in deinem Raum sehen. Schreib die am echten Produkt gemessenen Maße in den Produkttext, denn ein Modell aus einem Foto liefert keine verlässlichen Abmessungen.
 
 ## Ein Beispiel: ein Beistelltisch aus Eiche am iPhone
 
@@ -102,7 +103,7 @@ Schick dir die USDZ eines Beistelltischs aus Eiche per Nachrichten und tipp sie 
 
 Geh um ihn herum und schau dir an, wo die Beine den Boden berühren. Ein Modell, dessen Fuß leicht versetzt sitzt, scheint zu schweben.
 
-![Ein runder Massivholztisch als 3D-Modell in einem Viewer, der sich drehen lässt, um die Beine von allen Seiten zu prüfen](/showcase/coffee-table.glb "Ein runder Massivholztisch, den easyrender aus einem Foto modelliert hat, hier aus seiner GLB: 16.228 Dreiecke. Seine USDZ entsteht aus derselben GLB, deshalb stimmen beide immer überein. Dreh ihn und schau, wo die Beine den Boden berühren.")
+![Ein runder Massivholztisch als 3D-Modell in einem Viewer, der sich drehen lässt, um die Beine von allen Seiten zu prüfen](/showcase/coffee-table.glb "Ein runder Massivholztisch, den Easy Render aus einem Foto modelliert hat, hier aus seiner GLB: 16.228 Dreiecke. Seine USDZ entsteht aus derselben GLB, deshalb stimmen beide immer überein. Dreh ihn und schau, wo die Beine den Boden berühren.")
 
 Prüf dann die Maserung unter deiner eigenen Lampe, die wärmer ist als das Studiolicht im Originalfoto.
 

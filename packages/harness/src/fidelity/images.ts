@@ -58,17 +58,23 @@ export function objectMask(image: Pixels): Uint8Array {
   return mask;
 }
 
+// Plain loops, in the same order as a reduce, so the numbers are the same: a material pass calls
+// this on millions of values.
 export function statistics(values: number[]) {
-  const mean = values.reduce((a, b) => a + b, 0) / Math.max(1, values.length);
-  const std = Math.sqrt(
-    values.reduce((sum, v) => sum + (v - mean) ** 2, 0) / Math.max(1, values.length),
-  );
-  return {
-    mean,
-    std,
-    min: values.length ? values.reduce((a, b) => Math.min(a, b), Infinity) : 0,
-    max: values.length ? values.reduce((a, b) => Math.max(a, b), -Infinity) : 0,
-  };
+  const count = Math.max(1, values.length);
+  let total = 0;
+  for (let i = 0; i < values.length; i++) total = total + values[i];
+  const mean = total / count;
+  let squares = 0;
+  for (let i = 0; i < values.length; i++) squares = squares + (values[i] - mean) ** 2;
+  const std = Math.sqrt(squares / count);
+  let min = Infinity,
+    max = -Infinity;
+  for (let i = 0; i < values.length; i++) {
+    min = Math.min(min, values[i]);
+    max = Math.max(max, values[i]);
+  }
+  return { mean, std, min: values.length ? min : 0, max: values.length ? max : 0 };
 }
 
 export function normalizeObject(image: Pixels, mask: Uint8Array, size = 192): Pixels {

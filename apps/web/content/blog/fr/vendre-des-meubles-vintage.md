@@ -1,10 +1,11 @@
 ---
 
 group: sell-vintage-furniture-online
+topic: stores
 title: "Vendre des meubles vintage en ligne : sites, photos, envoi"
 description: "Vendre des meubles vintage en ligne : où publier, fixer le prix d’après les ventes réalisées, photographier les défauts, rédiger l’annonce et expédier."
 date: 2026-11-14
-updated: 2026-11-14
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: vendre des meubles vintage
@@ -13,7 +14,7 @@ cta: "Prends une photo du meuble à la lumière du jour, de trois-quarts, et voi
 
 Pour vendre des meubles vintage en ligne, choisis une plateforme adaptée à la valeur du meuble, fixe le prix d’après les ventes réalisées, photographie-le à la lumière du jour sous tous les angles, défauts compris, et donne dans l’annonce fabricant, époque, matière et mesures. Selency convient aux pièces de créateur, Leboncoin et eBay aux ventes plus modestes.
 
-![Illustration d’une enfilade mid-century en teck à portes coulissantes et pieds fuselés, le côté gauche en vrai bois qui se fond à droite en argile grise mate sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Illustration, pas un résultat easyrender : une enfilade dessinée en teck d’un côté et en argile avec un maillage filaire de l’autre.")
+![Illustration d’une enfilade mid-century en teck à portes coulissantes et pieds fuselés, le côté gauche en vrai bois qui se fond à droite en argile grise mate sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/sell-vintage-furniture-online/hero.webp "Illustration, pas un résultat Easy Render : une enfilade dessinée en teck d’un côté et en argile avec un maillage filaire de l’autre.")
 
 ## Où vendre des meubles vintage en ligne ?
 
@@ -61,13 +62,11 @@ Si rien n’est marqué, dis-le. « Sans marque, de style danois des années 6
 
 ## Comment photographier un meuble vintage ?
 
-Photographie à la lumière du jour, contre un mur uni, avec l’appareil à mi-hauteur du meuble. Faites la série complète : face, trois-quarts, profil, arrière, et l’intérieur de chaque tiroir et de chaque placard.
+Photographie à la lumière du jour, contre un mur uni, avec l’appareil à mi-hauteur du meuble. Fais la série complète : face, trois-quarts, profil, arrière, et l’intérieur de chaque tiroir et de chaque placard.
 
 Photographie ensuite chaque défaut de près : une auréole sur le plateau, un éclat dans le placage, un assemblage qui joue. Les acheteurs de vintage s’attendent à de l’usure. Ce qu’ils reprochent, c’est l’usure qu’on ne leur a pas montrée.
 
 ![Huit vues pour une pièce unique dessinées en vignettes : face, trois-quarts, profil, arrière, intérieur de chaque tiroir, étiquette du fabricant, assemblages et réparations, et chaque défaut en gros plan, mis en avant](diagram:vintage-shot-list "La série complète, dans l’ordre de prise de vue. Schéma dessiné pour ce guide.")
-
-<!-- IMAGE PENDING: a real close-up of a flaw on a real vintage piece (a water ring or a veneer chip), shot by the team in daylight. Do not use a stock photo. -->
 
 Les rayures se voient le mieux en lumière rasante. Tourne le meuble pour que la lumière de la fenêtre effleure le plateau sous un angle bas : chaque rayure et chaque auréole projette sa petite ombre. Montre le défaut avec la pointe d’un crayon, pour que l’acheteur le retrouve sur le meuble.
 
@@ -104,7 +103,7 @@ Pour un transporteur, prépare le meuble dans cet ordre :
 5. Bloque tiroirs et portes avec du ruban, par-dessus les couvertures.
 6. Photographie le meuble avant de l’emballer, puis juste avant son départ, en cas de réclamation pour casse.
 
-![Illustration d’une commode vintage en pin préparée pour un transporteur : couverte d’une couverture de déménagement, pieds démontés et emballés, et un sachet de vis dans le tiroir du haut](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "Une illustration, pas une photo ni un résultat easyrender : couvertures en place, pieds démontés, vis en sachet étiqueté dans un tiroir.")
+![Illustration d’une commode vintage en pin préparée pour un transporteur : couverte d’une couverture de déménagement, pieds démontés et emballés, et un sachet de vis dans le tiroir du haut](/blog/illustrations/sell-vintage-furniture-online/courier-prep.webp "Une illustration, pas une photo ni un résultat Easy Render : couvertures en place, pieds démontés, vis en sachet étiqueté dans un tiroir.")
 
 ## Vendre des meubles anciens : qu’est-ce qui change ?
 
@@ -121,17 +120,19 @@ Un meuble vintage n’a ni séance photo de catalogue ni second exemplaire. Tu l
 Un modèle 3D fait à partir d’une bonne photo permet à cet acheteur de faire tourner le meuble à l’écran. Nous l’avons essayé sur une table de chevet en bois massif, photographiée une seule fois, de face.
 
 ![Une table de chevet en bois massif à deux tiroirs, photographiée de face sur fond blanc](/showcase/bedside-table.jpg "La photo d’une table de chevet en bois massif.")
-![Le modèle 3D construit à partir de cette photo, une table de chevet en bois vue de trois-quarts dans une visionneuse](/showcase/bedside-table.glb "Le modèle qu’easyrender en a tiré. Faites-le tourner pour voir les côtés et la profondeur que la photo de face ne pouvait pas montrer.")
+![Le modèle 3D construit à partir de cette photo, une table de chevet en bois vue de trois-quarts dans une visionneuse](/showcase/bedside-table.glb "Le modèle qu’Easy Render en a tiré. Fais-le tourner pour voir les côtés et la profondeur que la photo de face ne pouvait pas montrer.")
 
 Chacun a son rôle dans l’annonce. Le modèle répond aux questions de forme : la profondeur du plateau, l’écartement des pieds, l’allure des côtés. L’état, c’est le rôle des photos : usure, réparations, un nœud dans le bois ou une poignée remplacée, chacun en gros plan à la lumière du jour.
 
 Utilise donc le modèle pour la forme et les proportions, et les gros plans comme preuve de l’état. Pour un meuble vintage, le modèle s’ajoute aux gros plans des défauts, il ne les remplace jamais.
 
-Les places de marché ont leurs propres règles pour les fichiers 3D. En pratique, tu envoies un lien quand on te demande d’autres angles, ou tu ajoutes le GLB comme média produit à ta propre boutique Shopify. Les façons d’obtenir un modèle sont dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d), et ce qu’une boutique en fait dans [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce).
+Les places de marché ont leurs propres règles pour les fichiers 3D. En pratique, tu envoies un lien quand on te demande d’autres angles, ou tu ajoutes le GLB comme média produit à ta propre boutique Shopify. Ce qu’une boutique fait d’un modèle est dans [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce), et la mise en ligne sur une fiche produit dans [ajouter des modèles 3D à Shopify](/fr/guides/modeles-3d-shopify).
 
 Le choix entre un modeleur et une seule photo est traité dans [modeleur 3D ou IA](/fr/comparatifs/modeleur-3d-ou-ia).
 
-Vos modèles sont privés par défaut. Si vous publiez un modèle terminé dans la galerie Easy Render, vous pouvez partager le lien vers sa page. Ajoutez-le dans ta réponse à l’acheteur, à côté des gros plans et de tes mesures au mètre ruban, qui restent dans l’annonce.
+Tes modèles sont privés par défaut. Si tu publies un modèle terminé dans la galerie Easy Render, tu peux partager le lien vers sa page. Ajoute-le dans ta réponse à l’acheteur, à côté des gros plans et de tes mesures au mètre ruban, qui restent dans l’annonce.
+
+L’aperçu des angles ne coûte rien avec un compte gratuit, donc tu vois si la forme tient avant de dépenser quoi que ce soit. Un modèle terminé coûte {{renderCredits}} crédits, selon les [tarifs d’Easy Render](/fr/tarifs). Garde-le pour les pièces dont les acheteurs réclament sans cesse d’autres angles.
 
 ## Comment savoir si une annonce fonctionne ?
 

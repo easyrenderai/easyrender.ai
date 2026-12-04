@@ -26,8 +26,8 @@ import { localeEntries, sitemapLocales } from './sitemap';
 // appears on the day it is published, with no deploy. Agent entry points are listed separately.
 //
 // Every product statement here follows decisiones/claims.md: one photo, a free angle sheet, a 3D
-// model as GLB and USDZ, AR on a phone. No real-world size or scale, no other formats, no
-// timings, no own figures. Prices come from the harness, like the pricing page.
+// model as GLB and USDZ, AR on a phone. The generated model is not measured: real size only
+// when the owner or the store gives it. No other formats, no timings, no own figures. Prices come from the harness, like the pricing page.
 
 type FaqMessages = { Landing: { faq: { items: Record<string, { q: string; a: string }> } } };
 
@@ -174,7 +174,7 @@ function summary(): string[] {
   return [
     `# ${SITE_NAME}`,
     '',
-    '> easyrender turns one photo of an object into a 3D model. You upload a photo of a piece of furniture, a decor object or a building exterior, check a free angle sheet that shows the object from every side, and spend credits only if you want the finished 3D model, which downloads as GLB and USDZ.',
+    '> Easy Render (easyrender.ai, not affiliated with easyrender.com) turns one photo of an object into a 3D model. You upload a photo of a piece of furniture, a decor object or a building exterior, check a free angle sheet that shows the object from every side, and spend credits only if you want the finished 3D model, which downloads as GLB and USDZ.',
     '',
     'Key facts:',
     '',
@@ -183,7 +183,7 @@ function summary(): string[] {
     `- Paid step: a finished, textured 3D model for ${RENDER_CREDITS} credits (${modelPrice}). Credits cost ${usd(CREDIT_USD)} each, from ${PAYG.min.toLocaleString('en-US')} credits; monthly plan: ${plans}. Enterprise offers custom volume pricing by contacting the team. Monthly subscribers can top up at the displayed pay-as-you-go rate from Credits without changing plans. Credits never expire. If a 3D build fails, its credits are refunded.`,
     '- Downloads: GLB and USDZ.',
     '- Augmented reality: open the model in your room from a phone (iPhone and iPad through Quick Look, Android through Scene Viewer).',
-    '- Limits: one object at a time, not whole interior rooms. The model keeps shape and materials, not real-world measurements or scale.',
+    '- Limits: one object at a time, not whole interior rooms. The model keeps shape and materials; its size is approximate until the owner enters the real width, depth or height (or the store syncs them), and then the downloads and AR use that true size.',
     '- Web-created models appear in the public gallery by default. New API and MCP renders are private unless explicitly shared.',
     '- For agents: easyrender is also an MCP server, so Claude, Cursor, VS Code and other MCP clients can create models with an API key.',
     '',

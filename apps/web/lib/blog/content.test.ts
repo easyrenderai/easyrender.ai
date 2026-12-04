@@ -136,7 +136,7 @@ describe.each(posts.map((post) => [post.slug, post] as const))('guide %s', (slug
     expect(text).not.toMatch(/\b(to scale|true-to-size|will it fit\?)/);
     // A sentence about easyrender may only mention STL, printing or embedding to rule it out.
     for (const sentence of text.split(/(?<=[.?!])\s+/)) {
-      if (sentence.includes('easyrender') && /\b(stl|3d print|embed)/.test(sentence)) {
+      if (/easy ?render/i.test(sentence) && /\b(stl|3d print|embed)/.test(sentence)) {
         expect(sentence).toMatch(/\bnot\b/);
       }
     }

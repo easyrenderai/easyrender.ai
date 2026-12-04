@@ -62,6 +62,56 @@ function failure(
   );
 }
 
+const INTERNAL_ERROR = -32603;
+const INVALID_PARAMS = -32602;
+
+// The SDK answers a request whose params fail its schema (an `initialize` with no protocolVersion,
+// capabilities or clientInfo) with -32603 "internal error" and the raw schema issues as the message.
+// That is the caller's mistake, so answer -32602 with the same issues, correlated to the request id.
+// A -32603 that is not a list of schema issues is a real fault and stays as it is.
+function schemaIssues(message: unknown): unknown[] | null {
+  if (typeof message !== 'string' || !message.startsWith('[')) return null;
+  try {
+    const issues: unknown = JSON.parse(message);
+    const isIssue = (issue: unknown) =>
+      typeof issue === 'object' &&
+      issue !== null &&
+      'code' in issue &&
+      'message' in issue &&
+      'path' in issue &&
+      Array.isArray(issue.path);
+    return Array.isArray(issues) && issues.length > 0 && issues.every(isIssue) ? issues : null;
+  } catch {
+    return null;
+  }
+}
+function toInvalidParams(payload: unknown): unknown {
+  if (Array.isArray(payload)) return payload.map(toInvalidParams);
+  if (typeof payload !== 'object' || payload === null || !('error' in payload)) return payload;
+  const { error } = payload;
+  if (typeof error !== 'object' || error === null) return payload;
+  if (!('code' in error) || error.code !== INTERNAL_ERROR || !('message' in error)) return payload;
+  const issues = schemaIssues(error.message);
+  if (!issues) return payload;
+  return {
+    ...payload,
+    error: { code: INVALID_PARAMS, message: 'Invalid params', data: { issues } },
+  };
+}
+async function withClientErrors(response: Response): Promise<Response> {
+  if (!response.headers.get('content-type')?.includes('application/json')) return response;
+  const text = await response.text();
+  // Fast-path healthy responses and non-internal errors without parsing potentially large payloads.
+  if (!text.includes('-32603')) return new Response(text, response);
+  try {
+    const payload: unknown = JSON.parse(text);
+    const rewritten = toInvalidParams(payload);
+    return new Response(rewritten === payload ? text : JSON.stringify(rewritten), response);
+  } catch {
+    return new Response(text, response);
+  }
+}
+
 export type McpActor = Actor & { userId: string };
 export type ResolveMcpActor = (request: Request) => Promise<McpActor | null>;
 
@@ -123,7 +173,7 @@ export async function serveMcpRequest(
         // Non-discovery notifications/responses are ignored, never dispatched.
       };
     }
-    const response = await transport.handleRequest(request);
+    const response = await withClientErrors(await transport.handleRequest(request));
     const headers = new Headers(response.headers);
     for (const [key, value] of Object.entries({ ...CORS, ...requestHeaders }))
       headers.set(key, value);

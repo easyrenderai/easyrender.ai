@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.easyrenderai/easyrender",
   "title": "Easy Render | Photo to 3D",
-  "description": "Turn any Product Photo into a 3D model",
-  "version": "0.1.1",
+  "description": "Image-to-3D for product photos: free angle preview, then a textured GLB and USDZ with AR.",
+  "version": "0.2.0",
   "websiteUrl": "https://easyrender.ai/mcp",
   "repository": {
     "url": "https://github.com/easyrenderai/easyrender.ai",

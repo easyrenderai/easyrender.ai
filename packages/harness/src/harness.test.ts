@@ -239,7 +239,7 @@ describe('sheet', () => {
     expect(dark).toBeLessThan((1024 * 1024) / 4);
   });
 
-  it('stamps one large mark in the middle, not a tiled pattern', async () => {
+  it('stamps the mark in the middle of every one of the nine views', async () => {
     const sheet = await sharp({
       create: { width: 1024, height: 1024, channels: 3, background: '#ffffff' },
     })
@@ -249,15 +249,25 @@ describe('sheet', () => {
       .raw()
       .toBuffer({ resolveWithObject: true });
     const red = (x: number, y: number) => data[(y * info.width + x) * info.channels] ?? 255;
-    // The mark covers the centre clearly, and the corners and edges stay clean.
-    expect(red(512, 512)).toBeLessThan(200);
+    const cell = info.width / 3;
+    // Every view carries the mark at its centre, so no single view can be cropped out clean.
+    for (let row = 0; row < 3; row += 1) {
+      for (let column = 0; column < 3; column += 1) {
+        const x = Math.round(column * cell + cell / 2);
+        const y = Math.round(row * cell + cell / 2);
+        let darkest = 255;
+        for (let dx = -20; dx <= 20; dx += 1) {
+          for (let dy = -20; dy <= 20; dy += 1) darkest = Math.min(darkest, red(x + dx, y + dy));
+        }
+        expect(darkest).toBeLessThan(200);
+      }
+    }
+    // The mark stays inside its view: the sheet's corners stay clean.
     for (const [x, y] of [
-      [20, 20],
-      [1000, 20],
-      [20, 1000],
-      [1000, 1000],
-      [512, 20],
-      [512, 1000],
+      [10, 10],
+      [1010, 10],
+      [10, 1010],
+      [1010, 1010],
     ] as const) {
       expect(red(x, y)).toBeGreaterThan(245);
     }

@@ -67,9 +67,9 @@ export function adminDecision(
   user: { email: string; emailVerified?: boolean } | null,
   allowlist: string,
   requiresVerification = false,
-): 'allow' | 'signin' | 'verify' | 'notFound' {
+): 'allow' | 'signin' | 'verify' | 'forbidden' {
   if (!user) return 'signin';
-  if (!parseEmails(allowlist).includes(user.email.toLowerCase())) return 'notFound';
+  if (!parseEmails(allowlist).includes(user.email.toLowerCase())) return 'forbidden';
   if (requiresVerification && user.emailVerified !== true) return 'verify';
   return 'allow';
 }
@@ -193,10 +193,15 @@ export function delta(current: number | null, previous: number | null, lowerIsBe
     isGood: diff === 0 ? null : lowerIsBetter ? diff < 0 : diff > 0,
   };
 }
-export function formatNumber(value: number | null, format = 'number', currency = 'USD'): string {
+export function formatNumber(
+  value: number | null,
+  format = 'number',
+  currency = 'USD',
+  locale = 'en-GB',
+): string {
   if (value === null || !Number.isFinite(value)) return '—';
   return new Intl.NumberFormat(
-    'en-GB',
+    locale,
     format === 'currency'
       ? { style: 'currency', currency, currencyDisplay: 'code' }
       : format === 'percent'

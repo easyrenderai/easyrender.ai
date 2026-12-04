@@ -9,7 +9,7 @@ import { handle } from '@/lib/http';
 
 export const maxDuration = 60;
 
-// The embedded Shopify page's state: whether the shop is linked to an easyrender account, what a
+// The embedded Shopify page's state: which account pays (the store's own or a connected one), what a
 // whole-catalogue run costs, and how the shop's products are doing. Authenticated by the session
 // token App Bridge gives the page; polling it also moves the shop's queue forward.
 export const GET = (request: Request) =>

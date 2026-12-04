@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   available: true,
   hasQueueFailure: false,
+  queueRefusal: null as { status: number; code: string } | null,
   report: vi.fn(),
   recorded: [] as Array<{ userId: string; code: unknown }>,
   rewarded: [] as string[],
@@ -40,6 +41,9 @@ vi.mock('@easyrender/core', () => ({
   },
   serviceEmailAvailable: () => mocks.available,
   queueServiceEmail: async (mail: (typeof mocks.queued)[number]) => {
+    // A refusal carries the queue's AppError status and code, as core's `queueServiceEmail` throws.
+    if (mocks.queueRefusal)
+      throw Object.assign(new Error(`SENSITIVE ${mail.email} ${mail.url}`), mocks.queueRefusal);
     if (mocks.hasQueueFailure) throw new Error('SENSITIVE queue detail must not be reported');
     mocks.queued.push(mail);
   },
@@ -270,6 +274,74 @@ describe('service email integration with real Better Auth handlers', () => {
       ).status,
     ).toBe(503);
     mocks.hasQueueFailure = false;
+  });
+
+  describe('a verification email the queue does not accept', () => {
+    const email = 'queue-refusal@example.invalid';
+    let ip = 100;
+    // A fresh client address per call, so Better Auth's own per-IP limit does not interfere.
+    const resend = async (cookie: string) =>
+      request(
+        'send-verification-email',
+        { email },
+        { cookie, 'x-forwarded-for': `192.0.2.${ip++}` },
+      );
+    let cookie = '';
+    beforeAll(async () => {
+      const signup = await request(
+        'sign-up/email',
+        { email, name: 'Test', password: 'local-password-123' },
+        { 'x-forwarded-for': '192.0.2.90' },
+      );
+      expect(signup.status).toBe(200);
+      cookie = signup.headers
+        .getSetCookie()
+        .map((value) => value.split(';')[0])
+        .join('; ');
+    });
+    const queuedFor = () =>
+      mocks.queued.filter((mail) => mail.email === email && mail.purpose === 'verify_email');
+
+    it('answers a resend over the hourly limit with 429, not as an outage, and reports nothing', async () => {
+      mocks.report.mockClear();
+      mocks.queueRefusal = { status: 429, code: 'service_email_rate_limited' };
+      const response = await resend(cookie);
+      mocks.queueRefusal = null;
+      expect(response.status).toBe(429);
+      expect((await response.json()).code).toBe('SERVICE_EMAIL_RATE_LIMITED');
+      expect(mocks.report).not.toHaveBeenCalled();
+    });
+
+    it('answers a suppressed address as unavailable without reporting it', async () => {
+      mocks.report.mockClear();
+      mocks.queueRefusal = { status: 503, code: 'service_email_unavailable' };
+      const response = await resend(cookie);
+      mocks.queueRefusal = null;
+      expect(response.status).toBe(503);
+      expect(mocks.report).not.toHaveBeenCalled();
+    });
+
+    it('reports an unexpected queue fault with a safe reason, and keeps the account unverified', async () => {
+      mocks.report.mockClear();
+      mocks.hasQueueFailure = true;
+      const response = await resend(cookie);
+      mocks.hasQueueFailure = false;
+      expect(response.status).toBe(503);
+      expect(mocks.report).toHaveBeenCalledTimes(1);
+      const [error, context] = mocks.report.mock.calls[0];
+      expect(context).toEqual({ stage: 'verify_email_queue', reason: 'Error' });
+      expect(`${String(error)} ${JSON.stringify(context)}`).not.toMatch(/SENSITIVE|queue-refusal/);
+      const user = mocks.database.user.find((row) => row.email === email);
+      expect(user?.emailVerified).toBe(false);
+    });
+
+    it('queues exactly one new verification when the user retries after a failure', async () => {
+      const before = queuedFor().length;
+      const response = await resend(cookie);
+      expect(response.status).toBe(200);
+      expect(queuedFor()).toHaveLength(before + 1);
+      expect(new URL(queuedFor().at(-1)?.url ?? '').pathname).toBe('/verify-email');
+    });
   });
   it('refuses a sign-up or sign-in that BotID calls a bot, before any account or session exists', async () => {
     const users = mocks.database.user.length;

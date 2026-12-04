@@ -26,11 +26,16 @@ const BACKGROUND_LIGHT = '#ffffff';
 const BACKGROUND_DARK = '#09090b';
 // An aborted load (ERR_ABORTED) is a navigation replaced by another one, not a failure.
 const ERR_ABORTED = -3;
+// Show the themed window even if a slow network delays the first ready-to-show event.
+const SHOW_FALLBACK_MS = 2000;
 
 let mainWindow: BrowserWindow | null = null;
+// macOS delivers cold-start open-url events before whenReady() resolves.
+let pendingDeepLink: string | null = null;
 
 function openExternal(url: string): void {
-  // decideNavigation already limited this to https and mailto.
+  // Never pass data:, file:, or javascript: URLs to the system shell.
+  if (decideNavigation(url, appOrigin) === 'deny') return;
   void shell.openExternal(url);
 }
 
@@ -41,7 +46,7 @@ function guardNavigation(event: ElectronEvent, url: string): void {
   if (decision === 'external') openExternal(url);
 }
 
-function createWindow(): BrowserWindow {
+function createWindow(initialUrl: string = appUrl.toString()): BrowserWindow {
   const window = new BrowserWindow({
     width: 1440,
     height: 900,
@@ -58,7 +63,14 @@ function createWindow(): BrowserWindow {
     },
   });
 
-  window.once('ready-to-show', () => window.show());
+  const reveal = () => {
+    if (!window.isDestroyed() && !window.isVisible()) window.show();
+  };
+  const showFallback = setTimeout(reveal, SHOW_FALLBACK_MS);
+  window.once('ready-to-show', () => {
+    clearTimeout(showFallback);
+    reveal();
+  });
   window.webContents.on('will-navigate', guardNavigation);
   window.webContents.on('will-redirect', guardNavigation);
   window.webContents.setWindowOpenHandler(({ url }) => {
@@ -74,11 +86,24 @@ function createWindow(): BrowserWindow {
       void window.loadURL(offlineDataUrl(failedUrl));
     },
   );
+  // Heavy WebGL scenes can OOM-crash the renderer; reload cleanly once instead of stranding a blank window.
+  let lastCrashAt = 0;
+  window.webContents.on('render-process-gone', (_event, details) => {
+    if (details.reason === 'clean-exit' || window.isDestroyed()) return;
+    const now = Date.now();
+    if (now - lastCrashAt < 10_000) {
+      void window.loadURL(offlineDataUrl(appUrl.toString()));
+      return;
+    }
+    lastCrashAt = now;
+    window.webContents.reload();
+  });
   window.on('closed', () => {
+    clearTimeout(showFallback);
     if (mainWindow === window) mainWindow = null;
   });
 
-  void window.loadURL(appUrl.toString());
+  void window.loadURL(initialUrl);
   return window;
 }
 
@@ -132,7 +157,14 @@ function buildMenu(): void {
       submenu: [
         {
           label: 'Open in browser',
-          click: () => openExternal(mainWindow?.webContents.getURL() || appUrl.toString()),
+          click: () => {
+            const current = mainWindow?.webContents.getURL();
+            openExternal(
+              current && decideNavigation(current, appOrigin) !== 'deny'
+                ? current
+                : appUrl.toString(),
+            );
+          },
         },
         { label: 'easyrender.ai', click: () => openExternal(`${appOrigin}/`) },
       ],
@@ -153,6 +185,7 @@ if (!app.requestSingleInstanceLock()) {
   app.on('open-url', (event, url) => {
     event.preventDefault();
     if (app.isReady()) openDeepLink(url);
+    else pendingDeepLink = url;
   });
 
   app
@@ -160,9 +193,11 @@ if (!app.requestSingleInstanceLock()) {
     .then(() => {
       app.setAsDefaultProtocolClient(APP_PROTOCOL);
       buildMenu();
-      mainWindow = createWindow();
-      const launchLink = findDeepLinkInArgv(process.argv);
-      if (launchLink) openDeepLink(launchLink);
+      const launchLink = pendingDeepLink ?? findDeepLinkInArgv(process.argv);
+      pendingDeepLink = null;
+      const initialUrl =
+        (launchLink && resolveDeepLink(launchLink, appOrigin)) || appUrl.toString();
+      mainWindow = createWindow(initialUrl);
       app.on('activate', () => {
         showWindow();
       });

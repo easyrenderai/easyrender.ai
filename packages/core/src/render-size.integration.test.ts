@@ -38,6 +38,17 @@ run('a render real size (real database)', () => {
     expect((await db().render.findUniqueOrThrow({ where: { id } })).sizeCm).toBeNull();
   });
 
+  it('adds a history row for each change, and none for a refused one', async () => {
+    const { saveRenderSize } = await load();
+    const userId = await newUser();
+    const id = await newRender(userId);
+    await saveRenderSize(id, { userId }, { heightCm: 90 });
+    await saveRenderSize(id, { userId }, null);
+    await expect(saveRenderSize(id, { userId }, { heightCm: 0 })).rejects.toThrow();
+    const rows = await db().renderEdit.findMany({ where: { renderId: id } });
+    expect(rows.map((row) => row.kind)).toEqual(['size', 'size']);
+  });
+
   it('moves the model version, so a viewer loads the model again', async () => {
     const { saveRenderSize } = await load();
     const userId = await newUser();

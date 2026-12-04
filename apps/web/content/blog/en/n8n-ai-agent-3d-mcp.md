@@ -1,6 +1,7 @@
 ---
 
 group: "n8n-ai-agent-3d-mcp"
+topic: automation
 title: "Build an n8n AI agent for 3D models with MCP"
 description: "Connect an n8n AI agent to 3D tools through MCP. Select tools, review previews and keep paid builds behind explicit approval and credit limits."
 date: 2026-12-02
@@ -13,7 +14,7 @@ cta: "Give your agent one product photo and request a free preview before author
 
 An n8n AI agent can use MCP to turn a product request into tool calls: create a preview, inspect its status and report the next step. Connect only the tools it needs, and put paid generation behind a separate approval path. Keep the job ID and authorized credit amount outside conversational memory.
 
-![Editorial rendering: three spheres on a stand, half solid and half wireframe](/blog/illustrations/n8n-ai-agent-3d-mcp/hero.webp "Editorial illustration made in Blender.")
+![Illustration of three spheres on posts above a shared base, the left part smooth grey and the right part in grey clay under a white wireframe mesh, on a dark background](/blog/illustrations/n8n-ai-agent-3d-mcp/hero.webp "Illustration, not an Easy Render result: three spheres on a stand, drawn half as smooth surfaces, half as a clay and wireframe model.")
 
 > **Let the agent interpret the request. Make the workflow enforce the decision.** A prompt asking it to wait is useful context. The credential, available tools and approval branch determine what it can actually do.
 
@@ -31,7 +32,7 @@ Use an agent when someone says, “Prepare this lamp for our product page,” an
 | Spend credits             | Propose an action and amount       | Enforce permission and budget              |
 | Publish media             | Explain what is ready              | Run an explicitly authorized delivery step |
 
-An agent is optional for the actual API calls. The [REST n8n guide](/learn/n8n-image-to-3d-workflow) is simpler when you already know the sequence. It is also a fallback if your installed MCP client does not support the required transport.
+An agent is optional for the actual API calls. The [n8n image-to-3D REST workflow](/learn/n8n-image-to-3d-workflow) is simpler when you already know the sequence, and it calls the [Easy Render image-to-3D API](/image-to-3d-api) directly. It is also a fallback if your installed MCP client does not support the required transport.
 
 ## How do you connect the MCP tools?
 
@@ -47,7 +48,7 @@ Add n8n's [MCP Client Tool](https://docs.n8n.io/integrations/builtin/cluster-nod
 
 Set **Server Transport** to **HTTP Streamable** if your installed MCP Client Tool shows a transport choice. If it only offers **SSE Endpoint**, switch to a version of the node that supports Streamable HTTP or follow the REST guide. The [MCP transport specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) explains the difference.
 
-On 24 November 2026, the public discovery call returned 17 tools. The [record](/blog/figures/n8n-ai-agent-3d-mcp/tool-discovery.json) shows the exact input fields for the five tools discussed below. Check your own client before setting permissions, since account reads and free preview calls still need authentication.
+On 24 November 2026, the public discovery call returned 17 tools. The [tool discovery record](/blog/figures/n8n-ai-agent-3d-mcp/tool-discovery.json) shows the exact input fields for the five tools discussed below. Check your own client before setting permissions, since account reads and free preview calls still need authentication.
 
 ## Which tools should the agent receive first?
 
@@ -119,7 +120,7 @@ Start with account reading and one preview. Try an ambiguous source request, a r
 
 Then check denial and timeout paths in the approval step, using fixtures before a paid test. Record what the tool returned separately from what the agent told the requester. A plausible answer in the chat is not proof that the workflow used the correct job or delivered a file.
 
-The tool names in this guide were checked against public discovery. An authenticated n8n agent run remains a separate validation step. The [MCP setup page](/mcp) covers connection, while [how to make a 3D model](/learn/how-to-make-a-3d-model) explains the generation options behind the request.
+The tool names in this guide match the public discovery record of 24 November 2026. The [Easy Render MCP page](/mcp) covers the connection, while [how to make a 3D model](/learn/how-to-make-a-3d-model) explains the generation options behind the request.
 
 ## FAQ
 

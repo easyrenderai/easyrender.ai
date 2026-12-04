@@ -126,11 +126,17 @@ export async function createModelExport(
   const outputKey = `${folder}/model-${format}.${extension}`;
   const filename = `easyrender-${render.id}-${format}.${extension}`;
 
-  const written = await aws.writtenAt(outputKey);
-  const isReusable = written && now.getTime() - written.getTime() < REUSE_HOURS * 3_600_000;
-  if (!isReusable) {
-    const sourceKey = `${folder}/source.glb`;
-    await aws.put(sourceKey, servedModel(render, await getFile(render.glbKey)));
+  const sourceKey = `${folder}/source.glb`;
+  const [written, sourceWritten] = await Promise.all([
+    aws.writtenAt(outputKey),
+    aws.writtenAt(sourceKey),
+  ]);
+  const isFresh = (date: Date | null) =>
+    Boolean(date && now.getTime() - date.getTime() < REUSE_HOURS * 3_600_000);
+  if (!isFresh(written)) {
+    if (!isFresh(sourceWritten)) {
+      await aws.put(sourceKey, servedModel(render, await getFile(render.glbKey)));
+    }
     const result = await aws.convert({
       sourceKey,
       format,
@@ -153,16 +159,20 @@ export async function createModelExport(
 }
 
 let cachedKey: { pem: string; readAt: number } | undefined;
+let cachedGateway: { cacheKey: string; gateway: ModelExportGateway } | undefined;
 
 // On Vercel the clients trade the deployment's OIDC token for the storage stack's role, the same
 // way storage.ts does. That role may write and read exports/*, start the converter and read the
-// signing key, and nothing else here.
+// signing key, and nothing else here. Clients are memoized per instance so keep-alive pools and
+// OIDC credentials are reused across exports.
 function awsGateway(config: ExportConfig): ModelExportGateway {
+  const region = process.env.AWS_REGION ?? '';
+  const roleArn = process.env.AWS_ROLE_ARN ?? '';
+  const cacheKey = `${config.bucket}|${config.functionName}|${region}|${roleArn}`;
+  if (cachedGateway?.cacheKey === cacheKey) return cachedGateway.gateway;
   const options = {
     region: process.env.AWS_REGION,
-    ...(process.env.AWS_ROLE_ARN
-      ? { credentials: awsCredentialsProvider({ roleArn: process.env.AWS_ROLE_ARN }) }
-      : {}),
+    ...(roleArn ? { credentials: awsCredentialsProvider({ roleArn }) } : {}),
   };
   const s3 = new S3Client(options);
   const lambda = new LambdaClient(options);
@@ -173,7 +183,7 @@ function awsGateway(config: ExportConfig): ModelExportGateway {
       new AppError('Model export is temporarily unavailable', 503, 'upstream_unavailable'),
       { cause },
     );
-  return {
+  const gateway: ModelExportGateway = {
     async writtenAt(key) {
       try {
         const head = await s3.send(new HeadObjectCommand({ Bucket: config.bucket, Key: key }), {
@@ -242,4 +252,6 @@ function awsGateway(config: ExportConfig): ModelExportGateway {
       return cachedKey.pem;
     },
   };
+  cachedGateway = { cacheKey, gateway };
+  return gateway;
 }

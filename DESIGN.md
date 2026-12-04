@@ -124,8 +124,11 @@ CLI (`components.json` is configured), then edit.
 - Colour modifiers use the usual `/5 /10 /20 /40 /50 /60 /70 /80 /90` stops.
 
 Admin analytics adds semantic `success` for favorable KPI deltas (paired with arrows and text),
-and five muted `chart-*` data-series tokens in `globals.css`. These are data encodings, not
-chrome accents. Chart series also use labels, legends and dashed previous-period lines.
+and five `chart-*` data-series tokens in `globals.css`: one muted hue each (blue, green, amber,
+pink, coral) at the same lightness, so no series reads as another on carbon. These are data
+encodings, not chrome accents. Each series takes the next token in order and is also named
+directly on its line, never by colour alone; legends and toggles carry the same dot, and the
+previous period is dashed.
 
 ## Typography
 
@@ -137,32 +140,53 @@ chrome accents. Chart series also use labels, legends and dashed previous-period
 
 ## Layout
 
-- The signed-in app has its own shell (`components/app-shell`): a thin icon rail (Overview,
-  Library, Product views, Account), a left drawer with the renders list (thumbnails, grouped by
-  state), the page in one rounded block, and a right drawer that a page may fill with its context
-  (a render's Views tab: photo, angle sheet, details; and its History tab) through `ShellPanel`. The left
-  drawer on a render page is only the renders list. A page's tabs for that drawer are icons, centred in
-  the top bar (`ShellTabs`, the bar has no text) where the drawer is open, and labelled tabs above the
-  content where it is not. Choosing one opens a closed drawer. It has no marketing
-  header; below `md` the rail becomes a bottom bar and the drawers are hidden (a page's context
-  then follows the page content). Both drawers resize by dragging the handle (shadcn
-  `Resizable`, widths in pixels, saved per browser), snap shut when dragged below their minimum,
-  and toggle from the top bar. Overview (one focused upload) and admin are full pages with no
+- The signed-in app has its own shell (`components/app-shell`): a thin icon rail with three
+  destinations, Library, Agent and Account (Account sits at the bottom), the page in one rounded
+  block, and a left drawer where a page has a list of its own. It has no marketing header; below
+  `md` the rail becomes a bottom bar with the same three items and the drawer is hidden. The drawer
+  resizes by dragging the handle (shadcn `Resizable`, width in pixels, saved per browser), snaps
+  shut when dragged below its minimum, and toggles from the logo. Admin has its own shell with no
   drawers. Marketing pages use the site header and footer (`site-chrome.tsx`).
+- The Library is home. `/dashboard` and `/overview` redirect to it. The drop tile, Upload and
+  Generate are the way in, so there is no Overview page. Its drawer holds the filters and folders.
+- The Agent is a page: the chat list in the left drawer (New chat first, then the chats), the
+  thread and the composer in the page. Below `md` the list opens from a Chats button. It has no
+  intro and no footnote.
 - Settings (Account, Credits and Connectors) are reached from the Account rail item. Their list is
-  in the left drawer, in place of the renders list and drawn like it (a tile, a title, one line
-  under it, the current page highlighted): the app has one kind of side list, not a second menu.
-  Below `md`, where the drawers are hidden, the same list sits at the top of the page. Settings
-  never use tabs.
-  The current balance is also in the top bar of every signed-in page: a pill on the account menu,
-  and that same balance as a link to Credits inside the menu. Below the `sm` breakpoint the marketing header keeps the balance in the phone menu, because
-  that row has no room for another control. The app shell shows a compact number there. The rail
-  does not repeat it.
+  in the left drawer, drawn like the Agent's chat list (a tile, a title, one line under it, the
+  current page highlighted): the app has one kind of side list, not a second menu. Below `md`,
+  where the drawers are hidden, the same pages sit at the top of the page as one segmented row of
+  links (`SettingsSwitcher`), not a stack of tiles. Settings never use tabs. The app top bar is
+  icons only: no page title and no breadcrumb, the rail's active item and the page itself say
+  where you are. It carries the balance as a pill (coin and number, a link to Credits) next to the
+  language switch and the account menu (below `md` the menu is gone, because Account is in the
+  bottom bar); the menu drops its balance line while the pill is there and keeps it only when the
+  balance could not be read. The marketing header shows the balance as a pill on the account
+  menu, and below the `sm` breakpoint in the phone menu, because that row has no room for another
+  control. The rail does not repeat it.
+- A render opens as a dialog over the Library, like the Claude desktop app: the app stays under a
+  dimmed backdrop and the dialog is centred (at most about 1120 by 860px, a sheet from the bottom
+  edge below `md`). The address follows it (`/library/{id}`, an intercepting route) and it closes
+  on the close icon, Esc or a click on the backdrop. The header is the title, the status badge, the
+  public gallery switch, a "..." menu (rename, delete), the expand icon and the close icon. The body
+  is the viewer with Download, then the tabs Materials, Size, Use it and Photos, with the feedback
+  below the tools; beside it (below it on a phone) the input photo, the generated views with
+  Upscale, the History and the details.
+- The expand icon opens the same layout as a page, `/r/{id}`, inline in the app shell: only a back
+  arrow to the Library replaces the dialog's icons, and there is no renders list, no top bar tabs
+  and no right panel. A direct load or a refresh of `/library/{id}` lands on that page. A failed
+  render uses the same dialog and page: the reason, whether credits came back, and Retry. A shared
+  link (`/r/{id}` for a visitor) keeps the marketing frame.
+- Product photos have no page and no rail item. A render's Photos tab (next to Materials, Size and
+  Use it) makes them from the render's photo, with the cost on its button, and each set is a tile
+  in the Library that opens its nine views. `/views` redirects to the Library.
 - The rail peek is a shadcn `HoverCard`: short delays, closes on click and navigation, and never
-  opens for the active item.
+  opens for the active item. The Agent has none.
 - Product pages sit in a centred column inside that shell. Do not choose columns from viewport
   breakpoints when the page column is what constrains the grid.
-- Controls snap to 32 / 36 / 40px.
+- Controls snap to 32 / 36 / 40px. Nothing tappable is under 32px, text links and tab triggers
+  included.
+- Tab titles read "Page · Easy Render" in the app, the admin and sign-in. Marketing keeps its own.
 - Every page works at 375px wide. The mobile web and the Expo app are first-class surfaces
   because shoppers and agents capture products on a phone.
 - 3D viewers (`model-viewer.tsx`) keep a fixed aspect ratio and never resize the page while a

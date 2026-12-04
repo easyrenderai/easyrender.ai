@@ -1,11 +1,13 @@
 import { PUBLIC_PLAN_IDS, RENDER_CREDITS, rendersFor } from '@easyrender/harness';
 import { ChevronDown } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { CatalogCalculator } from '@/components/pricing/catalog-calculator';
 import { PlanCards } from '@/components/pricing/plan-cards';
 import { SubscriberTopup } from '@/components/pricing/subscriber-topup';
 import { PricingExposure } from '@/components/pricing-exposure';
 import { SiteLink as Link } from '@/components/site-link';
+import { TryLink } from '@/components/try-link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,6 +20,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { Locale } from '@/i18n/config';
+import { postsOnTopics } from '@/lib/blog/posts';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
@@ -64,10 +67,11 @@ export async function pricingFaqItems(locale: Locale) {
  * variant); the purchase itself happens on /credits, behind sign-up.
  */
 export async function PricingView({ locale }: { locale: Locale }) {
-  const [t, pricing, items] = await Promise.all([
+  const [t, pricing, items, blog] = await Promise.all([
     getTranslations({ locale, namespace: 'Pricing' }),
     currentPricing(),
     pricingFaqItems(locale),
+    getTranslations({ locale, namespace: 'Blog' }),
   ]);
   const tPlans = await getTranslations({ locale, namespace: 'Landing.pricing' });
   const usd = dollars(locale, pricing.currency);
@@ -116,7 +120,9 @@ export async function PricingView({ locale }: { locale: Locale }) {
           {t('description', { credits: RENDER_CREDITS })}
         </p>
         <Button size="lg" asChild>
-          <Link href={`${ROUTES.home.paths[locale]}#try`}>{tPlans('tryFree')}</Link>
+          <TryLink href={`${ROUTES.home.paths[locale]}#try`} placement="pricing">
+            {tPlans('tryFree')}
+          </TryLink>
         </Button>
         <p className="text-sm text-muted-foreground">{tPlans('noCard')}</p>
       </header>
@@ -195,6 +201,12 @@ export async function PricingView({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      <TopicGuides
+        posts={postsOnTopics(locale, ['making'])}
+        title={blog('topicGuides.title')}
+        headingId="pricing-guides"
+      />
 
       <section id="faq" className="mx-auto mt-16 max-w-3xl space-y-2" aria-labelledby="pricing-faq">
         <h2 id="pricing-faq" className="text-2xl font-semibold tracking-tight">

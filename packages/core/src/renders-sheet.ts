@@ -20,6 +20,7 @@ import {
   type Actor,
   assertAuthorizedCredits,
   assertGenerationConcurrency,
+  assertNoTilesDrawing,
   canAccess,
   enforce,
   extension,
@@ -113,7 +114,6 @@ export async function startSheetPrediction(
 ): Promise<Render> {
   const { source } = options;
   const client = replicate();
-  const bytes = source?.bytes ?? (await getFile(render.sourceKey));
   const contentType =
     source?.contentType ??
     (render.sourceKey.endsWith('.png')
@@ -121,8 +121,15 @@ export async function startSheetPrediction(
       : render.sourceKey.endsWith('.webp')
         ? 'image/webp'
         : 'image/jpeg');
-  const sourceUrl = await client.upload(bytes, `source.${extension(contentType)}`, contentType);
-  const recipe = await harness();
+  // The recipe is read from GitHub when this server has not loaded it in the last minutes, so it
+  // is fetched while the photo is read and encoded instead of after.
+  const [sourceUrl, recipe] = await Promise.all([
+    (async () => {
+      const bytes = source?.bytes ?? (await getFile(render.sourceKey));
+      return client.upload(bytes, `source.${extension(contentType)}`, contentType);
+    })(),
+    harness(),
+  ]);
   const notes = sheetNotes(render);
   const request = sheetRequest(
     sourceUrl,
@@ -134,6 +141,8 @@ export async function startSheetPrediction(
   );
   const webhook = config.webhookUrl(`/api/webhooks/replicate?render=${render.id}`);
   let prediction: Prediction;
+  // Already on the faster model: there is nothing to hedge with.
+  let isFallback = false;
   try {
     prediction = await client.start(request.path, request.body, webhook);
   } catch (error) {
@@ -154,8 +163,91 @@ export async function startSheetPrediction(
       selectMaterialsFrom(recipe.materials, render.name, notes),
     );
     prediction = await client.start(fallback.path, fallback.body, webhook);
+    isFallback = true;
   }
-  return persistStartedPrediction(render, { sheetPredictionId: prediction.id });
+  // A new sheet starts a new hedge decision: a redraw is hedged on its own.
+  return persistStartedPrediction(render, {
+    sheetPredictionId: prediction.id,
+    quality: withQuality(render, {
+      sheetHedge: isFallback ? true : undefined,
+      sheetHedgeId: undefined,
+      sheetRejected: undefined,
+    }),
+  });
+}
+
+// A free sheet slower than this is also drawn by the faster model, and whichever comes back first
+// and passes the checks is used; the other draw is only stopped once that sheet has passed. Measured: Nano Banana 2.1 took 31 to 54 s, Lite about 6 s.
+export const SHEET_HEDGE_MS = 25_000;
+
+// Only the free preview is hedged. A paid sheet or a paid redraw is the buyer's choice of the
+// better model: the faster, weaker draw must not replace it. A redraw keeps the sheet it replaces,
+// and a paid sheet carries its credits.
+export const isHedgeableSheet = (render: Pick<Render, 'sheetKey' | 'credits'>): boolean =>
+  !render.sheetKey && render.credits === 0;
+
+// Remembers that one draw of a hedged sheet failed the checks, so the next poll waits for the other
+// one instead of downloading and checking the same bad sheet again. It writes with SQL so
+// `updatedAt`, the render's timeout deadline, stays put.
+export async function rejectSheetDraw(
+  render: Render,
+  rejected: { id: string; reason: string },
+): Promise<void> {
+  await db().$executeRaw`UPDATE "Render"
+    SET "quality" = COALESCE("quality", '{}'::jsonb) || jsonb_build_object('sheetRejected', ${JSON.stringify(rejected)}::jsonb)
+    WHERE "id" = ${render.id} AND "status" = 'drafting'
+      AND "sheetPredictionId" = ${render.sheetPredictionId}`;
+}
+
+// Starts the second, faster draw of a slow sheet. The claim is one conditional update on the
+// stored measurements, so polls, webhooks and the recovery pass that all see the same slow sheet
+// start exactly one. It writes with SQL so `updatedAt`, the render's timeout deadline, stays put.
+// Failing to start it never fails the render: the first draw is still running.
+export async function startSheetHedge(render: Render): Promise<void> {
+  if (!render.sheetPredictionId) return;
+  const claimed = await db().$executeRaw`UPDATE "Render"
+    SET "quality" = COALESCE("quality", '{}'::jsonb) || '{"sheetHedge": true}'::jsonb
+    WHERE "id" = ${render.id} AND "status" = 'drafting'
+      AND "sheetPredictionId" = ${render.sheetPredictionId}
+      AND COALESCE("quality"->>'sheetHedge', 'false') <> 'true'`;
+  if (!claimed) return;
+  try {
+    const client = replicate();
+    const bytes = await getFile(render.sourceKey);
+    const contentType = render.sourceKey.endsWith('.png')
+      ? 'image/png'
+      : render.sourceKey.endsWith('.webp')
+        ? 'image/webp'
+        : 'image/jpeg';
+    const [sourceUrl, recipe] = await Promise.all([
+      client.upload(bytes, `source.${extension(contentType)}`, contentType),
+      harness(),
+    ]);
+    const notes = sheetNotes(render);
+    const request = sheetRequest(
+      sourceUrl,
+      notes,
+      selectSkillFrom(recipe.skills, render.name, notes),
+      FALLBACK_SHEET_SETTINGS,
+      recipe.sheetPrompt,
+      selectMaterialsFrom(recipe.materials, render.name, notes),
+    );
+    const prediction = await client.start(
+      request.path,
+      request.body,
+      config.webhookUrl(`/api/webhooks/replicate?render=${render.id}`),
+    );
+    await db().$executeRaw`UPDATE "Render"
+      SET "quality" = COALESCE("quality", '{}'::jsonb) || jsonb_build_object('sheetHedgeId', ${prediction.id}::text)
+      WHERE "id" = ${render.id} AND "status" = 'drafting'
+        AND "sheetPredictionId" = ${render.sheetPredictionId}`;
+  } catch (error) {
+    reportError(error, {
+      renderId: render.id,
+      stage: 'sheet_hedge_start',
+      ...failureContext(error),
+    });
+  }
 }
 
 // Redraws the angle sheet of a preview, steered by what the owner says is wrong with it. It costs
@@ -179,6 +271,7 @@ export async function redrawSheet(id: string, actor: Actor, note: string): Promi
     const current = await tx.render.findUnique({ where: { id } });
     if (current?.status !== 'preview_ready') return null;
     await assertGenerationConcurrency(actor, tx);
+    await assertNoTilesDrawing(tx, id);
     const { count } = await tx.render.updateMany({
       where: {
         id,

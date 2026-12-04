@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { getMessages, getTranslations } from 'next-intl/server';
-import { AdminNavigation } from '@/components/admin-analytics/dashboard';
+import { InfoTip } from '@/components/admin-analytics/info-tip';
 import { AdminRenderCard } from '@/components/admin-analytics/render-card';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader } from '@/components/ui/card';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
 import { rendersData } from '@/lib/admin-analytics/inventory';
 
+// The first row of tiles is above the fold on a laptop: it loads at once, the rest as it scrolls in.
+const EAGER_TILES = 6;
 export async function generateMetadata() {
   return { title: (await getTranslations('AdminInventory'))('renders') };
 }
@@ -22,16 +24,17 @@ export default async function AdminRendersPage({
   const data = await rendersData(
     typeof search.page === 'string' ? search.page : undefined,
     typeof search.status === 'string' ? search.status : undefined,
+    typeof search.grant === 'string' ? search.grant : undefined,
   );
-  const href = (page: number, status = data.status ?? '') =>
-    `/admin/renders?${new URLSearchParams({ page: String(page), ...(status ? { status } : {}) })}`;
+  const href = (page: number, status = data.status ?? '', grant = data.grant ?? '') =>
+    `/admin/renders?${new URLSearchParams({
+      page: String(page),
+      ...(status ? { status } : {}),
+      ...(grant ? { grant } : {}),
+    })}`;
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('renders')}</h1>
-        <p className="text-sm text-muted-foreground">{t('rendersNote')}</p>
-      </header>
-      <AdminNavigation labels={labels} section="renderGallery" />
+      <h1 className="text-2xl font-semibold tracking-tight">{t('renders')}</h1>
       <nav aria-label={t('statusFilter')} className="flex flex-wrap gap-2">
         {(['', 'ready', 'failed', 'rendering', 'drafting', 'preview_ready'] as const).map(
           (status) => (
@@ -50,14 +53,23 @@ export default async function AdminRendersPage({
             </Button>
           ),
         )}
+        <Button asChild size="sm" variant={data.grant ? 'secondary' : 'outline'}>
+          <Link
+            href={href(1, data.status ?? '', data.grant ? '' : 'first-model')}
+            aria-current={data.grant ? 'true' : undefined}
+          >
+            {t('firstModelFilter')}
+          </Link>
+        </Button>
       </nav>
-      <p className="text-xs tabular-nums text-muted-foreground">
-        {t('renderCount', { total: data.total })}
-      </p>
+      <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
+        <p>{t('renderCount', { total: data.total })}</p>
+        <InfoTip label={labels.definition}>{t('rendersNote')}</InfoTip>
+      </div>
       {data.renders.length ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-4">
-          {data.renders.map((render) => (
-            <AdminRenderCard key={render.id} render={render} />
+          {data.renders.map((render, index) => (
+            <AdminRenderCard key={render.id} render={render} isEager={index < EAGER_TILES} />
           ))}
         </div>
       ) : (

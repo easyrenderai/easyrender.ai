@@ -25,6 +25,7 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import QRCode from 'qrcode';
 import type { ReactNode } from 'react';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { ByViewer } from '@/components/by-viewer';
 import { CodeSnippet } from '@/components/code-snippet';
 import { PrestaShopMark, ShopifyMark, WooMark } from '@/components/ecommerce/platform-logos';
@@ -34,9 +35,11 @@ import { Section } from '@/components/landing';
 import { SiteLink as Link } from '@/components/site-link';
 import { StudioClosing } from '@/components/studio/proof';
 import { StudioShell } from '@/components/studio/shell';
+import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { localizedAuthPath } from '@/lib/app-locale';
+import { postsOnTopics } from '@/lib/blog/posts';
 import { TABLE_EXAMPLE as sample } from '@/lib/marketing-examples';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
@@ -216,7 +219,12 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
       variant={isPrimary ? 'default' : 'outline'}
       className="h-auto min-h-10 max-w-full py-2 text-center whitespace-normal"
     >
-      {href.startsWith('/') ? (
+      {href === previewHref ? (
+        <TryLink href={href} placement="ecommerce">
+          {label}
+          {isPrimary && <ArrowRight aria-hidden="true" />}
+        </TryLink>
+      ) : href.startsWith('/') ? (
         <Link href={href}>
           {label}
           {isPrimary && <ArrowRight aria-hidden="true" />}
@@ -350,8 +358,22 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t('cost.note')}</p>
       </Section>
 
+      <Section id="guides" title={t('guides.title')}>
+        <TopicGuides
+          posts={postsOnTopics(locale, ['stores'])}
+          title={t('guides.title')}
+          headingId="ecommerce-guides"
+          className="space-y-6 [&>h2]:sr-only"
+        />
+      </Section>
+
       <FaqSection title={t('faq.title')} items={items} />
-      <StudioClosing title={t('closing.title')} label={t('closing.cta')} href={previewHref} />
+      <StudioClosing
+        title={t('closing.title')}
+        label={t('closing.cta')}
+        href={previewHref}
+        placement="closing"
+      />
     </StudioShell>
   );
 }

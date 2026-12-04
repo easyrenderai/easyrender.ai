@@ -1,35 +1,34 @@
 ---
 
 group: 3d-models-for-ecommerce
+topic: stores
 title: "Modelos 3D para ecommerce: cómo conseguirlos"
-description: Qué aporta un modelo 3D de producto, qué archivos necesita una tienda (GLB y USDZ), cuatro formas de conseguirlo y los límites que conviene saber antes.
+description: "Modelos 3D para ecommerce: qué aporta uno a la ficha, qué archivos pide una tienda (GLB y USDZ), cuatro formas de conseguirlo y sus límites."
 date: 2026-11-15
-updated: 2026-11-17
+updated: 2026-11-30
 keyword: modelo 3d para ecommerce
 author: Jorge Rodríguez
 authorType: person
 cta: Elige una pieza con profundidad, un sillón o un aparador, y revisa todos los ángulos antes de decidir si el 3D merece la pena en tu tienda.
 ---
 
-Un modelo 3D para ecommerce es un archivo, normalmente GLB o USDZ, que el comprador gira en la pantalla y, en el móvil, puede ver en su casa con realidad aumentada.
+Un modelo 3D para ecommerce es un archivo, normalmente GLB o USDZ, que el comprador gira en la pantalla y, en el móvil, puede ver en su casa con realidad aumentada. Las tiendas los consiguen de cuatro maneras: con un artista 3D, a partir de los archivos CAD del fabricante, escaneando el producto o con IA a partir de una sola foto.
 
-Las tiendas los consiguen de cuatro maneras: con un artista 3D, a partir de los archivos CAD del fabricante, escaneando el producto o con IA a partir de una sola foto.
-
-<!-- IMAGE PENDING: ilustración EN del mocasín y su caja (mitad cuero, mitad malla 3D). Pie: «Ilustración, no es un resultado de easyrender». -->
+![Ilustración de un mocasín de piel marrón junto a su caja, con la puntera en piel real y el talón en arcilla gris mate con una malla blanca, sobre un fondo oscuro](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Ilustración, no un resultado de Easy Render: un mocasín dibujado mitad en piel y mitad como modelo de arcilla con su malla, junto a su caja.")
 
 > **Valida un producto antes de ampliar el catálogo.** Revisa el modelo dentro de tu tienda, en móvil y escritorio. Calcula el coste por modelo aceptado, contando descartes y correcciones.
 
 ## De una foto de mueble a la ficha de Shopify
 
-Prueba el flujo con un producto antes de procesar un catálogo. Estos pasos siguen la [documentación de archivos de producto de Shopify](https://help.shopify.com/en/manual/products/product-media/add-media); no describen una publicación que hayamos probado en una tienda real.
+Prueba el flujo con un producto antes de procesar un catálogo. Los pasos de Shopify siguen su [documentación sobre el contenido multimedia de producto](https://help.shopify.com/es/manual/products/product-media/add-media).
 
 1. Elige una foto nítida de tres cuartos con la pieza entera, incluidas las patas. Conserva por separado las medidas reales del producto.
-2. Súbela a easyrender y revisa la preview disponible. Comprueba la parte trasera, las patas y los huecos antes de generar el modelo completo.
+2. Súbela a Easy Render y revisa la vista previa de ángulos. Comprueba la parte trasera, las patas y los huecos antes de generar el modelo completo.
 3. Descarga el GLB. Gíralo y compara los detalles visibles con la foto original; descarta un modelo incorrecto aunque la generación haya terminado sin errores.
 4. En Shopify, entra en Productos, selecciona el producto y añade el GLB en Multimedia con la opción de subir un archivo nuevo. Espera a que termine el procesamiento.
 5. Comprueba que el tema admite contenido 3D. Abre la tienda en móvil y escritorio y revisa textura, giro y carga. Prueba la realidad aumentada por separado en un teléfono compatible.
 
-Puedes examinar nuestro [GLB del sillón](/showcase/armchair.glb) antes de generar el tuyo. Contiene 25.879 triángulos y ocupa 622.804 bytes, medidos sobre ese archivo el 15 de noviembre de 2026. Es una muestra descargable, no una garantía de que tu tema o cualquier modelo generado se comporte igual.
+Puedes examinar nuestro [GLB del sillón](/showcase/armchair.glb) antes de generar el tuyo. Contiene 25.879 triángulos y ocupa 622.804 bytes, medidos sobre ese archivo el 15 de noviembre de 2026. Úsalo como archivo de referencia, y pasa igualmente cada modelo tuyo por las mismas comprobaciones.
 
 ## Calcula el coste por modelo utilizable
 
@@ -43,7 +42,8 @@ Para automatizarlo, la [guía REST API](/es/api-imagen-a-3d) incluye ejemplos ej
 
 Una foto enseña el encuadre que elegiste tú. Un modelo 3D deja elegir al comprador: la parte de atrás de una librería, la parte de abajo de una mesa de centro, la forma del cojín de una butaca.
 
-<!-- IMAGE PENDING: par EN foto de catálogo (vista trasera) + visor con el modelo. Pies: «La foto de catálogo: una sola vista, desde atrás, elegida por el fotógrafo» / «El modelo que easyrender generó a partir de esa foto: el comprador elige la vista. El frente es una deducción, porque la foto solo enseña la parte de atrás». -->
+![Una butaca giratoria tapizada en gris en su foto de catálogo, vista desde atrás en tres cuartos](/showcase/swivel-chair.jpg "La foto de catálogo: una sola vista, desde atrás, elegida por el fotógrafo.")
+![La misma butaca giratoria gris como modelo 3D en un visor, que el comprador puede girar para ver el frente y el asiento](/showcase/swivel-chair.glb "El modelo que Easy Render generó a partir de esa foto: el comprador elige la vista. El frente es una deducción, porque la foto solo enseña la parte de atrás.")
 
 En iPhone y iPad, un archivo USDZ se abre en [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) y coloca el objeto en la habitación a través de la cámara. En Android, [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) de Google hace lo mismo con un GLB.
 
@@ -53,7 +53,7 @@ La realidad aumentada enseña cómo queda una pieza en una habitación. Su tama�
 
 Decide qué quieres que cambie antes de pagar por un modelo. En una tienda de muebles puedes fijarte en las preguntas sobre la parte de atrás y la profundidad, o comprobar el uso del visor en las fichas que tienen modelo. Los motivos de devolución también conviene leerlos.
 
-No publicamos cifras de conversión ni de devoluciones con 3D, porque no hemos medido ninguna que podamos defender. Toma cualquier cifra que leas como una afirmación que debes probar en tu propio catálogo, con un método como este.
+No publicamos cifras de conversión ni de devoluciones con 3D. Toma cualquier cifra que leas como una afirmación que debes probar en tu propio catálogo, con un método como este.
 
 Elige entre cinco y diez productos que vayan a tener modelo y un grupo parecido que no. No toques precios, fotos ni textos en ninguno de los dos durante cuatro a seis semanas. Después compara los añadidos al carrito por visita de producto entre los dos grupos, y lee los motivos de devolución.
 
@@ -63,7 +63,7 @@ En tu propia web, [model-viewer](https://github.com/google/model-viewer/blob/mas
 
 GLB para la web y Android, y USDZ para la realidad aumentada en dispositivos de Apple. Casi todas las plataformas que admiten 3D aceptan uno de los dos o ambos.
 
-<!-- IMAGE PENDING: diagrama EN «One product model» (GLB → ficha y RA en Android; USDZ → RA en iPhone y iPad) traducido. Pie: «Un modelo, dos archivos y tres sitios donde lo ve el comprador. Shopify acepta los dos archivos como contenido multimedia del producto». -->
+![Un modelo de producto dividido en dos archivos: el GLB se abre en la ficha de producto en cualquier navegador y en RA en Android con Scene Viewer; el USDZ se abre en AR Quick Look en iPhone y iPad](diagram:store-files "Un modelo, dos archivos y tres sitios donde lo encuentra el comprador. En una web propia, model-viewer sirve los dos.")
 
 ### Modelos 3D en Shopify
 
@@ -110,9 +110,9 @@ Veredicto: la mejor vía para piezas con textura que tienes en el almacén, como
 
 ### Generarlo con IA a partir de una foto
 
-Las herramientas de imagen a 3D, como Meshy, Tripo y easyrender, parten de una sola imagen. Es la única vía cuando tienes la foto del proveedor y no tienes acceso a la pieza. La foto solo enseña un lado, así que revisas la parte de atrás en la previsualización antes de quedarte el modelo.
+Las herramientas de imagen a 3D, como Meshy, Tripo y Easy Render, parten de una sola imagen. Es la única vía cuando tienes la foto del proveedor y no tienes acceso a la pieza. La foto solo enseña un lado, así que revisas la parte de atrás en la vista previa antes de quedarte con el modelo.
 
-<!-- IMAGE PENDING: hoja de ángulos EN del jarrón de gres, sin retocar. Pie: «Una hoja de ángulos que easyrender dibujó a partir de una foto de un jarrón de gres, sin retocar. Los objetos redondos y mates como este son el caso fácil». -->
+![Nueve vistas de un jarrón de gres mate, dibujadas a partir de una foto de producto](/showcase/vase-angles.jpg "Una hoja de ángulos que Easy Render dibujó a partir de una foto de un jarrón de gres, sin retocar. Los objetos redondos y mates como este son el caso fácil.")
 
 Veredicto: la vía para un catálogo hecho con fotos de proveedor. Los logos finos, los tejidos calados y un lado que la foto nunca enseñó son lo más difícil de leer en una sola imagen. Cada vía, con lo que necesita y dónde falla, está en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 
@@ -126,7 +126,7 @@ Empieza por los cinco que más puntúen. Suele tocar un sillón, un aparador o u
 
 Después prueba antes de comprometerte. Pasa un mismo producto por dos vías, por ejemplo un escaneo con el móvil y un modelo de imagen a 3D de la misma lámpara de mesa, y compáralos en un teléfono. Eso te dice más que cualquier lista de funciones.
 
-Para un catálogo grande, mira las opciones por lotes y el precio por modelo. easyrender te deja subir un conjunto de fotos de catálogo a una biblioteca, revisar la previsualización gratis de cada una y generar solo las que te convenzan.
+Para un catálogo grande, mira las opciones por lotes y el precio por modelo. Easy Render te deja subir un conjunto de fotos de catálogo a una biblioteca, revisar la vista previa gratis de cada una y generar solo las que te convenzan.
 
 ## ¿Cómo se añade el 3D a una tienda, paso a paso?
 
@@ -144,7 +144,7 @@ Este es el orden que seguiríamos con un primer lote:
 
 Pongamos que una tienda tiene tres fotos del proveedor de un aparador de nogal: frente, tres cuartos y un primer plano de los tiradores de latón. La de tres cuartos es la que hay que usar para imagen a 3D, porque enseña la profundidad y un costado.
 
-<!-- IMAGE PENDING: dibujo EN de las tres fotos del proveedor traducido. Pie: «De las tres fotos, solo la de tres cuartos enseña el costado, así que la herramienta tiene menos profundidad que deducir. Es un dibujo para este ejemplo, no un anuncio real». -->
+![Tres fotos de proveedor de un aparador dibujadas como marcos: una vista de frente sin profundidad, una de tres cuartos que enseña el frente y un costado, marcada como la que hay que usar, y un primer plano de un tirador](diagram:sideboard-photo-pick "De las tres fotos, solo la de tres cuartos enseña el costado, así que la herramienta tiene menos profundidad que deducir. Es un dibujo para este ejemplo, no un anuncio real.")
 
 Lo normal es que las puertas, las patas y la veta se lean bien. Compara los tiradores de latón con el primer plano, porque los herrajes pequeños son lo primero que pierde detalle con cualquier método, y mira de cerca la parte de atrás, que la herramienta no ha visto nunca.
 
@@ -188,7 +188,7 @@ Lo bastante poco para un móvil con datos. Scene Viewer de Google recomienda com
 
 ### ¿Cuánto cuesta un modelo 3D para ecommerce?
 
-Depende de la vía. Los artistas presupuestan por modelo según la complejidad, las aplicaciones de escaneo suelen cobrar una suscripción y las de IA cobran por modelo o por mes. En easyrender la previsualización es gratis y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). Los créditos se compran sueltos o con el plan Pro: {{proCredits}} al mes por {{proPrice}}.
+Depende de la vía. Los artistas presupuestan por modelo según la complejidad, las aplicaciones de escaneo suelen cobrar una suscripción y las de IA cobran por modelo o por mes. En Easy Render la vista previa es gratis y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). Los créditos se compran sueltos o con el plan Pro: {{proCredits}} al mes por {{proPrice}}.
 
 ### ¿Qué puede comprobar el comprador al ver un producto en RA?
 

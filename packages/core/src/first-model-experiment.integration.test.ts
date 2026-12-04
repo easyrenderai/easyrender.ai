@@ -2,10 +2,12 @@ import { randomUUID } from 'node:crypto';
 import { db } from '@easyrender/db';
 import { RENDER_CREDITS } from '@easyrender/harness';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { loadAdminRenders } from './admin-analytics/renders';
 import { spendCreditsInTransaction } from './credits';
 import {
   bindFirstModelEnrollment,
   configureFirstModelCampaign,
+  extendFirstModelCampaign,
   FIRST_MODEL_CAMPAIGN,
   firstModelOffer,
   firstModelReport,
@@ -186,6 +188,32 @@ describe.skipIf(!url)('first model pilot (real Postgres)', () => {
       1,
     );
   });
+  it('lists only pilot-granted renders in the admin gallery filter and flags them everywhere', async () => {
+    const { actor, render } = await treatment();
+    const userId = await member(actor.anonId);
+    await startBuild(render.id, { ...actor, userId, isUsingFreeModel: true, maxCredits: 0 });
+    const paid = await visitor();
+    // Far-future dates keep both fixtures on page 1 of the unfiltered gallery.
+    await db().render.update({
+      where: { id: render.id },
+      data: { createdAt: new Date('2300-01-02') },
+    });
+    await db().render.update({
+      where: { id: paid.render.id },
+      data: { createdAt: new Date('2300-01-01'), status: 'ready', credits: RENDER_CREDITS },
+    });
+    const filtered = await loadAdminRenders('1', undefined, 'first-model');
+    expect(filtered).toMatchObject({ grant: 'first-model', total: 1 });
+    expect(filtered.renders.map((row) => [row.id, row.isFirstModelGrant])).toEqual([
+      [render.id, true],
+    ]);
+    expect((await loadAdminRenders('1', 'ready', 'first-model')).renders).toEqual([]);
+    const all = await loadAdminRenders('1');
+    expect(all.renders.slice(0, 2).map((row) => [row.id, row.isFirstModelGrant])).toEqual([
+      [render.id, true],
+      [paid.render.id, false],
+    ]);
+  });
   it('refunds a failed free build through the existing ledger without issuing another welcome grant', async () => {
     const { actor, render } = await treatment();
     const userId = await member(actor.anonId);
@@ -219,6 +247,29 @@ describe.skipIf(!url)('first model pilot (real Postgres)', () => {
     await configureFirstModelCampaign({ isActive: false, maxOffers: 100 });
     const resumed = await configureFirstModelCampaign({ isActive: true, maxOffers: 100 });
     expect(resumed).toMatchObject({ startedAt: first?.startedAt, endsAt: first?.endsAt });
+  });
+  it('extends the deadline of a started pilot by seven days, also after it has ended', async () => {
+    await db().firstModelEnrollment.deleteMany();
+    await db().firstModelCampaign.deleteMany();
+    await expect(extendFirstModelCampaign(7)).rejects.toMatchObject({ code: 'trial_not_started' });
+    const started = await configureFirstModelCampaign({ isActive: true, maxOffers: 100 });
+    await expect(extendFirstModelCampaign(30)).rejects.toMatchObject({ code: 'bad_trial_config' });
+    const extended = await extendFirstModelCampaign(7);
+    expect(extended.endsAt.getTime()).toBe((started?.endsAt.getTime() ?? 0) + 7 * 86400000);
+    expect(extended).toMatchObject({ maxOffers: 100, isActive: true });
+    await db().firstModelCampaign.update({
+      where: { id: FIRST_MODEL_CAMPAIGN },
+      data: { endsAt: new Date(Date.now() - 86400000) },
+    });
+    const reopened = await extendFirstModelCampaign(7);
+    expect(reopened.endsAt.getTime()).toBeGreaterThan(Date.now() + 6 * 86400000);
+    await db().firstModelCampaign.update({
+      where: { id: FIRST_MODEL_CAMPAIGN },
+      data: { enrolled: 200 },
+    });
+    await expect(extendFirstModelCampaign(7)).rejects.toMatchObject({
+      code: 'trial_sample_complete',
+    });
   });
   it('never falls back to spending an existing balance when a free claim is not eligible', async () => {
     const { actor, render } = await treatment();

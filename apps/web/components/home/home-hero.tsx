@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
-import { SiteLink as Link } from '@/components/site-link';
 import { HeroStack } from '@/components/studio/hero-stack';
+import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
 import { TRY_HREF } from '@/lib/site-navigation';
 
@@ -20,7 +20,9 @@ export async function HomeHero() {
         <p className="home-hero__lead">{t('description')}</p>
         <div id="try" className="home-hero__upload">
           <Button size="lg" className="h-12 px-8 text-base" asChild>
-            <Link href={TRY_HREF}>{tryIt('cta')}</Link>
+            <TryLink href={TRY_HREF} placement="hero">
+              {tryIt('cta')}
+            </TryLink>
           </Button>
         </div>
       </div>

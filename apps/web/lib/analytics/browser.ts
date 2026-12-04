@@ -8,6 +8,7 @@ import {
   sanitizeProperties,
   UTM_KEYS,
 } from '@easyrender/core/attribution';
+import type { ModelFeedbackReason } from '@easyrender/core/model-feedback-input';
 import { PRICING_FLAG, type PricingVariant } from '@easyrender/harness/pricing';
 import type { PostHog } from 'posthog-js';
 import { isBrowserBot } from '@/lib/bot';
@@ -228,7 +229,10 @@ export async function setBrowserTools(
   isPosthogAllowed = allowPosthog;
   if (!allowsSessionReplay()) stopBrowserSessionReplay();
   syncPosthogIdentity();
-  if (!allowPosthog) articleMetrics.clear();
+  if (!allowPosthog) {
+    articleMetrics.clear();
+    gatesInView.clear();
+  }
   isGaAllowed = allowGa && Boolean(gaId);
   const wasAdvertisingAllowed = isAdvertisingAllowed;
   isAdvertisingAllowed = isGaAllowed && allowAdvertising && !hasWithdrawal;
@@ -412,6 +416,7 @@ export async function setBrowserTools(
   }
   syncBrowserSessionReplay();
   capturePricingView();
+  captureGateViews();
   articleMetrics.flush();
   if (!hasLanding) {
     hasLanding = true;
@@ -477,6 +482,19 @@ export function captureBrowser(event: string, properties: Record<string, unknown
   return true;
 }
 export const articleMetrics = createEditorialMetrics(captureBrowser);
+
+// Explicit projection: never spread a feedback form (which contains private free text) into an event.
+export function captureModelFeedback(
+  renderId: string,
+  feedback: { rating: number; reasons: ModelFeedbackReason[]; comment: string },
+) {
+  return captureBrowser('model_feedback', {
+    model_id: renderId,
+    rating: feedback.rating,
+    reasons: feedback.reasons,
+    has_comment: feedback.comment.trim().length > 0,
+  });
+}
 let visiblePricing: PricingVariant | null = null;
 const pricingViews = new Set<string>();
 export function observePricing(variant: PricingVariant) {
@@ -495,6 +513,24 @@ function capturePricingView() {
     pricing_variant: visiblePricing,
     [`$feature/${PRICING_FLAG}`]: visiblePricing,
   });
+}
+
+// Locked previews an anonymous owner has looked at, waiting for PostHog, and those already sent.
+const gatesInView = new Set<string>();
+const gateViews = new Set<string>();
+/** Reports `gate_viewed` once per render, also when consent or the SDK arrive after the page. */
+export function observeGate(renderId: string) {
+  if (gateViews.has(renderId)) return;
+  gatesInView.add(renderId);
+  captureGateViews();
+}
+function captureGateViews() {
+  if (!isPosthogAllowed || !posthog) return;
+  for (const renderId of gatesInView) {
+    gatesInView.delete(renderId);
+    if (!gateViews.has(renderId) && captureBrowser('gate_viewed', { render_id: renderId }))
+      gateViews.add(renderId);
+  }
 }
 
 function browserPricingSubject(): string | null {

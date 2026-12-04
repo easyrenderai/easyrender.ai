@@ -6,9 +6,12 @@ export const RENDER_EDIT_KINDS = [
   'sheet',
   'sheet_redraw',
   'sheet_redraw_refund',
+  'sheet_tile',
+  'sheet_tile_refund',
   'build',
   'rebuild_standard',
   'material',
+  'size',
 ] as const;
 export type RenderEditKind = (typeof RENDER_EDIT_KINDS)[number];
 

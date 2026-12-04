@@ -12,8 +12,9 @@ import {
 
 // Credit packs sold inside the Shopify app. Shopify requires an App Store app to charge through its
 // own billing, so a pack is a one-time app purchase (appPurchaseOneTimeCreate): the merchant approves
-// it on a Shopify page, Shopify invoices the shop, and the credits go to the easyrender account the
-// shop is linked to. Shopify App Pricing has no one-time purchases, hence the Billing API.
+// it on a Shopify page, Shopify invoices the shop, and the credits go to the account that pays for
+// the shop: its own, or the easyrender account a merchant connected. Shopify App Pricing has no
+// one-time purchases, hence the Billing API.
 //
 // The price of a pack is the pay-as-you-go price (pricing.ts); Shopify takes no revenue share on the
 // first $1M of app revenue, so there is no markup. A charge is only trusted after reading it back
@@ -27,6 +28,11 @@ const SHOPIFY_REFUND_REASON = 'shopify_refund';
 // therefore grants credits only once per easyrender account, enough to try the app and to pass
 // Shopify's review without letting free credits be minted.
 const TEST_CREDITED_PURCHASES_PER_ACCOUNT = 1;
+// Every store gets its own account at install, so one free development store is one free test
+// pack. All test charges together are credited at most this many times a day, which bounds what
+// scripted development stores can take. Shopify's reviewers need one each.
+const TEST_CREDITED_PURCHASES_PER_DAY = 20;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type ShopifyPack = { credits: number; priceCents: number };
 
@@ -72,9 +78,7 @@ export async function createShopifyPurchase(
   const pack = shopifyPacks().find((candidate) => candidate.credits === input.credits);
   if (!pack) throw new AppError('Pick one of the credit packs', 400, 'bad_pack');
   const row = await ensureShop(shop, sessionToken, fetchImpl);
-  if (!row.userId) {
-    throw new AppError('Connect an easyrender account first', 409, 'not_linked');
-  }
+  if (!row.userId) throw new AppError('This store has no account yet', 500, 'no_account');
   const accessToken = decryptToken(row.accessToken);
   const plan = await shopifyGraphql<{ shop: { plan: { partnerDevelopment: boolean } } }>(
     shop,
@@ -176,6 +180,10 @@ export async function settleShopifyPurchase(
         where: { userId: purchase.userId, isTest: true, creditedAt: { not: null } },
       });
       if (credited >= TEST_CREDITED_PURCHASES_PER_ACCOUNT) return;
+      const today = await tx.shopifyPurchase.count({
+        where: { isTest: true, creditedAt: { gte: new Date(Date.now() - DAY_MS) } },
+      });
+      if (today >= TEST_CREDITED_PURCHASES_PER_DAY) return;
     }
     await grantCreditsInTransaction(tx, {
       userId: purchase.userId,
