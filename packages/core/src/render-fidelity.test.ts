@@ -2,10 +2,12 @@ import {
   assessFidelity,
   correctFidelity,
   improveMaterials,
+  MaterialBudgetError,
   unavailableReport,
 } from '@easyrender/harness/fidelity';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { finishMaterialFidelity } from './render-fidelity';
+import { reportError } from './report';
 import { getFile, putFile } from './storage';
 
 vi.mock('./storage', () => ({ getFile: vi.fn(), putFile: vi.fn() }));
@@ -86,6 +88,17 @@ describe('pipeline fidelity is advisory', () => {
     expect(result.fidelity.report.warnings).toContain(
       'material_pass_unavailable_original_preserved',
     );
+  });
+  it('keeps a model over the material budget without reporting it as an error', async () => {
+    vi.mocked(improveMaterials).mockRejectedValue(
+      new MaterialBudgetError('Material texture budget exceeded'),
+    );
+    const result = await finishMaterialFidelity(original, render);
+    expect(result.bytes).toEqual(original);
+    expect(result.fidelity.report.warnings).toContain(
+      'material_pass_unavailable_original_preserved',
+    );
+    expect(reportError).not.toHaveBeenCalled();
   });
   it('still returns a publishable model when source or QA storage is unavailable', async () => {
     vi.mocked(putFile).mockRejectedValue(new Error('storage unavailable'));

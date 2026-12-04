@@ -53,7 +53,12 @@ export default async function ExperimentsPage() {
           <FirstModelControls
             campaign={
               campaign
-                ? { isActive: campaign.isActive, maxOffers: campaign.maxOffers, hasEnded }
+                ? {
+                    isActive: campaign.isActive,
+                    maxOffers: campaign.maxOffers,
+                    hasEnded,
+                    canExtend: campaign.enrolled < campaign.maxOffers * 2,
+                  }
                 : null
             }
             unitCostUsd={RENDER_COST_USD + SHEET_COST_USD}

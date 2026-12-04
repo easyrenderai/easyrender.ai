@@ -26,7 +26,7 @@ export const POST = (request: Request) =>
   apiHandle(request, async () => {
     const actor = await resolveActor(request.headers, 'write');
     // Before the upload is read or a preview drawn: each one is a real sheet generation.
-    await assertNotBot({ isApiCaller: Boolean(actor.apiKeyId) });
+    await assertNotBot({ isApiCaller: Boolean(actor.apiKeyId), headers: request.headers });
     const photo = await parseApiPhoto(request, actor);
     if (photo.isPublic) assertActorScope(actor, 'share');
     let attribution: unknown = photo.attribution ?? null;

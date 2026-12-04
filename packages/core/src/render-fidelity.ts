@@ -5,6 +5,7 @@ import {
   correctFidelity,
   type FidelityReport,
   improveMaterials,
+  MaterialBudgetError,
   matchColorToPhoto,
   reportHtml,
   unavailableReport,
@@ -36,7 +37,10 @@ export async function finishMaterialFidelity(
       warnings.push(...improved.warnings);
     } catch (error) {
       warnings.push('material_pass_unavailable_original_preserved');
-      reportError(error, { renderId: render.id, stage: 'material_fidelity' });
+      // A model over the pass's size budget is expected input, kept as it is and flagged in the
+      // report; anything else is a fault worth a Sentry event.
+      if (!(error instanceof MaterialBudgetError))
+        reportError(error, { renderId: render.id, stage: 'material_fidelity' });
     }
     let correction: CorrectionReport | undefined;
     try {
@@ -67,22 +71,24 @@ export async function finishMaterialFidelity(
     artifacts.report.isFlagged ||= warnings.length > 0;
     const fidelity: StoredFidelity = { report: artifacts.report };
     try {
-      if (artifacts.comparison)
-        fidelity.comparisonKey = await putFile(
-          'quality/comparison.png',
-          artifacts.comparison,
-          'image/png',
-        );
-      fidelity.htmlKey = await putFile(
-        'quality/report.html',
-        new TextEncoder().encode(reportHtml(artifacts.report, artifacts.comparison)),
-        'text/html; charset=utf-8',
-      );
-      fidelity.reportKey = await putFile(
-        'quality/report.json',
-        new TextEncoder().encode(JSON.stringify(artifacts.report)),
-        'application/json',
-      );
+      const [comparisonKey, htmlKey, reportKey] = await Promise.all([
+        artifacts.comparison
+          ? putFile('quality/comparison.png', artifacts.comparison, 'image/png')
+          : undefined,
+        putFile(
+          'quality/report.html',
+          new TextEncoder().encode(reportHtml(artifacts.report, artifacts.comparison)),
+          'text/html; charset=utf-8',
+        ),
+        putFile(
+          'quality/report.json',
+          new TextEncoder().encode(JSON.stringify(artifacts.report)),
+          'application/json',
+        ),
+      ]);
+      if (comparisonKey) fidelity.comparisonKey = comparisonKey;
+      fidelity.htmlKey = htmlKey;
+      fidelity.reportKey = reportKey;
     } catch (error) {
       fidelity.report.isFlagged = true;
       fidelity.report.warnings.push('qa_artifact_storage_failed');

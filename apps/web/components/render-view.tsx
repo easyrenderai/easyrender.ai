@@ -26,6 +26,7 @@ import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { AngleSheet } from '@/components/angle-sheet';
 import { BuildQualityPicker } from '@/components/build-quality-picker';
+import { ModelFeedback } from '@/components/model-feedback';
 import { ModelView } from '@/components/model-view';
 import { PaygPicker } from '@/components/payg-picker';
 import { PurchaseConversion } from '@/components/purchase-conversion';
@@ -33,6 +34,7 @@ import { DATE_FORMAT, RenderDetail } from '@/components/render-detail';
 import { RenderHistory } from '@/components/render-history';
 import { RenderJourneyStatus } from '@/components/render-journey-status';
 import { SavePreviewDialog } from '@/components/save-preview-dialog';
+import { SheetTileEditor } from '@/components/sheet-tile-editor';
 import { SiteLink } from '@/components/site-link';
 import { TrialBuildAction } from '@/components/trial-build-action';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -80,8 +82,10 @@ export function RenderView({
   initialQuality = 'low',
   packs = null,
   checkout = null,
+  hasFeedback = false,
 }: {
   initial: View;
+  hasFeedback?: boolean;
   // The owner's history of this render, read on the server. A new step refreshes it.
   edits: RenderEditView[];
   now: number;
@@ -129,6 +133,8 @@ export function RenderView({
   const home = ROUTES.home.paths[isLocale(locale) ? locale : 'en'];
   const newHref = signedIn ? newRenderHref(true) : `${home}#try`;
   const isCorrecting = render.status === 'drafting' && render.hasSheet;
+  // Tiles of the sheet being drawn again keep the page polling, like a render in flight.
+  const isDrawingTiles = render.sheetTilesDrawing.length > 0;
   const isPaidSheet = render.status === 'drafting' && !render.hasSheet && render.credits > 0;
   const statusLabel = t(
     isCorrecting
@@ -161,16 +167,17 @@ export function RenderView({
 
   // use-effect-audit: ignore polls the render through the abortable poller in lib/render-polling, which has its own tests
   useEffect(() => {
-    if (!RUNNING.has(render.status)) return;
+    if (!RUNNING.has(render.status) && !isDrawingTiles) return;
     return startRenderPolling(
       render.id,
       (updated) => {
         setRender(updated);
-        if (!RUNNING.has(updated.status)) router.refresh();
+        if (!RUNNING.has(updated.status) && updated.sheetTilesDrawing.length === 0)
+          router.refresh();
       },
       setHasConnectionError,
     );
-  }, [render.id, render.status, router]);
+  }, [render.id, render.status, isDrawingTiles, router]);
 
   // A visitor without an account sees their sheet only after signing up: until then the server
   // sends a blurred, downscaled image, and this card asks for the account.
@@ -335,6 +342,11 @@ export function RenderView({
         exportsUrl={owner && signedIn && canExport ? `${base}/exports` : null}
         editableRenderId={owner ? render.id : undefined}
         nextStepsHref={owner ? newHref : undefined}
+        feedback={
+          owner && signedIn && !hasFeedback ? (
+            <ModelFeedback key={render.id} renderId={render.id} />
+          ) : undefined
+        }
       />
     ) : owner && RUNNING.has(render.status) ? null : (
       <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-xl border bg-muted/40 p-6 text-center text-muted-foreground sm:aspect-[4/3]">
@@ -344,13 +356,15 @@ export function RenderView({
               ? t('repeatedViewsFailure')
               : render.failureReason === 'inconsistent_structure'
                 ? t('inconsistentStructureFailure')
-                : t(
-                    render.failedStep === 'preview'
-                      ? 'errors.previewFailed'
-                      : render.failedStep === 'model'
-                        ? 'errors.modelFailed'
-                        : 'errors.generationFailed',
-                  )}
+                : render.failureReason === 'safety_refusal'
+                  ? t('safetyRefusalFailure')
+                  : t(
+                      render.failedStep === 'preview'
+                        ? 'errors.previewFailed'
+                        : render.failedStep === 'model'
+                          ? 'errors.modelFailed'
+                          : 'errors.generationFailed',
+                    )}
             {Boolean(render.refundedCredits) &&
               !render.failureReason &&
               ` ${t('errors.creditsReturned', { credits: render.refundedCredits ?? 0 })}`}
@@ -380,6 +394,12 @@ export function RenderView({
         src={`${base}/preview?w=1536&v=${render.modelVersion}${signedIn ? '&u=1' : ''}`}
         isEager={render.status !== 'ready'}
       />
+      {isDrawingTiles && (
+        <Badge variant="secondary" className="absolute top-2 left-2 gap-1.5 px-2.5 py-1">
+          <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" />
+          {t('tiles.drawingCount', { count: render.sheetTilesDrawing.length })}
+        </Badge>
+      )}
       {isGated && (
         <div className="absolute inset-0 grid place-items-center rounded-lg bg-black/30">
           <Badge variant="secondary" className="gap-1.5 px-3 py-1.5 text-sm">
@@ -402,6 +422,18 @@ export function RenderView({
   const angles = (
     <div className="space-y-4">
       {sheet}
+      {isFixable && (
+        <SheetTileEditor
+          render={render}
+          balance={balance}
+          src={`${base}/preview?w=1536&v=${render.modelVersion}&u=1`}
+          buyHref={`/credits?next=${next}`}
+          onChange={(updated) => {
+            setRender(updated);
+            router.refresh();
+          }}
+        />
+      )}
       {owner && Boolean(render.refundedCorrectionCredits) && (
         <Alert variant="destructive">
           <AlertDescription>
@@ -772,7 +804,10 @@ export function RenderView({
     <>
       <RenderDetail
         isInApp={signedIn}
-        isReviewingAngles={render.status === 'preview_ready'}
+        // The angles stay in the middle until the model replaces them, so a build shows what it is made from.
+        isReviewingAngles={
+          render.status === 'preview_ready' || (owner && render.status === 'rendering')
+        }
         activity={
           owner ? (
             <RenderJourneyStatus
@@ -782,6 +817,7 @@ export function RenderView({
               isPaidSheet={isPaidSheet}
               isPhotoOnly={render.status === 'preview_ready' && !render.hasSheet}
               hasConnectionError={hasConnectionError}
+              stageStartedAt={render.stageStartedAt}
             />
           ) : undefined
         }

@@ -31,4 +31,11 @@ describe('toView', () => {
     expect(view.credits).toBe(0);
     expect(view.error).toContain('refunded');
   });
+
+  it('says when the running step started, and nothing once it has settled', () => {
+    expect(toView(render({ status: 'rendering' })).stageStartedAt).toBe('2026-11-13T10:05:00.000Z');
+    expect(toView(render({ status: 'drafting' })).stageStartedAt).toBe('2026-11-13T10:05:00.000Z');
+    expect(toView(render({ status: 'ready' })).stageStartedAt).toBeUndefined();
+    expect(toView(render({ status: 'preview_ready' })).stageStartedAt).toBeUndefined();
+  });
 });

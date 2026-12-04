@@ -1,4 +1,4 @@
-import { BUILD_MODEL, RENDER_CREDITS, SHEET_MODEL } from '@easyrender/harness';
+import { BUILD_MODEL, RENDER_CREDITS } from '@easyrender/harness';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
@@ -19,10 +19,8 @@ import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
 
-// The model ids come from the harness, so this page cannot name a model the pipeline does not run.
-// A sheet model id is the path segment of its model; TRELLIS is the Replicate model name.
-const modelId = (path: string) => path.replace('/models/', '').replace('/predictions', '');
-
+// Steps are named by what they do, never by engine or vendor (Vincent, 2026-12-02): the models
+// change as better ones ship. The build settings still come from the harness.
 /** The models page of one language: the two steps, their settings and what each costs. */
 export async function ModelsView({ locale }: { locale: Locale }) {
   const t = await getTranslations('Models');
@@ -44,14 +42,10 @@ export async function ModelsView({ locale }: { locale: Locale }) {
   const steps = [
     {
       key: 'sheet',
-      name: SHEET_MODEL.name,
-      id: modelId(SHEET_MODEL.path),
       settings: [t('sheet.settings.output'), t('sheet.settings.prompt')],
     },
     {
       key: 'build',
-      name: 'TRELLIS',
-      id: BUILD_MODEL.name,
       settings: [
         t('build.settings.texture', { texture: BUILD_MODEL.input.texture_size }),
         t('build.settings.simplify', { simplify: BUILD_MODEL.input.mesh_simplify }),
@@ -75,10 +69,9 @@ export async function ModelsView({ locale }: { locale: Locale }) {
           <Card key={step.key}>
             <CardHeader>
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                {t('stepLabel', { number: index + 1 })} · {t(`${step.key}.title`)}
+                {t('stepLabel', { number: index + 1 })}
               </p>
-              <CardTitle className="text-xl">{step.name}</CardTitle>
-              <p className="font-mono text-xs text-muted-foreground">{step.id}</p>
+              <CardTitle className="text-xl">{t(`${step.key}.title`)}</CardTitle>
               <CardDescription className="text-pretty">{t(`${step.key}.role`)}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">

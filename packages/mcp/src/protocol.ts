@@ -21,6 +21,9 @@ export const renderSchema = {
   hasPreview: z.boolean(),
   hasSheet: z.boolean(),
   sheetNote: z.string().nullable(),
+  sheetTilesDrawing: z.array(z.number()),
+  sheetTilesFailed: z.array(z.number()),
+  tileRedrawCredits: z.number().nonnegative(),
   hasModel: z.boolean(),
   modelVersion: z.number(),
   credits: z.number().nonnegative(),
@@ -38,6 +41,8 @@ export const renderSchema = {
   isPublic: z.boolean(),
   source: z.enum(['web', 'mcp', 'api']),
   createdAt: z.string(),
+  // When the step now running started; only while drafting or rendering.
+  stageStartedAt: z.string().optional(),
   pending_credits: z.number().nonnegative(),
   links: z.object({
     page: z.string().url().optional(),
@@ -65,6 +70,7 @@ export const quoteSchema = {
   render_credits: z.number(),
   render_credits_by_quality: z.object({ low: z.number(), medium: z.number(), high: z.number() }),
   sheet_credits: z.number(),
+  tile_redraw_credits: z.number(),
   product_views_credits: z.number(),
   view_polish_credits: z.number(),
   upscale_credits: z.number(),

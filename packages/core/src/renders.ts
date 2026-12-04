@@ -1,12 +1,14 @@
 // The render pipeline, split by job. Import from here: this file is the public surface.
 export { advance, recoverRenders } from './renders-advance';
 export { rebuildStandard, startBuild } from './renders-build';
-export { createDraft } from './renders-draft';
+export { createDraft, previewAllowance } from './renders-draft';
 export {
+  countArchivedRenders,
   type DashboardStats,
   getDashboardStats,
   getRender,
   getRenderQuality,
+  listArchivedRenders,
   listEdits,
   listLibrary,
   listPublicRendersByIds,
@@ -19,6 +21,7 @@ export {
 } from './renders-read';
 export {
   type Actor,
+  acceptPhoto,
   assertAuthorizedCredits,
   assertGenerationConcurrency,
   canAccess,
@@ -33,3 +36,9 @@ export {
   type RenderSource,
 } from './renders-shared';
 export { redrawSheet, startSheet } from './renders-sheet';
+export {
+  advanceSheetTiles,
+  type RenderWithTiles,
+  redrawSheetTiles,
+  type TileRedrawInput,
+} from './renders-tiles';

@@ -12,7 +12,7 @@ import {
 } from '@easyrender/core/referral-code';
 import { type NextRequest, NextResponse } from 'next/server';
 import { isRoutableLocale, LOCALE_HEADER, PATH_HEADER } from './i18n/config';
-import { adminVerificationPath } from './lib/admin-analytics/navigation';
+import { ADMIN_DENIED_PATH, adminVerificationPath } from './lib/admin-analytics/navigation';
 import { APP_LOCALE_COOKIE, isAppLocalePath, refererLocale, requestLocale } from './lib/app-locale';
 import { canonicalHostTarget } from './lib/canonical-host';
 import { isEdgeCachedPage } from './lib/edge-cache';
@@ -256,7 +256,8 @@ async function adminResponse(request: NextRequest) {
         request.url,
       ),
     );
-  } else if (decision === 'notFound') response = new NextResponse(null, { status: 404 });
+  } else if (decision === 'forbidden')
+    response = NextResponse.redirect(new URL(ADMIN_DENIED_PATH, request.url));
   else response = NextResponse.next({ request: { headers } });
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   response.headers.set('Cache-Control', 'private, no-store');
