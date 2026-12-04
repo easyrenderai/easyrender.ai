@@ -9,7 +9,6 @@ import {
   type PlanId,
   PUBLIC_PLAN_IDS,
   RENDER_CREDITS,
-  rendersFor,
 } from '@easyrender/harness';
 import { Check, CircleCheck, Clock3, Info } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -23,14 +22,7 @@ import { PurchaseConversion } from '@/components/purchase-conversion';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { intlLocale } from '@/i18n/config';
 import { currentUser } from '@/lib/actor';
 import { localizedAuthPath } from '@/lib/app-locale';
@@ -55,7 +47,6 @@ export async function generateMetadata(): Promise<Metadata> {
 function PlanCard({
   id,
   title,
-  description,
   price,
   note,
   badge,
@@ -65,7 +56,6 @@ function PlanCard({
 }: {
   id?: string;
   title: string;
-  description: string;
   price: string;
   note?: string;
   badge?: string;
@@ -86,7 +76,6 @@ function PlanCard({
           <CardTitle>{title}</CardTitle>
           {badge && <Badge>{badge}</Badge>}
         </div>
-        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 space-y-4">
         <p>
@@ -108,11 +97,16 @@ function PlanCard({
 }
 
 export default async function CreditsPage({ searchParams }: PageProps<'/credits'>) {
-  const [pricing, topup] = await Promise.all([viewerPricing(), currentTopupPricing()]);
+  const [pricing, topup, { status, next, session_id: session }, user, t, locale] =
+    await Promise.all([
+      viewerPricing(),
+      currentTopupPricing(),
+      searchParams,
+      currentUser(),
+      getTranslations('Credits'),
+      getLocale(),
+    ]);
   const { plans: SUBSCRIPTION_PLANS } = pricing;
-  const { status, next, session_id: session } = await searchParams;
-  const user = await currentUser();
-  const [t, locale] = await Promise.all([getTranslations('Credits'), getLocale()]);
   const number = (value: number, options?: Intl.NumberFormatOptions) =>
     new Intl.NumberFormat(intlLocale(locale), options).format(value);
   const sessionId =
@@ -122,11 +116,13 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
     /^cs_[A-Za-z0-9_-]{1,240}$/.test(session)
       ? session
       : null;
-  const confirmed =
-    user && sessionId ? await confirmedPurchase(user.id, sessionId).catch(() => null) : null;
-  const [balance, billing] = user
-    ? await Promise.all([getBalance(user.id), getBillingStatus(user.id)])
-    : [0, { plan: null, canManage: false }];
+  const [confirmed, balance, billing] = user
+    ? await Promise.all([
+        sessionId ? confirmedPurchase(user.id, sessionId).catch(() => null) : null,
+        getBalance(user.id),
+        getBillingStatus(user.id),
+      ])
+    : [null, 0, { plan: null, canManage: false }];
   const checkoutNotice = confirmed
     ? t('checkoutConfirmed', { credits: number(confirmed.issued_credits) })
     : status === 'success'
@@ -142,10 +138,13 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
     });
   const credits = (value: number) => number(value);
   const back = checkoutReturnPath(next);
+  // One primary button on the page: Pro. Pay as you go is secondary until a plan makes Pro's own
+  // button a manage link, and then the top-up is the primary action.
+  const paygVariant = billing.plan ? 'default' : 'outline';
   const signUp = (plan: string) => {
     const destination = `/credits?plan=${plan}${back ? `&next=${encodeURIComponent(back)}` : ''}#${plan}`;
     return (
-      <Button className="w-full" asChild>
+      <Button className="w-full" variant={plan === 'payg' ? 'outline' : 'default'} asChild>
         <Link
           href={`${localizedAuthPath(locale, '/sign-up')}?next=${encodeURIComponent(destination)}`}
         >
@@ -194,13 +193,13 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
         subject={pricing.subject}
       />
       <div className="space-y-3">
-        {/* Signed in, the breadcrumb names the page. The pricing page keeps its heading for visitors and search. */}
+        {/* Visitors get the pricing intro; signed in, the page has its heading and the balance. */}
+        {!user && <Badge variant="outline">{t('eyebrow')}</Badge>}
+        <h1 className={cn('font-semibold tracking-tight', user ? 'text-2xl' : 'text-3xl')}>
+          {t('title')}
+        </h1>
         {!user && (
-          <>
-            <Badge variant="outline">{t('eyebrow')}</Badge>
-            <h1 className="text-3xl font-semibold tracking-tight">{t('title')}</h1>
-            <p className="text-muted-foreground">{t('description', { credits: RENDER_CREDITS })}</p>
-          </>
+          <p className="text-muted-foreground">{t('description', { credits: RENDER_CREDITS })}</p>
         )}
         {user && (
           <p className="text-sm">
@@ -237,9 +236,6 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
         <PlanCard
           id="payg"
           title={t(topup.plan ? 'topUp.title' : 'payg.title')}
-          description={t(topup.plan ? 'topUp.description' : 'payg.description', {
-            plan: topup.plan ? SUBSCRIPTION_PLANS[topup.plan].label : '',
-          })}
           price={number(topup.priceCents / topup.creditsPerUnit / 100, {
             style: 'currency',
             currency: topup.currency.toUpperCase(),
@@ -255,6 +251,7 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
                 pricingVariant={pricing.variant}
                 currency={topup.currency}
                 rate={topup}
+                buttonVariant={paygVariant}
               />
             ) : (
               signUp('payg')
@@ -268,10 +265,6 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
               key={id}
               id={id}
               title={plan.label}
-              description={t('pro.description', {
-                credits: credits(plan.monthlyCredits),
-                count: rendersFor(plan.monthlyCredits),
-              })}
               price={usd(plan.priceCents)}
               note={t('pro.note')}
               badge={id === 'pro' ? t('bestValue') : undefined}
@@ -288,7 +281,6 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
         })}
         <PlanCard
           title={t('enterprise.title')}
-          description={t('enterprise.description')}
           price={t('enterprise.price')}
           features={[
             t('enterprise.features.volume'),

@@ -77,4 +77,26 @@ describe('client messages', () => {
     expect(JSON.stringify(picked)).not.toContain('embed models with a snippet');
     expect(JSON.stringify(picked).length).toBeLessThan(JSON.stringify(en).length * 0.8);
   });
+
+  it('scopes marketing, app and admin payloads to keep edge-cached marketing HTML lean', () => {
+    const all = pickClientMessages(en, 'all');
+    const marketing = pickClientMessages(en, 'marketing');
+    const app = pickClientMessages(en, 'app');
+    const admin = pickClientMessages(en, 'admin');
+
+    for (const namespace of ['AdminCustomers', 'AdminGift', 'AdminInventory', 'Library', 'Agent']) {
+      expect(marketing).not.toHaveProperty(namespace);
+    }
+    expect(lookup(marketing, 'Render.modelLoading')).toEqual(lookup(en, 'Render.modelLoading'));
+    expect(lookup(marketing, 'Render.modelLoadError')).toEqual(lookup(en, 'Render.modelLoadError'));
+    expect(lookup(marketing, 'Render.nextSteps')).toEqual(lookup(en, 'Render.nextSteps'));
+    expect(lookup(marketing, 'Render.tiles')).toBeUndefined();
+    expect(JSON.stringify(marketing).length).toBeLessThan(JSON.stringify(all).length * 0.55);
+
+    expect(app).not.toHaveProperty('AdminCustomers');
+    expect(app).not.toHaveProperty('AdminGift');
+    expect(app).not.toHaveProperty('AdminInventory');
+    expect(admin).toHaveProperty('AdminCustomers');
+    expect(admin).not.toHaveProperty('Studio');
+  });
 });

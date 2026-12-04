@@ -89,6 +89,9 @@ alone is not proof of a specific refund. Preserve the job and request IDs for su
 public cancel/refund API. Polling timeout is not a job failure, and an unknown provider outcome
 must not trigger a duplicate paid submission.
 
+While a render is `drafting` or `rendering`, it also carries `stageStartedAt`: when the step now
+running started. Show the time since then if you show progress; there is no percentage.
+
 ## Upload and preview
 
 `POST /api/uploads` accepts authenticated multipart `image`: JPEG, PNG, WebP or AVIF (AVIF is stored as JPEG), at most **4 MiB**.
@@ -204,7 +207,9 @@ link that works for ten minutes; OBJ arrives as a zip with its MTL and textures.
 per hour per account, no credits. It answers `503 exports_unavailable` where exports are not
 configured. There is **no REST USDZ/STL export or conversion contract**.
 
-`GET .../{id}/materials` reads generated material definitions and saved edits.
+`GET .../{id}/materials` reads generated material definitions and saved edits. `hasShine` is true
+when the file itself states a material's roughness and metalness; when false they are the glTF
+defaults, not a measurement.
 `PUT .../{id}/materials` accepts `{edits:[{index,baseColor?,roughness?,metalness?}]}`.
 Color is RGB; color components, roughness and metalness are 0–1. The list replaces all edits;
 `{edits:[]}` resets the generated look. Inspect existing material indices before writing.
@@ -222,6 +227,7 @@ file, so it is not scaled.
 | Endpoint                                             | Behavior                                                                                                                     |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `POST /api/product-views`                            | Paid image-to-view-set creation; returns 201 and a view-set ID.                                                              |
+| `POST /api/renders/{id}/product-views`               | Paid product-view set from the photo of an owned render; no upload. Returns 201 and a view-set ID.                           |
 | `GET /api/product-views`                             | Recent owned sets and balance. This collection is not cursor-paginated.                                                      |
 | `GET /api/product-views/{id}`                        | Poll a view set; includes per-view readiness and operation costs.                                                            |
 | `POST .../{id}/views/{view}/polish`                  | Paid revision of one view, with `{note}`.                                                                                    |

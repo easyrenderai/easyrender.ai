@@ -39,7 +39,7 @@ export function ReferralLink({
       <div className="flex min-w-0 flex-col gap-2 min-[480px]:flex-row">
         <Input
           id="referral-link"
-          className="min-w-0 flex-1"
+          className="min-w-0 min-[480px]:flex-1"
           value={link}
           readOnly
           onFocus={(e) => e.currentTarget.select()}

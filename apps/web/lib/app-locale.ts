@@ -8,6 +8,7 @@ export function localizedAuthPath(locale: string, path: '/sign-in' | '/sign-up')
 }
 
 const APP_SECTIONS = new Set([
+  'admin',
   'dashboard',
   'library',
   'views',

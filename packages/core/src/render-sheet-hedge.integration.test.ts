@@ -19,8 +19,12 @@ vi.mock('@easyrender/harness', async (importOriginal) => {
   return {
     ...actual,
     loadHarness: async () => actual.DEFAULT_HARNESS,
-    checkSheet: async () => ({ ok: true, warnings: [], measures: { side: 1024 } }),
-    download: async () => new Uint8Array([1, 2, 3]),
+    // The fake download returns the url itself, so a url that contains `bad` is a sheet that fails.
+    checkSheet: async (bytes: Uint8Array) =>
+      new TextDecoder().decode(bytes).includes('bad')
+        ? { ok: false, code: 'sheet_blank', message: 'bad sheet' }
+        : { ok: true, warnings: [], measures: { side: 1024 } },
+    download: async (url: string) => new TextEncoder().encode(url),
     createReplicate: () => ({
       upload: async () => 'data:image/jpeg;base64,AA==',
       start: provider.start,
@@ -49,7 +53,7 @@ const LITE_PATH = FALLBACK_SHEET_SETTINGS.path;
 run('slow free sheets are drawn twice (real database)', () => {
   const load = () => import('./renders');
   const users: string[] = [];
-  const draft = async (secondsAgo: number, quality: object = {}) => {
+  const draft = async (secondsAgo: number, quality: object = {}, extra: object = {}) => {
     const id = `u_${Math.random().toString(36).slice(2)}`;
     users.push(id);
     await db().user.create({ data: { id, name: 'T', email: `${id}@example.com`, credits: 0 } });
@@ -61,6 +65,7 @@ run('slow free sheets are drawn twice (real database)', () => {
         sheetPredictionId: `first-${id}`,
         quality,
         updatedAt: new Date(Date.now() - secondsAgo * SECOND),
+        ...extra,
       },
     });
   };
@@ -127,6 +132,73 @@ run('slow free sheets are drawn twice (real database)', () => {
     expect(done?.status).toBe('preview_ready');
     expect(done?.sheetKey).toBeTruthy();
     expect(provider.cancel).toHaveBeenCalledWith(render.sheetPredictionId);
+  });
+
+  it('keeps the first draw running when the second one fails the checks', async () => {
+    const { advance } = await load();
+    const render = await draft(40, { sheetHedge: true, sheetHedgeId: 'hedge-1' });
+    answers({
+      'hedge-1': { status: 'succeeded', output: 'https://provider.invalid/bad-lite.png' },
+    });
+
+    const waiting = await advance(render.id);
+    await advance(render.id);
+
+    expect(waiting?.status).toBe('drafting');
+    expect(provider.cancel).not.toHaveBeenCalled();
+    // The bad draw is remembered, and the deadline stays put.
+    const stored = await reload(render.id);
+    expect(stored.quality).toMatchObject({ sheetRejected: { id: 'hedge-1' } });
+    expect(stored.updatedAt.getTime()).toBe(render.updatedAt.getTime());
+
+    const first = render.sheetPredictionId as string;
+    answers({
+      [first]: { status: 'succeeded', output: 'https://provider.invalid/first.png' },
+      'hedge-1': { status: 'succeeded', output: 'https://provider.invalid/bad-lite.png' },
+    });
+    expect((await advance(render.id))?.status).toBe('preview_ready');
+    expect(provider.cancel).not.toHaveBeenCalled();
+  });
+
+  it('takes the other draw at once when both are done and the first fails the checks', async () => {
+    const { advance } = await load();
+    const render = await draft(40, { sheetHedge: true, sheetHedgeId: 'hedge-1' });
+    answers({
+      [render.sheetPredictionId as string]: {
+        status: 'succeeded',
+        output: 'https://provider.invalid/bad-first.png',
+      },
+      'hedge-1': { status: 'succeeded', output: 'https://provider.invalid/lite.png' },
+    });
+
+    expect((await advance(render.id))?.status).toBe('preview_ready');
+    expect(provider.cancel).not.toHaveBeenCalled();
+  });
+
+  it('fails the render when both draws fail the checks', async () => {
+    const { advance } = await load();
+    const render = await draft(40, { sheetHedge: true, sheetHedgeId: 'hedge-1' });
+    answers({
+      [render.sheetPredictionId as string]: {
+        status: 'succeeded',
+        output: 'https://provider.invalid/bad-first.png',
+      },
+      'hedge-1': { status: 'succeeded', output: 'https://provider.invalid/bad-lite.png' },
+    });
+
+    expect((await advance(render.id))?.status).toBe('failed');
+  });
+
+  it('does not hedge a paid redraw or a paid sheet, however slow', async () => {
+    const { advance } = await load();
+    const redraw = await draft(60, {}, { sheetKey: 'fake:sheets/old.png', sheetRedraws: 1 });
+    const paid = await draft(60, {}, { credits: 1 });
+    answers({});
+
+    await advance(redraw.id);
+    await advance(paid.id);
+
+    expect(provider.start).not.toHaveBeenCalled();
   });
 
   it('prefers the first sheet when both are done, and stops nothing', async () => {

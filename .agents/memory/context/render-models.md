@@ -63,6 +63,12 @@ claim is one conditional SQL update (`quality.sheetHedge`), the second predictio
 `quality.sheetHedgeId`, and starting it never fails the render.
 **Why:** Vincent chose this over switching the free preview to Lite: it keeps the cleaner 2.1 sheet
 for the paid build but caps the wait.
-**How to apply:** do not widen it to the paid build. Cost is one extra Lite sheet only on slow
+**Fixed 2026-12-04:** the losing draw is cancelled only after the winner passes `checkSheet`; a
+winner that fails the checks is stored as `quality.sheetRejected` and the other draw is waited for
+or taken. Only the free preview is hedged (`isHedgeableSheet`: no sheet yet, no credits on the
+render): a paid sheet or paid redraw is the buyer's pick of the better model, so Lite never
+replaces it. A rejected draw is not re-checked for the repeated-view recovery when the other draw
+then fails.
+**How to apply:** do not widen it to the paid build or to redraws. Cost is one extra Lite sheet only on slow
 draws; whether Replicate bills the cancelled draw is unverified. Tune `SHEET_HEDGE_MS` only from
 real durations (the admin duration chart), not from the bake-off.

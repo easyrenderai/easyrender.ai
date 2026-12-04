@@ -35,7 +35,7 @@ export function HeroStack({ className }: { className?: string }) {
             status names what is loading and never a percentage. */}
         <div className="stack__poster">
           {/* biome-ignore lint/performance/noImgElement: a static poster of the first object, fading out when the 3D is ready */}
-          <img src={photoUrl(FIRST.id)} alt="" width={720} height={720} decoding="async" />
+          <img src={photoUrl(FIRST.id)} alt="" width={720} height={720} fetchPriority="high" />
           <p className="stack__loading">{t('loading3d')}</p>
         </div>
         <figure className="card card--photo">

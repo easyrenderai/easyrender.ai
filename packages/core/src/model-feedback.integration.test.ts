@@ -63,6 +63,15 @@ describe.skipIf(!url)('model feedback (real database)', () => {
       status: 409,
     });
   });
+  it('treats a deleted model as missing and records nothing', async () => {
+    const { id, actor } = await fixture();
+    await db().render.update({ where: { id }, data: { deletedAt: new Date() } });
+    await expect(hasModelFeedback(id, actor)).rejects.toMatchObject({ status: 404 });
+    await expect(saveModelFeedback(id, actor, { rating: 5 })).rejects.toMatchObject({
+      status: 404,
+    });
+    expect(await db().modelFeedback.count({ where: { renderId: id } })).toBe(0);
+  });
   it('allows only one winner under concurrent submissions', async () => {
     const { id, actor } = await fixture();
     const results = await Promise.allSettled(

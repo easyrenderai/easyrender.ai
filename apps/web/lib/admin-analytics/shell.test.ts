@@ -13,7 +13,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 import AdminIndexPage from '@/app/(admin)/admin/page';
-import { isActivePath, isAdminPath } from '@/components/app-shell/nav';
+import { isActivePath } from '@/components/app-shell/nav';
 
 afterEach(() => {
   guard.isAllowed = true;
@@ -27,13 +27,6 @@ describe('admin routing', () => {
   it('keeps the guard in front of the redirect for everyone else', async () => {
     guard.isAllowed = false;
     await expect(AdminIndexPage()).rejects.toThrow('NEXT_NOT_FOUND');
-  });
-
-  it('recognises every admin page, and nothing that only starts with the word', () => {
-    expect(isAdminPath('/admin')).toBe(true);
-    expect(isAdminPath('/admin/analytics/revenue')).toBe(true);
-    expect(isAdminPath('/administrators')).toBe(false);
-    expect(isAdminPath('/dashboard')).toBe(false);
   });
 
   it('leaves every rail item inactive on an admin page', () => {

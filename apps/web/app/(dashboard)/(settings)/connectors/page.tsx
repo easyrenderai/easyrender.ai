@@ -6,7 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { ConnectorsPanel } from '@/components/connectors-panel';
 import { SiteLink } from '@/components/site-link';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Locale } from '@/i18n/config';
 import { currentUser } from '@/lib/actor';
 import { localizedSignInPath } from '@/lib/app-locale';
@@ -56,14 +56,11 @@ export default async function ConnectorsPage() {
                   </Badge>
                 </div>
                 <CardTitle>{t(`soon.${item.key}.title`)}</CardTitle>
-                <CardDescription className="leading-relaxed">
-                  {t(`soon.${item.key}.body`)}
-                </CardDescription>
                 {item.key !== 'listings' && (
                   <SiteLink
                     href={`${storeHref}?platform=${item.key === 'woo' ? 'woocommerce' : 'shopify'}`}
                     hrefLang={storeLocale}
-                    className="text-sm underline underline-offset-4"
+                    className="inline-flex min-h-8 items-center text-sm underline underline-offset-4"
                   >
                     {t('setup')}
                     {storeLocale !== locale && ` (${t('english')})`}

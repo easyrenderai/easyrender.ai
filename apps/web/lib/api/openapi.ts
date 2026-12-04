@@ -16,6 +16,11 @@ const object = (
   properties,
   required,
 });
+// The same object with some of its properties optional.
+const optional = (schema: Schema, names: string[]): Schema => ({
+  ...schema,
+  required: (schema.required as string[]).filter((name) => !names.includes(name)),
+});
 const renderStatus = {
   type: 'string',
   enum: ['drafting', 'preview_ready', 'rendering', 'ready', 'failed'],
@@ -405,6 +410,18 @@ export const openapi = {
         requestBody: imageBody,
       },
     },
+    '/api/renders/{id}/product-views': {
+      post: {
+        ...operation(
+          'createProductViewsFromRender',
+          'Create a paid product-view set from the photo of an owned render',
+          ['spend'],
+          ref('ViewSet'),
+          201,
+        ),
+        parameters: [id],
+      },
+    },
     '/api/product-views/{id}': {
       get: {
         ...operation(
@@ -560,32 +577,37 @@ export const openapi = {
         },
         [],
       ),
-      Render: object({
-        id: string,
-        status: renderStatus,
-        prompt: nullableString,
-        name: nullableString,
-        error: nullableString,
-        hasPreview: boolean,
-        hasSheet: boolean,
-        sheetNote: nullableString,
-        sheetTilesDrawing: array(integer),
-        sheetTilesFailed: array(integer),
-        tileRedrawCredits: integer,
-        hasModel: boolean,
-        modelVersion: integer,
-        credits: integer,
-        renderCredits: integer,
-        qualityCredits: object({ low: integer, medium: integer, high: integer }),
-        buildQuality: { type: 'string', enum: ['low', 'medium', 'high'] },
-        rebuildRefundCredits: integer,
-        sheetCredits: integer,
-        upscaleCredits: integer,
-        canUpscale: boolean,
-        isPublic: boolean,
-        source: { type: 'string', enum: ['web', 'api', 'mcp'] },
-        createdAt: date,
-      }),
+      Render: optional(
+        object({
+          id: string,
+          status: renderStatus,
+          prompt: nullableString,
+          name: nullableString,
+          error: nullableString,
+          hasPreview: boolean,
+          hasSheet: boolean,
+          sheetNote: nullableString,
+          sheetTilesDrawing: array(integer),
+          sheetTilesFailed: array(integer),
+          tileRedrawCredits: integer,
+          hasModel: boolean,
+          modelVersion: integer,
+          credits: integer,
+          renderCredits: integer,
+          qualityCredits: object({ low: integer, medium: integer, high: integer }),
+          buildQuality: { type: 'string', enum: ['low', 'medium', 'high'] },
+          rebuildRefundCredits: integer,
+          sheetCredits: integer,
+          upscaleCredits: integer,
+          canUpscale: boolean,
+          isPublic: boolean,
+          source: { type: 'string', enum: ['web', 'api', 'mcp'] },
+          createdAt: date,
+          // Only while drafting or rendering: when the step now running started.
+          stageStartedAt: date,
+        }),
+        ['stageStartedAt'],
+      ),
       RenderPage: object({
         renders: array(ref('Render')),
         balance: integer,
@@ -643,6 +665,7 @@ export const openapi = {
             },
             roughness: { type: 'number', minimum: 0, maximum: 1 },
             metalness: { type: 'number', minimum: 0, maximum: 1 },
+            hasShine: { type: 'boolean' },
           }),
         ),
         edits: array(ref('MaterialEdit')),

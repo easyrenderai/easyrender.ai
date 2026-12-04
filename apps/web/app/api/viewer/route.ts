@@ -20,11 +20,14 @@ export async function GET(request: NextRequest) {
   const requested = request.nextUrl.searchParams.get('locale');
   const locale = isRoutableLocale(requested) ? requested : DEFAULT_LOCALE;
   const user = await currentUser().catch(() => null);
-  const [pricing, account, topup] = await Promise.all([
-    viewerPricing(),
+  const userId = user?.id ?? null;
+  const [pricing, account] = await Promise.all([
+    viewerPricing(userId, request.headers),
     user ? loadHeaderAccount(user.id, locale) : null,
-    user ? currentTopupPricing().catch(() => null) : null,
   ]);
+  const topup = user
+    ? await currentTopupPricing(userId, request.headers, pricing).catch(() => null)
+    : null;
   const key = pricingContextKey(pricing);
   const body: ViewerResponse = {
     signedIn: Boolean(user),

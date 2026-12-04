@@ -19,7 +19,7 @@ const PUBLIC_ROUTES = [
     `/${locale}/sign-in`,
   ]),
 ];
-const SIGNED_IN_ROUTES = ['/dashboard', '/es/dashboard', '/library', '/credits', '/account'];
+const SIGNED_IN_ROUTES = ['/library', '/es/library', '/credits', '/account'];
 
 async function visit(path: string, cookie?: string) {
   await fetch(`${APP_ORIGIN}${path}`, {

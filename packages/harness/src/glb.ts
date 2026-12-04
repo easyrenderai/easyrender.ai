@@ -15,6 +15,10 @@ export type GlbMaterial = {
   baseColor: Rgb;
   roughness: number;
   metalness: number;
+  // True when the file itself states the shine: both factors are written and no texture adds to
+  // them. Otherwise roughness and metalness above are the glTF defaults (or only multipliers of a
+  // texture), not something the file says about this material, and a UI should not show them.
+  hasShine: boolean;
 };
 
 // What a user changed on one material. Missing fields stay as the file has them. `baseColor` is a
@@ -50,6 +54,7 @@ type Json = {
       baseColorFactor?: number[];
       metallicFactor?: number;
       roughnessFactor?: number;
+      metallicRoughnessTexture?: unknown;
       [key: string]: unknown;
     };
     [key: string]: unknown;
@@ -79,7 +84,8 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const round = (value: number) => Math.round(clamp01(value) * 1000) / 1000;
 
 // The materials of a GLB, with the glTF defaults filled in (white, fully rough and fully metallic
-// when a file leaves the factors out). Empty when the file cannot be read.
+// when a file leaves the factors out; `hasShine` says whether the file stated them). Empty when
+// the file cannot be read.
 export function readGlbMaterials(bytes: Uint8Array): GlbMaterial[] {
   const parsed = parse(bytes);
   if (!parsed) return [];
@@ -92,6 +98,10 @@ export function readGlbMaterials(bytes: Uint8Array): GlbMaterial[] {
       baseColor: [round(color[0] ?? 1), round(color[1] ?? 1), round(color[2] ?? 1)],
       roughness: round(pbr.roughnessFactor ?? 1),
       metalness: round(pbr.metallicFactor ?? 1),
+      hasShine:
+        pbr.roughnessFactor !== undefined &&
+        pbr.metallicFactor !== undefined &&
+        pbr.metallicRoughnessTexture === undefined,
     };
   });
 }

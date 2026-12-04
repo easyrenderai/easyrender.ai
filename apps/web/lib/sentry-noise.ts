@@ -8,6 +8,10 @@ export const EXPECTED_SERVER_ERRORS: RegExp[] = [
   /Unsupported protocol version/,
   // Malformed MCP requests are refused by the SDK transport with a "Bad Request:" message.
   /^(?:Error: )?Bad Request: /,
+  // Invalid JSON in an MCP POST body: the SDK answers 400 with the JSON-RPC parse error (-32700).
+  /^(?:Error: )?Parse error: Invalid JSON/,
+  // A wrong content-type on an MCP POST: the SDK answers 415 and names the supported type.
+  /^(?:Error: )?Unsupported Media Type: /,
   // The SDK's 406 for a client whose Accept header lacks application/json or text/event-stream.
   // The client gets a JSON-RPC error that names the fix.
   /^(?:Error: )?Not Acceptable: /,
@@ -49,3 +53,23 @@ export const BROWSER_ABORT_ERRORS: RegExp[] = [
 // The 3D viewer reads its embedded textures back through in-memory blob: URLs. They are not network
 // requests, but Sentry's N+1 detector counted five of them on /image-to-3d-api as repeated calls.
 export const BLOB_URL_SPANS: RegExp[] = [/^GET blob:/];
+
+type StackEvent = {
+  exception?: {
+    values?: { type?: string; value?: string; stacktrace?: { frames?: { filename?: string }[] } }[];
+  };
+};
+
+// Every script this app ships is a `/_next/` chunk, so a stack frame has that path in its filename.
+// An in-app browser (the Google app on iOS) injects its own script into the page, and Sentry names
+// those frames after the document URL. When such a script recurses until the stack runs out, no
+// frame is ours and there is nothing here to fix (issue #417: two events, one visitor, frames
+// `/r/<id>` and `/try` only). A stack overflow with even one `/_next/` frame still reaches Sentry.
+export function isForeignStackOverflow(event: StackEvent): boolean {
+  return (event.exception?.values ?? []).some((error) => {
+    if (!/Maximum call stack size exceeded/.test(`${error.type ?? ''} ${error.value ?? ''}`))
+      return false;
+    const frames = error.stacktrace?.frames ?? [];
+    return frames.length > 0 && !frames.some((frame) => frame.filename?.includes('/_next/'));
+  });
+}

@@ -1,7 +1,6 @@
 'use client';
 import type { OverviewPoint, OverviewSeries } from '@easyrender/core/admin-analytics';
 import type { Chart } from '@easyrender/core/admin-analytics/helpers';
-import { formatNumber } from '@easyrender/core/admin-analytics/helpers';
 import { useState } from 'react';
 import {
   Area,
@@ -26,6 +25,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
+import { useNumberFormat } from './use-number-format';
 
 const colors = [
   'var(--chart-1)',
@@ -34,8 +34,60 @@ const colors = [
   'var(--chart-4)',
   'var(--chart-5)',
 ];
+// A status is coloured by what it means, not by its place in the list: failed is never green.
+const statusColors: Record<string, string> = {
+  ready: 'var(--chart-2)',
+  inProgress: 'var(--chart-3)',
+  failed: 'var(--destructive)',
+};
+const seriesColor = (key: string, index: number) =>
+  statusColors[key] ?? colors[index % colors.length];
 const overviewKeys = ['visits', 'payingCustomers', 'uses', 'revenue', 'newSignups'] as const;
 const WIDE_CHART = '(min-width: 640px)';
+
+type LineLabelProps = { x?: number | string; y?: number | string; index?: number; value?: unknown };
+
+// Names a line at its peak, where the lines are furthest apart, so a series is never told apart by
+// colour alone. The lanes stack the names a little apart where several peaks share a day.
+function PeakLabel({
+  x,
+  y,
+  index,
+  value,
+  at,
+  total,
+  color,
+  text,
+  lane,
+}: LineLabelProps & { at: number; total: number; color: string; text: string; lane: number }) {
+  if (index !== at || typeof value !== 'number' || x === undefined || y === undefined) return null;
+  return (
+    <text
+      x={Number(x)}
+      y={Number(y) - 8 - (lane % 3) * 12}
+      textAnchor={at < 4 ? 'start' : at > total - 5 ? 'end' : 'middle'}
+      fill={color}
+      fontSize={12}
+      fontWeight={500}
+    >
+      {text}
+    </text>
+  );
+}
+
+// The first day the series is highest. A series that never rises is named on its last day.
+function peakIndex(rows: OverviewPoint[], key: (typeof overviewKeys)[number]) {
+  let best = -1;
+  let max = 0;
+  rows.forEach((row, i) => {
+    const value = row[key] ?? 0;
+    if (value > max) {
+      max = value;
+      best = i;
+    }
+  });
+  return best === -1 ? rows.length - 1 : best;
+}
 
 function OverviewReadout({
   row,
@@ -53,6 +105,7 @@ function OverviewReadout({
   // The floating tooltip only has the numbers. The phone panel keeps the longer explanations.
   isCompact?: boolean;
 }) {
+  const formatNumber = useNumberFormat();
   return (
     <div
       className="max-w-full rounded-lg border bg-background p-2.5 text-xs"
@@ -107,6 +160,7 @@ export function OverviewChart({
   labels: Record<string, string>;
   hasMultipleCurrencies: boolean;
 }) {
+  const formatNumber = useNumberFormat();
   const [hidden, setHidden] = useState<string[]>(['newSignups']);
   const [activeDate, setActiveDate] = useState<string | null>(null);
   // Below sm the floating tooltip covers the plot. The selected point is written under the chart.
@@ -182,7 +236,7 @@ export function OverviewChart({
             <ChartContainer className="h-64 sm:h-full" label={label(data.heading)} config={config}>
               <ComposedChart
                 data={data.rows}
-                margin={{ top: 8, right: 4, bottom: 0, left: 0 }}
+                margin={{ top: 40, right: 4, bottom: 0, left: 0 }}
                 onClick={selectPoint}
                 onMouseMove={isWideChart ? undefined : selectPoint}
               >
@@ -234,23 +288,39 @@ export function OverviewChart({
                     }}
                   />
                 )}
-                {overviewKeys.map((key, i) => (
-                  <Line
-                    key={key}
-                    yAxisId={key === 'revenue' ? 'money' : 'count'}
-                    dataKey={key}
-                    name={seriesLabel(key)}
-                    hide={hidden.includes(key) || (key === 'visits' && Boolean(data.visitsNote))}
-                    stroke={colors[i]}
-                    strokeWidth={2}
-                    strokeDasharray={key === 'visits' ? '4 3' : undefined}
-                    dot={{ r: 2 }}
-                    activeDot={{ r: 4 }}
-                    connectNulls={false}
-                    isAnimationActive={false}
-                    type="linear"
-                  />
-                ))}
+                {overviewKeys.map((key, i) => {
+                  const at = peakIndex(data.rows, key);
+                  return (
+                    <Line
+                      key={key}
+                      yAxisId={key === 'revenue' ? 'money' : 'count'}
+                      dataKey={key}
+                      name={seriesLabel(key)}
+                      hide={hidden.includes(key) || (key === 'visits' && Boolean(data.visitsNote))}
+                      stroke={colors[i]}
+                      strokeWidth={2}
+                      dot={{ r: 2 }}
+                      label={
+                        isWideChart
+                          ? (props: LineLabelProps) => (
+                              <PeakLabel
+                                {...props}
+                                at={at}
+                                total={data.rows.length}
+                                color={colors[i]}
+                                text={label(key)}
+                                lane={i}
+                              />
+                            )
+                          : false
+                      }
+                      activeDot={{ r: 4 }}
+                      connectNulls={false}
+                      isAnimationActive={false}
+                      type="linear"
+                    />
+                  );
+                })}
               </ComposedChart>
             </ChartContainer>
             {!isWideChart && activeRow && (
@@ -281,13 +351,15 @@ export function AnalyticsChart({
   const label = (key: string) => labels[key] ?? key;
   const series = chart.series.filter((s) => compare || !s.startsWith('previous'));
   const config = Object.fromEntries(
-    series.map((s, i) => [s, { label: label(s), color: colors[i % colors.length] }]),
+    series.map((s, i) => [s, { label: label(s), color: seriesColor(s, i) }]),
   );
   const data = chart.rows.map((row) => ({
     ...row,
     name: typeof row.name === 'string' ? label(row.name) : row.name,
     step: typeof row.step === 'string' ? label(row.step) : row.step,
   }));
+  // Long category names read best down the side, so every step keeps its label.
+  const isSideways = chart.key === 'channels' || chart.key === 'funnel';
   const x =
     chart.rows[0] &&
     ('date' in chart.rows[0]
@@ -355,8 +427,8 @@ export function AnalyticsChart({
                     yAxisId={key.toLowerCase().includes('signups') ? 'count' : 'money'}
                     name={label(key)}
                     dataKey={key}
-                    stroke={colors[i % colors.length]}
-                    fill={colors[i % colors.length]}
+                    stroke={seriesColor(key, i)}
+                    fill={seriesColor(key, i)}
                     fillOpacity={key.startsWith('previous') ? 0 : 0.08}
                     strokeDasharray={key.startsWith('previous') ? '5 5' : undefined}
                     isAnimationActive={false}
@@ -365,21 +437,22 @@ export function AnalyticsChart({
                 ))}
               </AreaChart>
             ) : (
-              <BarChart data={data} layout={chart.key === 'channels' ? 'vertical' : 'horizontal'}>
+              <BarChart data={data} layout={isSideways ? 'vertical' : 'horizontal'}>
                 <CartesianGrid vertical={false} />
                 <XAxis
-                  type={chart.key === 'channels' ? 'number' : 'category'}
-                  dataKey={chart.key === 'channels' ? undefined : x || 'date'}
+                  type={isSideways ? 'number' : 'category'}
+                  dataKey={isSideways ? undefined : x || 'date'}
                   tickLine={false}
                   axisLine={false}
                   minTickGap={20}
                 />
                 <YAxis
-                  type={chart.key === 'channels' ? 'category' : 'number'}
-                  dataKey={chart.key === 'channels' ? 'name' : undefined}
+                  type={isSideways ? 'category' : 'number'}
+                  dataKey={isSideways ? (chart.key === 'funnel' ? 'step' : 'name') : undefined}
+                  interval={0}
                   tickLine={false}
                   axisLine={false}
-                  width={chart.key === 'channels' ? 110 : 40}
+                  width={chart.key === 'funnel' ? 150 : chart.key === 'channels' ? 110 : 40}
                 />
                 <ChartTooltip
                   allowEscapeViewBox={{ x: false, y: false }}
@@ -392,7 +465,7 @@ export function AnalyticsChart({
                     key={key}
                     name={label(key)}
                     dataKey={key}
-                    fill={colors[i % colors.length]}
+                    fill={seriesColor(key, i)}
                     stackId={
                       ['generation', 'revenueTime'].includes(chart.key) ? 'total' : undefined
                     }

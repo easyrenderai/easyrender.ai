@@ -12,6 +12,9 @@ type: project
 - `baseColorFactor` is linear RGB; the picker is sRGB (`apps/web/lib/color.ts`).
 - Today's pipeline GLBs have one mesh and one material, with no factors in the file. glTF then
   means metallic 1 and roughness 1, which is why a generated model looks dull until edited.
+- `readGlbMaterials` returns `hasShine`: true only when the file writes both factors and has no
+  metallicRoughnessTexture. When false, roughness and metalness are glTF defaults, not facts about
+  the material, so the panel hides the sliders until the owner picks a finish.
 - A tint on a one-material model tints the whole object (chair and chrome legs together). Real
   per-part editing needs the part pipeline in `/mnt/project-files/material-swap/design.md`.
 - Finish roughness values (stone 0.25, wood 0.65, metal 0.3) are general-practice starting points,

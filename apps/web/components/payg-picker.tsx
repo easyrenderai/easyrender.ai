@@ -24,6 +24,7 @@ export function PaygPicker({
   pricingVariant = 'control',
   currency = 'usd',
   rate = topupPricing(null, pricingVariant, currency),
+  buttonVariant = 'default',
 }: {
   next?: string | null;
   /** Set when the packs sit above a build button: checkout then returns to `next` with this quality. */
@@ -31,6 +32,8 @@ export function PaygPicker({
   pricingVariant?: PricingVariant;
   currency?: ChargeCurrency;
   rate?: ReturnType<typeof topupPricing>;
+  /** Credits shows Pro as the one primary action, so its pay as you go button is secondary. */
+  buttonVariant?: 'default' | 'outline';
 }) {
   const { payg: PAYG } = displayPricing(pricingVariant, currency);
   const t = useTranslations('PaygPicker');
@@ -106,6 +109,7 @@ export function PaygPicker({
           expectedCurrency: rate.currency,
         }}
         pricingVariant={pricingVariant}
+        variant={buttonVariant}
         disabled={!isValid}
       />
     </div>

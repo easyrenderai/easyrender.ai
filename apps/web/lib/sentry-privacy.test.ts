@@ -142,3 +142,36 @@ describe('tracing never reaches Sentry with a private link', () => {
     });
   }
 });
+
+describe('the browser drops a stack overflow that is not ours', () => {
+  beforeEach(() => {
+    envelopes = [];
+  });
+  afterEach(async () => {
+    await Sentry.close(1000);
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  const overflow = (filename: string) => ({
+    exception: {
+      values: [
+        {
+          type: 'RangeError',
+          value: 'Maximum call stack size exceeded.',
+          stacktrace: { frames: [{ filename, function: 'vk' }] },
+        },
+      ],
+    },
+  });
+
+  it('sends nothing for frames named after the page, and keeps one with our chunk', async () => {
+    await loadConfig('../instrumentation-client', `${ORIGIN}/r/abc`);
+    Sentry.captureEvent(overflow('app:///r/abc'));
+    await Sentry.flush(2000);
+    expect(requestTelemetry()).toEqual([]);
+    Sentry.captureEvent(overflow(`${ORIGIN}/_next/static/immutable/chunks/10-q1.js`));
+    await Sentry.flush(2000);
+    expect(requestTelemetry().join('')).toContain('Maximum call stack size exceeded');
+  });
+});

@@ -1,15 +1,18 @@
 'use client';
 
-import type { LibraryFolderView, LibraryItemView, RenderView } from '@easyrender/core';
+import type { LibraryFolderView, LibraryItemView, RenderView, ViewSetView } from '@easyrender/core';
 import {
   AlertCircle,
   Box,
+  Check,
   ChevronsLeftRight,
   FolderInput,
   Grid3x3,
+  ImageOff,
   ImageUp,
   Loader2,
   RotateCcw,
+  SlidersHorizontal,
   Sparkles,
   Upload,
   X,
@@ -33,7 +36,16 @@ import {
   MoveDialog,
 } from '@/components/library-folder-dialogs';
 import { type FolderScope, LibraryPanel } from '@/components/library-panel';
+import { LibraryPhotoSets } from '@/components/library-photo-sets';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { useActivationError } from '@/lib/activation-errors';
 import {
   attribution,
@@ -42,7 +54,9 @@ import {
   observeRender,
 } from '@/lib/analytics/browser';
 import { captureBuildBlocked } from '@/lib/analytics/funnel';
+import type { LibraryFilter } from '@/lib/library-filter';
 import { prepare } from '@/lib/prepare-image';
+import { renderTitle } from '@/lib/render-title';
 import { cn } from '@/lib/utils';
 
 const UPLOAD_CONCURRENCY = 2;
@@ -58,10 +72,11 @@ type QueuedUpload = {
   error: string | null;
 };
 type View = 'photo' | '3d' | 'compare';
-type Filter = 'all' | 'needs' | 'working' | 'done' | 'failed';
+type Filter = LibraryFilter;
 
 const FILTERS: { id: Filter; match: (item: RenderView) => boolean }[] = [
-  { id: 'all', match: () => true },
+  // Failed attempts have their own filter, so they do not bury the models in the default view.
+  { id: 'all', match: (item) => item.status !== 'failed' },
   { id: 'needs', match: (item) => item.status === 'preview_ready' },
   {
     id: 'working',
@@ -91,15 +106,20 @@ async function pool<T>(items: T[], limit: number, task: (item: T) => Promise<boo
 }
 
 export function CatalogLibrary({
+  initialFilter = 'all',
   initial,
   initialFolders,
   initialBalance,
+  photoSets = [],
   renderCredits,
   sheetCredits,
 }: {
+  initialFilter?: Filter;
   initial: LibraryItemView[];
   initialFolders: LibraryFolderView[];
   initialBalance: number;
+  // Sets of product photos, listed after the renders.
+  photoSets?: ViewSetView[];
   renderCredits: number;
   sheetCredits: number;
 }) {
@@ -119,9 +139,11 @@ export function CatalogLibrary({
   const [balance, setBalance] = useState(initialBalance);
   const [uploads, setUploads] = useState<QueuedUpload[]>([]);
   const [view, setView] = useState<View>('compare');
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useState<Filter>(initialFilter);
   const [building, setBuilding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // True while the last poll could not read the list, so a stale status is not taken for a live one.
+  const [isStale, setIsStale] = useState(false);
   const [dragging, setDragging] = useState(false);
   const dragDepth = useRef(0);
   const [viewerReady, setViewerReady] = useState(false);
@@ -154,7 +176,10 @@ export function CatalogLibrary({
     const run = (async () => {
       try {
         const response = await fetch('/api/renders', { cache: 'no-store' });
-        if (!response.ok) return;
+        if (!response.ok) {
+          setIsStale(true);
+          return;
+        }
         const data = (await response.json()) as {
           renders: LibraryItemView[];
           balance: number;
@@ -165,8 +190,10 @@ export function CatalogLibrary({
         setItems(data.renders);
         setFolders(data.folders);
         setBalance(data.balance);
+        setIsStale(false);
       } catch {
         // The next poll retries.
+        setIsStale(true);
       }
     })();
     polling.current = run;
@@ -178,7 +205,9 @@ export function CatalogLibrary({
   // use-effect-audit: ignore polls the list while a render is in flight; the refresh keeps a local-version guard against stale responses
   useEffect(() => {
     if (!inFlight && !building) return;
-    const timer = setInterval(() => refresh(), POLL_MS);
+    const timer = setInterval(() => {
+      if (!document.hidden) void refresh();
+    }, POLL_MS);
     return () => clearInterval(timer);
   }, [inFlight, building, refresh]);
 
@@ -276,7 +305,7 @@ export function CatalogLibrary({
       const response = await fetch(`/api/renders/${item.id}/source`);
       if (!response.ok) throw new Error('source');
       const blob = await response.blob();
-      const name = item.name || t('untitled');
+      const name = renderTitle(item) || t('untitled');
       await addFiles([new File([blob], `${name}.jpg`, { type: blob.type || 'image/jpeg' })]);
       setRetried((current) => [...current, item.id]);
     } catch {
@@ -438,13 +467,15 @@ export function CatalogLibrary({
     () => Object.fromEntries(FILTERS.map((f) => [f.id, scoped.filter(f.match).length])),
     [scoped],
   ) as Record<Filter, number>;
+  // Failed attempts live behind their own filter, so the folder counts leave them out too.
+  const listed = useMemo(() => items.filter((item) => item.status !== 'failed'), [items]);
   const folderCounts = useMemo(() => {
     const byFolder: Record<string, number> = {};
-    for (const item of items)
+    for (const item of listed)
       if (item.folderId) byFolder[item.folderId] = (byFolder[item.folderId] ?? 0) + 1;
     return byFolder;
-  }, [items]);
-  const noneCount = items.filter((item) => item.folderId === null).length;
+  }, [listed]);
+  const noneCount = listed.filter((item) => item.folderId === null).length;
   const visible = scoped
     .filter(FILTERS.find((f) => f.id === filter)?.match ?? (() => true))
     .filter((item) => !retried.includes(item.id));
@@ -512,16 +543,42 @@ export function CatalogLibrary({
   }
   const total = items.length + uploads.length;
 
-  const filterOptions = FILTERS.map((f) => ({
+  // A status with nothing in it is not offered, unless it is the one being looked at.
+  const filterOptions = FILTERS.filter(
+    (f) => f.id === 'all' || f.id === filter || counts[f.id] > 0,
+  ).map((f) => ({
     id: f.id,
     label: t(`filters.${f.id}`),
     count: counts[f.id],
   }));
   const viewOptions = VIEWS.map((id) => ({ id, label: t(`views.${id}`) }));
 
+  // The build action. It says what it spends, and becomes a link to Credits when nothing is affordable.
+  const generate =
+    pending.length > 0 && affordable === 0 ? (
+      <Button asChild>
+        <Link href="/credits">
+          <Sparkles className="size-4" />
+          <span className="truncate">{t('buyToGenerate', { count: pending.length })}</span>
+        </Link>
+      </Button>
+    ) : (
+      <Button
+        disabled={building || affordable === 0}
+        onClick={() => build(pending.slice(0, affordable))}
+      >
+        {building ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+        <span className="truncate">
+          {affordable > 0
+            ? t('generateAllCount', { count: affordable, credits: format.number(totalOwed) })
+            : t('generateAll')}
+        </span>
+      </Button>
+    );
+
   return (
     <div className="space-y-6">
-      <ShellPanel side="left" isInline={false}>
+      <ShellPanel isInline={false}>
         <LibraryPanel
           filters={filterOptions}
           filter={filter}
@@ -531,7 +588,7 @@ export function CatalogLibrary({
           onView={setView}
           folders={folders}
           folderCounts={folderCounts}
-          allCount={items.length}
+          allCount={listed.length}
           noneCount={noneCount}
           scope={activeScope}
           onScope={setScope}
@@ -549,57 +606,123 @@ export function CatalogLibrary({
           </div>
         </div>
       )}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => input.current?.click()}>
-            <Upload className="size-4" />
-            {t('upload')}
-          </Button>
-          {pending.length > 0 && affordable === 0 ? (
-            <Button asChild>
-              <Link href="/credits">
-                <Sparkles className="size-4" />
-                {t('buyToGenerate', { count: pending.length })}
-              </Link>
-            </Button>
-          ) : (
-            <Button
-              disabled={building || affordable === 0}
-              onClick={() => build(pending.slice(0, affordable))}
-            >
-              {building ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Sparkles className="size-4" />
-              )}
-              {affordable > 0
-                ? t('generateAllCount', {
-                    count: affordable,
-                    credits: format.number(totalOwed),
-                  })
-                : t('generateAll')}
-            </Button>
-          )}
-        </div>
-        <input
-          ref={input}
-          type="file"
-          multiple
-          accept="image/jpeg,image/png,image/webp,image/avif"
-          className="hidden"
-          onChange={(event) => {
-            addFiles(event.target.files);
-            event.target.value = '';
-          }}
-        />
+      <input
+        ref={input}
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        className="hidden"
+        onChange={(event) => {
+          addFiles(event.target.files);
+          event.target.value = '';
+        }}
+      />
+      {/* Wide screens: the actions here, the filters in the side panel. */}
+      <div className="hidden flex-wrap gap-2 md:flex">
+        <Button variant="outline" onClick={() => input.current?.click()}>
+          <Upload className="size-4" />
+          {t('upload')}
+        </Button>
+        {total > 0 && generate}
+      </div>
+      {/* A phone: one row holds the actions and the filters, so the first tile is right below. */}
+      <div className="flex items-center gap-2 md:hidden">
+        <Button
+          variant="outline"
+          size="icon"
+          className="shrink-0"
+          aria-label={t('upload')}
+          title={t('upload')}
+          onClick={() => input.current?.click()}
+        >
+          <Upload />
+        </Button>
+        <div className="flex min-w-0 flex-1 *:min-w-0 *:flex-1">{total > 0 && generate}</div>
+        {total > 0 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="relative shrink-0"
+                aria-label={t('panel.title')}
+                title={t('panel.title')}
+              >
+                <SlidersHorizontal />
+                {(filter !== 'all' || activeScope !== 'all' || view !== 'compare') && (
+                  <span
+                    aria-hidden
+                    className="absolute top-1.5 right-1.5 size-2 rounded-full bg-foreground"
+                  />
+                )}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-52">
+              <DropdownMenuLabel>{t('panel.status')}</DropdownMenuLabel>
+              {filterOptions.map((option) => (
+                <PickItem
+                  key={option.id}
+                  isActive={filter === option.id}
+                  label={option.label}
+                  count={option.count}
+                  onSelect={() => setFilter(option.id)}
+                />
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>{t('folders.title')}</DropdownMenuLabel>
+              <PickItem
+                isActive={activeScope === 'all'}
+                label={t('folders.all')}
+                count={listed.length}
+                onSelect={() => setScope('all')}
+              />
+              <PickItem
+                isActive={activeScope === 'none'}
+                label={t('folders.unfiled')}
+                count={noneCount}
+                onSelect={() => setScope('none')}
+              />
+              {folders.map((folder) => (
+                <PickItem
+                  key={folder.id}
+                  isActive={activeScope === folder.id}
+                  label={folder.name}
+                  count={folderCounts[folder.id] ?? 0}
+                  onSelect={() => setScope(folder.id)}
+                />
+              ))}
+              <DropdownMenuItem onSelect={() => setNameDialog({ mode: 'create' })}>
+                <FolderInput />
+                {t('folders.new')}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>{t('panel.view')}</DropdownMenuLabel>
+              {viewOptions.map((option) => (
+                <DropdownMenuItem key={option.id} onSelect={() => setView(option.id)}>
+                  <Check className={cn('size-4', view !== option.id && 'invisible')} />
+                  {option.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
 
+      {isStale && (
+        <p
+          role="status"
+          className="flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm"
+        >
+          <AlertCircle className="size-4 shrink-0" />
+          {t('errors.refresh')}
+        </p>
+      )}
       {notice && (
         <p className="flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm">
           <AlertCircle className="size-4 shrink-0" />
           {notice}
           {pending.length > affordable && (
-            <Link href="/credits" className="underline">
+            <Link href="/credits" className="inline-flex min-h-8 items-center underline">
               {t('buyCredits')}
             </Link>
           )}
@@ -616,74 +739,36 @@ export function CatalogLibrary({
           <ImageUp className="size-8" />
           <span className="font-medium text-foreground">{t('empty.title')}</span>
           <span className="max-w-sm text-center text-sm font-normal">{t('empty.body')}</span>
-          <span className="max-w-sm text-center text-xs font-normal">
-            {t('empty.cost', { credits: format.number(renderCredits) })}
-          </span>
         </Button>
       ) : (
         <>
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm tabular-nums">
-            <Sparkles className="size-4 shrink-0" />
-            <span>
-              {t('estimate.prices', { credits: format.number(renderCredits) })}
-              {previewing > 0 && ` ${t('estimate.previewing', { count: previewing })}`}
-            </span>
-            {pending.length > 0 && (
-              <span className="font-medium">
-                {t('estimate.all', {
-                  count: pending.length,
-                  credits: format.number(buildAllCredits),
-                  balance: format.number(balance),
-                })}
-              </span>
-            )}
-            {shortBy > 0 && (
-              <Link href="/credits" className="underline">
-                {t('estimate.short', { credits: format.number(shortBy) })}
-              </Link>
-            )}
-          </p>
+          {(previewing > 0 || pending.length > 0 || shortBy > 0) && (
+            <p className="hidden flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm tabular-nums md:flex">
+              <Sparkles className="size-4 shrink-0" />
+              {previewing > 0 && <span>{t('estimate.previewing', { count: previewing })}</span>}
+              {pending.length > 0 && (
+                <span className="font-medium">
+                  {t('estimate.all', {
+                    count: pending.length,
+                    credits: format.number(buildAllCredits),
+                    balance: format.number(balance),
+                  })}
+                </span>
+              )}
+              {shortBy > 0 && (
+                <Link href="/credits" className="inline-flex min-h-8 items-center underline">
+                  {t('estimate.short', { credits: format.number(shortBy) })}
+                </Link>
+              )}
+            </p>
+          )}
 
-          {/* Wide screens have these in the side panel. */}
-          <div className="flex flex-col gap-3 md:hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Segmented
-                value={filter}
-                onChange={setFilter}
-                options={filterOptions.map((o) => ({ id: o.id, label: `${o.label} ${o.count}` }))}
-              />
-              <Segmented value={view} onChange={setView} options={viewOptions} />
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Segmented
-                value={activeScope}
-                onChange={setScope}
-                options={[
-                  { id: 'all', label: t('folders.all') },
-                  { id: 'none', label: t('folders.unfiled') },
-                  ...folders.map((folder) => ({ id: folder.id, label: folder.name })),
-                ]}
-              />
-              <Button variant="outline" size="sm" onClick={() => setNameDialog({ mode: 'create' })}>
-                <FolderInput className="size-4" />
-                {t('folders.new')}
-              </Button>
-            </div>
-          </div>
-
-          <div
-            className={cn(
-              'gap-4',
-              view === 'compare'
-                ? 'columns-2 md:columns-3 xl:columns-4'
-                : 'columns-2 md:columns-3 xl:columns-4',
-            )}
-          >
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
             <Button
               type="button"
               variant="outline"
               onClick={() => input.current?.click()}
-              className="mb-4 h-auto w-full break-inside-avoid flex-col gap-2 border-dashed bg-muted/40 py-10 whitespace-normal text-muted-foreground hover:bg-muted"
+              className="hidden h-auto w-full flex-col gap-2 border-dashed bg-muted/40 whitespace-normal text-muted-foreground hover:bg-muted md:flex"
             >
               <ImageUp className="size-6" />
               <span className="font-medium text-foreground">{t('addMore.title')}</span>
@@ -725,10 +810,10 @@ export function CatalogLibrary({
               <Tile
                 key={item.id}
                 view={view}
-                href={`/r/${item.id}`}
+                href={`/library/${item.id}`}
                 photo={`/api/renders/${item.id}/source`}
-                title={item.name || item.prompt || t('untitled')}
-                status={t(`status.${item.status}`)}
+                title={renderTitle(item) || t('untitled')}
+                status={item.status === 'failed' ? t('failedNote') : t(`status.${item.status}`)}
                 isFailed={item.status === 'failed'}
                 isRetrying={retrying.includes(item.id)}
                 onRetry={() => retryItem(item)}
@@ -752,10 +837,12 @@ export function CatalogLibrary({
                 }
               />
             ))}
+            {isShowingUploads && <LibraryPhotoSets sets={photoSets} />}
           </div>
-          {visible.length === 0 && !(isShowingUploads && uploads.length > 0) && (
-            <p className="py-12 text-center text-sm text-muted-foreground">{t('emptyView')}</p>
-          )}
+          {visible.length === 0 &&
+            !(isShowingUploads && (uploads.length > 0 || photoSets.length > 0)) && (
+              <p className="py-12 text-center text-sm text-muted-foreground">{t('emptyView')}</p>
+            )}
         </>
       )}
       {nameDialog && (
@@ -777,7 +864,7 @@ export function CatalogLibrary({
       )}
       {moving && (
         <MoveDialog
-          itemName={moving.name || moving.prompt || t('untitled')}
+          itemName={renderTitle(moving) || t('untitled')}
           folders={folders}
           currentId={moving.folderId}
           onPick={(folderId) => moveItem(moving, folderId)}
@@ -788,38 +875,34 @@ export function CatalogLibrary({
   );
 }
 
-function Segmented<T extends string>({
-  value,
-  onChange,
-  options,
+// One row of the phone's filter menu: a check for the current choice and its count.
+function PickItem({
+  label,
+  count,
+  isActive,
+  onSelect,
 }: {
-  value: T;
-  onChange: (next: T) => void;
-  options: { id: T; label: string }[];
+  label: string;
+  count: number;
+  isActive: boolean;
+  onSelect: () => void;
 }) {
   return (
-    <div className="flex flex-wrap gap-1 rounded-lg bg-muted p-1">
-      {options.map((option) => (
-        <Button
-          key={option.id}
-          type="button"
-          size="sm"
-          variant="ghost"
-          aria-pressed={value === option.id}
-          onClick={() => onChange(option.id)}
-          className={cn(
-            'h-7 px-3 text-xs text-muted-foreground pointer-coarse:h-9',
-            value === option.id && 'bg-background text-foreground shadow-xs hover:bg-background',
-          )}
-        >
-          {option.label}
-        </Button>
-      ))}
-    </div>
+    <DropdownMenuItem
+      aria-current={isActive || undefined}
+      onSelect={onSelect}
+      className="justify-between pointer-coarse:py-2.5"
+    >
+      <span className="flex min-w-0 items-center gap-2">
+        <Check className={cn('size-4', !isActive && 'invisible')} />
+        <span className="truncate">{label}</span>
+      </span>
+      <span className="text-xs tabular-nums text-muted-foreground">{count}</span>
+    </DropdownMenuItem>
   );
 }
 
-// A catalog card. The photo sets the card's height (that's what makes the grid masonry);
+// A catalog card. The photo sits in a square frame, so the cards of a row are one height;
 // the 3D pane sits beside it, or on top of it in 3D view. A failed item shows its photo and a
 // Retry button only: no pane, no slider.
 function Tile({
@@ -874,23 +957,40 @@ function Tile({
       box.current.releasePointerCapture(event.pointerId);
     }
   };
-  const image = (
+  // Every card shows its photo in the same square frame, so the grid has no gaps and a photo that
+  // cannot be read still leaves the pane and the handle somewhere to sit.
+  const [isPhotoMissing, setIsPhotoMissing] = useState(false);
+  const image = isPhotoMissing ? (
+    <div role="img" aria-label={title} className="absolute inset-0">
+      <ImageOff className="absolute top-3 left-3 size-5 text-muted-foreground" />
+    </div>
+  ) : (
     // biome-ignore lint/performance/noImgElement: authenticated API image, not optimizable
-    <img src={photo} alt={title} loading="lazy" className="block h-auto w-full" />
+    <img
+      src={photo}
+      alt={title}
+      loading="lazy"
+      // The photo can fail before this page is interactive, so read the result when it mounts too.
+      ref={(node) => {
+        if (node?.complete && node.naturalWidth === 0) setIsPhotoMissing(true);
+      }}
+      onError={() => setIsPhotoMissing(true)}
+      className="absolute inset-0 block size-full object-contain"
+    />
   );
   const isCompare = view === 'compare' && !alwaysPane && !isFailed;
   return (
-    <figure className="mb-4 break-inside-avoid overflow-hidden rounded-lg border bg-card shadow-xs">
+    <figure className="flex flex-col overflow-hidden rounded-lg border bg-card shadow-xs">
       {alwaysPane ? (
-        <div className="grid grid-cols-2 gap-px bg-border">
-          <div className="bg-muted/40">{image}</div>
+        <div className="grid aspect-square grid-cols-2 gap-px bg-border">
+          <div className="relative bg-muted/40">{image}</div>
           <div className="relative bg-muted/40">{pane}</div>
         </div>
       ) : (
         <div
           ref={box}
           className={cn(
-            'relative bg-muted/40',
+            'relative aspect-square bg-muted/40',
             isCompare && 'touch-pan-y cursor-ew-resize select-none',
           )}
           onPointerDown={isCompare ? startDrag : undefined}
@@ -941,10 +1041,10 @@ function Tile({
           )}
         </div>
       )}
-      <figcaption className="space-y-1.5 px-3 py-2 text-sm">
+      <figcaption className="mt-auto space-y-1.5 px-3 py-2 text-sm">
         <div className="flex items-center justify-between gap-2">
           {href ? (
-            <Link href={href} className="truncate py-1 font-medium capitalize hover:underline">
+            <Link href={href} className="truncate py-1.5 font-medium capitalize hover:underline">
               {title}
             </Link>
           ) : (
@@ -1069,7 +1169,7 @@ function ModelPane({
           <>
             {/* biome-ignore lint/performance/noImgElement: authenticated API image, not optimizable */}
             <img
-              src={`/api/renders/${item.id}/preview`}
+              src={`/api/renders/${item.id}/preview?w=512&v=${item.modelVersion}`}
               alt={t('sheetAlt', { name: item.name ?? t('untitled') })}
               loading="lazy"
               className="absolute inset-0 size-full bg-white object-cover"
