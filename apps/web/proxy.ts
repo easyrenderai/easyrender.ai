@@ -241,7 +241,15 @@ async function adminResponse(request: NextRequest) {
   const session = await adminSession(request.headers);
   const decision = adminDecision(session?.user ?? null, process.env.ADMIN_EMAILS ?? '', true);
   const headers = new Headers(request.headers);
-  headers.set(LOCALE_HEADER, 'en');
+  // The admin follows the same language choice as the app: ?locale= from its picker, then the
+  // saved preference, then English. It never reads the referer: the admin is not a marketing page.
+  const saved = request.cookies.get(APP_LOCALE_COOKIE)?.value;
+  const locale = requestLocale(
+    request.nextUrl.pathname,
+    request.nextUrl.searchParams.get('locale'),
+    saved ?? request.cookies.get(HOME_LOCALE_COOKIE)?.value,
+  );
+  headers.set(LOCALE_HEADER, locale);
   headers.set(PATH_HEADER, request.nextUrl.pathname);
   headers.set('x-admin-return', request.nextUrl.pathname + request.nextUrl.search);
   let response: NextResponse;
@@ -259,6 +267,8 @@ async function adminResponse(request: NextRequest) {
   } else if (decision === 'forbidden')
     response = NextResponse.redirect(new URL(ADMIN_DENIED_PATH, request.url));
   else response = NextResponse.next({ request: { headers } });
+  if (saved !== locale && request.method === 'GET')
+    response.cookies.set(APP_LOCALE_COOKIE, locale, { ...homeCookie(request), httpOnly: true });
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   response.headers.set('Cache-Control', 'private, no-store');
   return response;

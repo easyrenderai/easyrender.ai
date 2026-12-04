@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
 import { AdminVerification } from '@/components/admin-verification';
+import de from '@/messages/de.json';
 import en from '@/messages/en.json';
 import es from '@/messages/es.json';
 
@@ -18,7 +19,10 @@ vi.mock('next/navigation', () => ({
     throw new Error('notFound');
   },
 }));
-vi.mock('next-intl/server', () => ({ getLocale: async () => 'en' }));
+vi.mock('next-intl/server', () => ({
+  getLocale: async () => 'en',
+  getMessages: async ({ locale }: { locale: string }) => ({ en, es, de })[locale as 'en'],
+}));
 vi.mock('@/lib/admin-analytics/session', () => ({
   adminSession: async () => (fixture.user ? { user: fixture.user } : null),
 }));
@@ -37,25 +41,28 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it.each([en, es])('explains verification and offers Google and account recovery', (messages) => {
-  const html = renderToStaticMarkup(
-    createElement(AdminVerification, {
-      email: 'admin@example.test',
-      next: '/admin/analytics?period=90d',
-      locale: 'en',
-      hasGoogleAccount: false,
-      isGoogleAvailable: true,
-      hasOAuthError: true,
-      copy: messages.AuthService.adminAccess,
-    }),
-  );
-  expect(html).toContain(messages.AuthService.adminAccess.title);
-  expect(html).toContain(messages.AuthService.adminAccess.google);
-  expect(html).toContain('admin@example.test');
-  expect(html).toContain('href="/account"');
-  expect(html).toContain('role="alert"');
-  expect(html).not.toContain('type="password"');
-});
+it.each([en, es, de])(
+  'explains verification and offers Google and account recovery',
+  (messages) => {
+    const html = renderToStaticMarkup(
+      createElement(AdminVerification, {
+        email: 'admin@example.test',
+        next: '/admin/analytics?period=90d',
+        locale: 'en',
+        hasGoogleAccount: false,
+        isGoogleAvailable: true,
+        hasOAuthError: true,
+        copy: messages.AuthService.adminAccess,
+      }),
+    );
+    expect(html).toContain(messages.AuthService.adminAccess.title);
+    expect(html).toContain(messages.AuthService.adminAccess.google);
+    expect(html).toContain('admin@example.test');
+    expect(html).toContain('href="/account"');
+    expect(html).toContain('role="alert"');
+    expect(html).not.toContain('type="password"');
+  },
+);
 
 it('offers account verification when Google is not configured', () => {
   const html = renderToStaticMarkup(
@@ -100,6 +107,15 @@ it('shows recovery only for an unverified allowlisted session', async () => {
   fixture.user = { email: 'admin@example.test', emailVerified: false };
   const page = await AdminVerificationPage({ searchParams: Promise.resolve({ locale: 'es' }) });
   expect(renderToStaticMarkup(page)).toContain(es.AuthService.adminAccess.title);
+});
+
+it('shows the recovery page in any of the six languages', async () => {
+  vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
+  fixture.user = { email: 'admin@example.test', emailVerified: false };
+  const page = await AdminVerificationPage({ searchParams: Promise.resolve({ locale: 'de' }) });
+  const html = renderToStaticMarkup(page);
+  expect(html).toContain(de.AuthService.adminAccess.title);
+  expect(html).toContain('lang="de"');
 });
 
 it('shows the recovery error when Google returns its own OAuth error code', async () => {

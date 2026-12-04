@@ -1,7 +1,9 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import { useLocale } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { intlLocale } from '@/i18n/config';
 import type en from '@/messages/en.json';
 
 export function FirstModelControls({
@@ -19,6 +21,7 @@ export function FirstModelControls({
   copy: typeof en.FirstModelAdmin;
 }) {
   const router = useRouter();
+  const locale = intlLocale(useLocale());
   const [cap, setCap] = useState(String(campaign?.maxOffers ?? 250));
   const [isBusy, setIsBusy] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -62,7 +65,13 @@ export function FirstModelControls({
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        {copy.cost.replace('{amount}', (Number(cap) * unitCostUsd).toFixed(2))}
+        {copy.cost.replace(
+          '{amount}',
+          new Intl.NumberFormat(locale, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }).format(Number(cap) * unitCostUsd),
+        )}
       </p>
       <p className="text-sm text-muted-foreground">{copy.rule}</p>
       <div className="flex flex-wrap gap-2">

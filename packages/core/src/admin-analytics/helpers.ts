@@ -193,10 +193,15 @@ export function delta(current: number | null, previous: number | null, lowerIsBe
     isGood: diff === 0 ? null : lowerIsBetter ? diff < 0 : diff > 0,
   };
 }
-export function formatNumber(value: number | null, format = 'number', currency = 'USD'): string {
+export function formatNumber(
+  value: number | null,
+  format = 'number',
+  currency = 'USD',
+  locale = 'en-GB',
+): string {
   if (value === null || !Number.isFinite(value)) return '—';
   return new Intl.NumberFormat(
-    'en-GB',
+    locale,
     format === 'currency'
       ? { style: 'currency', currency, currencyDisplay: 'code' }
       : format === 'percent'

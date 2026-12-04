@@ -1,10 +1,5 @@
 'use client';
-import {
-  delta,
-  formatNumber,
-  type Range,
-  type View,
-} from '@easyrender/core/admin-analytics/helpers';
+import { delta, type Range, type View } from '@easyrender/core/admin-analytics/helpers';
 import { ArrowDown, ArrowRight, ArrowUp, RefreshCw } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
@@ -16,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { refreshAnalytics } from '@/lib/admin-analytics/actions';
 import { AnalyticsChart } from './charts';
 import { AnalyticsTable } from './table';
+import { useNumberFormat } from './use-number-format';
 export function AdminControls({ labels, range }: { labels: Record<string, string>; range: Range }) {
   const router = useRouter(),
     path = usePathname(),
@@ -118,6 +114,7 @@ export function AdminControls({ labels, range }: { labels: Record<string, string
   );
 }
 export function DashboardView({ view, labels }: { view: View; labels: Record<string, string> }) {
+  const formatNumber = useNumberFormat();
   const [hasCompare, setCompare] = useState(true);
   const label = (key: string) => labels[key] ?? key;
   return (

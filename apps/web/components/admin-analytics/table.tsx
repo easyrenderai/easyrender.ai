@@ -1,10 +1,5 @@
 'use client';
-import {
-  type Cell,
-  csv,
-  type DataTable,
-  formatNumber,
-} from '@easyrender/core/admin-analytics/helpers';
+import { type Cell, csv, type DataTable } from '@easyrender/core/admin-analytics/helpers';
 import { ArrowDownUp, Download } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -20,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useNumberFormat } from './use-number-format';
 
 const percentColumns = new Set([
   'conversion',
@@ -40,6 +36,7 @@ export function AnalyticsTable({
   initialSort?: { key: string; direction: number };
 }) {
   const label = (key: string) => labels[key] ?? key;
+  const formatNumber = useNumberFormat();
   const [sort, setSort] = useState<{ key: string; direction: number }>(
     initialSort ?? {
       key: table.columns.includes('revenue') ? 'revenue' : table.columns[0],
