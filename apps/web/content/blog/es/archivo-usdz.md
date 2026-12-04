@@ -1,9 +1,11 @@
 ---
 
 group: usdz-file
+topic: formats
 title: "Qué es un archivo USDZ: AR Quick Look"
 description: Un archivo USDZ es el formato 3D que iPhone y iPad abren en RA. Qué contiene, cómo abrirlo y crearlo, y por qué a veces sale más grande o más pequeño.
 date: 2026-11-15
+updated: 2026-11-30
 keyword: archivo usdz
 author: Jorge Rodríguez
 authorType: person
@@ -11,8 +13,6 @@ cta: Elige una foto nítida de una sola pieza, una mesita de roble o una lámpar
 ---
 
 Un archivo USDZ es un modelo 3D en el formato Universal Scene Description de Pixar, dentro de un zip sin comprimir. Apple lo usa para AR Quick Look: un iPhone o un iPad puede abrirlo desde Safari, Archivos, Mail o Mensajes y colocarlo en la habitación a través de la cámara. Android no abre USDZ de forma nativa.
-
-<!-- IMAGE PENDING: creativo original obligatorio (tono §5c). Propuesta: captura real de AR Quick Look en un iPhone con un USDZ de easyrender (vista Objeto y vista RA), sin cotas ni medidas superpuestas. Si aún no hay RA en producto, usar un esquema del contenido del USDZ (escena USD + texturas en un zip sin comprimir). -->
 
 > **Elige el formato según el dispositivo.** Usa USDZ para Quick Look de Apple y conserva una versión GLB para la web y Android. Prueba el archivo exportado en el teléfono de destino.
 
@@ -30,7 +30,7 @@ Depende del dispositivo:
 - Mac: selecciónalo en el Finder y pulsa la barra espaciadora para una vista previa de Quick Look, o ábrelo en Vista Previa.
 - Windows y Android: no hay un visor de serie. Las versiones recientes de Blender pueden importar archivos USD, USDZ incluido.
 
-Si necesitas el mismo modelo en Android o en un navegador, usa su versión GLB. [Qué es un archivo GLB](/es/guias/archivo-glb) cubre esa parte.
+Si necesitas el mismo modelo en Android o en un navegador, usa su versión GLB. Cuándo conviene entregarla como un solo archivo o como glTF separado lo explica [GLB frente a glTF](/es/guias/glb-vs-gltf), y el resto de formatos está en [formatos de archivo 3D](/es/guias/formatos-de-archivo-3d).
 
 | Dónde se verá el modelo          | Formato de partida                | Prueba antes de publicar                     |
 | -------------------------------- | --------------------------------- | -------------------------------------------- |
@@ -42,6 +42,13 @@ Si necesitas el mismo modelo en Android o en un navegador, usa su versión GLB. 
 
 La página enlaza el USDZ con `rel="ar"` alrededor de una imagen de previsualización, y Safari añade a esa imagen una pequeña insignia de RA. Al pulsarla, el modelo se abre en la habitación, sin instalar ninguna aplicación.
 
+El montaje tiene cuatro detalles, y si falta uno, deja de funcionar:
+
+1. Sirve el USDZ por HTTPS con el tipo de contenido `model/vnd.usdz+zip`, que es el que busca Safari.
+2. Envuelve una imagen de previsualización en un enlace al archivo: `<a rel="ar" href="mesita.usdz"><img src="mesita.jpg"></a>`.
+3. Deja dentro del enlace un único hijo, un `img` o un `picture`, y nada más.
+4. Comprueba la compatibilidad con `a.relList.supports("ar")` y, donde dé falso, muestra un enlace de descarga normal.
+
 El componente de código abierto model-viewer de Google resuelve los dos sistemas con un solo fragmento de código: muestra un GLB en la página y entrega a los iPhone el USDZ para Quick Look.
 
 AR Quick Look coloca el modelo con el tamaño guardado en el archivo. Si ese tamaño no se midió nunca, el objeto puede verse más grande o más pequeño que el real, y el comprador puede hacer el gesto de pellizco para cambiarle el tamaño.
@@ -50,13 +57,17 @@ AR Quick Look coloca el modelo con el tamaño guardado en el archivo. Si ese tam
 
 Reality Converter de Apple, una aplicación gratis para Mac, convierte archivos glTF, OBJ y FBX a USDZ y te deja revisar los materiales antes de exportar. Blender exporta USD, y las versiones recientes escriben USDZ de forma directa.
 
+Si no quieres instalar nada, el [convertidor 3D de Easy Render](/es/convertidor-3d) pasa un GLB a USDZ en el propio navegador. El archivo se convierte en tu dispositivo y no se sube a ningún servidor.
+
 Si partes de una foto, algunas herramientas de imagen a 3D exportan el USDZ junto al GLB, y te ahorras la conversión. Los pasos están en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
 
-easyrender te entrega los dos archivos en cada modelo terminado. La realidad aumentada está incluida: abre la pieza en el móvil y mírala en tu casa. El modelo muestra la forma y los materiales; las dimensiones de la pieza deben consultarse por separado.
+Easy Render te entrega los dos archivos en cada modelo terminado. La realidad aumentada está incluida: abre la pieza en el móvil y mírala en tu casa. El modelo muestra la forma y los materiales; las dimensiones de la pieza deben consultarse por separado.
 
 ## Un ejemplo práctico: una mesita de roble en un iPhone
 
 Envíate por Mensajes el USDZ de una mesita de roble y púlsalo. Quick Look abre primero la vista de objeto, donde puedes girarla con un dedo. Pasa a realidad aumentada, apunta la cámara al suelo y la mesa aparece en el punto que pulses.
+
+![Una mesa redonda de madera maciza como modelo 3D en un visor, que se puede girar para revisar las patas desde todos los lados](/showcase/coffee-table.glb "Una mesa redonda de madera maciza que Easy Render modeló a partir de una sola foto, mostrada aquí desde su GLB: 16.228 triángulos. Su USDZ sale de este mismo GLB, así que los dos coinciden. Gírala y mira dónde tocan el suelo las patas.")
 
 Da la vuelta a su alrededor y mira dónde se apoyan las patas en el suelo. Un modelo cuya base queda un poco despegada parecerá flotar. Luego comprueba la veta bajo tu propia lámpara, que es más cálida que la luz de estudio de la foto original.
 

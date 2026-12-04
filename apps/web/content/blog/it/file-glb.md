@@ -1,6 +1,7 @@
 ---
 
 group: glb-file
+topic: formats
 title: "File GLB: cos'è, come aprirlo e come usarlo"
 description: "Un file GLB è un modello 3D in glTF 2.0 binario: cosa contiene, come aprirlo, controllarlo e ridurne il peso per web e Android."
 date: 2026-11-15
@@ -13,7 +14,7 @@ cta: Con una foto nitida di una lampada o di una sedia puoi controllare tutti gl
 
 Un file GLB è un modello 3D salvato nella versione binaria di glTF 2.0, formato aperto del Khronos Group. Racchiude geometria, materiali, texture ed eventuali animazioni in un solo file, senza risorse esterne da caricare. È il formato abituale per i modelli nelle pagine prodotto e per la realtà aumentata su Android.
 
-![Illustrazione di una teiera celadon, metà smaltata e metà in argilla grigia con reticolo bianco e pannelli UV che si staccano dal corpo, su fondo scuro](/blog/illustrations/glb-file/hero.webp "Illustrazione, non un risultato di easyrender: una teiera metà smaltata e metà a reticolo, con i pannelli UV aperti.")
+![Illustrazione di una teiera celadon, metà smaltata e metà in argilla grigia con reticolo bianco e pannelli UV che si staccano dal corpo, su fondo scuro](/blog/illustrations/glb-file/hero.webp "Illustrazione, non un risultato di Easy Render: una teiera metà smaltata e metà a reticolo, con i pannelli UV aperti.")
 
 ## Cosa contiene un file GLB?
 
@@ -71,7 +72,7 @@ Puoi aprirlo direttamente in un visualizzatore, senza convertirlo:
 
 AR Quick Look su iPhone e iPad usa USDZ e non apre GLB. Per offrire AR sui due sistemi, conserva entrambi i file.
 
-![Un vaso in argilla invecchiata come file GLB aperto in model-viewer di Google, pronto da ruotare](/showcase/clay-vase.glb "Un vero GLB easyrender in model-viewer: vaso in argilla invecchiata, 301 KB, una mesh da 14.590 triangoli e una texture WebP da 1024 pixel, preparato con glTF Transform.")
+![Un vaso in argilla invecchiata come file GLB aperto in model-viewer di Google, pronto da ruotare](/showcase/clay-vase.glb "Un vero GLB Easy Render in model-viewer: vaso in argilla invecchiata, 301 KB, una mesh da 14.590 triangoli e una texture WebP da 1024 pixel, preparato con glTF Transform.")
 
 Ruota lentamente il modello. Guarda sotto, dietro e da vicino, soprattutto maniglie e cuciture.
 
@@ -112,7 +113,7 @@ In Blender scegli File, Export, glTF 2.0 e glTF Binary (.glb), così le texture 
 
 La guida su [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta modellazione, scansione e foto. Per scegliere il metodo adatto al tuo catalogo, consulta [modelli 3D per ecommerce](/it/guide/modelli-3d-ecommerce).
 
-easyrender fornisce GLB e USDZ per ogni modello completato da una foto, con i passaggi descritti in [creare un modello 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Il modello rappresenta forma e materiali, non misure.
+Easy Render fornisce GLB e USDZ per ogni modello completato da una foto, con i passaggi descritti in [creare un modello 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Il modello rappresenta forma e materiali, non misure. Il costo di ogni modello è sulla [pagina prezzi di Easy Render](/it/prezzi).
 
 ## Da GLB a USDZ: servono entrambi?
 

@@ -35,7 +35,16 @@ export function ToolIntro({
 
 // The layout the free 3D tools share: the tool itself first, full width (`children`), then what
 // it handles, how it works and the questions. Each tool passes its own words, already translated.
-export function ToolPage({ copy, children }: { copy: ToolPageCopy; children: ReactNode }) {
+export function ToolPage({
+  copy,
+  guides,
+  children,
+}: {
+  copy: ToolPageCopy;
+  /** The guides on the tool's subject, shown before the questions. */
+  guides?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <>
       {children}
@@ -97,6 +106,8 @@ export function ToolPage({ copy, children }: { copy: ToolPageCopy; children: Rea
             </Link>
           </Button>
         </section>
+
+        {guides}
 
         <section id="faq" className="mt-16 space-y-4">
           <h2 className="text-2xl font-semibold tracking-tight">{copy.faq.title}</h2>

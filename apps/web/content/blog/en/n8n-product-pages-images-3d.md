@@ -1,10 +1,11 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Build product pages with n8n: images, copy and 3D"
 description: "Build a product-page workflow in n8n: verified facts, image generation, a reviewed 3D model and a CMS draft, with approval before spending."
 date: 2026-11-18
-updated: 2026-11-18
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "n8n product description"
@@ -13,7 +14,7 @@ cta: "Start with one product photo. Review the free preview before deciding whet
 
 To build product pages with n8n, connect a verified product record to separate copy and visual workflows, then bring the results together by SKU. Generate images, review them, build the approved 3D model and save a CMS draft. Keep spending approval and publication as explicit steps, with a record of what was accepted.
 
-![Editorial rendering: table lamp, half solid and half wireframe](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Editorial illustration made in Blender.")
+![Illustration of a table lamp with a peach shade and a terracotta base, the left half in colour and the right half in grey clay under a white wireframe mesh, on a dark background](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Illustration, not an Easy Render result: a table lamp drawn half in colour, half as a clay and wireframe model.")
 
 > **A finished listing needs more than a description.** Keep the product facts, image files, 3D model and publication state together. A successful generation is one step toward an approved product page.
 
@@ -35,9 +36,9 @@ The [n8n image-to-Shopify template](https://n8n.io/workflows/11695-generate-prod
 
 ## What should the listing package look like?
 
-Start with a familiar object so you can verify the kind of file each stage should deliver. This vase from the easyrender gallery shows the original image, generated angle sheet and the exported model. Use these files as a reference when setting up the workflow.
+Start with a familiar object so you can verify the kind of file each stage should deliver. This vase from the Easy Render gallery shows the original image, generated angle sheet and the exported model. Use these files as a reference when setting up the workflow.
 
-![Original product photo, generated angle sheet and a view of the same vase model](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Existing easyrender sample assets. The center shows generated views and the right shows a still of the model.")
+![Original product photo, generated angle sheet and a view of the same vase model](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Existing Easy Render sample assets. The center shows generated views and the right shows a still of the model.")
 
 | Field to review       | Sample entry                                                |
 | --------------------- | ----------------------------------------------------------- |
@@ -59,7 +60,7 @@ In n8n 2.48.5, we deliberately reordered the media inputs across three sample SK
 | TABLE-DEMO-01 | v3               | Draft record with a 326,872-byte GLB |
 | CHAIR-DEMO-01 | v3 with model v2 | Held for review                      |
 
-The run covers assembly and file validation with existing assets. Image generation, the paid 3D build and publishing to a store still need a separate test. [Import the sample workflow](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json), [see the run output](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
+This run checks how the branches rejoin and how the files are validated before any credit is spent. [Import the sample workflow](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) into your own instance and compare your execution with [the recorded run output](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
 
 ## Which information must come from your catalog?
 
@@ -105,7 +106,9 @@ Use n8n's built-in [HTTP Request node](https://docs.n8n.io/integrations/builtin/
 
 These paths and fields are in the [deployed API schema](https://easyrender.ai/api/openapi.json). The current REST image-set request does not expose the build endpoint's `maxCredits` field. Enforce authorization in the workflow and use a dedicated key with a credit ceiling.
 
-For an initial test without a paid image set, start with the [free preview API](https://easyrender.ai/api/openapi.json). The workflow calls `POST /api/renders`, pauses for review and keeps the later build separate. Choose this route when you only need to assess one product before planning the full listing package.
+For an initial test without a paid image set, start with the free preview route of the [Easy Render image-to-3D API](/image-to-3d-api). The workflow calls `POST /api/renders`, pauses for review and keeps the later build separate. Choose this route when you only need to assess one product before planning the full listing package.
+
+The [n8n image-to-3D workflow guide](/learn/n8n-image-to-3d-workflow) builds that route node by node, with bounded polling and safe retries. If a person should describe the task in chat instead, the [Easy Render MCP server](/mcp) offers the same preview and build as agent tools.
 
 ## How do you keep the copy and visual branches aligned?
 
@@ -123,7 +126,7 @@ Do not describe generated views as additional photographs of the physical lamp. 
 
 ## How do the files reach Shopify or another CMS?
 
-Download the private model through authenticated n8n, then upload the file through the platform’s supported media flow. Keep the easyrender credential on the download request and use the store’s own credential for uploads.
+Download the private model through authenticated n8n, then upload the file through the platform’s supported media flow. Keep the Easy Render credential on the download request and use the store’s own credential for uploads.
 
 [Shopify's media guide](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) separates upload, processing and attachment to a product. Follow that sequence for the API version used by your store. Save the returned file and product identifiers, and confirm processing has finished before marking the package delivered.
 
@@ -159,9 +162,9 @@ It can coordinate the work, but the photo is not enough to verify product specif
 
 The free preview route and the paid image-set route are different. A product-view set consumes credits, and the subsequent 3D build has its own remaining charge. Read the account quote before approving each operation, and include any language-model or n8n hosting costs in your workflow budget.
 
-### Do I need a native easyrender node in n8n?
+### Do I need a native Easy Render node in n8n?
 
-No, you don’t need a native EasyRender node in n8n. The HTTP Request node uses built-in functionality and the published REST contract. Start with the built-in node, then evaluate a dedicated EasyRender node for your exact operations and current installation availability.
+No, you don’t need a native Easy Render node in n8n. The HTTP Request node uses built-in functionality and the published REST contract. Start with the built-in node, then evaluate a dedicated Easy Render node for your exact operations and current installation availability.
 
 ### Will the workflow publish products automatically?
 

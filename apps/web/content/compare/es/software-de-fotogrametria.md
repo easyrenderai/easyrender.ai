@@ -63,7 +63,7 @@ Polycam es una opción accesible para empezar si quieres escanear con el móvil,
 
 La imagen a 3D parte de una sola foto y deduce los lados que la cámara no vio. No empareja puntos entre fotos, así que no necesita solape, anillos ni base giratoria. Necesita una foto nítida, con luz uniforme, del objeto entero sobre un fondo liso.
 
-easyrender trabaja así, en dos fases, y combina varios modelos de IA. Primero dibuja gratis una hoja de ángulos: nueve vistas del objeto, ocho a su alrededor en pasos de 45 grados y una desde arriba. Tú revisas esa hoja, y solo gastas créditos cuando te convence.
+Easy Render trabaja así, en dos fases, y combina varios modelos de IA. Primero dibuja gratis una hoja de ángulos: nueve vistas del objeto, ocho a su alrededor en pasos de 45 grados y una desde arriba. Tú revisas esa hoja, y solo gastas créditos cuando te convence.
 
 Después, la generación lee esas nueve vistas y crea un modelo con textura, que descargas en GLB y USDZ. Un modelo cuesta {{renderCredits}} créditos ({{renderPrice}}), y la [página de precios](/es/precios) recoge los paquetes. [Sube una foto](/es#try) para ver gratis la hoja de ángulos.
 

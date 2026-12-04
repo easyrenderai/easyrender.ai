@@ -2,6 +2,7 @@ import { BUILD_MODEL, RENDER_CREDITS } from '@easyrender/harness';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { QualityEvidence } from '@/components/quality-evidence';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,6 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { Locale } from '@/i18n/config';
+import { postsOnTopics } from '@/lib/blog/posts';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
@@ -25,6 +27,7 @@ import { ROUTES } from '@/lib/seo/routes';
 export async function ModelsView({ locale }: { locale: Locale }) {
   const t = await getTranslations('Models');
   const quality = await getTranslations('LandingIntent');
+  const blog = await getTranslations({ locale, namespace: 'Blog' });
   const qualityCopy = {
     title: quality('qualityTitle'),
     body: quality('qualityBody'),
@@ -118,6 +121,13 @@ export async function ModelsView({ locale }: { locale: Locale }) {
           {t('pricing.note', { unit: formatMoney(locale, creditPrice, currency) })}
         </p>
       </section>
+
+      <TopicGuides
+        posts={postsOnTopics(locale, ['making', 'formats'])}
+        title={blog('topicGuides.title')}
+        headingId="models-guides"
+        className="mt-12 space-y-6"
+      />
 
       <section className="mt-12 space-y-2" aria-labelledby="models-change">
         <h2 id="models-change" className="text-2xl font-semibold tracking-tight">

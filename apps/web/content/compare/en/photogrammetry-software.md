@@ -11,7 +11,7 @@ cta: If all you have is a catalogue photo of the piece, see it from every angle 
 
 Photogrammetry software builds a 3D model from many overlapping photos of an object you have in front of you. RealityScan, Agisoft Metashape, Meshroom, Polycam and 3DF Zephyr are the common choices. If you only have one photo, such as a supplier's catalogue shot, photogrammetry cannot start, and an image-to-3D tool is the route instead.
 
-![Illustration of a cracked marble bust, one half in its real stone and the other half in matte grey clay covered by a white wireframe mesh, with thin white camera frustums around it on a dark background](/compare/illustrations/photogrammetry-software/hero.webp "Illustration, not an easyrender result: a marble bust drawn half as carved stone, half as a clay-and-wireframe mesh, with camera frustums around it.")
+![Illustration of a cracked marble bust, one half in its real stone and the other half in matte grey clay covered by a white wireframe mesh, with thin white camera frustums around it on a dark background](/compare/illustrations/photogrammetry-software/hero.webp "Illustration, not an Easy Render result: a marble bust drawn half as carved stone, half as a clay-and-wireframe mesh, with camera frustums around it.")
 
 For phone capture, free exports and single-photo workflows, compare the [Polycam alternatives](/compare/polycam).
 
@@ -57,7 +57,7 @@ Polycam is the gentlest start if you want to scan from your phone, and its paid 
 
 Image-to-3D starts from a single photo and predicts the sides the camera did not see. It does not match points between photos, so it does not need overlap, rings or a turntable. It needs one sharp, evenly lit shot of the whole object on a plain background.
 
-easyrender works this way in two stages. It first draws a free angle sheet: nine views of the object, eight round it in 45-degree steps and one from above. You check that sheet, and you only spend credits when it looks right.
+Easy Render works this way in two stages. It first draws a free angle sheet: nine views of the object, eight round it in 45-degree steps and one from above. You check that sheet, and you only spend credits when it looks right.
 
 The build then reads those nine views and makes one textured model, downloaded as GLB and USDZ. A model costs {{renderCredits}} credits, which is {{renderPrice}}, and the [pricing page](/credits) lists the packs. [Upload a photo](/#try) to see the angle sheet for free.
 
