@@ -1,6 +1,7 @@
 ---
 
 group: glb-file
+topic: formats
 title: "Ficheiro GLB: o que é, como o abres e usas"
 description: "Um ficheiro GLB guarda um modelo 3D em glTF 2.0 binário: vê o conteúdo, abre-o, verifica materiais e reduz o tamanho para web e Android."
 date: 2026-11-15
@@ -13,7 +14,7 @@ cta: Com uma fotografia nítida de um candeeiro ou de uma cadeira, podes verific
 
 Um ficheiro GLB é um modelo 3D guardado na versão binária do glTF 2.0, um formato aberto do Khronos Group. Reúne forma, materiais, texturas e eventuais animações num só ficheiro, sem precisares de carregar ficheiros separados. É o formato habitual para modelos em páginas de produto e para realidade aumentada (RA) no Android.
 
-![Ilustração de um bule com vidrado celadon, metade vidrado e metade em argila cinzenta com malha branca e painéis UV a separar-se do corpo, sobre fundo escuro](/blog/illustrations/glb-file/hero.webp "Ilustração, não um resultado do easyrender: um bule metade vidrado e metade em malha, com os painéis UV abertos.")
+![Ilustração de um bule com vidrado celadon, metade vidrado e metade em argila cinzenta com malha branca e painéis UV a separar-se do corpo, sobre fundo escuro](/blog/illustrations/glb-file/hero.webp "Ilustração, não um resultado do Easy Render: um bule metade vidrado e metade em malha, com os painéis UV abertos.")
 
 ## O que contém um ficheiro GLB?
 
@@ -71,7 +72,7 @@ Precisas de um visualizador; não é necessário converter o ficheiro:
 
 O AR Quick Look do iPhone e iPad usa USDZ e não abre GLB. Para oferecer RA nos dois sistemas, guarda ambos os ficheiros.
 
-![Vaso de barro envelhecido como ficheiro GLB aberto no model-viewer da Google, pronto a rodar](/showcase/clay-vase.glb "GLB real do easyrender no model-viewer: vaso de barro envelhecido, 301 KB, uma malha de 14.590 triângulos e uma textura WebP de 1024 píxeis, preparado com glTF Transform.")
+![Vaso de barro envelhecido como ficheiro GLB aberto no model-viewer da Google, pronto a rodar](/showcase/clay-vase.glb "GLB real do Easy Render no model-viewer: vaso de barro envelhecido, 301 KB, uma malha de 14.590 triângulos e uma textura WebP de 1024 píxeis, preparado com glTF Transform.")
 
 Roda-o devagar. Observa a parte inferior, as costas e detalhes como puxadores e costuras.
 
@@ -112,7 +113,7 @@ No Blender, escolhe File, Export, glTF 2.0 e glTF Binary (.glb), mantendo as tex
 
 O guia de [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara os métodos. Para um catálogo, consulta [modelos 3D para ecommerce](/pt/guias/modelos-3d-para-ecommerce).
 
-O easyrender fornece GLB e USDZ para cada modelo concluído a partir de uma foto, seguindo o guia para [criar um modelo 3D a partir de fotografias](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias). O modelo representa forma e materiais, não medidas.
+O Easy Render fornece GLB e USDZ para cada modelo concluído a partir de uma foto, seguindo o guia para [criar um modelo 3D a partir de fotografias](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias). O modelo representa forma e materiais, não medidas. O custo de cada modelo está na [página de preços do Easy Render](/pt/precos).
 
 ## GLB para USDZ: precisas dos dois?
 

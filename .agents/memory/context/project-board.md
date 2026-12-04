@@ -10,7 +10,7 @@ genfeedai/genfeed.ai runs Project #12. Source of truth for delivery state is Git
 file.
 
 **Status** (project field, in order): Backlog (accepted, scheduled), In Progress (actively worked),
-Human Review (waiting on the owner or a production acceptance check), Done (merged, verification
+Review (waiting on the owner or a production acceptance check), Done (merged, verification
 recorded), Deferred (blocked or intentionally unscheduled).
 
 **Native org Issue Fields** (shown on the board, never duplicated as labels or project fields):
@@ -36,5 +36,5 @@ and the two revenue epics at the top of the board.
 - Use `Closes #n` only for the issue the PR completes. Use `Refs #n` while acceptance is open.
 - Issue body is the PRD: no YAML frontmatter, short title (4 to 7 words, verb plus object), EARS
   acceptance criteria, an Out of scope list.
-- Human Review is for owner decisions or production acceptance after merge (for example a real
+- Review is for owner decisions or production acceptance after merge (for example a real
   paid render or a real-phone AR check), not for code review.

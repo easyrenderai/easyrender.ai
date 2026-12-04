@@ -32,6 +32,33 @@ export const windowLightSetup = defineDiagram(
       ceiling: 'Plafonnier éteint',
       bounce: 'rebond',
     },
+    es: {
+      window: ['Ventana,', 'sin sol directo'],
+      board: ['Cartón pluma', 'blanco'],
+      product: 'Producto',
+      camera: ['Móvil en trípode', 'a media altura'],
+      angle: '45°',
+      ceiling: 'Luces del techo apagadas',
+      bounce: 'rebote',
+    },
+    it: {
+      window: ['Finestra,', 'senza sole diretto'],
+      board: ['Pannello', 'bianco'],
+      product: 'Prodotto',
+      camera: ['Telefono su treppiede', 'a metà altezza'],
+      angle: '45°',
+      ceiling: 'Luci a soffitto spente',
+      bounce: 'riflesso',
+    },
+    pt: {
+      window: ['Janela,', 'sem sol direto'],
+      board: ['Esferovite', 'branco'],
+      product: 'Produto',
+      camera: ['Telemóvel no tripé', 'a meia altura'],
+      angle: '45°',
+      ceiling: 'Luzes do teto apagadas',
+      bounce: 'reflexo',
+    },
   },
   function WindowLightSetup({ t }) {
     // Product centred at (300, 190). The window sits front-left of it, 45 degrees off the axis
@@ -176,6 +203,21 @@ export const cameraHeight = defineDiagram(
       high: ['Debout :', 'court et trapu'],
       floor: 'Sol',
     },
+    es: {
+      level: ['A media altura:', 'proporciones reales'],
+      high: ['De pie:', 'bajo y achatado'],
+      floor: 'Suelo',
+    },
+    it: {
+      level: ['A metà altezza:', 'proporzioni vere'],
+      high: ['In piedi:', 'basso e tozzo'],
+      floor: 'Pavimento',
+    },
+    pt: {
+      level: ['A meia altura:', 'proporções reais'],
+      high: ['De pé:', 'baixo e atarracado'],
+      floor: 'Chão',
+    },
   },
   function CameraHeight({ t }) {
     return (
@@ -236,6 +278,18 @@ export const lensDistance = defineDiagram(
     fr: {
       close: ['Objectif 1x, de près', 'Pieds avant allongés'],
       far: ['2x ou 3x, en retrait', 'Pieds réguliers'],
+    },
+    es: {
+      close: ['Objetivo 1x, de cerca', 'Patas delanteras largas'],
+      far: ['2x o 3x, más lejos', 'Patas iguales'],
+    },
+    it: {
+      close: ['Obiettivo 1x, vicino', 'Gambe davanti più lunghe'],
+      far: ['2x o 3x, più lontano', 'Gambe uguali'],
+    },
+    pt: {
+      close: ['Objetiva 1x, de perto', 'Pernas da frente longas'],
+      far: ['2x ou 3x, mais longe', 'Pernas iguais'],
     },
   },
   function LensDistance({ t }) {

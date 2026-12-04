@@ -94,7 +94,6 @@ export async function ArticleShell({
 
       <article data-editorial-root>
         <ArticleTracking group={group} locale={locale} path={path} />
-        {lead}
         <header className="mt-10 max-w-4xl sm:mt-14">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground tabular-nums">
             {t('post.readingTime', { minutes: readingMinutes(body) })}
@@ -122,10 +121,6 @@ export async function ArticleShell({
               </details>
             )}
 
-            <div className="mb-10 max-w-sm lg:hidden">
-              <ArticlePromo position="mobile" locale={locale} href={intent.href} copy={promoCopy} />
-            </div>
-
             {beforeBody}
 
             <div className="editorial-body text-base sm:text-lg">
@@ -136,6 +131,9 @@ export async function ArticleShell({
                 modelHint={modelHint}
               />
             </div>
+
+            {/* The USD note sits after the text it explains, not above the title. */}
+            {lead}
 
             <aside className="mt-20 max-w-xl rounded-2xl border bg-muted/40 p-6 sm:p-10">
               <p className="text-2xl font-semibold tracking-tight text-balance">

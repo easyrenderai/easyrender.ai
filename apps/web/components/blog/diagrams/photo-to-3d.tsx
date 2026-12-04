@@ -107,6 +107,70 @@ export const photoVsPhotogrammetry = defineDiagram(
       ],
       needs: 'Serve',
     },
+    es: {
+      lanes: [
+        {
+          heading: 'Fotogrametría',
+          input: 'El objeto delante de ti',
+          steps: [
+            { title: 'De 20 a más de 100 fotos solapadas', note: 'Hechas a su alrededor' },
+            {
+              title: 'El programa empareja puntos entre fotos',
+              note: 'Cada superficie, en 2 tomas o más',
+            },
+            { title: 'Se vio cada superficie', note: 'Detalle real, donde llegó la cámara' },
+          ],
+        },
+        {
+          heading: 'Imagen a 3D',
+          input: 'Una foto, aunque sea del proveedor',
+          steps: [
+            { title: '1 foto de un lado', note: 'Nítida, fondo liso' },
+            {
+              title: 'Los lados que no salen se deducen de ella',
+              note: 'Revísalos en la vista previa',
+            },
+            { title: 'Revisa la trasera en la vista previa', note: 'La foto no enseñaba ese lado' },
+          ],
+        },
+      ],
+      needs: 'Necesitas',
+    },
+    pt: {
+      lanes: [
+        {
+          heading: 'Fotogrametria',
+          input: 'O objeto à tua frente',
+          steps: [
+            {
+              title: 'De 20 a mais de 100 fotografias sobrepostas',
+              note: 'Tiradas à volta dele',
+            },
+            {
+              title: 'O programa liga pontos entre fotografias',
+              note: 'Cada superfície em 2 ou mais tomadas',
+            },
+            { title: 'Cada superfície foi vista', note: 'Detalhe real, onde a câmara chegou' },
+          ],
+        },
+        {
+          heading: 'Imagem para 3D',
+          input: 'Uma fotografia, mesmo a do fornecedor',
+          steps: [
+            { title: '1 fotografia de um lado', note: 'Nítida, fundo liso' },
+            {
+              title: 'Os lados ausentes deduzem-se da fotografia',
+              note: 'Verifica-os na pré-visualização',
+            },
+            {
+              title: 'Verifica a traseira na pré-visualização',
+              note: 'A fotografia não mostrava esse lado',
+            },
+          ],
+        },
+      ],
+      needs: 'Precisas de',
+    },
     de: {
       lanes: [
         {
@@ -219,6 +283,42 @@ export const imageTo3dPipeline = defineDiagram(
       preview: 'Anteprima',
       build: 'Modello',
       loop: 'Errore al passo 3: cambia la foto, non le impostazioni.',
+    },
+    es: {
+      steps: [
+        { tag: '1', title: 'Una foto', note: 'El objeto entero, en tres cuartos' },
+        { tag: '2', title: 'Hoja de ángulos', note: 'El objeto dibujado desde varios lados' },
+        {
+          tag: '3',
+          title: 'La revisas tú',
+          note: 'Trasera, laterales y parte de arriba, que la foto no enseñaba',
+        },
+        { tag: '4', title: 'Generar el modelo', note: 'Malla con textura a partir de esas vistas' },
+        { tag: '5', title: 'GLB y USDZ', note: 'Web y Android, iPhone y iPad' },
+      ],
+      preview: 'Vista previa',
+      build: 'Modelo',
+      loop: 'Si falla en el paso 3: cambia la foto, no los ajustes.',
+    },
+    pt: {
+      steps: [
+        { tag: '1', title: 'Uma fotografia', note: 'O objeto inteiro, a três quartos' },
+        { tag: '2', title: 'Folha de ângulos', note: 'O objeto desenhado de vários lados' },
+        {
+          tag: '3',
+          title: 'Verifica-a',
+          note: 'Traseira, lados e topo, que a fotografia não mostrava',
+        },
+        {
+          tag: '4',
+          title: 'Gerar o modelo',
+          note: 'Malha com textura a partir dessas vistas',
+        },
+        { tag: '5', title: 'GLB e USDZ', note: 'Web e Android, iPhone e iPad' },
+      ],
+      preview: 'Pré-visualização',
+      build: 'Modelo',
+      loop: 'Se falhar no passo 3: muda a fotografia, não as definições.',
     },
     de: {
       steps: [

@@ -25,6 +25,7 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import QRCode from 'qrcode';
 import type { ReactNode } from 'react';
+import { TopicGuides } from '@/components/blog/topic-guides';
 import { ByViewer } from '@/components/by-viewer';
 import { CodeSnippet } from '@/components/code-snippet';
 import { PrestaShopMark, ShopifyMark, WooMark } from '@/components/ecommerce/platform-logos';
@@ -38,6 +39,7 @@ import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { localizedAuthPath } from '@/lib/app-locale';
+import { postsOnTopics } from '@/lib/blog/posts';
 import { TABLE_EXAMPLE as sample } from '@/lib/marketing-examples';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
@@ -354,6 +356,15 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
           ))}
         </dl>
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t('cost.note')}</p>
+      </Section>
+
+      <Section id="guides" title={t('guides.title')}>
+        <TopicGuides
+          posts={postsOnTopics(locale, ['stores'])}
+          title={t('guides.title')}
+          headingId="ecommerce-guides"
+          className="space-y-6 [&>h2]:sr-only"
+        />
       </Section>
 
       <FaqSection title={t('faq.title')} items={items} />

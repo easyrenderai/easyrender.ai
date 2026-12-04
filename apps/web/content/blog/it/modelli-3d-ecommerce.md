@@ -1,6 +1,7 @@
 ---
 
 group: 3d-models-for-ecommerce
+topic: stores
 title: "Modello 3D per ecommerce: metodi, file e costi"
 description: "Come ottenere un modello 3D per ecommerce: quattro metodi, file GLB e USDZ, controlli sul telefono e una prova su pochi prodotti."
 date: 2026-11-13
@@ -13,14 +14,14 @@ cta: Scegli un pezzo di cui conta vedere la profondità, come una poltrona o una
 
 Un modello 3D per ecommerce è di solito un file GLB o USDZ che l'acquirente può ruotare sullo schermo e vedere nella stanza dal telefono con la realtà aumentata (AR). Puoi ottenerlo in quattro modi: da un professionista 3D, dai file CAD del produttore, scansionando il prodotto oppure generandolo con l'IA da una foto.
 
-![Illustrazione di un mocassino marrone accanto alla scatola, punta in pelle e tallone in argilla grigia opaca con reticolo bianco, su fondo scuro](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustrazione, non un risultato di easyrender: un mocassino metà in pelle e metà in argilla con reticolo, accanto alla scatola.")
+![Illustrazione di un mocassino marrone accanto alla scatola, punta in pelle e tallone in argilla grigia opaca con reticolo bianco, su fondo scuro](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustrazione, non un risultato di Easy Render: un mocassino metà in pelle e metà in argilla con reticolo, accanto alla scatola.")
 
 ## Cosa aggiunge un modello 3D alla pagina prodotto?
 
 La foto mostra l'angolo che hai scelto tu. Il modello lascia scegliere all'acquirente: retro della libreria, fondo del tavolino, spessore del cuscino della poltrona.
 
 ![Poltrona girevole grigia imbottita nella foto di catalogo, ripresa da dietro di tre quarti](/showcase/swivel-chair.jpg "La foto di catalogo: un solo angolo, da dietro, scelto dal fotografo.")
-![La stessa poltrona girevole in un visualizzatore 3D, ruotabile per osservare fronte e seduta](/showcase/swivel-chair.glb "Il modello creato da easyrender da quella foto: l'acquirente sceglie la vista. Il fronte è ricavato dall'immagine, che mostra soltanto il retro.")
+![La stessa poltrona girevole in un visualizzatore 3D, ruotabile per osservare fronte e seduta](/showcase/swivel-chair.glb "Il modello creato da Easy Render da quella foto: l'acquirente sceglie la vista. Il fronte è ricavato dall'immagine, che mostra soltanto il retro.")
 
 Su iPhone e iPad il file USDZ si apre in [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e mostra l'oggetto nella stanza attraverso la fotocamera. Su Android [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) fa lo stesso con GLB.
 
@@ -87,9 +88,9 @@ Polycam e [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobi
 
 ### Genera il modello con l'IA da una foto
 
-Meshy, Tripo ed easyrender partono da un'immagine. È il metodo disponibile quando hai solo la foto del fornitore: dato che mostra un solo lato, controlla nell'anteprima il retro rimasto fuori campo.
+Meshy, Tripo ed Easy Render partono da un'immagine. È il metodo disponibile quando hai solo la foto del fornitore: dato che mostra un solo lato, controlla nell'anteprima il retro rimasto fuori campo.
 
-![Nove viste di un vaso in gres opaco, generate da una sola foto prodotto](/showcase/vase-angles.jpg "Tavola di viste generata da easyrender da una foto di un vaso in gres, senza ritocchi. Forme rotonde e opache sono un caso semplice.")
+![Nove viste di un vaso in gres opaco, generate da una sola foto prodotto](/showcase/vase-angles.jpg "Tavola di viste generata da Easy Render da una foto di un vaso in gres, senza ritocchi. Forme rotonde e opache sono un caso semplice.")
 
 Lo scegliamo per cataloghi basati su foto dei fornitori. Loghi piccoli, intrecci aperti e lati fuori campo sono informazioni difficili da leggere in una sola foto; la guida su [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta tutti i metodi.
 
@@ -103,7 +104,7 @@ Parti dai cinque con più risposte positive: spesso poltrone, credenze o lampade
 
 Prova due metodi sullo stesso prodotto, per esempio scansione con il telefono e IA sulla stessa lampada. Confrontali sul telefono: il risultato conta più dell'elenco delle funzioni.
 
-Per cataloghi grandi valuta caricamenti multipli e costo per modello. easyrender permette di caricare un gruppo di foto, verificare l'anteprima gratuita di ciascuna e creare solo i modelli che ti convincono.
+Per cataloghi grandi valuta caricamenti multipli e costo per modello. Easy Render permette di caricare un gruppo di foto, verificare l'anteprima gratuita di ciascuna e creare solo i modelli che ti convincono. I costi sono sulla [pagina prezzi di Easy Render](/it/prezzi).
 
 ## Come aggiungi il 3D al negozio?
 
@@ -165,7 +166,7 @@ Deve caricarsi bene su un telefono con rete mobile. Scene Viewer consiglia massi
 
 ### Quanto costa un modello 3D per ecommerce?
 
-Dipende dal metodo: i professionisti lavorano su preventivo, le app di scansione spesso in abbonamento e gli strumenti IA si pagano per modello o al mese. Su easyrender l'anteprima è gratuita e un modello completato costa {{renderCredits}} crediti ({{renderPrice}}); puoi comprare crediti a consumo oppure riceverne {{proCredits}} al mese con Pro a {{proPrice}}, secondo il piano scelto.
+Dipende dal metodo: i professionisti lavorano su preventivo, le app di scansione spesso in abbonamento e gli strumenti IA si pagano per modello o al mese. Su Easy Render l'anteprima è gratuita e un modello completato costa {{renderCredits}} crediti ({{renderPrice}}); puoi comprare crediti a consumo oppure riceverne {{proCredits}} al mese con Pro a {{proPrice}}, secondo il piano scelto.
 
 ### Quali dimensioni mostra un prodotto in realtà aumentata?
 

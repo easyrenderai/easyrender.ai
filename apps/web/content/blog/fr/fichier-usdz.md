@@ -1,6 +1,7 @@
 ---
 
 group: usdz-file
+topic: formats
 title: Fichier USDZ : comprendre AR Quick Look sur iPhone
 description: Le fichier USDZ sert à afficher un modèle 3D en réalité augmentée sur iPhone : comment l'ouvrir, le créer et vérifier son affichage dans Quick Look.
 date: 2026-11-17
@@ -13,7 +14,7 @@ cta: Choisis une photo nette d'une table d'appoint en chêne ou d'un lampadaire,
 
 Un fichier USDZ regroupe un modèle 3D au format USD de Pixar dans une archive zip non compressée. Apple l'utilise pour AR Quick Look : depuis Safari, Fichiers, Mail ou Messages, un iPhone ou iPad ouvre le modèle et le place dans la pièce via l'appareil photo. Android ne lit pas directement le fichier USDZ.
 
-![Illustration d'une lampe champignon lumineuse près d'un téléphone posé à plat, moitié baignée d'une lumière chaude et moitié en argile grise mate avec un maillage blanc, sur fond sombre](/blog/illustrations/usdz-file/hero.webp "Illustration, pas un résultat easyrender : une lampe dessinée moitié éclairée, moitié en argile avec un maillage blanc, près d'un téléphone.")
+![Illustration d'une lampe champignon lumineuse près d'un téléphone posé à plat, moitié baignée d'une lumière chaude et moitié en argile grise mate avec un maillage blanc, sur fond sombre](/blog/illustrations/usdz-file/hero.webp "Illustration, pas un résultat Easy Render : une lampe dessinée moitié éclairée, moitié en argile avec un maillage blanc, près d'un téléphone.")
 
 ## Que contient un fichier USDZ ?
 
@@ -58,7 +59,6 @@ Cela dépend de ton appareil :
 
 [La page Quick Look d'Apple](https://developer.apple.com/augmented-reality/quick-look/) cite Safari, Messages, Mail, News et Notes parmi les applications compatibles, dès iOS 12 ou iPadOS 12. Pour Android ou le navigateur, prends plutôt la version GLB. [Le guide GLB](/fr/guides/fichier-glb) explique cet usage.
 
-<!-- IMAGE PENDING: a real iPhone screenshot of an easyrender USDZ (for example the bouclé armchair) open in Quick Look's Object view, unretouched. Not the AR view until AR is tested on device (REQ-00). -->
 
 ## Comment fonctionne AR Quick Look depuis une page web ?
 
@@ -94,7 +94,7 @@ Notre choix : si tu modifies tes modèles, exporte depuis Blender et contrôle d
 
 Si tu pars d'une photo, certains outils image-vers-3D fournissent directement GLB et USDZ. Tu évites alors la conversion ; les étapes figurent dans [la modélisation 3D à partir d'une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos).
 
-Pour chaque modèle terminé, easyrender fournit les deux fichiers. La réalité augmentée arrive bientôt : tu pourras ouvrir le meuble sur ton téléphone et le voir dans ta pièce. Garde les dimensions mesurées dans la description du produit, puisque l'affichage utilise la taille inscrite dans le fichier.
+Pour chaque modèle terminé, Easy Render fournit les deux fichiers. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). La réalité augmentée est incluse : ouvre le meuble sur ton téléphone et vois-le dans ta pièce. Garde les dimensions mesurées dans la description du produit, puisque l'affichage utilise la taille inscrite dans le fichier.
 
 ## Exemple : une table d'appoint en chêne sur iPhone
 
@@ -102,7 +102,7 @@ Envoie-toi le fichier USDZ d'une table d'appoint en chêne dans Messages et touc
 
 Fais-en le tour et regarde où les pieds touchent le sol. Si la base du modèle est décalée, il semblera flotter.
 
-![Une table ronde en bois massif sous forme de modèle 3D, à tourner pour examiner les pieds de chaque côté](/showcase/coffee-table.glb "Une table ronde en bois massif modélisée par easyrender depuis une photo, affichée ici en GLB : 16 228 triangles. Le fichier USDZ est créé depuis ce même GLB ; ils correspondent toujours. Fais tourner la table et vérifie la jonction des pieds avec le sol.")
+![Une table ronde en bois massif sous forme de modèle 3D, à tourner pour examiner les pieds de chaque côté](/showcase/coffee-table.glb "Une table ronde en bois massif modélisée par Easy Render depuis une photo, affichée ici en GLB : 16 228 triangles. Le fichier USDZ est créé depuis ce même GLB ; ils correspondent toujours. Fais tourner la table et vérifie la jonction des pieds avec le sol.")
 
 Regarde ensuite le fil du bois sous ta propre lampe, dont la lumière est plus chaude que celle du studio de la photo d'origine.
 

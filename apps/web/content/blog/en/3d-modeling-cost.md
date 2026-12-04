@@ -1,8 +1,9 @@
 ---
 
 group: "3d-modeling-cost"
+topic: making
 title: "How much does a product 3D model cost?"
-description: "Calculate your cost per approved 3D model. Allow for product photos, repeat attempts, human review, corrections and the file your store can use."
+description: "Work out the real 3D modeling cost per approved product: photos, modeller or AI builds, revisions, review time and the files your store needs."
 date: 2026-12-03
 updated: 2026-12-03
 author: Jorge Rodríguez
@@ -11,25 +12,44 @@ keyword: "3d modeling cost"
 cta: "Start with one product photo and review the free angle preview before approving a 3D build."
 ---
 
-A product 3D model costs the time and money it takes to deliver a file you can use. Add photo preparation, modelling or generation, review, revisions and export. Divide the total by the models that pass your checks to estimate the cost per approved product in a catalogue rollout.
+A product 3D model costs whatever it takes to deliver a file you can publish. Add photo preparation, modelling or generation, review, revisions and export. Divide that total by the models that pass your checks, not by the ones you ordered, to get the cost per approved product in a catalogue rollout.
 
-![Game controller, half with a rendered surface and half in wireframe](/blog/illustrations/3d-modeling-cost/hero.webp "Editorial illustration made in Blender.")
+![Illustration of a retro radio, the left half in beige plastic and the right half in grey clay under a white wireframe mesh, on a dark background](/blog/illustrations/3d-modeling-cost/hero.webp "Illustration, not an Easy Render result: a small radio drawn half as its finished shell and half as the mesh a modeller or a generator has to produce.")
 
 ## What are you paying for?
 
-| Route                  | What to include in the quote                                        | Where the cost can rise                                        |
-| ---------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Generate from a photo  | Paid builds, internal review and any additional photo or correction | Several paid attempts on the same product                      |
-| Commission a modeller  | Brief, agreed deliverables, revisions and final export              | Additional variants or editable source outside scope           |
-| Reuse a supplier model | Permission to use it, cleanup and conversion for your store         | Dense geometry or material repair before the viewer accepts it |
+There are three common routes to a product model, and each one moves the cost to a different place. The quote is only part of it.
 
-Compare the fees against a specific deliverable. Choose the product and variants, the target viewer and the files you will keep. For example, Shopify’s guidance for [working with a 3D modeller](https://help.shopify.com/en/manual/products/product-media/expert-3d-model) lists reference photos and measurements to supply at the start.
+| Route                  | What to include in the quote                                   | Where the cost can rise                                            |
+| ---------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Generate from a photo  | Paid builds, internal review and any extra photo or correction | Several paid attempts on the same product                          |
+| Commission a modeller  | Brief, agreed deliverables, revisions and final export         | Extra variants or an editable source outside the scope             |
+| Reuse a supplier model | Permission to use it, cleanup and conversion for your store    | Dense CAD geometry or material repair before the viewer accepts it |
 
-Give the supplier one acceptance check per important feature. Use a review list that says what should be visible from different sides, which materials must match and where the finished file must open. Confirm how many revisions cover defects against that brief.
+Compare fees against one specific deliverable: the product, its variants, the target viewer and the files you keep. Shopify's guidance on [working with a 3D modelling expert](https://help.shopify.com/en/manual/products/product-media/expert-3d-model) lists what to supply: photos from several angles, extra shots of details, measurements in millimetres with a diagram, and any CAD files.
+
+That same page sets the deliverable for a Shopify store: one GLB of about 4 MB, and never more than 15 MB. Put those numbers in the brief, because cutting a heavy file down afterwards is paid work too.
+
+## What does a 3D modeller's time cost?
+
+Most modellers quote per model, but the quote is built from hours. A dated reference helps you sanity-check it. The [US Bureau of Labor Statistics](https://www.bls.gov/ooh/arts-and-design/multimedia-artists-and-animators.htm) gives a median wage of 102,030 US dollars a year, or 49.06 dollars an hour, for special effects artists and animators in May 2025.
+
+Freelance rates vary widely by country and experience, so treat that figure as a reference point, not a price list. What changes the hours is the product itself: a plain box is quick, while a cane chair with woven panels and turned legs takes far longer.
+
+| What drives modelling time           | Why it adds hours                                           |
+| ------------------------------------ | ----------------------------------------------------------- |
+| Curved, organic shapes               | Hard to build cleanly with few triangles                    |
+| Woven, perforated or carved surfaces | Detail has to be modelled or faked convincingly in textures |
+| Several materials on one piece       | Each needs its own maps and its own review                  |
+| Colour or fabric variants            | Each variant is a texture set, or a new file                |
+| Tight file budget                    | Extra time to reduce triangles and texture size             |
+| Missing references                   | The back and underside are guessed, then corrected          |
 
 ## How do you compare the real cost per approved model?
 
-Multiply your team’s hours for capture, review and corrections by its internal hourly cost, then add production spend. If you subscribe, decide what share of the subscription belongs to the pilot and apply the same allocation to every option. Then count only the files that pass the same acceptance checklist and open in the intended viewer.
+Multiply your team's hours for capture, review and corrections by its internal hourly cost, then add production spend. If you pay a subscription, decide what share belongs to the pilot and apply the same allocation to every option.
+
+Then count only the files that pass the same acceptance checklist and open in the intended viewer.
 
 | Hypothetical four-product pilot  | Budget units |
 | -------------------------------- | ------------ |
@@ -39,37 +59,58 @@ Multiply your team’s hours for capture, review and corrections by its internal
 | Approved models                  | 3            |
 | Cost per approved model          | About 53.33  |
 
-The calculation is 160 divided by three. Dividing by the four attempted models gives 40 and hides the rejected item. The example uses invented accounting units to illustrate the calculation.
+The calculation is 160 divided by three. Dividing by the four attempted models gives 40 and hides the rejected item. The units are invented to show the method, so replace them with your own spend and hours.
 
-When comparing apps, check whether credits cover textures, revisions and downloads on the plan you would use. For example, Meshy documents [task credits](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) separately from [download access](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Use [EasyRender pricing](/pricing) for the standard-build reference, then check the quote for your chosen quality before approving the build.
+## How do AI tools and credits change the sum?
+
+With generation from a photo, the price per build is fixed, so the variable becomes how many builds and how much review each product needs. Check what the credits actually cover on the plan you would use: textures, repeat attempts and downloads.
+
+Meshy, for example, documents its [credit cost per task](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) separately from [download access](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Read both before you compare a per-model price.
+
+On Easy Render, the angle preview is free with an account, and a standard finished model costs {{renderCredits}} credits, which is {{renderPrice}} at {{creditPrice}} per credit. The [Easy Render pricing page](/pricing) lists the plans and the higher build qualities, so check the quote for your chosen quality before you approve a build.
+
+The free preview changes the maths in one useful way. You can reject a bad photo before paying for it, so the paid builds are mostly spent on products that already looked right from every angle.
 
 ## What should count as approved?
 
-Decide before the pilot. For a bedside table, the buyer should be able to recognize the two drawers, the gaps around their fronts and the wood finish. Open the exported GLB in the actual storefront viewer before approving the final deliverable.
+Decide before the pilot starts. For a bedside table, the buyer should recognise the two drawers, the gaps around their fronts and the wood finish. Open the exported GLB in the actual storefront viewer before you approve it.
 
-![Reference photo of a two-drawer bedside table and a three-quarter view of the corresponding GLB](/blog/figures/3d-modeling-cost/source-and-review.webp "EasyRender reference photo on the left and a new Blender view of the existing GLB on the right. This illustrates visual review, without measuring generation costs or time.")
+![Reference photo of a two-drawer bedside table and a three-quarter view of the corresponding GLB](/blog/figures/3d-modeling-cost/source-and-review.webp "Easy Render reference photo on the left and a new Blender view of the existing GLB on the right. This illustrates visual review, without measuring generation costs or time.")
 
-The model shows both drawer fronts. The photo and the render use different lighting, so compare the timber finish again under similar conditions before accepting it. The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) explains what is packaged in the delivery format.
+The model shows both drawer fronts. The photo and the render use different lighting, so compare the timber finish again under similar light before accepting it. The [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) explains what the delivery format packs.
 
-| Check before approval                               | What to record                                         |
-| --------------------------------------------------- | ------------------------------------------------------ |
-| The silhouette and main details match the reference | Views used for comparison and any defect to correct    |
-| Materials look appropriate in the target viewer     | The texture problem and whether it requires a revision |
-| The file opens on the product page                  | Format, file size and a mobile loading check           |
-| The right variant goes live                         | Who approved the mapping and the specific version      |
+| Check before approval                               | What to record                                      |
+| --------------------------------------------------- | --------------------------------------------------- |
+| The silhouette and main details match the reference | Views used for comparison and any defect to correct |
+| Materials look right in the target viewer           | The texture problem and whether it needs a revision |
+| The file opens on the product page                  | Format, file size and a mobile loading check        |
+| The right variant goes live                         | Who approved the mapping and the specific version   |
 
-For a simple product and a difficult one, note where the revision time goes before you extrapolate to the full catalogue. Our [3D creator comparison](/compare/3d-modeler-vs-ai) explains when to commission a model. Use the [model creation guide](/learn/how-to-make-a-3d-model) to pick an export you can test.
+## Which costs do teams forget?
+
+The model is rarely the last line of the bill. Four items appear after the first approved file.
+
+1. **A second file for Apple AR.** iPhone and iPad AR use USDZ, so budget a conversion and a check on a real device.
+2. **Variants.** Five colours of one sofa are five texture sets or five files, each reviewed on its own.
+3. **Compression.** A file over the store's limit needs reducing, as covered in [how to compress a GLB](/learn/compress-glb).
+4. **Re-shoots.** A photo that hides the legs or the back costs a new shoot before any route can work.
+
+Try one simple product and one difficult one, and note where the revision time goes before you extrapolate to the whole catalogue. Our [3D modeller vs AI comparison](/compare/3d-modeler-vs-ai) explains when commissioning wins, and [3D for ecommerce](/learn/3d-models-for-ecommerce) covers which route suits which product. To pick a route in the first place, start with [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
 ## FAQ
 
 ### Should I budget for revisions?
 
-Include revisions in both the quote and the time your team spends reviewing. Agree on how many rounds are included and what happens when a model misses a requirement in the original brief. Track requests for new finishes or variants separately so they are visible in the total.
+Include revisions in both the quote and the time your team spends reviewing. Agree on how many rounds are included and what happens when a model misses a requirement in the original brief. Track requests for new finishes or variants separately so they stay visible in the total.
 
 ### Can I use one pilot quote for my whole catalogue?
 
-Start with a few items that represent the range of materials and shapes you sell. Record the pass rate and fixes for each group. A plain object and a reflective product with thin parts can require very different review time, even when both cost the same per attempt.
+Start with a few items that represent the range of materials and shapes you sell. Record the pass rate and fixes for each group. A plain object and a reflective product with thin parts can need very different review time, even when both cost the same per attempt.
 
 ### What changes if I already have CAD files?
 
 Check that you can use the files for your store, then decide which parts and materials the buyer needs to see. You may still need to simplify geometry and export to a format your viewer accepts. Open the resulting file and include that cleanup in the quote.
+
+### Is an AI-generated model always cheaper than a modeller?
+
+Per build it usually is, but compare the cost per approved model, not per attempt. A modeller can work from drawings and measurements and deliver an editable source, while generation from one photo predicts the sides the camera did not see. Run both routes on the same products and the same checklist before deciding.
