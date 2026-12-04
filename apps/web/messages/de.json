@@ -738,7 +738,8 @@
       "outOfCredits": "Kaufe weitere Credits, um die restlichen Modelle zu erstellen.",
       "someFailed": "Einige Projekte konnten nicht gestartet werden.",
       "connection": "Prüfe deine Verbindung und versuche es erneut.",
-      "sheetOutOfCredits": "Für die Ansichten reichen deine Credits nicht aus."
+      "sheetOutOfCredits": "Für die Ansichten reichen deine Credits nicht aus.",
+      "refresh": "Deine Renders konnten nicht aktualisiert werden. Wir versuchen es erneut."
     },
     "generateSheet": "Ansichten erstellen · {credits}",
     "sheetAlt": "Generierte Ansichten von {name}",
@@ -792,7 +793,8 @@
         "generic": "Der Ordner konnte nicht gespeichert werden. Versuche es erneut.",
         "move": "Das Element konnte nicht verschoben werden. Versuche es erneut."
       }
-    }
+    },
+    "failedNote": "Fehlgeschlagen. Berechnete Credits wurden erstattet."
   },
   "ProductViews": {
     "metaTitle": "Produktfotos · Easy Render",
@@ -859,7 +861,8 @@
       "polishRefunded": "Das Foto konnte nicht korrigiert werden. Deine Credits wurden erstattet."
     },
     "creditBalance": "Du hast {balance} Credits. Für diesen Schritt brauchst du {credits}.",
-    "buyToBuild": "Credits für das 3D-Modell kaufen"
+    "buyToBuild": "Credits für das 3D-Modell kaufen",
+    "failedShort": "Fehlgeschlagen. Credits erstattet."
   },
   "DashboardNav": {
     "overview": "Übersicht",
@@ -3437,7 +3440,8 @@
       "internal": {
         "title": "Etwas ist schiefgelaufen",
         "body": "Diese Antwort wurde nicht fertig. Ein kostenpflichtiger Schritt läuft erst nach Ihrer Freigabe. Versuchen Sie es erneut."
-      }
+      },
+      "delete": "Der Chat konnte nicht gelöscht werden. Versuche es erneut."
     },
     "tools": {
       "create_render": "Vorschau erstellen",
@@ -3662,5 +3666,10 @@
         "body": "{greeting}\n\nich bin Jorge von easyrender. Ich habe gesehen, dass du {piece} gut bewertet hast, und wollte dir danken.\n\nErzählst du mir, wofür du es nutzt? Onlineshop, Katalog, etwas anderes? Und wenn dir etwas fehlt oder zu viel ist, interessiert mich das auch.\n\nNoch etwas: Wäre es für dich in Ordnung, wenn ich deine Meinung auf der Website zitiere, mit oder ohne Namen?\n\nDanke,\nJorge\n\nWenn du lieber keine Mails mehr von mir möchtest, sag einfach Bescheid."
       }
     }
+  },
+  "AppState": {
+    "loading": "Wird geladen",
+    "loadError": "Diese Seite konnte nicht geladen werden",
+    "retry": "Erneut versuchen"
   }
 }

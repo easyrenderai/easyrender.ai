@@ -738,7 +738,8 @@
       "outOfCredits": "Out of credits. Buy more to generate the rest.",
       "someFailed": "Some items could not start",
       "connection": "Some items could not start. Check your connection and try again.",
-      "sheetOutOfCredits": "Not enough credits for an angle sheet. Buy more to continue."
+      "sheetOutOfCredits": "Not enough credits for an angle sheet. Buy more to continue.",
+      "refresh": "We couldn’t refresh your renders. Trying again."
     },
     "generateSheet": "Angles · {credits}",
     "sheetAlt": "Every angle of {name}",
@@ -792,7 +793,8 @@
         "generic": "Could not save the folder. Try again.",
         "move": "Could not move the item. Try again."
       }
-    }
+    },
+    "failedNote": "Failed. Any credits charged were refunded."
   },
   "ProductViews": {
     "metaTitle": "Product views · Easy Render",
@@ -859,7 +861,8 @@
       "polishRefunded": "We couldn’t correct this photo. Your credits were returned."
     },
     "creditBalance": "You have {balance} credits. This step needs {credits}.",
-    "buyToBuild": "Buy credits to create the 3D model"
+    "buyToBuild": "Buy credits to create the 3D model",
+    "failedShort": "Failed. Credits refunded."
   },
   "DashboardNav": {
     "overview": "Overview",
@@ -3814,7 +3817,8 @@
       "internal": {
         "title": "Something went wrong",
         "body": "That answer did not finish. A paid step only runs after you approve it. Try again."
-      }
+      },
+      "delete": "Couldn’t delete the chat. Try again."
     },
     "tools": {
       "create_render": "Create preview",
@@ -4039,5 +4043,10 @@
         "body": "{greeting}\n\nI'm Jorge from easyrender. I saw you rated {piece} well and wanted to say thanks.\n\nWhat are you using it for? An online store, a catalogue, something else? And if there's anything you'd change or add, I'd love to hear it.\n\nOne more thing: would you mind if I quoted your opinion on the website, with or without your name?\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
       }
     }
+  },
+  "AppState": {
+    "loading": "Loading",
+    "loadError": "This page didn’t load",
+    "retry": "Try again"
   }
 }

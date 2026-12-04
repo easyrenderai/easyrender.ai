@@ -5,6 +5,7 @@ import { MessagesSquare, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -27,13 +28,14 @@ export function AgentChatList({
   chats: AgentChatSummary[];
   activeId: string | null;
   onNew: () => void;
-  onDelete: (id: string) => Promise<void>;
+  onDelete: (id: string) => Promise<boolean>;
   // Called after a chat is chosen, so a dialog can close itself.
   onPick?: () => void;
 }) {
   const t = useTranslations('Agent');
   const [toDelete, setToDelete] = useState<AgentChatSummary | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isDeleteFailed, setIsDeleteFailed] = useState(false);
   return (
     <div className="flex h-full flex-col gap-3 p-3">
       <Button
@@ -70,7 +72,10 @@ export function AgentChatList({
                 size="icon-sm"
                 className="absolute top-1/2 right-1 -translate-y-1/2 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                 aria-label={t('deleteChat')}
-                onClick={() => setToDelete(chat)}
+                onClick={() => {
+                  setIsDeleteFailed(false);
+                  setToDelete(chat);
+                }}
               >
                 <Trash2 />
               </Button>
@@ -78,12 +83,24 @@ export function AgentChatList({
           ))}
         </ul>
       )}
-      <Dialog open={toDelete !== null} onOpenChange={(open) => !open && setToDelete(null)}>
+      <Dialog
+        open={toDelete !== null}
+        onOpenChange={(open) => {
+          if (open) return;
+          setToDelete(null);
+          setIsDeleteFailed(false);
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('deleteTitle')}</DialogTitle>
             <DialogDescription>{t('deleteBody')}</DialogDescription>
           </DialogHeader>
+          {isDeleteFailed && (
+            <Alert variant="destructive">
+              <AlertDescription>{t('errors.delete')}</AlertDescription>
+            </Alert>
+          )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setToDelete(null)}>
               {t('cancel')}
@@ -94,9 +111,11 @@ export function AgentChatList({
               onClick={async () => {
                 if (!toDelete) return;
                 setIsDeleting(true);
-                await onDelete(toDelete.id);
+                setIsDeleteFailed(false);
+                const isDeleted = await onDelete(toDelete.id);
                 setIsDeleting(false);
-                setToDelete(null);
+                if (isDeleted) setToDelete(null);
+                else setIsDeleteFailed(true);
               }}
             >
               {t('deleteChat')}

@@ -738,7 +738,8 @@
       "outOfCredits": "Compra mais créditos para criares os modelos restantes.",
       "someFailed": "Não foi possível iniciar alguns projetos.",
       "connection": "Verifica a ligação e tenta novamente.",
-      "sheetOutOfCredits": "Não tens créditos suficientes para criar as vistas."
+      "sheetOutOfCredits": "Não tens créditos suficientes para criar as vistas.",
+      "refresh": "Não foi possível atualizar os teus renders. A tentar de novo."
     },
     "generateSheet": "Criar vistas · {credits}",
     "sheetAlt": "Vistas geradas de {name}",
@@ -792,7 +793,8 @@
         "generic": "Não foi possível guardar a pasta. Tenta novamente.",
         "move": "Não foi possível mover o item. Tenta novamente."
       }
-    }
+    },
+    "failedNote": "Falhou. Os créditos cobrados foram devolvidos."
   },
   "ProductViews": {
     "metaTitle": "Fotografias de produto · Easy Render",
@@ -859,7 +861,8 @@
       "polishRefunded": "Não conseguimos corrigir a fotografia. Devolvemos os teus créditos."
     },
     "creditBalance": "Tens {balance} créditos. Este passo precisa de {credits}.",
-    "buyToBuild": "Comprar créditos para criar o modelo 3D"
+    "buyToBuild": "Comprar créditos para criar o modelo 3D",
+    "failedShort": "Falhou. Créditos devolvidos."
   },
   "DashboardNav": {
     "overview": "Visão geral",
@@ -3437,7 +3440,8 @@
       "internal": {
         "title": "Algo correu mal",
         "body": "Essa resposta não terminou. Um passo pago só corre depois de o aprovares. Tenta novamente."
-      }
+      },
+      "delete": "Não foi possível eliminar a conversa. Tenta de novo."
     },
     "tools": {
       "create_render": "Criar pré-visualização",
@@ -3662,5 +3666,10 @@
         "body": "{greeting}\n\nSou o Jorge, da easyrender. Vi que avaliaste bem {piece} e quis agradecer-te.\n\nContas-me para que o estás a usar? Loja online, catálogo, outra coisa? E se houver alguma coisa a mais ou a menos, também me interessa.\n\nMais uma coisa: importas-te que cite a tua opinião no site, com ou sem o teu nome?\n\nObrigado,\nJorge\n\nSe preferires que não te volte a escrever, diz-me e não o faço mais."
       }
     }
+  },
+  "AppState": {
+    "loading": "A carregar",
+    "loadError": "Não foi possível carregar esta página",
+    "retry": "Tentar novamente"
   }
 }
