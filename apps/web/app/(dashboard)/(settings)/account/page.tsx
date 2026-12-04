@@ -4,12 +4,7 @@ import {
   referralSummary,
   serviceEmailAvailable,
 } from '@easyrender/core';
-import {
-  REFERRAL_KICKBACK,
-  REFERRAL_MAX_REWARDS,
-  REFERRAL_REFERRED_CREDITS,
-  SUBSCRIPTION_PLANS,
-} from '@easyrender/harness';
+import { SUBSCRIPTION_PLANS } from '@easyrender/harness';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -85,13 +80,6 @@ export default async function AccountPage({ searchParams }: PageProps<'/account'
       <Card>
         <CardHeader>
           <CardTitle>{t('referral.title')}</CardTitle>
-          <CardDescription>
-            {t('referral.description', {
-              back: REFERRAL_KICKBACK.back,
-              spend: format.number(REFERRAL_KICKBACK.spend),
-              welcome: format.number(REFERRAL_REFERRED_CREDITS),
-            })}
-          </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4">
           {referral.link ? (
@@ -109,9 +97,6 @@ export default async function AccountPage({ searchParams }: PageProps<'/account'
                   pending: referral.pending,
                   credits: format.number(referral.creditsEarned),
                 })}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {t('referral.limit', { max: REFERRAL_MAX_REWARDS })}
               </p>
             </>
           ) : (

@@ -246,15 +246,16 @@ describe('readingMinutes', () => {
 describe('relatedPosts', () => {
   const LATER = new Date('2026-11-17T12:00:00Z');
 
-  it('lists other guides of the same language, newest first, never the post itself', () => {
+  it('lists other guides of the same language, same topic first, never the post itself', () => {
     const post = getPost('en', 'glb-file', LATER);
     expect(post).not.toBeNull();
     const related = relatedPosts(post as NonNullable<typeof post>, 3, LATER);
     expect(related).toHaveLength(3);
     expect(related.map((entry) => entry.slug)).not.toContain('glb-file');
     expect(related.every((entry) => entry.locale === 'en')).toBe(true);
-    const dates = related.map((entry) => entry.date);
-    expect(dates).toEqual([...dates].sort().reverse());
+    // usdz-file is the only other format guide out by then: it leads, ahead of newer guides.
+    expect(related[0]?.slug).toBe('usdz-file');
+    expect(related[0]?.topic).toBe(post?.topic);
   });
 
   it('leaves out guides that are not published yet', () => {

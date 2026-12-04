@@ -11,19 +11,19 @@ authorType: person
 cta: Only have a product photo? Preview its generated angles for free, check the shape, then decide whether to build the paid 3D model.
 ---
 
-The right Polycam alternative depends on what you have: **one product photo, the physical object, or a space to scan**. Start with easyrender for the first case, KIRI Engine or RealityScan Mobile for object capture, and Scaniverse for spatial workflows. Compare the exported file and its usage rights before committing to a tool.
+The right Polycam alternative depends on what you have: **one product photo, the physical object, or a space to scan**. Start with Easy Render for the first case, KIRI Engine or RealityScan Mobile for object capture, and Scaniverse for spatial workflows. Compare the exported file and its usage rights before committing to a tool.
 
 ## Which alternative solves your problem?
 
 | Tool                   | Choose it when                                 | Free access                                 | Check before committing                              |
 | ---------------------- | ---------------------------------------------- | ------------------------------------------- | ---------------------------------------------------- |
-| **easyrender**         | You only have one product photo                | Angle preview; model costs {{renderPrice}}  | Generated hidden sides need inspection; GLB and USDZ |
+| **Easy Render**        | You only have one product photo                | Angle preview; model costs {{renderPrice}}  | Generated hidden sides need inspection; GLB and USDZ |
 | **KIRI Engine**        | You can photograph the object from all sides   | Basic photo scans and exports               | Advanced reconstruction modes need Pro               |
 | **RealityScan Mobile** | You want guided capture on a phone             | Free mobile app                             | Local OBJ on iOS; GLB on Android                     |
 | **Scaniverse**         | You need to capture places or work with a team | Classic on-device; new Free cloud allowance | Classic and new Scaniverse have different terms      |
 | **Polycam**            | Its capture and sharing workflow already fits  | Limited captures and GLTF exports           | More export formats require an upgrade               |
 
-Conditions checked on 16 November 2026 against [Polycam pricing](https://poly.cam/pricing), [KIRI pricing](https://www.kiriengine.app/pricing), [RealityScan Mobile](https://www.realityscan.com/mobile), [Scaniverse pricing](https://www.nianticspatial.com/pricing) and [easyrender pricing](/pricing). These are different workflows, not a measured quality ranking.
+Conditions checked on 16 November 2026 against [Polycam pricing](https://poly.cam/pricing), [KIRI pricing](https://www.kiriengine.app/pricing), [RealityScan Mobile](https://www.realityscan.com/mobile), [Scaniverse pricing](https://www.nianticspatial.com/pricing) and [Easy Render pricing](/pricing). These are different workflows, not a measured quality ranking.
 
 > **One photo and a scan answer different questions.** A scan reconstructs surfaces you capture. An image-to-3D workflow predicts surfaces the photograph does not show.
 
@@ -37,14 +37,14 @@ Conditions checked on 16 November 2026 against [Polycam pricing](https://poly.ca
 
 ## Four alternatives and their trade-offs
 
-### easyrender: one photo, inspect before building
+### Easy Render: one photo, inspect before building
 
 **Best fit: product visualization from an existing photograph.** Upload the photo, inspect the generated angle preview, then choose whether to build a textured model. The build costs {{renderCredits}} credits ({{renderPrice}}); the preview is free. Start with the [photo-to-3D workflow](/learn/how-to-make-a-3d-model-from-photos).
 
 The images below show our own existing vase example. The second image contains generated views, not extra camera captures and not a Polycam result. They illustrate what you should inspect, not a test against the other tools.
 
 ![Product photograph of a vase used as the input to our example](/showcase/vase.jpg "Input: one product photograph. Check the lip, handles and base against the generated views.")
-![Generated angle sheet of the same vase](/showcase/vase-angles.jpg "Generated views: inspect the silhouette, openings and underside. Hidden details are predictions; this is an existing easyrender example, not a Polycam benchmark.")
+![Generated angle sheet of the same vase](/showcase/vase-angles.jpg "Generated views: inspect the silhouette, openings and underside. Hidden details are predictions; this is an existing Easy Render example, not a Polycam benchmark.")
 
 **Trade-off:** a photo cannot establish unseen geometry or measured dimensions. Use physical capture or measured modeling when those details are essential. Download GLB or USDZ and check it in the destination viewer before producing a catalogue.
 
@@ -93,11 +93,11 @@ KIRI Basic includes free photo scans and exports; its own documentation allows c
 
 ### Can I make a model without LiDAR?
 
-Yes. Photo-based reconstruction can use overlapping photographs rather than LiDAR. You still need access to the object and enough coverage. If you only have one photo, a tool such as easyrender predicts the missing views instead; that is a different workflow with different limitations.
+Yes. Photo-based reconstruction can use overlapping photographs rather than LiDAR. You still need access to the object and enough coverage. If you only have one photo, a tool such as Easy Render predicts the missing views instead; that is a different workflow with different limitations.
 
 ### Which option works with a single product photograph?
 
-easyrender is designed for that workflow: free angle preview, then an optional paid model. Polycam also advertises an AI generator. Neither a single input image nor generated extra views prove the shape of hidden surfaces. Inspect the result against your real product before using it.
+Easy Render is designed for that workflow: free angle preview, then an optional paid model. Polycam also advertises an AI generator. Neither a single input image nor generated extra views prove the shape of hidden surfaces. Inspect the result against your real product before using it.
 
 ### Is a Gaussian splat the same as a GLB model?
 

@@ -12,7 +12,7 @@ cta: Prima di scrivere il brief, fai passare una foto nitida del pezzo dall'ante
 
 Incarica un modellatore 3D se il modello deve corrispondere ai disegni CAD, essere animato o funzionare in un motore per videogiochi. Un freelance o uno studio lavora sui tuoi riferimenti, con prezzo e revisioni concordati. Se hai una buona foto del prodotto, l'IA ti permette di valutarne l'aspetto prima di spendere crediti per il modello.
 
-![Illustrazione di un vaso smaltato blu cobalto, metà nel suo smalto blu lucido reale e metà in argilla grigia opaca coperta da un reticolo bianco, su fondo scuro](/compare/illustrations/3d-modeler-vs-ai/hero.webp "Illustrazione, non un risultato di easyrender: un vaso disegnato metà in smalto cobalto, metà come superficie in argilla con reticolo.")
+![Illustrazione di un vaso smaltato blu cobalto, metà nel suo smalto blu lucido reale e metà in argilla grigia opaca coperta da un reticolo bianco, su fondo scuro](/compare/illustrations/3d-modeler-vs-ai/hero.webp "Illustrazione, non un risultato di Easy Render: un vaso disegnato metà in smalto cobalto, metà come superficie in argilla con reticolo.")
 
 ## Come si lavora con un modellatore 3D?
 
@@ -32,7 +32,7 @@ Gli studi organizzano queste stesse fasi in un servizio. [Omi](https://help.omi.
 Non c'è brief e non c'è preventivo. Dai allo strumento una foto, e lui stima i lati che la fotocamera non ha visto.
 
 1. Scegli una foto nitida del pezzo intero, meglio se a tre quarti su sfondo semplice. [Come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto) spiega quale scatto funziona.
-2. Caricala. Su easyrender ottieni prima una tavola delle angolazioni gratuita: nove viste, otto intorno all'oggetto e una dall'alto.
+2. Caricala. Su Easy Render ottieni prima una tavola delle angolazioni gratuita: nove viste, otto intorno all'oggetto e una dall'alto.
 3. Controlla in quella tavola il retro, le gambe e le maniglie. Se qualcosa non torna, prova un'altra foto. Non hai speso nulla.
 4. Se ti convince, costruisci il modello per {{renderCredits}} crediti ({{renderPrice}}) e scarica il GLB e lo USDZ.
 5. Aggiungi il GLB al tuo negozio con gli strumenti della tua piattaforma. [Shopify accetta GLB e USDZ](https://help.shopify.com/en/manual/products/product-media/product-media-types) come contenuti multimediali del prodotto, fino a 500 MB.
@@ -47,7 +47,7 @@ I prezzi dei freelance si fissano pezzo per pezzo, quindi la risposta onesta è 
 | --------------------------------- | ------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Freelance su un marketplace       | Brief, foto, eventuali disegni  | A ore o a prezzo fisso per pezzo, più una commissione della piattaforma | Profili da 10 a 30 dollari l'ora sulla pagina di modellazione 3D di Freelancer.com; commissione del 3% per chi assume | Quelle che concordi nel contratto             |
 | Studio o servizio di modellazione | Foto o il prodotto, riferimenti | A modello, su preventivo                                                | Modelli su misura di Modelry (CGTrader) da 60 dollari l'uno                                                           | Stabilite dallo studio; Omi include due cicli |
-| IA da una foto (easyrender)       | Una foto                        | Crediti, quando decidi di costruire il modello                          | {{renderPrice}} a modello; l'anteprima è gratis                                                                       | Provi un'altra foto prima di pagare           |
+| IA da una foto (Easy Render)      | Una foto                        | Crediti, quando decidi di costruire il modello                          | {{renderPrice}} a modello; l'anteprima è gratis                                                                       | Provi un'altra foto prima di pagare           |
 
 Le tariffe di Freelancer.com sono quelle dei primi profili della sua [pagina dei modellatori 3D](https://www.freelancer.com/hire/3d-modelling) l'11 novembre 2026, non un listino. La sua [pagina delle commissioni](https://www.freelancer.com/feesandcharges) addebita a chi assume il 3% o un minimo di 3 dollari, sui progetti a prezzo fisso. Le [FAQ sui prezzi di Modelry](https://www.modelry.ai/faq-category/plans-pricing) dicono che i 60 dollari includono consulenza e controlli di qualità.
 
@@ -55,7 +55,7 @@ Per capire come la complessità sposta un preventivo, [Sketchfab ha pubblicato s
 
 Un divano di design stava tra 300 e 350 dollari, per circa 16 ore. Sono prezzi del 2020, quindi usali per capire l'ordine di grandezza, non come un preventivo attuale.
 
-Qualunque sia la strada, conta il costo intero per articolo: il preventivo, la commissione della piattaforma e le tue ore su brief e revisioni. Su easyrender i crediti costano {{creditPrice}} l'uno a partire da {{paygMinCredits}}, oppure {{proCredits}} al mese con il piano Pro a {{proPrice}}, e non scadono. La [pagina dei prezzi](/it/prezzi) elenca tutte le opzioni.
+Qualunque sia la strada, conta il costo intero per articolo: il preventivo, la commissione della piattaforma e le tue ore su brief e revisioni. Su Easy Render i crediti costano {{creditPrice}} l'uno a partire da {{paygMinCredits}}, oppure {{proCredits}} al mese con il piano Pro a {{proPrice}}, e non scadono. La [pagina dei prezzi](/it/prezzi) elenca tutte le opzioni.
 
 ## Quanto tempo ci vuole?
 
@@ -84,7 +84,7 @@ Alcuni lavori hanno bisogno di una persona, perché il modello si costruisce su 
 - **Animazione.** Cassetti che si aprono, un meccanismo pieghevole, un esploso per una pubblicità.
 - **Modelli pronti per i videogiochi.** Modelli con rig, livelli di dettaglio e impostazioni specifiche per Unity o Unreal.
 - **Prodotti che non esistono ancora.** Un prototipo da mostrare prima del primo esemplare non ha una foto da cui partire.
-- **Prodotti non ancora lanciati e sotto NDA.** I modelli di easyrender compaiono nella galleria pubblica per impostazione predefinita, quindi per un lancio che non puoi ancora mostrare va meglio un contratto con un modellatore.
+- **Prodotti non ancora lanciati e sotto NDA.** I modelli di Easy Render compaiono nella galleria pubblica per impostazione predefinita, quindi per un lancio che non puoi ancora mostrare va meglio un contratto con un modellatore.
 - **Un solo pezzo di punta.** Se un'intera campagna ruota intorno a una sedia, può valere la pena investire in materiali curati a mano.
 
 ## Quando conviene l'IA da una foto?

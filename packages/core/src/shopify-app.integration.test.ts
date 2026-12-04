@@ -111,7 +111,12 @@ run('shopify app (real database)', () => {
       .mockResolvedValue({ bytes: new Uint8Array([1]), contentType: 'image/jpeg' });
     await db().shopifyShop.deleteMany({ where: { shop: SHOP } });
     await db().catalogItem.deleteMany({ where: { platform: 'shopify', store: SHOP } });
+    await db().shopifyPurchase.deleteMany({ where: { shop: SHOP } });
+    // Each test starts as a fresh install: the account an earlier test made for the shop is let go.
+    await db().user.updateMany({ where: { shopifyShop: SHOP }, data: { shopifyShop: null } });
   });
+
+  const ownAccount = async () => db().user.findUniqueOrThrow({ where: { shopifyShop: SHOP } });
 
   afterAll(async () => {
     await db().$disconnect();
@@ -123,20 +128,111 @@ run('shopify app (real database)', () => {
     { id: 3, title: 'Gift card', image: null },
   ];
 
-  it('asks an unlinked shop to connect an account, and stores its token encrypted', async () => {
+  it('gives a new store its own account, offers connecting an existing one, and stores the token encrypted', async () => {
     const { shopifyOverview } = await import('./shopify-app');
     const shopify = fakeShopify(products);
     const overview = await shopifyOverview(SHOP, sessionToken(), shopify.impl);
-    expect(overview).toMatchObject({ isLinked: false });
-    expect((overview as { linkUrl: string }).linkUrl).toContain(
-      '/shopify/connect?shop=my-store.myshopify.com&state=',
-    );
+    // The merchant can use the app at once: no sign-up anywhere, no free credits either.
+    expect(overview).toMatchObject({ account: 'shop', balance: 0, eligible: 2, noPhoto: 1 });
+    expect(overview.linkUrl).toContain('/shopify/connect?shop=my-store.myshopify.com&state=');
     expect(shopify.exchanges).toHaveLength(1);
+    const own = await ownAccount();
+    expect(own.email).toMatch(/@shopify\.easyrender\.invalid$/);
     const row = await db().shopifyShop.findUniqueOrThrow({ where: { shop: SHOP } });
+    expect(row.userId).toBe(own.id);
     expect(row.accessToken).not.toContain('shpat_live');
-    // A second open reuses the stored token instead of exchanging again.
+    // A second open reuses the stored token and the same account.
     await shopifyOverview(SHOP, sessionToken(), shopify.impl);
     expect(shopify.exchanges).toHaveLength(1);
+    expect(await db().user.count({ where: { shopifyShop: SHOP } })).toBe(1);
+  });
+
+  it('keeps the store account and its credits through an uninstall and a reinstall', async () => {
+    const { shopifyOverview } = await import('./shopify-app');
+    const { removeShop } = await import('./shopify');
+    const { grantCredits } = await import('./credits');
+    const shopify = fakeShopify(products);
+    await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    const own = await ownAccount();
+    await grantCredits({ userId: own.id, amount: 7, key: `test:${own.id}`, reason: 'test' });
+    await removeShop(SHOP);
+    const again = await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    expect(shopify.exchanges).toHaveLength(2);
+    expect(again).toMatchObject({ account: 'shop', balance: 7 });
+    expect((await db().shopifyShop.findUniqueOrThrow({ where: { shop: SHOP } })).userId).toBe(
+      own.id,
+    );
+  });
+
+  it('connecting an existing account moves the store credits and a waiting pack to it', async () => {
+    const { shopifyOverview } = await import('./shopify-app');
+    const { linkShop } = await import('./shopify');
+    const { grantCredits } = await import('./credits');
+    const shopify = fakeShopify(products);
+    await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    const own = await ownAccount();
+    await grantCredits({ userId: own.id, amount: 9, key: `test:${own.id}`, reason: 'test' });
+    await db().shopifyPurchase.create({
+      data: {
+        shop: SHOP,
+        userId: own.id,
+        chargeId: `gid://shopify/AppPurchaseOneTime/wait-${own.id}`,
+        credits: 9,
+        amountCents: 900,
+      },
+    });
+    const userId = await newUser(5);
+    await linkShop(SHOP, userId);
+
+    const overview = await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    expect(overview).toMatchObject({ account: 'linked', linkUrl: null, balance: 14 });
+    expect((await ownAccount()).credits).toBe(0);
+    const moves = await db().creditLedger.findMany({
+      where: { reason: 'shopify_account_moved', userId: { in: [own.id, userId] } },
+    });
+    expect(moves.map((row) => [row.userId, row.delta]).sort()).toEqual(
+      [
+        [own.id, -9],
+        [userId, 9],
+      ].sort(),
+    );
+    // The pack Shopify has not confirmed yet is credited to the connected account, and a refund
+    // would take credits back from there.
+    expect((await db().shopifyPurchase.findFirstOrThrow({ where: { shop: SHOP } })).userId).toBe(
+      userId,
+    );
+    // Connecting again changes nothing.
+    await linkShop(SHOP, userId);
+    expect(
+      await db().creditLedger.count({ where: { reason: 'shopify_account_moved', userId } }),
+    ).toBe(1);
+  });
+
+  it('refuses to connect an account while the store account is making models', async () => {
+    const { shopifyOverview } = await import('./shopify-app');
+    const { linkShop } = await import('./shopify');
+    const { grantCredits } = await import('./credits');
+    const shopify = fakeShopify(products);
+    await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    const own = await ownAccount();
+    await grantCredits({ userId: own.id, amount: 3, key: `test:${own.id}`, reason: 'test' });
+    await db().catalogItem.create({
+      data: {
+        userId: own.id,
+        platform: 'shopify',
+        store: SHOP,
+        externalId: '1',
+        title: 'Oak chair',
+        imageUrl: 'https://cdn.shopify.com/1.jpg',
+        state: 'building',
+      },
+    });
+    const userId = await newUser(0);
+    await expect(linkShop(SHOP, userId)).rejects.toMatchObject({ code: 'shop_busy' });
+    expect((await ownAccount()).credits).toBe(3);
+    expect((await db().shopifyShop.findUniqueOrThrow({ where: { shop: SHOP } })).userId).toBe(
+      own.id,
+    );
   });
 
   it('shows the price of a whole-catalogue run and skips products without a photo', async () => {
@@ -148,7 +244,7 @@ run('shopify app (real database)', () => {
     await linkShop(SHOP, userId);
     const overview = await shopifyOverview(SHOP, sessionToken(), shopify.impl);
     expect(overview).toMatchObject({
-      isLinked: true,
+      account: 'linked',
       eligible: 2,
       noPhoto: 1,
       balance: RENDER_CREDITS * 5,
@@ -270,7 +366,7 @@ run('shopify app (real database)', () => {
     expect(shopify.written).toEqual([
       expect.objectContaining({ ownerId: 'gid://shopify/Product/1', value: items[0]?.renderId }),
     ]);
-    expect(after).toMatchObject({ isLinked: true, summary: { ready: 1, drafting: 1 } });
+    expect(after).toMatchObject({ account: 'linked', summary: { ready: 1, drafting: 1 } });
     // Written once: a later overview does not rewrite it.
     await shopifyOverview(SHOP, sessionToken(), shopify.impl);
     expect(shopify.written).toHaveLength(1);

@@ -171,6 +171,32 @@ describe('admin reports observed output', () => {
       previous: 10,
     });
   });
+  it('draws the revenue chart in the currency that earned the revenue, with every pack sold', () => {
+    const finance: Finance = {
+      isStripe: true,
+      payments: [
+        // An older USD sale makes USD the first currency seen, the 35 EUR in range is the real revenue.
+        payment({ id: 'old', at: '2026-09-25T12:00:00Z', currency: 'USD', gross: 5 }),
+        payment({ id: 'a', product: 'topup_pro', currency: 'EUR', gross: 20 }),
+        payment({ id: 'b', product: 'payg:test', currency: 'EUR', gross: 10 }),
+        payment({ id: 'c', product: 'shopify', currency: 'EUR', gross: 5 }),
+      ],
+      refunds: [],
+      subscriptions: [],
+    };
+    const r = buildReport('revenue', snapshot, range, finance, traffic);
+    const chart = r.charts.find((c) => c.key === 'revenueTime');
+    expect(chart?.currency).toBe('EUR');
+    // The first gross card is the one the overview line is drawn from.
+    expect(r.metrics.find((m) => m.key === 'gross')?.currency).toBe('EUR');
+    expect(chart?.series.sort()).toEqual(['payg', 'shopify', 'topup_pro']);
+    const series = chart?.series ?? [];
+    const total = (chart?.rows ?? []).reduce(
+      (sum, row) => sum + series.reduce((s, key) => s + Number(row[key] ?? 0), 0),
+      0,
+    );
+    expect(total).toBe(35);
+  });
   it('prototype property UTMs cannot escape the channel enumeration', () => {
     expect(channel({ utm_medium: 'constructor' })).toBe('referral');
     expect(channel({ utm_medium: '__proto__' })).toBe('referral');

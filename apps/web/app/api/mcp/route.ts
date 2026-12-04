@@ -3,7 +3,8 @@ import { bearerToken, consumeApiRateLimit, verifyApiKeyPrincipal } from '@easyre
 import { serveMcpRequest } from '@easyrender/mcp/http';
 import { privacyRegion } from '@/lib/analytics/privacy-region';
 
-export const maxDuration = 60;
+// Matches /api/renders/[id]/exports (110s Lambda export timeout + S3 I/O).
+export const maxDuration = 120;
 export const runtime = 'nodejs';
 
 const serve = (request: Request) =>

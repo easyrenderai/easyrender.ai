@@ -1,85 +1,119 @@
 ---
 
 group: "furniture-model-from-photo"
-title: "Make a 3D furniture model from a photo"
-description: "Prepare a furniture photo, check generated angles and inspect the model before using it in a catalogue."
+topic: making
+title: "3D furniture model from a photo: sofas, chairs, tables"
+description: "Make a 3D furniture model from one photo: what the shot must show for sofas, chairs and tables, which materials need care, and how to check legs and backs."
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "3d furniture model from photo"
-cta: "Try an angle preview from a product photo."
+cta: "Got a three-quarter shot of a chair, sofa or table with every leg in view? Upload it and count the legs in the free preview."
 ---
 
-Start with a sharp photo that shows the front, a side and the furniture’s feet. Review the generated angles for its distinctive parts before building the model. After export, open the actual GLB separately and check the silhouette, surfaces and details at the size buyers will see.
+To make a 3D furniture model from a photo, shoot the whole piece from a three-quarter angle with every leg, the floor beneath it and the top of the backrest in view. Check the generated angles for leg count, the back and the frame under the seat before you build. Then inspect wood, fabric or metal in neutral light.
 
-![Editorial rendering: low bench, half solid and half wireframe](/blog/illustrations/furniture-model-from-photo/hero.webp "Editorial illustration made in Blender.")
+![Illustration of a low bench, the left half in pale wood and the right half in grey clay under a white wireframe mesh, on a dark background](/blog/illustrations/furniture-model-from-photo/hero.webp "Illustration, not an Easy Render result: a bench drawn half in pale wood and half as its wireframe mesh, with one solid leg at each end.")
 
-## Which image should you start from?
+## Why is furniture harder than other products?
 
-Use a three-quarter view with the furniture isolated. Leave space below the legs and avoid objects covering the outline.
+A vase or a lamp is mostly one closed shape. Furniture is a set of parts with air between them: four legs, a stretcher, a gap under the seat, slats in a backrest. The photo has to show where each part starts and where the background shows through.
 
-Lock the exposure so a light tabletop keeps detail and dark hardware stays visible. Keep real photographs of the other surfaces for review.
+Furniture also has a back that buyers care about. A sofa that will stand in the middle of a room, or a dining chair seen from behind at the table, has to look finished from every side. A single photo shows at most two faces, so the rest is predicted, and that is what you review.
 
-![Source photo and 3D preview of the coffee table](/blog/figures/furniture-model-from-photo/coffee-table-photo-model.jpg "Reference photo at left and a still of the exported EasyRender model at right.")
+The general method for any object is in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos). This guide covers what changes for sofas, chairs, tables and cabinets.
 
-## How do you build the model?
+## What must the photo show for each type of furniture?
 
-1. Upload a sharp photo with the whole piece visible.
-2. Open the free angle preview and check the tabletop, supports and distinctive details.
-3. When the preview is ready for your use case, confirm the quoted build and start it.
-4. Download the resulting GLB and open it in the target viewer before adding it to the product page.
+| Piece        | The photo must show                                          | What to check in the preview                           |
+| ------------ | ------------------------------------------------------------ | ------------------------------------------------------ |
+| Sofa         | Both arms, the full seat depth and all visible feet          | The back panel, the number of cushions, foot spacing   |
+| Armchair     | One arm in profile, the seat front and the backrest top      | Arm shape on the hidden side, how the back is finished |
+| Dining chair | All four legs, the stretchers and the backrest slats         | Leg count, stretcher position, slat count              |
+| Table        | The top edge, every leg or base, and the floor under the top | Leg spacing, apron depth, the underside of the top     |
+| Sideboard    | The front, one side and the plinth or feet                   | Door and drawer count, handles, the back panel         |
+| Shelving     | Every shelf edge and the uprights                            | Shelf count, open or closed back                       |
 
-## How do you accept the model?
+The column on the right is your review list. Write it down before you look at the preview, so you count what the product really has instead of accepting what looks plausible.
 
-Compare the preview with the source and your reference views. Count legs, handles and openings.
+## How do you photograph furniture for a 3D model?
 
-Open the built model, turn it around and inspect the joins and underside. Measure your own file against the destination’s budget.
+1. **Shoot at three-quarters.** Turn the piece about 30 to 45 degrees so the front and one side show, which gives the depth a front view hides.
+2. **Put the camera at seat or table height.** From too high, the legs shorten and the gap under the seat closes up.
+3. **Use a longer lens or step back.** Shopify's [guide to briefing a 3D modeller](https://help.shopify.com/en/manual/products/product-media/expert-3d-model) suggests a 50 mm lens for large items like furniture, which keeps the far legs from shrinking.
+4. **Clear the outline.** Remove throws, loose cushions and plants that cover arms, legs or the back edge.
+5. **Leave floor under the legs.** A strip of visible floor shows where each foot ends.
+6. **Pick a background that contrasts with the legs.** Black metal legs vanish against a dark wall, pale oak against a white one.
 
-## What should you check before publishing?
+Keep the other photos you take, especially a straight rear view. They are not used to build the model, but they are what you compare the predicted back against. Lighting and backdrop setups are covered in [furniture photography for online stores](/learn/furniture-photography).
 
-| Check      | Accept when                                        |
-| ---------- | -------------------------------------------------- |
-| Part count | Visible parts match the reference                  |
-| Finish     | The product is still recognisable in neutral light |
-| Export     | It opens in the intended viewer                    |
+![Source photo and 3D preview of the coffee table](/blog/figures/furniture-model-from-photo/coffee-table-photo-model.jpg "Reference photo at left and a still of the exported Easy Render model at right: the round top and the slab supports read from the same three-quarter angle.")
+
+## Which furniture materials need extra care?
+
+Each material fails in its own way, so check each one with a specific question rather than a general "does it look right".
+
+| Material                  | What to check in the model                                                |
+| ------------------------- | ------------------------------------------------------------------------- |
+| Solid wood                | Grain runs along each leg and rail, and the tone matches in neutral light |
+| Upholstery and bouclé     | Seams sit where they do on the product, and the weave is not stretched    |
+| Cane, rattan, woven seats | The pattern keeps its rhythm across the panel                             |
+| Tubular metal             | Bends are smooth curves with no kinks or flat spots                       |
+| Glass tops                | The edge is visible and the base shows through where it should            |
+| Marble and stone          | The veining is continuous across edges and the surface sheen matches      |
+
+Real wood grain follows the length of each part, so a leg with grain running across it reads as wrong to a buyer at once. Real tube frames have limits too: Xometry's [tube bending design tips](https://www.xometry.com/resources/tube/tube-bending-design-tips/) advise a bend radius of at least twice the tube diameter, so a cantilever chair frame should show wide, even curves.
+
+Shine is the other common giveaway. In the [glTF 2.0 material model](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html), a surface is either metal or not, and painted or lacquered metal behaves like a non-metal. A walnut top that looks like brushed steel needs its metallic value set back to 0.
+
+## How do you check legs, backs and undersides?
+
+Turn the model slowly through a full circle, then look at it from floor level and from above. Most furniture problems hide in those two views.
+
+- **Legs.** Count them, then check that every foot touches the same floor plane and that matching legs have the same thickness.
+- **Stretchers and aprons.** Confirm they join the legs at the heights shown in your photos.
+- **Backs.** Compare the back of a sofa or chair with your rear reference photo: fabric, panel or exposed frame.
+- **Undersides.** Look under seats and tabletops from a low angle, which is where a buyer's phone will be in AR.
+- **Openings.** Check that gaps between slats, under a sideboard or inside a shelf stay open.
+
+If the preview gets one of these wrong, fix the photo rather than hoping the build corrects it. A brighter background behind dark legs, or a lower camera, usually changes the result more than a second attempt with the same shot.
+
+## How do you build it with Easy Render?
+
+1. Upload the three-quarter photo with the whole piece in frame.
+2. Open the free angle preview and run the review list from the table above.
+3. If every leg and the back look right, confirm the build: a standard model costs {{renderCredits}} credits, as listed on the [Easy Render pricing page](/pricing).
+4. Download the GLB and the USDZ, and open the GLB in the [online 3D viewer](/3d-viewer) before it goes on a product page.
+
+The model keeps the shape and materials of the piece, not its measurements, so keep the dimensions in the product text. To see the piece in a room on a phone, [augmented reality for furniture](/learn/augmented-reality-furniture) explains what to test on iPhone and Android.
 
 ## Verify one sample in its own viewer
 
-We opened the public coffee table GLB in Blender. It contains 16,228 triangles and the copy in the showcase is 326,872 bytes. The source photograph and the inspection view above give you two references for checking the rim and three supports on the file you receive.
+We opened the public coffee table GLB in Blender. It contains 16,228 triangles and the file in the showcase is 326,872 bytes, well under Google's [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) recommendation of 100,000 triangles for Android AR.
 
-| Check              | Accept when                                                     |
-| ------------------ | --------------------------------------------------------------- |
-| Silhouette         | The tabletop and supports read clearly from the intended camera |
-| Reference photos   | They confirm the details that matter to the buyer               |
-| Destination viewer | It opens the actual delivery file and displays its material     |
+| Check              | Accept when                                                       |
+| ------------------ | ----------------------------------------------------------------- |
+| Silhouette         | The round top and the supports read clearly from the store camera |
+| Reference photos   | They confirm the details that matter to the buyer                 |
+| Destination viewer | It opens the actual delivery file and shows its material          |
 
-## Keep the catalogue handoff traceable
-
-| Keep                            | Why                                                       |
-| ------------------------------- | --------------------------------------------------------- |
-| Original photo and variant ID   | Compare the model to the item whose listing it will serve |
-| Generated preview and selection | Recheck what was approved before building                 |
-| Exported file and viewer notes  | Repeat the checks after any changes                       |
-
-**Source** [Khronos · glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html), [Khronos · glTF Validator](https://github.com/KhronosGroup/glTF-Validator), [Shopify · creating 3D models](https://help.shopify.com/en/partners/manage-clients-stores/creating-media/3d-models/creating-3d-models).
-
-[Related guide](/learn/how-to-make-a-3d-model-from-photos)
-
-[How to make a 3D model](/learn/how-to-make-a-3d-model)
+Keep the original photo, the variant ID, the approved preview and the exported file together. When the product changes, for a new fabric or a new leg finish, you can repeat exactly the same checks. Other routes to a model, from scanning to hiring a modeller, are compared in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
 ## FAQ
 
-### Should I photograph the back separately?
+### Should I photograph the back of the furniture separately?
 
-Keep it as a reference if the rear describes something important. A generated angle is a prediction.
+Yes, keep a straight rear view as a reference. The model is built from your main three-quarter shot, so the back is predicted from it. The rear photo lets you check whether the back is fabric, a panel or an exposed frame, and where the legs attach, before you publish.
 
-Use physical photos for details that must be confirmed. A level rear view helps you verify where the legs attach, whether a seam continues, and how the back is finished.
+### What if a thin chair leg blends into the background?
 
-### What if a thin leg blends into the background?
+Change the background or the light so the leg's edge stands out. Dark metal legs need a pale wall, light wood a darker one, and a strip of floor should show beneath every foot. Check the leg is clearly separated in the photo itself, because the preview can only follow edges the camera captured.
 
-If a thin leg blends into the background, adjust the background or lighting to define its edge. Keep sufficient camera distance to capture the full object when legs spread out. Next, check that the leg’s edge is clearly visible in the photo before modeling.
+### Which angle works best for a sofa or a table?
+
+A three-quarter view from about seat or table height. It shows the front, one side and the depth of the piece, keeps all the legs visible and shows the floor underneath. A straight front view hides the depth, and a high angle shortens the legs and closes the gap under the seat.
 
 ### Which file do I send to the shop?
 
-Start with the format accepted by the destination. Test the transferred file itself and retain the reference photos and editable source. For an interactive web viewer choose GLB where the platform accepts it, then check orientation, materials and which product variant received the upload.
+Send the format the store's viewer accepts, usually GLB, and add a USDZ for AR on iPhone and iPad. Test the delivered file itself, not your working copy. Keep the reference photos and the variant ID with the model, then check orientation, materials and that the upload landed on the right product variant.

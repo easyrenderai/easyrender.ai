@@ -16,6 +16,7 @@ import {
   download,
   ENLARGE_MODEL,
   enlargeRequest,
+  FALLBACK_SHEET_SETTINGS,
   FINAL_SHEET_MODEL,
   finishView,
   imageSide,
@@ -25,6 +26,7 @@ import {
   measureObject,
   needsUpscale,
   PRODUCT_VIEWS_CREDITS,
+  type Prediction,
   ProviderRequestError,
   SHEET_MODEL,
   selectMaterialsFrom,
@@ -44,6 +46,7 @@ import { grantCreditsInTransaction, spendCreditsInTransaction } from './credits'
 import { AppError, notFound } from './errors';
 import {
   type Actor,
+  acceptPhoto,
   assertAuthorizedCredits,
   assertGenerationConcurrency,
   extension,
@@ -51,7 +54,9 @@ import {
   lockRenderActor,
   MAX_UPLOAD_BYTES,
 } from './renders';
+import { failureContext, isUncertainStart } from './renders-shared';
 import { reportError } from './report';
+import { isSafetyRefusal, SAFETY_REFUSAL_ERROR } from './safety-refusal';
 import { getFile, putFile } from './storage';
 import { advanceUpscale } from './upscale';
 import { zipStore } from './zip';
@@ -152,7 +157,28 @@ async function startSheet(set: ViewSet): Promise<void> {
     recipe.sheetPrompt,
     selectMaterialsFrom(recipe.materials, set.name, set.prompt),
   );
-  const prediction = await client.start(request.path, request.body, webhook(set.id));
+  let prediction: Prediction;
+  try {
+    prediction = await client.start(request.path, request.body, webhook(set.id));
+  } catch (error) {
+    // A server error Replicate actually returned means no prediction exists, so one retry on the
+    // sturdier model is safe. No response at all is ambiguous: never replay it.
+    if (!(error instanceof ProviderRequestError) || (error.status ?? 0) < 500) throw error;
+    reportError(error, {
+      viewSetId: set.id,
+      stage: 'product_views_start_fallback',
+      ...failureContext(error),
+    });
+    const fallback = sheetRequest(
+      sourceUrl,
+      set.prompt,
+      selectSkillFrom(recipe.skills, set.name, set.prompt),
+      FALLBACK_SHEET_SETTINGS,
+      recipe.sheetPrompt,
+      selectMaterialsFrom(recipe.materials, set.name, set.prompt),
+    );
+    prediction = await client.start(fallback.path, fallback.body, webhook(set.id));
+  }
   try {
     await db().viewSet.updateMany({
       where: {
@@ -174,8 +200,14 @@ async function startSheet(set: ViewSet): Promise<void> {
 
 // A set that cannot get a sheet is refunded in full. Once the sheet exists nothing fails the set.
 async function failSet(id: string, error: unknown, expected?: Pick<ViewSet, 'updatedAt'>) {
-  const message = error instanceof Error ? error.message : String(error);
-  reportError(error, { viewSetId: id, stage: 'product_views' });
+  const isRefusal = isSafetyRefusal(error);
+  const message = isRefusal
+    ? SAFETY_REFUSAL_ERROR
+    : error instanceof Error
+      ? error.message
+      : String(error);
+  if (!isRefusal)
+    reportError(error, { viewSetId: id, stage: 'product_views', ...failureContext(error) });
   const set = await db().viewSet.findUnique({ where: { id } });
   if (!set) return;
   await db().$transaction(async (tx) => {
@@ -204,22 +236,23 @@ export async function createViewSet(input: {
   const { actor } = input;
   if (!actor.userId) throw new AppError('Sign in to make product views', 401, 'sign_in');
   if (!IMAGE_TYPES.has(input.contentType)) {
-    throw new AppError('Upload a JPEG, PNG or WebP photo', 415, 'bad_type');
+    throw new AppError('Upload a JPEG, PNG, WebP or AVIF photo', 415, 'bad_type');
   }
   if (input.bytes.byteLength > MAX_UPLOAD_BYTES) {
     throw new AppError('Photo is larger than 4 MB', 413, 'too_large');
   }
   // A bad photo or note is refused before it costs credits or a generation.
-  const photo = await checkPhoto(input.bytes);
+  const accepted = await acceptPhoto(input);
+  const photo = await checkPhoto(accepted.bytes);
   if (!photo.ok) throw new AppError(photo.message, 422, photo.code);
   const note = checkNote(input.prompt);
   if (!note.ok) throw new AppError(note.message, 400, note.code);
 
   const id = randomUUID();
   const sourceKey = await putFile(
-    `sources/source.${extension(input.contentType)}`,
-    input.bytes,
-    input.contentType,
+    `sources/source.${extension(accepted.contentType)}`,
+    accepted.bytes,
+    accepted.contentType,
   );
   const set = await db().$transaction(async (tx) => {
     await lockRenderActor(tx, actor);
@@ -248,8 +281,7 @@ export async function createViewSet(input: {
   try {
     await startSheet(set);
   } catch (error) {
-    if (error instanceof ProviderRequestError && error.isAmbiguous)
-      return (await loadSet(id)) as ViewSetWithViews;
+    if (isUncertainStart(error)) return (await loadSet(id)) as ViewSetWithViews;
     await failSet(id, error);
     throw new AppError(
       'Could not start your product views. Your credits were refunded.',
@@ -258,6 +290,27 @@ export async function createViewSet(input: {
     );
   }
   return (await loadSet(id)) as ViewSetWithViews;
+}
+
+// Product photos for a render the person owns: the same set, drawn from the photo that render was
+// made from, so the photo is not uploaded again. Charged and started like any other set.
+export async function createViewSetFromRender(
+  renderId: string,
+  actor: Actor,
+): Promise<ViewSetWithViews> {
+  if (!actor.userId) throw new AppError('Sign in to make product photos', 401, 'sign_in');
+  const render = await db().render.findUnique({ where: { id: renderId } });
+  // Someone else's render answers like a missing one.
+  if (!render || render.deletedAt || render.userId !== actor.userId) throw notFound();
+  if (render.sourceKey.startsWith('pending:')) {
+    throw new AppError('This render has no photo yet', 409, 'no_photo');
+  }
+  return createViewSet({
+    actor,
+    bytes: await getFile(render.sourceKey),
+    contentType: contentTypeOf(render.sourceKey),
+    name: render.name,
+  });
 }
 
 // --- Moving a set forward ------------------------------------------------------------------
@@ -583,8 +636,13 @@ async function startRedraw(set: ViewSetWithViews, view: ProductView, problems: V
     hasStarted = true;
     await transitionView(view, { status: 'drawing', predictionId: prediction.id });
   } catch (error) {
-    reportError(error, { viewSetId: set.id, view: view.view, stage: 'product_view_redraw_start' });
-    if (hasStarted || (error instanceof ProviderRequestError && error.isAmbiguous)) return;
+    reportError(error, {
+      viewSetId: set.id,
+      view: view.view,
+      stage: 'product_view_redraw_start',
+      ...failureContext(error),
+    });
+    if (hasStarted || isUncertainStart(error)) return;
     if (view.isPolishing) return revertPolish(set, view);
     await startUpscale(set, view);
   }
@@ -606,8 +664,13 @@ async function startUpscale(set: ViewSetWithViews, view: ProductView) {
     hasStarted = true;
     await transitionView(view, { status: 'upscaling', predictionId: prediction.id });
   } catch (error) {
-    reportError(error, { viewSetId: set.id, view: view.view, stage: 'product_view_upscale_start' });
-    if (hasStarted || (error instanceof ProviderRequestError && error.isAmbiguous)) return;
+    reportError(error, {
+      viewSetId: set.id,
+      view: view.view,
+      stage: 'product_view_upscale_start',
+      ...failureContext(error),
+    });
+    if (hasStarted || isUncertainStart(error)) return;
     await finalize(view, raw);
   }
 }

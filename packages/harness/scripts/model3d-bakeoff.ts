@@ -5,9 +5,13 @@
 //
 // Usage: REPLICATE_API_TOKEN=... bun packages/harness/scripts/model3d-bakeoff.ts --spend
 //          [--candidates=trellis1,hunyuan31,trellis2,t2-low,t2-mid,t2-high,v1-simplify,v1-steps,v1-both] [--photos=armchair,swivel-chair] [--out=model3d-out]
+//          [--photo-dir=packages/harness/scripts/fixtures/sculptures]
+//
+// --photo-dir picks the folder of <name>.jpg photos (default apps/web/public/showcase). --photos then
+// takes names from that folder; without it every .jpg in a custom folder runs.
 //
 // It spends money on Replicate, so it refuses to run without --spend.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   A100_USD_PER_SECOND,
   BUILD_MODEL,
@@ -107,14 +111,15 @@ CANDIDATES.push(
   },
 );
 
-const PHOTOS = [
+const SHOWCASE_DIR = 'apps/web/public/showcase';
+const SHOWCASE_PHOTOS = [
   'armchair',
   'bedside-table',
   'clay-vase',
   'coffee-table',
   'swivel-chair',
   'vase',
-] as const;
+];
 
 const arg = (name: string) =>
   process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -129,7 +134,15 @@ const out = arg('out') ?? 'model3d-out';
 const wantedCandidates = list(arg('candidates'));
 const wantedPhotos = list(arg('photos'));
 const candidates = CANDIDATES.filter((c) => !wantedCandidates || wantedCandidates.includes(c.id));
-const photos = PHOTOS.filter((p) => !wantedPhotos || wantedPhotos.includes(p));
+const photoDir = arg('photo-dir') ?? SHOWCASE_DIR;
+const availablePhotos =
+  photoDir === SHOWCASE_DIR
+    ? SHOWCASE_PHOTOS
+    : readdirSync(photoDir)
+        .filter((file) => file.endsWith('.jpg'))
+        .map((file) => file.slice(0, -'.jpg'.length))
+        .sort();
+const photos = availablePhotos.filter((p) => !wantedPhotos || wantedPhotos.includes(p));
 if (candidates.length === 0 || photos.length === 0) throw new Error('Nothing selected to run.');
 
 // The client enforces a 45 s budget for its whole lifetime (it is made for one serverless request),
@@ -184,7 +197,7 @@ async function runOne(photo: string, candidate: Candidate): Promise<Row> {
   try {
     const dir = `${out}/${photo}`;
     mkdirSync(dir, { recursive: true });
-    const source = new Uint8Array(readFileSync(`apps/web/public/showcase/${photo}.jpg`));
+    const source = new Uint8Array(readFileSync(`${photoDir}/${photo}.jpg`));
     const image = await client.upload(source, `${photo}.jpg`, 'image/jpeg');
     // TRELLIS v1 takes a list of images; the others take one.
     const input = {

@@ -31,6 +31,9 @@ model User {
   // Agent chat cost that is not yet a whole credit, in millionths of a credit. A turn adds its
   // cost here and whole credits are charged from it, so a short message is never rounded up.
   agentMicroCredits Int  @default(0)
+  // Set only on the account the Shopify app makes for a shop at install (its .myshopify.com
+  // domain), so a merchant can use the app without signing up anywhere. Nobody signs in to it.
+  shopifyShop        String? @unique
   stripeCustomerId   String? @unique
   subscriptionId     String? @unique
   subscriptionStatus String?
@@ -58,6 +61,7 @@ model User {
   libraryFolders LibraryFolder[]
   upscales  Upscale[]
   firstModelEnrollment FirstModelEnrollment?
+  customerContact CustomerContact?
 
   // Referral program: a lazily issued share code, and the referral that brought this user in.
   referralCode      String?    @unique
@@ -65,6 +69,21 @@ model User {
   referralReceived  Referral?  @relation("ReferralReferred")
 
   @@map("user")
+}
+
+// Admin-only CRM follow-up for one account: who to contact, what was said, when. Written only
+// through the admin guard; never shown to the customer and never sent to analytics.
+model CustomerContact {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // to_contact | contacted | snoozed. No row means nothing is flagged.
+  status String
+  note String @default("")
+  lastContactedAt DateTime?
+  updatedById String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status])
 }
 
 // One row per new account that signed up through a referral link. referredUserId is unique, so a
@@ -260,7 +279,14 @@ model Render {
   // Immutable successful GLB completion; null for historical rows with no observed time.
   completedAt       DateTime?
   previewCompletedAt DateTime?
+  // The owner hid it from their lists. Reversible; nothing else about the render changes.
+  archivedAt        DateTime?
+  // The owner deleted it. Every read treats it as gone (and its public and link-shared access
+  // stops), but the row stays so credit ledger rows, daily preview counts and analytics keep
+  // matching what happened.
+  deletedAt         DateTime?
   edits             RenderEdit[]
+  sheetTiles        SheetTile[]
   feedback          ModelFeedback?
   // The library folder the owner filed this render in. Null is unfiled; deleting a folder unfiles.
   folderId          String?
@@ -268,10 +294,12 @@ model Render {
 
   @@unique([requestScope, requestKey])
   @@index([userId, createdAt])
+  @@index([userId, status])
   @@index([userId, folderId])
   @@index([anonId, createdAt])
   @@index([ipHash, createdAt])
   @@index([isPublic, status, createdAt])
+  @@index([createdAt, id])
   @@index([completedAt, id])
   @@index([previewCompletedAt, id])
   // The recovery worker lists renders in flight, oldest first.
@@ -311,7 +339,7 @@ model RenderEdit {
   id        String   @id @default(cuid())
   renderId  String
   render    Render   @relation(fields: [renderId], references: [id], onDelete: Cascade)
-  // sheet | sheet_redraw | build | material
+  // sheet | sheet_redraw | sheet_tile | build | material
   kind      String
   // The owner's words for a redraw; null for the rest.
   note      String?
@@ -320,6 +348,33 @@ model RenderEdit {
   createdAt DateTime @default(now())
 
   @@index([renderId, createdAt])
+}
+
+// One tile of the angle sheet drawn again, steered by comments the owner pinned on it. The sheet
+// stays as it is until the new tile has passed the checks and is pasted over the old one.
+enum SheetTileStatus {
+  drawing
+  done
+  failed
+}
+
+model SheetTile {
+  id           String          @id @default(cuid())
+  renderId     String
+  render       Render          @relation(fields: [renderId], references: [id], onDelete: Cascade)
+  // Reading order of the sheet's cells, 0 (front) to 8 (top).
+  tile         Int
+  status       SheetTileStatus @default(drawing)
+  // The owner's comments: [{ note, x, y, width?, height? }] with positions as shares of the tile.
+  comments     Json
+  predictionId String?         @unique
+  // What the redraw cost; returned in full when it fails.
+  credits      Int
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([renderId, status])
+  @@index([status, createdAt])
 }
 
 // Product views: one photo in, nine packshots out on white, with no 3D build. A set is paid for
@@ -362,6 +417,7 @@ model ViewSet {
   views             ProductView[]
 
   @@index([userId, createdAt])
+  @@index([status, updatedAt])
 }
 
 model ProductView {
@@ -428,6 +484,7 @@ model Upscale {
   @@index([userId, createdAt])
   @@index([renderId])
   @@index([viewSetId, view])
+  @@index([status, updatedAt])
 }
 
 model CreditInvite {
@@ -454,6 +511,9 @@ model CreditLedger {
   reason     String
   // One spend and one refund per render, one grant per purchase.
   idempotencyKey String @unique
+  // Plain references, not foreign keys, on purpose: the ledger is the financial record and must
+  // outlive the render or purchase it points at. Deleting a render only hides it (deletedAt), and
+  // a user's cascade delete is the only thing that removes ledger rows.
   renderId   String?
   purchaseId String?
   createdAt  DateTime @default(now())
@@ -506,6 +566,7 @@ model Purchase {
   paidAt          DateTime?
   googleDelivery GooglePurchaseDelivery?
   @@index([paidAt, id])
+  @@index([userId, status, createdAt])
 }
 
 model ImageUpload {
@@ -584,6 +645,8 @@ model CatalogItem {
 
   @@unique([userId, platform, store, externalId])
   @@index([userId, platform, store, state])
+  @@index([userId, state])
+  @@index([platform, store])
   @@index([renderId])
 }
 
@@ -628,6 +691,7 @@ model ShopifyPurchase {
 
   @@index([shop, status])
   @@index([userId])
+  @@index([isTest, creditedAt])
 }
 
 // Consent-scoped linkage for a single checkout; never sent to Stripe as metadata.
@@ -644,6 +708,7 @@ model GoogleCheckout {
   revokedAt   DateTime?
   delivery    GooglePurchaseDelivery?
   @@index([userId])
+  @@index([expiresAt])
 }
 
 // Durable purchase outbox. Its stable transaction ID also deduplicates uncertain network retries.
@@ -681,6 +746,7 @@ model PosthogDelivery {
   deadAt        DateTime?
   lastError     String?
   @@index([deliveredAt, deadAt, nextAttemptAt])
+  @@index([deadAt])
   @@index([event, subjectId])
   @@index([userId])
 }

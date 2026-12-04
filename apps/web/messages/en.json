@@ -18,9 +18,10 @@
       "try": "Try it",
       "pricing": "Pricing"
     },
-    "dashboard": "App",
+    "dashboard": "Overview",
     "account": "My account",
     "accountMenu": "Account menu",
+    "signOut": "Sign out",
     "creditsLink": "Credits",
     "buyCredits": "Buy credits",
     "creditsBalance": "{count, plural, one {# credit} other {# credits}}",
@@ -46,7 +47,7 @@
       "faq": "FAQ",
       "mcp": "MCP server",
       "apiKeys": "API keys",
-      "dashboard": "Dashboard",
+      "dashboard": "Overview",
       "signUp": "Sign up",
       "signIn": "Sign in",
       "guides": "Guides",
@@ -200,7 +201,7 @@
       "items": {
         "connect": {
           "q": "What does \"connect your agent\" mean?",
-          "a": "easyrender is an MCP server. Add it to Claude Code, Claude Desktop, Cursor, VS Code or any MCP client with your API key, and your agent can turn photos into 3D models on its own. Everything it makes shows up in your web dashboard."
+          "a": "Easy Render is an MCP server. Add it to Claude Code, Claude Desktop, Cursor, VS Code or any MCP client with your API key, and your agent can turn photos into 3D models on its own. Everything it makes shows up in your web dashboard."
         },
         "needAgent": {
           "q": "Do I need an agent to use it?",
@@ -235,8 +236,8 @@
           "a": "Previews are free. A finished 3D model costs {credits} credits, and credits cost {unit} each. Credits never expire. The pricing page lists every pack."
         },
         "what": {
-          "q": "What is easyrender?",
-          "a": "easyrender is a web app that turns one photo of an object into a 3D model. You upload the photo, check a free sheet that shows the object from every angle, and spend credits only if you want the finished model, which you download as GLB and USDZ."
+          "q": "What is Easy Render?",
+          "a": "Easy Render is a web app that turns one photo of an object into a 3D model. You upload the photo, check a free sheet that shows the object from every angle, and spend credits only if you want the finished model, which you download as GLB and USDZ."
         },
         "formats": {
           "q": "Which file formats can I download?",
@@ -250,7 +251,7 @@
     }
   },
   "AgentDemo": {
-    "window": "Your agent · easyrender MCP",
+    "window": "Your agent · Easy Render MCP",
     "illustration": "Illustrative conversation and tool sequence. No request runs on this page.",
     "ask": "Turn this table photo into a 3D model. Show me the preview, then wait for my approval before building.",
     "approval": "In this example, you instruct your agent to wait for approval. Configure that behavior in your client; the paid tool itself does not enforce a confirmation dialog.",
@@ -271,13 +272,11 @@
     "claudeAi": {
       "one": "Open claude.ai → Settings → Connectors → Add custom connector.",
       "two": "Paste this URL as the connector URL.",
-      "three": "Click Connect, sign in to easyrender and allow access. No key needed.",
-      "note": "The same sign-in flow works with any OAuth-capable MCP client. Each connection creates a key you can revoke from Connectors."
+      "three": "Click Connect, sign in to Easy Render and allow access. No key needed."
     },
-    "wallet": "Your web app, API and MCP use the same account wallet. Paid operations use credits from that wallet; connecting or checking your balance costs no easyrender credits. Your AI client may charge separately.",
-    "codexOauth": "These commands open browser sign-in through OAuth. Use the same easyrender account as this dashboard; no API key needs to be pasted.",
+    "codexOauth": "These commands open browser sign-in through OAuth. Use the same Easy Render account as this dashboard; no API key needs to be pasted.",
     "firstPromptTitle": "Your first prompt",
-    "firstPrompt": "Use easyrender to check my credit balance and current operation costs. Do not generate anything or spend credits yet.",
+    "firstPrompt": "Use Easy Render to check my credit balance and current operation costs. Do not generate anything or spend credits yet.",
     "firstPromptNote": "Paste this in your connected client. A successful get_credits result confirms that client can reach your account."
   },
   "Gallery": {
@@ -384,6 +383,8 @@
     },
     "render3d": "Create 3D model · {credits} credits",
     "tryAnother": "Try another photo",
+    "retry": "Retry",
+    "retrying": "Retrying…",
     "showInGallery": "Show in public gallery",
     "finishedOnly": "Finished models only",
     "errors": {
@@ -397,6 +398,7 @@
       "modelFailed": "We couldn’t create the 3D model.",
       "generationFailed": "We couldn’t finish this project.",
       "creditsReturned": "We’ve returned {credits, number} credits to your balance.",
+      "retryPhoto": "We couldn’t reuse the photo. Upload it again.",
       "buildStartRefunded": "We couldn’t start the 3D model. Any credits used to start it were returned.",
       "sheetStartRefunded": "We couldn’t start the new views. Your credits were returned.",
       "redrawStartRefunded": "We couldn’t regenerate the views. Your earlier preview is still there and your credits were returned.",
@@ -410,7 +412,6 @@
     "buyToRedraw": "Buy credits to redraw",
     "materials": {
       "title": "Materials",
-      "hint": "Change how each material looks. Saved changes are included in the GLB and USDZ downloads.",
       "loading": "Reading the materials of this model",
       "loadFailed": "Could not read the materials of this model.",
       "empty": "This model has no materials to edit.",
@@ -450,17 +451,20 @@
         "sheet_redraw": "View correction started",
         "build": "3D build started",
         "material": "Materials changed",
+        "size": "Size changed",
         "sheet_redraw_refund": "View correction refunded",
-        "rebuild_standard": "Rebuilt in Standard, credits returned"
+        "rebuild_standard": "Rebuilt in Standard, credits returned",
+        "sheet_tile": "View redrawn",
+        "sheet_tile_refund": "View redraw refunded"
       },
       "credits": "{credits} credits"
     },
     "tabs": {
-      "views": "Views",
       "history": "History",
       "materials": "Materials",
       "use": "Use it",
-      "size": "Size"
+      "size": "Size",
+      "photos": "Photos"
     },
     "review": {
       "title": "What should I check before building?",
@@ -489,6 +493,49 @@
       "back": "Edit instructions",
       "note": "Other changes (optional)",
       "refunded": "We couldn’t regenerate the views. Your previous preview is still there and we returned {credits, number} credits."
+    },
+    "tiles": {
+      "open": "Fix one view",
+      "title": "Fix a view",
+      "hint": "Click a spot or drag a box, then say what to change. Only the views you pick are redrawn.",
+      "views": {
+        "front": "Front",
+        "frontRight": "Front right",
+        "right": "Right",
+        "backRight": "Back right",
+        "back": "Back",
+        "backLeft": "Back left",
+        "left": "Left",
+        "frontLeft": "Front left",
+        "top": "Top"
+      },
+      "comments": "Comments",
+      "empty": "Nothing pinned yet. Click a spot on a view.",
+      "placeholder": "What should change here?",
+      "add": "Add comment",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "remove": "Remove",
+      "point": "Point",
+      "area": "Area",
+      "commentLabel": "Comment {number}",
+      "redrawTile": "Draw {view} again",
+      "pinTile": "Add a comment on {view}",
+      "drawAgain": "Draw this view again",
+      "submit": "Redraw {count, plural, one {# view} other {# views}}, {credits} credits",
+      "buy": "Buy credits to redraw",
+      "drawing": "Redrawing",
+      "drawingCount": "Redrawing {count, plural, one {# view} other {# views}}",
+      "failedTile": "Couldn’t redraw. Credits returned.",
+      "dismiss": "Dismiss",
+      "tooMany": "A view takes up to {max} comments.",
+      "errors": {
+        "start": "We couldn’t start the redraw. Try again.",
+        "startRefunded": "We couldn’t start the redraw. Your credits were returned.",
+        "busy": "That view is already being redrawn.",
+        "failed": "A view could not be redrawn. Your credits were returned and the old view is still there."
+      }
     },
     "nextSteps": {
       "choose": "How would you like to use it?",
@@ -567,7 +614,6 @@
       "readyTitle": "Your 3D model is ready",
       "readyBody": "Rotate your model, check the materials and choose how to use it.",
       "failedTitle": "The project didn’t finish",
-      "failedBody": "See the details below.",
       "connection": "We couldn’t check the status. We’ll retry automatically.",
       "buildCost": "Creating the 3D model uses {credits} credits.",
       "correctingTitle": "Regenerating your views",
@@ -576,7 +622,8 @@
       "paidSheetBody": "You can review the views here when they’re ready.",
       "photoOnlyTitle": "Your photo is ready",
       "photoOnlyBody": "This project can build a 3D model directly from your photo.",
-      "creditBalance": "You have {balance} credits. This model needs {credits}."
+      "creditBalance": "You have {balance} credits. This model needs {credits}.",
+      "elapsed": "Running for {time}"
     },
     "modelLoading": "Loading 3D model…",
     "modelLoadError": "The 3D model could not load. Reload the page to try again.",
@@ -584,10 +631,16 @@
     "sheetLoadError": "The angle sheet could not load. Reload the page to try again.",
     "repeatedViewsFailure": "We could not generate distinct angles. Try another photo. Any credits charged were refunded.",
     "inconsistentStructureFailure": "The generated angles changed the shape of your object. Try another photo. Any credits charged were refunded.",
+    "safetyRefusalFailure": "We couldn’t create this from that photo. Try another photo. Any credits charged were refunded.",
     "downloadGlb": "Download GLB",
     "downloadUsdz": "USDZ for Apple",
+    "downloadFormat": "Download {format}",
+    "otherFormats": "Other formats",
     "rebuildStandard": "Rebuild in Standard, {credits, number} credits back",
-    "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once."
+    "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once.",
+    "backToLibrary": "Back to Library",
+    "openFullPage": "Open as a full page",
+    "close": "Close"
   },
   "PromptBar": {
     "steps": {
@@ -597,7 +650,7 @@
       "prepare": "Preparing your 3D preview"
     },
     "errors": {
-      "type": "Attach a JPEG, PNG or WebP photo.",
+      "type": "Attach a JPEG, PNG, WebP or AVIF photo.",
       "noPhoto": "Attach a photo of the object or building first.",
       "upload": "We couldn’t upload the photo. Try again.",
       "unreadable": "Could not read this photo",
@@ -648,8 +701,7 @@
     "stillWaiting": "{count, plural, one {# item is} other {# items are}} still waiting.",
     "empty": {
       "title": "Drop your catalog photos here",
-      "body": "One photo per product. Each one gets a free preview, then generate them all in 3D at once.",
-      "cost": "Previews are free. 3D costs {credits} credits per item."
+      "body": "One photo per product. Each one gets a free preview, then generate them all in 3D at once."
     },
     "filters": {
       "all": "All",
@@ -690,7 +742,8 @@
       "outOfCredits": "Out of credits. Buy more to generate the rest.",
       "someFailed": "Some items could not start",
       "connection": "Some items could not start. Check your connection and try again.",
-      "sheetOutOfCredits": "Not enough credits for an angle sheet. Buy more to continue."
+      "sheetOutOfCredits": "Not enough credits for an angle sheet. Buy more to continue.",
+      "refresh": "We couldn’t refresh your renders. Trying again."
     },
     "generateSheet": "Angles · {credits}",
     "sheetAlt": "Every angle of {name}",
@@ -707,7 +760,6 @@
     "retrying": "Retrying…",
     "dismiss": "Dismiss",
     "estimate": {
-      "prices": "Previews are free. 3D costs {credits} credits per item.",
       "previewing": "{count, plural, one {# preview} other {# previews}} in progress.",
       "all": "Build {count, plural, one {# item} other {# items}} in 3D: {credits} of your {balance} credits.",
       "short": "Short by {credits} credits. Buy more"
@@ -745,21 +797,14 @@
         "generic": "Could not save the folder. Try again.",
         "move": "Could not move the item. Try again."
       }
-    }
+    },
+    "failedNote": "Failed. Any credits charged were refunded."
   },
   "ProductViews": {
-    "metaTitle": "Product views · Easy Render",
+    "metaTitle": "Photos · Easy Render",
     "title": "Product photos",
-    "subtitle": "Turn one photo into nine product images on a white background.",
-    "choose": "Choose a product photo",
-    "chooseHint": "JPEG, PNG or WebP. Show the whole product.",
-    "noteLabel": "Describe the product (optional)",
-    "notePlaceholder": "Matte black metal frame, oak seat",
     "create": "Create product photos · {credits} credits",
     "buyCredits": "Buy credits to make product views",
-    "aiNote": "Views are AI-generated from your photo. Hidden sides are inferred, so check each view against the real product and polish any that is off.",
-    "recents": "Your product photos",
-    "empty": "No product photos yet. Upload a photo to create your first set.",
     "untitled": "Untitled product",
     "viewsReady": "{count} views ready",
     "progress": "{ready} of {total} views ready",
@@ -807,7 +852,6 @@
       "duplicate": "looks like another view"
     },
     "errors": {
-      "unreadable": "Could not read this photo",
       "create": "Could not make the product views. Try again in a minute.",
       "polish": "Could not polish this view. Try again in a minute.",
       "render": "Could not start the 3D render.",
@@ -815,7 +859,8 @@
       "polishRefunded": "We couldn’t correct this photo. Your credits were returned."
     },
     "creditBalance": "You have {balance} credits. This step needs {credits}.",
-    "buyToBuild": "Buy credits to create the 3D model"
+    "buyToBuild": "Buy credits to create the 3D model",
+    "failedShort": "Failed. Credits refunded."
   },
   "DashboardNav": {
     "overview": "Overview",
@@ -823,13 +868,11 @@
     "connectors": "Connectors",
     "credits": "Credits",
     "account": "Account",
-    "views": "Product photos",
     "profile": "Profile",
     "admin": "Admin",
     "agent": "Agent"
   },
   "AppShell": {
-    "model": "Model",
     "navLabel": "App navigation",
     "sidebar": "Sidebar",
     "collapseSidebar": "Collapse sidebar",
@@ -844,13 +887,22 @@
       "ready": "Ready",
       "failed": "Failed"
     },
-    "breadcrumb": "Breadcrumb",
     "panel": {
       "title": "Renders",
-      "ready": "Ready",
-      "inProgress": "In progress",
-      "needsAttention": "Needs attention",
-      "empty": "Renders show up here as you make them."
+      "actions": {
+        "rename": "Rename",
+        "delete": "Delete",
+        "more": "Actions for {name}",
+        "error": "That didn’t work. Try again.",
+        "busy": "This render is still being drawn. Delete it when it finishes.",
+        "renameTitle": "Rename render",
+        "nameLabel": "Name",
+        "save": "Save",
+        "cancel": "Cancel",
+        "deleteTitle": "Delete “{name}”?",
+        "deleteBody": "It leaves your account and its links stop working. Credits you spent or got back stay as they are.",
+        "untitled": "Untitled"
+      }
     },
     "preview": {
       "open": "Open",
@@ -860,8 +912,6 @@
       "neverUsed": "Not used yet",
       "signedIn": "Signed in",
       "credits": "Credits",
-      "inProgress": "In progress",
-      "ready": "Ready",
       "models": "Models",
       "building": "Building",
       "needYou": "Need you",
@@ -870,75 +920,16 @@
       "byAgents": "By agents",
       "balance": "Balance",
       "sheet": "Angle sheet",
-      "build": "Build 3D",
-      "agent": "Ask in plain words. Previews are free and paid steps ask first."
-    },
-    "toggleContext": "Toggle parts panel",
-    "context": {
-      "title": "Parts"
+      "build": "Build 3D"
     },
     "settings": {
-      "title": "Settings",
-      "profile": "Name, referral, emails",
-      "credits": "Balance and packs",
-      "connectors": "Agents, stores, automations"
+      "title": "Settings"
     }
-  },
-  "AppHome": {
-    "upload": "Upload a photo",
-    "heading": "Create a 3D model from a photo",
-    "hint": "JPG, PNG or WebP, up to 4 MB. You can also paste.",
-    "dropOverlay": "Drop photo to attach",
-    "uploading": "Uploading…",
-    "errors": {
-      "type": "Use a JPG, PNG or WebP photo.",
-      "upload": "The upload failed. Try again.",
-      "unreadable": "Could not read this photo."
-    },
-    "costNote": "Free preview. Creating the 3D model uses credits."
   },
   "NotFound": {
     "title": "Page not found",
     "description": "That page does not exist or has moved.",
     "home": "Go to the home page"
-  },
-  "Dashboard": {
-    "metaTitle": "Dashboard · Easy Render",
-    "title": "Dashboard",
-    "description": "Everything your agents and you have generated, in one place.",
-    "openLibrary": "Open library",
-    "justNow": "just now",
-    "tiles": {
-      "credits": "Credits",
-      "models": "3D models",
-      "inProgress": "In progress",
-      "byAgent": "Made by your agents"
-    },
-    "connect": {
-      "title": "Connect your agent",
-      "noKey": "Create a key on the Connectors page, paste the snippet into your agent, then ask it for 3D models. They will show up here.",
-      "unused": "You have a key but no agent has used it yet. Paste the snippet into your agent with your key.",
-      "createKey": "Create my key",
-      "manageKeys": "Manage keys"
-    },
-    "recent": {
-      "title": "Recent generations",
-      "description": "From your agents, the API and the web app.",
-      "empty": "Nothing yet. Ask your agent for a 3D model, or <link>upload photos to your library</link>."
-    },
-    "untitled": "Untitled render",
-    "source": {
-      "mcp": "Agent",
-      "api": "API",
-      "web": "Web"
-    },
-    "status": {
-      "drafting": "Drawing angles",
-      "preview_ready": "Preview ready",
-      "rendering": "Building 3D",
-      "ready": "3D ready",
-      "failed": "Failed"
-    }
   },
   "Connectors": {
     "metaTitle": "Connectors · Easy Render",
@@ -949,17 +940,14 @@
     "soon": {
       "shopify": {
         "title": "Shopify",
-        "body": "Request access to the Shopify app to create models from product photos and add an AR block to your theme.",
         "status": "By invitation"
       },
       "woo": {
         "title": "WooCommerce and PrestaShop",
-        "body": "Package and install the plugin for your platform. Use an API key to create models and show them on product pages.",
         "status": "Manual installation"
       },
       "listings": {
-        "title": "Listing sites",
-        "body": "Push models to your real estate listings and portals."
+        "title": "Listing sites"
       }
     },
     "setup": "See setup",
@@ -977,14 +965,11 @@
     },
     "connect": {
       "title": "Connect your agent",
-      "created": "Your new key is filled into the API key snippets below. Copy it now: the key will not be shown again.",
-      "noKeys": "Use claude.ai or Codex to connect with browser sign-in. For the API key setup options, create a key and copy the snippet.",
-      "hasKeys": "For API key setup, replace {placeholder} with one of your keys. The claude.ai and Codex tabs use browser sign-in instead."
+      "created": "Your new key is filled into the API key snippets below. Copy it now: the key will not be shown again."
     },
     "createMyKey": "Create my key",
     "keys": {
       "title": "API keys",
-      "description": "One key per agent or tool, so you can see which one is in use and revoke it alone. Renders made with a key spend your credits.",
       "namePlaceholder": "Key name, e.g. Claude Code",
       "create": "Create",
       "none": "No keys yet.",
@@ -1030,13 +1015,11 @@
     "billing": "Billing",
     "referral": {
       "title": "Invite friends",
-      "description": "Share your link. When someone signs up with it and verifies their email, they get {welcome} credits. After that you earn {back, plural, one {# credit} other {# credits}} for every {spend} credits they spend.",
       "linkLabel": "Your referral link",
       "copy": "Copy link",
       "copied": "Copied",
       "copyError": "Could not copy. Select the link and copy it.",
       "stats": "{rewarded} joined · {pending} waiting to verify · {credits} credits earned",
-      "limit": "You earn from up to {max} friends.",
       "verifyFirst": "Verify your email to get your referral link."
     }
   },
@@ -1054,7 +1037,6 @@
     "bestValue": "Best value",
     "payg": {
       "title": "Pay as you go",
-      "description": "Buy the credits you need.",
       "note": "per credit",
       "features": {
         "downloads": "GLB and USDZ downloads",
@@ -1063,7 +1045,6 @@
       }
     },
     "pro": {
-      "description": "{credits} credits every month, about {count} models.",
       "note": "per month",
       "features": {
         "credits": "{credits} credits added each month",
@@ -1074,7 +1055,6 @@
     },
     "enterprise": {
       "title": "Enterprise",
-      "description": "Volume pricing, invoicing and a direct line to the team.",
       "price": "Custom",
       "features": {
         "volume": "Volume credit pricing",
@@ -1084,11 +1064,10 @@
       },
       "cta": "Book a call"
     },
-    "metaTitle": "Pricing: pay per 3D model · easyrender",
+    "metaTitle": "Credits · Easy Render",
     "metaDescription": "Previews are free. A finished 3D model costs {credits} credits ({price}) and credits never expire. Pay as you go, or go Pro for {proCredits} credits a month.",
     "topUp": {
       "title": "Top up credits",
-      "description": "Buy extra credits at your {plan} plan’s rate, without changing your plan. The total is rounded to the nearest cent.",
       "noExpiry": "Top-up credits never expire."
     },
     "checkoutConfirmed": "Payment confirmed. We added {credits} credits to your balance.",
@@ -1099,7 +1078,7 @@
     "backToPhotos": "Back to your catalogue photos"
   },
   "Pricing": {
-    "metaTitle": "Pricing: pay per 3D model · easyrender",
+    "metaTitle": "Pricing: pay per 3D model · Easy Render",
     "metaDescription": "Previews are free. A finished 3D model costs {credits} credits ({price}) and credits never expire. Pay as you go, or go Pro for {proCredits} credits a month.",
     "home": "Home",
     "breadcrumb": "Pricing",
@@ -1232,7 +1211,7 @@
     },
     "google": "Continue with Google",
     "or": "or",
-    "legalNotice": "By creating an account, you agree to the <terms>Terms of Service</terms>. Read our <privacy>Privacy Policy</privacy> to understand how we use your data.",
+    "legalNotice": "By continuing, you agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
     "metaSignIn": "Sign in",
     "metaSignUp": "Create account",
     "referral": {
@@ -1498,9 +1477,9 @@
       "hull": "Convex hull"
     },
     "engines": {
-      "trellis": "TRELLIS",
-      "trellisSheet": "TRELLIS + angle sheet",
-      "tripo": "Tripo H3.1"
+      "trellis": "Standard 3D",
+      "trellisSheet": "Standard 3D + angle sheet",
+      "tripo": "Detailed 3D"
     }
   },
   "Hub": {
@@ -1594,7 +1573,7 @@
       "promo": {
         "title": "One photo doesn’t show it all.",
         "button": "Try your photo free",
-        "disclosure": "Free preview. The 3D model is paid.",
+        "disclosure": "Free preview with a free account, no card. The 3D model is paid in credits.",
         "solution": "Create in 3D. Explore every angle.",
         "visual": "Visual demonstration: an armchair appears in a room and is shown from different angles",
         "play": "Play demonstration",
@@ -1628,6 +1607,9 @@
         "tools": "Compare tools",
         "methods": "Compare methods"
       }
+    },
+    "topicGuides": {
+      "title": "Related guides"
     }
   },
   "Models": {
@@ -1638,7 +1620,7 @@
     "eyebrow": "Models",
     "title": "How Easy Render turns your photo into a 3D model",
     "description": "First we generate a free preview from several angles. When you choose to create the 3D model, we redraw the views at higher resolution and use them to build the textured file.",
-    "provider": "All three models run on Replicate.",
+    "provider": "We use the best image and 3D models available and switch when better ones ship.",
     "stepLabel": "Step {number}",
     "settingsTitle": "Settings",
     "sheet": {
@@ -1723,7 +1705,6 @@
       "emptyBody": "We’ll publish the results of our first test here.",
       "photos": "{photos} photos",
       "overall": "Overall pass rate",
-      "models": "{sheet}, then {build}",
       "passed": "{passed} of {total}",
       "report": "Full report"
     },
@@ -1781,9 +1762,7 @@
     "loading": "Loading…",
     "notInShopify": "Open this page from your Shopify admin.",
     "error": "Something went wrong: {message}",
-    "connectBody": "Connect your Easy Render account. Models for this store are paid with credits from that account.",
-    "connectButton": "Connect your Easy Render account",
-    "connectWaiting": "Finished? This page updates by itself.",
+    "connectButton": "Use an existing Easy Render account",
     "generate": "Generate 3D for {count} products ({credits} credits)",
     "starting": "Sending products… {count} sent",
     "balance": "Balance: {credits} credits",
@@ -1831,7 +1810,7 @@
   },
   "ShopifyConnect": {
     "title": "Connect {shop} to Easy Render",
-    "body": "Models for this store will be paid with credits from your Easy Render account.",
+    "body": "Models for this store will be paid with credits from your Easy Render account. Credits already bought for this store move to it.",
     "signIn": "Sign in to continue",
     "button": "Connect store",
     "done": "Connected. Go back to Shopify and open the app.",
@@ -1840,9 +1819,6 @@
   },
   "AdminAnalytics": {
     "title": "Admin analytics",
-    "eyebrow": "Easy Render / internal intelligence",
-    "description": "Acquisition, revenue and product health. Every number carries its source.",
-    "internal": "Internal · restricted access",
     "labels": {
       "overview": "Overview",
       "revenue": "Revenue",
@@ -1851,8 +1827,11 @@
       "product": "Product usage",
       "icp": "Customer profile",
       "health": "Data sources & health",
-      "giftCredits": "Regalar créditos",
+      "giftCredits": "Gift credits",
       "adminNav": "Admin navigation",
+      "experiments": "Experiments",
+      "backToApp": "Back to app",
+      "more": "More",
       "all": "All",
       "auto": "Auto",
       "day": "Day",
@@ -2141,7 +2120,9 @@
       "checkoutWithoutPayment": "Credit checkout without later payment",
       "paidAfterCheckout": "Accounts with later payment",
       "paidSignupFunnelScope": "New paid-search accounts in the selected window, grouped by first-touch campaign. Counts unique accounts through period end. A claimed preview may precede signup. Checkout means a credit-purchase session created after signup and preview; it does not prove Stripe was opened. Subscription checkout starts are not stored here. Later payment means any positive payment after that credit checkout, not necessarily payment for that session. No anonymous-visitor conversion rate is inferred.",
-      "renderGallery": "Renders gallery"
+      "renderGallery": "Renders gallery",
+      "customers": "Customers",
+      "definition": "What this means"
     }
   },
   "CreditInvite": {
@@ -2179,7 +2160,7 @@
     "copied": "Copied",
     "copyError": "Copy failed. Select the link and copy it manually.",
     "invalid_campaign": "Enter a campaign name of up to 120 characters.",
-    "offer": "You have {credits, number} credits to try EasyRender",
+    "offer": "You have {credits, number} credits to try Easy Render",
     "offerDescription": "Create an account with the email you prefer. Verify it to claim your credits.",
     "signUp": "Create account",
     "signIn": "Sign in",
@@ -2192,46 +2173,46 @@
     "legacyOfferDescription": "Use the email that received the invitation. Verify it to claim your credits."
   },
   "AdminGift": {
-    "title": "Regalar créditos",
-    "eyebrow": "Easy Render / administración",
-    "description": "Busca una cuenta, revisa sus movimientos y añade créditos con un motivo registrado.",
-    "internal": "Interno · acceso restringido",
-    "findTitle": "Buscar cuenta",
-    "findDescription": "Introduce el correo electrónico exacto de la persona.",
-    "email": "Correo electrónico",
-    "find": "Buscar usuario",
-    "searching": "Buscando…",
-    "balance": "Saldo actual · créditos",
-    "recentLedger": "Últimos movimientos",
-    "noEntries": "No hay movimientos todavía.",
-    "date": "Fecha",
-    "movement": "Créditos",
-    "ledgerReason": "Motivo",
-    "emptyState": "Busca una cuenta para ver su saldo y sus últimos movimientos.",
-    "giftTitle": "Añadir créditos",
-    "giftDescription": "El saldo se actualiza al confirmar y el movimiento queda registrado.",
-    "amount": "Cantidad de créditos",
+    "title": "Gift credits",
+    "eyebrow": "Easy Render / admin",
+    "description": "Find an account, review its movements and add credits with a recorded reason.",
+    "internal": "Internal · restricted access",
+    "findTitle": "Find an account",
+    "findDescription": "Enter the person’s exact email address.",
+    "email": "Email",
+    "find": "Find user",
+    "searching": "Searching…",
+    "balance": "Current balance · credits",
+    "recentLedger": "Latest movements",
+    "noEntries": "No movements yet.",
+    "date": "Date",
+    "movement": "Credits",
+    "ledgerReason": "Reason",
+    "emptyState": "Find an account to see its balance and latest movements.",
+    "giftTitle": "Add credits",
+    "giftDescription": "The balance updates when you confirm, and the movement is recorded.",
+    "amount": "Number of credits",
     "amountHint": "Max {max} credits (≈{models} 3D models).",
-    "reason": "Motivo (obligatorio)",
-    "review": "Revisar regalo",
-    "confirmTitle": "Confirmar regalo de créditos",
-    "confirmDescription": "Comprueba la cuenta, la cantidad y el motivo antes de continuar.",
-    "cancel": "Cancelar",
-    "confirm": "Confirmar y regalar",
-    "granting": "Añadiendo…",
-    "success": "Créditos añadidos correctamente. Nuevo saldo: {balance} créditos.",
-    "duplicate": "Esta solicitud ya se había procesado. Saldo actual: {balance} créditos.",
-    "invalid_email": "Introduce un correo electrónico válido.",
+    "reason": "Reason (required)",
+    "review": "Review gift",
+    "confirmTitle": "Confirm credit gift",
+    "confirmDescription": "Check the account, the amount and the reason before continuing.",
+    "cancel": "Cancel",
+    "confirm": "Confirm and gift",
+    "granting": "Adding…",
+    "success": "Credits added. New balance: {balance} credits.",
+    "duplicate": "This request was already processed. Current balance: {balance} credits.",
+    "invalid_email": "Enter a valid email address.",
     "invalid_amount": "Enter a whole number between 1 and {max}.",
-    "invalid_reason": "Introduce un motivo de hasta 500 caracteres.",
-    "invalid_key": "La solicitud no es válida. Vuelve a revisar el regalo.",
-    "not_found": "No encontramos ninguna cuenta con ese correo.",
-    "requestFailed": "No se pudo completar la solicitud. Inténtalo de nuevo."
+    "invalid_reason": "Enter a reason of up to 500 characters.",
+    "invalid_key": "The request is not valid. Review the gift again.",
+    "not_found": "We could not find an account with that email.",
+    "requestFailed": "The request could not be completed. Try again."
   },
   "McpLanding": {
     "meta": {
       "title": "Image to 3D MCP server for AI agents · Easy Render",
-      "description": "Connect Claude, Cursor or VS Code to easyrender. Turn product photos into 3D models through MCP: review the free preview and download the GLB when ready."
+      "description": "Connect Claude, Cursor or VS Code to Easy Render. Turn product photos into 3D models through MCP: review the free preview and download the GLB when ready."
     },
     "hero": {
       "title": "Image-to-3D MCP server for AI agents",
@@ -2334,7 +2315,7 @@
       "body": "The agent should show the views and the actual remaining cost, then use the budget you approve. If a request times out, it checks the same render before retrying.",
       "steps": {
         "install": "Run the command in your project and choose a compatible agent.",
-        "connect": "Connect your easyrender account using the MCP setup above.",
+        "connect": "Connect your Easy Render account using the MCP setup above.",
         "ask": "Attach a product photo and tell your agent what to create and when it may spend credits."
       },
       "source": "Read the skill on GitHub",
@@ -2344,7 +2325,7 @@
       "copyError": "Could not copy. Select and copy the command manually.",
       "requirement": "The installer needs Node.js and npm. Your client must support Agent Skills. You can also copy the skill folder from GitHub. Connect your Easy Render account separately.",
       "exampleLabel": "Try this with your photo",
-      "example": "Use the easyrender-image-to-3d skill to turn this product photo into a GLB. Show me the preview and cost before spending any credits.",
+      "example": "Use the Easy Render-image-to-3d skill to turn this product photo into a GLB. Show me the preview and cost before spending any credits.",
       "cost": "The skill is open source under the MIT license. Check the current cost with your agent before approving a build; your AI client may charge separately. Instructions are in English, and the agent can respond in your language."
     }
   },
@@ -2517,7 +2498,7 @@
       },
       "evidence": {
         "title": "What you can inspect",
-        "provenance": "These files are unchanged copies of an existing public easyrender table render. The source photo, angle sheet and GLB belong to that same render. This is a pre-generated sample, not a live API or MCP recording.",
+        "provenance": "These files are unchanged copies of an existing public Easy Render table render. The source photo, angle sheet and GLB belong to that same render. This is a pre-generated sample, not a live API or MCP recording.",
         "measurementTitle": "Generation status",
         "measurement": "This existing example has no verified end-to-end duration. Follow your own render status to know when its files are ready."
       }
@@ -2680,7 +2661,6 @@
   },
   "ConnectionCheck": {
     "title": "Check your API key",
-    "description": "Confirm which account and permissions this key uses. This check does not generate anything or spend credits.",
     "verifyNew": "Verify new key",
     "keyLabel": "Or paste an existing API key",
     "checking": "Checking…",
@@ -2756,13 +2736,13 @@
     "requestedLanguage": "Requested email language: {language}"
   },
   "MailingSystem": {
-    "confirmSubject": "Confirm your practical 3D emails · easyrender",
+    "confirmSubject": "Confirm your practical 3D emails · Easy Render",
     "confirmBody": "You asked for practical ideas to help you show your products more clearly: stories, examples and small exercises you can apply to your next project.\n\nConfirm below to receive up to six emails over the next 30 days, starting with your first confirmation. This series does not subscribe you to a newsletter or future offers.\n\nIf you did not request these emails, you can ignore this message.",
     "confirmAction": "Send me the practical ideas",
     "footerReason": "You receive this educational series because you requested and confirmed it. It ends 30 days after your first confirmation.",
     "unsubscribeLabel": "Stop these emails",
     "preferencesLabel": "Manage email preferences",
-    "educationalActionLabel": "Continue in easyrender",
+    "educationalActionLabel": "Continue in Easy Render",
     "lang": "en",
     "signature": "Jorge Rodríguez\neasyrender",
     "confirmTitle": "A closer look at your products.",
@@ -2772,19 +2752,19 @@
     "ecommerce_d00": {
       "subject": "Eight photos of the bag. This view was missing.",
       "preheader": "Start with a question your product page still leaves unanswered.",
-      "body": "Welcome to easyrender. These emails share ways to help people understand a product through its images and make an informed choice.\n\nIllustrative story.\n\nLaura runs a handbag shop. She has prepared eight photos of one bag: beside a plant, on a table, in beautiful light.\n\nThen a message arrives:\n\n“What does the back look like?”\n\nShe opens the product page. None of the photos shows it.\n\nLaura looks through other questions and finds three different needs:\n\n“What does the back look like?” → a rear view or a way to explore the shape.\n\n“Will my laptop fit?” → reliable internal measurements.\n\n“How does it open?” → a demonstration of the fastening.\n\nYou can use the same distinction for your product. The buyer’s question helps you choose what to show.\n\nIf they need to explore its shape, that can guide a small 3D test. If they need a measurement, provide it from a reliable source.\n\nLaura’s next image now had a specific job.\n\nChoose one product page and complete: “My buyer needs to see ___ to decide ___.”",
+      "body": "Welcome to Easy Render. These emails share ways to help people understand a product through its images and make an informed choice.\n\nIllustrative story.\n\nLaura runs a handbag shop. She has prepared eight photos of one bag: beside a plant, on a table, in beautiful light.\n\nThen a message arrives:\n\n“What does the back look like?”\n\nShe opens the product page. None of the photos shows it.\n\nLaura looks through other questions and finds three different needs:\n\n“What does the back look like?” → a rear view or a way to explore the shape.\n\n“Will my laptop fit?” → reliable internal measurements.\n\n“How does it open?” → a demonstration of the fastening.\n\nYou can use the same distinction for your product. The buyer’s question helps you choose what to show.\n\nIf they need to explore its shape, that can guide a small 3D test. If they need a measurement, provide it from a reliable source.\n\nLaura’s next image now had a specific job.\n\nChoose one product page and complete: “My buyer needs to see ___ to decide ___.”",
       "action": "Choose one product page and complete: “My buyer needs to see ___ to decide ___.”"
     },
     "ecommerce_d02": {
       "subject": "Laura’s favourite bag had to wait",
       "preheader": "Three conditions for choosing a small 3D test.",
-      "body": "Illustrative story.\n\nLaura was going to try 3D with the most striking bag in her shop. Then she looked at the data.\n\nIt received few visits. Another bag prompted questions about the shape of its pockets, and she had good photos to check it against.\n\nShe chose the second one.\n\nFor a small test, look for three things together: a specific visual question, a product that already gets attention, and enough references to review the result.\n\nLaura’s brief read:\n\n“Product: bag with a side pocket. Question: how far the pocket projects. Check: its profile and fastening position. References: photos of the actual product. Destination: its product page.”\n\nYou can adapt this example. If you have not chosen a product, it gives you a starting point. If you already have a model, use it to identify the question you want to evaluate.\n\nYou can prepare that test in easyrender. Before any paid step, check the current cost and decide how much you want to spend evaluating this case. One product can teach you something before you commit to a catalogue.\n\nWrite a test brief naming the product, question, detail to review and real reference.",
+      "body": "Illustrative story.\n\nLaura was going to try 3D with the most striking bag in her shop. Then she looked at the data.\n\nIt received few visits. Another bag prompted questions about the shape of its pockets, and she had good photos to check it against.\n\nShe chose the second one.\n\nFor a small test, look for three things together: a specific visual question, a product that already gets attention, and enough references to review the result.\n\nLaura’s brief read:\n\n“Product: bag with a side pocket. Question: how far the pocket projects. Check: its profile and fastening position. References: photos of the actual product. Destination: its product page.”\n\nYou can adapt this example. If you have not chosen a product, it gives you a starting point. If you already have a model, use it to identify the question you want to evaluate.\n\nYou can prepare that test in Easy Render. Before any paid step, check the current cost and decide how much you want to spend evaluating this case. One product can teach you something before you commit to a catalogue.\n\nWrite a test brief naming the product, question, detail to review and real reference.",
       "action": "Write a test brief naming the product, question, detail to review and real reference."
     },
     "ecommerce_d05": {
       "subject": "What to check when the product starts turning",
       "preheader": "A published case and a question for reviewing your own test.",
-      "body": "Published case from Shopify.\n\nRebecca Minkoff added 3D models to its product pages after receiving questions about its products. Shopify reports that visitors who interacted with the models were 27% more likely to place an order than those who did not. This is an observed comparison; those visitors may have had greater purchase intent to begin with.\n\nSource: https://www.shopify.com/case-studies/rebecca-minkoff\n\nFor your test, ask what someone can now understand by turning the product.\n\nIf you wanted to show a side pocket, review that pocket: its shape, position and relationship to the rest of the bag. An impressive rotation that changes this detail does not fulfil the brief.\n\nYour note might read: “The profile is visible; the fastening position matches the reference; the back still needs checking.”\n\nIf you have an easyrender result, this helps you decide whether it suits the intended use. If not, prepare the same checklist from your references before generating it.\n\nAnother brand’s experience suggests a possibility. Your review turns it into a decision about your product.\n\nWrite a review note identifying one checked detail and any information still missing.",
+      "body": "Published case from Shopify.\n\nRebecca Minkoff added 3D models to its product pages after receiving questions about its products. Shopify reports that visitors who interacted with the models were 27% more likely to place an order than those who did not. This is an observed comparison; those visitors may have had greater purchase intent to begin with.\n\nSource: https://www.shopify.com/case-studies/rebecca-minkoff\n\nFor your test, ask what someone can now understand by turning the product.\n\nIf you wanted to show a side pocket, review that pocket: its shape, position and relationship to the rest of the bag. An impressive rotation that changes this detail does not fulfil the brief.\n\nYour note might read: “The profile is visible; the fastening position matches the reference; the back still needs checking.”\n\nIf you have an Easy Render result, this helps you decide whether it suits the intended use. If not, prepare the same checklist from your references before generating it.\n\nAnother brand’s experience suggests a possibility. Your review turns it into a decision about your product.\n\nWrite a review note identifying one checked detail and any information still missing.",
       "action": "Write a review note identifying one checked detail and any information still missing."
     },
     "ecommerce_d10": {
@@ -2796,7 +2776,7 @@
     "ecommerce_d20": {
       "subject": "The second product could take more work",
       "preheader": "Decide what carries over before expanding your test.",
-      "body": "Illustrative story.\n\nLaura had prepared one bag and wanted to continue with a similar one. The references revealed a difference: the second bag had a fastening barely visible in the photos.\n\nThe earlier process could guide her, but it did not resolve that detail.\n\nBefore expanding, she wrote:\n\n“Reuse: the review criteria and destination. Change: the fastening references. Still to estimate: the time needed to check it.”\n\nThat note avoids treating every product as the same amount of work.\n\nIf you have tested a product, use what you observed across preparation, generation, review and adaptation. The useful cost also includes the work needed to accept the result.\n\nIf you have not tested yet, write down what you expect to reuse and leave the rest as unknown. Those are not demonstrated savings.\n\nYou can evaluate another case with easyrender once you know what you want to learn and its current cost. Expanding is easier to judge when you can distinguish repeated work from work that is still new.\n\nFor a possible second product, note what you can reuse, what changes and what remains to be estimated.",
+      "body": "Illustrative story.\n\nLaura had prepared one bag and wanted to continue with a similar one. The references revealed a difference: the second bag had a fastening barely visible in the photos.\n\nThe earlier process could guide her, but it did not resolve that detail.\n\nBefore expanding, she wrote:\n\n“Reuse: the review criteria and destination. Change: the fastening references. Still to estimate: the time needed to check it.”\n\nThat note avoids treating every product as the same amount of work.\n\nIf you have tested a product, use what you observed across preparation, generation, review and adaptation. The useful cost also includes the work needed to accept the result.\n\nIf you have not tested yet, write down what you expect to reuse and leave the rest as unknown. Those are not demonstrated savings.\n\nYou can evaluate another case with Easy Render once you know what you want to learn and its current cost. Expanding is easier to judge when you can distinguish repeated work from work that is still new.\n\nFor a possible second product, note what you can reuse, what changes and what remains to be estimated.",
       "action": "For a possible second product, note what you can reuse, what changes and what remains to be estimated."
     },
     "ecommerce_d28": {
@@ -2808,19 +2788,19 @@
     "furniture_d00": {
       "subject": "The sofa was going in the middle of the room",
       "preheader": "Its position changes what the buyer needs to see.",
-      "body": "Welcome to easyrender. This series will help you prepare furniture presentations that give people useful information for their decision.\n\nIllustrative story.\n\nMateo shows a customer a sofa. Every photo places it against a wall.\n\n“I want it in the middle of the room. Is the back upholstered in the same way?”\n\nFor her, the back would be the first thing people saw when entering.\n\nMateo notes three needs: show that part, confirm the space it occupies, and explain the finish. Each needs a different reference.\n\nYou can apply this example to one piece: “It will stand in the centre of the room, visible from all four sides. I need to show the back and provide verified measurements.”\n\nA 3D model can help people explore the shape. Dimensions need a reliable source, while texture and feel need samples or a suitable description.\n\nBefore your next presentation, consider where the person using the piece will see it from. That simple question can change which view matters most.\n\nDescribe one intended position and the side or detail that matters there.",
+      "body": "Welcome to Easy Render. This series will help you prepare furniture presentations that give people useful information for their decision.\n\nIllustrative story.\n\nMateo shows a customer a sofa. Every photo places it against a wall.\n\n“I want it in the middle of the room. Is the back upholstered in the same way?”\n\nFor her, the back would be the first thing people saw when entering.\n\nMateo notes three needs: show that part, confirm the space it occupies, and explain the finish. Each needs a different reference.\n\nYou can apply this example to one piece: “It will stand in the centre of the room, visible from all four sides. I need to show the back and provide verified measurements.”\n\nA 3D model can help people explore the shape. Dimensions need a reliable source, while texture and feel need samples or a suitable description.\n\nBefore your next presentation, consider where the person using the piece will see it from. That simple question can change which view matters most.\n\nDescribe one intended position and the side or detail that matters there.",
       "action": "Describe one intended position and the side or detail that matters there."
     },
     "furniture_d02": {
       "subject": "Mateo prepared the test before generating",
       "preheader": "One piece, useful references and a criterion you can check.",
-      "body": "Illustrative story.\n\nMateo opened a folder of chair photos. There was a clear front image and two others taken in the shop.\n\nHe almost discarded those two. Then he noticed that one showed the support beneath the seat and the other showed the backrest’s curve.\n\nThey would help him review the result, even if they were not the input image.\n\nHis brief read: “Represent this chair so we can explore its shape. Check the backrest, legs and seat support against photos of the real product.”\n\nYou can prepare a test this way: a familiar piece, a clear input image and references for checking the important details. Separate what you want to show from what you will need to verify.\n\nEven when a workflow uses one image, additional references can help your review. That does not mean the system processes all of them as inputs.\n\nBefore a paid operation in easyrender, check the current cost and define the scope of your test. If you already have a model, use the same brief to guide its review.\n\nPrepare the input image, review references and three features to check for one piece.",
+      "body": "Illustrative story.\n\nMateo opened a folder of chair photos. There was a clear front image and two others taken in the shop.\n\nHe almost discarded those two. Then he noticed that one showed the support beneath the seat and the other showed the backrest’s curve.\n\nThey would help him review the result, even if they were not the input image.\n\nHis brief read: “Represent this chair so we can explore its shape. Check the backrest, legs and seat support against photos of the real product.”\n\nYou can prepare a test this way: a familiar piece, a clear input image and references for checking the important details. Separate what you want to show from what you will need to verify.\n\nEven when a workflow uses one image, additional references can help your review. That does not mean the system processes all of them as inputs.\n\nBefore a paid operation in Easy Render, check the current cost and define the scope of your test. If you already have a model, use the same brief to guide its review.\n\nPrepare the input image, review references and three features to check for one piece.",
       "action": "Prepare the input image, review references and three features to check for one piece."
     },
     "furniture_d05": {
       "subject": "The chair had an extra bar",
       "preheader": "What to check before using a model in a presentation.",
-      "body": "Illustrative story.\n\nMateo turned a chair model and noticed a bar beneath the seat.\n\nThe image looked convincing. But the product photo had no such bar.\n\nHe started comparing it with the specific chair he needed to show.\n\nYou can make that review with three questions: are the same parts present, does it preserve the features that identify the design, and what can you not check yet?\n\nA useful note might read: “Backrest: matches the reference. Lower support: needs review. Back: another photograph is needed to check it.”\n\nWith an easyrender result, the note helps you decide whether it suits the presentation you are preparing. If you do not have a result yet, write the three checks for your next test.\n\nMeasurements need their own reliable sources. A difference that changes the product being sold needs resolving before publication, even when the overall image is attractive.\n\nMateo could explain why this version was not ready for approval. He had a specific detail to investigate.\n\nSort your review or review plan into checked, needs correction and missing information.",
+      "body": "Illustrative story.\n\nMateo turned a chair model and noticed a bar beneath the seat.\n\nThe image looked convincing. But the product photo had no such bar.\n\nHe started comparing it with the specific chair he needed to show.\n\nYou can make that review with three questions: are the same parts present, does it preserve the features that identify the design, and what can you not check yet?\n\nA useful note might read: “Backrest: matches the reference. Lower support: needs review. Back: another photograph is needed to check it.”\n\nWith an Easy Render result, the note helps you decide whether it suits the presentation you are preparing. If you do not have a result yet, write the three checks for your next test.\n\nMeasurements need their own reliable sources. A difference that changes the product being sold needs resolving before publication, even when the overall image is attractive.\n\nMateo could explain why this version was not ready for approval. He had a specific detail to investigate.\n\nSort your review or review plan into checked, needs correction and missing information.",
       "action": "Sort your review or review plan into checked, needs correction and missing information."
     },
     "furniture_d10": {
@@ -2832,7 +2812,7 @@
     "furniture_d20": {
       "subject": "The next chair was not quite as simple",
       "preheader": "Decide what to repeat across a collection.",
-      "body": "Illustrative story.\n\nMateo wanted to extend his test to a collection. The first chair had a simple structure. The next added arms and openings in its backrest.\n\nBefore repeating the same brief, he compared the differences.\n\nHe kept the destination and review method. He changed the detail list: the arms, openings and their positions now needed checking too.\n\nThis is a practical way to prepare a collection. Group pieces by features that affect their review, then choose a representative from each group before assuming they require equal work.\n\nYour note might read: “Group: chairs with arms. Shared criterion: commercial presentation. Additional review: joints and openings. Time needed: still to be observed.”\n\nIf you have already tested, use what you learned. If not, the note lets you anticipate differences without claiming savings you have not measured.\n\nRepeating a process in easyrender is easier to evaluate when you know what stays the same and what changes for each piece.\n\nGroup two or three pieces by review difficulty and choose a representative from one group.",
+      "body": "Illustrative story.\n\nMateo wanted to extend his test to a collection. The first chair had a simple structure. The next added arms and openings in its backrest.\n\nBefore repeating the same brief, he compared the differences.\n\nHe kept the destination and review method. He changed the detail list: the arms, openings and their positions now needed checking too.\n\nThis is a practical way to prepare a collection. Group pieces by features that affect their review, then choose a representative from each group before assuming they require equal work.\n\nYour note might read: “Group: chairs with arms. Shared criterion: commercial presentation. Additional review: joints and openings. Time needed: still to be observed.”\n\nIf you have already tested, use what you learned. If not, the note lets you anticipate differences without claiming savings you have not measured.\n\nRepeating a process in Easy Render is easier to evaluate when you know what stays the same and what changes for each piece.\n\nGroup two or three pieces by review difficulty and choose a representative from one group.",
       "action": "Group two or three pieces by review difficulty and choose a representative from one group."
     },
     "furniture_d28": {
@@ -2844,31 +2824,31 @@
     "agency_d00": {
       "subject": "The client asked for a render. They needed a deliverable.",
       "preheader": "One sentence can turn a vague brief into something that can be approved.",
-      "body": "Welcome to easyrender. These emails share ideas for taking a visual asset from the brief to a deliverable your client can use.\n\nIllustrative story.\n\nInés is preparing a quote. She has written “3D product model”.\n\nHer client asks:\n\n“What does that include for the product page?”\n\nThey are discussing the same item, but have not agreed on the deliverable.\n\nShe rewrites the proposal: “We will prepare a representation of this product to review its shape. Delivery will include the agreed file, the reference used and the checks carried out in the intended destination.”\n\nYou can use that distinction to describe your own work: the product, its use and evidence that it is ready for that use.\n\nIf easyrender produces part of the work, this definition helps you review the result and explain what your service includes. Formats, adaptations and conditions must match what you actually deliver.\n\nInés could now ask the client whether that was the deliverable they needed.\n\nRewrite one brief in a sentence naming the product, intended use and specific deliverable.",
+      "body": "Welcome to Easy Render. These emails share ideas for taking a visual asset from the brief to a deliverable your client can use.\n\nIllustrative story.\n\nInés is preparing a quote. She has written “3D product model”.\n\nHer client asks:\n\n“What does that include for the product page?”\n\nThey are discussing the same item, but have not agreed on the deliverable.\n\nShe rewrites the proposal: “We will prepare a representation of this product to review its shape. Delivery will include the agreed file, the reference used and the checks carried out in the intended destination.”\n\nYou can use that distinction to describe your own work: the product, its use and evidence that it is ready for that use.\n\nIf Easy Render produces part of the work, this definition helps you review the result and explain what your service includes. Formats, adaptations and conditions must match what you actually deliver.\n\nInés could now ask the client whether that was the deliverable they needed.\n\nRewrite one brief in a sentence naming the product, intended use and specific deliverable.",
       "action": "Rewrite one brief in a sentence naming the product, intended use and specific deliverable."
     },
     "agency_d02": {
       "subject": "Before the catalogue, one piece they could approve",
       "preheader": "An example of a pilot with a clear beginning and end.",
-      "body": "Illustrative story.\n\nInés’s client wanted an entire catalogue prepared. Some products had details that were hard to see in their photos.\n\nShe proposed starting with one representative piece and agreeing how it would be approved.\n\nHer note read: “Product: chair with arms. Use: commercial presentation. Reference: approved photographs. We will review the shape, visible parts and file in the agreed destination. The catalogue owner will approve it.”\n\nThe brief is small, but it allows the team to observe preparation, results and review work.\n\nYou can adapt it for your own test or a client project. Choose a piece that teaches you something about the catalogue. Picking only the easiest one may leave later work undiscovered.\n\nBefore producing it with easyrender, gather references for checking the details and review the current cost of any paid operation. Agreeing to the pilot does not approve work on the whole catalogue.\n\nIf you already have a generated piece, the same criteria can identify what needs checking before you present it.\n\nWrite a one-piece brief covering use, references, approval criteria and the person responsible.",
+      "body": "Illustrative story.\n\nInés’s client wanted an entire catalogue prepared. Some products had details that were hard to see in their photos.\n\nShe proposed starting with one representative piece and agreeing how it would be approved.\n\nHer note read: “Product: chair with arms. Use: commercial presentation. Reference: approved photographs. We will review the shape, visible parts and file in the agreed destination. The catalogue owner will approve it.”\n\nThe brief is small, but it allows the team to observe preparation, results and review work.\n\nYou can adapt it for your own test or a client project. Choose a piece that teaches you something about the catalogue. Picking only the easiest one may leave later work undiscovered.\n\nBefore producing it with Easy Render, gather references for checking the details and review the current cost of any paid operation. Agreeing to the pilot does not approve work on the whole catalogue.\n\nIf you already have a generated piece, the same criteria can identify what needs checking before you present it.\n\nWrite a one-piece brief covering use, references, approval criteria and the person responsible.",
       "action": "Write a one-piece brief covering use, references, approval criteria and the person responsible."
     },
     "agency_d05": {
       "subject": "“It looks different” needed another sentence",
       "preheader": "Turn a vague opinion into useful review feedback.",
-      "body": "Illustrative story.\n\nInés received a comment about a chair:\n\n“It looks different.”\n\nShe could change things blindly or find out what the client was comparing.\n\nShe asked them to identify the detail and reference. The next reply was more useful: “In the approved photo, the arm ends level with the backrest. In this version, it is lower.”\n\nNow there was something specific to check.\n\nYou can structure feedback with four fields: observed detail, reference, difference and requested decision.\n\nFor example: “Right arm · approved side photo · different height · review before approval.”\n\nIf you have an easyrender result, compare it with the reference before deciding what needs correcting or how to proceed. Do not assume every detail can be edited directly in the tool.\n\nIf you have not produced it yet, prepare the same form so the first review uses shared criteria.\n\nInés had feedback she could interpret. The conversation identified what was preventing approval.\n\nTurn one observation or review criterion into a sentence with a detail, reference, difference and decision.",
+      "body": "Illustrative story.\n\nInés received a comment about a chair:\n\n“It looks different.”\n\nShe could change things blindly or find out what the client was comparing.\n\nShe asked them to identify the detail and reference. The next reply was more useful: “In the approved photo, the arm ends level with the backrest. In this version, it is lower.”\n\nNow there was something specific to check.\n\nYou can structure feedback with four fields: observed detail, reference, difference and requested decision.\n\nFor example: “Right arm · approved side photo · different height · review before approval.”\n\nIf you have an Easy Render result, compare it with the reference before deciding what needs correcting or how to proceed. Do not assume every detail can be edited directly in the tool.\n\nIf you have not produced it yet, prepare the same form so the first review uses shared criteria.\n\nInés had feedback she could interpret. The conversation identified what was preventing approval.\n\nTurn one observation or review criterion into a sentence with a detail, reference, difference and decision.",
       "action": "Turn one observation or review criterion into a sentence with a detail, reference, difference and decision."
     },
     "agency_d10": {
       "subject": "“Which of these files should I use?”",
       "preheader": "A delivery note saves the client from reconstructing the project.",
-      "body": "Illustrative story.\n\nInés delivered the model and received an unexpected question:\n\n“Which file should I use in the presentation?”\n\nSeveral versions appeared in the conversation. Delivery needed context.\n\nShe prepared this note:\n\n“File: chair-presentation-v2. Intended use: commercial presentation. Checked: opening and appearance in the agreed environment. Pending: final finish approval. This version replaces the earlier one for that review.”\n\nAdapt this format using your actual project details. Name the file, use, checks and outstanding decision. Do not mark a test as completed if it has not happened.\n\nBefore delivering an asset produced with easyrender, verify its destination and the access needed by the recipient. A file extension alone does not confirm that all materials and settings will carry over there.\n\nIf you do not have a deliverable yet, prepare the note as a template with pending fields.\n\nInés could continue reviewing the piece. The client now knew which version to comment on.\n\nWrite a delivery note naming the file, use, actual checks and outstanding decision.",
+      "body": "Illustrative story.\n\nInés delivered the model and received an unexpected question:\n\n“Which file should I use in the presentation?”\n\nSeveral versions appeared in the conversation. Delivery needed context.\n\nShe prepared this note:\n\n“File: chair-presentation-v2. Intended use: commercial presentation. Checked: opening and appearance in the agreed environment. Pending: final finish approval. This version replaces the earlier one for that review.”\n\nAdapt this format using your actual project details. Name the file, use, checks and outstanding decision. Do not mark a test as completed if it has not happened.\n\nBefore delivering an asset produced with Easy Render, verify its destination and the access needed by the recipient. A file extension alone does not confirm that all materials and settings will carry over there.\n\nIf you do not have a deliverable yet, prepare the note as a template with pending fields.\n\nInés could continue reviewing the piece. The client now knew which version to comment on.\n\nWrite a delivery note naming the file, use, actual checks and outstanding decision.",
       "action": "Write a delivery note naming the file, use, actual checks and outstanding decision."
     },
     "agency_d20": {
       "subject": "Who had budgeted for the meeting?",
       "preheader": "A deliverable costs more than the work inside the files.",
-      "body": "Illustrative story.\n\nInés had counted model production and review. Then came other tasks: gathering comments, speaking to the approver and adapting the delivery.\n\nShe opened the quote. Those hours were missing.\n\nInés had subtracted tools and direct work from the project fee. Once she included coordination and adaptation, the expected margin shrank. The calculation was incomplete because tasks were missing, not because the project had changed.\n\nThe price had not changed. The amount of work counted had.\n\nTo judge what you can repeat, separate preparation, production, review, coordination, adaptation and delivery. Work done with easyrender sits alongside the time spent on the other stages.\n\nIf you completed a project, use your observations. If you are preparing one, label your estimates as estimates.\n\nIt also helps to know who gathers comments and who approves the work. That organisation is part of the service you are pricing, even when it produces no new file.\n\nAdd one previously uncounted coordination or delivery task to a real or example quote.",
+      "body": "Illustrative story.\n\nInés had counted model production and review. Then came other tasks: gathering comments, speaking to the approver and adapting the delivery.\n\nShe opened the quote. Those hours were missing.\n\nInés had subtracted tools and direct work from the project fee. Once she included coordination and adaptation, the expected margin shrank. The calculation was incomplete because tasks were missing, not because the project had changed.\n\nThe price had not changed. The amount of work counted had.\n\nTo judge what you can repeat, separate preparation, production, review, coordination, adaptation and delivery. Work done with Easy Render sits alongside the time spent on the other stages.\n\nIf you completed a project, use your observations. If you are preparing one, label your estimates as estimates.\n\nIt also helps to know who gathers comments and who approves the work. That organisation is part of the service you are pricing, even when it produces no new file.\n\nAdd one previously uncounted coordination or delivery task to a real or example quote.",
       "action": "Add one previously uncounted coordination or delivery task to a real or example quote."
     },
     "agency_d28": {
@@ -2880,19 +2860,19 @@
     "product_views_d00": {
       "subject": "The photo looked good. The connection was missing.",
       "preheader": "One specific question can decide which view you need.",
-      "body": "Welcome to easyrender. Let’s start by finding what a view of your product needs to explain.\n\nIllustrative story.\n\nLucía received several images of a lamp and chose the most attractive ones for a presentation.\n\n“Where does the cable come out?” her colleague asked.\n\nShe reopened the folder. Every image showed the same side.\n\nBefore producing more, she wrote a small brief:\n\nQuestion: where does the cable come out?\nRequired view: the base and connection point.\nReference for checking: a real photograph of that area.\n\nThe brief gave the next image a purpose without requiring a whole collection.\n\nTry this with one question about your product. The fastening, base or depth of a pocket might matter. If you need to explain movement, use a suitable demonstration; a still view shows only one position.\n\nYour easyrender test will have a clearer purpose when you know which detail to show and which reference to check it against.\n\nChoose one question and complete: “The next view needs to show ___.”",
+      "body": "Welcome to Easy Render. Let’s start by finding what a view of your product needs to explain.\n\nIllustrative story.\n\nLucía received several images of a lamp and chose the most attractive ones for a presentation.\n\n“Where does the cable come out?” her colleague asked.\n\nShe reopened the folder. Every image showed the same side.\n\nBefore producing more, she wrote a small brief:\n\nQuestion: where does the cable come out?\nRequired view: the base and connection point.\nReference for checking: a real photograph of that area.\n\nThe brief gave the next image a purpose without requiring a whole collection.\n\nTry this with one question about your product. The fastening, base or depth of a pocket might matter. If you need to explain movement, use a suitable demonstration; a still view shows only one position.\n\nYour Easy Render test will have a clearer purpose when you know which detail to show and which reference to check it against.\n\nChoose one question and complete: “The next view needs to show ___.”",
       "action": "Choose one question and write what the next view must show."
     },
     "product_views_d02": {
       "subject": "Lucía’s test started with one piece",
       "preheader": "Prepare a reference that lets you evaluate the next image.",
-      "body": "Illustrative story.\n\nLucía had several photos ready to test. She chose one with two overlapping objects.\n\nLooking again, she paused. If the hidden part changed in the result, she would have no way to check it against the product.\n\nFor the first test, she chose a familiar piece and a photo in which she could recognise it clearly. She noted three features before starting:\n\nObject: a table lamp.\nInput photo: the piece visible, with no other lamp in front.\nFeatures to review: shade shape, connection to the support and base.\n\nShe kept a photograph of the cable connection for later review. Having it as a review reference does not mean the system processes it as another input.\n\nPrepare an equally small easyrender test. Choosing a photo and criteria does not start generation. Before a paid operation, check its cost and confirm it.\n\nSet aside one photo and note the three features you will use to evaluate the result.",
+      "body": "Illustrative story.\n\nLucía had several photos ready to test. She chose one with two overlapping objects.\n\nLooking again, she paused. If the hidden part changed in the result, she would have no way to check it against the product.\n\nFor the first test, she chose a familiar piece and a photo in which she could recognise it clearly. She noted three features before starting:\n\nObject: a table lamp.\nInput photo: the piece visible, with no other lamp in front.\nFeatures to review: shade shape, connection to the support and base.\n\nShe kept a photograph of the cable connection for later review. Having it as a review reference does not mean the system processes it as another input.\n\nPrepare an equally small Easy Render test. Choosing a photo and criteria does not start generation. Before a paid operation, check its cost and confirm it.\n\nSet aside one photo and note the three features you will use to evaluate the result.",
       "action": "Prepare one photo of a piece and three features to review."
     },
     "product_views_d05": {
       "subject": "The fastening changed between two images",
       "preheader": "A simple comparison before approving your views.",
-      "body": "Illustrative story.\n\nLucía switched from the first view to the second. The bag looked the same until she noticed the fastening.\n\nIn one image, it was round. In the other, elongated.\n\nEach image looked convincing alone. Together, they described different products.\n\nShe placed the views beside a real photograph and wrote:\n\nFeature: fastening shape.\nReference: round fastening in the product photograph.\nResult: matches in the first view; difference pending review in the second.\n\nUse this format for the silhouette, parts and details that identify your object. Comparing generated images can reveal contradictions. The real reference helps establish which matches the product.\n\nIf you have easyrender views, review them before use. If you are still preparing a test, mark the features in your photo that you will compare when the result arrives.\n\nYou do not need to judge everything from memory or approve a set because one image is attractive.\n\nChoose one feature and note what matches, what differs or what you cannot check yet.",
+      "body": "Illustrative story.\n\nLucía switched from the first view to the second. The bag looked the same until she noticed the fastening.\n\nIn one image, it was round. In the other, elongated.\n\nEach image looked convincing alone. Together, they described different products.\n\nShe placed the views beside a real photograph and wrote:\n\nFeature: fastening shape.\nReference: round fastening in the product photograph.\nResult: matches in the first view; difference pending review in the second.\n\nUse this format for the silhouette, parts and details that identify your object. Comparing generated images can reveal contradictions. The real reference helps establish which matches the product.\n\nIf you have Easy Render views, review them before use. If you are still preparing a test, mark the features in your photo that you will compare when the result arrives.\n\nYou do not need to judge everything from memory or approve a set because one image is attractive.\n\nChoose one feature and note what matches, what differs or what you cannot check yet.",
       "action": "Review one feature against its reference, or prepare that criterion if you do not yet have views."
     },
     "product_views_d10": {
@@ -2904,7 +2884,7 @@
     "product_views_d20": {
       "subject": "The images were ready. Delivery was still waiting.",
       "preheader": "Find the stage holding up publication.",
-      "body": "Illustrative story.\n\nLucía finished the images and told her team. The following day, they were still missing from the presentation.\n\nSomeone needed to select the approved ones, adapt their sizes and confirm who would deliver them.\n\nShe reconstructed one piece with this example record:\n\nProduction: finished.\nReview: two images still need checking.\nAdaptation: waiting for final selection.\nDelivery: owner not yet confirmed.\n\nResolving approval was the next improvement. Faster generation would not remove that wait.\n\nIf you have prepared an asset, trace its steps from the reference to actual use. If not, use an earlier image delivery to find where your work tends to stall.\n\nGeneration time is one part of the process. Its usefulness to you also depends on the work required to reach an accepted image that is used.\n\nYou can use easyrender for production and keep this record to evaluate the complete path.\n\nIdentify one outstanding step, who can resolve it and what they need to do so.",
+      "body": "Illustrative story.\n\nLucía finished the images and told her team. The following day, they were still missing from the presentation.\n\nSomeone needed to select the approved ones, adapt their sizes and confirm who would deliver them.\n\nShe reconstructed one piece with this example record:\n\nProduction: finished.\nReview: two images still need checking.\nAdaptation: waiting for final selection.\nDelivery: owner not yet confirmed.\n\nResolving approval was the next improvement. Faster generation would not remove that wait.\n\nIf you have prepared an asset, trace its steps from the reference to actual use. If not, use an earlier image delivery to find where your work tends to stall.\n\nGeneration time is one part of the process. Its usefulness to you also depends on the work required to reach an accepted image that is used.\n\nYou can use Easy Render for production and keep this record to evaluate the complete path.\n\nIdentify one outstanding step, who can resolve it and what they need to do so.",
       "action": "Identify one outstanding step, its owner and the information needed to resolve it."
     },
     "product_views_d28": {
@@ -2916,13 +2896,13 @@
     "method_fit_d00": {
       "subject": "Two people were looking at the same model",
       "preheader": "One wanted to show it. The other needed a measurement.",
-      "body": "Welcome to easyrender. Let’s start by clarifying what you need from a 3D representation.\n\nIllustrative story.\n\nAndrés showed a model on screen. His colleague rotated it and recognised the object she needed for a proposal.\n\nSomeone else asked:\n\n“Can we get the measurement of this joint from it?”\n\nThey were looking at the same file with two different briefs.\n\nAndrés wrote two examples:\n\nPresentation: show the shape and check that the object is recognisable.\nAssembly: verify dimensions and fit using suitable sources and tests.\n\nFor the first use, a visual representation can be a useful starting point. For the second, a model generated from a photo does not itself establish the required measurements.\n\nThis distinction helps you choose what to test and how to evaluate it. It also applies if you arrived looking for photogrammetry: your intended result should guide the method.\n\nWith easyrender, you can evaluate a visual test against references of the object. Before starting, identify the decision it needs to support.\n\nComplete one sentence: “I need the model so someone can ___.”",
+      "body": "Welcome to Easy Render. Let’s start by clarifying what you need from a 3D representation.\n\nIllustrative story.\n\nAndrés showed a model on screen. His colleague rotated it and recognised the object she needed for a proposal.\n\nSomeone else asked:\n\n“Can we get the measurement of this joint from it?”\n\nThey were looking at the same file with two different briefs.\n\nAndrés wrote two examples:\n\nPresentation: show the shape and check that the object is recognisable.\nAssembly: verify dimensions and fit using suitable sources and tests.\n\nFor the first use, a visual representation can be a useful starting point. For the second, a model generated from a photo does not itself establish the required measurements.\n\nThis distinction helps you choose what to test and how to evaluate it. It also applies if you arrived looking for photogrammetry: your intended result should guide the method.\n\nWith Easy Render, you can evaluate a visual test against references of the object. Before starting, identify the decision it needs to support.\n\nComplete one sentence: “I need the model so someone can ___.”",
       "action": "Define the model’s use and the decision it needs to support in one sentence."
     },
     "method_fit_d02": {
       "subject": "One photo to start, another to check",
       "preheader": "Prepare a test you can evaluate against real references.",
-      "body": "Illustrative story.\n\nAndrés had a chair photograph and wanted to show its shape in a proposal. The image showed the front clearly but hid the back.\n\nHe could begin a visual test. To approve it, he would also need to check what the photo did not show.\n\nHe prepared this sheet:\n\nUse: present the chair’s shape.\nInput: available front photograph.\nCriteria: silhouette, legs and backrest structure.\nMissing reference: rear photograph to check the hidden area.\n\nThe sheet separated what he could evaluate immediately from what needed to remain pending.\n\nPrepare an easyrender test the same way. Additional references support your review here; they do not imply the system processes all of them as inputs.\n\nChoose a familiar object and a specific visual use. If the brief requires measurements or fit, include the technical source and validation that requirement needs.\n\nPreparing the test does not execute a paid operation. Before generating, check the current cost and decide how much to spend evaluating it.\n\nPrepare one piece’s sheet: use, available photo, acceptance criterion and missing reference.",
+      "body": "Illustrative story.\n\nAndrés had a chair photograph and wanted to show its shape in a proposal. The image showed the front clearly but hid the back.\n\nHe could begin a visual test. To approve it, he would also need to check what the photo did not show.\n\nHe prepared this sheet:\n\nUse: present the chair’s shape.\nInput: available front photograph.\nCriteria: silhouette, legs and backrest structure.\nMissing reference: rear photograph to check the hidden area.\n\nThe sheet separated what he could evaluate immediately from what needed to remain pending.\n\nPrepare an Easy Render test the same way. Additional references support your review here; they do not imply the system processes all of them as inputs.\n\nChoose a familiar object and a specific visual use. If the brief requires measurements or fit, include the technical source and validation that requirement needs.\n\nPreparing the test does not execute a paid operation. Before generating, check the current cost and decide how much to spend evaluating it.\n\nPrepare one piece’s sheet: use, available photo, acceptance criterion and missing reference.",
       "action": "Prepare a four-field test sheet for one piece."
     },
     "method_fit_d05": {
@@ -2940,31 +2920,31 @@
     "method_fit_d20": {
       "subject": "The cheaper quote left one task out",
       "preheader": "Compare the work you need completed as well as the price.",
-      "body": "Illustrative story.\n\nAndrés had two proposals for the same project. One looked cheaper, but its scope left adaptation to the final destination to his team.\n\nBefore choosing, he compared one specific line:\n\nRequired delivery: asset reviewed in the destination application.\nProposal A: file and review in that environment included.\nProposal B: file included; adaptation and review still pending.\n\nThey were not yet prices for the same completed work.\n\nCompare quotes or methods this way. Include only tasks your use requires: preparation, production, review, adaptation and delivery, as applicable.\n\nIf an option offers capabilities you do not need, you do not have to pay for them to consider your brief complete.\n\nWhen evaluating easyrender, combine the current quote with the work you will need to perform afterwards. Generation cost is one part of obtaining a useful deliverable.\n\nChoose one necessary task and check whether it is included, who will do it and how it will be validated.",
+      "body": "Illustrative story.\n\nAndrés had two proposals for the same project. One looked cheaper, but its scope left adaptation to the final destination to his team.\n\nBefore choosing, he compared one specific line:\n\nRequired delivery: asset reviewed in the destination application.\nProposal A: file and review in that environment included.\nProposal B: file included; adaptation and review still pending.\n\nThey were not yet prices for the same completed work.\n\nCompare quotes or methods this way. Include only tasks your use requires: preparation, production, review, adaptation and delivery, as applicable.\n\nIf an option offers capabilities you do not need, you do not have to pay for them to consider your brief complete.\n\nWhen evaluating Easy Render, combine the current quote with the work you will need to perform afterwards. Generation cost is one part of obtaining a useful deliverable.\n\nChoose one necessary task and check whether it is included, who will do it and how it will be validated.",
       "action": "Compare one necessary task across options and clarify its owner and validation."
     },
     "method_fit_d28": {
       "subject": "Andrés could explain what it was useful for",
       "preheader": "End the month with a specific decision about your project.",
-      "body": "Illustrative story.\n\nAndrés reviewed his test. The representation helped explain the shape in a proposal, but it still did not establish the measurements needed for another brief.\n\nHe saved a decision for each use:\n\nVisual proposal: continue with the agreed references and review.\nAssembly check: use a process that can validate the required measurements.\n\nThe same result had helped him separate two paths.\n\nClose your evaluation with a short note:\n\n“For ___, my evidence is ___. My next decision is ___ because ___.”\n\nIf you have not tested yet, write the condition missing from that decision. It might be an object reference, a recipient’s requirement or a maximum budget. You do not need to describe a result that does not exist.\n\nYou might continue with easyrender for that visual use, adjust the test or choose another approach. What matters is explaining what fits and what still needs checking.\n\nThis closes your welcome series.\n\nRecord one decision and the evidence, or missing information, that supports it.",
+      "body": "Illustrative story.\n\nAndrés reviewed his test. The representation helped explain the shape in a proposal, but it still did not establish the measurements needed for another brief.\n\nHe saved a decision for each use:\n\nVisual proposal: continue with the agreed references and review.\nAssembly check: use a process that can validate the required measurements.\n\nThe same result had helped him separate two paths.\n\nClose your evaluation with a short note:\n\n“For ___, my evidence is ___. My next decision is ___ because ___.”\n\nIf you have not tested yet, write the condition missing from that decision. It might be an object reference, a recipient’s requirement or a maximum budget. You do not need to describe a result that does not exist.\n\nYou might continue with Easy Render for that visual use, adjust the test or choose another approach. What matters is explaining what fits and what still needs checking.\n\nThis closes your welcome series.\n\nRecord one decision and the evidence, or missing information, that supports it.",
       "action": "Document a decision to continue, adjust or choose another approach, with its supporting reason."
     },
     "general_d00": {
       "subject": "Pablo needed to explain one thing",
       "preheader": "Your intended use helps you choose the first test.",
-      "body": "Welcome to easyrender. These emails will help you prepare a small test and decide whether the result is useful to you.\n\nIllustrative story.\n\nPablo wanted to explain an object’s shape to someone. He sent a photograph and received a question:\n\n“Does that opening go all the way through?”\n\nThe image did not make it clear.\n\nBefore producing more content, he wrote his goal: “I want someone to understand this opening.”\n\nHe could find a view that showed it, explore the shape through a 3D representation or provide another reference. First, he needed to specify what he wanted to explain.\n\nThis works for a presentation, catalogue, commission or personal test. It does not depend on a particular profession.\n\n“I need to compare two objects’ shapes” is a visual goal. “I need their exact measurements” requires reliable information that a generated image does not establish on its own.\n\nWith easyrender, a specific question can guide both production and review.\n\nComplete this sentence for your case: “I want to use the result to understand or show ___.”",
+      "body": "Welcome to Easy Render. These emails will help you prepare a small test and decide whether the result is useful to you.\n\nIllustrative story.\n\nPablo wanted to explain an object’s shape to someone. He sent a photograph and received a question:\n\n“Does that opening go all the way through?”\n\nThe image did not make it clear.\n\nBefore producing more content, he wrote his goal: “I want someone to understand this opening.”\n\nHe could find a view that showed it, explore the shape through a 3D representation or provide another reference. First, he needed to specify what he wanted to explain.\n\nThis works for a presentation, catalogue, commission or personal test. It does not depend on a particular profession.\n\n“I need to compare two objects’ shapes” is a visual goal. “I need their exact measurements” requires reliable information that a generated image does not establish on its own.\n\nWith Easy Render, a specific question can guide both production and review.\n\nComplete this sentence for your case: “I want to use the result to understand or show ___.”",
       "action": "Define what you want the result to help someone understand or see."
     },
     "general_d02": {
       "subject": "The first test fitted into one photo",
       "preheader": "Prepare a familiar object and a question you can check.",
-      "body": "Illustrative story.\n\nPablo was about to start with a box full of pieces. He chose one first: an object he knew and could inspect from every side.\n\nThat would make it easier to compare the representation with something real.\n\nHe prepared this test:\n\nObject: a small plant pot.\nInput reference: a photo showing the piece clearly.\nGoal: show its silhouette and the shape of its rim.\nCheck: compare those two features with the object.\n\nHe did not need to solve every possible use of 3D in his first attempt.\n\nPrepare your test using the same format. If you already have a project, use its current reference. You do not need another project for this exercise.\n\nWhen starting from an image, keep the object or additional references to check areas it does not show. Before a paid operation in easyrender, review the quote and decide whether it fits your budget.\n\nPreparing the photo does not execute generation.\n\nChoose one piece and note its reference photo and two features you want to check.",
+      "body": "Illustrative story.\n\nPablo was about to start with a box full of pieces. He chose one first: an object he knew and could inspect from every side.\n\nThat would make it easier to compare the representation with something real.\n\nHe prepared this test:\n\nObject: a small plant pot.\nInput reference: a photo showing the piece clearly.\nGoal: show its silhouette and the shape of its rim.\nCheck: compare those two features with the object.\n\nHe did not need to solve every possible use of 3D in his first attempt.\n\nPrepare your test using the same format. If you already have a project, use its current reference. You do not need another project for this exercise.\n\nWhen starting from an image, keep the object or additional references to check areas it does not show. Before a paid operation in Easy Render, review the quote and decide whether it fits your budget.\n\nPreparing the photo does not execute generation.\n\nChoose one piece and note its reference photo and two features you want to check.",
       "action": "Prepare one piece, a reference photo and two features to check."
     },
     "general_d05": {
       "subject": "“It looks good” was not enough for Pablo’s review",
       "preheader": "A specific comparison makes the decision easier.",
-      "body": "Illustrative story.\n\nPablo turned his object’s representation. His overall impression was good, but he was unsure how to answer “Is it ready?”\n\nHe returned to his two chosen features: silhouette and rim.\n\nHis review read:\n\nSilhouette: matches the reference in the checked views.\nRim: an area hidden in the photo still needs review.\nDecision: keep this version, pending that check before use.\n\nMake the same specific review with an easyrender result or another visual resource you are preparing.\n\nChoose a feature that matters for your use and compare it with a reliable reference. Describe any difference or missing information. “The rim is different” supports a clearer decision than an overall impression of appearance.\n\nIf you do not have a result, write the criterion you will apply to that feature when it arrives. Preparing the review does not require starting another operation.\n\nRecord one decision for that feature: matches, needs review or not enough information to check.",
+      "body": "Illustrative story.\n\nPablo turned his object’s representation. His overall impression was good, but he was unsure how to answer “Is it ready?”\n\nHe returned to his two chosen features: silhouette and rim.\n\nHis review read:\n\nSilhouette: matches the reference in the checked views.\nRim: an area hidden in the photo still needs review.\nDecision: keep this version, pending that check before use.\n\nMake the same specific review with an Easy Render result or another visual resource you are preparing.\n\nChoose a feature that matters for your use and compare it with a reliable reference. Describe any difference or missing information. “The rim is different” supports a clearer decision than an overall impression of appearance.\n\nIf you do not have a result, write the criterion you will apply to that feature when it arrives. Preparing the review does not require starting another operation.\n\nRecord one decision for that feature: matches, needs review or not enough information to check.",
       "action": "Give one feature a decision: matches, needs review or missing information."
     },
     "general_d10": {
@@ -2982,13 +2962,13 @@
     "general_d28": {
       "subject": "Pablo wrote down why he would use it again",
       "preheader": "Continuing, adjusting and waiting can each be useful decisions.",
-      "body": "Illustrative story.\n\nPablo saved the result with his notes. He had explained the shape he wanted to show, and he had also spent time gathering references and reviewing the file.\n\nTo decide whether to repeat the process, he wrote:\n\n“It suits this presentation because it clarifies the detail I wanted to show. I would repeat it for a similar object when I have enough references to review it.”\n\nHis decision connected usefulness with the work required.\n\nClose your test with a similar sentence. Include what you needed, what evidence you have and what you would do next. When considering cost, count preparation and review alongside generation.\n\nIf you have not tested yet, identify what prevents a decision: a missing reference, an unclear use or uncertainty about the result. Writing that down is more useful than treating an unfinished project as completed.\n\nThis email closes your easyrender welcome series.\n\nChoose continue, adjust or postpone, and write one reason you can check in your own case.",
+      "body": "Illustrative story.\n\nPablo saved the result with his notes. He had explained the shape he wanted to show, and he had also spent time gathering references and reviewing the file.\n\nTo decide whether to repeat the process, he wrote:\n\n“It suits this presentation because it clarifies the detail I wanted to show. I would repeat it for a similar object when I have enough references to review it.”\n\nHis decision connected usefulness with the work required.\n\nClose your test with a similar sentence. Include what you needed, what evidence you have and what you would do next. When considering cost, count preparation and review alongside generation.\n\nIf you have not tested yet, identify what prevents a decision: a missing reference, an unclear use or uncertainty about the result. Writing that down is more useful than treating an unfinished project as completed.\n\nThis email closes your Easy Render welcome series.\n\nChoose continue, adjust or postpone, and write one reason you can check in your own case.",
       "action": "Choose continue, adjust or postpone and document a verifiable reason."
     },
     "api_d00": {
       "subject": "The API responded. The model still needed delivering.",
       "preheader": "Start with one task you can verify from beginning to end.",
-      "body": "Welcome to easyrender. These emails will help you prepare an integration that ends with a usable model.\n\nIllustrative story.\n\nDiego showed the API response.\n\n“It works.”\n\nHis colleague opened the product page.\n\n“Where can I see it?”\n\nA job had been created, but the result, review and delivery to the right destination were still missing.\n\nDiego wrote a small test: “Start with this chair photo and reach a file we can review for its product page.”\n\nUnderneath, he listed five checks:\n\nProduct identified → job recorded → result available → piece reviewed → destination tested.\n\nEach answered a different question. Which product was it? Which job should they check? Did a file exist? Did it represent the chair? Would it work in that application?\n\nYou can use this path to prepare your easyrender integration. You do not need to process a catalogue yet. Define one deliverable you would know how to accept.\n\nDiego’s next demo would start where his colleague expected to find the result.\n\nWrite one sentence for your test: “Start with ___ and deliver ___ so that ___ can use it in ___.”",
+      "body": "Welcome to Easy Render. These emails will help you prepare an integration that ends with a usable model.\n\nIllustrative story.\n\nDiego showed the API response.\n\n“It works.”\n\nHis colleague opened the product page.\n\n“Where can I see it?”\n\nA job had been created, but the result, review and delivery to the right destination were still missing.\n\nDiego wrote a small test: “Start with this chair photo and reach a file we can review for its product page.”\n\nUnderneath, he listed five checks:\n\nProduct identified → job recorded → result available → piece reviewed → destination tested.\n\nEach answered a different question. Which product was it? Which job should they check? Did a file exist? Did it represent the chair? Would it work in that application?\n\nYou can use this path to prepare your Easy Render integration. You do not need to process a catalogue yet. Define one deliverable you would know how to accept.\n\nDiego’s next demo would start where his colleague expected to find the result.\n\nWrite one sentence for your test: “Start with ___ and deliver ___ so that ___ can use it in ___.”",
       "action": "Write down the deliverable your first test must complete."
     },
     "api_d02": {
@@ -3006,7 +2986,7 @@
     "api_d10": {
       "subject": "The file opened. The joint did not match.",
       "preheader": "Separate technical checks from visual approval.",
-      "body": "Illustrative story.\n\nDiego’s integration had found the file. The viewer opened it and the job record was complete.\n\nHis colleague brought up the reference photo.\n\n“This joint does not match.”\n\nDiego had built a useful technical check. Deciding to use this version required more.\n\nThey split the review into three lines:\n\nTechnical: the file exists and opens in the intended environment.\nVisual: it preserves the required product features, compared with reliable references.\nUse: a responsible person approves this version for the agreed destination.\n\nAn example result would be: “Technical check passed; difference at the seat joint; visual approval pending.”\n\nThis record makes it possible to act on a specific difference without treating completed generation as automatic approval. It does not assume the detail can be edited inside easyrender.\n\nYou can make the comparison manually. An assistant describing a file does not replace a reliable review of the piece.\n\nDiego kept the technical check and added the decision that had been missing.\n\nFor an available result, record what has been checked and what remains pending under those three headings.",
+      "body": "Illustrative story.\n\nDiego’s integration had found the file. The viewer opened it and the job record was complete.\n\nHis colleague brought up the reference photo.\n\n“This joint does not match.”\n\nDiego had built a useful technical check. Deciding to use this version required more.\n\nThey split the review into three lines:\n\nTechnical: the file exists and opens in the intended environment.\nVisual: it preserves the required product features, compared with reliable references.\nUse: a responsible person approves this version for the agreed destination.\n\nAn example result would be: “Technical check passed; difference at the seat joint; visual approval pending.”\n\nThis record makes it possible to act on a specific difference without treating completed generation as automatic approval. It does not assume the detail can be edited inside Easy Render.\n\nYou can make the comparison manually. An assistant describing a file does not replace a reliable review of the piece.\n\nDiego kept the technical check and added the decision that had been missing.\n\nFor an available result, record what has been checked and what remains pending under those three headings.",
       "action": "Record the technical, visual and intended-use review of an available result."
     },
     "api_d20": {
@@ -3024,7 +3004,7 @@
     "mcp_d00": {
       "subject": "The assistant needed a smaller brief",
       "preheader": "Start with one task you can review in a single pass.",
-      "body": "Welcome to easyrender. We will help you prepare 3D tasks you can give your assistant and review against clear criteria.\n\nIllustrative story.\n\nNora typed:\n\n“Turn my catalogue into 3D.”\n\nThen she looked at her folder: duplicate photos, similar products and several versions with the same name.\n\nShe replaced the request with one piece:\n\n“I want a visual representation of this chair for its product page. This is the input photo. Before starting a paid operation, explain the current cost and wait for my confirmation. When finished, identify the result and what needs reviewing.”\n\nThe brief now had an input, a use and an approval point. Nora also knew what completion meant: an identified result she could compare with the real chair.\n\nWith easyrender connected through MCP, that task can form part of the conversation. The effective scope depends on the client and available permissions. A written instruction does not create a technical spending limit.\n\nNora had defined one task she could accept or review.\n\nWrite your brief in one sentence: “Using this reference, I want to prepare ___ for use in ___.”",
+      "body": "Welcome to Easy Render. We will help you prepare 3D tasks you can give your assistant and review against clear criteria.\n\nIllustrative story.\n\nNora typed:\n\n“Turn my catalogue into 3D.”\n\nThen she looked at her folder: duplicate photos, similar products and several versions with the same name.\n\nShe replaced the request with one piece:\n\n“I want a visual representation of this chair for its product page. This is the input photo. Before starting a paid operation, explain the current cost and wait for my confirmation. When finished, identify the result and what needs reviewing.”\n\nThe brief now had an input, a use and an approval point. Nora also knew what completion meant: an identified result she could compare with the real chair.\n\nWith Easy Render connected through MCP, that task can form part of the conversation. The effective scope depends on the client and available permissions. A written instruction does not create a technical spending limit.\n\nNora had defined one task she could accept or review.\n\nWrite your brief in one sentence: “Using this reference, I want to prepare ___ for use in ___.”",
       "action": "Define one limited visual task for the assistant."
     },
     "mcp_d02": {
@@ -3036,7 +3016,7 @@
     "mcp_d05": {
       "subject": "The chair looked good. Nora brought up the photo.",
       "preheader": "Three comparisons before approving a result.",
-      "body": "Illustrative story.\n\nNora turned the chair model. She liked its appearance.\n\nThen she opened the reference beside it. The backrest curve did not match.\n\nInstead of writing “it looks wrong”, she recorded a specific observation:\n\nFeature: backrest curve.\nReference: side photograph.\nDifference: the result gives it a different shape.\nDecision: review required before using this version.\n\nRepeat this record for three features that identify your product: legs, fastenings, joints or important openings.\n\nCompare the result manually with reliable references. If your assistant supports image analysis, it may help organise observations, but do not treat its assessment as verified or ask it to check an unseen area.\n\nRecord what you cannot verify yet too. This helps identify missing information without confusing a convincing image with an accurate representation.\n\nNora could now explain what prevented approval. The observation did not guarantee that this detail could be edited inside easyrender.\n\nCompare three features of an available result and record one decision: acceptable for this use, needs review or missing a reference.",
+      "body": "Illustrative story.\n\nNora turned the chair model. She liked its appearance.\n\nThen she opened the reference beside it. The backrest curve did not match.\n\nInstead of writing “it looks wrong”, she recorded a specific observation:\n\nFeature: backrest curve.\nReference: side photograph.\nDifference: the result gives it a different shape.\nDecision: review required before using this version.\n\nRepeat this record for three features that identify your product: legs, fastenings, joints or important openings.\n\nCompare the result manually with reliable references. If your assistant supports image analysis, it may help organise observations, but do not treat its assessment as verified or ask it to check an unseen area.\n\nRecord what you cannot verify yet too. This helps identify missing information without confusing a convincing image with an accurate representation.\n\nNora could now explain what prevented approval. The observation did not guarantee that this detail could be edited inside Easy Render.\n\nCompare three features of an available result and record one decision: acceptable for this use, needs review or missing a reference.",
       "action": "Compare three result features and record a review decision."
     },
     "mcp_d10": {
@@ -3060,7 +3040,7 @@
     "formats_d00": {
       "subject": "Valeria had a GLB. Where would she use it?",
       "preheader": "Start with the destination of your first delivery.",
-      "body": "Welcome to easyrender. We will help you prepare a model for a specific use, from reviewing the file to handing it over.\n\nIllustrative story.\n\nValeria had a GLB and two requests: show it in a presentation and use it on a product page.\n\nBefore sending the same file to both teams, she asked where they would open it.\n\nThe replies named different applications and requirements that remained untested.\n\nShe prepared a sheet for the first destination:\n\nUse: show the product in a presentation.\nEnvironment: application and version selected by the recipient.\nPreserve: relevant shape and materials.\nAcceptance: open the piece and perform the intended presentation.\n\nThe format’s name started the conversation. A test at the destination would establish whether that asset worked there.\n\nIf you start with an easyrender GLB, check the receiving environment’s requirements before promising compatibility. Another format may require conversion and a fresh review.\n\nValeria chose one destination for her first delivery. Other applications would need their own checks.\n\nComplete the sheet with one use and the tool in which you need to open your model.",
+      "body": "Welcome to Easy Render. We will help you prepare a model for a specific use, from reviewing the file to handing it over.\n\nIllustrative story.\n\nValeria had a GLB and two requests: show it in a presentation and use it on a product page.\n\nBefore sending the same file to both teams, she asked where they would open it.\n\nThe replies named different applications and requirements that remained untested.\n\nShe prepared a sheet for the first destination:\n\nUse: show the product in a presentation.\nEnvironment: application and version selected by the recipient.\nPreserve: relevant shape and materials.\nAcceptance: open the piece and perform the intended presentation.\n\nThe format’s name started the conversation. A test at the destination would establish whether that asset worked there.\n\nIf you start with an Easy Render GLB, check the receiving environment’s requirements before promising compatibility. Another format may require conversion and a fresh review.\n\nValeria chose one destination for her first delivery. Other applications would need their own checks.\n\nComplete the sheet with one use and the tool in which you need to open your model.",
       "action": "Choose a destination and define its acceptance test."
     },
     "formats_d02": {
@@ -3143,43 +3123,63 @@
   },
   "ServiceEmails": {
     "verify_email": {
-      "subject": "Confirm your email · easyrender",
+      "subject": "Confirm your email · Easy Render",
       "title": "Your account is one step away.",
-      "preheader": "Confirm your address to finish setting up your easyrender account.",
-      "body": "A product photo is just the beginning. Your easyrender account is where you can keep your projects together and explore them in 3D.\n\nConfirm your email to finish setting up your account.",
+      "preheader": "Confirm your address to finish setting up your Easy Render account.",
+      "body": "A product photo is just the beginning. Your Easy Render account is where you can keep your projects together and explore them in 3D.\n\nConfirm your email to finish setting up your account.",
       "action": "Confirm my email",
       "notice": "This link expires in one hour. If you did not create this account, you can ignore this email.",
       "lang": "en",
-      "footerReason": "An update about your easyrender account or project. Need help? Reply to this email."
+      "footerReason": "An update about your Easy Render account or project. Need help? Reply to this email."
     },
     "reset_password": {
-      "subject": "Reset your password · easyrender",
+      "subject": "Reset your password · Easy Render",
       "title": "Back to your projects.",
-      "preheader": "Choose a new password for your easyrender account.",
-      "body": "You requested a new password for your easyrender account. Choose one below to get back to your projects.",
+      "preheader": "Choose a new password for your Easy Render account.",
+      "body": "You requested a new password for your Easy Render account. Choose one below to get back to your projects.",
       "action": "Choose a new password",
       "notice": "This link expires in one hour and works once. If you did not request it, ignore this email. Your password will stay the same.",
       "lang": "en",
-      "footerReason": "An update about your easyrender account or project. Need help? Reply to this email."
+      "footerReason": "An update about your Easy Render account or project. Need help? Reply to this email."
     },
     "render_ready": {
-      "subject": "Your 3D model is ready · easyrender",
+      "subject": "Your 3D model is ready · Easy Render",
       "title": "Your 3D model is ready",
       "preheader": "Open your result and check it against your product photo.",
       "body": "Open it to compare its shape, proportions and finish with your original photo.",
       "action": "View my 3D model",
       "previewAlt": "Preview of your 3D model",
       "lang": "en",
-      "footerReason": "An update about your easyrender account or project. Need help? Reply to this email."
+      "footerReason": "An update about your Easy Render account or project. Need help? Reply to this email."
     },
     "render_failed": {
-      "subject": "An update on your render · easyrender",
+      "subject": "An update on your render · Easy Render",
       "title": "This render did not finish.",
       "preheader": "Open your project to review its status and next steps.",
       "body": "We could not complete this render. Open your project to check its status and the next steps available.\n\nIf you need help, reply to this email with the project link so we can look into it.",
       "action": "Review my project",
       "lang": "en",
-      "footerReason": "An update about your easyrender account or project. Need help? Reply to this email."
+      "footerReason": "An update about your Easy Render account or project. Need help? Reply to this email."
+    },
+    "preview_followup": {
+      "subject": "What stopped you from building your 3D model?",
+      "title": "Your views are still saved",
+      "preheader": "A quick question: what was missing before you built the model?",
+      "body": "Hi, I'm Jorge from Easy Render.\n\n{seen} I'd like to know why, straight up:\n\n· Did the views not look enough like your product?\n· The price?\n· Weren't you sure what to do with the model afterwards?\n\nReply to this email with one line. I read every reply myself.\n\n{category}\n\nYour views are still in your account, so you can build the model whenever you like.\n\nJorge",
+      "seen": "I saw you uploaded a photo and got as far as your product's angle views, but didn't build the 3D model.",
+      "seenPiece": "I saw you uploaded a photo {piece} and got as far as its angle views, but didn't build the 3D model.",
+      "action": "Back to my views",
+      "lang": "en",
+      "footerReason": "I'm writing once because you started this project. You won't get more emails like this one.",
+      "categories": {
+        "general": "What works best is a sharp photo with the whole piece in frame, good light and a plain background.",
+        "furniture": "For furniture, this is what sells: with the real dimensions, your customers see the piece in their own room, at true size, from their phone.",
+        "jewelry": "Jewellery and watches are the hardest, because polished metal reflects whatever surrounds it in the photo. Soft, diffuse light helps a lot.",
+        "apparel": "For clothing and shoes, a three-quarter photo of the whole piece usually works better than a straight-on one.",
+        "bags": "For bags, a three-quarter photo that shows the gusset and handles usually works better than a straight-on one.",
+        "electronics": "For electronics, if the views showed a button, port or logo your product doesn't have, tell me: that's exactly what we watch most closely.",
+        "glass": "Transparent things like glass and bottles are the hardest for any tool like this. If the views didn't convince you, tell me and I'll say honestly whether it's worth it."
+      }
     }
   },
   "LandingIntent": {
@@ -3279,7 +3279,7 @@
           "three": "Create 3D models from product photos",
           "four": "The button appears when a model is ready"
         },
-        "path": "Modules › Module Manager › easyrender 3D & AR › Configure",
+        "path": "Modules › Module Manager › Easy Render 3D & AR › Configure",
         "cta": "View PrestaShop setup instructions",
         "secondary": "Create an account for an API key",
         "note": "Build the ZIP from the GitHub source and upload it in PrestaShop. Requires PrestaShop 1.7.7 or later (including 8.x) and product photos served over HTTPS."
@@ -3389,6 +3389,9 @@
       "model": "Per 3D model · {credits} credits",
       "catalogue": "A catalogue of {count} products",
       "note": "Example at the pay-as-you-go rate, excluding optional edits. Buy credits in advance. The generation button shows the total before you confirm, and failed models are refunded in credits."
+    },
+    "guides": {
+      "title": "Guides for stores"
     }
   },
   "FirstModel": {
@@ -3410,7 +3413,6 @@
   },
   "FirstModelAdmin": {
     "title": "First model experiment",
-    "description": "A: free angles, paid 3D. B: one free 3D model after account verification. Enrollment starts at the angle preview, before signup.",
     "start": "Start 14-day pilot",
     "pause": "Pause new offers",
     "resume": "Resume enrollment",
@@ -3422,10 +3424,9 @@
     "ended": "Enrollment closed",
     "rule": "The sample is twice the offer cap, assigned 50/50. Pausing honors existing offers. The cap is fixed once started; the deadline can be extended.",
     "extend": "Extend 7 days",
-    "cost": "Up to {amount} USD in estimated provider cost for the free-model group, including previews. Retries and infrastructure are additional.",
+    "cost": "Up to {amount} in estimated provider cost for the free-model group, including previews. Retries and infrastructure are additional.",
     "error": "Could not update the experiment. Check verification email availability and try again.",
     "busy": "Saving…",
-    "back": "Analytics",
     "window": "Observation window",
     "days": "{days} days",
     "variant": "Group",
@@ -3442,18 +3443,19 @@
     "economics": "Pilot totals to date",
     "enrolled": "Assigned",
     "granted": "Free grants",
-    "providerCost": "Recorded render cost (USD)",
+    "providerCost": "Recorded render cost",
     "revenue": "Collected revenue",
-    "net": "Revenue minus recorded render cost (USD)",
+    "net": "Revenue minus recorded render cost",
     "costCaveat": "These totals have unequal follow-up times and are diagnostic only. Render costs are estimates, may omit failed provider work, and exclude fees and infrastructure. Currencies are kept separate; no mixed-currency margin is calculated.",
     "download": "Download detailed report",
     "pricing": "The report also splits cohorts by the existing pricing experiment.",
     "unknown": "Not available",
-    "end": "Enrollment deadline"
+    "end": "Enrollment deadline",
+    "groupNote": "A: free angles, paid 3D. B: one free 3D model after account verification. Enrollment starts at the angle preview, before signup."
   },
   "ActivationErrors": {
     "unreadable": "We couldn’t read this photo. Choose another file.",
-    "photoType": "Choose a JPEG, PNG or WebP photo.",
+    "photoType": "Choose a JPEG, PNG, WebP or AVIF photo.",
     "large": "Choose a smaller photo and try again.",
     "small": "Use the original photo at a higher resolution.",
     "aspect": "Choose a photo that shows the whole product.",
@@ -3693,10 +3695,10 @@
   },
   "BuildQuality": {
     "label": "Quality",
-    "low": "Low",
+    "low": "Standard",
     "medium": "Medium",
     "high": "High",
-    "lowHint": "Standard build. Quick, and right for most products.",
+    "lowHint": "Quick, and right for most products.",
     "mediumHint": "Colour and shape closer to your photo. Takes a few minutes longer.",
     "highHint": "The most detail and the biggest file. Takes the longest.",
     "credits": "{credits, number} credits"
@@ -3712,7 +3714,6 @@
     "step3": "See every angle"
   },
   "Agent": {
-    "metaTitle": "Agent",
     "chats": "Chats",
     "newChat": "New chat",
     "noChats": "No chats yet",
@@ -3721,8 +3722,6 @@
     "deleteTitle": "Delete this chat?",
     "deleteBody": "The messages are removed. Renders the agent made stay in your Library.",
     "cancel": "Cancel",
-    "emptyTitle": "What should we make?",
-    "emptyBody": "Attach a product photo and ask for a 3D model. The agent uses the same tools as any agent connected to Easy Render. Previews are free and every paid step asks you first.",
     "suggestions": {
       "credits": "What do my credits buy?",
       "library": "Show my latest renders"
@@ -3733,7 +3732,6 @@
     "placeholder": "Ask the agent",
     "send": "Send",
     "working": "Working",
-    "composerNote": "Messages cost a fraction of a credit. Previews are free and paid steps ask first.",
     "turnCost": "{credits, plural, one {# credit} other {# credits}} for this answer",
     "sheetAlt": "Angle sheet of the render",
     "openRender": "Open in Library",
@@ -3748,9 +3746,6 @@
     "approveFree": "{action}",
     "decline": "Not now",
     "addCredits": "Add credits",
-    "unavailableTitle": "The agent is not available yet",
-    "unavailableBody": "Chat with the agent is being set up. Everything else in the app works as usual.",
-    "toLibrary": "Open Library",
     "errors": {
       "insufficient_credits": {
         "title": "You are out of credits",
@@ -3766,7 +3761,7 @@
       },
       "upload_failed": {
         "title": "The photo did not upload",
-        "body": "Use a JPEG, PNG or WebP under 4 MB and try again."
+        "body": "Use a JPEG, PNG, WebP or AVIF under 4 MB and try again."
       },
       "chat_full": {
         "title": "This chat is full",
@@ -3781,7 +3776,7 @@
       "create_render": "Create preview",
       "get_render": "Check render",
       "render_3d": "Build 3D model",
-      "rebuild_standard": "Rebuild at Low quality",
+      "rebuild_standard": "Rebuild at Standard quality",
       "get_credits": "Check credits",
       "list_renders": "Find renders",
       "set_render_visibility": "Change visibility",
@@ -3795,12 +3790,18 @@
       "list_upscales": "Find enlargements",
       "polish_product_view": "Fix a product photo",
       "build_from_product_views": "Build 3D from product photos"
-    }
+    },
+    "deleteFailed": "Couldn’t delete the chat. Try again.",
+    "metaTitle": "Agent · Easy Render",
+    "emptyTitle": "What should we make?",
+    "unavailableTitle": "The agent is not available yet",
+    "unavailableBody": "Chat with the agent is being set up. Everything else in the app works as usual.",
+    "toLibrary": "Open Library"
   },
   "AdminInventory": {
     "renders": "Renders gallery",
     "buyers": "Buyers · lifetime",
-    "buyerEmail": "Masked email",
+    "buyerEmail": "Email",
     "buyerPurchases": "Purchases",
     "buyerPurchased": "Purchased credits",
     "buyerGifted": "Gifted credits (net)",
@@ -3841,6 +3842,38 @@
     "renderCount": "{total} renders",
     "pageCount": "Page {page} of {pages}"
   },
+  "AdminEmails": {
+    "emailDeliveries": "Emails sent",
+    "emailDeliveriesNote": "Emails created in the range. Opens and clicks are not tracked. The cancellation reason for the follow-up is read from the account afterwards.",
+    "emailFollowup": "Follow-up outcome",
+    "emailFollowupNote": "Builds and purchases within 14 days. The baseline is accounts with a first preview in the range that did not get the email, measured from 24 hours after that preview. It is not a randomised test.",
+    "emailPurpose": "Email",
+    "emailTotal": "Total",
+    "emailPending": "Pending",
+    "emailAccepted": "Sent, no receipt",
+    "emailDelivered": "Delivered",
+    "emailUndelivered": "Bounced or failed",
+    "emailCancelled": "Cancelled",
+    "emailCancelledBought": "Cancelled: bought",
+    "emailCancelledBuilt": "Cancelled: built",
+    "emailCancelledUnsubscribed": "Cancelled: unsubscribed",
+    "emailHeld": "Held",
+    "emailGroup": "Group",
+    "emailAccounts": "Accounts",
+    "emailOpenWindow": "Window open",
+    "emailMature": "Window closed",
+    "emailBuilt": "Built",
+    "emailBuiltRate": "Built %",
+    "emailBought": "Bought",
+    "emailBoughtRate": "Bought %",
+    "emailFollowupSent": "Got the follow-up",
+    "emailFollowupBaseline": "Baseline, no email",
+    "verify_email": "Email verification",
+    "reset_password": "Password reset",
+    "render_ready": "Model ready",
+    "render_failed": "Render failed",
+    "preview_followup": "Preview follow-up"
+  },
   "ModelFeedback": {
     "title": "How did your 3D model turn out?",
     "stars": "{rating} out of 5 stars",
@@ -3858,5 +3891,120 @@
     "thanks": "Thanks for your feedback!",
     "close": "Close feedback",
     "error": "Could not save. Please try again."
+  },
+  "AdminCustomers": {
+    "title": "Customers",
+    "search": "Search by email or name",
+    "searchAction": "Search",
+    "exportCsv": "Export CSV",
+    "count": "{total} customers",
+    "email": "Email",
+    "name": "Name",
+    "signedUp": "Signed up",
+    "plan": "Plan",
+    "credits": "Credits",
+    "renders": "Renders",
+    "marketing": "Marketing consent",
+    "consent": {
+      "subscribed": "Subscribed",
+      "paused": "Paused",
+      "pending": "Pending",
+      "unsubscribed": "Unsubscribed",
+      "suppressed": "Suppressed",
+      "none": "Never opted in"
+    },
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Could not copy",
+    "empty": "No customers match this search.",
+    "pagination": "Pagination",
+    "pageCount": "Page {page} of {pages}",
+    "loading": "Loading customers…",
+    "loadError": "Customers could not be loaded.",
+    "retry": "Retry",
+    "used30d": "Used, 30 days",
+    "usedOfPlan": "{used} of {plan}",
+    "lastActive": "Last active",
+    "segmentColumn": "Status",
+    "segmentFilter": "Filter by status",
+    "segmentNote": "New: signed up this week. Active: built or spent credits in the last 30 days. At risk: subscribed but idle for 30 days or using under a fifth of the plan. Idle: used it once, quiet for 30 days. Lead: signed up, never built, never paid.",
+    "segment": {
+      "new": "New",
+      "active": "Active",
+      "atRisk": "At risk",
+      "idle": "Idle",
+      "lead": "Lead",
+      "toContact": "To contact",
+      "buyers": "Buyers"
+    },
+    "contact": "Follow-up",
+    "contactTitle": "Follow-up",
+    "contactStatusLabel": "Follow-up status",
+    "contactStatus": {
+      "none": "Not flagged",
+      "to_contact": "To contact",
+      "contacted": "Contacted",
+      "snoozed": "Later"
+    },
+    "lastContacted": "Last contacted {date}",
+    "save": "Save",
+    "saveError": "Could not save. Try again.",
+    "privateNote": "Private note",
+    "rating": "Rating",
+    "paid": "Paid",
+    "marketingNote": "Marketing consent shows whether the person opted in to promotional email: only “Subscribed” may receive it."
+  },
+  "BuyerOutreach": {
+    "write": "Write",
+    "template": "Template",
+    "language": "Language",
+    "subject": "Subject",
+    "message": "Message",
+    "copy": "Copy",
+    "copied": "Copied",
+    "unhappy": "Unhappy",
+    "noModel": "No model yet",
+    "noSignal": "No rating",
+    "happy": "Happy",
+    "from": "From",
+    "send": "Send",
+    "sending": "Sending…",
+    "sentShort": "Sent",
+    "sent": "Email sent and customer marked as contacted.",
+    "error_unconfigured": "Sending is not set up here.",
+    "error_invalid": "Check the subject and the message.",
+    "error_not_found": "This account no longer exists.",
+    "error_suppressed": "This address bounced or reported spam, so it cannot be emailed.",
+    "error_blocked": "This address is not on the test recipients list.",
+    "error_failed": "The email could not be sent. Try again.",
+    "email": {
+      "greeting": "Hi {name},",
+      "greetingPlain": "Hi,",
+      "model": "your “{piece}” model",
+      "modelPlain": "your 3D model",
+      "piece": "“{piece}”",
+      "unhappy": {
+        "subject": "{model}",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. I saw {model} and that it didn't work for you{hasReason, select, yes { ({reason})} other {}}. You're right, it didn't come out as it should, and I wanted to write to you myself.\n\nCould you tell me what you expected and what went wrong? It really helps us fix it.\n\nIn the meantime I've added credits to your account so you can redo it. Or reply with the photo and I'll run it myself first to see if it comes out better.\n\nThanks for your patience,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "noModel": {
+        "subject": "can I help with your first model?",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. Thanks for your purchase. I noticed you haven't generated a model yet and wanted to ask if something got in the way: the views didn't look right, you didn't have the right photo, or you just haven't had time?\n\nIf you like, reply with a photo of the product and I'll prepare the first one for you.\n\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "noSignal": {
+        "subject": "how did {piece} turn out in 3D?",
+        "subjectPlain": "how did your 3D models turn out?",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. Thanks for your purchase. I'm writing to ask for your honest opinion of the models, especially if it's bad:\n\n- Do they look like your real pieces? What's off?\n- Where are you using them?\n\nAnd if any of them didn't come out the way you expected, tell me and I'll add credits so you can redo it. I don't want you paying for a model you can't use.\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      },
+      "happy": {
+        "subject": "thank you, and a question",
+        "body": "{greeting}\n\nI'm Jorge from easyrender. I saw you rated {piece} well and wanted to say thanks.\n\nWhat are you using it for? An online store, a catalogue, something else? And if there's anything you'd change or add, I'd love to hear it.\n\nOne more thing: would you mind if I quoted your opinion on the website, with or without your name?\n\nThanks,\nJorge\n\nIf you'd rather I didn't write again, just say so."
+      }
+    }
+  },
+  "AppState": {
+    "loading": "Loading",
+    "loadError": "This page didn’t load",
+    "retry": "Try again"
   }
 }

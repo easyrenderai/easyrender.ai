@@ -107,7 +107,8 @@ describe('branded email rendering', () => {
         expect(mail.html).toContain(`<html lang="${lang === 'pt' ? 'pt-PT' : lang}">`);
         expect(mail.text).toContain(copy.body);
         expect(mail.text).toContain(copy.action);
-        expect(mail.subject).not.toContain('Easy Render');
+        // The brand in words is Easy Render (Jorge, 30-nov-2026); only the domain is lowercase.
+        expect(mail.subject).not.toMatch(/(?<![\w.@/-])easyrender(?![\w./-])|EasyRender/);
         expect(mail.html).not.toMatch(/undefined|\[object Object\]/);
       }
     },

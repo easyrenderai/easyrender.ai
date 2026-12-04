@@ -60,6 +60,74 @@ export const storeFiles = defineDiagram(
       ],
       shopify: 'Shopify accepte les deux fichiers comme médias produit.',
     },
+    es: {
+      model: 'Un modelo de producto',
+      files: [
+        {
+          name: 'GLB',
+          places: [
+            {
+              title: 'Ficha de producto, cualquier navegador',
+              note: 'En un visor como model-viewer',
+            },
+            { title: 'RA en Android', note: 'Google Scene Viewer' },
+          ],
+        },
+        {
+          name: 'USDZ',
+          places: [{ title: 'RA en iPhone y iPad', note: 'Apple AR Quick Look' }],
+        },
+      ],
+      shopify: 'Shopify acepta los dos archivos como contenido multimedia del producto.',
+    },
+    pt: {
+      model: 'Um modelo de produto',
+      files: [
+        {
+          name: 'GLB',
+          places: [
+            {
+              title: 'Página de produto, qualquer navegador',
+              note: 'Num visualizador como o model-viewer',
+            },
+            { title: 'RA no Android', note: 'Google Scene Viewer' },
+          ],
+        },
+        {
+          name: 'USDZ',
+          places: [{ title: 'RA no iPhone e iPad', note: 'Apple AR Quick Look' }],
+        },
+      ],
+      shopify: 'A Shopify aceita os dois ficheiros como multimédia do produto.',
+    },
+    it: {
+      model: 'Un modello 3D del prodotto',
+      files: [
+        {
+          name: 'GLB',
+          places: [
+            {
+              title: 'Pagina prodotto in ogni browser',
+              note: 'Per esempio, model-viewer',
+            },
+            {
+              title: 'AR su Android',
+              note: 'Google Scene Viewer',
+            },
+          ],
+        },
+        {
+          name: 'USDZ',
+          places: [
+            {
+              title: 'AR su iPhone e iPad',
+              note: 'Apple AR Quick Look',
+            },
+          ],
+        },
+      ],
+      shopify: 'Shopify accetta entrambi i file tra i contenuti del prodotto.',
+    },
   },
   function StoreFiles({ t }) {
     const icons = [[Globe, Smartphone], [Tablet]];
@@ -113,6 +181,36 @@ export const sideboardPhotoPick = defineDiagram(
         { title: 'Face', note: ['Aucune', 'profondeur', 'sur la photo'] },
         { title: 'Trois-quarts', note: ['Face et', 'côté :', 'prends celle-ci'] },
         { title: 'Gros plan', note: ['Une poignée,', 'pas le', 'meuble entier'] },
+      ],
+    },
+    es: {
+      shots: [
+        { title: 'De frente', note: ['Sin fondo:', 'la foto no', 'lo muestra'] },
+        { title: 'Tres cuartos', note: ['Frente y', 'costado:', 'usa esta'] },
+        { title: 'Detalle', note: ['Un tirador,', 'no la', 'pieza entera'] },
+      ],
+    },
+    pt: {
+      shots: [
+        { title: 'De frente', note: ['Sem', 'profundidade', 'na fotografia'] },
+        { title: 'Três quartos', note: ['Frente e', 'lateral:', 'usa esta'] },
+        { title: 'Pormenor', note: ['Um puxador,', 'não a', 'peça inteira'] },
+      ],
+    },
+    it: {
+      shots: [
+        {
+          title: 'Fronte',
+          note: ['La foto', 'non mostra', 'la profondità'],
+        },
+        {
+          title: 'Tre quarti',
+          note: ['Fronte e', 'fianco:', 'scegli questa'],
+        },
+        {
+          title: 'Dettaglio',
+          note: ['Una maniglia,', 'non il', 'mobile intero'],
+        },
       ],
     },
   },

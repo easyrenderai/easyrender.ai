@@ -13,7 +13,7 @@ cta: "Si tu n’as qu’une photo de catalogue du meuble, regarde-le gratuitemen
 
 Un logiciel de photogrammétrie construit un modèle 3D à partir de nombreuses photos d’un objet que tu as devant toi, avec un recouvrement entre les vues. RealityScan, Agisoft Metashape, Meshroom, Polycam et 3DF Zephyr sont les choix courants. Avec une seule photo, comme le cliché de catalogue d’un fournisseur, il faut plutôt un outil d’image vers 3D.
 
-![Illustration d’un buste en marbre fissuré, une moitié en pierre et l’autre en argile grise mate sous un maillage filaire blanc, entouré de fines pyramides de caméras blanches sur fond sombre](/compare/illustrations/photogrammetry-software/hero.webp "Illustration, pas un résultat easyrender : un buste en marbre dessiné moitié en pierre sculptée, moitié en argile avec un maillage filaire, entouré de positions de caméra.")
+![Illustration d’un buste en marbre fissuré, une moitié en pierre et l’autre en argile grise mate sous un maillage filaire blanc, entouré de fines pyramides de caméras blanches sur fond sombre](/compare/illustrations/photogrammetry-software/hero.webp "Illustration, pas un résultat Easy Render : un buste en marbre dessiné moitié en pierre sculptée, moitié en argile avec un maillage filaire, entouré de positions de caméra.")
 
 ## As-tu vraiment besoin d’un logiciel de photogrammétrie ?
 
@@ -57,7 +57,7 @@ Polycam est une option accessible pour commencer si tu veux scanner avec ton té
 
 L’image vers 3D part d’une seule photo et estime les faces que l’appareil n’a pas vues. Elle n’associe pas de points entre des photos : pas besoin de recouvrement, de cercles ni de plateau tournant. Il lui faut une seule photo nette et bien éclairée de l’objet entier sur un fond uni.
 
-easyrender fonctionne ainsi, en deux temps. Il dessine d’abord une planche de vues gratuite : neuf vues de l’objet, huit autour par intervalles de 45 degrés et une de dessus. Tu contrôles cette planche, et tu ne dépenses des crédits que si elle est juste.
+Easy Render fonctionne ainsi, en deux temps. Il dessine d’abord une planche de vues gratuite : neuf vues de l’objet, huit autour par intervalles de 45 degrés et une de dessus. Tu contrôles cette planche, et tu ne dépenses des crédits que si elle est juste.
 
 L’outil utilise ensuite ces neuf vues et produit un seul modèle texturé, téléchargé en GLB et en USDZ. Un modèle coûte {{renderCredits}} crédits, soit {{renderPrice}}, et la [page des tarifs](/fr/tarifs) liste les packs. [Envoie une photo](/fr#try) pour voir la planche de vues gratuitement.
 

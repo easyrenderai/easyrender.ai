@@ -1,10 +1,5 @@
 'use client';
-import {
-  type Cell,
-  csv,
-  type DataTable,
-  formatNumber,
-} from '@easyrender/core/admin-analytics/helpers';
+import { type Cell, csv, type DataTable } from '@easyrender/core/admin-analytics/helpers';
 import { ArrowDownUp, Download } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -20,12 +15,15 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useNumberFormat } from './use-number-format';
 
 const percentColumns = new Set([
   'conversion',
   'dropoff',
   'visitSignup',
   'signupPayer',
+  'emailBuiltRate',
+  'emailBoughtRate',
   ...Array.from({ length: 9 }, (_, i) => `w${i}`),
 ]);
 export function AnalyticsTable({
@@ -38,11 +36,11 @@ export function AnalyticsTable({
   initialSort?: { key: string; direction: number };
 }) {
   const label = (key: string) => labels[key] ?? key;
-  const [sort, setSort] = useState<{ key: string; direction: number }>(
-    initialSort ?? {
-      key: table.columns.includes('revenue') ? 'revenue' : table.columns[0],
-      direction: table.columns.includes('revenue') ? -1 : 1,
-    },
+  const formatNumber = useNumberFormat();
+  // Rows arrive in the order the report meant (funnel steps, size buckets, newest cohort first).
+  // They are only re-sorted once a column header is clicked, or for revenue tables.
+  const [sort, setSort] = useState<{ key: string; direction: number } | null>(
+    initialSort ?? (table.columns.includes('revenue') ? { key: 'revenue', direction: -1 } : null),
   );
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
@@ -63,6 +61,7 @@ export function AnalyticsTable({
             (!filterKey || !selected.length || selected.includes(String(r[filterKey]))),
         )
         .sort((a, b) => {
+          if (!sort) return 0;
           const x = a[sort.key],
             y = b[sort.key];
           return (
@@ -146,7 +145,7 @@ export function AnalyticsTable({
                 <TableHead
                   key={key}
                   aria-sort={
-                    sort.key === key ? (sort.direction === 1 ? 'ascending' : 'descending') : 'none'
+                    sort?.key === key ? (sort.direction === 1 ? 'ascending' : 'descending') : 'none'
                   }
                 >
                   <Button
@@ -154,7 +153,7 @@ export function AnalyticsTable({
                     size="sm"
                     className="-ml-3"
                     onClick={() => {
-                      setSort({ key, direction: sort.key === key ? -sort.direction : 1 });
+                      setSort({ key, direction: sort?.key === key ? -sort.direction : 1 });
                       setPage(0);
                     }}
                   >

@@ -174,7 +174,7 @@ function summary(): string[] {
   return [
     `# ${SITE_NAME}`,
     '',
-    '> easyrender turns one photo of an object into a 3D model. You upload a photo of a piece of furniture, a decor object or a building exterior, check a free angle sheet that shows the object from every side, and spend credits only if you want the finished 3D model, which downloads as GLB and USDZ.',
+    '> Easy Render (easyrender.ai, not affiliated with easyrender.com) turns one photo of an object into a 3D model. You upload a photo of a piece of furniture, a decor object or a building exterior, check a free angle sheet that shows the object from every side, and spend credits only if you want the finished 3D model, which downloads as GLB and USDZ.',
     '',
     'Key facts:',
     '',

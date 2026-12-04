@@ -25,6 +25,12 @@ Row 2: back-right three-quarter view, straight-on back view, back-left three-qua
 Row 3: left side view, front-left three-quarter view, top-down view.
 Plain pure white background, even soft studio light, no cast shadows. Nine equal square cells with no text, labels, grid lines or borders.`;
 
+// Without it the sheet model redraws a posed subject differently in each cell (a squatting dog
+// comes out sitting in the front view), and the 3D step blends the disagreeing views into lumps.
+// Measured on a squatting dog in the 2026-12 Low recipe bake-off: the views agree much better.
+export const POSE_RULE =
+  'Pose consistency: every cell shows the same pose of the same subject and only the camera moves. Keep every limb, the head, the tail, straps and accessories exactly where the reference photo has them. Never change a posture (for example from squatting to sitting or standing) and never turn a limb to a different position between cells. For a part the photo does not show, extend the surface that is visible instead of redesigning it.';
+
 // The skill adds category rules, the materials add what each material can physically do, and the
 // user's note is appended as guidance; none of them replaces the turnaround instructions.
 export function sheetPrompt(
@@ -38,6 +44,7 @@ export function sheetPrompt(
     template,
     `Product guidance: ${skill.guidance}`,
     'Structural consistency: preserve the exact number, placement and thickness of legs, supports and panels in the reference. Empty space between parts must remain empty in every view. Never fill the space under an open-legged table or invent solid side panels, backs, doors or walls on unseen faces. Use orthographic front, back, left and right views at the same elevation and scale; opposite views must describe the same physical structure.',
+    POSE_RULE,
   ];
   const rules = materialRules(materials);
   if (rules) parts.push(rules);

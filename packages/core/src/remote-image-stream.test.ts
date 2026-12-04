@@ -102,4 +102,15 @@ describe('remote image transport', () => {
       code: 'bad_type',
     });
   });
+  it('accepts an AVIF response and returns its type for conversion', async () => {
+    state.replies.push({
+      status: 200,
+      headers: { 'content-type': 'image/avif' },
+      chunks: [new Uint8Array([1, 2, 3])],
+    });
+    expect(await fetchRemoteImage('https://cdn.example.com/photo.avif')).toEqual({
+      bytes: new Uint8Array([1, 2, 3]),
+      contentType: 'image/avif',
+    });
+  });
 });

@@ -139,11 +139,13 @@ export function AgentWorkspace({
     if (chatId) await runTurn(chatId, 'approvals', { toolUseId: approval.toolUseId, decision });
   }
 
+  // Resolves true once the chat is gone, so the dialog knows whether to close.
   async function remove(id: string) {
-    const response = await fetch(`/api/agent/chats/${id}`, { method: 'DELETE' });
-    if (!response.ok) return;
+    const response = await fetch(`/api/agent/chats/${id}`, { method: 'DELETE' }).catch(() => null);
+    if (!response?.ok) return false;
     setChats((current) => current.filter((chat) => chat.id !== id));
     if (id === chatId) router.push('/agent');
+    return true;
   }
 
   const rows = toRows(messages);
@@ -174,9 +176,7 @@ export function AgentWorkspace({
 
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-4">
-      <ShellPanel side="left" isInline={false}>
-        {list}
-      </ShellPanel>
+      <ShellPanel isInline={false}>{list}</ShellPanel>
       <div className="flex md:hidden">
         <Dialog open={isListOpen} onOpenChange={setIsListOpen}>
           <DialogTrigger asChild>
@@ -197,10 +197,7 @@ export function AgentWorkspace({
             <span className="grid size-12 place-items-center rounded-full border bg-card">
               <Sparkles className="size-5" />
             </span>
-            <div className="flex max-w-md flex-col gap-1.5">
-              <h2 className="text-lg font-semibold">{t('emptyTitle')}</h2>
-              <p className="text-sm text-muted-foreground">{t('emptyBody')}</p>
-            </div>
+            <h2 className="max-w-md text-lg font-semibold">{t('emptyTitle')}</h2>
             <div className="flex flex-wrap justify-center gap-2">
               {SUGGESTIONS.map((key) => (
                 <Button
@@ -259,7 +256,6 @@ export function AgentWorkspace({
           onSend={(text, uploadId) => void send(text, uploadId)}
           onUploadError={() => setErrorCode('upload_failed')}
         />
-        <p className="px-2 pt-1.5 text-center text-xs text-muted-foreground">{t('composerNote')}</p>
       </div>
     </div>
   );

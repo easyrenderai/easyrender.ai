@@ -11,39 +11,39 @@ authorType: person
 cta: Probier dasselbe Produktfoto, das du Meshy geben würdest, und prüf jede Ansicht kostenlos, bevor ein Credit fällig wird.
 ---
 
-Suchst du Meshy-Alternativen, weil du für unbrauchbare Ergebnisse bezahlst? Prüfe easyrender für ein Produktfoto, Tripo oder Rodin für mehrere Ansichten und Sloyd für häufige Generierungen. Entscheidend sind Download, Lizenz und nötige Nacharbeit.
+Suchst du Meshy-Alternativen, weil du für unbrauchbare Ergebnisse bezahlst? Prüfe Easy Render für ein Produktfoto, Tripo oder Rodin für mehrere Ansichten und Sloyd für häufige Generierungen. Entscheidend sind Download, Lizenz und nötige Nacharbeit.
 
 ## Welche Hürde soll die Alternative lösen?
 
 | Werkzeug            | Geeignet für                             | Veröffentlichter Preis                               | Gratislimit                                     |
 | ------------------- | ---------------------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
-| **easyrender**      | Ein Produktfoto; vor dem Bezahlen prüfen | {{renderPrice}} je Modell; {{renderCredits}} Credits | Ansichtsblatt gratis; 3D-Modell kostenpflichtig |
+| **Easy Render**     | Ein Produktfoto; vor dem Bezahlen prüfen | {{renderPrice}} je Modell; {{renderCredits}} Credits | Ansichtsblatt gratis; 3D-Modell kostenpflichtig |
 | **Tripo**           | Mehrere Ansichten und Mesh-Bearbeitung   | Pro: US$20/Monat; US$240 jährlich abgerechnet        | 200 Credits/Monat; nicht kommerziell            |
 | **Rodin (Hyper3D)** | Mehrere Fotos und Materialkontrolle      | Creator: US$30/Monat, monatlich abgerechnet          | Exporte nur aus älteren Modellen                |
 | **Sloyd**           | Viele Assets und anpassbare Vorlagen     | Plus: US$15/Monat, monatlich abgerechnet             | 1 Generierung/Tag; Community-Exporte            |
 | **Meshy**           | Text, mehrere Fotos und Animation        | Pro: £16/Monat (GBP), monatlich abgerechnet          | 100 Credits/Monat; Download prüfen              |
 
-Preise und Bedingungen geprüft am 16. November 2026: [easyrender](/de/preise), [Meshy](https://www.meshy.ai/pricing), [Tripo](https://www.tripo3d.ai/pricing), [Rodin](https://hyper3d.ai/pricing) und [Sloyd](https://www.sloyd.ai/pricing). Währung und Abrechnungszeitraum entsprechen der jeweiligen Website. Das sind keine vergleichbaren Stückpreise; auch Credits sind nicht austauschbar. API-Preise gelten separat.
+Preise und Bedingungen geprüft am 16. November 2026: [Easy Render](/de/preise), [Meshy](https://www.meshy.ai/pricing), [Tripo](https://www.tripo3d.ai/pricing), [Rodin](https://hyper3d.ai/pricing) und [Sloyd](https://www.sloyd.ai/pricing). Währung und Abrechnungszeitraum entsprechen der jeweiligen Website. Das sind keine vergleichbaren Stückpreise; auch Credits sind nicht austauschbar. API-Preise gelten separat.
 
 > **Vor der Auswahl.** Generieren, Herunterladen und kommerzielle Nutzung sind drei verschiedene Berechtigungen. Prüfe alle drei vor dem Bezahlen.
 
-![Illustration einer Kaminuhr aus Messing, zur Hälfte aus echtem poliertem Messing, zur anderen Hälfte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/compare/illustrations/meshy/hero.webp "Illustration, kein Ergebnis von easyrender: eine Kaminuhr, halb als poliertes Messing, halb als Ton- und Drahtgittermodell gezeichnet.")
+![Illustration einer Kaminuhr aus Messing, zur Hälfte aus echtem poliertem Messing, zur anderen Hälfte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/compare/illustrations/meshy/hero.webp "Illustration, kein Ergebnis von Easy Render: eine Kaminuhr, halb als poliertes Messing, halb als Ton- und Drahtgittermodell gezeichnet.")
 
 ## Kosten, Download oder Produkttreue?
 
 | Dein Problem                   | Was du testen kannst                    | Vor dem Wechsel prüfen                                              |
 | ------------------------------ | --------------------------------------- | ------------------------------------------------------------------- |
-| Credits für verworfene Modelle | easyrender oder Rodin-Vorschau          | Form vor dem Bezahlen prüfen; Rodin hängt von der Qualitätsstufe ab |
+| Credits für verworfene Modelle | Easy Render oder Rodin-Vorschau         | Form vor dem Bezahlen prüfen; Rodin hängt von der Qualitätsstufe ab |
 | Kein Download im Gratisplan    | Exportbedingungen des jeweiligen Plans  | Generierung, Download und kommerzielle Nutzung getrennt prüfen      |
 | Die Rückseite stimmt nicht     | Tripo oder Rodin mit echten Zusatzfotos | Generierte Ansichten ersetzen keine Fotos verdeckter Flächen        |
 | Du brauchst Animation          | Meshy oder Sloyd                        | Rig und Animation zuerst in deiner Engine testen                    |
 
 ## Dasselbe Foto: sichtbare und heruntergeladene Ergebnisse
 
-Dieses Foto ging am 15. November 2026 an Meshy und Tripo. Daneben steht das Ansichtsblatt unseres vorhandenen easyrender-Beispiels: generierte Ansichten eines Fotos, nicht neun echte Aufnahmen.
+Dieses Foto ging am 15. November 2026 an Meshy und Tripo. Daneben steht das Ansichtsblatt unseres vorhandenen Easy-Render-Beispiels: generierte Ansichten eines Fotos, nicht neun echte Aufnahmen.
 
 ![Originalfoto des gelben Sessels mit Metallgestell](/showcase/armchair.jpg "Eingabe beider Tests: ein Foto, keine echten Mehrfachansichten.")
-![Neun generierte Sesselansichten auf dem easyrender-Ansichtsblatt](/showcase/armchair-angles.jpg "easyrender-Beispiel: Form und Anzahl der Teile vor dem 3D-Schritt prüfen.")
+![Neun generierte Sesselansichten auf dem Easy-Render-Ansichtsblatt](/showcase/armchair-angles.jpg "Easy-Render-Beispiel: Form und Anzahl der Teile vor dem 3D-Schritt prüfen.")
 
 ![Sesselmodell von Meshy 7 im externen Viewer](/benchmarks/2026-11-15/meshy-viewer.jpg "Meshy 7 über Higgsfield: echte GLB-Datei, 2,82 MB; PBR ausgeschaltet.")
 ![Sesselmodell von Tripo H3.1 im externen Viewer](/benchmarks/2026-11-15/tripo-viewer.jpg "Tripo H3.1 über Higgsfield: echte GLB-Datei, 3,85 MB; PBR eingeschaltet.")
@@ -62,7 +62,7 @@ Meshy Workspace und Tripo Studio verlangten bei unseren direkten Tests ein Upgra
 
 ## Vorteile und Grenzen der Alternativen
 
-### easyrender: ein Produkt vor dem Bezahlen prüfen
+### Easy Render: ein Produkt vor dem Bezahlen prüfen
 
 **Für Möbel oder Dekoration aus einem Foto: neun Ansichten prüfen, Teile zählen, dann 3D erzeugen.** Ein Modell kostet {{renderCredits}} Credits ({{renderPrice}}), mit GLB und USDZ. Die Vorschau ist kostenlos, die Modelldatei nicht.
 
@@ -90,13 +90,13 @@ Guest erlaubt eine tägliche Generierung, aber nur Community-Modelle als Export.
 
 ## Eingaben und Exporte für deinen Arbeitsablauf
 
-| Werkzeug       | Eingabe                              | Relevante Formate          |
-| -------------- | ------------------------------------ | -------------------------- |
-| **easyrender** | Ein Foto, optionale Notiz            | GLB, USDZ                  |
-| **Meshy**      | Text oder 1–4 Fotos                  | GLB, FBX, OBJ, USDZ, BLEND |
-| **Tripo**      | Text, ein Foto oder 2–4 Ansichten    | GLB; FBX, OBJ, USDZ        |
-| **Rodin**      | Text oder bis zu 5 API-Bilder        | GLB, USDZ, FBX, OBJ        |
-| **Sloyd**      | Text, Bild, mehrere Bilder, Vorlagen | GLB, FBX, OBJ, BLEND, USDZ |
+| Werkzeug        | Eingabe                              | Relevante Formate          |
+| --------------- | ------------------------------------ | -------------------------- |
+| **Easy Render** | Ein Foto, optionale Notiz            | GLB, USDZ                  |
+| **Meshy**       | Text oder 1–4 Fotos                  | GLB, FBX, OBJ, USDZ, BLEND |
+| **Tripo**       | Text, ein Foto oder 2–4 Ansichten    | GLB; FBX, OBJ, USDZ        |
+| **Rodin**       | Text oder bis zu 5 API-Bilder        | GLB, USDZ, FBX, OBJ        |
+| **Sloyd**       | Text, Bild, mehrere Bilder, Vorlagen | GLB, FBX, OBJ, BLEND, USDZ |
 
 Dokumentierte Formate sind keine kostenlosen Downloads in jedem Plan. Tripo bietet einige über [Formatumwandlung](https://developers.tripo3d.com/en/docs/models-convert). Teste einen vollständigen Export in deinem Zielprogramm, bevor du einen Katalog verarbeitest.
 
@@ -110,15 +110,15 @@ Siehe auch [Alternativen zu Tripo](/de/vergleich/vergleich-tripo) und [3D-Modell
 
 ### Welche Meshy-Alternative passt zu einem Shop?
 
-Bei einem Foto und Prüfung vor dem Bezahlen: easyrender. Für mehrere echte Fotos: Meshy, Tripo oder Rodin vergleichen. Prüfe ein repräsentatives Produkt; ein allgemeiner Qualitätsvorsprung ist nicht belegt.
+Bei einem Foto und Prüfung vor dem Bezahlen: Easy Render. Für mehrere echte Fotos: Meshy, Tripo oder Rodin vergleichen. Prüfe ein repräsentatives Produkt; ein allgemeiner Qualitätsvorsprung ist nicht belegt.
 
 ### Ist eine Alternative komplett kostenlos?
 
-Vorschau, Generierung, Export und kommerzielle Lizenz sind getrennte Fragen. easyrender bietet eine kostenlose Vorschau und kostenpflichtige Modelle. Meshy Free nutzt CC BY 4.0 mit Downloadgrenzen. Tripo Free ist nicht kommerziell; Sloyd Guest exportiert Community-Modelle.
+Vorschau, Generierung, Export und kommerzielle Lizenz sind getrennte Fragen. Easy Render bietet eine kostenlose Vorschau und kostenpflichtige Modelle. Meshy Free nutzt CC BY 4.0 mit Downloadgrenzen. Tripo Free ist nicht kommerziell; Sloyd Guest exportiert Community-Modelle.
 
 ### Wurden alle fünf mit demselben Foto getestet?
 
-Meshy und Tripo wurden mit demselben Sesselfoto getestet; die Screenshots zeigen Higgsfield-GLBs. Das easyrender-Ansichtsblatt ist ein vorhandenes Beispiel mit anderen Einstellungen. Rodin und Sloyd wurden anhand offizieller Quellen geprüft. Kein kontrollierter Vergleich aller fünf.
+Meshy und Tripo wurden mit demselben Sesselfoto getestet; die Screenshots zeigen Higgsfield-GLBs. Das Easy-Render-Ansichtsblatt ist ein vorhandenes Beispiel mit anderen Einstellungen. Rodin und Sloyd wurden anhand offizieller Quellen geprüft. Kein kontrollierter Vergleich aller fünf.
 
 ### Was ist mit exakten Maßen und bearbeitbaren Teilen?
 

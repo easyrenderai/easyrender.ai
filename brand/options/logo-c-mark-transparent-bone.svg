@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">easyrender.ai — Plane to Volume — icon mark</title>
+  <desc id="description">A framed flat photo plane extends into a solid folded side and a receding upper edge, turning a surface into depth. Original hand-drawn paths; flat monochrome artwork.</desc>
+  <g fill="#ECEBE7">
+  <g id="mark">
+    <path d="M64 44L108 20V80L64 104Z"/>
+    <path d="M20 44L64 20H108M20 44H64V104H20Z" fill="none" stroke="#ECEBE7" stroke-width="8" stroke-linejoin="miter"/>
+  </g>
+  </g>
+</svg>

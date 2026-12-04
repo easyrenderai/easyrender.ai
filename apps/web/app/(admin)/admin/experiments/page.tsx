@@ -1,7 +1,7 @@
 import { firstModelReport } from '@easyrender/core';
 import { RENDER_COST_USD, SHEET_COST_USD } from '@easyrender/harness';
-import Link from 'next/link';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
+import { InfoTip } from '@/components/admin-analytics/info-tip';
 import { FirstModelControls } from '@/components/first-model-controls';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,30 +13,36 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { intlLocale } from '@/i18n/config';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
-import en from '@/messages/en.json';
-import es from '@/messages/es.json';
+import type en from '@/messages/en.json';
 
 export const dynamic = 'force-dynamic';
+export async function generateMetadata() {
+  return { title: (await getTranslations('FirstModelAdmin'))('title') };
+}
 export default async function ExperimentsPage() {
   await requireAdmin();
-  const locale = (await getLocale()) === 'es' ? 'es' : 'en';
-  const t = (locale === 'es' ? es : en).FirstModelAdmin;
+  const locale = await getLocale();
+  const t = (await getMessages()).FirstModelAdmin as unknown as typeof en.FirstModelAdmin;
+  const definition = ((await getMessages()).AdminAnalytics.labels as Record<string, string>)
+    .definition;
   const report = await firstModelReport();
   const campaign = report.campaign;
   const hasEnded = Boolean(
     campaign && (campaign.endsAt <= new Date() || campaign.enrolled >= campaign.maxOffers * 2),
   );
-  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 2 });
+  // Money carries its code, as on every other admin page: "USD 12.00", "EUR 35.00".
+  const money = (amount: number, currency: string) =>
+    new Intl.NumberFormat(intlLocale(locale), {
+      style: 'currency',
+      currency,
+      currencyDisplay: 'code',
+    }).format(amount);
   return (
     <div className="space-y-6" lang={locale}>
-      <header className="space-y-3">
-        <Button variant="ghost" asChild>
-          <Link href="/admin/analytics">← {t.back}</Link>
-        </Button>
-        <h1 className="text-2xl font-semibold">{t.title}</h1>
-        <p className="text-muted-foreground">{t.description}</p>
-      </header>
+      <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
       <Card>
         <CardHeader>
           <CardTitle>
@@ -47,7 +53,7 @@ export default async function ExperimentsPage() {
         <CardContent className="space-y-4">
           {campaign && (
             <p className="text-sm text-muted-foreground">
-              {t.end}: {campaign.endsAt.toLocaleDateString(locale)}
+              {t.end}: {campaign.endsAt.toLocaleDateString(intlLocale(locale))}
             </p>
           )}
           <FirstModelControls
@@ -63,15 +69,18 @@ export default async function ExperimentsPage() {
             }
             unitCostUsd={RENDER_COST_USD + SHEET_COST_USD}
             copy={t}
+            definition={definition}
           />
         </CardContent>
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>{t.cohorts}</CardTitle>
+          <CardTitle className="flex items-center gap-1">
+            {t.cohorts}
+            <InfoTip label={definition}>{t.pricing}</InfoTip>
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">{t.caveat}</p>
           <Table>
             <TableHeader>
               <TableRow>
@@ -85,7 +94,13 @@ export default async function ExperimentsPage() {
                   'payers',
                   'conversion',
                 ].map((key) => (
-                  <TableHead key={key}>{t[key as keyof typeof t]}</TableHead>
+                  <TableHead key={key}>
+                    <span className="inline-flex items-center gap-1">
+                      {t[key as keyof typeof t] as string}
+                      {key === 'variant' && <InfoTip label={definition}>{t.groupNote}</InfoTip>}
+                      {key === 'conversion' && <InfoTip label={definition}>{t.caveat}</InfoTip>}
+                    </span>
+                  </TableHead>
                 ))}
               </TableRow>
             </TableHeader>
@@ -110,12 +125,14 @@ export default async function ExperimentsPage() {
                 ))}
             </TableBody>
           </Table>
-          <p className="text-sm text-muted-foreground">{t.pricing}</p>
         </CardContent>
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>{t.economics}</CardTitle>
+          <CardTitle className="flex items-center gap-1">
+            {t.economics}
+            <InfoTip label={definition}>{t.costCaveat}</InfoTip>
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-6 sm:grid-cols-2">
@@ -127,12 +144,12 @@ export default async function ExperimentsPage() {
                     [t.enrolled, arm.enrolled],
                     [t.signups, arm.signups],
                     [t.granted, arm.granted],
-                    [t.providerCost, format.format(arm.recordedProviderCostUsd)],
+                    [t.providerCost, money(arm.recordedProviderCostUsd, 'USD')],
                     [
                       t.net,
                       arm.netBeforeFeesUsdEstimate === null
                         ? t.unknown
-                        : format.format(arm.netBeforeFeesUsdEstimate),
+                        : money(arm.netBeforeFeesUsdEstimate, 'USD'),
                     ],
                   ].map(([label, value]) => (
                     <div key={label} className="flex justify-between gap-4">
@@ -144,10 +161,7 @@ export default async function ExperimentsPage() {
                     <dt className="text-muted-foreground">{t.revenue}</dt>
                     <dd>
                       {Object.entries(arm.revenueCentsByCurrency)
-                        .map(
-                          ([currency, cents]) =>
-                            `${currency.toUpperCase()} ${format.format(cents / 100)}`,
-                        )
+                        .map(([currency, cents]) => money(cents / 100, currency.toUpperCase()))
                         .join(' · ') || '—'}
                     </dd>
                   </div>
@@ -155,7 +169,6 @@ export default async function ExperimentsPage() {
               </section>
             ))}
           </div>
-          <p className="text-sm text-muted-foreground">{t.costCaveat}</p>
           <Button variant="outline" asChild>
             <a href="/api/admin/experiments/first-model">{t.download}</a>
           </Button>

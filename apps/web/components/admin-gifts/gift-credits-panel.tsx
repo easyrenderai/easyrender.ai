@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { type FormEvent, useRef, useState, useTransition } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
+import { intlLocale } from '@/i18n/config';
 import { findGiftRecipient, giftCredits } from '@/lib/admin-gifts/actions';
 import { MAX_GIFT_CREDITS, MAX_GIFT_MODELS } from '@/lib/admin-gifts/limits';
 
@@ -32,6 +33,7 @@ type PendingGift = { email: string; amount: number; reason: string; key: string 
 
 export function GiftCreditsPanel() {
   const t = useTranslations('AdminGift');
+  const formatLocale = intlLocale(useLocale());
   const [email, setEmail] = useState('');
   const [recipient, setRecipient] = useState<Recipient | null>(null);
   const [amount, setAmount] = useState('');
@@ -152,7 +154,7 @@ export function GiftCreditsPanel() {
                   {t('balance')}
                 </p>
                 <p className="mt-1 font-mono text-3xl font-semibold tabular-nums">
-                  {recipient.recipient.credits.toLocaleString('es-ES')}
+                  {recipient.recipient.credits.toLocaleString(formatLocale)}
                 </p>
               </div>
               <div>
@@ -172,14 +174,14 @@ export function GiftCreditsPanel() {
                       {recipient.ledger.map((entry) => (
                         <TableRow key={entry.id}>
                           <TableCell>
-                            {new Intl.DateTimeFormat('es-ES', {
+                            {new Intl.DateTimeFormat(formatLocale, {
                               dateStyle: 'short',
                               timeStyle: 'short',
                             }).format(new Date(entry.createdAt))}
                           </TableCell>
                           <TableCell className="font-mono tabular-nums">
                             {entry.delta > 0 ? '+' : ''}
-                            {entry.delta.toLocaleString('es-ES')}
+                            {entry.delta.toLocaleString(formatLocale)}
                           </TableCell>
                           <TableCell className="max-w-48 truncate" title={entry.reason}>
                             {entry.reason}
@@ -270,7 +272,7 @@ export function GiftCreditsPanel() {
               <p>
                 <span className="text-muted-foreground">{t('amount')}:</span>{' '}
                 <span className="font-mono tabular-nums">
-                  {pendingGift.amount.toLocaleString('es-ES')}
+                  {pendingGift.amount.toLocaleString(formatLocale)}
                 </span>
               </p>
               <p>

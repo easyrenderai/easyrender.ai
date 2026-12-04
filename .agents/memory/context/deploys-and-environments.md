@@ -28,3 +28,7 @@
 - Env var changes only reach a deployment built after the change: cut a release (`RELEASING.md`).
 - `REPLICATE_API_TOKEN` (Vercel production, and the GitHub Actions secret on `easyrenderai/evals`) belongs to the shipshitdev Replicate org. A dead or empty-balance token returns 401/402 and renders and previews fail for users. Rotated 2026-11-16 after an outage: replace the Vercel value, then cut a release so a new deployment picks it up. Never store the value anywhere in the repo.
 - Database: Neon Postgres. Use the unpooled URL for schema syncs.
+- Neon compute only sleeps after a quiet spell (autosuspend is 5 minutes by default), so any
+  schedule tighter than that keeps it awake all day. The `crons` in `apps/web/vercel.json` all run
+  at :00/:30 (renders and email at the same minute, so they share one wake-up). Never set a cron
+  under 10 minutes, and keep every DB-touching cron on the same minute.

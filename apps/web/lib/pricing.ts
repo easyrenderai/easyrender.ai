@@ -12,9 +12,10 @@ import {
   pricingContextKey,
 } from '@easyrender/core/pricing-context';
 import { displayPricing } from '@easyrender/harness';
+import { headers as nextHeaders } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
-import { resolveViewerActor } from '@/lib/actor';
+import { requestVisitorMeta, resolveViewerActor } from '@/lib/actor';
 
 // Two ways to know what money to show, and they never mix:
 //
@@ -45,23 +46,53 @@ export const currentPricing = cache(async () => {
   return displayPricing(context.variant, context.currency);
 });
 
-// One answer for the request; never shared across visitors. Amounts are in the currency the visitor
-// will be charged: EUR for euro-area countries (Vercel sets the country at the edge), USD otherwise,
-// and a returning buyer keeps their last currency.
-export const viewerPricing = cache(async () => {
-  const { userId, anonId, geoCountry } = await resolveViewerActor();
-  const currency = await buyerCurrency(userId ?? null, geoCountry);
-  if (!isPricingExperimentConfigured())
+type PricingActor = {
+  userId?: string | null;
+  anonId?: string | null;
+  geoCountry?: string | null;
+};
+
+async function pricingForActor({ userId, anonId, geoCountry }: PricingActor) {
+  if (!isPricingExperimentConfigured()) {
+    const currency = await buyerCurrency(userId ?? null, geoCountry);
     return { ...displayPricing('control', currency), subject: null };
-  const variant = await assignedPricing(userId ?? null, anonId);
+  }
+  // buyerCurrency and assignedPricing are independent; pricingSubject runs after assignedPricing
+  // so a newly signed-in user's seeded identity is already written before hashing it.
+  const [currency, variant] = await Promise.all([
+    buyerCurrency(userId ?? null, geoCountry),
+    assignedPricing(userId ?? null, anonId ?? null),
+  ]);
   return {
     ...displayPricing(variant, currency),
-    subject: await pricingSubject(userId ?? null, anonId),
+    subject: await pricingSubject(userId ?? null, anonId ?? null),
   };
+}
+
+// One answer for the request; never shared across visitors. Amounts are in the currency the visitor
+// will be charged: EUR for euro-area countries (Vercel sets the country at the edge), USD otherwise,
+// and a returning buyer keeps their last currency. Callers that already resolved the session (like
+// /api/viewer) pass `knownUserId` so no second session lookup runs.
+export const viewerPricing = cache(async (knownUserId?: string | null, headers?: Headers) => {
+  if (knownUserId !== undefined) {
+    const meta = requestVisitorMeta(headers ?? (await nextHeaders()));
+    return pricingForActor({ userId: knownUserId, ...meta });
+  }
+  return pricingForActor(await resolveViewerActor());
 });
 
 // Subscriber quotes are personal, request-scoped, and shared by Credits and the viewer API.
-export const currentTopupPricing = cache(async () => {
-  const [{ userId }, pricing] = await Promise.all([resolveViewerActor(), viewerPricing()]);
-  return getTopupPricing(userId, pricing.variant, pricing.currency);
-});
+export const currentTopupPricing = cache(
+  async (
+    knownUserId?: string | null,
+    headers?: Headers,
+    knownPricing?: Awaited<ReturnType<typeof viewerPricing>>,
+  ) => {
+    if (knownUserId !== undefined) {
+      const pricing = knownPricing ?? (await viewerPricing(knownUserId, headers));
+      return getTopupPricing(knownUserId, pricing.variant, pricing.currency);
+    }
+    const [{ userId }, pricing] = await Promise.all([resolveViewerActor(), viewerPricing()]);
+    return getTopupPricing(userId, pricing.variant, pricing.currency);
+  },
+);

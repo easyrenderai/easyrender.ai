@@ -146,7 +146,7 @@ describe.each(pages.map((page) => [page.slug, page] as const))('compare page %s'
       .find((item) => item?.src === src);
     expect(image?.alt).toMatch(/^Illustration of /);
     expect(image?.caption).toMatch(
-      /^Illustration(?:, not an easyrender result| drawn in Blender):/,
+      /^Illustration(?:, not an Easy Render result| drawn in Blender):/,
     );
     expect(raw(slug)).not.toMatch(/ILLUSTRATION PENDING/);
   });
@@ -155,7 +155,7 @@ describe.each(pages.map((page) => [page.slug, page] as const))('compare page %s'
     expect(page.body).not.toMatch(/\{\{\w+\}\}/);
     // Competitor prices are quoted from their pages; ours only ever come from the harness.
     for (const sentence of raw(slug).split(/(?<=[.?!])\s+/)) {
-      if (/easyrender/i.test(sentence) && /\d+\s*credits?\b/i.test(sentence)) {
+      if (/easy ?render/i.test(sentence) && /\d+\s*credits?\b/i.test(sentence)) {
         expect(sentence, sentence).toMatch(/\{\{\w+\}\}/);
       }
     }
@@ -176,7 +176,7 @@ describe.each(pages.map((page) => [page.slug, page] as const))('compare page %s'
       /\b(to scale|true-to-size|true to size|real-world size|will it fit\?)/,
     );
     for (const sentence of text.split(/(?<=[.?!])\s+/)) {
-      if (sentence.includes('easyrender') && /\b(stl|3d print|embed)/.test(sentence)) {
+      if (/easy ?render/i.test(sentence) && /\b(stl|3d print|embed)/.test(sentence)) {
         expect(sentence).toMatch(/\bnot\b|\bno\b/);
       }
     }
@@ -203,7 +203,7 @@ describe.each(LOCALES)('alternative choices in %s', (locale) => {
       const table = blocks[2];
       expect(table?.kind, page.path).toBe('table');
       if (table?.kind !== 'table') continue;
-      for (const tool of ['easyrender', 'Meshy', 'Tripo', 'Rodin', 'Sloyd']) {
+      for (const tool of ['Easy Render', 'Meshy', 'Tripo', 'Rodin', 'Sloyd']) {
         expect(
           table.rows.some((row) => row[0]?.includes(tool)),
           `${page.path}: ${tool}`,

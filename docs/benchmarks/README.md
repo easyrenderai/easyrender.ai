@@ -3,10 +3,12 @@
 Real runs against real models, saved so the next model decision starts from numbers. Each page lists
 the date, the script, the workflow run, cost, timing and what passed.
 
-| Page                                                           | Question                                                                         | Result                                                        |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [2026-11-sheet-models.md](2026-11-sheet-models.md)             | Which model draws the angle sheet, and is a 2K redraw before the build worth it? | NB2.1 at 1K; no redraw. Render cost about $0.095, 32 credits. |
-| [2026-11-image-to-3d-models.md](2026-11-image-to-3d-models.md) | Is TRELLIS the best model for the 3D step?                                       | See the page.                                                 |
+| Page                                                           | Question                                                                         | Result                                                                      |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [2026-11-sheet-models.md](2026-11-sheet-models.md)             | Which model draws the angle sheet, and is a 2K redraw before the build worth it? | NB2.1 at 1K; no redraw. Render cost about $0.095, 32 credits.               |
+| [2026-11-image-to-3d-models.md](2026-11-image-to-3d-models.md) | Is TRELLIS the best model for the 3D step?                                       | See the page.                                                               |
+| [2026-12-low-recipe.md](2026-12-low-recipe.md)                 | Why do Low builds come out lumpy or miss parts?                                  | The sheet disagrees with itself on posed subjects; pose rule added.         |
+| [2026-11-sculptures.md](2026-11-sculptures.md)                 | Which build tier suits sculptures?                                               | Medium (TRELLIS.2) is the best cost to detail; Hunyuan hit capacity errors. |
 
 ## Where things live
 

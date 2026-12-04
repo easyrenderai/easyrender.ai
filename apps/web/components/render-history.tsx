@@ -1,16 +1,19 @@
 'use client';
 
 import type { RenderEditView } from '@easyrender/core';
-import { Box, Grid3x3, type LucideIcon, Palette, RefreshCw } from 'lucide-react';
+import { Box, Grid3x3, type LucideIcon, Palette, RefreshCw, Ruler } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 
 const ICONS: Record<RenderEditView['kind'], LucideIcon> = {
   sheet: Grid3x3,
   sheet_redraw: RefreshCw,
   sheet_redraw_refund: RefreshCw,
+  sheet_tile: RefreshCw,
+  sheet_tile_refund: RefreshCw,
   build: Box,
   rebuild_standard: RefreshCw,
   material: Palette,
+  size: Ruler,
 };
 
 // The steps taken on one render, newest first. `now` comes from the server so the relative times

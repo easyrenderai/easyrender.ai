@@ -13,7 +13,7 @@ cta: "Avant de rédiger le brief, passe une photo nette du meuble dans l’aper�
 
 Fais appel à un modeleur 3D quand le modèle doit respecter des plans CAO, s’animer ou tourner dans un moteur de jeu. Un freelance ou un studio le construit à la main d’après tes références, sur devis. Si le produit existe et que tu en as une bonne photo, l’IA te donne un modèle à contrôler avant de payer.
 
-![Illustration d’un vase émaillé bleu cobalt, une moitié émaillée bleue brillante et l’autre en argile grise mate sous un maillage filaire blanc, sur fond sombre](/compare/illustrations/3d-modeler-vs-ai/hero.webp "Illustration, pas un résultat easyrender : un vase dessiné moitié en glaçure cobalt, moitié en argile avec un maillage filaire.")
+![Illustration d’un vase émaillé bleu cobalt, une moitié émaillée bleue brillante et l’autre en argile grise mate sous un maillage filaire blanc, sur fond sombre](/compare/illustrations/3d-modeler-vs-ai/hero.webp "Illustration, pas un résultat Easy Render : un vase dessiné moitié en glaçure cobalt, moitié en argile avec un maillage filaire.")
 
 ## Comment se passe une commande à un modeleur 3D ?
 
@@ -22,7 +22,7 @@ Tu décris la pièce, quelqu’un te fait un devis, tu valides des versions inte
 1. Rédige le brief : des photos sous toutes les faces, des gros plans de chaque matière, les plans techniques ou les fichiers CAO s’ils existent, les formats voulus, et l’usage du modèle (fiche produit, réalité augmentée, publicité).
 2. Publie-le sur une plateforme ou envoie-le à un studio. Sur [Freelancer.com](https://www.freelancer.com/hire/3d-modelling), la publication est gratuite et tu compares offres, notes et portfolios avant de choisir. En France, Malt est une autre plateforme de freelances où chercher des profils.
 3. Retiens deux ou trois modeleurs dont le portfolio couvre ta catégorie. Un bon modeleur de lampes n’est pas toujours un bon modeleur de canapés.
-4. Faites un pilote payant sur une ou deux pièces avant d’engager tout un catalogue.
+4. Fais un pilote payant sur une ou deux pièces avant d’engager tout un catalogue.
 5. Compare les versions à tes photos, liste toutes les modifications dans un seul message, et tiens-toi au nombre de tours convenu.
 6. Contrôle le fichier livré dans la visionneuse de ta plateforme, sur un téléphone, avant de valider.
 
@@ -33,7 +33,7 @@ Les studios proposent ces mêmes étapes sous forme de forfait. [Omi](https://he
 Pas de brief, pas de devis. Tu donnes une photo à l’outil, qui estime les faces que l’appareil n’a pas vues.
 
 1. Choisis une photo nette du meuble entier, idéalement de trois-quarts sur fond uni. [Comment créer un modèle 3D à partir d’une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos) explique quelle prise de vue fonctionne.
-2. Envoie-la. Sur easyrender, tu reçois d’abord une planche de vues gratuite : neuf vues, huit autour de l’objet et une de dessus.
+2. Envoie-la. Sur Easy Render, tu reçois d’abord une planche de vues gratuite : neuf vues, huit autour de l’objet et une de dessus.
 3. Contrôle l’arrière, les pieds et les poignées sur cette planche. Si quelque chose cloche, essaye une autre photo. Tu n’as encore rien dépensé.
 4. Si le résultat est juste, construis le modèle pour {{renderCredits}} crédits ({{renderPrice}}) et télécharge le GLB et l’USDZ.
 5. Ajoute le GLB à ta boutique avec les outils de ta plateforme. [Shopify accepte le GLB et l’USDZ](https://help.shopify.com/fr/manual/products/product-media/product-media-types) comme médias produit, jusqu’à 500 Mo.
@@ -44,17 +44,17 @@ Pour un catalogue, tu peux envoyer les photos par lots depuis ta bibliothèque. 
 
 Les tarifs des freelances se fixent pièce par pièce : la réponse honnête est une fourchette, et elle bouge. Voici les chiffres publiés que nous avons pu lire, en novembre 2026 sauf mention contraire.
 
-| Voie                                 | Ce que tu fournis                   | Mode de paiement                                                | Un prix publié                                                                                           | Retouches                                       |
-| ------------------------------------ | ----------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Freelance sur une plateforme         | Brief, photos, plans le cas échéant | À l’heure ou au forfait par pièce, plus des frais de plateforme | Profils de 10 à 30 $ de l’heure sur la page modélisation 3D de Freelancer.com ; 3 % de frais côté client | Ce que tu fixes dans le contrat                 |
-| Studio ou service de modélisation    | Photos ou produit, références       | Au modèle, sur devis                                            | Modelry (CGTrader) : modèles sur mesure à partir de 60 $ pièce                                           | Fixées par le studio ; Omi en inclut deux tours |
-| IA à partir d’une photo (easyrender) | Une photo                           | En crédits, seulement pour un modèle que tu gardes              | {{renderPrice}} par modèle ; l’aperçu est gratuit                                                        | Essaye une autre photo avant de payer           |
+| Voie                                  | Ce que tu fournis                   | Mode de paiement                                                | Un prix publié                                                                                           | Retouches                                       |
+| ------------------------------------- | ----------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Freelance sur une plateforme          | Brief, photos, plans le cas échéant | À l’heure ou au forfait par pièce, plus des frais de plateforme | Profils de 10 à 30 $ de l’heure sur la page modélisation 3D de Freelancer.com ; 3 % de frais côté client | Ce que tu fixes dans le contrat                 |
+| Studio ou service de modélisation     | Photos ou produit, références       | Au modèle, sur devis                                            | Modelry (CGTrader) : modèles sur mesure à partir de 60 $ pièce                                           | Fixées par le studio ; Omi en inclut deux tours |
+| IA à partir d’une photo (Easy Render) | Une photo                           | En crédits, seulement pour un modèle que tu gardes              | {{renderPrice}} par modèle ; l’aperçu est gratuit                                                        | Essaye une autre photo avant de payer           |
 
 Les tarifs Freelancer.com sont ceux des premiers profils de sa [page des modeleurs 3D](https://www.freelancer.com/hire/3d-modelling) au 11 novembre 2026, pas une grille. D’après sa [page des frais](https://www.freelancer.com/feesandcharges) les frais client sur les forfaits sont de 3 % ou de 3 $, selon le montant le plus élevé. [La FAQ tarifs de Modelry](https://www.modelry.ai/faq-category/plans-pricing) précise que ses 60 $ incluent consultation et contrôles qualité.
 
 Pour voir l’effet de la complexité sur un devis, [Sketchfab a publié en 2020 des estimations](https://sketchfab.com/blogs/enterprise/create-3d-models-cost) de son partenaire inVRsion : 40 à 200 $ pour un modèle simple, 200 à 1 000 $ pour un complexe, et 300 à 350 $ pour un canapé design d’environ 16 heures. Prix de 2020, à lire comme des ordres de grandeur.
 
-Quelle que soit la voie, compte le coût complet par référence : le devis, les frais de plateforme et tes propres heures de brief et de relecture. Sur easyrender, le crédit coûte {{creditPrice}} pour un achat d’au moins {{paygMinCredits}} crédits. Pro comprend {{proCredits}} crédits par mois pour {{proPrice}}. Les crédits n’expirent jamais. La [page des tarifs](/fr/tarifs) liste toutes les options.
+Quelle que soit la voie, compte le coût complet par référence : le devis, les frais de plateforme et tes propres heures de brief et de relecture. Sur Easy Render, le crédit coûte {{creditPrice}} pour un achat d’au moins {{paygMinCredits}} crédits. Pro comprend {{proCredits}} crédits par mois pour {{proPrice}}. Les crédits n’expirent jamais. La [page des tarifs](/fr/tarifs) liste toutes les options.
 
 ## Combien de temps prend chacun ?
 
@@ -83,7 +83,7 @@ Certains travaux demandent une personne, parce que le modèle se construit selon
 - **Animation.** Tiroirs qui s’ouvrent, mécanisme pliant, vue éclatée pour une publicité.
 - **Modèles prêts pour le jeu vidéo.** Modèles dotés d’un squelette d’animation, niveaux de détail et réglages propres à Unity ou Unreal.
 - **Produits qui n’existent pas encore.** Un prototype que tu veux montrer avant la première fabrication n’a pas de photo de départ.
-- **Produits non lancés, sous accord de confidentialité.** Les modèles easyrender apparaissent par défaut dans la galerie publique : un contrat avec un modeleur convient mieux à un lancement que tu ne peux pas encore montrer.
+- **Produits non lancés, sous accord de confidentialité.** Les modèles Easy Render apparaissent par défaut dans la galerie publique : un contrat avec un modeleur convient mieux à un lancement que tu ne peux pas encore montrer.
 - **Une pièce phare unique.** Si toute une campagne repose sur une chaise, faire régler les matériaux à la main peut justifier le coût.
 
 ## Quand choisir l’IA à partir d’une photo ?

@@ -1,19 +1,20 @@
 ---
 
 group: "product-photography-lighting"
+topic: photography
 title: "Product photography lighting: three simple setups"
-description: "Light matte, glossy and textured products with one source. See what a reflector, a larger light and a change in angle do before your next catalog shoot."
+description: "Product photography lighting with one source: set up matte, glossy and textured products, keep colour true and get a photo that works for 3D."
 date: 2026-11-30
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "product photography lighting"
-cta: "Once you have a clean product photo, use it to try the free 3D angle preview."
+cta: "Light your next product with one soft source, then upload the photo and check every side in the free angle preview."
 ---
 
 For product photography, start with one light and adjust it to the surface you need to show. Add a white card if a matte product loses detail in shadow, enlarge the source if a glossy product has a pinpoint reflection, and move the light across the direction of a texture to show its relief.
 
-![Teapot shown as a solid object on one side and a wireframe on the other](/blog/illustrations/product-photography-lighting/hero.webp "Editorial illustration made in Blender.")
+![Illustration of a teapot, one half in its real metal finish and the other half in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/product-photography-lighting/hero.webp "Illustration, not an Easy Render result: a teapot drawn half in its real material, half as a clay-and-wireframe mesh.")
 
 ## Which setup should you start with?
 
@@ -49,13 +50,35 @@ Choose a seam, grain pattern or row of grooves you want buyers to see. Aim acros
 
 > **The lowest light can hide the very detail you need.** The higher angle makes the horizontal ridges distinct in this example. Choose the angle from the texture in front of you.
 
+## How far should the light be from the product?
+
+Distance changes two things at once: how bright the light is and how soft it looks. A small source loses brightness with the square of the distance, as the [inverse-square law](https://en.wikipedia.org/wiki/Inverse-square_law) describes, so moving a lamp from 50 cm to 1 m leaves a quarter of the light on the product.
+
+Softness depends on how big the source looks from the product. A 60 cm softbox at 50 cm wraps around a mug and gives a soft shadow edge. The same softbox at 2 m acts like a smaller source and the shadow edge turns hard.
+
+Use that in both directions. Bring the light close for soft shadows on a small item, and move it back when you need even light across a long sideboard. Then raise the exposure, not the light, to make up the difference.
+
+## How do you keep the colour true?
+
+Use one kind of light. Household bulbs are often around 2700 K, daylight sits nearer 5500 to 6500 K on the [colour temperature scale](https://en.wikipedia.org/wiki/Color_temperature), and a phone cannot balance both in one frame. Switch off the room lights when you shoot by a window.
+
+Shoot a grey card or a sheet of plain white paper in the first frame of each series. Set the white balance on it in editing and copy that correction to the rest. Then hold the real product next to the screen: bottle-green velvet should still look bottle green.
+
 ## Record the setup for the next SKU
 
 1. Mark where the camera, product, main source and white card stand. Note where the light points, its height and its distance from the object.
-2. Lock camera exposure and white balance for a comparison. Take a separate reference frame with a neutral card when color matters. Set the final exposure once you choose the setup.
+2. Lock camera exposure and white balance for a comparison. Take a separate reference frame with a neutral card when colour matters. Set the final exposure once you choose the setup.
 3. Check highlights, shadows and the background at full size. Compare the final image to the product under neutral light, then keep one reference image with the setup notes.
 
-See the [ecommerce photography guide](/learn/product-photography-for-ecommerce) for the rest of the product image set. If the same photo will be used to [make a 3D model](/learn/how-to-make-a-3d-model), check that the edges are easy to distinguish and that a hard reflection does not cover the design.
+## Why does lighting matter for a 3D model too?
+
+The same photo can become a 3D model, and an image-to-3D tool reads shape from the light and shadow in it. Soft side light with some shading on the curves tells the tool where a surface turns. Flat, shadowless light makes a round vase look like a disc.
+
+Two lighting faults cost the most. A hard reflection on a glossy bowl can read as a pattern on the surface rather than a reflection, and a clipped highlight on a cream lampshade leaves no texture to read in that area. Fix both at the shoot with a larger source and a lower exposure.
+
+Easy Render checks each photo before any credits are spent and rejects a flat, single-colour image, so a badly lit frame never costs a model. The free angle preview then shows whether the shape held. [How to make a 3D model from photos](/learn/how-to-make-a-3d-model-from-photos) shows the steps, and [how to make a 3D model](/learn/how-to-make-a-3d-model) compares every other route.
+
+The [Easy Render models page](/models) explains which models turn the photo into the sheet and the 3D file. For the rest of the gallery, see [product photography for ecommerce](/learn/product-photography-for-ecommerce), and for a backdrop that stays white without losing pale edges, see [white background product photography](/learn/white-background-product-photography).
 
 ## FAQ
 
@@ -63,10 +86,14 @@ See the [ecommerce photography guide](/learn/product-photography-for-ecommerce) 
 
 Start with one window or one light you can move. Use a white card to lift heavy shadows and a diffuser if a reflection is too small or bright. Add a second light when you can name a separate problem, such as a background that needs its own exposure.
 
-### Why does the product color change between photos?
+### Why does the product colour change between photos?
 
-Mixed light sources or automatic white balance can shift color between shots. Turn off lights with a different color temperature, fix the white balance for your setup, and shoot a neutral reference card under the same light. Check the resulting image against the actual item before applying the settings to the batch.
+Mixed light sources or automatic white balance can shift colour between shots. Turn off lights with a different colour temperature, fix the white balance for your setup, and shoot a neutral reference card under the same light. Check the resulting image against the actual item before applying the settings to the batch.
 
 ### Should I light a textured product from below?
 
 Try a light that crosses the direction of the texture, then compare two heights. Horizontal ridges can show better from above, while a lower side source can reveal a raised seam on another surface. Choose the frame with readable detail on the areas you need buyers to see.
+
+### What lighting works best for a photo I will turn into 3D?
+
+One large, soft source from the side, with a white card to lift the shadow side. That keeps some shading on the curves, which shows the shape, without hard reflections or clipped highlights that hide the surface. Expose for the product so its brightest material still shows texture, and keep the whole piece in the frame.

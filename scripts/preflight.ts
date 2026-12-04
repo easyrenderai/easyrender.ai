@@ -1,5 +1,5 @@
 // Runs what CI runs, in order, and stops at the first failure: Biome (warnings fail), UI guards,
-// secrets, effect ratchet, unused code and env checks, docs check, typecheck, tests, the release
+// admin strings, secrets, effect ratchet, unused code and env checks, docs check, typecheck, tests, the release
 // promotion contract and the REST example typecheck.
 // Tests that need a database skip without TEST_DATABASE_URL; the run ends by saying how many
 // skipped and how to run them (`bun run test:db`).
@@ -9,6 +9,8 @@ const keepGoing = process.argv.includes('--keep-going');
 const steps: Array<[string, string[]]> = [
   ['biome', ['bunx', 'biome', 'check', '.', '--error-on-warnings']],
   ['ui guards', ['bun', 'scripts/check-ui-guards.ts']],
+  ['admin strings', ['bun', 'test', 'scripts/check-admin-strings.test.ts']],
+  ['admin strings check', ['bun', 'scripts/check-admin-strings.ts']],
   ['secrets', ['bun', 'scripts/check-secrets.ts']],
   ['use-effect ratchet', ['bun', 'scripts/check-use-effect.ts']],
   ['use-effect ratchet tests', ['bun', 'test', 'scripts/use-effect-audit.test.ts']],

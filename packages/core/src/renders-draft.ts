@@ -9,6 +9,7 @@ import type { RenderQuality } from './render-quality';
 import { fail } from './renders-fail';
 import {
   type Actor,
+  acceptPhoto,
   assertGenerationConcurrency,
   DAY_MS,
   enforce,
@@ -26,7 +27,12 @@ import { reportError } from './report';
 import { putFile } from './storage';
 
 // Each preview costs a real sheet generation, so visitors get a small daily allowance.
-async function assertPreviewAllowance(actor: Actor, tx: Prisma.TransactionClient) {
+// How many previews the actor may start in the last 24 hours, and how many it has started.
+// `isFree` is true when the free daily allowance applies (the balance cannot pay for a build).
+export async function previewAllowance(
+  actor: Actor,
+  tx: Prisma.TransactionClient = db(),
+): Promise<{ limit: number; used: number; left: number; isFree: boolean }> {
   const since = new Date(Date.now() - DAY_MS);
   const or = [
     actor.userId ? { userId: actor.userId } : null,
@@ -54,11 +60,16 @@ async function assertPreviewAllowance(actor: Actor, tx: Prisma.TransactionClient
       OR: paying ? [{ userId: actor.userId as string }] : or,
     },
   });
-  if (used >= limit) {
+  return { limit, used, left: Math.max(0, limit - used), isFree: !paying };
+}
+
+async function assertPreviewAllowance(actor: Actor, tx: Prisma.TransactionClient) {
+  const { left, isFree } = await previewAllowance(actor, tx);
+  if (left === 0) {
     throw new AppError(
-      paying
-        ? 'Daily preview limit reached. Try again tomorrow.'
-        : 'Free previews used up for today. Buy credits to keep going.',
+      isFree
+        ? 'Free previews used up for today. Buy credits to keep going.'
+        : 'Daily preview limit reached. Try again tomorrow.',
       429,
       'preview_limit',
     );
@@ -79,7 +90,7 @@ export async function createDraft(input: {
   idempotencyKey?: string;
 }): Promise<Render> {
   if (!IMAGE_TYPES.has(input.contentType)) {
-    throw new AppError('Upload a JPEG, PNG or WebP photo', 415, 'bad_type');
+    throw new AppError('Upload a JPEG, PNG, WebP or AVIF photo', 415, 'bad_type');
   }
   if (input.bytes.byteLength > MAX_UPLOAD_BYTES) {
     throw new AppError('Photo is larger than 4 MB', 413, 'too_large');
@@ -135,7 +146,8 @@ export async function createDraft(input: {
   const replay = await findReplay(db());
   if (replay) return replay;
   // A bad photo or note is refused before a quota reservation or generation.
-  const photo = enforce(await checkPhoto(input.bytes));
+  const accepted = await acceptPhoto(input);
+  const photo = enforce(await checkPhoto(accepted.bytes));
   const quality: RenderQuality = { photo: { ...photo.measures, warnings: photo.warnings } };
   const reservation = await db().$transaction(async (tx) => {
     await lockRenderActor(tx, input.actor);
@@ -169,9 +181,9 @@ export async function createDraft(input: {
   });
   let render = reservation.render;
   if (!reservation.isNew) return render;
-  const ext = extension(input.contentType);
+  const ext = extension(accepted.contentType);
   try {
-    const sourceKey = await putFile(`sources/source.${ext}`, input.bytes, input.contentType);
+    const sourceKey = await putFile(`sources/source.${ext}`, accepted.bytes, accepted.contentType);
     const { count: sourceSaved } = await db().render.updateMany({
       where: { ...renderStage(render), sourceKey: 'pending:' },
       data: { sourceKey, status: config.sheetEnabled() ? 'drafting' : 'preview_ready' },
@@ -184,7 +196,7 @@ export async function createDraft(input: {
       is_logged_in: Boolean(render.userId),
     });
     return await startSheetPrediction(render, {
-      source: { bytes: input.bytes, contentType: input.contentType },
+      source: accepted,
       fallbackStage: 'preview_start_fallback',
     });
   } catch (error) {

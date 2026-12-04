@@ -1,10 +1,11 @@
 ---
 
 group: "n8n-product-pages-images-3d"
+topic: automation
 title: "Produktseiten mit n8n: Texte, Bilder und 3D"
 description: "Erstelle Produktseiten als Shop-Entwurf. So verknüpfst du in n8n geprüfte Katalogdaten, Bilder und 3D-Modelle und gibst die Kosten separat frei."
 date: 2026-11-18
-updated: 2026-11-22
+updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
 keyword: "Produktseiten mit n8n"
@@ -13,7 +14,7 @@ cta: "Lade ein Produktfoto hoch und prüfe die kostenlose Vorschau, bevor du ein
 
 Mit n8n legst du eine Produktseite als Entwurf in deinem Shop an. Parallel zur Beschreibung aus geprüften Katalogdaten bereitest du die Bilder und das 3D-Modell vor. Führe beide Zweige über die Artikelnummer (SKU) und die Version der Quelldaten zusammen. Gib die Kosten für Bilder und 3D sowie die Veröffentlichung jeweils separat frei.
 
-![Tischleuchte, halb mit Keramikoberfläche, halb als Drahtgitter](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Redaktionelle Illustration aus Blender.")
+![Illustration einer Tischleuchte mit pfirsichfarbenem Schirm und Terrakotta-Fuß, die linke Hälfte farbig, die rechte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Illustration, kein Ergebnis von Easy Render: eine Tischleuchte, halb farbig, halb als Ton- und Drahtgittermodell gezeichnet.")
 
 > **Prüfe zuerst einen einzigen Artikel.** Am Ende sollten der Text, die Bilddateien und das Modell dieselbe Variante zeigen und der Shop-Eintrag als Entwurf gespeichert sein.
 
@@ -40,7 +41,7 @@ Prüfe in n8n, ob alle Felder vorhanden sind und beide Listen als Arrays vorlieg
 
 Das Vasenbeispiel zeigt, was du pro Artikel ablegen kannst: das Ausgangsfoto, die ausgewählten Ansichten und das Modell. Das interaktive Modell liegt als GLB-Datei vor, der binären Variante des [glTF-Formats](https://www.khronos.org/gltf/). Öffne sie separat und vergleiche die sichtbare Form und Oberfläche mit dem Foto.
 
-![Ausgangsfoto der Vase, generierte Ansichten und ein Standbild des 3D-Modells](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "EasyRender-Beispiel. In der Mitte stehen die generierten Ansichten, rechts ein Standbild des Modells.")
+![Ausgangsfoto der Vase, generierte Ansichten und ein Standbild des 3D-Modells](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Easy-Render-Beispiel. In der Mitte stehen die generierten Ansichten, rechts ein Standbild des Modells.")
 
 | Datei        | Beispiel                                      |
 | ------------ | --------------------------------------------- |
@@ -56,7 +57,7 @@ In n8n 2.48.5 haben wir die Medien für drei Testartikel absichtlich in anderer 
 | `TABLE-DEMO-01` | `v3`                    | Entwurf mit GLB, 326.872 Byte |
 | `CHAIR-DEMO-01` | Daten `v3`, Modell `v2` | Zur Prüfung zurückgestellt    |
 
-Der lokale Test verwendet vorhandene Dateien. Bilderzeugung, kostenpflichtige 3D-Erstellung und Veröffentlichung im Shop brauchen eigene Tests. [Beispielworkflow importieren](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) oder [Testergebnis ansehen](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
+Dieser Test prüft, wie die Zweige zusammenlaufen und wie die Dateien kontrolliert werden, bevor Credits anfallen. [Importiere den Beispielworkflow](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) in deine Instanz und vergleiche deine Ausführung mit dem [gespeicherten Testergebnis](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
 
 ## Wie rufst du die Bilder und das Modell ab?
 
@@ -75,7 +76,7 @@ Die [API-Referenz](https://easyrender.ai/api/openapi.json) enthält die Felder u
 
 Führe Text und Medien nach `sku` und `source_version` zusammen. Speichere Bildserien-ID, Render-ID, Textversion und Shop-Medien-IDs beim Datensatz. Wenn bei einem kostenpflichtigen Aufruf die Antwort ausbleibt, kläre zuerst, ob der Auftrag schon existiert.
 
-[Der Leitfaden für 3D im Onlineshop erklärt](/de/ratgeber/3d-modelle-fuer-onlineshops), wie du die Medien im Shop prüfst. Die [Shopify-API-Dokumentation](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) beschreibt Upload, Verarbeitung und Zuordnung zur Produktseite. Lade die private GLB-Datei mit dem EasyRender-Schlüssel herunter und verwende für den Upload die Zugangsdaten des Shops.
+Der [Leitfaden für 3D-Modelle im Onlineshop](/de/ratgeber/3d-modelle-fuer-onlineshops) erklärt, wie du die Medien im Shop prüfst. Die [Shopify-API-Dokumentation](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) beschreibt Upload, Verarbeitung und Zuordnung zur Produktseite. Lade die private GLB-Datei mit dem Easy-Render-Schlüssel herunter und verwende für den Upload die Zugangsdaten des Shops.
 
 | Prüfergebnis                                                  | Nächste Aktion                                    |
 | ------------------------------------------------------------- | ------------------------------------------------- |
@@ -93,11 +94,11 @@ n8n kann die Dienste zur Text-, Bild- und Modellerstellung verbinden und den Sho
 
 ### Welche Schritte kosten Credits?
 
-Die Vorschau zu einem Produktfoto ist kostenlos. Für eine Bildserie aus der API und für den anschließenden 3D-Build fallen separat Credits an. Prüfe den Preis für die Bildserie und den Restbetrag für den konkreten Render vor der jeweiligen Freigabe. Plane Textdienst und n8n-Betrieb gesondert ein.
+Die Vorschau zu einem Produktfoto ist kostenlos. Die aktuellen Credit-Preise findest du auf der [Easy-Render-Preisseite](/de/preise). Für eine Bildserie aus der API und für den anschließenden 3D-Build fallen separat Credits an. Prüfe den Preis für die Bildserie und den Restbetrag für den konkreten Render vor der jeweiligen Freigabe. Plane Textdienst und n8n-Betrieb gesondert ein.
 
-### Brauche ich einen eigenen EasyRender-Knoten für n8n?
+### Brauche ich einen eigenen Easy-Render-Knoten für n8n?
 
-Der mitgelieferte HTTP-Request-Knoten reicht für den beschriebenen Ablauf aus. Trage den EasyRender-Schlüssel einmal in den Zugangsdaten ein und verwende diesen Eintrag in den API-Knoten für Auftrag, Status und Download. Speichere die jeweiligen IDs, damit du die Statusabfrage später fortsetzen kannst, falls der Workflow seine Frist erreicht.
+Der mitgelieferte HTTP-Request-Knoten reicht für den beschriebenen Ablauf aus. Trage den Easy-Render-Schlüssel einmal in den Zugangsdaten ein und verwende diesen Eintrag in den API-Knoten für Auftrag, Status und Download. Speichere die jeweiligen IDs, damit du die Statusabfrage später fortsetzen kannst, falls der Workflow seine Frist erreicht.
 
 ### Veröffentlicht der Workflow die Produktseite automatisch?
 
