@@ -1,6 +1,6 @@
 'use client';
 
-import { Archive, ArrowLeft, Box, Plus } from 'lucide-react';
+import { AlertCircle, Archive, ArrowLeft, Box, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
@@ -83,16 +83,51 @@ function RenderRow({
   );
 }
 
+// Every failed render in one row, so a run of failed attempts does not fill the list. It opens the
+// Library on its Failed filter; the button archives them all.
+function FailedRow({ count, onArchive }: { count: number; onArchive: () => void }) {
+  const t = useTranslations('AppShell');
+  const format = useFormatter();
+  return (
+    <div className="-mx-2 flex items-center gap-1 rounded-lg px-2 hover:bg-accent">
+      <Link
+        href="/library?filter=failed"
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        <span className="grid size-11 shrink-0 place-items-center rounded-lg border bg-muted text-destructive">
+          <AlertCircle className="size-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-medium">{t('status.failed')}</span>
+          <span className="text-xs text-muted-foreground tabular-nums">{format.number(count)}</span>
+        </span>
+      </Link>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label={t('panel.actions.archiveAll')}
+        title={t('panel.actions.archiveAll')}
+        onClick={onArchive}
+      >
+        <Archive />
+      </Button>
+    </div>
+  );
+}
+
 // The latest renders by state, in the left drawer. While one is still building, the server
 // data is re-read every few seconds, so the status shown is the pipeline's own. Each row has a
 // "..." menu (and a right-click menu) to rename, archive or delete it; archived renders are out of
-// this list and live behind the "Archived" button at the bottom.
+// this list and live behind the "Archived" button at the bottom. Failed renders are not listed one
+// by one: they are one "Failed" row that opens the Library on its Failed filter, where each has Retry.
 export function RendersPanel({
   renders,
+  failedIds,
   now,
   archivedCount,
 }: {
   renders: ShellRender[];
+  failedIds: string[];
   now: number;
   archivedCount: number;
 }) {
@@ -121,16 +156,12 @@ export function RendersPanel({
   const named = (render: ShellRender): ShellRender =>
     names[render.id] === undefined ? render : { ...render, name: names[render.id] || null };
   const visible = renders.filter((render) => !gone.has(render.id)).map(named);
+  const failed = failedIds.filter((id) => !gone.has(id));
 
   const groups: Group[] = [
     { key: 'ready', items: visible.filter((render) => render.status === 'ready') },
     { key: 'inProgress', items: visible.filter((render) => isInFlight(render.status)) },
-    {
-      key: 'needsAttention',
-      items: visible.filter(
-        (render) => render.status === 'preview_ready' || render.status === 'failed',
-      ),
-    },
+    { key: 'needsAttention', items: visible.filter((render) => render.status === 'preview_ready') },
   ];
 
   async function send(url: string, method: string, body?: unknown) {
@@ -147,8 +178,7 @@ export function RendersPanel({
     }
   }
 
-  async function archive(items: ShellRender[], isArchived: boolean) {
-    const ids = items.map((render) => render.id);
+  async function archive(ids: string[], isArchived: boolean) {
     if (ids.length === 0) return;
     setError(null);
     const result = await send('/api/library/archive', 'POST', {
@@ -212,7 +242,7 @@ export function RendersPanel({
 
   const actions: RenderActions = {
     onRename: setRenaming,
-    onArchive: (render, isArchived) => void archive([render], isArchived),
+    onArchive: (render, isArchived) => void archive([render.id], isArchived),
     onDelete: setDeleting,
   };
 
@@ -293,7 +323,7 @@ export function RendersPanel({
           {error}
         </p>
       ) : null}
-      {visible.length === 0 ? (
+      {visible.length === 0 && failed.length === 0 ? (
         <p className="px-4 py-4 text-sm text-muted-foreground">{t('panel.empty')}</p>
       ) : (
         <div className="flex flex-col gap-5 px-4 py-4">
@@ -308,7 +338,12 @@ export function RendersPanel({
                       variant="ghost"
                       size="sm"
                       className="text-muted-foreground"
-                      onClick={() => void archive(group.items, true)}
+                      onClick={() =>
+                        void archive(
+                          group.items.map((render) => render.id),
+                          true,
+                        )
+                      }
                     >
                       {t('panel.actions.archiveAll')}
                     </Button>
@@ -326,6 +361,9 @@ export function RendersPanel({
                 ))}
               </section>
             ))}
+          {failed.length > 0 ? (
+            <FailedRow count={failed.length} onArchive={() => void archive(failed, true)} />
+          ) : null}
         </div>
       )}
       {archivedCount > 0 ? (

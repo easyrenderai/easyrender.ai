@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { CatalogLibrary } from '@/components/catalog-library';
 import { currentUser } from '@/lib/actor';
 import { localizedSignInPath } from '@/lib/app-locale';
+import { isLibraryFilter } from '@/lib/library-filter';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('metaTitle') };
 }
 
-export default async function LibraryPage() {
+export default async function LibraryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ filter?: string }>;
+}) {
+  const { filter } = await searchParams;
   const user = await currentUser();
   if (!user) redirect(localizedSignInPath(await getLocale(), '/library'));
   const [renders, balance, folders] = await Promise.all([
@@ -23,6 +29,9 @@ export default async function LibraryPage() {
   ]);
   return (
     <CatalogLibrary
+      // A new filter in the address (the drawer's Failed row) starts the page over.
+      key={filter}
+      initialFilter={isLibraryFilter(filter) ? filter : 'all'}
       initial={renders.map(toLibraryView)}
       initialFolders={folders}
       initialBalance={balance}

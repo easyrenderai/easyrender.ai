@@ -42,25 +42,41 @@ test('side list: rename, archive, restore and delete a render from its menu', as
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(row('Walnut table')).toBeVisible();
 
-  // Dismiss a failed render with the right-click menu: it leaves the list and shows under Archived.
-  await row('Broken photo').click({ button: 'right' });
-  await page.getByRole('menuitem', { name: 'Archive' }).click();
+  // The failed render is not listed by itself: it is the one Failed row, which opens the Library.
   await expect(row('Broken photo')).toHaveCount(0);
+  await expect(list.getByRole('link', { name: /^Failed/ })).toHaveAttribute(
+    'href',
+    '/library?filter=failed',
+  );
+
+  // Dismiss a render with the right-click menu: it leaves the list and shows under Archived.
+  await row('Waiting preview').click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Archive' }).click();
+  await expect(row('Waiting preview')).toHaveCount(0);
   const shot = testInfo.outputPath('side-list-1440.png');
   await page.screenshot({ path: shot });
   await testInfo.attach('side-list-1440', { path: shot, contentType: 'image/png' });
   await list.getByRole('button', { name: 'Archived (1)' }).click();
-  await expect(row('Broken photo')).toBeVisible();
-  await row('Broken photo').hover();
-  await list.getByRole('button', { name: 'Actions for Broken photo' }).click();
+  await expect(row('Waiting preview')).toBeVisible();
+  await row('Waiting preview').hover();
+  await list.getByRole('button', { name: 'Actions for Waiting preview' }).click();
   await page.getByRole('menuitem', { name: 'Unarchive' }).click();
-  await expect(row('Broken photo')).toHaveCount(0);
+  await expect(row('Waiting preview')).toHaveCount(0);
   await list.getByRole('button', { name: 'Back to renders' }).click();
-  await expect(row('Broken photo')).toBeVisible();
+  await expect(row('Waiting preview')).toBeVisible();
 
-  // Archive a whole group at once.
-  await list.getByRole('button', { name: 'Archive all' }).last().click();
+  // Archive a whole group at once, and all the failed renders from their one row.
+  await list
+    .locator('section')
+    .filter({ hasText: 'Needs attention' })
+    .getByRole('button', { name: 'Archive all' })
+    .click();
   await expect(list.getByText('Needs attention')).toHaveCount(0);
+  await list
+    .getByRole('link', { name: /^Failed/ })
+    .locator('xpath=following-sibling::button')
+    .click();
+  await expect(list.getByRole('link', { name: /^Failed/ })).toHaveCount(0);
 
   // Delete asks first, then the render is gone and the page being looked at moves on.
   await row('Walnut table').click({ button: 'right' });

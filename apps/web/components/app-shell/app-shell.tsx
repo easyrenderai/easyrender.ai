@@ -305,6 +305,7 @@ export function AppShell({
                     ) : (
                       <RendersPanel
                         renders={data.renders}
+                        failedIds={data.failedIds}
                         now={data.now}
                         archivedCount={data.archivedCount}
                       />

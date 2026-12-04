@@ -42,7 +42,9 @@ import {
   observeRender,
 } from '@/lib/analytics/browser';
 import { captureBuildBlocked } from '@/lib/analytics/funnel';
+import type { LibraryFilter } from '@/lib/library-filter';
 import { prepare } from '@/lib/prepare-image';
+import { renderTitle } from '@/lib/render-title';
 import { cn } from '@/lib/utils';
 
 const UPLOAD_CONCURRENCY = 2;
@@ -58,10 +60,11 @@ type QueuedUpload = {
   error: string | null;
 };
 type View = 'photo' | '3d' | 'compare';
-type Filter = 'all' | 'needs' | 'working' | 'done' | 'failed';
+type Filter = LibraryFilter;
 
 const FILTERS: { id: Filter; match: (item: RenderView) => boolean }[] = [
-  { id: 'all', match: () => true },
+  // Failed attempts have their own filter, so they do not bury the models in the default view.
+  { id: 'all', match: (item) => item.status !== 'failed' },
   { id: 'needs', match: (item) => item.status === 'preview_ready' },
   {
     id: 'working',
@@ -91,12 +94,14 @@ async function pool<T>(items: T[], limit: number, task: (item: T) => Promise<boo
 }
 
 export function CatalogLibrary({
+  initialFilter = 'all',
   initial,
   initialFolders,
   initialBalance,
   renderCredits,
   sheetCredits,
 }: {
+  initialFilter?: Filter;
   initial: LibraryItemView[];
   initialFolders: LibraryFolderView[];
   initialBalance: number;
@@ -119,7 +124,7 @@ export function CatalogLibrary({
   const [balance, setBalance] = useState(initialBalance);
   const [uploads, setUploads] = useState<QueuedUpload[]>([]);
   const [view, setView] = useState<View>('compare');
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useState<Filter>(initialFilter);
   const [building, setBuilding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -276,7 +281,7 @@ export function CatalogLibrary({
       const response = await fetch(`/api/renders/${item.id}/source`);
       if (!response.ok) throw new Error('source');
       const blob = await response.blob();
-      const name = item.name || t('untitled');
+      const name = renderTitle(item) || t('untitled');
       await addFiles([new File([blob], `${name}.jpg`, { type: blob.type || 'image/jpeg' })]);
       setRetried((current) => [...current, item.id]);
     } catch {
@@ -723,7 +728,7 @@ export function CatalogLibrary({
                 view={view}
                 href={`/r/${item.id}`}
                 photo={`/api/renders/${item.id}/source`}
-                title={item.name || item.prompt || t('untitled')}
+                title={renderTitle(item) || t('untitled')}
                 status={t(`status.${item.status}`)}
                 isFailed={item.status === 'failed'}
                 isRetrying={retrying.includes(item.id)}
@@ -773,7 +778,7 @@ export function CatalogLibrary({
       )}
       {moving && (
         <MoveDialog
-          itemName={moving.name || moving.prompt || t('untitled')}
+          itemName={renderTitle(moving) || t('untitled')}
           folders={folders}
           currentId={moving.folderId}
           onPick={(folderId) => moveItem(moving, folderId)}

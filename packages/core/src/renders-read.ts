@@ -305,13 +305,35 @@ export function listPublicRendersByIds(ids: readonly string[]) {
   });
 }
 
-// The owner's latest renders for the app's side list: archived and deleted ones stay out.
-export function listRenders(userId: string, take = 24) {
+// The owner's latest renders for the app's side list: archived and deleted ones stay out. The side
+// list folds failed renders into one row, so it asks for them apart (`isFailedHidden`).
+export function listRenders(
+  userId: string,
+  take = 24,
+  { isFailedHidden = false }: { isFailedHidden?: boolean } = {},
+) {
   return db().render.findMany({
-    where: { userId, deletedAt: null, archivedAt: null },
+    where: {
+      userId,
+      deletedAt: null,
+      archivedAt: null,
+      ...(isFailedHidden ? { status: { not: 'failed' } } : {}),
+    },
     orderBy: { createdAt: 'desc' },
     take,
   });
+}
+
+// The ids of the owner's failed renders that are still in the lists, for the side list's one
+// "Failed" row.
+export async function listFailedRenderIds(userId: string, take = 100) {
+  const rows = await db().render.findMany({
+    where: { userId, deletedAt: null, archivedAt: null, status: 'failed' },
+    orderBy: { createdAt: 'desc' },
+    select: { id: true },
+    take,
+  });
+  return rows.map((row) => row.id);
 }
 
 // What the owner archived, newest first, for the "Archived" view.
