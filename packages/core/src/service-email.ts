@@ -269,7 +269,7 @@ async function previewFollowupApplies(
   });
   if (['active', 'trialing'].includes(user?.subscriptionStatus ?? '')) return false;
   const render = await tx.render.findFirst({
-    where: { id: entry.renderId ?? '', userId, status: 'preview_ready' },
+    where: { id: entry.renderId ?? '', userId, status: 'preview_ready', deletedAt: null },
     select: { id: true },
   });
   if (!render) return false;
@@ -323,7 +323,7 @@ async function eligible(
   if (entry.purpose === 'preview_followup')
     return (await previewFollowupApplies(tx, entry)) ? {} : null;
   const render = await tx.render.findFirst({
-    where: { id: entry.renderId, userId: user.id },
+    where: { id: entry.renderId, userId: user.id, deletedAt: null },
     select: { status: true, glbKey: true, quality: true },
   });
   if (entry.purpose === 'render_ready' && render?.status === 'ready' && render.glbKey) {

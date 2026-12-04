@@ -105,7 +105,8 @@ async function resolveSource(target: UpscaleTarget, userId: string): Promise<Sou
     }
     return { key: view.key, where: { viewSetId: set.id, view: view.view } };
   }
-  const render = await db().render.findUnique({ where: { id: target.renderId } });
+  // A deleted render reads as missing, like every other owner read.
+  const render = await db().render.findFirst({ where: { id: target.renderId, deletedAt: null } });
   if (!render || render.userId !== userId) throw notFound();
   // The sheet of a free preview carries a watermark on screen; only a paid one is enlarged clean.
   const isPaid = render.status === 'ready' || render.hasFinalSheet;
