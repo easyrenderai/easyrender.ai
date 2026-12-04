@@ -31,6 +31,9 @@ model User {
   // Agent chat cost that is not yet a whole credit, in millionths of a credit. A turn adds its
   // cost here and whole credits are charged from it, so a short message is never rounded up.
   agentMicroCredits Int  @default(0)
+  // Set only on the account the Shopify app makes for a shop at install (its .myshopify.com
+  // domain), so a merchant can use the app without signing up anywhere. Nobody signs in to it.
+  shopifyShop        String? @unique
   stripeCustomerId   String? @unique
   subscriptionId     String? @unique
   subscriptionStatus String?
