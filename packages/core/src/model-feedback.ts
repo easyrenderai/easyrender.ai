@@ -6,7 +6,7 @@ import type { Actor } from './renders';
 async function ownedModel(id: string, actor: Actor) {
   if (!actor.userId) throw new AppError('Sign in first', 401, 'unauthorized');
   const render = await db().render.findFirst({
-    where: { id, userId: actor.userId },
+    where: { id, userId: actor.userId, deletedAt: null },
     select: { status: true, glbKey: true },
   });
   if (!render) throw notFound();
@@ -31,7 +31,7 @@ export async function saveModelFeedback(id: string, actor: Actor, input: unknown
     INSERT INTO "ModelFeedback" ("renderId", "rating", "reasons", "comment")
     SELECT "id", ${feedback.rating}::integer, ${feedback.reasons}::text[], ${feedback.comment}
     FROM "Render" WHERE "id" = ${id} AND "userId" = ${actor.userId}
-      AND "status" = 'ready' AND "glbKey" IS NOT NULL
+      AND "deletedAt" IS NULL AND "status" = 'ready' AND "glbKey" IS NOT NULL
     ON CONFLICT ("renderId") DO NOTHING
   `.catch(() => {
     throw new AppError('Could not save model feedback', 500, 'feedback_unavailable');
