@@ -1,6 +1,6 @@
 import { firstModelReport } from '@easyrender/core';
 import { RENDER_COST_USD, SHEET_COST_USD } from '@easyrender/harness';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getMessages } from 'next-intl/server';
 import { FirstModelControls } from '@/components/first-model-controls';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,21 +12,21 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { intlLocale } from '@/i18n/config';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
-import en from '@/messages/en.json';
-import es from '@/messages/es.json';
+import type en from '@/messages/en.json';
 
 export const dynamic = 'force-dynamic';
 export default async function ExperimentsPage() {
   await requireAdmin();
-  const locale = (await getLocale()) === 'es' ? 'es' : 'en';
-  const t = (locale === 'es' ? es : en).FirstModelAdmin;
+  const locale = await getLocale();
+  const t = (await getMessages()).FirstModelAdmin as unknown as typeof en.FirstModelAdmin;
   const report = await firstModelReport();
   const campaign = report.campaign;
   const hasEnded = Boolean(
     campaign && (campaign.endsAt <= new Date() || campaign.enrolled >= campaign.maxOffers * 2),
   );
-  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 2 });
   return (
     <div className="space-y-6" lang={locale}>
       <header className="space-y-3">
@@ -43,7 +43,7 @@ export default async function ExperimentsPage() {
         <CardContent className="space-y-4">
           {campaign && (
             <p className="text-sm text-muted-foreground">
-              {t.end}: {campaign.endsAt.toLocaleDateString(locale)}
+              {t.end}: {campaign.endsAt.toLocaleDateString(intlLocale(locale))}
             </p>
           )}
           <FirstModelControls

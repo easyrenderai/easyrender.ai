@@ -1,6 +1,6 @@
 import { type Range, SECTIONS, type Section } from '@easyrender/core/admin-analytics/helpers';
 import { notFound } from 'next/navigation';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { BuyersTable } from '@/components/admin-analytics/buyers';
 import { OverviewChart } from '@/components/admin-analytics/charts';
@@ -9,6 +9,7 @@ import { EmailStats } from '@/components/admin-analytics/emails';
 import { SpendImport } from '@/components/admin-analytics/spend-import';
 import { AnalyticsTable } from '@/components/admin-analytics/table';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { intlLocale } from '@/i18n/config';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
 import {
   adminRange,
@@ -70,6 +71,7 @@ async function Report({
   labels: Record<string, string>;
 }) {
   const data = await dashboardData(section, range);
+  const locale = intlLocale(await getLocale());
   if (section === 'overview')
     data.view.metrics = data.view.metrics.filter(
       (metric) => !DATABASE_METRICS.includes(metric.key),
@@ -84,7 +86,7 @@ async function Report({
           <p key={source.source}>
             {labels[source.source]} · {labels.dataAsOf}{' '}
             {source.fetchedAt
-              ? new Intl.DateTimeFormat('en-GB', {
+              ? new Intl.DateTimeFormat(locale, {
                   timeZone: range.timezone,
                   hour: '2-digit',
                   minute: '2-digit',

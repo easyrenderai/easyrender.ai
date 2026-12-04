@@ -19,6 +19,7 @@
     "db:generate": "bun run --cwd packages/db generate",
     "preflight": "bun scripts/preflight.ts",
     "check:ui-guards": "bun scripts/check-ui-guards.ts",
+    "check:admin-strings": "bun scripts/check-admin-strings.ts",
     "check:docs": "bun scripts/check-docs.ts",
     "check:secrets": "bun scripts/check-secrets.ts",
     "check:use-effects": "bun scripts/check-use-effect.ts",

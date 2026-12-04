@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import type { Locale } from '@/i18n/config';
 import { startAdminGoogleRecovery } from '@/lib/admin-analytics/google-recovery';
 import type en from '@/messages/en.json';
 
@@ -20,7 +21,7 @@ export function AdminVerification({
 }: {
   email: string;
   next: string;
-  locale: 'en' | 'es';
+  locale: Locale;
   hasGoogleAccount: boolean;
   isGoogleAvailable: boolean;
   hasOAuthError: boolean;
