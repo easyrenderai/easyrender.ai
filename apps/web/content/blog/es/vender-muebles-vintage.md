@@ -139,6 +139,8 @@ Si dudas entre encargarlo o partir de una foto, lee [contratar a un modelador 3D
 
 Tus modelos son privados por defecto. Si publicas un modelo terminado en la galería de Easy Render, puedes compartir el enlace a su página. Pon ese enlace en tu respuesta al comprador, junto a los primeros planos y tus medidas, que se quedan en el anuncio.
 
+Escribe también esas medidas de ancho, fondo y alto en la pestaña Tamaño del modelo. Así, quien abra su página en realidad aumentada ve la pieza a ese tamaño.
+
 La vista previa de ángulos es gratis con una cuenta gratuita, así que ves si la forma se sostiene antes de gastar nada. Un modelo terminado cuesta {{renderCredits}} créditos, como recoge la [página de precios de Easy Render](/es/precios), así que resérvalo para las piezas en las que los compradores no dejan de pedir más ángulos.
 
 ## ¿Cómo sabes si un anuncio funciona?
@@ -182,4 +184,4 @@ No. Un móvil en un trípode, luz de día de una ventana y una pared lisa bastan
 
 ### ¿Hay que poner las medidas en el anuncio?
 
-Sí, siempre, tomadas por ti con una cinta métrica: ancho, fondo y alto, más la altura del asiento en las sillas. El comprador las compara con su espacio antes de preguntar. Ni las fotos ni los modelos 3D traen medidas fiables, así que el comprador decide con las cifras del texto.
+Sí, siempre, tomadas por ti con una cinta métrica: ancho, fondo y alto, más la altura del asiento en las sillas. El comprador las compara con su espacio antes de preguntar. Escribe cada una con su unidad en el texto del anuncio, que es en lo que se basa el comprador para decidir.

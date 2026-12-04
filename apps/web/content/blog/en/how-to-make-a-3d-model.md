@@ -26,13 +26,13 @@ If the object does not exist yet, model it in software or hire an artist. If it 
 
 Accuracy roughly follows effort. An artist working from measurements gives the most exact model. A model generated from one photo is the quickest to get, and the sides the photo did not show come from that picture.
 
-| Method               | What you need                                     | Your own time                                          | Best for                                     | Watch for                                                        |
-| -------------------- | ------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------- | ---------------------------------------------------------------- |
-| Model it in software | Weeks of practice, reference photos, measurements | A day or more per piece, once you can use the software | Objects that do not exist yet                | Proportions, textures and UV mapping                             |
-| Photogrammetry       | The object in hand, 20 to 100 or more photos      | An hour or two of shooting, plus processing            | Real surface detail                          | Plain white surfaces, glass, polished metal                      |
-| LiDAR on a phone     | An iPhone Pro or iPad Pro, the object in hand     | A few minutes of walking round it                      | Large, simple shapes like a sofa             | Less detail: turned legs, woven seats                            |
-| AI from a photo      | One sharp photo                                   | Checking the preview and the model                     | A supplier photo of a piece you cannot touch | The photo only shows one side, and the file has no measured size |
-| Hire a 3D artist     | Photos, measurements and a budget                 | Writing the brief and reviewing drafts                 | Exact models, or one model in several sizes  | Time to brief and commission                                     |
+| Method               | What you need                                     | Your own time                                          | Best for                                     | Watch for                                   |
+| -------------------- | ------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------- | ------------------------------------------- |
+| Model it in software | Weeks of practice, reference photos, measurements | A day or more per piece, once you can use the software | Objects that do not exist yet                | Proportions, textures and UV mapping        |
+| Photogrammetry       | The object in hand, 20 to 100 or more photos      | An hour or two of shooting, plus processing            | Real surface detail                          | Plain white surfaces, glass, polished metal |
+| LiDAR on a phone     | An iPhone Pro or iPad Pro, the object in hand     | A few minutes of walking round it                      | Large, simple shapes like a sofa             | Less detail: turned legs, woven seats       |
+| AI from a photo      | One sharp photo                                   | Checking the preview and the model                     | A supplier photo of a piece you cannot touch | The photo only shows one side               |
+| Hire a 3D artist     | Photos, measurements and a budget                 | Writing the brief and reviewing drafts                 | Exact models, or one model in several sizes  | Time to brief and commission                |
 
 One thing none of this covers is 3D printing. This guide is about models for screens, product pages and AR. A part you want to print needs a CAD model built from real measurements, which is a different job.
 
@@ -96,7 +96,7 @@ The method is the same in every tool: one sharp photo of the whole object on a p
 
 Easy Render is one of these tools. It first draws a free sheet of nine views, eight round the object in 45-degree steps and one from above, then builds the model from those views. A finished model costs {{renderCredits}} credits ({{renderPrice}}). [Upload a photo](/#try)
 
-It models one object at a time, such as furniture, decor and building exteriors. Meshy and Tripo also turn images into 3D models and add text-to-3D, each with its own pricing. A closer look is in [Meshy alternative for product photos](/compare/meshy) and [Tripo alternative for product photos](/compare/tripo).
+It models one object at a time, such as furniture, decor and building exteriors. Meshy and Tripo also turn images into 3D models and add text-to-3D, each with its own pricing. A closer look is in [Meshy alternative for product photos](/compare/meshy) and [Tripo alternative for product photos](/compare/tripo), and [AI 3D model generators](/learn/best-ai-3d-model-generators) shortlists five tools to test.
 
 To compare tools, run the same photo through two of them and judge five things side by side:
 
@@ -144,7 +144,7 @@ Take a floor lamp with a linen shade and a brass stem. In Blender, a beginner ca
 
 Photogrammetry struggles with the polished brass, which reflects the room and confuses the matching. People who scan for a living dull shiny parts with a temporary matte spray, which you would not do to stock.
 
-Image-to-3D, from a clean catalogue shot, gets the overall shape and the colour of the shade. The thin stem is the part to check, because thin parts can come out bent or thicker than they are.
+Image-to-3D, from a clean catalogue shot, gets the overall shape and the colour of the shade. Check the thin stem from every side in the preview before you build.
 
 Our verdict for that lamp: image-to-3D if you only have the supplier photo, photogrammetry with the brass masked if it is in your stockroom, and an artist if it is the lamp your whole campaign is built on.
 
@@ -160,12 +160,11 @@ Each method fails in its own way, and each failure has a usual cause. This is th
 | Photogrammetry  | The base is missing or fused with the floor | The underside was never photographed              | Accept it, or shoot a second session with the piece on its side    |
 | LiDAR           | Thin legs are lumpy or missing              | The parts are finer than the sensor resolves      | Use photogrammetry for that piece                                  |
 | AI from a photo | The back does not match the piece           | The photo never showed that side                  | Use a three-quarter photo, or add a note about the back            |
-| AI from a photo | A logo or label is a blur                   | Fine detail from one photo                        | Keep the logo in your photos, not in the model                     |
 | Artist          | The model is late or wrong                  | A brief without measurements, formats or a budget | Send photos, measurements, formats and a triangle budget up front  |
 
 ## What are the limits of each method?
 
-Models from one photo carry no measured size. Scans miss whatever the camera could not see, like the underside of a sofa that sits flat on the floor. Models you build yourself take time to learn, and artist models take time to commission.
+Scans miss whatever the camera could not see, like the underside of a sofa that sits flat on the floor. Models you build yourself take time to learn, and artist models take time to commission.
 
 All five methods make one object at a time. A whole furnished room is a different job from a single chair. For selling furniture and decor, [3D for ecommerce](/learn/3d-models-for-ecommerce) compares the routes for a catalogue, and [selling vintage furniture online](/learn/sell-vintage-furniture-online) covers one-off pieces.
 
@@ -185,7 +184,7 @@ Yes, with an image-to-3D tool that starts from one photo, so the sides the camer
 
 ### Is this the same as making a model for 3D printing?
 
-No: models for screens and AR need to look right, while models for printing need exact measurements and a closed, printable shape. Image-to-3D and most scans give you the first kind, and Easy Render, for one, exports GLB and USDZ for the web and AR, not STL. For a printed part, use CAD software and real measurements.
+No: models for screens and AR need to look right, while models for printing need exact measurements and a closed, printable shape. Image-to-3D and most scans give you the first kind. For a printed part, use CAD software and real measurements.
 
 ### How many triangles should a 3D model have?
 

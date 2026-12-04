@@ -120,7 +120,7 @@ Empieza por consultar la cuenta y crear una previsualización. Prueba una fuente
 
 Después prueba rechazo y vencimiento en la aprobación, con respuestas de ejemplo antes de gastar. Registra por separado lo que devolvió la herramienta y lo que dijo el agente. Una respuesta convincente en el chat no demuestra que se haya usado el trabajo correcto ni entregado un archivo.
 
-Los nombres de las herramientas coinciden con el registro de descubrimiento público del 24 de noviembre de 2026. La [página de MCP de Easy Render](/es/mcp) explica la conexión y [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) cubre las opciones de generación que hay detrás de la petición.
+Los nombres de las herramientas coinciden con el registro de descubrimiento público del 24 de noviembre de 2026. La [página de MCP de Easy Render](/es/mcp) explica la conexión y [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) cubre las opciones de generación que hay detrás de la petición. Para llevar el modelo aprobado a una escena de Blender con Claude, mira [Blender MCP](/es/guias/blender-mcp-flujo-producto).
 
 ## Preguntas frecuentes
 

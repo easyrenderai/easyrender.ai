@@ -5,7 +5,7 @@ topic: formats
 title: "Ficheiro GLB: o que é, como o abres e usas"
 description: "Um ficheiro GLB guarda um modelo 3D em glTF 2.0 binário: vê o conteúdo, abre-o, verifica materiais e reduz o tamanho para web e Android."
 date: 2026-11-15
-updated: 2026-11-11
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: ficheiro glb
@@ -30,18 +30,17 @@ As contas são verificáveis: o vaso tem 14.590 triângulos, cada um com três �
 
 ## Quanto espaço ocupam os GLB e o que ocupa mais?
 
-Lemos os seis modelos da nossa galeria da mesma forma. Cada um tem uma malha, um material e uma textura WebP de 1024 píxeis, preparados para a web com glTF Transform.
+Lemos da mesma forma cinco modelos da nossa galeria. Cada um é uma só malha com um só material e uma textura de cor WebP de 1024 píxeis, preparada para a web. A poltrona giratória, o vaso de grés e as duas mesas têm ainda mapas de rugosidade e de metalicidade de 512 píxeis, que descrevem os seus diferentes acabamentos.
 
 | Modelo                 | Tamanho (bytes) | Triângulos | Textura (bytes) | Espaço ocupado pela geometria |
 | ---------------------- | --------------- | ---------- | --------------- | ----------------------------- |
 | Vaso de barro          | 308.448         | 14.590     | 51.354          | 83%                           |
-| Vaso de grés           | 312.816         | 16.708     | 28.466          | 90%                           |
-| Mesa de centro redonda | 322.876         | 16.228     | 34.266          | 89%                           |
-| Poltrona giratória     | 519.988         | 24.268     | 57.680          | 89%                           |
-| Poltrona em bouclé     | 551.068         | 25.879     | 70.690          | 87%                           |
-| Mesa de cabeceira      | 1.287.432       | 69.910     | 40.628          | 97%                           |
+| Vaso de grés           | 400.792         | 16.708     | 116.214         | 71%                           |
+| Mesa de centro redonda | 326.872         | 16.228     | 38.038          | 88%                           |
+| Poltrona giratória     | 680.936         | 24.268     | 218.394         | 68%                           |
+| Mesa de cabeceira      | 1.302.804       | 69.910     | 55.770          | 96%                           |
 
-É comum dizer que as texturas ocupam mais espaço, e isso aplica-se a texturas PNG de 4096 píxeis. Com WebP de 1024, como aqui, a geometria sem compressão ocupa 83% a 97% do ficheiro e o número de triângulos determina o tamanho.
+É comum dizer que as texturas são a parte pesada de um GLB, e isso é verdade num ficheiro com PNG de 4096 píxeis. Com uma textura WebP de 1024 píxeis, como aqui, a geometria sem compressão ocupa 68% a 96% de cada ficheiro, e é o número de triângulos que decide o tamanho.
 
 ## O que descrevem os materiais de um GLB?
 
@@ -66,7 +65,7 @@ As normais ocupam 12 bytes por vértice, três números de 4 bytes: cerca de 96.
 Precisas de um visualizador; não é necessário converter o ficheiro:
 
 - No navegador, arrasta para o [Babylon.js Sandbox](https://sandbox.babylonjs.com/) ou o [editor model-viewer](https://modelviewer.dev/editor/).
-- No Blender, escolhe [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html) (.glb/.gltf).
+- No Blender, escolhe [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) (.glb/.gltf).
 - Em código, three.js e Babylon.js carregam GLB diretamente; Unity usa o [pacote glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.0/manual/index.html).
 - No Android, o [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) abre em 3D ou RA um GLB a partir de uma ligação numa página web.
 
@@ -90,14 +89,14 @@ Para RA no Android, Scene Viewer recomenda no máximo 10 MB, 100.000 triângulos
 
 Testámos os comandos numa cópia da mesa de cabeceira, o modelo com mais triângulos, usando glTF Transform 4.5. O número de triângulos só muda com a simplificação.
 
-| Versão da mesa de cabeceira                                   | Tamanho (bytes) | Triângulos |
-| ------------------------------------------------------------- | --------------- | ---------- |
-| Como aparece no site                                          | 1.287.432       | 69.910     |
-| Geometria comprimida com Meshopt (`gltf-transform meshopt`)   | 422.480         | 69.910     |
-| Geometria comprimida com Draco (`gltf-transform draco`)       | 235.776         | 69.910     |
-| Metade dos triângulos (`gltf-transform simplify --ratio 0.5`) | 710.072         | 34.954     |
+| Versão da mesa de cabeceira                                 | Tamanho (bytes) | Triângulos |
+| ----------------------------------------------------------- | --------------- | ---------- |
+| Como aparece no site                                        | 1.302.804       | 69.910     |
+| Geometria comprimida com Meshopt (`gltf-transform meshopt`) | 437.812         | 69.910     |
+| Geometria comprimida com Draco (`gltf-transform draco`)     | 251.108         | 69.910     |
+| Simplificada (`gltf-transform simplify --ratio 0.5`)        | 1.067.956       | 55.600     |
 
-O Draco produziu o ficheiro mais pequeno, com uma redução de 82%. O Meshopt reduziu o tamanho em 67% e, no vaso de barro, passou de 308.448 para 135.740 bytes; simplificar sem comprimir poupou menos, porque a geometria restante continuou sem compressão.
+O Draco produziu o ficheiro mais pequeno, com uma redução de 81%. O Meshopt reduziu o tamanho em 66% e, no vaso de barro, passou de 308.448 para 135.740 bytes; simplificar sem comprimir poupou menos: parou nos 55.600 triângulos, longe de metade, porque não altera a forma além da sua margem de erro predefinida, e a geometria restante continuou sem compressão.
 
 O visualizador tem de suportar a compressão. model-viewer e three.js descodificam ambas, mas a documentação do Scene Viewer não lista essas extensões: verifica o ficheiro em todos os destinos antes de publicar.
 
@@ -113,7 +112,7 @@ No Blender, escolhe File, Export, glTF 2.0 e glTF Binary (.glb), mantendo as tex
 
 O guia de [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara os métodos. Para um catálogo, consulta [modelos 3D para ecommerce](/pt/guias/modelos-3d-para-ecommerce).
 
-O Easy Render fornece GLB e USDZ para cada modelo concluído a partir de uma foto, seguindo o guia para [criar um modelo 3D a partir de fotografias](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias). O modelo representa forma e materiais, não medidas. O custo de cada modelo está na [página de preços do Easy Render](/pt/precos).
+O Easy Render fornece GLB e USDZ para cada modelo concluído a partir de uma foto, seguindo o guia para [criar um modelo 3D a partir de fotografias](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias). O custo de cada modelo está na [página de preços do Easy Render](/pt/precos).
 
 ## GLB para USDZ: precisas dos dois?
 
@@ -141,7 +140,7 @@ Os problemas mais comuns têm poucas causas. Parte do que vês para encontrar a 
 
 ## O que não te diz um GLB?
 
-glTF usa metros, mas as dimensões dependem de quem construiu o modelo. Uma fotografia não fornece medidas, por isso mantém-nas no texto do produto.
+glTF usa metros, mas as dimensões dependem de quem construiu o modelo.
 
 O formato também não garante qualidade. Um ficheiro pode passar no [glTF Validator](https://github.khronos.org/glTF-Validator/) e conter uma perna deformada ou textura desfocada: só a observação num visualizador revela isso.
 
@@ -161,7 +160,7 @@ Abre-o no Blender, que importa GLB e exporta FBX, OBJ, USD e USDZ, entre outros.
 
 ### Porque é o teu GLB tão grande?
 
-Normalmente por texturas grandes ou geometria sem compressão. Nos nossos testes, Draco reduziu um modelo de 69.910 triângulos de 1.287.432 para 235.776 bytes: reduz texturas para 2048 ou 1024 píxeis, comprime a geometria com glTF Transform e verifica se as superfícies mantêm o aspeto pretendido.
+Normalmente por texturas grandes ou geometria sem compressão. Nos nossos testes, Draco reduziu um modelo de 69.910 triângulos de 1.302.804 para 251.108 bytes: reduz texturas para 2048 ou 1024 píxeis, comprime a geometria com glTF Transform e verifica se as superfícies mantêm o aspeto pretendido.
 
 ### Porque aparece o GLB cinzento ou sem textura?
 

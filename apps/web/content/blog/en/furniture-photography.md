@@ -5,7 +5,7 @@ topic: photography
 title: "Furniture photography for online stores"
 description: "Furniture photography for a store gallery: light, camera height and shot list that show shape, finish and construction, plus a photo ready for 3D."
 date: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "furniture photography"
@@ -55,7 +55,7 @@ Leave space on every side of the piece. Shopify recommends square images of [204
 
 Take the coffee table in our reference photo. The three-quarter view shows the round top and the supports below it in one frame, which is why it leads the gallery.
 
-![Original three-quarter photograph of a coffee table, cropped for inspection](/blog/figures/furniture-photography/table-source.jpg "Crop from the Easy Render reference photograph. Check the visible rim and whether you can separate the supports from the background.")
+![Close crop of the original coffee table photo: the rim of the round top and the tops of the supports beneath it](/blog/figures/furniture-photography/table-source.jpg "Crop from the Easy Render reference photograph, not re-coloured: the rim of the top and where the supports meet it. Check that the rim shows a clean edge and that you can separate each support from the background.")
 
 Before moving anything, zoom in on two places. The rim of the top should show a clean edge against the wall, and every support should separate from the background. If one leg blends into the wall, move the table forward or add a little light from the side.
 
@@ -92,7 +92,7 @@ Open the gallery on a phone at grid size, where most shoppers first see it. Then
 | A leg blends into the background        | Move the backdrop or add fill from the side                          |
 | Two finishes look like the same variant | Repeat the lead shot at the same settings and add material close-ups |
 
-Marketplaces add their own rules. Amazon asks for a pure white main image with the product filling 85% or more of the frame, according to its [guide to product photos](https://sell.amazon.com/blog/product-photos). The [white background product photography](/learn/white-background-product-photography) guide covers how to get there without losing the edge of a pale chair.
+Marketplaces add their own rules. Amazon's [guide to product photos](https://sell.amazon.com/blog/product-photos) calls a white background the industry standard and its own default, and suggests the product fill at least 85% of the frame. The [white background product photography](/learn/white-background-product-photography) guide covers how to get there without losing the edge of a pale chair.
 
 ## Why does a good furniture photo matter for the 3D model too?
 

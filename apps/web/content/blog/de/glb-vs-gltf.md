@@ -66,7 +66,7 @@ Die fehlende Textur ist der gefährliche Fall. Blender öffnete die Vase ohne Wa
 
 Der fehlende Puffer fällt dagegen sofort auf. Das JSON sagt, wo jeder Vertex liegt, enthält aber keinen, also bricht der Import ab.
 
-Eine GLB kann auf diese Weise keinen Teil verlieren, weil sie nur aus einer Datei besteht. Sie kann aber durch einen abgebrochenen Download unvollständig ankommen, deshalb vergleicht ein sorgfältiger Viewer die Länge im Header mit der echten Größe.
+Eine GLB kann auf diese Weise keinen Teil verlieren, weil sie nur aus einer Datei besteht. Sie kann aber durch einen abgebrochenen Download unvollständig ankommen, deshalb vergleicht ein sorgfältiger Viewer die Länge im Header mit den Bytes, die angekommen sind.
 
 ## Wie prüfst du eine Lieferung, bevor du sie verschickst?
 

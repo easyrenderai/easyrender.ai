@@ -5,7 +5,7 @@ topic: formats
 title: Fichier USDZ : comprendre AR Quick Look sur iPhone
 description: Le fichier USDZ sert à afficher un modèle 3D en réalité augmentée sur iPhone : comment l'ouvrir, le créer et vérifier son affichage dans Quick Look.
 date: 2026-11-17
-updated: 2026-11-11
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: fichier usdz
@@ -73,9 +73,9 @@ Quatre détails doivent être respectés :
 
 Le composant libre [model-viewer](https://modelviewer.dev/) de Google gère les deux systèmes : il affiche un GLB dans la page et transmet un USDZ aux iPhone pour Quick Look.
 
-![Deux accès à AR Quick Look sur iPhone : image avec badge dans Safari ou fichier USDZ dans Messages, Mail ou Fichiers ; tous deux donnent les vues Objet et réalité augmentée](diagram:quick-look-path "Les deux chemins ouvrent les mêmes vues. Le modèle prend la taille inscrite dans son fichier ; pour un modèle issu d'une photo, elle ne vient pas d'une mesure.")
+![Deux accès à AR Quick Look sur iPhone : image avec badge dans Safari ou fichier USDZ dans Messages, Mail ou Fichiers ; tous deux donnent les vues Objet et réalité augmentée](diagram:quick-look-path "Les deux chemins ouvrent les mêmes vues.")
 
-Quick Look utilise la taille inscrite dans le fichier. Si cette taille ne repose sur aucune mesure, l'objet peut paraître plus grand ou plus petit que le meuble. L'acheteur peut aussi pincer pour le redimensionner.
+Quick Look utilise la taille inscrite dans le fichier : si elle ne repose sur aucune mesure, l'objet peut paraître plus grand ou plus petit que le meuble, et l'acheteur le redimensionne en pinçant. Chez Easy Render, la largeur, la profondeur ou la hauteur que tu saisis dans l'onglet Taille du rendu est inscrite dans les fichiers téléchargés.
 
 ## Comment créer un fichier USDZ ?
 
@@ -94,7 +94,7 @@ Notre choix : si tu modifies tes modèles, exporte depuis Blender et contrôle d
 
 Si tu pars d'une photo, certains outils image-vers-3D fournissent directement GLB et USDZ. Tu évites alors la conversion ; les étapes figurent dans [la modélisation 3D à partir d'une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos).
 
-Pour chaque modèle terminé, Easy Render fournit les deux fichiers. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). La réalité augmentée est incluse : ouvre le meuble sur ton téléphone et vois-le dans ta pièce. Garde les dimensions mesurées dans la description du produit, puisque l'affichage utilise la taille inscrite dans le fichier.
+Pour chaque modèle terminé, Easy Render fournit les deux fichiers. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). La réalité augmentée est incluse : ouvre le meuble sur ton téléphone et vois-le dans ta pièce.
 
 ## Exemple : une table d'appoint en chêne sur iPhone
 
@@ -110,19 +110,19 @@ Regarde ensuite le fil du bois sous ta propre lampe, dont la lumière est plus c
 
 La plupart viennent de la configuration du serveur ou des choix du convertisseur. Pars du symptôme pour déterminer la correction.
 
-| Symptôme                                                 | Cause                                                | Correction                                                                     |
-| -------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Le lien télécharge au lieu d'ouvrir la réalité augmentée | `rel="ar"` absent ou mauvais type de contenu         | Ajoute `rel="ar"` et sers le fichier en `model/vnd.usdz+zip`                   |
-| Pas de badge sur l'image                                 | Plusieurs enfants dans le lien ou iOS antérieur à 12 | Un seul enfant `img` ou `picture`, puis test sur iPhone récent                 |
-| Objet immense ou minuscule                               | Dimensions du modèle jamais mesurées                 | Écris les dimensions dans le texte ; l'acheteur peut redimensionner en pinçant |
-| Objet en suspension                                      | Base au-dessus de l'origine du modèle                | Place l'origine à la base dans Blender et réexporte                            |
-| Couleurs plus plates que dans Blender                    | Réglages du matériau mal transposés en USD           | Contrôle dans Quick Look sur Mac et simplifie le matériau                      |
-| Courbes facettées                                        | GLB source sans normales                             | Ajoute des normales lissées au GLB avant conversion                            |
-| Fichier difficile à envoyer                              | Géométrie texte et textures PNG                      | Exporte en binaire avec textures JPEG et compare le poids                      |
+| Symptôme                                                 | Cause                                                   | Correction                                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Le lien télécharge au lieu d'ouvrir la réalité augmentée | `rel="ar"` absent ou mauvais type de contenu            | Ajoute `rel="ar"` et sers le fichier en `model/vnd.usdz+zip`                                                                  |
+| Pas de badge sur l'image                                 | Plusieurs enfants dans le lien ou iOS antérieur à 12    | Un seul enfant `img` ou `picture`, puis test sur iPhone récent                                                                |
+| Objet immense ou minuscule                               | Aucune dimension saisie, ou mauvaises unités à l'export | Modèle Easy Render : saisis ses dimensions dans l'onglet Taille. Autre fichier : applique l'échelle dans Blender et réexporte |
+| Objet en suspension                                      | Base au-dessus de l'origine du modèle                   | Place l'origine à la base dans Blender et réexporte                                                                           |
+| Couleurs plus plates que dans Blender                    | Réglages du matériau mal transposés en USD              | Contrôle dans Quick Look sur Mac et simplifie le matériau                                                                     |
+| Courbes facettées                                        | GLB source sans normales                                | Ajoute des normales lissées au GLB avant conversion                                                                           |
+| Fichier difficile à envoyer                              | Géométrie texte et textures PNG                         | Exporte en binaire avec textures JPEG et compare le poids                                                                     |
 
 ## GLB vers USDZ : faut-il conserver les deux ?
 
-Oui, pour une fiche produit : le GLB couvre le web et Android ; le fichier USDZ, la réalité augmentée Apple. Shopify accepte les deux comme médias produit et crée lui-même la version manquante.
+Oui, pour une fiche produit : le GLB couvre le web et Android ; le fichier USDZ, la réalité augmentée Apple. Shopify accepte les deux comme médias produit et crée lui-même la version manquante. La conversion du GLB en USDZ et les contrôles sur chaque téléphone sont détaillés dans [GLB ou USDZ](/fr/guides/glb-vs-usdz).
 
 [Comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d) explique d'où viennent ces fichiers, quelle que soit la méthode. Pour ta boutique, [la 3D pour l'e-commerce](/fr/guides/modeles-3d-e-commerce) aide à choisir les produits concernés.
 
@@ -138,7 +138,7 @@ Oui : importe le fichier USDZ dans Blender 3.5 ou plus récent, puis exporte en 
 
 ### Pourquoi un USDZ apparaît-il à une taille inattendue ?
 
-AR Quick Look utilise la taille inscrite dans le fichier. Sans mesures à la création, comme avec une photo ou un scan sans référence, l'objet peut paraître plus grand ou plus petit que le meuble. Utilise la réalité augmentée pour observer son aspect dans la pièce ; garde les dimensions mesurées dans le texte.
+AR Quick Look utilise la taille inscrite dans le fichier. Si le modèle a été exporté avec de mauvaises unités, ou redimensionné dans l'éditeur sans appliquer l'échelle, il peut paraître bien plus grand ou plus petit que le meuble. Ouvre-le dans Blender, applique l'échelle et réexporte-le. Pour un modèle Easy Render, saisis ses dimensions dans l'onglet Taille avant de télécharger.
 
 ### Pourquoi le fichier USDZ pèse-t-il plus que le GLB d'origine ?
 

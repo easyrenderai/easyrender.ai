@@ -8,6 +8,7 @@ import {
   Smartphone,
   View,
 } from 'lucide-react';
+import { intlLocale } from '@/i18n/config';
 import { cn } from '@/lib/utils';
 import { defineDiagram, FlowArrow, Heading, Node, Tag } from './kit';
 
@@ -23,7 +24,9 @@ export const CLAY_VASE_GLB = {
   texture: 51_354,
 } as const;
 
-const kb = (bytes: number) => `${(bytes / 1024).toFixed(bytes < 10_240 ? 1 : 0)} KB`;
+/** Kilobytes in the reader's number format: 1.4 KB in English, 1,4 KB in Spanish, pt as pt-PT. */
+const kb = (bytes: number, locale: string) =>
+  `${(bytes / 1024).toLocaleString(intlLocale(locale), { maximumFractionDigits: bytes < 10_240 ? 1 : 0 })} KB`;
 
 /** What one real GLB holds, drawn in proportion to its bytes, next to the same model as loose glTF files. */
 export const glbAnatomy = defineDiagram(
@@ -40,6 +43,19 @@ export const glbAnatomy = defineDiagram(
       gltf: 'The same model as glTF',
       gltfFiles: ['clay-vase.gltf', 'clay-vase.bin', 'texture.webp'],
       gltfNote: 'Three files that only work while they stay together.',
+    },
+    es: {
+      file: 'clay-vase.glb',
+      parts: {
+        json: { title: 'Bloque JSON', note: 'Escena, malla y material: la descripción' },
+        indices: { title: 'Triángulos', note: 'Qué vértices forman cada cara' },
+        vertices: { title: 'Vértices', note: 'Posiciones y coordenadas de textura' },
+        texture: { title: 'Textura', note: 'Una imagen WebP de 1024 px' },
+      },
+      bin: 'Bloque BIN: los datos binarios',
+      gltf: 'El mismo modelo en glTF',
+      gltfFiles: ['clay-vase.gltf', 'clay-vase.bin', 'texture.webp'],
+      gltfNote: 'Tres archivos que solo funcionan si van juntos.',
     },
     fr: {
       file: 'clay-vase.glb',
@@ -118,7 +134,7 @@ export const glbAnatomy = defineDiagram(
       gltfNote: 'Três ficheiros que só funcionam em conjunto.',
     },
   },
-  function GlbAnatomy({ t }) {
+  function GlbAnatomy({ t, locale }) {
     const parts = [
       { key: 'json', bytes: CLAY_VASE_GLB.json, icon: FileCode2, ...t.parts.json },
       { key: 'indices', bytes: CLAY_VASE_GLB.indices, icon: FileBox, ...t.parts.indices },
@@ -131,7 +147,7 @@ export const glbAnatomy = defineDiagram(
         <div className="flex items-center justify-between gap-2">
           <Tag className="text-foreground">{t.file}</Tag>
           <span className="font-mono text-xs tabular-nums text-muted-foreground">
-            {kb(CLAY_VASE_GLB.total)}
+            {kb(CLAY_VASE_GLB.total, locale)}
           </span>
         </div>
         {/* One bar, each part as wide as its share of the file's bytes. */}
@@ -152,7 +168,7 @@ export const glbAnatomy = defineDiagram(
               <span className="min-w-0 text-sm leading-snug">
                 <span className="font-medium">{part.title}</span>{' '}
                 <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {kb(part.bytes)}
+                  {kb(part.bytes, locale)}
                 </span>
                 <span className="block text-xs text-muted-foreground">{part.note}</span>
               </span>
@@ -209,6 +225,42 @@ export const usdzAnatomy = defineDiagram(
       },
       read: 'Aucune extraction : l’appareil lit les fichiers directement dans l’archive.',
     },
+    es: {
+      file: 'side-table.usdz',
+      zip: 'Archivo zip guardado sin compresión',
+      layer: {
+        title: 'Capa USD',
+        note: '.usdc (binario) o .usda (texto): malla, materiales, tamaño guardado',
+      },
+      images: {
+        title: 'Imágenes de textura',
+        note: 'Archivos PNG o JPEG a los que apunta la capa',
+      },
+      read: 'Nada que descomprimir: el dispositivo lee cada archivo directamente del zip.',
+    },
+    it: {
+      file: 'side-table.usdz',
+      zip: 'Archivio zip salvato senza compressione',
+      layer: {
+        title: 'Livello USD',
+        note: '.usdc (binario) o .usda (testo): mesh, materiali, dimensione salvata',
+      },
+      images: { title: 'Immagini di texture', note: 'File PNG o JPEG a cui rimanda il livello' },
+      read: 'Niente da estrarre: il dispositivo legge ogni file direttamente dall’archivio.',
+    },
+    pt: {
+      file: 'side-table.usdz',
+      zip: 'Arquivo zip guardado sem compressão',
+      layer: {
+        title: 'Camada USD',
+        note: '.usdc (binário) ou .usda (texto): malha, materiais, tamanho guardado',
+      },
+      images: {
+        title: 'Imagens de textura',
+        note: 'Ficheiros PNG ou JPEG para que a camada aponta',
+      },
+      read: 'Nada a extrair: o aparelho lê cada ficheiro diretamente do arquivo.',
+    },
   },
   function UsdzAnatomy({ t }) {
     return (
@@ -248,7 +300,7 @@ export const quickLookPath = defineDiagram(
         { title: 'Object view', note: 'Spin it with one finger' },
         { title: 'AR view', note: 'Camera on, tap the floor to place it' },
       ],
-      size: 'AR uses the size stored in the file. A model made from a photo has no measured size.',
+      size: 'AR uses the size stored in the file.',
       android: 'Android does not open USDZ: it shows the GLB in Scene Viewer instead.',
     },
     de: {
@@ -267,7 +319,7 @@ export const quickLookPath = defineDiagram(
         { title: 'Objektansicht', note: 'Mit einem Finger drehen' },
         { title: 'AR-Ansicht', note: 'Kamera an, auf den Boden tippen' },
       ],
-      size: 'AR nutzt die Größe in der Datei. Ein Modell aus einem Foto hat keine gemessene Größe.',
+      size: 'AR nutzt die Größe, die in der Datei gespeichert ist.',
       android: 'Android öffnet kein USDZ: es zeigt das GLB im Scene Viewer.',
     },
     fr: {
@@ -292,8 +344,59 @@ export const quickLookPath = defineDiagram(
           note: 'Caméra activée, touche le sol pour le placer',
         },
       ],
-      size: 'La RA utilise la taille enregistrée dans le fichier. Un modèle issu d’une photo n’a pas de dimensions mesurées.',
+      size: 'La RA utilise la taille enregistrée dans le fichier.',
       android: 'Android n’ouvre pas les fichiers USDZ : il affiche le GLB dans Scene Viewer.',
+    },
+    es: {
+      routes: [
+        {
+          title: 'Una página web en Safari',
+          note: 'Enlace con rel="ar" alrededor de una imagen; Safari añade una insignia de RA',
+        },
+        { title: 'Un archivo en Mensajes, Mail o Archivos', note: 'Pulsa el adjunto .usdz' },
+      ],
+      quickLook: 'AR Quick Look',
+      views: [
+        { title: 'Vista de objeto', note: 'Gíralo con un dedo' },
+        { title: 'Vista de RA', note: 'Cámara activa, pulsa el suelo para colocarlo' },
+      ],
+      size: 'La RA usa el tamaño guardado en el archivo.',
+      android: 'Android no abre USDZ: muestra el GLB en Scene Viewer.',
+    },
+    it: {
+      routes: [
+        {
+          title: 'Una pagina web in Safari',
+          note: 'Link con rel="ar" attorno a un’immagine; Safari aggiunge un simbolo AR',
+        },
+        { title: 'Un file in Messaggi, Mail o File', note: 'Tocca l’allegato .usdz' },
+      ],
+      quickLook: 'AR Quick Look',
+      views: [
+        { title: 'Vista Oggetto', note: 'Giralo con un dito' },
+        { title: 'Vista AR', note: 'Fotocamera attiva, tocca il pavimento per posarlo' },
+      ],
+      size: 'La AR usa la dimensione salvata nel file.',
+      android: 'Android non apre gli USDZ: mostra il GLB in Scene Viewer.',
+    },
+    pt: {
+      routes: [
+        {
+          title: 'Uma página web no Safari',
+          note: 'Ligação com rel="ar" à volta de uma imagem; o Safari junta um ícone de RA',
+        },
+        {
+          title: 'Um ficheiro nas Mensagens, no Mail ou nos Ficheiros',
+          note: 'Toca no anexo .usdz',
+        },
+      ],
+      quickLook: 'AR Quick Look',
+      views: [
+        { title: 'Vista de objeto', note: 'Roda-o com um dedo' },
+        { title: 'Vista de RA', note: 'Câmara ligada, toca no chão para o pousar' },
+      ],
+      size: 'A RA usa o tamanho guardado no ficheiro.',
+      android: 'O Android não abre USDZ: mostra o GLB no Scene Viewer.',
     },
   },
   function QuickLookPath({ t }) {

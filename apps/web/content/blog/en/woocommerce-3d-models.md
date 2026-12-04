@@ -28,7 +28,7 @@ Start from what you already have. A store with finished GLB files needs a way to
 | An existing GLB and a template you maintain | A web viewer such as model-viewer | Public asset URLs, mobile layout and loading                            |
 | Product photos and no models yet            | The Easy Render connector         | The product count and credit total on the button, then the product page |
 
-The first two routes put a rotating model inside the product page. The connector keeps your gallery as it is and adds a button under the add-to-cart block, which opens the model on its own 3D and AR page.
+The first two routes put a rotating model inside the product page. The connector keeps your gallery as it is and adds a button under the add-to-cart block, which opens the model on its own 3D and AR page. Embedding a model from a hosting site is a fourth route, compared in [Sketchfab alternatives for publishing 3D models](/learn/sketchfab).
 
 [Arty’s WooCommerce documentation](https://woocommerce.com/document/arty-3dmodelviewer/) gives one example of an extension that accepts GLB and lets you set the viewer position and height. It requires an Arty account and subscription. Check the exact extension you plan to install, especially if the product has several variants.
 
@@ -61,6 +61,8 @@ The [Easy Render WooCommerce connector](/ecommerce) turns your product photos in
 5. Follow the new 3D column in the Products list, where each product shows its state.
 
 The connector uses each product’s main photo. Products without an HTTPS photo are skipped and counted, so you know how many still need one.
+
+It also sends the length, width and height from each product's Shipping tab, so the model starts at the product's size in AR and in the downloads. A product without them gets a model at an arbitrary size: fill them in before the run, or add them later in the render's Size tab.
 
 Credits are spent as each model starts building, never before your click. A finished model costs {{renderCredits}} credits, as the [Easy Render pricing page](/pricing) lists. While work is pending, a background job checks every five minutes and copies each product’s state into WooCommerce, so you can close the page.
 

@@ -34,7 +34,7 @@ Cada paquete tiene incluso su propio tipo de contenido, `model/gltf+json` y `mod
 
 ## ¿Qué cambió al exportar el mismo jarrón?
 
-Exportamos el mismo jarrón de gres dos veces en Blender 5.2.3, una como glTF Binary y otra como glTF Separate. El jarrón tiene 16.708 triángulos y una textura de color WebP de 1024 píxeles. Entre las dos exportaciones no cambiamos nada más.
+Exportamos el mismo jarrón de gres dos veces en Blender 5.2.3, una como glTF binario y otra como glTF separado. El jarrón tiene 16.708 triángulos y una textura de color WebP de 1024 píxeles. Entre las dos exportaciones no cambiamos nada más.
 
 | Archivo de la entrega     | GLB (bytes)        | glTF separado (bytes) |
 | ------------------------- | ------------------ | --------------------- |
@@ -66,7 +66,7 @@ La textura que falta es el caso peligroso. Blender abrió el jarrón sin protest
 
 El búfer que falta, en cambio, se nota enseguida. El JSON dice dónde está cada vértice pero no guarda ninguno, así que la importación se para.
 
-Un GLB no puede perder una pieza así, porque es un solo archivo. Sí puede llegar cortado por una descarga fallida, y por eso un buen visor compara la longitud de la cabecera con el tamaño real.
+Un GLB no puede perder una pieza así, porque es un solo archivo. Sí puede llegar cortado por una descarga fallida, y por eso un buen visor compara la longitud de la cabecera con los bytes que han llegado.
 
 ## ¿Cómo pruebas una entrega antes de enviarla?
 
@@ -95,7 +95,7 @@ Los acabados son la única ventaja real de los archivos separados en la web. Cua
 
 No se pierde nada en ninguna dirección, porque el contenido es el mismo. Tienes tres caminos, de más a menos preparación.
 
-- En Blender: importa el archivo y ve a Archivo, Exportar, glTF 2.0; en Formato elige glTF Binary (.glb) o glTF Separate (.gltf + .bin + texturas). El [manual de glTF de Blender](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html) recoge el resto de opciones.
+- En Blender: importa el archivo y ve a Archivo, Exportar, glTF 2.0; en Formato elige glTF binario (.glb) o glTF separado (.gltf + .bin + texturas). El [manual de glTF de Blender](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_gltf2.html) recoge el resto de opciones.
 - Desde la línea de comandos: [glTF Transform](https://gltf-transform.dev/cli) reempaqueta un archivo con `gltf-transform copy modelo.glb modelo.gltf`, y al revés intercambiando los dos nombres.
 - En el navegador: el [convertidor 3D de Easy Render](/es/convertidor-3d) genera un GLB, o un glTF en un solo JSON con los datos incrustados, en tu propio dispositivo.
 
@@ -111,7 +111,7 @@ Después de convertir, abre el resultado en el mismo visor que el original y com
 | Falla un archivo con espacios en el nombre       | La URI se escribió sin codificar                                  | Usa nombres sin espacios, o %20 dentro de la URI                                   |
 | La tienda rechaza la subida por no válida        | Un GLB cortado durante la transferencia                           | Descárgalo de nuevo y compara el número de bytes                                   |
 
-Si todavía no tienes modelo, la [guía para hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara modelar, escanear y partir de una sola foto. Para situar GLB y glTF frente a OBJ, FBX o USDZ, consulta los [formatos de archivo 3D](/es/guias/formatos-de-archivo-3d).
+Si todavía no tienes modelo, la [guía para hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara modelar, escanear y partir de una sola foto. Para situar GLB y glTF frente a OBJ, FBX o USDZ, consulta los [formatos de archivo 3D](/es/guias/formatos-de-archivo-3d). Cómo abrir y revisar un GLB paso a paso está en [qué es un archivo GLB](/es/guias/archivo-glb).
 
 Easy Render entrega cada modelo terminado como un único GLB, más un USDZ para la realidad aumentada en iPhone, así que no hay archivos sueltos que mantener juntos. La vista previa de ángulos es gratis con una cuenta gratuita, y el modelo terminado se paga con créditos.
 

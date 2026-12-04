@@ -81,7 +81,6 @@ Some jobs need a person, because the model is built to a specification no photo 
 - **Animation.** Opening drawers, a folding mechanism, an exploded view for an ad.
 - **Game-ready assets.** Rigged models, levels of detail and engine-specific setup for Unity or Unreal.
 - **Products that do not exist yet.** A prototype you want to show before the first unit is made has no photo to start from.
-- **Unreleased products under NDA.** Easy Render models appear in the public gallery by default, so a contract with a modeler suits a launch you cannot show yet.
 - **A single hero piece.** If a whole campaign is built on one chair, paying for hand-tuned materials is a fair trade.
 
 ## When is AI from a photo the right call?

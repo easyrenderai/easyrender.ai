@@ -48,6 +48,8 @@ Revisa el archivo antes de asignarlo. Un GLB es un único archivo binario que ll
 
 El peso cuenta en el móvil. Un modelo de varios megas hace esperar a quien navega con datos, así que [comprime el GLB](/es/guias/comprimir-glb) y compara el resultado con el original antes de subirlo.
 
+Si prefieres no alojar el GLB en tu servidor, las [alternativas a Sketchfab](/es/guias/alternativas-sketchfab) comparan los servicios que lo publican por ti y lo que permite cada uno.
+
 Si aún no tienes modelo, [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara las vías, desde un artista 3D hasta un modelo generado a partir de una foto de producto.
 
 ## ¿Cómo funciona el conector de Easy Render?
@@ -61,6 +63,8 @@ El [conector de Easy Render para WooCommerce](/es/ecommerce) convierte las fotos
 5. Sigue la nueva columna 3D de la lista de productos, donde cada producto muestra su estado.
 
 El conector usa la foto principal de cada producto. Los productos sin foto HTTPS se saltan y se cuentan, así sabes cuántos necesitan una todavía.
+
+El conector también envía las medidas de cada producto, la longitud, la anchura y la altura que WooCommerce guarda en Dimensiones, en la pestaña Envío de los datos del producto. Así, el modelo empieza con ese tamaño. Si luego cambias las medidas en WooCommerce, ajústalas en la pestaña Tamaño del modelo en Easy Render.
 
 Los créditos se gastan cuando empieza a construirse cada modelo, nunca antes de tu clic. Un modelo terminado cuesta {{renderCredits}} créditos, como recoge la [página de precios de Easy Render](/es/precios). Mientras queda trabajo pendiente, una tarea en segundo plano revisa cada cinco minutos y copia el estado de cada producto en WooCommerce, así que puedes cerrar la página.
 

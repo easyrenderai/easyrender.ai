@@ -5,101 +5,167 @@ topic: automation
 title: "Produktseiten mit n8n: Texte, Bilder und 3D"
 description: "Erstelle Produktseiten als Shop-Entwurf. So verknüpfst du in n8n geprüfte Katalogdaten, Bilder und 3D-Modelle und gibst die Kosten separat frei."
 date: 2026-11-18
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: "Produktseiten mit n8n"
 cta: "Lade ein Produktfoto hoch und prüfe die kostenlose Vorschau, bevor du ein 3D-Modell erstellen lässt."
 ---
 
-Mit n8n legst du eine Produktseite als Entwurf in deinem Shop an. Parallel zur Beschreibung aus geprüften Katalogdaten bereitest du die Bilder und das 3D-Modell vor. Führe beide Zweige über die Artikelnummer (SKU) und die Version der Quelldaten zusammen. Gib die Kosten für Bilder und 3D sowie die Veröffentlichung jeweils separat frei.
+Um Produktseiten mit n8n zu erstellen, verbindest du einen geprüften Produktdatensatz mit zwei getrennten Zweigen für Text und Medien und führst die Ergebnisse über die SKU wieder zusammen. Erzeuge die Bilder, prüfe sie, baue das freigegebene 3D-Modell und speichere einen Shop-Entwurf. Kostenfreigabe und Veröffentlichung bleiben eigene Schritte, mit einem Protokoll dessen, was akzeptiert wurde.
 
 ![Illustration einer Tischleuchte mit pfirsichfarbenem Schirm und Terrakotta-Fuß, die linke Hälfte farbig, die rechte aus mattgrauem Ton mit weißem Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/n8n-product-pages-images-3d/hero.webp "Illustration, kein Ergebnis von Easy Render: eine Tischleuchte, halb farbig, halb als Ton- und Drahtgittermodell gezeichnet.")
 
-> **Prüfe zuerst einen einzigen Artikel.** Am Ende sollten der Text, die Bilddateien und das Modell dieselbe Variante zeigen und der Shop-Eintrag als Entwurf gespeichert sein.
+> **Eine fertige Produktseite braucht mehr als eine Beschreibung.** Halte Produktdaten, Bilddateien, 3D-Modell und Veröffentlichungsstatus zusammen. Eine erfolgreiche Generierung ist nur ein Schritt zu einer freigegebenen Produktseite.
 
-![Text und Medien laufen über SKU und Version der Quelldaten im Shop-Entwurf zusammen](/blog/figures/n8n-product-pages-images-3d/workflow-de.webp "Schema für die Verknüpfung beider Zweige in n8n.")
+![Zwei Zweige liefern Text und Medien und laufen über SKU und Version der Quelldaten wieder zusammen](/blog/figures/n8n-product-pages-images-3d/workflow-de.webp "Eigenes Architekturschema, kein Screenshot und keine abgeschlossene Ausführung.")
 
-## Welche Daten braucht der Workflow?
+## Was soll dieser Workflow liefern?
 
-Beginne mit einem Datensatz für eine keramische Tischleuchte. Übergib ihn sowohl an den Knoten für den Text als auch an den Zweig für die Medien. Fehlende Angaben gehen zurück zur Prüfung und bleiben bis dahin aus der Beschreibung.
+Für eine keramische Tischleuchte ist das Ergebnis ein prüfbares Paket: ein korrekter Text, ausgewählte Produktansichten, eine GLB-Datei und die ID eines Shop-Entwurfs. GLB ist ein binärer Container für ein 3D-Modell, beschrieben in der [glTF-Dokumentation von Khronos](https://www.khronos.org/gltf/). Ein Drehvideo ist ein anderes Ergebnis.
 
-| Feld                             | Beispiel                                               | Wofür du es brauchst                                     |
-| -------------------------------- | ------------------------------------------------------ | -------------------------------------------------------- |
-| `sku`                            | `LAMP-CERAMIC-01`                                      | Verknüpft alle Ergebnisse mit der richtigen Variante     |
-| `source_version`                 | `photo-v2`                                             | Trennt eine neue Datenversion von einem erneuten Versuch |
-| `name`, `material`, `dimensions` | Tischleuchte, bestätigte Keramik, Maße laut Datenblatt | Liefert geprüfte Angaben für den Text                    |
-| `image_url`, `locale`            | Referenzfoto, `de-DE`                                  | Legt die Bildquelle und die Zielsprache fest             |
+| Ergebnis               | Maßgebliche Quelle                     | Abnahmeprüfung                                                  |
+| ---------------------- | -------------------------------------- | --------------------------------------------------------------- |
+| Titel und Beschreibung | Lieferantendaten plus Redaktionsregeln | Kein erfundenes Material, keine Maße, kein Zertifikat           |
+| Produktbilder          | Freigegebene Bildserie                 | Durchgehend dasselbe Produkt, Finish und dieselbe Variante      |
+| Interaktive 3D-Datei   | Freigegebener Build                    | Datei öffnet sich, dreht sich und passt zum freigegebenen Stück |
+| Shop-Entwurf           | Zuordnung von SKU zu Produkt           | Richtiges Produkt und richtige Variante, noch unveröffentlicht  |
+| Verarbeitungsprotokoll | Gespeicherte IDs und Freigaben         | Eine andere Ausführung kann die Arbeit fortsetzen               |
 
-Die [n8n-Vorlage für Shopify](https://n8n.io/workflows/11695-generate-product-descriptions-from-images-and-publish-to-shopify-using-ai/) zeigt, wie aus einem Bild ein Textentwurf entsteht. Für technische Angaben solltest du zusätzlich die Lieferantendaten übergeben und einen festen Aufbau für die Antwort vorgeben.
+Die [n8n-Vorlage „Bild zu Shopify“](https://n8n.io/workflows/11695-generate-product-descriptions-from-images-and-publish-to-shopify-using-ai/) zeigt den Textteil. Für 3D brauchst du einen eigenen Auftragsstatus, eine eigene Prüfung und eine eigene Dateiübergabe. Nimm die Vorlage als Ausgangspunkt, um den Textzweig mit deinem Shop zu verbinden.
 
-> Schreibe eine Produktbeschreibung in der vorgegebenen Sprache. Verwende ausschließlich die geprüften Katalogdaten. Gib `title`, `description`, `bullets`, `alt_text` und `missing_facts` zurück. Führe fehlende Angaben unter `missing_facts` auf. Veröffentliche nichts.
+## Wie sollte das Paket für die Produktseite aussehen?
 
-Prüfe in n8n, ob alle Felder vorhanden sind und beide Listen als Arrays vorliegen. Behalte die ursprüngliche SKU und Quellversion aus dem Eingabedatensatz. Wenn n8n die Antwort nicht einlesen kann oder Pflichtangaben fehlen, leite den Datensatz zur manuellen Prüfung weiter.
+Fang mit einem bekannten Objekt an, damit du prüfen kannst, welche Art Datei jede Stufe liefern soll. Diese Vase aus der Easy-Render-Galerie hat alle drei: das Originalbild, eine generierte Ansichtsübersicht und das exportierte Modell. Nutze diese Dateien als Referenz, wenn du den Workflow einrichtest.
 
-## Was liegt am Ende zur Prüfung vor?
+![Generierte Ansichtsübersicht und eine Ansicht desselben Vasenmodells](/blog/figures/n8n-product-pages-images-3d/angles-and-model.jpg "Vorhandene Beispieldateien von Easy Render. Links die generierten Ansichten, rechts ein Standbild des Modells.")
 
-Das Vasenbeispiel zeigt, was du pro Artikel ablegen kannst: das Ausgangsfoto, die ausgewählten Ansichten und das Modell. Das interaktive Modell liegt als GLB-Datei vor, der binären Variante des [glTF-Formats](https://www.khronos.org/gltf/). Öffne sie separat und vergleiche die sichtbare Form und Oberfläche mit dem Foto.
+| Zu prüfendes Feld      | Beispieleintrag                                                  |
+| ---------------------- | ---------------------------------------------------------------- |
+| Beispiel-ID            | `VASE-DEMO-01`                                                   |
+| Referenzbild           | [Ausgangsfoto öffnen](/showcase/vase.jpg)                        |
+| Ansichten zur Prüfung  | [Generierte Ansichtsübersicht öffnen](/showcase/vase-angles.jpg) |
+| Modell für die Galerie | [Beispiel-GLB öffnen](/showcase/vase.glb)                        |
+| Status der Seite       | Beispielentwurf                                                  |
 
-![Ausgangsfoto der Vase, generierte Ansichten und ein Standbild des 3D-Modells](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Easy-Render-Beispiel. In der Mitte stehen die generierten Ansichten, rechts ein Standbild des Modells.")
+**Prüfe, dass alle drei Dateien derselben SKU zugeordnet sind.** Öffne das Modell separat und halte das Ausgangsfoto bereit, wenn du Form und Oberfläche prüfst. Das Beispiel nutzt vorhandene Dateien, um zu zeigen, was bei der prüfenden Person ankommen soll.
 
-| Datei        | Beispiel                                      |
-| ------------ | --------------------------------------------- |
-| Referenzfoto | [Foto öffnen](/showcase/vase.jpg)             |
-| Ansichten    | [Übersicht öffnen](/showcase/vase-angles.jpg) |
-| Modell       | [GLB herunterladen](/showcase/vase.glb)       |
+## Was hat ein lokaler n8n-Lauf bestanden?
 
-In n8n 2.48.5 haben wir die Medien für drei Testartikel absichtlich in anderer Reihenfolge übergeben. Der Workflow ordnete beide freigegebenen öffentlichen GLBs korrekt zu und prüfte Dateikopf und angegebene Dateilänge. Den Sessel hielt er wegen einer veralteten Modellversion zurück.
+In n8n 2.48.5 haben wir die Medien für drei Beispiel-SKUs absichtlich in anderer Reihenfolge übergeben. Der Workflow verknüpfte die Datensätze über SKU und Quellversion, lud beide freigegebenen öffentlichen GLBs herunter und prüfte ihre binären Dateiköpfe und angegebenen Längen. Die dritte SKU hielt er zur Prüfung zurück, weil ihr Modell aus einer älteren Quellversion stammte.
 
-| SKU             | Quellversion            | Testergebnis                  |
+| SKU             | Quellversion            | Ergebnis                      |
 | --------------- | ----------------------- | ----------------------------- |
 | `VASE-DEMO-01`  | `v2`                    | Entwurf mit GLB, 400.792 Byte |
 | `TABLE-DEMO-01` | `v3`                    | Entwurf mit GLB, 326.872 Byte |
 | `CHAIR-DEMO-01` | Daten `v3`, Modell `v2` | Zur Prüfung zurückgestellt    |
 
-Dieser Test prüft, wie die Zweige zusammenlaufen und wie die Dateien kontrolliert werden, bevor Credits anfallen. [Importiere den Beispielworkflow](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) in deine Instanz und vergleiche deine Ausführung mit dem [gespeicherten Testergebnis](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
+Dieser Lauf prüft, wie die Zweige zusammenlaufen und wie die Dateien kontrolliert werden, bevor ein Credit anfällt. [Importiere den Beispielworkflow](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-workflow.json) in deine Instanz und vergleiche deine Ausführung mit dem [gespeicherten Ergebnis des Laufs](/blog/figures/n8n-product-pages-images-3d/n8n-local-draft-result.json).
 
-## Wie rufst du die Bilder und das Modell ab?
+## Welche Angaben müssen aus deinem Katalog kommen?
 
-Nutze in n8n den Knoten [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) mit einem gespeicherten Zugangsdaten-Eintrag. Setze den Header `Authorization` auf `Bearer YOUR_API_KEY` und ersetze den Platzhalter dort. Den Schlüssel lässt du aus einem geteilten Export heraus.
+Leg einen Eingabedatensatz mit `sku`, `source_version`, `name`, `material`, `dimensions`, `image_url` und `locale` an. Lass unbekannte Angaben leer und ergänze getrennte Freigabefelder für Bilder, 3D-Kosten und Veröffentlichung. Ein einziges `approved`-Feld ist zu ungenau, sobald mehrere Aktionen laufen können.
 
-1. Prüfe über `GET https://easyrender.ai/api/credits` den Kontostand und die aktuellen Kosten der Bildserie. Hole die Freigabe ein. Für einen ersten Blick auf das Produkt kannst du über `POST /api/renders` eine kostenlose Vorschau anlegen.
-2. Sende nach Kostenfreigabe `POST /api/product-views` mit `image_url`, `name` und optional `prompt`. Speichere das zurückgegebene Feld `id` in deinem Datensatz als `view_set_id`.
-3. Frage mit `GET /api/product-views/{id}` den Status ab. Halte bei `failed` an und berücksichtige das Anfragelimit. Lade akzeptierte Ansichten über `GET /api/product-views/{id}/views/{view}` mit der jeweiligen Ansichts-ID herunter.
-4. Rufe nach Sichtprüfung `POST /api/product-views/{id}/render` auf und speichere `renderId`. Dieser Aufruf legt den Renderentwurf an oder verwendet einen vorhandenen Entwurf.
-5. Setze die gespeicherte `renderId` als `{id}` in `GET /api/renders/{id}` ein, um den Status abzurufen. Hole die Freigabe für den Restbetrag `max(0, renderCredits - credits)` ein. Übergib die genehmigte ganze Zahl als `maxCredits` an `POST /api/renders/{id}/render`.
-6. Sobald `status` den Wert `ready` und `hasModel` den Wert `true` hat, lade die Datei authentifiziert über `GET /api/renders/{id}/model?download=1` herunter.
+| Feld                 | Beispielwert                       | Warum es zählt                                                   |
+| -------------------- | ---------------------------------- | ---------------------------------------------------------------- |
+| `sku`                | `LAMP-CERAMIC-01`                  | Verknüpft Text, Bilder und Modell                                |
+| `source_version`     | `photo-v2`                         | Unterscheidet ein neues Foto von einem erneuten Versuch          |
+| `material`           | Vom Lieferanten bestätigte Keramik | Verhindert, dass aus einer optischen Vermutung eine Aussage wird |
+| `dimensions`         | Geprüftes Lieferantendatenblatt    | Hält die Maße unabhängig von einem generierten Modell            |
+| `publication_status` | `draft`                            | Trennt das Erstellen der Dateien vom Livegang                    |
 
-Die [API-Referenz](https://easyrender.ai/api/openapi.json) enthält die Felder und Statuswerte. Die Erstellung einer Bildserie hat kein eigenes `maxCredits`. Prüfe ihre Kostenfreigabe im Workflow und nutze einen eigenen API-Schlüssel mit Credit-Limit.
+Für den Textzweig bittest du das Sprachmodell deiner Wahl, Titel, Beschreibung, Aufzählungspunkte, Alt-Text und `missing_facts` zurückzugeben. Sag ihm, dass es für technische Angaben nur die gelieferten Datenfelder verwenden darf. Fehlende Pflichtangaben gehen zur Prüfung, statt sie vom Modell ergänzen zu lassen.
 
-## Wie bringst du die Dateien in den Shop?
+### Was gehört in den Prompt und in die Antwort für den Text?
 
-Führe Text und Medien nach `sku` und `source_version` zusammen. Speichere Bildserien-ID, Render-ID, Textversion und Shop-Medien-IDs beim Datensatz. Wenn bei einem kostenpflichtigen Aufruf die Antwort ausbleibt, kläre zuerst, ob der Auftrag schon existiert.
+Übergib den geprüften Datensatz an den Textknoten deiner Wahl, mit der Anweisung unten. Halte seinen API-Zugang getrennt von dem des Bilddienstes. Wenn die Antwort sich nicht einlesen lässt oder die Pflichtfelder nicht passen, leite sie in einen Bearbeitungsschritt, bevor sie den Shop erreicht.
 
-Der [Leitfaden für 3D-Modelle im Onlineshop](/de/ratgeber/3d-modelle-fuer-onlineshops) erklärt, wie du die Medien im Shop prüfst. Die [Shopify-API-Dokumentation](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) beschreibt Upload, Verarbeitung und Zuordnung zur Produktseite. Lade die private GLB-Datei mit dem Easy-Render-Schlüssel herunter und verwende für den Upload die Zugangsdaten des Shops.
+> Schreibe einen Entwurf für eine Produktseite in der angefragten Sprache und verwende nur die gelieferten Angaben. Gib title, description, bullets, alt_text und missing_facts zurück. Leite Material, Maße, Kompatibilität oder Zertifizierungen nicht aus dem Foto ab. Lass fehlende Spezifikationen aus dem Text weg und führe sie in missing_facts auf. Veröffentliche nichts.
 
-| Prüfergebnis                                                  | Nächste Aktion                                    |
-| ------------------------------------------------------------- | ------------------------------------------------- |
-| Text und Medien gehören zu verschiedenen Versionen            | Entwurf anhalten und den Datensatz berichtigen    |
-| Modell ist hochgeladen und Shopify verarbeitet die Datei noch | Mit der gespeicherten Medien-ID den Status prüfen |
-| Titel, Variante und Medien stimmen im Theme                   | Den Entwurf zur Veröffentlichung freigeben lassen |
+| Ausgabefeld     | Typ                 | Beispiel aus dem Leuchtendatensatz                  |
+| --------------- | ------------------- | --------------------------------------------------- |
+| `title`         | Text                | Tischleuchte aus Keramik                            |
+| `description`   | Text                | Keramikleuchte für Schreibtisch oder Beistelltisch. |
+| `bullets`       | Liste von Texten    | Keramikkorpus, nur wenn vom Lieferanten bestätigt   |
+| `alt_text`      | Text                | Vorderansicht der Tischleuchte aus Keramik          |
+| `missing_facts` | Liste von Feldnamen | `dimensions`, `bulb_compatibility`, wenn sie fehlen |
 
-Der [Leitfaden zur Erstellung von 3D-Modellen](/de/ratgeber/3d-modell-erstellen) hilft bei der Auswahl des Ausgangsfotos. Miss bei deinem ersten Artikel die Prüfzeit, die manuellen Korrekturen und den Credit-Verbrauch, bevor du mehrere SKUs automatisch verarbeitest.
+Behandle das als Schema, das du prüfst, nicht als Versprechen, dass das Modell sich immer daran hält. Bei diesem Beispiel bleibt die unbekannte Leuchtmittel-Kompatibilität aus dem Entwurf. Verlange alle fünf Felder, Arrays für die beiden Listen und eine unveränderte Quell-SKU, bevor du den Textzweig mit den Medien zusammenführst.
+
+## Wie erzeugst du Bilder und 3D aus demselben Produkt?
+
+Nutze für die API-Aufrufe den eingebauten Knoten [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) von n8n. Speichere den Schlüssel in einem Zugangsdaten-Eintrag mit dem Header `Authorization` und dem Wert `Bearer YOUR_API_KEY`. Den Platzhalter ersetzt du im Zugangsdaten-Eintrag, nie in einem geteilten Workflow-Export oder Produktdatensatz.
+
+1. Lies `GET https://easyrender.ai/api/credits`. Zeig vor der Freigabe die aktuellen Kosten der Bildserie, den Kontostand und das angefragte Produkt. Die Bildserie kostet Credits und ist von der kostenlosen Vorschau getrennt.
+2. Ruf nach der Freigabe `POST /api/product-views` mit JSON auf, das `image_url`, `name` und optional `prompt` enthält. Speichere das zurückgegebene `id` sofort als `view_set_id`.
+3. Frag `GET /api/product-views/{id}` mit dieser gespeicherten ID ab. Als Startwert eignen sich 15 Sekunden Wartezeit und eine feste Frist. Beachte Antworten zum Anfragelimit. Halte bei `failed` an und prüf die einzelnen Ansichten, bevor du die Serie akzeptierst.
+4. Lade akzeptierte Bilder über `GET /api/product-views/{id}/views/{view}` herunter, mit der jeweils zurückgegebenen Ansichts-ID. Nutze dieselben API-Zugangsdaten und speichere die Antworten als Dateien.
+5. Ruf `POST /api/product-views/{id}/render` erst auf, wenn die Serie fertig und akzeptiert ist. Speichere `renderId`. Der Aufruf legt einen Entwurf an oder verwendet einen vorhandenen. Den kostenpflichtigen 3D-Build startet er nicht.
+6. Lies diesen Render und gib den Restbetrag frei, berechnet als `max(0, renderCredits - credits)`. Sende `POST /api/renders/{id}/render` mit der freigegebenen ganzen Zahl in `maxCredits`.
+7. Frag ab, bis `status` den Wert `ready` und `hasModel` den Wert `true` hat, und lade dann `GET /api/renders/{id}/model?download=1` als Datei herunter.
+
+Diese Pfade und Felder stehen im [veröffentlichten API-Schema](https://easyrender.ai/api/openapi.json). Die aktuelle REST-Anfrage für die Bildserie hat kein `maxCredits` wie der Build-Endpunkt. Setz die Freigabe im Workflow durch und nutze einen eigenen Schlüssel mit Credit-Limit.
+
+Für einen ersten Test ohne bezahlte Bildserie beginnst du mit der kostenlosen Vorschau der Bild-zu-3D-API von Easy Render (die Seite gibt es auf Englisch und Spanisch). Der Workflow ruft `POST /api/renders` auf, wartet auf die Prüfung und hält den späteren Build getrennt. Wähle diesen Weg, wenn du nur ein Produkt bewerten willst, bevor du das ganze Paket planst.
+
+Der Ratgeber [Bild zu 3D in n8n](/de/ratgeber/bild-zu-3d-n8n) baut diesen Weg Knoten für Knoten auf, mit begrenzten Abfragen und sicheren Wiederholungen. Soll eine Person die Aufgabe lieber im Chat beschreiben, bietet der MCP-Server von Easy Render dieselbe Vorschau und denselben Build als Werkzeuge für Agenten.
+
+## Wie hältst du Text- und Medienzweig synchron?
+
+Führe dieselbe `sku` und `source_version` durch beide Zweige. Speichere daneben `view_set_id`, `render_id` und die Textversion. Führe über diese IDs zusammen, nicht über die Position in einer Liste: Eine langsame Bildanfrage darf das Modell einer Leuchte nicht an die Beschreibung des nächsten Produkts hängen.
+
+| Status Text             | Status Medien         | Nächste Aktion                                      |
+| ----------------------- | --------------------- | --------------------------------------------------- |
+| Fertig                  | Wird noch verarbeitet | Text speichern und auf den laufenden Auftrag warten |
+| Lieferantendaten fehlen | Fertig                | Die Angaben anfordern, die Dateien behalten         |
+| Freigegeben             | Freigegeben           | Einen Shop-Entwurf zusammenstellen                  |
+| Freigegeben             | Abgelehnt             | Den Text behalten, nur die Medien überarbeiten      |
+| Ältere Quellversion     | Aktuelle Quellversion | Die Abweichung prüfen, bevor du zusammenführst      |
+
+Beschreibe generierte Ansichten nicht als zusätzliche Fotos der echten Leuchte. Halte die Originalfotos für die prüfende Person bereit und schreib zu jeder Datei eine passende Bildunterschrift. Wie du das Ausgangsfoto vorbereitest, steht im Ratgeber [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen).
+
+## Wie kommen die Dateien zu Shopify oder in ein anderes Shopsystem?
+
+Lade das private Modell über n8n mit Authentifizierung herunter und lade die Datei dann über den Medien-Ablauf hoch, den die Plattform unterstützt. Der Easy-Render-Schlüssel bleibt bei der Download-Anfrage, für den Upload nutzt du die Zugangsdaten des Shops.
+
+Die [Shopify-Dokumentation zu Medien](https://shopify.dev/docs/apps/build/product-merchandising/products-and-collections/manage-media) trennt Upload, Verarbeitung und Zuordnung zum Produkt. Halte diese Reihenfolge für die API-Version deines Shops ein. Speichere die zurückgegebenen Datei- und Produkt-IDs und prüfe, dass die Verarbeitung fertig ist, bevor du das Paket als geliefert markierst.
+
+Beginne mit einem Produktentwurf oder einer unveröffentlichten Änderung. Prüfe Bilder, das Laden des Modells und die Variantenzuordnung im echten Theme. Der Ratgeber [3D-Modelle für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops) erklärt, wie du prüfst, ob die verarbeitete Datei im Shop funktioniert.
+
+## Was geht bei dieser Automatisierung meistens kaputt?
+
+| Symptom                                     | Wahrscheinliche Ursache                                      | Lösung                                                                 |
+| ------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Der Text erfindet ein Material              | Die Bildauswertung wird wie Lieferantendaten behandelt       | Technische Angaben auf geprüfte Felder beschränken                     |
+| Die Bildserie startet zweimal               | Bezahlter POST nach verlorener Antwort wiederholt            | Ergebnis als unsicher speichern und vor dem erneuten Senden abgleichen |
+| Falsches Modell an einem Produkt            | Zweige über die Listenposition verknüpft                     | Über SKU und Quellversion verknüpfen                                   |
+| Shopify kann das Modell nicht abrufen       | Privater Endpunkt als öffentliches Medium übergeben          | Mit Authentifizierung herunterladen, dann die Datei hochladen          |
+| Der Build startet nie                       | Ansichts-Entwurf für einen fertigen Build gehalten           | Freigeben und die separate Build-Operation aufrufen                    |
+| Die Abfrage endet, der Auftrag läuft weiter | Workflow-Frist mit einem Fehlschlag des Auftrags verwechselt | ID speichern und den Status später weiter abfragen                     |
+| Ein altes Bild übersteht einen neuen Lauf   | Keine Versionsverfolgung der Medien                          | Die Medien-ID im Shop und die Quellversion speichern                   |
+
+## Woran erkennst du, dass sich der Ausbau lohnt?
+
+Schick eine Leuchte durch alle Zweige und vergleiche den fertigen Entwurf mit ihrem Eingabedatensatz. Halte die Prüfzeit, die Zahl der manuellen Korrekturen und die netto verbrauchten Credits fest. Verarbeite dann eine kleine Gruppe unterschiedlicher Produkte, bevor ein Zeitplan den Workflow unbeaufsichtigt füttert.
+
+Unsere Umsetzung trennt Ansichtsserien-ID, Render-ID und die Verfügbarkeit des fertigen Modells. Nutze sie als drei Kontrollpunkte und zähle geprüfte, gelieferte Produktpakete als Ergebnis.
+
+Für eine breitere Produktionsmethode lies [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen). Bei größeren Katalogen speicherst du Auftrags-IDs und freigegebene Beträge pro SKU, damit ein neuer Versuch ein bestimmtes Produkt fortsetzen kann, ohne die Kosten zu wiederholen. Den ganzen Ablauf dafür beschreibt [3D-Produktkatalog mit n8n automatisieren](/de/ratgeber/produktkatalog-automatisieren-n8n).
 
 ## FAQ
 
-### Kann n8n eine Produktseite aus einem Foto erstellen?
+### Kann n8n aus einem Foto eine komplette Produktseite erstellen?
 
-n8n kann die Dienste zur Text-, Bild- und Modellerstellung verbinden und den Shop-Entwurf anlegen. Liefere dazu die geprüften Produktdaten für die gewählte Variante. Maße, Materialien und Zertifizierungen gehören nur dann in den Text, wenn sie aus dem Katalog oder aus einem bestätigten Lieferantendatenblatt stammen.
+n8n kann die Arbeit koordinieren, aber ein Foto reicht nicht, um Produktangaben zu prüfen. Liefere geprüfte Katalogdaten, wähle deine Text- und Bilddienste, prüfe ihre Ergebnisse und leg einen Shop-Entwurf an. Halte Maße, Materialien und die Freigabe zur Veröffentlichung getrennt von dem, was ein Bildmodell über das Objekt ableitet.
 
-### Welche Schritte kosten Credits?
+### Sind die Bilder und das 3D-Modell kostenlos?
 
-Die Vorschau zu einem Produktfoto ist kostenlos. Die aktuellen Credit-Preise findest du auf der [Easy-Render-Preisseite](/de/preise). Für eine Bildserie aus der API und für den anschließenden 3D-Build fallen separat Credits an. Prüfe den Preis für die Bildserie und den Restbetrag für den konkreten Render vor der jeweiligen Freigabe. Plane Textdienst und n8n-Betrieb gesondert ein.
+Die kostenlose Vorschau und die bezahlte Bildserie sind zwei verschiedene Wege. Eine Serie von Produktansichten verbraucht Credits, und der anschließende 3D-Build hat seinen eigenen Restbetrag; die aktuellen Werte stehen auf der [Easy-Render-Preisseite](/de/preise). Lies das Angebot des Kontos vor jeder Freigabe und plane Kosten für das Sprachmodell und den n8n-Betrieb mit ein.
 
-### Brauche ich einen eigenen Easy-Render-Knoten für n8n?
+### Brauche ich einen eigenen Easy-Render-Knoten in n8n?
 
-Der mitgelieferte HTTP-Request-Knoten reicht für den beschriebenen Ablauf aus. Trage den Easy-Render-Schlüssel einmal in den Zugangsdaten ein und verwende diesen Eintrag in den API-Knoten für Auftrag, Status und Download. Speichere die jeweiligen IDs, damit du die Statusabfrage später fortsetzen kannst, falls der Workflow seine Frist erreicht.
+Nein, du brauchst keinen eigenen Easy-Render-Knoten. Der HTTP-Request-Knoten nutzt die eingebauten Funktionen von n8n und den veröffentlichten REST-Vertrag. Fang mit dem eingebauten Knoten an und prüfe später, ob ein eigener Easy-Render-Knoten für deine genauen Abläufe und deine Installation verfügbar ist und sich lohnt.
 
-### Veröffentlicht der Workflow die Produktseite automatisch?
+### Veröffentlicht der Workflow Produkte automatisch?
 
-Dieser Ablauf endet mit einem Entwurf zur Prüfung. Du kannst einen separaten Veröffentlichungsschritt hinzufügen und ihn von einer ausdrücklichen Freigabe abhängig machen. Öffne zuerst den Entwurf im tatsächlichen Shop-Theme und prüfe die Variante, den Text, die Bildreihenfolge und ob sich das Modell im Produktviewer öffnen lässt.
+Nur wenn du diesen Schritt ergänzt und freigibst. Dieses Rezept endet mit einem geprüften Shop-Entwurf und gespeicherten Medien-IDs. Wenn die Veröffentlichung getrennt bleibt, prüfst du Variante, Text und Dateien gemeinsam, bevor du eine Live-Seite änderst, und kannst die Übergabe wiederholen, ohne die Bilder und das Modell neu zu erzeugen.

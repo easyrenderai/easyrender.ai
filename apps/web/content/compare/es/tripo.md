@@ -66,7 +66,7 @@ En las pruebas directas de Meshy Workspace y Tripo Studio, esas cuentas pidieron
 
 **Encaja si vendes muebles o decoración y partes de una foto.** Revisa la hoja de nueve ángulos, cuenta las piezas y genera solo cuando te convenza. El modelo cuesta {{renderCredits}} créditos ({{renderPrice}}), con salida GLB y USDZ. La vista previa es gratis; el archivo 3D no lo es.
 
-Su límite: las vistas adicionales son predicciones, no evidencia de la trasera. Si tienes varias fotos reales o necesitas rigging y animación, revisa las otras opciones. [Prueba tu foto](/es#try) o consulta los [precios](/es/precios).
+Si tienes varias fotos reales o necesitas rigging y animación, revisa las otras opciones. Con cualquier herramienta, compara la parte trasera del modelo con el producto real antes de publicarlo. [Prueba tu foto](/es#try) o consulta los [precios](/es/precios).
 
 ### Meshy: texto, fotos y animación en el mismo flujo
 

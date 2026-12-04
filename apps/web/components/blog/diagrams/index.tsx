@@ -1,9 +1,25 @@
+import { stagingPlacementFlow } from './3d-furniture-models-home-staging';
+import { aiEditRisk, aiReviewLoop } from './ai-product-photography';
+import { generatorFairTest } from './best-ai-3d-model-generators';
+import { blenderMcpHandoff } from './blender-mcp-product-workflow';
 import { sideboardPhotoPick, storeFiles } from './ecommerce';
 import { glbAnatomy, quickLookPath, usdzAnatomy } from './formats';
+import { finishVariantSync, furniturePageLayout } from './furniture-product-page-best-practices';
+import { glbUsdzPairing } from './glb-vs-usdz';
+import {
+  componentInsertionPoint,
+  sketchupImportRoutes,
+} from './import-furniture-models-into-sketchup';
+import { jewelryFocusStack, jewelryLightSetup } from './jewelry-photography';
 import type { Diagram } from './kit';
+import { geometryOrTexture, silhouetteSegments } from './low-poly-vs-high-poly';
 import { blockoutSideTable, methodDecisionTree, photogrammetryRings } from './methods';
+import { catalogRowStates } from './n8n-batch-3d-catalog';
+import { objFbxPackages } from './obj-vs-fbx';
 import { imageTo3dPipeline, photoVsPhotogrammetry } from './photo-to-3d';
 import { cameraHeight, lensDistance, windowLightSetup } from './photography';
+import { shoeCameraHeight, shoeCameraPositions } from './shoe-photography';
+import { hostedVsSelfHosted } from './sketchfab';
 import { listingTitle, vintageShotList } from './vintage';
 
 // Every diagram a guide can show, by the name used after `diagram:` in the markdown. The names
@@ -25,4 +41,23 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'blockout-side-table': blockoutSideTable,
   'usdz-anatomy': usdzAnatomy,
   'quick-look-path': quickLookPath,
+  'furniture-page-layout': furniturePageLayout,
+  'finish-variant-sync': finishVariantSync,
+  'staging-placement-flow': stagingPlacementFlow,
+  'sketchup-import-routes': sketchupImportRoutes,
+  'component-insertion-point': componentInsertionPoint,
+  'hosted-vs-self-hosted': hostedVsSelfHosted,
+  'glb-usdz-pairing': glbUsdzPairing,
+  'obj-fbx-packages': objFbxPackages,
+  'catalog-row-states': catalogRowStates,
+  'blender-mcp-handoff': blenderMcpHandoff,
+  'jewelry-light-setup': jewelryLightSetup,
+  'jewelry-focus-stack': jewelryFocusStack,
+  'ai-edit-risk': aiEditRisk,
+  'ai-review-loop': aiReviewLoop,
+  'shoe-camera-positions': shoeCameraPositions,
+  'shoe-camera-height': shoeCameraHeight,
+  'geometry-or-texture': geometryOrTexture,
+  'silhouette-segments': silhouetteSegments,
+  'generator-fair-test': generatorFairTest,
 };

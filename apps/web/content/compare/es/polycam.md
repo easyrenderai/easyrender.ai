@@ -46,7 +46,7 @@ Estas imágenes muestran nuestro ejemplo existente de un jarrón. La segunda con
 ![Fotografía de producto de un jarrón utilizada como entrada del ejemplo](/showcase/vase.jpg "Entrada: una fotografía del producto. Contrasta el borde, las asas y la base con las vistas generadas.")
 ![Hoja de ángulos generados del mismo jarrón](/showcase/vase-angles.jpg "Vistas generadas: revisa silueta, aberturas y base. Las partes ocultas son predicciones; es una muestra existente de Easy Render, no una prueba de Polycam.")
 
-**Su límite:** una fotografía no establece la geometría oculta ni las medidas reales. Si necesitas esos datos, utiliza captura física o modelado con referencias medidas. Descarga el GLB o USDZ y compruébalo en el visor de destino antes de producir un catálogo.
+**Antes de un catálogo:** descarga el GLB o USDZ y compruébalo en el visor de destino antes de producir un catálogo.
 
 ### KIRI Engine: capturar objetos y exportar con Basic
 
@@ -93,7 +93,7 @@ KIRI Basic incluye escaneos por fotos y exportaciones gratis; su documentación 
 
 ### ¿Puedo crear un modelo sin LiDAR?
 
-Sí. La reconstrucción por fotografías puede utilizar imágenes con solapamiento en lugar de LiDAR. Necesitas acceso al objeto y suficiente cobertura. Si solo tienes una foto, Easy Render predice las vistas que faltan; es un flujo diferente, con límites distintos.
+Sí. La reconstrucción por fotografías puede utilizar imágenes con solapamiento en lugar de LiDAR. Necesitas acceso al objeto y suficiente cobertura. Si solo tienes una foto, Easy Render predice las vistas que faltan; es un flujo diferente.
 
 ### ¿Qué opción funciona con una sola foto de producto?
 

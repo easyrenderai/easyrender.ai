@@ -30,12 +30,15 @@ Body in markdown. Supported: `##`/`###`/`####` headings, paragraphs, `-` and `1.
 - **Prices** are never typed. Write `{{renderCredits}}`, `{{renderPrice}}`, `{{creditPrice}}`,
   `{{paygMinCredits}}`, `{{paygMinPrice}}`, `{{proPrice}}` or `{{proCredits}}`; the loader fills them
   from `@easyrender/harness`, the same source as the pricing page.
-- **Images**: `![Alt text that describes the picture](/showcase/armchair.jpg "Optional caption")`
+- **Images**: `![Alt text that describes the picture](/showcase/vase.jpg "Optional caption")`
   on a line of its own. Only paths listed in `lib/blog/images.ts` render (with `next/image`, their
   real width and height, lazy loading; the hero is preloaded). Only real Easy Render output, real
   screenshots, crops of them and drawn illustrations captioned as such go in that list. Any other
-  path shows as text and fails `content.test.ts`.
-- **3D models**: the same syntax with a GLB, `![Alt text](/showcase/armchair.glb "Caption")`. Only
+  path shows as text and fails `content.test.ts`. `lib/blog/media.test.ts` checks that every listed
+  file exists at its listed size and under 300 KB, and that no file under `public/blog/figures`,
+  `illustrations` or `models` is left out of the list (a downloadable file, such as a workflow
+  JSON, counts once a page links to it).
+- **3D models**: the same syntax with a GLB, `![Alt text](/showcase/vase.glb "Caption")`. Only
   GLBs listed in `BLOG_MODELS` (`lib/blog/images.ts`) render. Each has a poster, a still of that
   GLB captured in model-viewer and not edited, which is in the server HTML with the alt text and
   the caption; the viewer loads when it nears the screen and takes the poster's place. Use each
@@ -60,10 +63,12 @@ Body in markdown. Supported: `##`/`###`/`####` headings, paragraphs, `-` and `1.
   says in its caption that it is an illustration, never an Easy Render result; an illustration is
   never presented as product output.
 - **Crops**: a second picture of an object already shown in another guide is its own file under
-  `public/blog/figures/{slug}/`, cropped from the real asset and registered in `BLOG_IMAGES`, with
-  a caption that says what it is cropped from. Never re-colour or reshape it.
+  `public/blog/figures/{slug}/`, cropped from the real asset or rendered from its GLB, registered
+  in `BLOG_IMAGES`, with a caption that says what it shows. Never re-colour or reshape it. A crop
+  of a picture that another guide shows whole is the same picture twice; two different regions
+  of one sheet or photo are two pictures.
 - **One guide per asset**: no image, crop, model or diagram path appears in two guides, and none
-  twice in the same guide (`content.test.ts` checks both).
+  twice in the same guide (`content.test.ts` and `guide-coverage.test.ts`).
 - **Side by side**: two image or model lines with no blank line between them show as two columns,
   for a comparison such as the photo next to the model built from it.
 - **Tables**: a markdown table with a header row and a `| --- |` divider. Use one only when it
@@ -89,8 +94,9 @@ title and description length, the 40-60 word opening answer, paragraph length, t
 link to the core guide, prices, images and the claims. `lib/blog/guide-rules.test.ts` checks the
 pipeline's rules (stage 5): the hero under the first paragraph and as the Open Graph image, the
 FAQ accordion against the FAQPage, one creative per 400 words of prose (at least five), and
-inline sources from at least three outside sites. It covers every English guide and each
-translation once it carries its illustration.
+inline sources from at least three outside sites. It covers every guide in every language; a
+translation written before these rules is named in its `LEGACY_TRANSLATIONS` list until it is
+redone, and that list only shrinks (it is empty today).
 
 ## The fields
 
@@ -139,8 +145,37 @@ fails the build below any of these (they came out of the 30-nov-2026 review):
 - The brand in prose is **Easy Render** (German compounds `Easy-Render-…`); the domain stays
   `easyrender.ai`.
 
+`lib/blog/guide-coverage.test.ts` adds these rules (Jorge, 2-dec-2026), for every guide in every
+language of `LOCALES`:
+
+- **Every language at once.** A guide ships in en, es, de, fr, it and pt in the same change, with
+  the same `group`. A guide in English and Spanish only is not finished. A translation needs its
+  English guide, and one language never has two files with the same `group`.
+- **No picture twice.** The same picture never appears in two guides: not the same photo, angle
+  sheet, crop region or interactive GLB, and not a crop of a picture another guide shows whole.
+  Two different regions of one sheet may appear in two guides. The same showcase object may
+  appear again as a different picture (a new Blender render, another view), but vary the objects
+  between guides. Every file under `public/blog/figures` is listed in the test's `SOURCES` map
+  with what it is made from, or is a one-off screenshot named exactly in the test (per language
+  as `{name}-{locale}.webp`). Never show the mustard armchair with the chrome tube frame
+  (`/showcase/armchair.*`) in any guide.
+- **Translations match.** A translation shows the same pictures, models and diagrams as its
+  English guide (a `-{locale}` screenshot counts as the English file) and asks as many FAQ
+  questions.
+- **Linked from two guides.** Every guide gets body links from at least two other guides of its
+  language.
+
+Each rule that existing guides still break keeps a list of them in the test (`REPEATED`,
+`FAQ_MISMATCHES`, `FEW_INBOUND_LINKS`, ...). The lists only shrink: a new break fails, and so does
+a fixed one still on its list.
+
 The English guides also pass `lib/blog/content.test.ts` (opening answer, paragraph and FAQ sizes,
-tone guide, claims).
+tone guide, claims). Its claims and register check runs in every language, with each language's
+wording: real size (`a tamaño real`, `in Originalgröße`, `à l'échelle`, `a grandezza reale`,
+`em tamanho real`, "to scale") only in a sentence that names the dimensions the owner adds (Size
+tab, or synced from the store; Jorge, 2-dec-2026), never "will it fit?", no AR "coming soon", no "no account" (`sin cuenta`,
+`ohne Konto`, `sans compte`, `senza account`, `sem conta`), and never the formal you (`usted`,
+`Sie`, `vous`, `Lei`, `você`).
 
 ## What stops a language from going live
 

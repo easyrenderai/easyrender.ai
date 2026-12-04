@@ -2,10 +2,10 @@
 
 group: how-to-make-a-3d-model
 topic: making
-title: "Come creare un modello 3D: cinque metodi, anche da una foto"
-description: "Come creare un modello 3D in cinque modi, da Blender a una sola foto: cosa serve a ciascun metodo, quanto tempo chiede, dove fallisce e come scegliere."
+title: "Come creare un modello 3D: cinque metodi a confronto"
+description: "Come creare un modello 3D in cinque modi, da Blender alla scansione all’IA: cosa serve, quanto tempo chiede, dove fallisce e come scegliere."
 date: 2026-11-16
-updated: 2026-11-30
+updated: 2026-12-02
 keyword: come creare un modello 3d
 author: Jorge Rodríguez
 authorType: person
@@ -79,10 +79,12 @@ Gli strumenti di IA creano un modello da una foto, il cosiddetto image-to-3D, o 
 
 Il metodo è lo stesso in ogni strumento: una foto nitida dell'oggetto intero su uno sfondo semplice, poi il controllo dei lati nascosti prima di tenere il risultato. Ogni passo è in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto).
 
+Per scegliere quali strumenti provare, [modellazione 3D con IA: i generatori da provare](/it/guide/migliori-generatori-3d-ia) li confronta per input, formati, anteprima e licenza.
+
 ![Un vaso in gres opaco nella sua foto di catalogo, frontale su fondo bianco](/showcase/vase.jpg "L'unica foto.")
 ![Il modello 3D che Easy Render ha costruito da quella foto, un vaso in gres chiaro in un visualizzatore che si può ruotare](/showcase/vase.glb "Il modello che Easy Render ne ha ricavato, passando per una tavola delle angolazioni gratuita, con le texture compresse per questa pagina: 16.708 triangoli. Ruotalo e controlla il retro, che la foto non ha mai mostrato.")
 
-Easy Render è uno di questi strumenti. Disegna prima una tavola gratuita di nove viste, otto intorno all'oggetto a passi di 45 gradi e una dall'alto, poi costruisce il modello da quelle viste, e un modello finito costa {{renderCredits}} crediti ({{renderPrice}}). Modella oggetti singoli, come mobili, complementi d'arredo e facciate di edifici, non stanze intere, e i loghi piccoli risultano poco nitidi. [Carica una foto](/it#try)
+Easy Render è uno di questi strumenti. Disegna prima una tavola gratuita di nove viste, otto intorno all'oggetto a passi di 45 gradi e una dall'alto, poi costruisce il modello da quelle viste, e un modello finito costa {{renderCredits}} crediti ({{renderPrice}}). Modella oggetti singoli, come mobili, complementi d'arredo e facciate di edifici, non stanze intere. [Carica una foto](/it#try)
 
 Anche Meshy e Tripo trasformano immagini in modelli 3D e aggiungono il text-to-3D, ognuno con i suoi prezzi. Prova la stessa foto in due strumenti prima di sceglierne uno per un catalogo, e confronta retro, numero di gambe e ante, texture a tutto schermo e peso del file. Un confronto più da vicino è in [alternativa a Meshy](/it/confronti/meshy) e [alternativa a Tripo](/it/confronti/tripo).
 
@@ -110,11 +112,25 @@ Prendi una lampada da terra con paralume in lino e stelo in ottone. In Blender, 
 
 La fotogrammetria fatica con l'ottone lucidato, che riflette la stanza e confonde la corrispondenza tra le foto. Chi scansiona per mestiere opacizza le parti lucide con uno spray opacizzante temporaneo, cosa che su un pezzo da vendere non faresti.
 
-Il metodo da immagine a 3D, partendo da uno scatto di catalogo pulito, coglie la forma generale e il colore del paralume. Lo stelo sottile è la parte da controllare, perché le parti sottili possono uscire piegate o più spesse di quanto sono.
+Il metodo da immagine a 3D, partendo da uno scatto di catalogo pulito, coglie la forma generale e il colore del paralume. Controlla lo stelo sottile da ogni lato nell'anteprima prima di costruire il modello.
+
+## Cosa va storto con ciascun metodo?
+
+Ogni metodo sbaglia a modo suo, e ogni errore ha una causa abituale. Questa è la lista con cui confrontare un risultato sbagliato.
+
+| Metodo         | Cosa vedi                                          | Causa                                                       | Soluzione                                                                |
+| -------------- | -------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Programma      | Il modello arriva ruotato o della misura sbagliata | Scala e rotazione dell'oggetto non sono mai state applicate | Applica tutte le trasformazioni, poi esporta di nuovo                    |
+| Programma      | La venatura del legno si allunga su una faccia     | Uno sviluppo UV fatto male                                  | Controlla con una texture a scacchi e sviluppa di nuovo quella faccia    |
+| Fotogrammetria | Buchi in un piano di tavolo bianco liscio          | Il software non trova niente da abbinare tra le foto        | Scatta in una giornata nuvolosa, o scegli un altro metodo per quel pezzo |
+| Fotogrammetria | La base manca o si fonde con il pavimento          | Il fondo non è mai stato fotografato                        | Accettalo, o fai una seconda sessione con il pezzo coricato              |
+| LiDAR          | Le gambe sottili escono bitorzolute o mancano      | Sono più sottili di quanto il sensore distingue             | Usa la fotogrammetria per quel pezzo                                     |
+| IA da una foto | Il retro non corrisponde al pezzo                  | La foto non ha mai mostrato quel lato                       | Usa una foto di tre quarti, o aggiungi una nota sul retro                |
+| Artista        | Il modello arriva in ritardo o sbagliato           | Un incarico senza misure, formati né budget                 | Manda subito foto, misure, formati e un budget di triangoli              |
 
 ## Quali sono i limiti di ciascun metodo?
 
-I modelli da una sola foto non permettono di ricavare le dimensioni dell'oggetto. Le scansioni perdono ciò che la fotocamera non poteva vedere, come la parte inferiore di un divano appoggiato sul pavimento. Se costruisci i modelli da solo, devi imparare a usare il software; se incarichi un artista, devi considerare i tempi di realizzazione.
+Le scansioni perdono ciò che la fotocamera non poteva vedere, come la parte inferiore di un divano appoggiato sul pavimento. Se costruisci i modelli da solo, devi imparare a usare il software; se incarichi un artista, devi considerare i tempi di realizzazione.
 
 Qui ci occupiamo di oggetti singoli. Il modello 3D da una foto non ricostruisce stanze arredate per intero. Per vendere mobili e complementi d'arredo, [come aggiungere modelli 3D ai prodotti Shopify](/it/guide/modelli-3d-shopify) porta il file fino alla scheda, e [vendere mobili vintage online](/it/guide/vendere-mobili-vintage) è dedicato ai pezzi unici.
 
@@ -136,7 +152,7 @@ Sì, con uno strumento da immagine a 3D, che stima i lati che la fotocamera non 
 
 ### A cosa serve un modello creato da una foto?
 
-Serve a mostrare l'aspetto di un oggetto sullo schermo: puoi ruotarlo, guardare i fianchi e controllare il retro. Easy Render esporta GLB e USDZ per il web e la realtà aumentata. Le parti non visibili nella foto restano stime da confrontare con il prodotto.
+Serve a mostrare l'aspetto di un oggetto sullo schermo: puoi ruotarlo, guardare i fianchi e controllare il retro. Easy Render esporta GLB e USDZ per il web e la realtà aumentata. Prima di usarlo, confronta il retro e i fianchi con il prodotto.
 
 ### In che formato deve essere un modello 3D?
 

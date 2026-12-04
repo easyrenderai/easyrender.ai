@@ -5,7 +5,7 @@ topic: photography
 title: "Produktfotografie im Onlineshop: Aufbau für kleine Shops"
 description: "Produktfotografie mit kleinem Budget: ein weiches Licht, ein schlichter Hintergrund, eine feste Aufnahmeliste und die Bildregeln von Amazon und Shopify."
 date: 2026-11-15
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: produktfotografie
@@ -81,8 +81,8 @@ Halt bei jedem Produkt dieselbe Reihenfolge ein. Käufer lernen, wohin sie schau
 
 Das Hauptbild in Drei-Viertel-Ansicht leistet die meiste Arbeit. Es zeigt Front und eine Seite zugleich, so erkennt der Käufer die Form schon im Vorschaubild.
 
-![Ein senfgelber Bouclé-Loungesessel mit Stahlgestell, gerade von vorn: Die Kissen sind zu erkennen, die Tiefe der Sitzfläche nicht](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Gerade von vorn: Die Kissen sind zu erkennen, die Tiefe nicht. Behalte es als Bild 2.")
-![Derselbe Sessel in Drei-Viertel-Ansicht, mit Front, einer Seite des Stahlgestells und der Tiefe der Sitzfläche](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Drei-Viertel-Ansicht: Front, Seite und Tiefe in einem Bild. Das ist das Hauptbild. Beide Ansichten sind Felder des Ansichtsblatts, das Easy Render aus einem Katalogfoto gezeichnet hat, keine Fotos. So lassen sich beide Blickwinkel am selben Sessel vergleichen.")
+![Ein Nachttisch aus Holz mit zwei Schubladen, gerade von vorn: Schubladen und Griffleisten sind zu erkennen, die Tiefe des Korpus nicht](/blog/figures/product-photography-for-ecommerce/bedside-front.webp "Gerade von vorn: Die Schubladen sind zu erkennen, die Tiefe nicht. Behalte es als Bild 2.")
+![Derselbe Nachttisch in Drei-Viertel-Ansicht, mit den Schubladenfronten, einer langen Seite und der Oberseite, sodass die Tiefe des Korpus sichtbar wird](/blog/figures/product-photography-for-ecommerce/bedside-three-quarter.webp "Drei-Viertel-Ansicht: Front, Seite und Tiefe in einem Bild. Das ist das Hauptbild. Beide Bilder sind in Blender erstellte Renderings des Easy-Render-Modells eines Nachttischs. So lassen sich beide Blickwinkel am selben Stück vergleichen.")
 
 Für die Drei-Viertel-Ansicht drehst du das Produkt, nicht die Kamera. Dreh es etwa 30 bis 45 Grad vom Objektiv weg, sodass eine Seite gut zu sehen ist, die Front aber im Vordergrund bleibt.
 

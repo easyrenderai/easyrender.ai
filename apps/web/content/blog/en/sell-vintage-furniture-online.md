@@ -135,6 +135,8 @@ Whether to hire a modeler or start from one photo is in [hire a 3D modeler or us
 
 Your models are private by default. Publish a finished model to the Easy Render gallery and you can share the link to its page. Put that link in your reply to a buyer, next to the close-ups and your tape measurements, which stay in the listing.
 
+Enter the same width, depth and height in the model's Size tab before you share it, so a buyer who opens it in AR sees the piece at that size.
+
 The angle preview is free with a free account, so you can see whether the shape holds before you spend anything. A finished model costs {{renderCredits}} credits, as the [Easy Render pricing page](/pricing) lists, so keep it for the pieces whose buyers keep asking for more angles.
 
 ## How do you know a listing is working?
@@ -178,4 +180,4 @@ No, a phone on a tripod, daylight from a window and a plain wall are enough. Wha
 
 ### Should you include measurements in the listing?
 
-Yes, always, measured by you with a tape: width, depth and height, plus seat height for chairs. Buyers check them against their space before they ask a question. Photos and 3D models do not carry reliable measurements, so the numbers in the text are what the buyer relies on when they decide.
+Yes, always, measured by you with a tape: width, depth and height, plus seat height for chairs. Buyers check them against their space before they ask a question. Write each one with its unit in the listing text, which is what the buyer relies on when they decide.

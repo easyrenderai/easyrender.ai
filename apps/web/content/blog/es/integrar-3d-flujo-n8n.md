@@ -146,7 +146,7 @@ Después prueba las ramas con respuestas de ejemplo de `drafting`, `preview_read
 
 Esta guía no fija un tiempo de construcción. Ajusta el plazo de consulta a los tiempos que veas en tu propia cuenta y conserva el ID guardado cuando ese plazo venza.
 
-Para elegir el método de partida, consulta [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d). Amplía a lotes cuando un modelo aceptado llegue a su destino.
+Para elegir el método de partida, consulta [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d). Amplía a lotes cuando un modelo aceptado llegue a su destino, con el control de duplicados de [automatizar tu catálogo 3D con n8n](/es/guias/automatizar-catalogo-3d-n8n).
 
 ## Preguntas frecuentes
 

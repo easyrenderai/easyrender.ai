@@ -133,6 +133,8 @@ Se conviene incaricare un modellatore o partire da una foto è il tema di [model
 
 I modelli sono privati per impostazione predefinita. Se pubblichi un modello completato nella galleria di Easy Render, puoi condividere il link alla sua pagina. Mettilo nella risposta a chi compra, accanto ai primi piani e alle misure prese con il metro, che restano nell'annuncio.
 
+Inserisci le stesse misure nella scheda Dimensioni del modello: chi lo apre in realtà aumentata vede il pezzo a quella grandezza.
+
 L'anteprima delle angolazioni è gratuita con un account gratuito, così vedi se la forma regge prima di spendere qualcosa. Un modello completato costa {{renderCredits}} crediti, come riportano i [prezzi di Easy Render](/it/prezzi). Tienilo per i pezzi per cui chi compra continua a chiedere altre angolazioni.
 
 ## Come capisci se un annuncio funziona?
@@ -178,4 +180,4 @@ No: un telefono su un treppiede, la luce di una finestra e un muro liscio bastan
 
 ### Nell'annuncio vanno messe le misure?
 
-Sì, sempre, prese da te con il metro: larghezza, profondità e altezza, più l'altezza della seduta per le sedie. Chi compra le confronta con il suo spazio prima ancora di fare una domanda. Foto e modelli 3D non permettono di ricavare misure affidabili, quindi i numeri nel testo sono quelli su cui chi compra si basa per decidere.
+Sì, sempre, prese da te con il metro: larghezza, profondità e altezza, più l'altezza della seduta per le sedie. Chi compra le confronta con il suo spazio prima ancora di fare una domanda. Scrivi ognuna con la sua unità nel testo dell'annuncio, che è ciò su cui chi compra si basa per decidere.

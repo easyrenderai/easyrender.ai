@@ -8,7 +8,7 @@ date: 2026-11-25
 updated: 2026-11-30
 author: Jorge Rodríguez
 authorType: person
-keyword: "GLB ou glTF"
+keyword: "glb vs gltf"
 cta: "Pars d’une photo produit, vérifie gratuitement l’aperçu des angles et télécharge le modèle terminé en un seul GLB."
 ---
 
@@ -66,7 +66,7 @@ La texture manquante est le cas dangereux. Blender a ouvert le vase sans protest
 
 Le tampon manquant, lui, se voit tout de suite. Le JSON indique où se trouve chaque sommet mais n’en contient aucun, donc l’import s’arrête.
 
-Un GLB ne peut pas perdre une pièce de cette façon, puisqu’il n’y a qu’un fichier. Il peut en revanche arriver tronqué après un téléchargement interrompu, c’est pourquoi une visionneuse rigoureuse compare la longueur de l’en-tête à la taille réelle.
+Un GLB ne peut pas perdre une pièce de cette façon, puisqu’il n’y a qu’un fichier. Il peut en revanche arriver tronqué après un téléchargement interrompu, c’est pourquoi une visionneuse rigoureuse compare la longueur de l’en-tête aux octets reçus.
 
 ## Comment tester une livraison avant de l’envoyer ?
 

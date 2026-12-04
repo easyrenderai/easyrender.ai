@@ -39,3 +39,33 @@
 ## Editorial and technical review
 
 - Estado: borradores EN/ES con fecha editorial. Pendientes revisión independiente, revisión nativa, medios requeridos y aprobación de publicación.
+
+## Review (es-ES native language reviewer, 2026-12-02)
+
+File: `apps/web/content/blog/es/glb-vs-usdz.md`, plus the `es` block of `diagrams/glb-vs-usdz.tsx`. Rubric `07-native-review.md` + QA list of `06-translation.md`.
+
+- Easy Render facts checked in the repo: one stored GLB, USDZ built in the browser at download (`components/model-view.tsx`, three USDZExporter); the 3D viewer opens USDZ and the converter writes it (`lib/viewer/formats.ts`, `export.ts`). Match. Numbers in Spanish format (680.936 bytes, 24.268).
+- Sources spot-checked: USDZ spec (PNG, JPEG, EXR, AVIF; zero compression; 64-byte alignment) and Apple AR Quick Look page (Safari, Messages, Mail, News, Notes). Supported.
+- Changed: description «El GLB mueve el visor web» (calque of «runs») to «sirve para»; Shopify media-types link pointed at the Spanish help page; added «con una cuenta gratuita y sin tarjeta» to the free preview.
+- `bunx vitest run lib/blog lib/seo`: 2976 passed.
+
+Verdict: PASS
+
+## Review (English depth and editorial gate, 2026-12-02)
+
+File: `apps/web/content/blog/en/glb-vs-usdz.md`. Rubric `03-depth-gate.md`.
+
+1 Methods ✓ pairing rule and the five-step check with the viewer, the archive listing and two phones.
+2 Goals ✓ same shape, finish and variant on every device, recorded per SKU.
+3 Errors ✓ six rows.
+4 Own point of view ✓ measured Blender conversion of the swivel chair; re-read `apps/web/public/showcase/swivel-chair.glb`: 680,936 bytes, 24,268 triangles. Easy Render's USDZ is built in the browser from the stored GLB with three's USDZExporter, which writes PNG or JPEG (`components/model-view.tsx`, `USDZExporter.js`): matches.
+5 Sourced data ✓ opened the USDZ spec (zero compression, 64-byte alignment, PNG/JPEG/EXR/AVIF, read-only, USD layer first), Shopify media types (GLB and USDZ, converted so both exist) and Apple AR Quick Look (Safari, Messages, Mail, News, Notes; iPhone, iPad, Vision Pro). All supported.
+6 No padding ✓
+7 Originality ✓ top results are converter pages and forum threads; none measures a conversion or gives the pairing and naming rule.
+8 Comparisons ✓ format and per-place tables, verdict stated.
+9 Tone ✓
+10 Claims ✓ AR included.
+11 Creatives ✓
+12 Own output ✗ → fixed. «Blender copied the images in their original WebP format» told the reader that our own GLB carries WebP textures that a Blender conversion leaves in an unsupported format. Rephrased generically (a converter may keep the GLB's image format; list the archive and check for PNG, JPEG, EXR or AVIF). The ES file has the same sentence and needs the same change.
+
+Verdict: PASS

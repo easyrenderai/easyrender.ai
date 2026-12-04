@@ -21,7 +21,7 @@ async function fixture() {
       [
         '![Photo](/showcase/armchair.jpg)',
         '![Same photo](/showcase/armchair.jpg)',
-        '![Model](/showcase/armchair.glb)',
+        '![Model](/showcase/swivel-chair.glb)',
         '![Diagram](diagram:glb-anatomy)',
         '![Unknown](/not-a-real-image.jpg)',
         '<!-- ![Draft image](/showcase/vase.jpg) -->',
@@ -77,7 +77,7 @@ describe('sitemap freshness and image discovery', () => {
       guide.match(/<image:loc>https:\/\/easyrender.ai\/showcase\/armchair.jpg<\/image:loc>/g),
     ).toHaveLength(1);
     expect(guide).toContain(
-      '<image:loc>https://easyrender.ai/blog/models/armchair.webp</image:loc>',
+      '<image:loc>https://easyrender.ai/blog/models/swivel-chair.webp</image:loc>',
     );
     const comparison = xml
       .split('<loc>https://easyrender.ai/compare/meshy</loc>')[1]

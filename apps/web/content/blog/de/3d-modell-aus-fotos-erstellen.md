@@ -5,7 +5,7 @@ topic: making
 title: "3D-Modell aus Fotos erstellen: So gehst du vor"
 description: "So erstellst du ein 3D-Modell aus Fotos: Wähle ein geeignetes Bild, prüfe die nicht fotografierten Seiten und lade GLB und USDZ herunter."
 date: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: 3d modell aus fotos erstellen
@@ -33,7 +33,7 @@ So würden wir im Einzelfall entscheiden:
 - Ein großes, schlichtes Stück wie ein Dreisitzer und ein iPhone Pro zur Hand: LiDAR. Hier zählt die Form mehr als die Stoffstruktur.
 - Glas, Spiegel oder poliertes Chrom: Keine Methode funktioniert gut, weil Reflexionen als Oberfläche gelesen werden.
 
-Die Unterschiede zwischen vielen Aufnahmen und einem Foto erklärt [Fotogrammetrie oder 3D aus einem Foto](/compare/photogrammetry-software).
+Die Unterschiede zwischen vielen Aufnahmen und einem Foto erklärt der Vergleich [Photogrammetrie-Software oder KI mit einem Foto](/de/vergleich/vergleich-photogrammetrie-software).
 
 ## Wie entsteht aus einem Foto ein 3D-Modell?
 
@@ -47,7 +47,7 @@ Acht Felder zeigen das Objekt ringsum in 45-Grad-Schritten, von vorne bis vorne 
 
 ![Fünf Schritte in zwei Phasen: Foto, Ansichtenraster, Prüfung von Rückseite und Seiten, Modellberechnung und GLB sowie USDZ; bei falscher Vorschau geht es zurück zum Foto](diagram:image-to-3d-pipeline "Der zweistufige Weg dieser Anleitung. Bei Easy Render ist das Ansichtenraster kostenlos; Credits werden erst in Schritt 4 eingesetzt, wenn du das Modell erstellen lässt.")
 
-Gesamtform und Farbe lassen sich aus einem Foto gut ableiten, verdeckte Stellen wie der Raum hinter einem offenen Geflecht dagegen nicht ablesen. Symmetrie dient dabei als Anhaltspunkt. Unsere Standardanweisung verlangt, verdeckte Seiten vorsichtig aus der sichtbaren Konstruktion abzuleiten und keine Logos, Texte oder Verzierungen hinzuzuerfinden.
+Die Ansichten der verdeckten Seiten gehen von dem aus, was das Foto zeigt: Form, Farbe und Konstruktion. Unsere Standardanweisung verlangt, verdeckte Seiten vorsichtig aus der sichtbaren Konstruktion abzuleiten und keine Logos, Texte oder Verzierungen hinzuzuerfinden.
 
 Für Möbel ergänzen wir Regeln aus unseren Tests: Die Anzahl der Beine, Armlehnen, Kissen und Schubladen muss stimmen; Holzmaserung und Nähte müssen ihre Richtung behalten. Andere Wege zum Modell vergleicht die Anleitung [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
@@ -55,15 +55,15 @@ Für Möbel ergänzen wir Regeln aus unseren Tests: Die Anzahl der Beine, Armleh
 
 Das beste Foto zeigt den ganzen Gegenstand scharf vor schlichtem Hintergrund bei weichem, gleichmäßigem Licht. Nichts verdeckt ihn: kein Kissen auf der Armlehne, keine Pflanze vor einem Bein.
 
-Bei Möbeln eignet sich die Dreiviertelansicht besser als ein reines Frontalfoto. Von vorne bleibt die Sitztiefe eines Sessels verborgen. Aus Dreiviertelansicht zeigt das Foto Vorderseite und eine Seite zugleich, sodass weniger von der Form fehlt.
+Bei Möbeln eignet sich die Dreiviertelansicht besser als ein reines Frontalfoto. Von vorne bleibt die Sitztiefe eines Stuhls verborgen, und bei einem Tisch verschwinden die hinteren Beine. Aus Dreiviertelansicht zeigt das Foto Vorderseite und eine Seite zugleich, sodass weniger von der Form fehlt.
 
-![Bouclé-Sessel mit Stahlrohrgestell, aus Dreiviertelansicht vor weißem Hintergrund fotografiert](/showcase/armchair.jpg "Ein geeignetes Ausgangsfoto: der ganze Sessel, Dreiviertelansicht, schlichter Hintergrund.")
+![Rechteckiger Esstisch aus Holz mit massiven Blockbeinen, fast frontal und leicht von oben vor weißem Hintergrund fotografiert](/showcase/table.jpg "Das Ausgangsfoto für das Beispiel in diesem Ratgeber: der ganze Tisch, scharf, schlichter Hintergrund. Es ist fast frontal aufgenommen, deshalb stammen die Tiefe des Tischs und seine hinteren Beine aus dem Ansichtenraster, nicht aus diesem Foto.")
 
 Die Datei muss ein JPEG, PNG oder WebP unter 4 MB sein.
 
 Auch für die Auflösung gibt es Untergrenzen. Unsere Upload-Prüfung lehnt Fotos mit weniger als 400 Pixeln an der kürzesten Seite ab und warnt unter 800. Sie lehnt außerdem Bilder ab, die mehr als viermal so breit wie hoch oder so kontrastarm sind, dass sie vermutlich leer sind.
 
-Oberhalb dieser Grenzen zählt Schärfe mehr als Pixelzahl; deshalb prüfen wir auch eine verkleinerte Kopie jedes Uploads auf Unschärfe. Prüfe dein Foto selbst bei 100% Vergrößerung an einer Beinkante. Ist dort kein Gewebe oder keine Maserung erkennbar, fehlt diese Information auch für das Modell.
+Oberhalb dieser Grenzen zählt Schärfe mehr als Pixelzahl; deshalb prüfen wir auch eine verkleinerte Kopie jedes Uploads auf Unschärfe. Prüfe dein Foto selbst bei 100% Vergrößerung an einer Beinkante. Ist dort kein Gewebe oder keine Maserung erkennbar, nimm ein schärferes Foto.
 
 Prüfe vor dem Hochladen:
 
@@ -92,7 +92,7 @@ Gehe das Ansichtenraster Feld für Feld durch. Zähle Beine, Türen und Schublad
 
 Die Draufsicht zeigt, was andere Ansichten verbergen. Ein von oben ovaler statt runder Lampenschirm oder eine an einem Ende breitere Tischplatte fallen dort zuerst auf.
 
-![Neun Ansichten desselben Bouclé-Sessels, vorne, seitlich, hinten und von oben, aus dem einzelnen Foto darüber erzeugt](/showcase/armchair-angles.jpg "Das kostenlose, unbearbeitete Ansichtenraster von Easy Render aus diesem einen Foto. Rückseite und Draufsicht sind aus dem Foto abgeleitet.")
+![Neun Felder desselben Holztischs: acht Ansichten rundherum und eine Nahaufnahme der Maserung, aus dem einzelnen Foto darüber erzeugt](/showcase/table-angles.png "Das kostenlose, unbearbeitete Ansichtenraster von Easy Render aus diesem einen Foto: acht Ansichten rund um den Tisch und im letzten Feld die Holzmaserung aus der Nähe.")
 
 Einige Fehler erkennen unsere Prüfungen vorab: ein Ansichtenraster unter 768 Pixeln, ein in mehr als zwei Feldern fehlendes Objekt oder mehr als drei der acht Rundumansichten, die nahezu gleich aussehen.
 
@@ -112,11 +112,13 @@ Für die Berechnung geben wir eine Textur mit 2048 Pixeln vor. Das Ergebnis best
 
 Die sechs Modelle unserer Beispielgalerie reichen von 14.590 Dreiecken bei einer Tonvase bis 69.910 bei einem Nachttisch mit Schubladen. Alle bleiben unter den 100.000 Dreiecken, die [Googles Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) als Obergrenze empfiehlt.
 
-![Bouclé-Sessel als texturiertes 3D-Modell aus dem Foto in Schritt 1 in einem 3D-Betrachter](/showcase/armchair.glb "Das Modell, das Easy Render aus dem Foto und dem Ansichtenraster erstellt hat, mit für diese Seite komprimierten Texturen: 25.879 Dreiecke, 538 KB. Ziehe zum Drehen, prüfe die Rückseite und betrachte den Stoff vor der Veröffentlichung bei neutralem Licht.")
+![Der Esstisch aus Holz als texturiertes 3D-Modell aus dem Foto in Schritt 1 in einem 3D-Betrachter](/blog/models/table.glb "Das Modell, das Easy Render aus dem Foto und dem Ansichtenraster erstellt hat, mit dem Finish „Holz“ aus dem Material-Editor und für diese Seite komprimierter Textur: 11.890 Dreiecke, 300 KB. Ziehe zum Drehen, prüfe die hinteren Beine und betrachte das Holz vor der Veröffentlichung bei neutralem Licht.")
 
 Eine GLB öffnest du in Blender über File, Import, glTF 2.0 oder in kostenlosen Browser-Betrachtern wie der [Babylon.js Sandbox](https://sandbox.babylonjs.com/). Aktiviere in Blender Statistics in den Viewport Overlays, um die Dreieckszahl abzulesen. Öffne die Datei vor dem Einsatz einmal und drehe sie langsam.
 
-Easy Render liefert beide Dateien zu jedem fertigen Modell. Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise). Die USDZ entsteht beim Herunterladen in deinem Browser aus der GLB, sodass beide übereinstimmen. AR ist inklusive, und AR-Betrachter zeigen das Modell in der in der Datei gespeicherten Größe, deshalb gehören die echten Abmessungen in deine Anzeige.
+Easy Render liefert beide Dateien zu jedem fertigen Modell. Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise). Die USDZ entsteht beim Herunterladen in deinem Browser aus der GLB, sodass beide übereinstimmen. AR ist inklusive.
+
+Trägst du im Tab „Größe“ der Render-Seite die echte Breite, Tiefe oder Höhe des Stücks in cm ein, werden GLB, USDZ und die AR-Ansicht auf diese Maße skaliert. Das kostet keine Credits.
 
 Was in den Dateien steckt, erklären [die GLB-Datei](/de/ratgeber/glb-datei) und [die USDZ-Datei](/de/ratgeber/usdz-datei).
 
@@ -124,16 +126,15 @@ Was in den Dateien steckt, erklären [die GLB-Datei](/de/ratgeber/glb-datei) und
 
 Die meisten falschen Formen lassen sich auf das Foto zurückführen. Diese Liste gehen wir vom sichtbaren Fehler bis zur Lösung durch.
 
-| Symptom                                                   | Ursache                                                                                                                                                             | Lösung                                                                                     |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Upload als zu klein abgelehnt                             | Die kürzeste Seite hat unter 400 Pixel, meist bei Vorschaubildern oder Screenshots                                                                                  | Nutze die Originaldatei der Kamera oder des Lieferanten, sofern sie unter 4 MB bleibt      |
-| Upload als zu schmal abgelehnt                            | Das Bild ist mehr als viermal so breit wie hoch, etwa nach einem Bannerzuschnitt                                                                                    | Schneide auf das Objekt zu, mit Rand an jeder Seite                                        |
-| Zwei Stuhlbeine verschmelzen                              | Auf dem Frontalfoto liegen die hinteren Beine hinter den vorderen                                                                                                   | Nutze eine Dreiviertelaufnahme mit vier getrennt sichtbaren Beinen                         |
-| Aus vier Türen werden drei                                | Die Fugen zwischen den Türen haben zu wenig Kontrast                                                                                                                | Fotografiere mit seitlich über die Front fallendem Licht oder ergänze „vier Türen“         |
-| Die Rückseite ähnelt der Vorderseite                      | Das Foto zeigt nur die Vorderseite; daraus wird auch die Rückseite abgeleitet                                                                                       | Ergänze „offene Rückseite“ oder „schlichte Rückseite“, oder fotografiere eine hintere Ecke |
-| Rattan oder Wiener Geflecht wird zum aufgedruckten Muster | Ein Foto zeigt nicht, was hinter den Lücken liegt                                                                                                                   | Für eine kleine Modellansicht kann das genügen; sonst nutze Fotogrammetrie                 |
-| Stoff wirkt gelber oder dunkler als auf dem Foto          | Das Licht im Betrachter unterscheidet sich, oder Metallic fehlt und glTF verwendet vollständig metallisch als Standard                                              | Prüfe bei neutralem Licht und setze Metallic vor der Veröffentlichung in Blender auf 0     |
-| Oberflächen wirken bei Seitenlicht kantig                 | Der Datei fehlen Vertex-Normalen, sodass Betrachter gemäß [glTF-Spezifikation](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) flache Normalen berechnen | Nutze Shade Smooth in Blender und exportiere erneut                                        |
+| Symptom                                          | Ursache                                                                                                                                                             | Lösung                                                                                     |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Upload als zu klein abgelehnt                    | Die kürzeste Seite hat unter 400 Pixel, meist bei Vorschaubildern oder Screenshots                                                                                  | Nutze die Originaldatei der Kamera oder des Lieferanten, sofern sie unter 4 MB bleibt      |
+| Upload als zu schmal abgelehnt                   | Das Bild ist mehr als viermal so breit wie hoch, etwa nach einem Bannerzuschnitt                                                                                    | Schneide auf das Objekt zu, mit Rand an jeder Seite                                        |
+| Zwei Stuhlbeine verschmelzen                     | Auf dem Frontalfoto liegen die hinteren Beine hinter den vorderen                                                                                                   | Nutze eine Dreiviertelaufnahme mit vier getrennt sichtbaren Beinen                         |
+| Aus vier Türen werden drei                       | Die Fugen zwischen den Türen haben zu wenig Kontrast                                                                                                                | Fotografiere mit seitlich über die Front fallendem Licht oder ergänze „vier Türen“         |
+| Die Rückseite ähnelt der Vorderseite             | Das Foto zeigt nur die Vorderseite; daraus wird auch die Rückseite abgeleitet                                                                                       | Ergänze „offene Rückseite“ oder „schlichte Rückseite“, oder fotografiere eine hintere Ecke |
+| Stoff wirkt gelber oder dunkler als auf dem Foto | Das Licht im Betrachter unterscheidet sich, oder Metallic fehlt und glTF verwendet vollständig metallisch als Standard                                              | Prüfe bei neutralem Licht und setze Metallic vor der Veröffentlichung in Blender auf 0     |
+| Oberflächen wirken bei Seitenlicht kantig        | Der Datei fehlen Vertex-Normalen, sodass Betrachter gemäß [glTF-Spezifikation](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) flache Normalen berechnen | Nutze Shade Smooth in Blender und exportiere erneut                                        |
 
 ## Woran erkennst du, dass das Modell bereit ist?
 
@@ -147,14 +148,6 @@ Lege vorher fest, was das Modell erfüllen muss, damit du es gezielt prüfen kan
 
 Scheitert das Modell an Prüfung 1 oder 2, geh mit einem neuen Foto oder Hinweis zu Schritt 1 zurück. Bei Prüfung 5 reicht Komprimieren; das erklärt der GLB-Ratgeber.
 
-## Was ein Modell aus einem Foto nicht leisten kann
-
-Ein Foto liefert keine gemessenen Abmessungen. Braucht ein Käufer Maße, schreibe sie in die Anzeige.
-
-Feine Details sind auf einem einzelnen Foto oft nicht ausreichend erkennbar: ein kleines Logo an der Lehne, dünne Messinggriffe oder Text auf einer Schachtel. Offenes Rattan erscheint häufig als Muster auf einer geschlossenen Fläche, weil das Foto nicht zeigt, was hinter jeder Lücke liegt.
-
-Glas, Spiegel und poliertes Chrom erschweren jede Methode einschließlich Fotogrammetrie, weil ihre Oberfläche die Umgebung zeigt statt sich selbst. Diese Werkzeuge erfassen außerdem jeweils einen Gegenstand, kein eingerichtetes Zimmer.
-
 ## FAQ
 
 ### Wie viele Fotos brauchst du für ein 3D-Modell?
@@ -163,7 +156,7 @@ Für ein 3D-Modell mit KI reicht ein Foto, aus dem die nicht gezeigten Seiten ab
 
 ### Welche Auflösung sollte dein Foto haben?
 
-Mindestens 800 Pixel an der kürzesten Seite, gern mehr. Easy Render lehnt Fotos unter 400 Pixeln ab, warnt unter 800 und prüft jeden Upload auf Unschärfe. Darüber zählt Schärfe mehr als Größe: Vergrößere eine Kante auf 100%; ist dort keine Maserung oder kein Gewebe sichtbar, fehlt diese Information auch für das Modell.
+Mindestens 800 Pixel an der kürzesten Seite, gern mehr. Easy Render lehnt Fotos unter 400 Pixeln ab, warnt unter 800 und prüft jeden Upload auf Unschärfe. Darüber zählt Schärfe mehr als Größe: Vergrößere eine Kante auf 100%; ist dort keine Maserung oder kein Gewebe sichtbar, nimm ein schärferes Foto.
 
 ### Ist 3D aus einem Foto dasselbe wie Fotogrammetrie?
 
@@ -172,7 +165,3 @@ Nein, Fotogrammetrie vermisst das Objekt anhand vieler echter Aufnahmen, sodass 
 ### Ist es kostenlos, aus einem Foto ein 3D-Modell zu erstellen?
 
 Das Ausprobieren meist schon, die fertige Datei meist nicht: Viele Tools bieten einen kostenlosen Tarif oder eine Vorschau und berechnen Modelle einzeln oder im Abo. Bei Easy Render kannst du zweimal täglich kostenlos und ohne Credits ein Ansichtenraster erstellen; ein fertiges Modell kostet {{renderCredits}} Credits, also {{renderPrice}} bei {{creditPrice}} pro Credit laut Preisseite.
-
-### Kannst du ein Modell aus einem Foto in 3D drucken?
-
-Nutze es zur Darstellung am Bildschirm: Das Foto zeigt nicht jede Seite und liefert keine gemessenen Abmessungen, deshalb entspräche ein Druck nicht dem echten Stück. Easy Render exportiert GLB und USDZ für Web und AR, nicht STL oder Druckdateien. Für ein gedrucktes Bauteil erstellst du stattdessen ein CAD-Modell anhand tatsächlich gemessener Maße.

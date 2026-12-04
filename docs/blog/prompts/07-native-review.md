@@ -16,7 +16,7 @@ phone where a preview is available. Give the writer precise findings and replace
 - [ ] The terms are the ones local sellers use (for example «mueble de salón», «telemóvel»).
 - [ ] The examples and platforms make sense here.
 - [ ] Numbers, files, operations, approval steps and claims match the English source and evidence.
-- [ ] Nothing promises real size, scale or a fit, in any wording. Nothing offers 3D printing.
+- [ ] Real size only appears tied to the dimensions the owner adds (Size tab or store sync); nothing promises a fit or exact dimensions, in any wording. Nothing offers 3D printing.
 - [ ] Title, description, opening and FAQs match the target search intent and editorial limits.
 - [ ] Internal links point to the right locale and exist in the publication batch or the live site.
 - [ ] Captions and alt texts read naturally; the hero caption says it is an illustration.

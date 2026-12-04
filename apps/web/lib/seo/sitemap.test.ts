@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { LOCALES } from '@/i18n/config';
 import { NOINDEX_PREFIXES } from './noindex';
 import { ROUTES } from './routes';
@@ -11,13 +11,19 @@ import { localeEntries, localeSitemapXml, sitemapIndexXml, sitemapLocales } from
 const BEFORE_GUIDES = new Date('2026-11-01T00:00:00Z');
 const FIRST_GUIDE_OUT = new Date('2026-11-11T12:00:00Z');
 const ALL_WEEK_1_GUIDES_OUT = new Date('2026-12-01T00:00:00Z');
+// For the checks that hold on any day, a fixed day so the result never depends on the clock.
+const NOW = new Date('2026-12-02T12:00:00Z');
 
 describe('the per-language sitemaps', () => {
-  // Building every locale's entries parses all guide and comparison files (about 1 s on an idle
-  // machine). Under the full parallel suite that passed the 5 s default and failed CI, so this
-  // test gets a timeout sized for the work.
-  it('exist for every language with a live home', { timeout: 20_000 }, () => {
-    expect(sitemapLocales()).toEqual(['en', 'es', 'de', 'fr', 'it', 'pt']);
+  // The first call parses every guide in six languages (cached after that). Under a full preflight
+  // the CPU is shared with every other workspace, so that one read gets its own budget instead of
+  // eating the 5 s of whichever test happens to run first.
+  beforeAll(() => {
+    sitemapLocales(NOW);
+  }, 30_000);
+
+  it('exist for every language with a live home', () => {
+    expect(sitemapLocales(NOW)).toEqual(['en', 'es', 'de', 'fr', 'it', 'pt']);
   });
 
   it('lists the English home, pricing and models pages, and localized cookie information', () => {
@@ -103,7 +109,7 @@ describe('the per-language sitemaps', () => {
   });
 
   it('gives each home the full hreflang block of the six homes', () => {
-    const xml = localeSitemapXml('de');
+    const xml = localeSitemapXml('de', NOW);
     expect(xml).toContain(`<loc>${SITE_URL}/de</loc>`);
     for (const [tag, path] of [
       ['en', ''],
@@ -135,14 +141,14 @@ describe('the per-language sitemaps', () => {
   });
 
   it('never lists a noindex path', () => {
-    const xml = LOCALES.map((locale) => localeSitemapXml(locale)).join('');
+    const xml = LOCALES.map((locale) => localeSitemapXml(locale, NOW)).join('');
     for (const prefix of NOINDEX_PREFIXES) {
       expect(xml, prefix).not.toContain(`${SITE_URL}${prefix}`);
     }
   });
 
   it('writes absolute canonical-host URLs with an x-default alternate', () => {
-    const xml = localeSitemapXml('es');
+    const xml = localeSitemapXml('es', NOW);
     expect(xml).toContain(`<loc>${SITE_URL}/es</loc>`);
     expect(xml).toContain(`hreflang="x-default" href="${SITE_URL}"`);
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
@@ -150,7 +156,7 @@ describe('the per-language sitemaps', () => {
   });
 
   it('gives the comparisons hub a hreflang link for every published language', () => {
-    const xml = localeSitemapXml('en');
+    const xml = localeSitemapXml('en', NOW);
     const start = xml.indexOf('/compare</loc>');
     const compare = xml.slice(start, xml.indexOf('</url>', start));
     expect(compare).toContain(`hreflang="es" href="${SITE_URL}/es/comparativas"`);
@@ -191,7 +197,7 @@ describe('the per-language sitemaps', () => {
   });
 
   it('gives the pricing page its English and Spanish alternates', () => {
-    const xml = localeSitemapXml('en');
+    const xml = localeSitemapXml('en', NOW);
     const start = xml.indexOf('/pricing</loc>');
     const pricing = xml.slice(start, xml.indexOf('</url>', start));
     expect(pricing).toContain(`hreflang="es" href="${SITE_URL}/es/precios"`);
@@ -210,7 +216,7 @@ describe('the per-language sitemaps', () => {
 
 describe('the sitemap index', () => {
   it('points only at the sitemaps that exist', () => {
-    const xml = sitemapIndexXml();
+    const xml = sitemapIndexXml(NOW);
     expect(xml).toContain(`<loc>${SITE_URL}/sitemap-en.xml</loc>`);
     expect(xml).toContain(`<loc>${SITE_URL}/sitemap-es.xml</loc>`);
     for (const locale of ['de', 'fr', 'it', 'pt']) {

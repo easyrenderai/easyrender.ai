@@ -94,7 +94,7 @@ Easy Render prüft jedes Foto, bevor Credits fließen, und lehnt Bilder unter 40
 
 Die Wege zum Modell vergleicht der Ratgeber [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen), und wofür Shops die Dateien nutzen, zeigt [3D-Modelle für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops). Was ein fertiges Modell kostet, steht auf der Seite [Easy-Render-Preise](/de/preise). Für die ganze Galerie lies [Produktfotografie im Onlineshop](/de/ratgeber/produktfotografie-onlineshop).
 
-## Häufige Fragen
+## FAQ
 
 ### Reicht eine einzige Lichtquelle für weißen Hintergrund?
 

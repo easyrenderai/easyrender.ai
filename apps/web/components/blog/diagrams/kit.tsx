@@ -31,7 +31,8 @@ export function Node({
     >
       <div className="flex items-start gap-2 text-sm font-medium leading-snug">
         {Icon && <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />}
-        <span>{title}</span>
+        {/* A long single word (Photogrammetrie) in a narrow column wraps instead of spilling out. */}
+        <span className="min-w-0 hyphens-auto wrap-anywhere">{title}</span>
       </div>
       {note && <p className="mt-1 text-xs leading-snug text-muted-foreground">{note}</p>}
     </div>
@@ -112,10 +113,15 @@ export type Diagram = { locales: string[]; render: (locale: string) => ReactNode
 
 export function defineDiagram<Copy>(
   copy: { en: Copy } & Partial<Record<string, Copy>>,
-  Render: (props: { t: Copy }) => ReactNode,
+  Render: (props: { t: Copy; locale: string }) => ReactNode,
 ): Diagram {
   return {
     locales: Object.keys(copy),
-    render: (locale) => <Render t={(copy[locale] ?? copy.en) as Copy} />,
+    // The locale passed on is the one whose words are shown, so numbers are formatted to match
+    // them: a language that falls back to the English copy also gets English numbers.
+    render: (locale) => {
+      const wordsLocale = copy[locale] ? locale : 'en';
+      return <Render t={(copy[wordsLocale] ?? copy.en) as Copy} locale={wordsLocale} />;
+    },
   };
 }

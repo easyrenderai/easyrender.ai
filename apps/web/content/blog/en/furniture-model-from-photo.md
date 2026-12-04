@@ -86,7 +86,7 @@ If the preview gets one of these wrong, fix the photo rather than hoping the bui
 3. If every leg and the back look right, confirm the build: a standard model costs {{renderCredits}} credits, as listed on the [Easy Render pricing page](/pricing).
 4. Download the GLB and the USDZ, and open the GLB in the [online 3D viewer](/3d-viewer) before it goes on a product page.
 
-The model keeps the shape and materials of the piece, not its measurements, so keep the dimensions in the product text. To see the piece in a room on a phone, [augmented reality for furniture](/learn/augmented-reality-furniture) explains what to test on iPhone and Android.
+To see the piece in a room on a phone, [augmented reality for furniture](/learn/augmented-reality-furniture) explains what to test on iPhone and Android. To stage it in a rendered room, [3D furniture models for home staging](/learn/3d-furniture-models-home-staging) covers orientation, size and light, and [furniture product page best practices](/learn/furniture-product-page-best-practices) covers the page it sells from.
 
 ## Verify one sample in its own viewer
 

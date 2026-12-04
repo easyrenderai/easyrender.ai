@@ -30,7 +30,7 @@ Pick the format from where the file will be opened, not from what your tool expo
 | Editing your own model later        | The native project, such as BLEND  | External textures saved beside it         |
 | Inspecting or hand-editing a glTF   | glTF, with its BIN and images      | All files travel together in one folder   |
 
-Most product pages need two files: a GLB for the browser and Android, and a USDZ for Apple devices. Everything else is for people who will keep editing the model.
+Most product pages need two files: a GLB for the browser and Android, and a USDZ for Apple devices. [GLB vs USDZ](/learn/glb-vs-usdz) shows how to convert one into the other and keep them in step. Everything else is for people who will keep editing the model.
 
 ## What does each format actually store?
 
@@ -113,7 +113,7 @@ Blender imports and exports GLB, glTF, OBJ, FBX and USD, which covers most conve
 
 If you start from a product photo, [how to make a 3D model](/learn/how-to-make-a-3d-model) compares the routes. Easy Render gives you a GLB and a USDZ for each finished model, with OBJ, FBX and BLEND as extra exports.
 
-For the details of the two web formats, read [what a GLB file is](/learn/glb-file) and [what a USDZ file is](/learn/usdz-file), and [GLB vs glTF](/learn/glb-vs-gltf) for when to keep the files separate.
+For the details of the two web formats, read [what a GLB file is](/learn/glb-file) and [what a USDZ file is](/learn/usdz-file), and [GLB vs glTF](/learn/glb-vs-gltf) for when to keep the files separate. For the two editing formats, [OBJ vs FBX](/learn/obj-vs-fbx) explains when to send each.
 
 ## FAQ
 

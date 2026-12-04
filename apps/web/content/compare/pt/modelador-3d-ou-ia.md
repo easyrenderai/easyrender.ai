@@ -87,7 +87,6 @@ Há trabalhos que precisam de uma pessoa, porque o modelo é construído segundo
 - **Animação.** Gavetas a abrir, um mecanismo dobrável, uma vista explodida para um anúncio.
 - **Recursos 3D prontos para jogos.** Modelos preparados para animação, com níveis de pormenor (LOD) e configuração própria para Unity ou Unreal.
 - **Produtos que ainda não existem.** Um protótipo que queres mostrar antes de haver a primeira unidade não tem fotografia de onde partir.
-- **Produtos por lançar, sob acordo de confidencialidade.** Os modelos do Easy Render aparecem por predefinição na galeria pública, por isso um contrato com um modelador serve melhor um lançamento que ainda não podes mostrar.
 - **Uma única peça de destaque.** Se uma campanha inteira assenta numa cadeira, pagar materiais afinados à mão pode justificar o investimento.
 
 ## Quando é que a IA a partir de uma fotografia é a decisão certa?

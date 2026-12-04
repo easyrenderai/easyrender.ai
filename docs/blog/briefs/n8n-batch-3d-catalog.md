@@ -99,3 +99,39 @@ Date and reviewer: 2026-11-17; independent Codex editorial reviewer `/root/edito
 - Confirmed production schema snapshots contain the documented endpoints/tool inputs; no secrets or authenticated customer responses were used.
 - Confirmed titles/descriptions, first-paragraph and FAQ word counts, and paragraph lengths with a local read-only script.
 - No runtime code edited, no generation or purchase triggered, no GitHub comment or publication performed.
+
+
+## Review (es-ES native language reviewer, 2026-12-02)
+
+File: `apps/web/content/blog/es/automatizar-catalogo-3d-n8n.md`, plus the `es` block of `diagrams/n8n-batch-3d-catalog.tsx`. Rubric `07-native-review.md` + QA list of `06-translation.md`.
+
+- API facts checked against `docs/api.md` and `packages/core`: 4 MiB image limit, 409 `idempotency_conflict`, scopes `write`/`spend`/`share` for catalog submission, up to 100 items, key `creditLimit` as a lifetime ceiling with refunds to the wallet, daily preview allowance that grows with a paid balance (`renders-draft.ts`). All match.
+- Sources spot-checked: n8n rate-limit guide (HTTP Request does not honour `Retry-After`; Retry On Fail max 5 tries, 5 s apart). Supported.
+- Changed: the English «build / builds» in prose replaced by «generar / generación» (the product's own verb, «Generar 3D»); the reviewer sentence that read as two comparisons made unambiguous (preview = angle sheet); queue states without accents in identifiers (`en_revision`, `en_previsualizacion`); «## FAQ» to «## Preguntas frecuentes» like the other Spanish guides; `share` in code format.
+- `bunx vitest run lib/blog lib/seo`: 2976 passed.
+
+Verdict: PASS
+
+## Review (English depth and editorial gate, 2026-12-02)
+
+File: `apps/web/content/blog/en/n8n-batch-3d-catalog.md`. Rubric `03-depth-gate.md`.
+
+1 Methods ✓ claim, resume, create, review, build and deliver as steps with endpoints, headers and node settings.
+2 Goals ✓ four numbers per batch from the row table, and a three-row test before the first batch.
+3 Errors ✓ eight rows.
+4 Own point of view ✓ API contract from `docs/api.md` and `packages/core`, real source photo and angle sheet.
+5 Sourced data ✓ opened n8n concurrency control (`N8N_CONCURRENCY_PRODUCTION_LIMIT`, manual runs excluded), Data tables (200 MiB per instance) and rate-limit guide (no `Retry-After`, five tries, 5 s). All supported.
+6 No padding ✓
+7 Originality ✓ top results are templates (Hunyuan3D sheets, Zvid videos); none covers idempotency keys, claim-before-call, credit reservation for unknown builds or `productSet` replacing the media list.
+8 Comparisons ✓ route table with a verdict per case.
+9 Tone ✓
+10 Claims ✓
+11 Creatives ✓
+12 Own output ✓
+
+Fixed (repo facts):
+- «each render returns `pending_credits`» is MCP only; the REST render returns `renderCredits` and `credits`, and the pending debit is their difference (`docs/api.md`, Quotes and spending). Rewritten.
+- «429 `preview_limit` until the next day»: the allowance is a rolling 24 hours (`packages/core/src/renders-draft.ts`). Rewritten.
+  The ES file likely carries both sentences too; it should get the same two corrections.
+
+Verdict: PASS

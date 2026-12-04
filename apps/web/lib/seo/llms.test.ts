@@ -74,8 +74,11 @@ const FORBIDDEN = [
 
 const MESSAGES = { en, es, de, fr, it: itMessages, pt };
 
+// Guides go live on their date: llms.txt and the sitemaps are compared on one fixed day.
+const NOW = new Date('2026-12-02T12:00:00Z');
+
 describe('llms.txt', () => {
-  const text = llmsTxt();
+  const text = llmsTxt(NOW);
 
   it('follows the llms.txt shape: one H1, a summary blockquote, link sections', () => {
     expect(text.startsWith('# Easy Render\n')).toBe(true);
@@ -85,7 +88,7 @@ describe('llms.txt', () => {
   });
 
   it('lists exactly the indexable URLs of the sitemaps', () => {
-    const sitemap = LOCALES.flatMap((locale) => localeEntries(locale)).map((entry) =>
+    const sitemap = LOCALES.flatMap((locale) => localeEntries(locale, NOW)).map((entry) =>
       absoluteUrl(entry.path),
     );
     const listed = urlsIn(text.slice(text.indexOf('## Pages'))).filter(
@@ -120,7 +123,7 @@ describe('llms.txt', () => {
       const paths = urlsIn(listings)
         .map((url) => new URL(url).pathname)
         .filter((path) => path.startsWith(`/${locale}/`));
-      const expected = localeEntries(locale)
+      const expected = localeEntries(locale, NOW)
         .map((entry) => entry.path)
         .filter((path) => path.startsWith(`/${locale}/`));
       expect(paths.sort()).toEqual(expected.sort());
@@ -163,10 +166,10 @@ const LLMS_FULL_TEST_TIMEOUT_MS = 30_000;
 describe(
   'llms-full.txt',
   () => {
-    const text = llmsFullTxt();
+    const text = llmsFullTxt(NOW);
 
     it('carries the same agent entry points before the FAQs', () => {
-      expect(sectionIn(text, 'For agents')).toBe(sectionIn(llmsTxt(), 'For agents'));
+      expect(sectionIn(text, 'For agents')).toBe(sectionIn(llmsTxt(NOW), 'For agents'));
       expect(text.indexOf('## For agents')).toBeLessThan(text.indexOf('## FAQ (English)'));
     });
 

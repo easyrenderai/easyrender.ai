@@ -38,3 +38,35 @@
 ## Editorial and technical review
 
 - Estado: borradores EN/ES con fecha editorial. Pendientes revisión independiente, revisión nativa, medios requeridos y aprobación de publicación.
+
+## Review (es-ES native language reviewer, 2026-12-02)
+
+File: `apps/web/content/blog/es/fotografia-de-producto-con-ia.md`, plus the `es` blocks of `diagrams/ai-product-photography.tsx`. Rubric `07-native-review.md` + QA list of `06-translation.md`.
+
+- Register tú, natural Spanish («vara de medir», «cuentagotas», «recortado y pegado»). Product-views facts checked in `packages/harness/src/packshot.ts`: nine views, 2000 px per side. Match.
+- Sources spot-checked: Merchant Center image rules es (AI images must keep metadata such as IPTC DigitalSourceType) and Product Studio help es (four candidate scenes per prompt; image-to-video only in Australia, Canada, US, India, Japan and UK).
+- Changed: localised the Product Studio sentence so a reader in Spain is not promised image-to-video («solo en algunos países que no incluyen España»); fixed «si un cliente podría» to «si un cliente pudiera».
+- `bunx vitest run lib/blog lib/seo`: 2976 passed.
+
+Verdict: PASS
+
+## Review (English depth and editorial gate, 2026-12-02)
+
+File: `apps/web/content/blog/en/ai-product-photography.md`. Rubric `03-depth-gate.md`.
+
+1 Methods ✓ reference shoot, seven-step check, variant rule.
+2 Goals ✓ each check has a pass condition (overlay, part count, eyedropper values, thumbnail).
+3 Errors ✓ seven rows.
+4 Own point of view ✓ product views: nine views, 2000 px each, per-view checks (`packages/harness/src/packshot.ts`, `guardrails.ts` LIMITS): matches.
+5 Sourced data ✓ opened Product Studio (background change, removal, resolution, video; four images per generation), Shopify Magic media generation (subject detection, prompt edits, Revert to original), Merchant Center image rules (AI metadata, IPTC DigitalSourceType, products not sold together) and the IPTC vocabulary (trainedAlgorithmicMedia «Created using Generative AI», compositeWithTrainedAlgorithmicMedia «Edited using Generative AI», inpainting or outpainting). All supported.
+6 No padding ✓
+7 Originality ✓ top results (Shopify, Adobe, Photoroom, Instant) do not give the redraw-risk ladder, the overlay check or the IPTC labels per case.
+8 Comparisons ✓ edit table with a verdict per edit.
+9 Tone ✓
+10 Claims ✓
+11 Creatives ✓
+12 Own output ✓ «a view that fails is drawn again» describes the check, not a defect.
+
+Changed: nothing.
+
+Verdict: PASS

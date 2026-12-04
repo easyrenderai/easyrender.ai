@@ -39,7 +39,7 @@ Abre el archivo en una herramienta que liste sus partes antes de cambiar nada. E
 
 Desde la línea de comandos, `gltf-transform inspect modelo.glb` de [glTF Transform](https://gltf-transform.dev/cli) lista cada malla y cada textura con su tamaño. Suma lo que pesan las texturas y compáralo con el total.
 
-Nuestra regla: si las texturas son más de la mitad del archivo, empieza por ellas. Si no, empieza por la geometría, porque el trabajo con las texturas apenas moverá la cifra.
+Nuestra regla: si las texturas son más de la mitad del archivo, empieza por ellas. Si no, empieza por la geometría, porque el trabajo con las texturas apenas moverá la cifra. Qué geometría puedes quitar sin que se note lo explica [low poly o high poly](/es/guias/low-poly-vs-high-poly).
 
 ## ¿Qué cambió al simplificar un modelo?
 
@@ -67,7 +67,7 @@ Lo mismo se hace desde la línea de comandos con `gltf-transform simplify modelo
 
 Dos extensiones de glTF guardan los vértices en muchos menos bytes. Draco, `KHR_draco_mesh_compression`, da los archivos más pequeños. Meshopt, `EXT_meshopt_compression`, pesa algo más pero se descomprime más rápido en el móvil.
 
-En glTF Transform son un comando cada una: `gltf-transform draco modelo.glb salida.glb` o `gltf-transform meshopt modelo.glb salida.glb`. En una mesita de noche de 69.910 triángulos, Draco bajó el archivo de 1.287.432 a 235.776 bytes, un 82 % menos.
+En glTF Transform son un comando cada una: `gltf-transform draco modelo.glb salida.glb` o `gltf-transform meshopt modelo.glb salida.glb`. Nuestras mediciones en una mesita de noche de 69.910 triángulos están en [qué es un archivo GLB](/es/guias/archivo-glb), donde Draco le quitó al archivo un 82 % de su peso.
 
 Las dos necesitan un visor capaz de descomprimirlas. El model-viewer de Google y three.js leen ambas, mientras que la documentación de Scene Viewer no recoge ninguna. Si un archivo tiene que abrirse en todas partes, guarda una copia sin comprimir junto a la comprimida.
 

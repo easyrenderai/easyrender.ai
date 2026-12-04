@@ -65,7 +65,7 @@ Nei test diretti, Meshy Workspace e Tripo Studio chiedevano un upgrade per gli e
 
 **Per mobili e decorazioni a partire da una foto: controlla i nove angoli, conta i pezzi e genera se la forma ti convince.** Un modello costa {{renderCredits}} crediti ({{renderPrice}}), con GLB e USDZ. L’anteprima è gratuita; il file 3D è a pagamento.
 
-Le viste aggiuntive sono previsioni dei lati nascosti. Per più foto reali, rigging o animazione considera gli altri strumenti. [Prova la tua foto](/it#try) o consulta i [prezzi](/it/prezzi).
+Per più foto reali, rigging o animazione considera gli altri strumenti. Con qualsiasi strumento, confronta il retro del modello con il prodotto reale prima di pubblicarlo. [Prova la tua foto](/it#try) o consulta i [prezzi](/it/prezzi).
 
 ### Tripo: usare foto reali di più lati
 

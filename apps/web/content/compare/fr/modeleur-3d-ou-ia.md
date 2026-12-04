@@ -83,7 +83,6 @@ Certains travaux demandent une personne, parce que le modèle se construit selon
 - **Animation.** Tiroirs qui s’ouvrent, mécanisme pliant, vue éclatée pour une publicité.
 - **Modèles prêts pour le jeu vidéo.** Modèles dotés d’un squelette d’animation, niveaux de détail et réglages propres à Unity ou Unreal.
 - **Produits qui n’existent pas encore.** Un prototype que tu veux montrer avant la première fabrication n’a pas de photo de départ.
-- **Produits non lancés, sous accord de confidentialité.** Les modèles Easy Render apparaissent par défaut dans la galerie publique : un contrat avec un modeleur convient mieux à un lancement que tu ne peux pas encore montrer.
 - **Une pièce phare unique.** Si toute une campagne repose sur une chaise, faire régler les matériaux à la main peut justifier le coût.
 
 ## Quand choisir l’IA à partir d’une photo ?

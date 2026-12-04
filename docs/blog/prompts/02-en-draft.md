@@ -47,8 +47,8 @@ step, a number, a decision or an example. No throat-clearing, no recap paragraph
 ## Rules that fail the build
 
 Paragraphs of at most 3 sentences and 60 words. No em dashes, no exclamation marks, none of the
-banned phrases (tone guide 5b). No typed prices: use the tokens. No "to scale", "true-to-size",
-"will it fit?". A sentence that names easyrender with STL, printing or embedding must rule it out.
+banned phrases (tone guide 5b). No typed prices: use the tokens. No "will it fit?". Real size: only as the feature: the owner adds the real width, depth or height (Size tab, or synced from WooCommerce/PrestaShop) and the GLB, USDZ and AR use it. Never without that condition, never "will it fit?", never exact dimensions of the model. Do not name easyrender together with STL, printing or embedding: keep those topics
+generic (the test fails a sentence that pairs them without ruling them out).
 
 ## Done when
 

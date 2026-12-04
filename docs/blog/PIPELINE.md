@@ -132,7 +132,7 @@ fail the build when a guide breaks one, are listed with the test that holds each
 | FAQ of 3 to 5 questions, answers of 40 to 60 words                                                      | `content.test.ts`     |
 | Links to the core guide, at most one home link in the text, no dead guide links                         | `content.test.ts`     |
 | No typed price, no em dash, no exclamation, no listed AI phrase                                         | `content.test.ts`     |
-| claims.md: no "to scale", "true-to-size", "will it fit?"; STL, printing or embed only ruled out         | `content.test.ts`     |
+| claims.md: no "will it fit?", real size only with the dimensions; STL, printing or embed ruled out      | `content.test.ts`     |
 | Every image known, sized, captioned; each creative in one guide only                                    | `content.test.ts`     |
 | Diagrams exist and have words in the guide's language                                                   | `content.test.ts`     |
 | Hero illustration directly under the first paragraph, registered, ≥ 1200 px, in the guide's own folder  | `guide-rules.test.ts` |

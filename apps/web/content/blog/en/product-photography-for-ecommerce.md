@@ -5,7 +5,7 @@ topic: photography
 title: "Product photography for ecommerce: a small shop setup"
 description: "Product photography for ecommerce on a small budget: one soft light, a plain background, a fixed shot list, and what Amazon and Shopify ask for."
 date: 2026-11-12
-updated: 2026-11-30
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: product photography for ecommerce
@@ -83,8 +83,8 @@ Keep one order for every product. Buyers learn where to look, and you stop forge
 
 The three-quarter main image does the most work. It shows the front and one side at once, so the shopper reads the shape from a thumbnail.
 
-![A mustard bouclé lounge armchair with a steel frame seen straight from the front: the cushions read, but not how deep the seat is](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg "Straight front: the cushions read, the depth does not. Keep it as image 2.")
-![The same armchair from three-quarters, showing the front, one side of the steel frame and the depth of the seat](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg "Three-quarter: front, side and depth in one frame. This is the main image. Both views are cells of the angle sheet Easy Render drew from one catalogue photo, not photos, which is how one chair shows both ways.")
+![A wooden bedside table with two drawers seen straight from the front: the drawer fronts and handles read, but not how deep the cabinet is](/blog/figures/product-photography-for-ecommerce/bedside-front.webp "Straight front: the drawers read, the depth does not. Keep it as image 2.")
+![The same bedside table from three-quarters, showing the drawer fronts, one long side and the top, so the depth of the cabinet reads](/blog/figures/product-photography-for-ecommerce/bedside-three-quarter.webp "Three-quarter: front, side and depth in one frame. This is the main image. Both are renders of the Easy Render model of one bedside table, made in Blender, which is how one piece shows both ways.")
 
 For a three-quarter view, turn the product, not the camera. Rotate it about 30 to 45 degrees from the lens, so one side is clearly visible but the front still leads.
 

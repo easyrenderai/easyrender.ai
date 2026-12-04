@@ -144,7 +144,7 @@ Next check the branches using representative response fixtures: `drafting`, `pre
 
 This guide gives no completion time for a build. Set your polling deadline from the times you observe on your own account, and keep the saved ID when that deadline passes.
 
-For the underlying method choices, see [how to make a 3D model](/learn/how-to-make-a-3d-model). Expand to batches only after one accepted model reaches its intended destination.
+For the underlying method choices, see [how to make a 3D model](/learn/how-to-make-a-3d-model). Expand to batches, as in [automating a 3D product catalog in n8n](/learn/n8n-batch-3d-catalog), only after one accepted model reaches its intended destination.
 
 ## FAQ
 

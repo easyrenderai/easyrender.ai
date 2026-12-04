@@ -88,7 +88,7 @@ Si la vista previa falla en algo de esto, cambia la foto en lugar de esperar que
 3. Si las patas y la trasera están bien, confirma la generación: un modelo estándar cuesta {{renderCredits}} créditos, según la [página de precios de Easy Render](/es/precios).
 4. Descarga el GLB y el USDZ, y abre el GLB en el [visor 3D online](/es/visor-3d) antes de subirlo a la ficha de producto.
 
-El modelo conserva la forma y los materiales del mueble, no sus medidas, así que deja las dimensiones en el texto de la ficha. Para ver la pieza en una habitación con el móvil, [realidad aumentada para muebles](/es/guias/realidad-aumentada-muebles) explica qué probar en iPhone y en Android.
+Para ver la pieza en una habitación con el móvil, [realidad aumentada para muebles](/es/guias/realidad-aumentada-muebles) explica qué probar en iPhone y en Android. Para colocarla en un salón renderizado, [modelos 3D de muebles para home staging](/es/guias/modelos-3d-muebles-home-staging) explica cómo orientarla, apoyarla en el suelo y darle la luz de la estancia.
 
 ## Comprueba un archivo de ejemplo en su visor
 

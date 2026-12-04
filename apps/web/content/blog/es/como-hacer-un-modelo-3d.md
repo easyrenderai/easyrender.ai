@@ -26,13 +26,13 @@ Si el objeto aún no existe, modélalo en un programa o encárgaselo a un artist
 
 A grandes rasgos, la fidelidad sigue al esfuerzo. Un artista que trabaja con medidas da el modelo más exacto. Un modelo generado a partir de una foto es el más rápido de conseguir, y los lados que la foto no enseña se deducen de esa imagen.
 
-| Método                   | Qué necesitas                                     | Tu tiempo                                             | Ideal para                                       | Ojo con                                                  |
-| ------------------------ | ------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------- |
-| Modelar en un programa   | Semanas de práctica, fotos de referencia, medidas | Un día o más por pieza, cuando ya manejas el programa | Objetos que aún no existen                       | Proporciones, texturas y mapeado UV                      |
-| Fotogrametría            | El objeto delante, de 20 a más de 100 fotos       | Una o dos horas de fotos, más el procesado            | Detalle real de la superficie                    | Superficies blancas lisas, cristal, metal pulido         |
-| LiDAR con el móvil       | Un iPhone Pro o iPad Pro y el objeto delante      | Unos minutos dando vueltas a la pieza                 | Formas grandes y sencillas, como un sofá         | Menos detalle: patas torneadas, asientos de rejilla      |
-| IA a partir de una foto  | Una foto nítida                                   | Revisar la vista previa y el modelo                   | La foto del proveedor de una pieza que no tienes | La foto enseña un solo lado y el archivo no trae medidas |
-| Encargar a un artista 3D | Fotos, medidas y presupuesto                      | Redactar el encargo y revisar borradores              | Modelos exactos, o uno en varios tamaños         | El tiempo de encargo y de entrega                        |
+| Método                   | Qué necesitas                                     | Tu tiempo                                             | Ideal para                                       | Ojo con                                             |
+| ------------------------ | ------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------- |
+| Modelar en un programa   | Semanas de práctica, fotos de referencia, medidas | Un día o más por pieza, cuando ya manejas el programa | Objetos que aún no existen                       | Proporciones, texturas y mapeado UV                 |
+| Fotogrametría            | El objeto delante, de 20 a más de 100 fotos       | Una o dos horas de fotos, más el procesado            | Detalle real de la superficie                    | Superficies blancas lisas, cristal, metal pulido    |
+| LiDAR con el móvil       | Un iPhone Pro o iPad Pro y el objeto delante      | Unos minutos dando vueltas a la pieza                 | Formas grandes y sencillas, como un sofá         | Menos detalle: patas torneadas, asientos de rejilla |
+| IA a partir de una foto  | Una foto nítida                                   | Revisar la vista previa y el modelo                   | La foto del proveedor de una pieza que no tienes | La foto enseña un solo lado                         |
+| Encargar a un artista 3D | Fotos, medidas y presupuesto                      | Redactar el encargo y revisar borradores              | Modelos exactos, o uno en varios tamaños         | El tiempo de encargo y de entrega                   |
 
 Nada de esto cubre la impresión 3D. Esta guía trata de modelos para pantallas, fichas de producto y realidad aumentada. Una pieza para imprimir necesita un modelo CAD hecho con medidas reales, que es otro trabajo.
 
@@ -96,7 +96,7 @@ El método es el mismo en todas las herramientas: una foto nítida del objeto en
 
 Easy Render es una de estas herramientas. Primero dibuja una hoja gratis con nueve vistas, ocho alrededor del objeto cada 45 grados y una desde arriba, y luego construye el modelo a partir de esas vistas. Un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). [Sube una foto](/es#try)
 
-Modela un objeto cada vez, como muebles, decoración o fachadas, no habitaciones enteras, y los logos pequeños pierden definición. Meshy y Tripo también convierten imágenes en modelos 3D y añaden texto a 3D, cada una con sus precios. Las comparamos en [alternativa a Meshy para fotos de producto](/es/comparativas/meshy) y [alternativa a Tripo para fotos de producto](/es/comparativas/tripo).
+Modela un objeto cada vez, como muebles, decoración o fachadas, no habitaciones enteras. Meshy y Tripo también convierten imágenes en modelos 3D y añaden texto a 3D, cada una con sus precios. Las comparamos en [alternativa a Meshy para fotos de producto](/es/comparativas/meshy) y [alternativa a Tripo para fotos de producto](/es/comparativas/tripo), y repasamos otros en [generadores de modelos 3D con IA](/es/guias/mejores-generadores-3d-ia).
 
 Para comparar herramientas, pasa la misma foto por dos de ellas y juzga cinco cosas a la vez:
 
@@ -146,7 +146,7 @@ Toma una lámpara de pie con pantalla de lino y pie de latón. En Blender, quien
 
 La fotogrametría se atasca con el latón pulido, que refleja la habitación y confunde el encaje de las fotos. Quien escanea por oficio apaga el brillo de las partes relucientes con un spray mate temporal, algo que no harías con una pieza de tu almacén.
 
-La imagen a 3D, a partir de una foto de catálogo limpia, acierta la forma general y el color de la pantalla. El pie fino es lo que hay que revisar, porque las piezas delgadas pueden salir torcidas o más gruesas de lo que son.
+La imagen a 3D, a partir de una foto de catálogo limpia, acierta la forma general y el color de la pantalla. Revisa el pie fino desde todos los lados en la vista previa antes de generar el modelo.
 
 Nuestro veredicto para esa lámpara: imagen a 3D si solo tienes la foto del proveedor, fotogrametría con el latón tapado si la tienes en el almacén, y un artista si es la lámpara sobre la que gira toda tu campaña.
 
@@ -162,12 +162,11 @@ Cada método falla a su manera, y cada fallo tiene una causa habitual. Esta es l
 | Fotogrametría   | Falta la base o se funde con el suelo      | Nunca se fotografió la parte de abajo           | Acéptalo, o haz una segunda sesión con la pieza tumbada           |
 | LiDAR           | Las patas finas salen deformes o no salen  | Son más finas de lo que resuelve el sensor      | Usa fotogrametría para esa pieza                                  |
 | IA con una foto | La trasera no se parece a la pieza         | La foto nunca enseñó ese lado                   | Usa una foto de tres cuartos o añade una nota sobre la trasera    |
-| IA con una foto | Un logo o una etiqueta salen borrosos      | Detalle fino a partir de una sola foto          | Deja el logo en tus fotos, no en el modelo                        |
 | Artista         | El modelo llega tarde o mal                | Un encargo sin medidas, formatos ni presupuesto | Manda fotos, medidas, formatos y triángulos desde el principio    |
 
 ## ¿Cuáles son los límites de cada método?
 
-Los modelos hechos a partir de una foto no traen un tamaño medido. Los escaneos se pierden lo que la cámara no vio, como la parte de abajo de un sofá que apoya plano en el suelo. Los que construyes tú piden tiempo de aprendizaje, y los de un artista, tiempo de encargo.
+Los escaneos se pierden lo que la cámara no vio, como la parte de abajo de un sofá que apoya plano en el suelo. Los que construyes tú piden tiempo de aprendizaje, y los de un artista, tiempo de encargo.
 
 Los cinco métodos hacen un objeto cada vez, y una habitación amueblada entera es otro trabajo. Para vender muebles y decoración, [modelos 3D para ecommerce](/es/guias/modelos-3d-para-ecommerce) compara las vías para un catálogo, y [cómo vender muebles vintage online](/es/guias/vender-muebles-vintage) cubre las piezas únicas.
 
@@ -187,7 +186,7 @@ Sí, con una herramienta de imagen a 3D, y los lados que la cámara no vio se de
 
 ### ¿Es lo mismo que hacer un modelo para impresión 3D?
 
-No. Un modelo para pantallas y realidad aumentada tiene que verse bien, y uno para imprimir necesita medidas exactas y una forma cerrada e imprimible. La imagen a 3D y casi todos los escaneos dan lo primero, y Easy Render, por ejemplo, exporta GLB y USDZ, no STL. Para una pieza impresa, usa un programa CAD y medidas reales.
+No. Un modelo para pantallas y realidad aumentada tiene que verse bien, y uno para imprimir necesita medidas exactas y una forma cerrada e imprimible. La imagen a 3D y casi todos los escaneos dan lo primero. Para una pieza impresa, usa un programa CAD y medidas reales.
 
 ### ¿Cuántos triángulos debe tener un modelo 3D?
 

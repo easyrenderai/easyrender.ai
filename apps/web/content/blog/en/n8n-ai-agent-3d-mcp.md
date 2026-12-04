@@ -120,7 +120,7 @@ Start with account reading and one preview. Try an ambiguous source request, a r
 
 Then check denial and timeout paths in the approval step, using fixtures before a paid test. Record what the tool returned separately from what the agent told the requester. A plausible answer in the chat is not proof that the workflow used the correct job or delivered a file.
 
-The tool names in this guide match the public discovery record of 24 November 2026. The [Easy Render MCP page](/mcp) covers the connection, while [how to make a 3D model](/learn/how-to-make-a-3d-model) explains the generation options behind the request.
+The tool names in this guide match the public discovery record of 24 November 2026. The [Easy Render MCP page](/mcp) covers the connection, while [how to make a 3D model](/learn/how-to-make-a-3d-model) explains the generation options behind the request. Once the GLB is downloaded, [Blender MCP: stage a product model with Claude](/learn/blender-mcp-product-workflow) hands it to a scene.
 
 ## FAQ
 

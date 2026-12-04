@@ -2,10 +2,10 @@
 
 group: how-to-make-a-3d-model-from-photos
 topic: making
-title: Como criar um modelo 3D a partir de uma fotografia
-description: Que fotografia usar, como verificar os lados que a câmara não viu, que ficheiros obténs e os limites de um modelo 3D feito a partir de uma fotografia.
+title: "Modelo 3D a partir de uma fotografia: do disparo ao GLB"
+description: Que fotografia usar, como verificar os lados que a câmara não viu e que ficheiros GLB e USDZ obténs ao criar um modelo 3D a partir de uma fotografia.
 date: 2026-11-11
-updated: 2026-11-30
+updated: 2026-12-02
 keyword: modelo 3d a partir de foto
 author: Jorge Rodríguez
 authorType: person
@@ -41,6 +41,8 @@ As vantagens e desvantagens de muitas fotografias face a uma só estão em [soft
 
 As ferramentas seguem um de dois caminhos. Algumas passam diretamente da fotografia ao modelo. Outras desenham primeiro o objeto de vários ângulos e só depois constroem o modelo a partir dessas vistas, o que dá mais informação sobre os lados escondidos.
 
+Para comparar várias destas ferramentas com as mesmas fotografias, [como escolher um gerador de modelos 3D com IA](/pt/guias/melhores-geradores-3d-com-ia) mostra o que testar.
+
 O Easy Render segue o segundo caminho. Escolhemo-lo depois de um teste A/B com anúncios reais.
 
 A primeira fase é a folha de ângulos: uma imagem quadrada, dividida numa grelha de 3 por 3.
@@ -51,7 +53,7 @@ A segunda fase lê a tua fotografia e essas nove vistas e constrói uma única m
 
 ![Os cinco passos do image-to-3D em duas fases: uma fotografia, uma folha de ângulos, a tua verificação das costas e dos lados, e depois a geração do modelo e os ficheiros GLB e USDZ; uma pré-visualização errada leva de volta a uma fotografia nova](diagram:image-to-3d-pipeline "O caminho em duas fases que os passos abaixo seguem. No Easy Render, a folha de ângulos é uma pré-visualização grátis, e os créditos só se gastam no passo 4, se decidires gerar o modelo.")
 
-A previsão acerta na forma geral e na cor e falha no que uma fotografia não mostra, como as partes escondidas por uma trama aberta. Também se apoia muito na simetria.
+As vistas dos lados escondidos partem do que a fotografia mostra: a forma, a cor e a construção.
 
 As nossas instruções por predefinição pedem ao modelo que deduza um lado escondido com prudência, a partir da construção visível, e que nunca invente logótipos, texto ou decoração.
 
@@ -61,15 +63,15 @@ Para mobiliário juntamos regras próprias, escritas a partir dos testes: manter
 
 A melhor fotografia mostra o objeto inteiro, nítido, com luz suave e uniforme, sobre um fundo simples. Nada o deve tapar: nem uma almofada no braço, nem uma planta à frente de uma perna.
 
-Para mobiliário, um enquadramento a três quartos mostra mais informação do que uma fotografia de frente. De frente, a fotografia de uma poltrona esconde a profundidade do assento. A três quartos vê-se a frente e um lado ao mesmo tempo, pelo que a ferramenta tem menos informação para deduzir.
+Para mobiliário, um enquadramento a três quartos mostra mais informação do que uma fotografia de frente. De frente, a fotografia de uma cadeira esconde a profundidade do assento, e a de uma mesa esconde as pernas de trás. A três quartos vê-se a frente e um lado ao mesmo tempo, pelo que a ferramenta tem menos informação para deduzir.
 
-![Poltrona em bouclé com estrutura de tubo de aço, fotografada a três quartos sobre fundo branco](/showcase/armchair.jpg "Uma boa fotografia de partida: a poltrona inteira, a três quartos, sobre fundo simples.")
+![Mesa de jantar retangular em madeira com pernas maciças, fotografada quase de frente e um pouco de cima, sobre fundo branco](/showcase/table.jpg "A fotografia de partida do exemplo deste guia: a mesa inteira, nítida, sobre fundo simples. Foi tirada quase de frente, por isso a profundidade da mesa e as pernas de trás vêm da folha de ângulos, não desta fotografia.")
 
 O ficheiro tem de ser JPEG, PNG ou WebP, com menos de 4 MB.
 
 A resolução também tem um mínimo. A nossa verificação no carregamento rejeita uma fotografia cujo lado mais curto tenha menos de 400 píxeis e avisa abaixo de 800. Rejeita ainda imagens mais de quatro vezes mais largas do que altas e imagens com tons tão uniformes que provavelmente estão em branco.
 
-Acima desse mínimo, a nitidez conta mais do que o número de píxeis, por isso fazemos também uma verificação de desfocagem numa cópia pequena de cada imagem. Podes testar a tua fotografia a olho: amplia a 100 % no rebordo de uma perna. Se aí não se vir o veio ou a trama, o modelo também não os terá.
+Acima desse mínimo, a nitidez conta mais do que o número de píxeis, por isso fazemos também uma verificação de desfocagem numa cópia pequena de cada imagem. Podes testar a tua fotografia a olho: amplia a 100 % no rebordo de uma perna. Se aí não se vir o veio ou a trama, procura uma fotografia mais nítida.
 
 Antes de carregares, confere a fotografia com esta lista:
 
@@ -98,7 +100,7 @@ Lê a folha como uma prova de contacto. Conta as pernas, as portas e as gavetas 
 
 A vista de cima permite detetar falhas que as outras vistas escondem. Uma cúpula redonda que de cima fica oval, ou um tampo mais largo numa ponta, são mais fáceis de identificar nessa vista.
 
-![Nove vistas da mesma poltrona em bouclé, de frente, de lado, de trás e de cima, desenhadas a partir da fotografia anterior](/showcase/armchair-angles.jpg "A folha de ângulos grátis que o Easy Render desenhou a partir dessa fotografia, sem retoques. As costas e a vista de cima são previsões.")
+![Nove células da mesma mesa de madeira: oito vistas à volta e um pormenor do veio, desenhadas a partir da fotografia anterior](/showcase/table-angles.png "A folha de ângulos grátis que o Easy Render desenhou a partir dessa fotografia, sem retoques: oito vistas à volta da mesa e, na última célula, o veio da madeira de perto.")
 
 Algumas falhas são detetadas automaticamente. As nossas verificações rejeitam uma folha com menos de 768 píxeis, uma folha em que o objeto falta em mais de duas células e outra em que mais de três das oito vistas à volta são quase cópias umas das outras.
 
@@ -118,13 +120,13 @@ O nosso processo pede uma textura de 2048 píxeis e devolve uma só malha com um
 
 Os seis modelos da nossa montra vão de 14.590 triângulos, num vaso de barro, a 69.910, numa mesa de cabeceira com gavetas. Todos ficam abaixo dos 100.000 triângulos que o [Scene Viewer da Google](https://developers.google.com/ar/develop/scene-viewer) recomenda como máximo.
 
-![A poltrona em bouclé como modelo 3D com textura, construída a partir da fotografia do passo 1 e mostrada num visualizador 3D](/showcase/armchair.glb "O modelo que o Easy Render construiu a partir dessa fotografia e da folha de ângulos, com o estofo e o aço ajustados à fotografia original e as texturas comprimidas para esta página: 25.879 triângulos, 608 KB. Arrasta para o rodares e verificares as costas, e vê o tecido com luz neutra antes de publicar.")
+![A mesa de jantar de madeira como modelo 3D com textura, construída a partir da fotografia do passo 1 e mostrada num visualizador 3D](/blog/models/table.glb "O modelo que o Easy Render construiu a partir dessa fotografia e da folha de ângulos, com o acabamento Madeira aplicado no editor de materiais e a textura comprimida para esta página: 11.890 triângulos, 300 KB. Arrasta para o rodares e verificares as pernas de trás, e vê a madeira com luz neutra antes de publicar.")
 
 Um GLB abre-se no Blender (Ficheiro, Importar, glTF 2.0) e em visualizadores gratuitos no navegador, como a [Babylon.js Sandbox](https://sandbox.babylonjs.com/). No Blender, ativa as Estatísticas nas sobreposições da vista para ler o número de triângulos. Abre o ficheiro uma vez antes de o usares e roda-o devagar.
 
 O Easy Render entrega os dois ficheiros em cada modelo pronto. O USDZ é convertido a partir do GLB no teu navegador, ao descarregar, por isso os dois representam o mesmo modelo.
 
-A realidade aumentada está incluída. Usa-a para observar o aspeto da peça e mantém as medidas tiradas no objeto na ficha do produto.
+A realidade aumentada está incluída. Se juntares a largura, a profundidade ou a altura reais da peça no separador Tamanho, sem gastar créditos, o GLB, o USDZ e a RA passam a usar essa medida.
 
 O que há dentro de cada ficheiro explica-se em [GLB ou glTF para entregar um modelo 3D](/pt/guias/glb-vs-gltf) e [o que é um ficheiro USDZ](/pt/guias/ficheiro-usdz).
 
@@ -139,7 +141,6 @@ Quase todos os modelos maus vêm da fotografia. Esta é a lista que seguimos, do
 | Duas pernas da cadeira fundem-se numa só                         | De frente, as pernas de trás escondem-se atrás das da frente                                                                                                                     | Usa uma fotografia a três quartos em que as quatro pernas se vejam separadas                          |
 | Quatro portas voltam como três                                   | As juntas entre as portas têm pouco contraste                                                                                                                                    | Fotografa com luz rasante na frente, ou escreve «quatro portas» na nota                               |
 | As costas parecem iguais à frente                                | A fotografia só mostrava a frente, e as costas seguem essa vista                                                                                                                 | Escreve «costas abertas» ou «costas lisas» na nota, ou usa uma fotografia que mostre um canto de trás |
-| O rotim ou a palhinha passam a padrão impresso                   | Uma fotografia não consegue ver através dos vazios                                                                                                                               | Aceita-o num visualizador pequeno, ou digitaliza a peça com fotogrametria                             |
 | O tecido parece mais amarelo ou mais escuro do que na fotografia | A luz do visualizador é diferente da da fotografia, ou o material não define Metallic e aplica-se o valor por predefinição do glTF, totalmente metálico                          | Confere com luz neutra e põe Metallic a 0 no Blender antes de publicar                                |
 | As superfícies parecem facetadas com luz lateral                 | O ficheiro não tem normais de vértice, e os visualizadores calculam normais planas, como exige a [especificação glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | No Blender, usa Shade Smooth e exporta de novo                                                        |
 
@@ -155,14 +156,6 @@ Define os critérios de aceitação antes de avaliar o modelo. Estas são as ver
 
 Um modelo que falhe a verificação 1 ou 2 volta ao passo 1, com outra fotografia ou uma nota. Um modelo que falhe a 5 só precisa de ficar mais leve, por exemplo com texturas de 2048 píxeis ou menos.
 
-## O que um modelo feito a partir de uma fotografia não consegue
-
-Não permite obter as dimensões do objeto. Indica na ficha as medidas tiradas diretamente na peça.
-
-Os pormenores finos podem ficar pouco nítidos. Um logótipo pequeno no encosto, puxadores finos em latão ou texto impresso numa caixa raramente sobrevivem. O rotim aberto tende a transformar-se num padrão impresso numa superfície fechada, porque uma fotografia não mostra o que está atrás de cada vazio.
-
-Vidro, espelhos e cromados polidos confundem todos os métodos, fotogrametria incluída, porque a superfície mostra o que a rodeia em vez de si própria. E estas ferramentas modelam um objeto de cada vez, não uma divisão mobilada.
-
 ## Perguntas frequentes
 
 ### Quantas fotografias são precisas para um modelo 3D?
@@ -171,7 +164,7 @@ Uma, para o image-to-3D com inteligência artificial, que deduz os lados que nã
 
 ### Que resolução deve ter a fotografia?
 
-Pelo menos 800 píxeis no lado mais curto, e mais se os tiveres. O Easy Render rejeita fotografias com menos de 400 píxeis, avisa abaixo de 800 e verifica a desfocagem. Daí para cima, a nitidez conta mais: amplia a 100 % num rebordo e, se não vires o veio ou a trama, o modelo também não os terá.
+Pelo menos 800 píxeis no lado mais curto, e mais se os tiveres. O Easy Render rejeita fotografias com menos de 400 píxeis, avisa abaixo de 800 e verifica a desfocagem. Daí para cima, a nitidez conta mais: amplia a 100 % num rebordo e, se não vires o veio ou a trama, usa uma fotografia mais nítida.
 
 ### O image-to-3D é o mesmo que a fotogrametria?
 
@@ -180,7 +173,3 @@ Não: a fotogrametria mede o objeto a partir de muitas fotografias reais, por is
 ### A pré-visualização de uma fotografia em 3D é grátis?
 
 Algumas ferramentas permitem experimentar sem pagar e cobram depois por modelo ou por subscrição. A pré-visualização serve para avaliar a forma antes de gerar o ficheiro final. No Easy Render a pré-visualização dos ângulos é grátis, duas por dia sem créditos, e um modelo pronto custa {{renderCredits}} créditos, ou seja {{renderPrice}} a {{creditPrice}} por crédito, como indica a [página de preços do Easy Render](/pt/precos).
-
-### Posso imprimir em 3D um modelo feito a partir de uma fotografia?
-
-Trata-o como um modelo para ecrãs, não para impressão: a fotografia não mostrou todos os lados e o modelo não guarda medidas, por isso a impressão não corresponderia à peça real. O Easy Render exporta GLB e USDZ para a web e para RA, não STL. Para uma peça impressa, modela-a em CAD a partir de medidas reais.

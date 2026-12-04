@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { CREDIT_USD, PAYG, PRO_PLAN, RENDER_CREDITS } from '@easyrender/harness';
 import { LOCALES, type Locale, ROUTABLE_LOCALES } from '@/i18n/config';
@@ -231,23 +231,40 @@ export function parsePost(
   };
 }
 
-const cache = new Map<Locale, BlogPost[]>();
+// Content only changes on deploy, and the publication gate is applied per request, so the parsed
+// files are cached per folder. In production (and in tests) the cache is trusted as is. Under
+// `next dev` the files are being edited, so each read checks the folder's file names, sizes and
+// modification times and parses again only when one of them changed: an edit shows on the next
+// request, and a page that reads the posts many times (the sitemap) does not parse them each time.
+const cache = new Map<string, { signature: string; posts: BlogPost[] }>();
+const isDevelopment = () => process.env.NODE_ENV === 'development';
 
-/** Every post written for a locale, published or not, newest first. */
-export function readPosts(locale: Locale, root: string = CONTENT_ROOT): BlogPost[] {
-  const cached = root === CONTENT_ROOT ? cache.get(locale) : undefined;
-  if (cached) return cached;
+function folderSignature(folder: string, files: readonly string[]): string {
+  return files
+    .map((file) => {
+      try {
+        const stat = statSync(join(folder, file));
+        return `${file}:${stat.size}:${stat.mtimeMs}`;
+      } catch {
+        return `${file}:gone`;
+      }
+    })
+    .join('|');
+}
 
-  let files: string[];
+function listMarkdown(folder: string): string[] {
   try {
-    files = readdirSync(join(root, locale));
+    return readdirSync(folder)
+      .filter((file) => file.endsWith('.md'))
+      .sort();
   } catch {
-    files = [];
+    return [];
   }
+}
 
+function parseFolder(locale: Locale, root: string, files: readonly string[]): BlogPost[] {
   const posts: BlogPost[] = [];
   for (const file of files) {
-    if (!file.endsWith('.md')) continue;
     const slug = file.slice(0, -3);
     const result = parsePost(locale, slug, readFileSync(join(root, locale, file), 'utf8'));
     if ('error' in result) {
@@ -256,11 +273,19 @@ export function readPosts(locale: Locale, root: string = CONTENT_ROOT): BlogPost
     }
     posts.push(result.post);
   }
-  posts.sort((a, b) => b.date.localeCompare(a.date));
+  return posts.sort((a, b) => b.date.localeCompare(a.date));
+}
 
-  // Content only changes on deploy, and the publication gate is applied per request, so caching
-  // the parsed files is safe. Not in development, where the files are being edited.
-  if (root === CONTENT_ROOT && process.env.NODE_ENV === 'production') cache.set(locale, posts);
+/** Every post written for a locale, published or not, newest first. */
+export function readPosts(locale: Locale, root: string = CONTENT_ROOT): BlogPost[] {
+  const folder = join(root, locale);
+  const cached = cache.get(folder);
+  if (cached && !isDevelopment()) return cached.posts;
+  const files = listMarkdown(folder);
+  const signature = isDevelopment() ? folderSignature(folder, files) : '';
+  if (cached && cached.signature === signature) return cached.posts;
+  const posts = parseFolder(locale, root, files);
+  cache.set(folder, { signature, posts });
   return posts;
 }
 
@@ -332,6 +357,40 @@ export const MIN_INDEXABLE_POSTS = 3;
 export const isBlogIndexIndexable = (locale: Locale, now: Date = new Date()): boolean =>
   listPosts(locale, now).length >= MIN_INDEXABLE_POSTS;
 
+type LiveIndex = {
+  at: number;
+  sources: readonly BlogPost[][];
+  byGroup: Map<string, Partial<Record<Locale, string>>>;
+};
+let liveIndex: LiveIndex | null = null;
+
+/**
+ * Group to live path per language, built once per `now` (and per content read) instead of once
+ * per post: the sitemap asks for every post's alternates, which was a full listPosts pass in six
+ * languages for each of them. The newest published post of a group wins, as listPosts orders.
+ */
+function livePathsByGroup(now: Date): Map<string, Partial<Record<Locale, string>>> {
+  const sources = LOCALES.map((locale) => readPosts(locale));
+  if (
+    liveIndex?.at === now.getTime() &&
+    sources.every((posts, index) => posts === liveIndex?.sources[index])
+  ) {
+    return liveIndex.byGroup;
+  }
+  const byGroup = new Map<string, Partial<Record<Locale, string>>>();
+  LOCALES.forEach((locale, index) => {
+    for (const post of sources[index] as BlogPost[]) {
+      if (!isPublishedPost(post, now)) continue;
+      const paths = byGroup.get(post.group) ?? {};
+      if (paths[locale]) continue;
+      paths[locale] = post.path;
+      byGroup.set(post.group, paths);
+    }
+  });
+  liveIndex = { at: now.getTime(), sources, byGroup };
+  return byGroup;
+}
+
 /**
  * The live URL of a post in each language, so its hreflang block only lists translations that
  * are actually published today.
@@ -340,12 +399,7 @@ export function postLivePaths(
   group: string,
   now: Date = new Date(),
 ): Partial<Record<Locale, string>> {
-  const paths: Partial<Record<Locale, string>> = {};
-  for (const locale of LOCALES) {
-    const match = listPosts(locale, now).find((post) => post.group === group);
-    if (match) paths[locale] = match.path;
-  }
-  return paths;
+  return { ...livePathsByGroup(now).get(group) };
 }
 
 /**

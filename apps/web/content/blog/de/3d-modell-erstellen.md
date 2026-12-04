@@ -24,13 +24,13 @@ Gibt es das Objekt noch nicht, modellierst du es in Software oder beauftragst ei
 
 Die Genauigkeit folgt grob dem Aufwand. Ein Artist, der nach Maßen arbeitet, liefert das exakteste Modell. Ein Modell aus einem Foto erfordert weniger eigene Arbeit, und die Seiten, die das Foto nicht gezeigt hat, werden aus diesem Bild abgeleitet.
 
-| Methode                 | Was du brauchst                                  | Deine eigene Zeit                                               | Am besten für                                                  | Achte auf                                                              |
-| ----------------------- | ------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| In Software modellieren | Wochen Übung, Referenzfotos, Maße                | Einen Tag oder mehr pro Stück, wenn du die Software beherrschst | Objekte, die es noch nicht gibt                                | Proportionen, Texturen und UV-Mapping                                  |
-| Photogrammetrie         | Das Objekt vor Ort, 20 bis über 100 Fotos        | Ein, zwei Stunden Aufnahme plus Verarbeitung                    | Echte Oberflächendetails                                       | Schlichte weiße Flächen, Glas, poliertes Metall                        |
-| LiDAR am Handy          | Ein iPhone Pro oder iPad Pro, das Objekt vor Ort | Um das Objekt herumgehen und den Scan prüfen                    | Große, einfache Formen wie ein Sofa                            | Weniger Detail: gedrechselte Beine, geflochtene Sitze                  |
-| KI aus einem Foto       | Ein scharfes Foto                                | Vorschau und Modell prüfen                                      | Ein Lieferantenfoto eines Stücks, das du nicht anfassen kannst | Das Foto zeigt nur eine Seite, und die Datei hat keine gemessene Größe |
-| 3D-Artist beauftragen   | Fotos, Maße und ein Budget                       | Briefing schreiben und Entwürfe prüfen                          | Exakte Modelle oder ein Modell in mehreren Größen              | Zeit für Briefing und Auftrag                                          |
+| Methode                 | Was du brauchst                                  | Deine eigene Zeit                                               | Am besten für                                                  | Achte auf                                             |
+| ----------------------- | ------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------- |
+| In Software modellieren | Wochen Übung, Referenzfotos, Maße                | Einen Tag oder mehr pro Stück, wenn du die Software beherrschst | Objekte, die es noch nicht gibt                                | Proportionen, Texturen und UV-Mapping                 |
+| Photogrammetrie         | Das Objekt vor Ort, 20 bis über 100 Fotos        | Ein, zwei Stunden Aufnahme plus Verarbeitung                    | Echte Oberflächendetails                                       | Schlichte weiße Flächen, Glas, poliertes Metall       |
+| LiDAR am Handy          | Ein iPhone Pro oder iPad Pro, das Objekt vor Ort | Um das Objekt herumgehen und den Scan prüfen                    | Große, einfache Formen wie ein Sofa                            | Weniger Detail: gedrechselte Beine, geflochtene Sitze |
+| KI aus einem Foto       | Ein scharfes Foto                                | Vorschau und Modell prüfen                                      | Ein Lieferantenfoto eines Stücks, das du nicht anfassen kannst | Das Foto zeigt nur eine Seite                         |
+| 3D-Artist beauftragen   | Fotos, Maße und ein Budget                       | Briefing schreiben und Entwürfe prüfen                          | Exakte Modelle oder ein Modell in mehreren Größen              | Zeit für Briefing und Auftrag                         |
 
 Für den 3D-Druck gelten andere Anforderungen. In diesem Ratgeber geht es um Modelle für Bildschirme, Produktseiten und AR. Ein Teil, das du drucken willst, braucht ein CAD-Modell nach echten Maßen, und das ist eine andere Aufgabe.
 
@@ -104,6 +104,8 @@ Um Werkzeuge zu vergleichen, schick dasselbe Foto durch zwei davon und beurteile
 4. Die Datei: Dreiecke und Größe im Vergleich zum Budget oben.
 5. Die Kosten pro fertigem Modell und ob du vor dem Bezahlen eine Vorschau siehst.
 
+Welche Generatoren einen ersten Test lohnen, nach Eingabe, Export und Lizenz sortiert, steht in [KI-3D-Modell-Generatoren](/de/ratgeber/beste-ki-3d-generatoren).
+
 ## Methode 5: Einen 3D-Artist beauftragen
 
 Ein Artist modelliert das Objekt nach deinen Fotos und Maßen. Das ist die richtige Wahl, wenn das Modell exakt sein muss, etwa bei einem Sofa in drei Breiten, oder wenn du ein ausgefeiltes Modell für eine Werbekampagne brauchst.
@@ -121,6 +123,8 @@ Auf Freelance-Plattformen wie Fiverr und Upwork findest du Modellierer für Prod
 ## Was kostet ein 3D-Modell?
 
 Kostenlose Software kostet Zeit. Ein Artist macht pro Modell ein Angebot, je nach Komplexität. Scan-Apps und KI-Werkzeuge rechnen pro Modell oder per Abo ab, oft nach einem kostenlosen Kontingent oder einer kostenlosen Vorschau.
+
+Wie du Korrekturrunden, Prüfzeit und Export in einen Preis pro freigegebenem Modell rechnest, zeigt [Was kostet ein 3D-Modell für ein Produkt](/de/ratgeber/kosten-3d-modell-erstellen).
 
 Bei Easy Render kostet ein Credit {{creditPrice}}, du kaufst nach Bedarf ab {{paygMinCredits}} Credits. Das Pro-Abo kostet {{proPrice}} im Monat für {{proCredits}} Credits, und Credits verfallen nicht. Beide Varianten und was ein Modell in Credits kostet, findest du auf der [Easy-Render-Preisseite](/de/preise).
 
@@ -142,7 +146,7 @@ Nimm eine Stehlampe mit Leinenschirm und Messingschaft. In Blender legt ein Eins
 
 Der Photogrammetrie macht das polierte Messing zu schaffen, weil es den Raum spiegelt und die Zuordnung durcheinanderbringt. Profis mattieren glänzende Teile mit einem abwaschbaren Mattierungsspray, was du bei Verkaufsware nicht machen würdest.
 
-Bild-zu-3D trifft aus einem sauberen Katalogfoto die Gesamtform und die Farbe des Schirms. Prüfen solltest du den dünnen Schaft, denn schlanke Teile kommen manchmal gebogen oder dicker heraus, als sie sind.
+Bild-zu-3D trifft aus einem sauberen Katalogfoto die Gesamtform und die Farbe des Schirms. Prüfe den dünnen Schaft in der Vorschau von allen Seiten, bevor du das Modell erstellst.
 
 Unser Fazit für diese Lampe: Bild-zu-3D, wenn du nur das Lieferantenfoto hast, Photogrammetrie mit maskiertem Messing, wenn sie in deinem Lager steht, und ein Artist, wenn deine ganze Kampagne auf dieser Lampe aufbaut.
 
@@ -158,12 +162,11 @@ Jede Methode scheitert auf ihre eigene Art, und jeder Fehler hat eine typische U
 | Photogrammetrie   | Die Unterseite fehlt oder ist mit dem Boden verschmolzen | Die Unterseite wurde nie fotografiert                       | Hinnehmen oder eine zweite Aufnahmeserie mit dem Stück auf der Seite machen           |
 | LiDAR             | Dünne Beine sind klumpig oder fehlen                     | Die Teile sind feiner, als der Sensor auflöst               | Für dieses Stück Photogrammetrie nehmen                                               |
 | KI aus einem Foto | Die Rückseite passt nicht zum Stück                      | Das Foto hat diese Seite nie gezeigt                        | Ein Foto schräg von vorn nehmen oder eine Notiz zur Rückseite ergänzen                |
-| KI aus einem Foto | Ein Logo oder Etikett ist verschwommen                   | Feine Details aus einem Foto                                | Das Logo in deinen Fotos zeigen, nicht im Modell                                      |
 | Artist            | Das Modell kommt zu spät oder falsch                     | Ein Briefing ohne Maße, Formate oder Budget                 | Fotos, Maße, Formate und ein Dreiecksbudget vorab schicken                            |
 
 ## Wo liegen die Grenzen jeder Methode?
 
-Modelle aus einem Foto haben keine gemessene Größe. Scans lassen aus, was die Kamera nicht sehen konnte, etwa die Unterseite eines Sofas, das flach auf dem Boden steht. Wer selbst modelliert, muss die Software lernen. Bei einem Auftrag an einen 3D-Artist musst du Zeit für Briefing und Abstimmung einplanen.
+Scans lassen aus, was die Kamera nicht sehen konnte, etwa die Unterseite eines Sofas, das flach auf dem Boden steht. Wer selbst modelliert, muss die Software lernen. Bei einem Auftrag an einen 3D-Artist musst du Zeit für Briefing und Abstimmung einplanen.
 
 Alle fünf Methoden erzeugen ein Objekt nach dem anderen. Ein komplett eingerichteter Raum ist eine andere Aufgabe als ein einzelner Stuhl. Für den Verkauf von Möbeln und Deko vergleicht [3D-Modell für den Onlineshop](/de/ratgeber/3d-modelle-fuer-onlineshops) die Wege für einen Katalog, und [Vintage-Möbel verkaufen](/de/ratgeber/vintage-moebel-verkaufen) behandelt Einzelstücke.
 
@@ -183,7 +186,7 @@ Ja, mit einem Bild-zu-3D-Werkzeug, das von einem Foto ausgeht. Die Seiten, die d
 
 ### Ist das dasselbe wie ein Modell für den 3D-Druck?
 
-Nein. Modelle für Bildschirm und AR müssen richtig aussehen, Modelle für den Druck brauchen exakte Maße und eine geschlossene, druckbare Form. Bild-zu-3D und die meisten Scans liefern Modelle für die Bildschirmdarstellung. Easy Render etwa exportiert GLB und USDZ für Web und AR, kein STL. Für ein gedrucktes Teil nimmst du CAD-Software und echte Maße.
+Nein. Modelle für Bildschirm und AR müssen richtig aussehen, Modelle für den Druck brauchen exakte Maße und eine geschlossene, druckbare Form. Bild-zu-3D und die meisten Scans liefern Modelle für die Bildschirmdarstellung. Für ein gedrucktes Teil nimmst du CAD-Software und echte Maße.
 
 ### Wie viele Dreiecke sollte ein 3D-Modell haben?
 

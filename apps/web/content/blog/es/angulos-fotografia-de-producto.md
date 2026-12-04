@@ -53,7 +53,7 @@ Apunta las preguntas que haría el comprador sin poder tocar el producto y asign
 | Lámpara de pie con regulador      | Detalle de la base     | Dónde está el interruptor                 |
 | Aparador con puertas correderas   | Una puerta abierta     | Baldas y profundidad interior             |
 
-Un primer plano sirve más cuando una toma más amplia ya ha enseñado dónde está ese detalle. Coloca el detalle de la unión después del lateral de la misma silla, no antes.
+Un primer plano sirve más cuando una toma más amplia ya ha enseñado dónde está ese detalle. Coloca el detalle de la unión después del lateral de la misma silla, no antes. En zapatos, las vistas fijas que pide una ficha están en [fotografía de calzado](/es/guias/fotografia-de-calzado).
 
 ## ¿Cómo ayuda imaginar una vuelta de cámara?
 
@@ -61,9 +61,9 @@ Imagina la cámara dando la vuelta al producto en pasos de 45 grados. Salen ocho
 
 Así está organizada la hoja de ángulos de Easy Render. Muestra nueve casillas del mismo producto a partir de una foto, y la usamos para planificar: te dice qué lados llevan información antes de montar la sesión.
 
-![Vista generada de tres cuartos trasera de un sillón](/blog/figures/product-photography-angles/armchair-rear-quarter.jpg "Recorte de una hoja de ángulos de Easy Render. La vista es una referencia generada para planificar. Fotografía la trasera o la estructura reales cuando el cliente necesite comprobar esos detalles.")
+![El modelo de butaca giratoria de Easy Render visto desde tres cuartos trasero: la trasera curva del respaldo y el lateral del asiento en una sola vista](/blog/figures/product-photography-angles/swivel-chair-rear-quarter.webp "El GLB de la butaca giratoria de Easy Render renderizado en Blender 5.2.3 desde tres cuartos trasero, sin tocar malla ni textura. Usa vistas así para planificar la sesión; fotografía la trasera real cuando el cliente necesite comprobarla.")
 
-En esta vista generada del sillón se ven a la vez el respaldo y el tubo curvado. Eso te dice que el tres cuartos trasero merece una foto real. Si la silla tiene una fijación que una vista generada no puede confirmar, fotografía la trasera antes de terminar la ficha.
+En esta vista del modelo de la butaca se ven a la vez la trasera del respaldo y el lateral del asiento. Eso te dice que el tres cuartos trasero merece una foto real. Si la pieza real tiene un acabado o una fijación en la trasera que un modelo no puede confirmar, fotografía la trasera antes de terminar la ficha.
 
 ## ¿Cuántas fotos debe tener una ficha de producto?
 

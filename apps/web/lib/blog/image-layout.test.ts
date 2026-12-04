@@ -26,16 +26,16 @@ describe.each(LOCALES)('blog image layout in %s', (locale) => {
     const html = renderToStaticMarkup(
       createElement(Markdown, {
         source:
-          '![Front](/blog/figures/product-photography-for-ecommerce/armchair-front.jpg)\n' +
-          '![Side](/blog/figures/product-photography-for-ecommerce/armchair-three-quarter.jpg)',
+          '![Front](/blog/figures/product-photography-for-ecommerce/bedside-front.webp)\n' +
+          '![Side](/blog/figures/product-photography-for-ecommerce/bedside-three-quarter.webp)',
         locale,
       }),
     );
     const images = html.match(/<img\b[^>]+>/g) || [];
     expect(images).toHaveLength(2);
     for (const image of images) {
-      expect(image).toContain('max-width:194px');
-      expect(image).toContain('min(194px, calc(50vw - 22px))');
+      expect(image).toContain('max-width:400px');
+      expect(image).toContain('min(400px, calc(50vw - 22px))');
     }
   });
 });

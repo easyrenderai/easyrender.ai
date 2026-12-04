@@ -38,7 +38,7 @@ La [plantilla de n8n para crear fichas en Shopify](https://n8n.io/workflows/1169
 
 Usa un producto conocido para revisar la salida que quieres obtener. En este ejemplo, la foto y el GLB públicos del jarrón permiten comprobar el tipo de archivo que llegará a la ficha. Lo que sigue es una muestra de revisión de medios, con una hoja de ángulos y un modelo existentes de Easy Render.
 
-![Foto original del jarrón, hoja de ángulos y captura del modelo 3D, de izquierda a derecha](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Activos de ejemplo de Easy Render. La hoja contiene vistas generadas. La imagen de la derecha es una captura del modelo.")
+![Hoja de ángulos del jarrón y captura del modelo 3D, de izquierda a derecha](/blog/figures/n8n-product-pages-images-3d/angles-and-model.jpg "Activos de ejemplo de Easy Render. La hoja de la izquierda contiene vistas generadas. La imagen de la derecha es una captura del modelo.")
 
 | Campo a revisar           | Muestra                                               |
 | ------------------------- | ----------------------------------------------------- |
@@ -52,7 +52,7 @@ Usa un producto conocido para revisar la salida que quieres obtener. En este eje
 
 ## ¿Qué comprobamos en n8n?
 
-En n8n 2.48.5 cambiamos a propósito el orden de los archivos de tres SKU de ejemplo. El flujo unió los registros por SKU y versión de origen, descargó los dos GLB públicos aprobados y comprobó sus cabeceras binarias y tamaños declarados. El sillón quedó pendiente de revisión porque su modelo era de una versión anterior.
+En n8n 2.48.5 cambiamos a propósito el orden de los archivos de tres SKU de ejemplo. El flujo unió los registros por SKU y versión de origen, descargó los dos GLB públicos aprobados y comprobó sus cabeceras binarias y tamaños declarados. El tercer SKU quedó pendiente de revisión porque su modelo venía de una versión de origen anterior.
 
 | SKU           | Versión de origen | Resultado                         |
 | ------------- | ----------------- | --------------------------------- |
@@ -150,7 +150,7 @@ Pasa una lámpara por todas las ramas y compara el borrador final con sus datos 
 
 La implementación distingue el ID del conjunto de vistas, el ID del render y la disponibilidad del modelo final. Esa separación ofrece tres comprobaciones en vez de una señal genérica de éxito. Cuenta fichas revisadas y entregadas: un nodo HTTP en verde solo confirma una etapa.
 
-Para elegir el método de creación, consulta [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d). Si vas a procesar muchos SKU, guarda el identificador del trabajo y el gasto autorizado por producto. Así un reintento puede retomar el trabajo sin repetir el cargo.
+Para elegir el método de creación, consulta [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d). Si vas a procesar muchos SKU, guarda el identificador del trabajo y el gasto autorizado por producto, como detalla [automatizar tu catálogo 3D con n8n](/es/guias/automatizar-catalogo-3d-n8n). Así un reintento puede retomar el trabajo sin repetir el cargo.
 
 ## Preguntas frecuentes
 

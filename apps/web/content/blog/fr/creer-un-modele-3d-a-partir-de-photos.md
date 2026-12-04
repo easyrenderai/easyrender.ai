@@ -5,7 +5,7 @@ topic: making
 title: Modélisation 3D à partir d'une photo : les étapes
 description: Modélisation 3D à partir d'une photo : choisis la bonne image, vérifie les côtés hors champ et récupère tes fichiers GLB et USDZ.
 date: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: modélisation 3d à partir d'une photo
@@ -33,7 +33,7 @@ Voici ce que nous choisirions selon le cas :
 - Une grande pièce simple, comme un canapé trois places, et un iPhone Pro disponible : le LiDAR, rapide et adapté à la forme plutôt qu'au tissage.
 - Du verre, un miroir ou du chrome poli : aucune méthode ne fonctionne bien, car les reflets sont interprétés comme une surface.
 
-Le comparatif [logiciels de photogrammétrie ou IA à partir d'une photo](/compare/photogrammetry-software) détaille les compromis.
+Le comparatif [logiciels de photogrammétrie ou IA à partir d'une photo](/fr/comparatifs/logiciel-de-photogrammetrie) détaille les compromis.
 
 ## Comment fonctionne l'image-vers-3D ?
 
@@ -47,23 +47,25 @@ Huit cases font le tour de l'objet par pas de 45 degrés, de la face à l'avant 
 
 ![Cinq étapes en deux phases : photo, planche de vues, vérification du dos et des côtés, construction puis fichiers GLB et USDZ ; une mauvaise prévisualisation renvoie à une nouvelle photo](diagram:image-to-3d-pipeline "Les deux phases des étapes ci-dessous. Sur Easy Render, la planche de vues est gratuite ; les crédits ne sont dépensés qu'à l'étape 4, si tu lances la construction.")
 
-Une seule photo renseigne sur la forme générale et la couleur, mais ne montre pas ce qui se trouve derrière un tissage ajouré. Pour les côtés hors champ, la déduction s'appuie aussi sur la symétrie. Nos instructions demandent de rester au plus près de la construction visible, sans inventer de logo, de texte ni de décor.
+Les vues des côtés hors champ partent de ce que montre la photo : sa forme, sa couleur et sa construction. Nos instructions demandent de rester au plus près de la construction visible, sans inventer de logo, de texte ni de décor.
 
 Pour les meubles, nous avons ajouté des règles issues de nos essais : conserver le nombre exact de pieds, d'accoudoirs, de coussins et de tiroirs, ainsi que le sens du fil du bois et des coutures. Les autres méthodes figurent dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
+
+Pour comparer les outils d'IA entre eux sur les mêmes photos, vois [les générateurs de modèles 3D par IA](/fr/guides/meilleurs-generateurs-3d-ia).
 
 ## Étape 1 : choisis la bonne photo
 
 La meilleure photo montre l'objet entier, net, sous une lumière douce et uniforme, sur fond uni. Rien ne doit le masquer : ni coussin sur l'accoudoir, ni plante devant un pied.
 
-Pour les meubles, préfère une vue de trois quarts à une vue de face. Une photo de face cache la profondeur de l'assise d'un fauteuil. De trois quarts, elle montre à la fois l'avant et un côté, ce qui réduit la part à déduire.
+Pour les meubles, préfère une vue de trois quarts à une vue de face. Une photo de face cache la profondeur de l'assise d'une chaise, et les pieds arrière d'une table. De trois quarts, elle montre à la fois l'avant et un côté, ce qui réduit la part à déduire.
 
-![Un fauteuil en bouclette avec une structure tubulaire en acier, photographié de trois quarts sur fond blanc](/showcase/armchair.jpg "Une bonne photo de départ : fauteuil entier, angle de trois quarts, fond uni.")
+![Une table à manger rectangulaire en bois aux pieds massifs, photographiée presque de face et légèrement en plongée, sur fond blanc](/showcase/table.jpg "La photo de départ de l'exemple de ce guide : la table entière, nette, sur fond uni. Elle est prise presque de face, donc la profondeur de la table et ses pieds arrière viennent de la planche de vues, pas de cette photo.")
 
 Le fichier doit être un JPEG, un PNG ou un WebP de moins de 4 MB.
 
 La résolution doit aussi respecter un minimum : notre contrôle refuse les photos dont le petit côté fait moins de 400 pixels et affiche un avertissement en dessous de 800. Il refuse également une photo plus de quatre fois plus large que haute, ou si uniforme qu'elle paraît vide.
 
-Au-delà de ce seuil, la netteté compte davantage que le nombre de pixels ; nous contrôlons donc le flou sur une petite copie de chaque image. Vérifie à l'œil en zoomant à 100 % sur le bord d'un pied : si le grain ou le tissage n'y apparaît pas, la photo ne peut pas le transmettre au modèle.
+Au-delà de ce seuil, la netteté compte davantage que le nombre de pixels ; nous contrôlons donc le flou sur une petite copie de chaque image. Vérifie à l'œil en zoomant à 100 % sur le bord d'un pied : si le grain ou le tissage n'y apparaît pas, choisis une photo plus nette.
 
 Avant l'envoi, vérifie ces points :
 
@@ -92,7 +94,7 @@ Lis la planche comme une planche-contact : compte pieds, portes et tiroirs dans 
 
 La vue du dessus révèle ce que les autres cachent. C'est là que se voit d'abord un abat-jour rond devenu ovale ou un plateau plus large à une extrémité.
 
-![Neuf vues du même fauteuil en bouclette, face, côtés, dos et dessus, dessinées à partir de la seule photo précédente](/showcase/armchair-angles.jpg "La planche de vues gratuite dessinée par Easy Render à partir de cette photo, sans retouche. Le dos et le dessus sont déduits de la photo, qui ne les montrait pas.")
+![Neuf cases de la même table en bois : huit vues tout autour et un gros plan du fil du bois, dessinées à partir de la seule photo précédente](/showcase/table-angles.png "La planche de vues gratuite dessinée par Easy Render à partir de cette photo, sans retouche : huit vues autour de la table et, dans la dernière case, le fil du bois en gros plan.")
 
 Certains problèmes sont détectés avant l'affichage : nos contrôles refusent les planches de moins de 768 pixels, celles où l'objet manque dans plus de deux cases et celles comportant plus de trois vues presque identiques parmi les huit vues autour de l'objet.
 
@@ -112,11 +114,13 @@ Pour construire le modèle, nous demandons une texture de 2048 pixels et obtenon
 
 Les six modèles de notre galerie vont de 14 590 triangles pour un vase en argile à 69 910 pour une table de chevet à tiroirs. Tous restent sous les 100 000 triangles recommandés au maximum par [Scene Viewer de Google](https://developers.google.com/ar/develop/scene-viewer).
 
-![Le fauteuil en bouclette sous forme de modèle 3D texturé, construit à partir de la photo de l'étape 1 et affiché dans une visionneuse](/showcase/armchair.glb "Le modèle construit par Easy Render à partir de cette photo et de sa planche de vues, textures compressées pour cette page : 25 879 triangles, 538 KB. Fais-le tourner pour vérifier le dos, puis regarde le tissu sous une lumière neutre avant publication.")
+![La table à manger en bois sous forme de modèle 3D texturé, construit à partir de la photo de l'étape 1 et affiché dans une visionneuse](/blog/models/table.glb "Le modèle construit par Easy Render à partir de cette photo et de sa planche de vues, avec la finition Bois appliquée dans son éditeur de matériaux et la texture compressée pour cette page : 11 890 triangles, 300 KB. Fais-le tourner pour vérifier les pieds arrière, puis regarde le bois sous une lumière neutre avant publication.")
 
 Un GLB s'ouvre dans Blender via File, Import, glTF 2.0 et dans des visionneuses gratuites comme [Babylon.js Sandbox](https://sandbox.babylonjs.com/). Dans Blender, active Statistics dans les superpositions de la vue pour lire le nombre de triangles. Ouvre toujours le fichier avant de l'utiliser et fais-le tourner lentement.
 
-Easy Render fournit les deux fichiers pour chaque modèle terminé. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). Le fichier USDZ est converti depuis le GLB dans ton navigateur au téléchargement : ils correspondent donc toujours. La réalité augmentée est incluse, et ses visionneuses placent le modèle à la taille inscrite dans le fichier, alors garde les dimensions réelles dans l'annonce.
+Easy Render fournit les deux fichiers pour chaque modèle terminé. Le prix d’un modèle est sur la [page des tarifs d’Easy Render](/fr/tarifs). Le fichier USDZ est converti depuis le GLB dans ton navigateur au téléchargement : ils correspondent donc toujours.
+
+La réalité augmentée est incluse. Ajoute la largeur, la profondeur ou la hauteur réelles du meuble dans l’onglet Taille du rendu, et le GLB, l’USDZ et la vue en réalité augmentée prennent cette taille.
 
 Le contenu de chaque format est expliqué dans [le guide du fichier GLB](/fr/guides/fichier-glb) et [celui du fichier USDZ](/fr/guides/fichier-usdz).
 
@@ -131,7 +135,6 @@ La plupart des erreurs viennent de la photo. Voici nos vérifications, du sympt�
 | Deux pieds de chaise se confondent                  | La photo de face cache les pieds arrière derrière ceux de devant                                                                                                                   | Prends une vue de trois quarts où les quatre pieds sont séparés              |
 | Quatre portes deviennent trois                      | Joints entre les portes peu contrastés                                                                                                                                             | Éclaire la façade en lumière rasante ou écris « quatre portes » dans la note |
 | Le dos ressemble à l'avant                          | La photo ne montrait que l'avant, qui sert donc de référence pour le dos                                                                                                           | Précise « dos ouvert » ou « dos uni », ou montre un angle arrière            |
-| Le cannage devient un motif imprimé                 | Une photo ne montre pas ce qui se trouve derrière les ouvertures                                                                                                                   | Accepte-le pour une petite visionneuse ou utilise la photogrammétrie         |
 | Le tissu paraît plus jaune ou sombre                | Éclairage différent de la photo, ou Metallic non défini, dont la valeur glTF par défaut est entièrement métallique                                                                 | Vérifie sous une lumière neutre et règle Metallic sur 0 dans Blender         |
 | Des facettes apparaissent sous une lumière latérale | Absence de normales de sommets ; les visionneuses calculent des normales plates, conformément à la [spécification glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | Applique Shade Smooth dans Blender et exporte à nouveau                      |
 
@@ -147,14 +150,6 @@ Fixe tes critères avant de regarder. Chacun de ces contrôles appelle une répo
 
 Si le modèle échoue au contrôle 1 ou 2, reprends l'étape 1 avec une nouvelle photo ou une note. S'il échoue au contrôle 5, compresse le fichier en suivant le guide GLB.
 
-## Ce qu'une seule photo ne permet pas de connaître
-
-Une photo ne donne pas les dimensions mesurées de l'objet. Si l'acheteur en a besoin, inscris-les dans l'annonce.
-
-Les détails minuscules sont difficiles à lire sur une photo : petit logo, poignées fines en laiton ou texte imprimé sur une boîte. Le rotin ajouré devient souvent un motif sur une surface pleine, car une seule image ne montre pas ce qui se trouve derrière chaque ouverture.
-
-Verre, miroirs et chrome poli gênent toutes les méthodes, photogrammétrie comprise, car leur surface montre les alentours plutôt qu'elle-même. Ces outils traitent un objet à la fois, pas une pièce meublée.
-
 ## FAQ
 
 ### Combien de photos faut-il pour un modèle 3D ?
@@ -163,7 +158,7 @@ Une seule pour l'image-vers-3D par IA : les côtés hors champ sont déduits de 
 
 ### Quelle résolution doit avoir la photo ?
 
-Prévois au moins 800 pixels sur le petit côté, davantage si possible. Easy Render refuse les photos sous 400 pixels, avertit sous 800 et contrôle leur netteté. Ensuite, zoome à 100 % sur un bord : si la photo ne montre pas le grain ou le tissage, ces détails ne peuvent pas être transmis au modèle.
+Prévois au moins 800 pixels sur le petit côté, davantage si possible. Easy Render refuse les photos sous 400 pixels, avertit sous 800 et contrôle leur netteté. Ensuite, zoome à 100 % sur un bord : si la photo ne montre pas le grain ou le tissage, choisis-en une plus nette.
 
 ### L'image-vers-3D est-elle la même chose que la photogrammétrie ?
 
@@ -172,7 +167,3 @@ Non : la photogrammétrie mesure l'objet à partir de nombreuses photos réelles
 ### Transformer une photo en modèle 3D est-il gratuit ?
 
 L'essai l'est souvent, le fichier final rarement. Les outils proposent généralement une formule ou une prévisualisation gratuite, puis facturent le modèle ou l'abonnement. Chez Easy Render, deux planches de vues par jour sont gratuites sans crédits ; le modèle terminé coûte {{renderCredits}} crédits, soit {{renderPrice}} à {{creditPrice}} par crédit, selon la page des tarifs.
-
-### Peut-on imprimer en 3D un modèle issu d'une photo ?
-
-Considère-le comme un modèle pour écran, pas pour impression : la photo ne montre pas chaque face et ne donne aucune dimension mesurée. Easy Render exporte des fichiers GLB et USDZ pour le web et la réalité augmentée, pas de STL ni de fichier d'impression. Pour fabriquer une pièce, utilise la CAO et de vraies mesures.

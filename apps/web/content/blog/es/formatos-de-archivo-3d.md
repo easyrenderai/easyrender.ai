@@ -51,7 +51,7 @@ USDZ es el formato de RA de Apple y se basa en USD, de Pixar. La [especificació
 
 OBJ es texto plano con geometría y materiales básicos. El [manual de Blender sobre OBJ](https://docs.blender.org/manual/en/latest/files/import_export/obj.html) enumera lo que no guarda: esqueletos, luces, cámaras, objetos vacíos, jerarquías ni transformaciones. Los materiales van en un archivo MTL que apunta a las imágenes por su ruta.
 
-FBX se usa sobre todo para pasar animaciones de personajes entre programas. El [manual de Blender sobre FBX](https://docs.blender.org/manual/en/4.5/addons/import_export/scene_fbx.html) advierte de que su modelo de materiales es fijo y más simple, así que los nodos de Blender se convierten al exportar y al importar.
+FBX se usa sobre todo para pasar animaciones de personajes entre programas. El [manual de Blender sobre FBX](https://docs.blender.org/manual/en/4.5/addons/import_export/scene_fbx.html) advierte de que su modelo de materiales es fijo y más simple, así que los nodos de Blender se convierten al exportar y al importar. Cuándo enviar un OBJ y cuándo un FBX lo detalla [OBJ o FBX](/es/guias/obj-vs-fbx).
 
 ## ¿Qué formato acepta cada plataforma?
 
@@ -113,7 +113,7 @@ Blender importa y exporta GLB, glTF, OBJ, FBX y USD, así que cubre casi todas l
 
 Si partes de la foto de un producto, [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara los métodos. Easy Render te da un GLB y un USDZ de cada modelo terminado, con OBJ, FBX y BLEND como exportaciones adicionales.
 
-Para el formato de Apple, lee [qué es un archivo USDZ](/es/guias/archivo-usdz). Si dudas entre empaquetar o separar los archivos, consulta [GLB frente a glTF](/es/guias/glb-vs-gltf), y para aligerar el archivo, [cómo comprimir un GLB](/es/guias/comprimir-glb).
+Para cada formato de entrega, lee [qué es un archivo GLB](/es/guias/archivo-glb) y [qué es un archivo USDZ](/es/guias/archivo-usdz). Si dudas entre empaquetar o separar los archivos, consulta [GLB frente a glTF](/es/guias/glb-vs-gltf), y para aligerar el archivo, [cómo comprimir un GLB](/es/guias/comprimir-glb).
 
 ## Preguntas frecuentes
 

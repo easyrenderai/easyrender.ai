@@ -5,7 +5,7 @@ topic: formats
 title: "File GLB: cos'è, come aprirlo e come usarlo"
 description: "Un file GLB è un modello 3D in glTF 2.0 binario: cosa contiene, come aprirlo, controllarlo e ridurne il peso per web e Android."
 date: 2026-11-15
-updated: 2026-11-11
+updated: 2026-12-02
 author: Jorge Rodríguez
 authorType: person
 keyword: file glb
@@ -30,18 +30,17 @@ Il conteggio è verificabile: il vaso ha 14.590 triangoli, ognuno con tre indici
 
 ## Quanto pesano i GLB e cosa occupa spazio?
 
-Abbiamo analizzato allo stesso modo i sei modelli della nostra galleria di esempi. Ognuno ha una mesh, un materiale e una texture WebP da 1024 pixel, preparati per il web con glTF Transform.
+Abbiamo analizzato allo stesso modo cinque modelli della nostra galleria di esempi. Ognuno è una sola mesh con un solo materiale e una texture colore WebP da 1024 pixel, preparata per il web. La poltrona girevole, il vaso in gres e i due tavoli hanno in più mappe di rugosità e di metallicità da 512 pixel, che descrivono le loro diverse finiture.
 
 | Modello           | Peso del file (byte) | Triangoli | Texture (byte) | Quota della geometria |
 | ----------------- | -------------------- | --------- | -------------- | --------------------- |
 | Vaso in argilla   | 308.448              | 14.590    | 51.354         | 83%                   |
-| Vaso in gres      | 312.816              | 16.708    | 28.466         | 90%                   |
-| Tavolino rotondo  | 322.876              | 16.228    | 34.266         | 89%                   |
-| Poltrona girevole | 519.988              | 24.268    | 57.680         | 89%                   |
-| Poltrona bouclé   | 551.068              | 25.879    | 70.690         | 87%                   |
-| Comodino          | 1.287.432            | 69.910    | 40.628         | 97%                   |
+| Vaso in gres      | 400.792              | 16.708    | 116.214        | 71%                   |
+| Tavolino rotondo  | 326.872              | 16.228    | 38.038         | 88%                   |
+| Poltrona girevole | 680.936              | 24.268    | 218.394        | 68%                   |
+| Comodino          | 1.302.804            | 69.910    | 55.770         | 96%                   |
 
-Si dice spesso che pesano soprattutto le texture: è vero con PNG da 4096 pixel. Con WebP da 1024 pixel, come qui, la geometria non compressa rappresenta dall'83% al 97% del file e il numero di triangoli ne determina il peso.
+Si dice spesso che in un GLB pesano soprattutto le texture: è vero con PNG da 4096 pixel. Quando la texture è un WebP da 1024 pixel, come qui, la geometria non compressa rappresenta dal 68% al 96% di ogni file, e il numero di triangoli ne decide il peso.
 
 ## Cosa descrivono i materiali di un GLB?
 
@@ -66,9 +65,10 @@ Le normali richiedono 12 byte per vertice, tre numeri da 4 byte: circa 96.000 by
 Puoi aprirlo direttamente in un visualizzatore, senza convertirlo:
 
 - Nel browser trascina il file nel [Babylon.js Sandbox](https://sandbox.babylonjs.com/) o nell'[editor model-viewer](https://modelviewer.dev/editor/).
-- In Blender scegli [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html) (.glb/.gltf).
+- In Blender scegli [File, Import, glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) (.glb/.gltf).
 - Nel codice three.js e Babylon.js caricano GLB direttamente; Unity usa il [pacchetto glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.0/manual/index.html).
 - Su Android [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) apre un GLB collegato da una pagina web in 3D o AR.
+- In SketchUp Pro o Studio per desktop scegli File, Importa e il tipo GLB; i passaggi per un mobile sono in [importare un GLB in SketchUp](/it/guide/importare-mobili-3d-sketchup).
 
 AR Quick Look su iPhone e iPad usa USDZ e non apre GLB. Per offrire AR sui due sistemi, conserva entrambi i file.
 
@@ -82,7 +82,7 @@ Per ispezionarlo senza visualizzatore usa `gltf-transform inspect` di [glTF Tran
 
 Shopify accetta GLB come contenuto prodotto. Sul tuo sito, il componente open source [model-viewer](https://modelviewer.dev/) di Google lo mostra con poche righe di codice e include rotazione e zoom.
 
-GLB è usato anche per 3D sul web, videogiochi e app AR: è compatto, aperto e leggibile da molti programmi. Lo esportano Blender e la maggior parte degli strumenti di scansione e IA.
+GLB è usato anche per 3D sul web, videogiochi e app AR: è compatto, aperto e leggibile da molti programmi. Lo esportano Blender e la maggior parte degli strumenti di scansione e IA. Per mostrarlo su una pagina ospitata invece che nel negozio, le [alternative a Sketchfab](/it/guide/alternative-a-sketchfab) confrontano accesso, embed e limiti.
 
 Per AR su Android, Scene Viewer consiglia al massimo 10 MB, 100.000 triangoli e texture da 2048 pixel. Tutti i file della tabella rispettano questi valori.
 
@@ -90,14 +90,14 @@ Per AR su Android, Scene Viewer consiglia al massimo 10 MB, 100.000 triangoli e 
 
 Abbiamo provato i comandi su una copia del comodino, il modello con più triangoli della tabella, usando glTF Transform 4.5. Il numero di triangoli cambia solo con la semplificazione.
 
-| Versione del comodino                                       | Peso (byte) | Triangoli |
-| ----------------------------------------------------------- | ----------- | --------- |
-| Come mostrato sul sito                                      | 1.287.432   | 69.910    |
-| Geometria compressa con Meshopt (`gltf-transform meshopt`)  | 422.480     | 69.910    |
-| Geometria compressa con Draco (`gltf-transform draco`)      | 235.776     | 69.910    |
-| Triangoli dimezzati (`gltf-transform simplify --ratio 0.5`) | 710.072     | 34.954    |
+| Versione del comodino                                      | Peso (byte) | Triangoli |
+| ---------------------------------------------------------- | ----------- | --------- |
+| Come mostrato sul sito                                     | 1.302.804   | 69.910    |
+| Geometria compressa con Meshopt (`gltf-transform meshopt`) | 437.812     | 69.910    |
+| Geometria compressa con Draco (`gltf-transform draco`)     | 251.108     | 69.910    |
+| Semplificata (`gltf-transform simplify --ratio 0.5`)       | 1.067.956   | 55.600    |
 
-Draco ha prodotto il file più leggero, con una riduzione dell'82%. Meshopt ha ridotto il peso del 67% e ha portato il vaso in argilla da 308.448 a 135.740 byte; la sola semplificazione fa risparmiare meno spazio perché lascia la geometria non compressa.
+Draco ha prodotto il file più leggero, con una riduzione dell'81%. Meshopt ha ridotto il peso del 66% e ha portato il vaso in argilla da 308.448 a 135.740 byte; la sola semplificazione fa risparmiare meno spazio: si è fermata a 55.600 triangoli, lontano dalla metà, perché non altera la forma oltre il suo margine di errore predefinito, e lascia la geometria non compressa.
 
 Il visualizzatore deve supportare la compressione. model-viewer e three.js decodificano entrambe, ma la documentazione di Scene Viewer non elenca queste estensioni: verifica il file ovunque verrà aperto.
 
@@ -113,7 +113,7 @@ In Blender scegli File, Export, glTF 2.0 e glTF Binary (.glb), così le texture 
 
 La guida su [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta modellazione, scansione e foto. Per scegliere il metodo adatto al tuo catalogo, consulta [modelli 3D per ecommerce](/it/guide/modelli-3d-ecommerce).
 
-Easy Render fornisce GLB e USDZ per ogni modello completato da una foto, con i passaggi descritti in [creare un modello 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Il modello rappresenta forma e materiali, non misure. Il costo di ogni modello è sulla [pagina prezzi di Easy Render](/it/prezzi).
+Easy Render fornisce GLB e USDZ per ogni modello completato da una foto, con i passaggi descritti in [creare un modello 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Il costo di ogni modello è sulla [pagina prezzi di Easy Render](/it/prezzi).
 
 ## Da GLB a USDZ: servono entrambi?
 
@@ -141,7 +141,7 @@ I problemi più comuni hanno poche cause. Parti da ciò che vedi e modifica l'im
 
 ## Cosa non ti dice un file GLB?
 
-glTF usa i metri, ma le dimensioni dipendono da come è stato costruito il modello. Una foto non fornisce misure: riportale nella descrizione del prodotto.
+glTF usa i metri, ma le dimensioni dipendono da come è stato costruito il modello.
 
 Il formato non garantisce la qualità. Un file può superare il [glTF Validator](https://github.khronos.org/glTF-Validator/) e contenere una gamba deformata o una texture sfocata: per accorgertene devi guardarlo in un visualizzatore.
 
@@ -161,7 +161,7 @@ Aprilo in Blender, che importa GLB ed esporta FBX, OBJ, USD e USDZ, tra gli altr
 
 ### Perché il tuo GLB pesa tanto?
 
-Di solito per texture grandi o geometria non compressa. Nei nostri test, Draco ha ridotto un modello da 69.910 triangoli da 1.287.432 a 235.776 byte: riduci le texture a 2048 o 1024 pixel, comprimi la geometria con glTF Transform e verifica che le superfici conservino l'aspetto previsto.
+Di solito per texture grandi o geometria non compressa. Nei nostri test, Draco ha ridotto un modello da 69.910 triangoli da 1.302.804 a 251.108 byte: riduci le texture a 2048 o 1024 pixel, comprimi la geometria con glTF Transform e verifica che le superfici conservino l'aspetto previsto.
 
 ### Perché il GLB è grigio o senza texture?
 

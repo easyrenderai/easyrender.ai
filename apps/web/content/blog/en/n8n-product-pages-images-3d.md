@@ -36,9 +36,9 @@ The [n8n image-to-Shopify template](https://n8n.io/workflows/11695-generate-prod
 
 ## What should the listing package look like?
 
-Start with a familiar object so you can verify the kind of file each stage should deliver. This vase from the Easy Render gallery shows the original image, generated angle sheet and the exported model. Use these files as a reference when setting up the workflow.
+Start with a familiar object so you can verify the kind of file each stage should deliver. This vase from the Easy Render gallery has all three: the original image, a generated angle sheet and the exported model. Use these files as a reference when setting up the workflow.
 
-![Original product photo, generated angle sheet and a view of the same vase model](/blog/figures/n8n-product-pages-images-3d/photo-angles-model.jpg "Existing Easy Render sample assets. The center shows generated views and the right shows a still of the model.")
+![Generated angle sheet and a view of the same vase model](/blog/figures/n8n-product-pages-images-3d/angles-and-model.jpg "Existing Easy Render sample assets. The left shows generated views and the right shows a still of the model.")
 
 | Field to review       | Sample entry                                                |
 | --------------------- | ----------------------------------------------------------- |
@@ -52,7 +52,7 @@ Start with a familiar object so you can verify the kind of file each stage shoul
 
 ## What passed in a local n8n run?
 
-In n8n 2.48.5, we deliberately reordered the media inputs across three sample SKUs. The workflow joined records by SKU and source version, downloaded both approved public GLBs and checked their binary headers and declared lengths. It held the armchair for review because its model came from an earlier version.
+In n8n 2.48.5, we deliberately reordered the media inputs across three sample SKUs. The workflow joined records by SKU and source version, downloaded both approved public GLBs and checked their binary headers and declared lengths. It held the third SKU for review because its model came from an earlier source version.
 
 | SKU           | Source revision  | Result                               |
 | ------------- | ---------------- | ------------------------------------ |

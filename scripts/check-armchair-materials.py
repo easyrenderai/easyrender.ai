@@ -2,6 +2,10 @@
 
 Run: python3 scripts/check-armchair-materials.py [--asset-ref <git-ref>]
 The optional ref checks historical files without modifying the worktree.
+
+The guides no longer show the armchair (guide-coverage.test.ts), so its guide poster
+/blog/models/armchair.webp is gone and is not checked; the home page and the comparison pages
+still use the GLBs below.
 """
 import argparse
 import io
@@ -67,14 +71,6 @@ class ArmchairMaterials(unittest.TestCase):
                     patch = color.crop((570, 220, 720, 340)).convert("L")
                     residual = np.asarray(patch, float) - np.asarray(patch.filter(ImageFilter.GaussianBlur(1)), float)
                     self.assertGreater(np.std(residual), 2.5, "fabric detail is too blurred")
-
-    def test_poster_dimensions(self):
-        path = "apps/web/public/blog/models/armchair.webp"
-        data = (subprocess.check_output(["git", "show", f"{OPTIONS.asset_ref}:{path}"], cwd=ROOT)
-                if OPTIONS.asset_ref else (ROOT / path).read_bytes())
-        poster = Image.open(io.BytesIO(data))
-        self.assertEqual(poster.size, (960, 960))
-        self.assertEqual(poster.mode, "RGBA", "poster must work on light and dark backgrounds")
 
 
 if __name__ == "__main__":

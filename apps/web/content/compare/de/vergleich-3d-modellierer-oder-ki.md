@@ -83,7 +83,6 @@ Manche Aufträge brauchen einen Menschen, weil das Modell nach einer Vorgabe geb
 - **Animation.** Schubladen, die aufgehen, ein Klappmechanismus, eine Explosionsansicht für eine Anzeige.
 - **Spielfertige Assets.** Geriggte Modelle, Detailstufen und Einrichtung für Unity oder Unreal.
 - **Produkte, die es noch nicht gibt.** Ein Prototyp, den du vor dem ersten gefertigten Stück zeigen willst, hat kein Foto als Ausgangspunkt.
-- **Unveröffentlichte Produkte unter NDA.** Modelle von Easy Render erscheinen standardmäßig in der öffentlichen Galerie, für einen Launch, den du noch nicht zeigen darfst, passt also ein Vertrag mit einem Modellierer.
 - **Ein einzelnes Hauptstück.** Baut eine ganze Kampagne auf einem Stuhl auf, lohnt es sich, für von Hand abgestimmte Materialien zu zahlen.
 
 ## Wann ist KI aus einem Foto die richtige Wahl?

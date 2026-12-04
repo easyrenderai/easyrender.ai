@@ -5,11 +5,11 @@ topic: stores
 title: "Modelos 3D para ecommerce: cómo conseguirlos"
 description: "Modelos 3D para ecommerce: qué aporta uno a la ficha, qué archivos pide una tienda (GLB y USDZ), cuatro formas de conseguirlo y sus límites."
 date: 2026-11-15
-updated: 2026-11-30
+updated: 2026-12-02
 keyword: modelo 3d para ecommerce
 author: Jorge Rodríguez
 authorType: person
-cta: Elige una pieza con profundidad, un sillón o un aparador, y revisa todos los ángulos antes de decidir si el 3D merece la pena en tu tienda.
+cta: Elige una pieza con profundidad, un aparador o una butaca giratoria, y revisa todos los ángulos antes de decidir si el 3D merece la pena en tu tienda.
 ---
 
 Un modelo 3D para ecommerce es un archivo, normalmente GLB o USDZ, que el comprador gira en la pantalla y, en el móvil, puede ver en su casa con realidad aumentada. Las tiendas los consiguen de cuatro maneras: con un artista 3D, a partir de los archivos CAD del fabricante, escaneando el producto o con IA a partir de una sola foto.
@@ -28,13 +28,15 @@ Prueba el flujo con un producto antes de procesar un catálogo. Los pasos de Sho
 4. En Shopify, entra en Productos, selecciona el producto y añade el GLB en Multimedia con la opción de subir un archivo nuevo. Espera a que termine el procesamiento.
 5. Comprueba que el tema admite contenido 3D. Abre la tienda en móvil y escritorio y revisa textura, giro y carga. Prueba la realidad aumentada por separado en un teléfono compatible.
 
-Puedes examinar nuestro [GLB del sillón](/showcase/armchair.glb) antes de generar el tuyo. Contiene 25.879 triángulos y ocupa 622.804 bytes, medidos sobre ese archivo el 15 de noviembre de 2026. Úsalo como archivo de referencia, y pasa igualmente cada modelo tuyo por las mismas comprobaciones.
+Puedes girar el modelo de la butaca giratoria que aparece más abajo antes de generar el tuyo. Contiene 24.268 triángulos y ocupa 680.936 bytes, medidos sobre ese archivo el 2 de diciembre de 2026. Úsalo como archivo de referencia, y pasa igualmente cada modelo tuyo por las mismas comprobaciones.
 
 ## Calcula el coste por modelo utilizable
 
 Registra cada intento, los créditos cobrados, los reembolsos y si el resultado supera la revisión del producto. Divide los créditos netos consumidos entre los modelos aceptados. Un modelo generado sin errores pero con las patas incorrectas cuenta como coste, no como resultado aceptado.
 
 La generación completa estándar cuesta {{renderCredits}} créditos; consulta los [precios actuales](/es/precios) para tu moneda y plan. Las ediciones y otras operaciones pueden tener presupuestos separados. Si no aceptas ningún modelo, indica el gasto y cero modelos utilizables, sin calcular un coste por modelo.
+
+Para comparar ese coste con encargar el modelo a un modelador, [cuánto cuesta un modelo 3D de producto](/es/guias/cuanto-cuesta-un-modelo-3d) desglosa cada vía.
 
 Para automatizarlo, la [guía REST API](/es/api-imagen-a-3d) incluye ejemplos ejecutables en Python y TypeScript con consulta de estado. La [integración MCP](/es/mcp) permite usar el flujo desde agentes. Revisa primero un producto y después procesa los que superen el control de calidad.
 
@@ -43,11 +45,11 @@ Para automatizarlo, la [guía REST API](/es/api-imagen-a-3d) incluye ejemplos ej
 Una foto enseña el encuadre que elegiste tú. Un modelo 3D deja elegir al comprador: la parte de atrás de una librería, la parte de abajo de una mesa de centro, la forma del cojín de una butaca.
 
 ![Una butaca giratoria tapizada en gris en su foto de catálogo, vista desde atrás en tres cuartos](/showcase/swivel-chair.jpg "La foto de catálogo: una sola vista, desde atrás, elegida por el fotógrafo.")
-![La misma butaca giratoria gris como modelo 3D en un visor, que el comprador puede girar para ver el frente y el asiento](/showcase/swivel-chair.glb "El modelo que Easy Render generó a partir de esa foto: el comprador elige la vista. El frente es una deducción, porque la foto solo enseña la parte de atrás.")
+![La misma butaca giratoria gris como modelo 3D en un visor, que el comprador puede girar para ver el frente y el asiento](/showcase/swivel-chair.glb "El modelo que Easy Render generó a partir de esa foto: el comprador elige la vista, frente y asiento incluidos.")
 
 En iPhone y iPad, un archivo USDZ se abre en [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) y coloca el objeto en la habitación a través de la cámara. En Android, [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) de Google hace lo mismo con un GLB.
 
-La realidad aumentada enseña cómo queda una pieza en una habitación. Su tamaño sale del archivo, no de una medición: Scene Viewer lee una unidad del archivo como un metro, y un modelo generado a partir de una foto se abre con el tamaño que diga su archivo. Por eso las medidas van en el texto de la ficha.
+La realidad aumentada enseña cómo queda una pieza en una habitación. Si añades su ancho, fondo o alto en la pestaña Tamaño de Easy Render, la enseña con esas medidas.
 
 ## ¿Cómo sabes si el 3D merece la pena?
 
@@ -77,12 +79,12 @@ Las tiendas WooCommerce añaden el 3D con extensiones, como [Arty 3D Viewer](htt
 
 Shopify admite archivos grandes, pero el móvil del comprador no los quiere. Scene Viewer publica el límite más claro que conocemos, así que comparamos nuestros archivos con él.
 
-| Límite     | Lo que recomienda Scene Viewer                                 | Los seis modelos de nuestro escaparate |
-| ---------- | -------------------------------------------------------------- | -------------------------------------- |
-| Triángulos | Hasta 100.000, idealmente de 30.000 a 50.000                   | De 14.590 a 69.910                     |
-| Textura    | Como máximo 2048 × 2048                                        | Una textura de 1024 × 1024 cada uno    |
-| Materiales | Hasta 10                                                       | Uno cada uno                           |
-| Peso       | 10 MB; los modelos más grandes pueden dar una mala experiencia | De 308.448 a 1.287.432 bytes           |
+| Límite     | Lo que recomienda Scene Viewer                                 | Cinco modelos de nuestro escaparate          |
+| ---------- | -------------------------------------------------------------- | -------------------------------------------- |
+| Triángulos | Hasta 100.000, idealmente de 30.000 a 50.000                   | De 14.590 a 69.910                           |
+| Textura    | Como máximo 2048 × 2048                                        | Una textura de color de 1024 × 1024 cada uno |
+| Materiales | Hasta 10                                                       | Uno cada uno                                 |
+| Peso       | 10 MB; los modelos más grandes pueden dar una mala experiencia | De 308.448 a 1.302.804 bytes                 |
 
 Scene Viewer también enumera las extensiones de glTF que admite. Un archivo que dependa de una que no esté en la lista, como las texturas WebP, puede no abrirse. Para la RA en Android, lo más seguro es un GLB con texturas PNG o JPEG. Ábrelo en un Android de verdad antes de enlazarlo desde una ficha.
 
@@ -112,17 +114,17 @@ Veredicto: la mejor vía para piezas con textura que tienes en el almacén, como
 
 Las herramientas de imagen a 3D, como Meshy, Tripo y Easy Render, parten de una sola imagen. Es la única vía cuando tienes la foto del proveedor y no tienes acceso a la pieza. La foto solo enseña un lado, así que revisas la parte de atrás en la vista previa antes de quedarte con el modelo.
 
-![Nueve vistas de un jarrón de gres mate, dibujadas a partir de una foto de producto](/showcase/vase-angles.jpg "Una hoja de ángulos que Easy Render dibujó a partir de una foto de un jarrón de gres, sin retocar. Los objetos redondos y mates como este son el caso fácil.")
+![Cuatro renders del mismo modelo de jarrón de barro gris envejecido con anillos en relieve, girado un cuarto de vuelta entre uno y otro, sobre un suelo gris](/blog/figures/3d-models-for-ecommerce/clay-vase-model-views.webp "El modelo del jarrón de barro que Easy Render hizo a partir de una foto de producto, renderizado en Blender 5.2.3 desde cuatro lados, a un cuarto de vuelta. Los objetos redondos y mates como este son el caso fácil.")
 
-Veredicto: la vía para un catálogo hecho con fotos de proveedor. Los logos finos, los tejidos calados y un lado que la foto nunca enseñó son lo más difícil de leer en una sola imagen. Cada vía, con lo que necesita y dónde falla, está en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
+Veredicto: la vía para un catálogo hecho con fotos de proveedor. Cada vía, con lo que necesita y dónde falla, está en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 
-Si dudas entre encargarlo o partir de una foto, lee [contratar a un modelador 3D o usar IA](/es/comparativas/modelador-3d-o-ia). Dos de las herramientas se comparan de cerca en [Meshy](/es/comparativas/meshy) y [Tripo](/es/comparativas/tripo).
+Si dudas entre encargarlo o partir de una foto, lee [contratar a un modelador 3D o usar IA](/es/comparativas/modelador-3d-o-ia). Dos de las herramientas se comparan de cerca en [Meshy](/es/comparativas/meshy) y [Tripo](/es/comparativas/tripo), y el resto de generadores, en [generadores de modelos 3D con IA](/es/guias/mejores-generadores-3d-ia).
 
 ## Modelos 3D para tiendas de muebles: por dónde empezar
 
 Ordena tus productos antes de hacer un solo modelo. Puntúa cada uno con cuatro preguntas: ¿importan la parte de atrás o la profundidad?, ¿el precio es tan alto que el comprador duda?, ¿te piden más ángulos?, ¿las devoluciones mencionan el aspecto?
 
-Empieza por los cinco que más puntúen. Suele tocar un sillón, un aparador o una lámpara de pie con una pantalla de forma marcada. Los artículos planos, como una lámina enmarcada o una alfombra, ganan poco con el 3D.
+Empieza por los cinco que más puntúen. Suele tocar un aparador, una butaca giratoria o una lámpara de pie con una pantalla de forma marcada. Los artículos planos, como una lámina enmarcada o una alfombra, ganan poco con el 3D.
 
 Después prueba antes de comprometerte. Pasa un mismo producto por dos vías, por ejemplo un escaneo con el móvil y un modelo de imagen a 3D de la misma lámpara de mesa, y compáralos en un teléfono. Eso te dice más que cualquier lista de funciones.
 
@@ -154,21 +156,18 @@ Luego sube el GLB con las herramientas de tu plataforma y abre la ficha en un iP
 
 Casi todos los problemas aparecen solo en un móvil de verdad, y por eso existe el paso 6. Estos son los que hay que buscar, con su arreglo.
 
-| Síntoma                                  | Causa                                                                        | Arreglo                                                                                                                                                       |
-| ---------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No sale el botón de RA en un Android     | Scene Viewer solo carga archivos por HTTPS, o el móvil no es compatible      | Sirve el GLB por HTTPS y prueba en un segundo móvil                                                                                                           |
-| No hay RA en un iPhone desde tu web      | Falta el USDZ, o se sirve con un tipo de contenido incorrecto                | Añade el USDZ y sírvelo como model/vnd.usdz+zip, el tipo que [busca Safari](https://webkit.org/blog/8421/viewing-augmented-reality-assets-in-safari-for-ios/) |
-| La pieza se abre enorme o diminuta en RA | La RA usa el tamaño guardado en el archivo, que nunca se midió               | Pon las medidas en el texto; el comprador puede pellizcar la pantalla para cambiar el tamaño                                                                  |
-| La pieza flota sobre el suelo            | La base del modelo queda por encima de su origen                             | Lleva el origen a la base en Blender antes de exportar                                                                                                        |
-| La ficha va lenta con datos móviles      | Texturas de 4096 píxeles o geometría sin comprimir                           | Texturas de 2048 o 1024, y compresión Draco o Meshopt si el visor la admite                                                                                   |
-| El modelo se ve oscuro o sucio en RA     | Sombras horneadas en la textura, algo que Scene Viewer desaconseja           | Usa una textura sin sombras horneadas y pon Metálico a 0 si el material no lo define                                                                          |
-| El GLB no se abre en Scene Viewer        | Usa una extensión de glTF que Scene Viewer no recoge, como las texturas WebP | Exporta una versión sencilla con texturas PNG o JPEG                                                                                                          |
+| Síntoma                              | Causa                                                                        | Arreglo                                                                                                                                                       |
+| ------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No sale el botón de RA en un Android | Scene Viewer solo carga archivos por HTTPS, o el móvil no es compatible      | Sirve el GLB por HTTPS y prueba en un segundo móvil                                                                                                           |
+| No hay RA en un iPhone desde tu web  | Falta el USDZ, o se sirve con un tipo de contenido incorrecto                | Añade el USDZ y sírvelo como model/vnd.usdz+zip, el tipo que [busca Safari](https://webkit.org/blog/8421/viewing-augmented-reality-assets-in-safari-for-ios/) |
+| La pieza flota sobre el suelo        | La base del modelo queda por encima de su origen                             | Lleva el origen a la base en Blender antes de exportar                                                                                                        |
+| La ficha va lenta con datos móviles  | Texturas de 4096 píxeles o geometría sin comprimir                           | Texturas de 2048 o 1024, y compresión Draco o Meshopt si el visor la admite                                                                                   |
+| El modelo se ve oscuro o sucio en RA | Sombras horneadas en la textura, algo que Scene Viewer desaconseja           | Usa una textura sin sombras horneadas y pon Metálico a 0 si el material no lo define                                                                          |
+| El GLB no se abre en Scene Viewer    | Usa una extensión de glTF que Scene Viewer no recoge, como las texturas WebP | Exporta una versión sencilla con texturas PNG o JPEG                                                                                                          |
 
 ## ¿Cuáles son los límites del 3D en ecommerce?
 
-Un modelo generado a partir de una foto enseña forma y materiales, no medidas. Deja las dimensiones en el texto de la ficha y usa la RA como referencia visual del aspecto de la pieza.
-
-Los productos transparentes y reflectantes, como un jarrón de cristal o una lámpara cromada, cuestan con todos los métodos. Los textos y los logotipos pequeños pierden definición.
+Los productos transparentes y reflectantes, como un jarrón de cristal o una lámpara cromada, cuestan con todos los métodos.
 
 El 3D no sustituye a las fotos. Las plataformas siguen usando imágenes fijas en los resultados de búsqueda, los anuncios y las cuadrículas de categoría, así que lo básico de la [fotografía de producto para ecommerce](/es/guias/fotografia-de-producto-para-ecommerce) sigue haciendo falta.
 
@@ -190,6 +189,6 @@ Lo bastante poco para un móvil con datos. Scene Viewer de Google recomienda com
 
 Depende de la vía. Los artistas presupuestan por modelo según la complejidad, las aplicaciones de escaneo suelen cobrar una suscripción y las de IA cobran por modelo o por mes. En Easy Render la vista previa es gratis y un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). Los créditos se compran sueltos o con el plan Pro: {{proCredits}} al mes por {{proPrice}}.
 
-### ¿Qué puede comprobar el comprador al ver un producto en RA?
+### ¿El comprador puede ver un producto 3D en RA?
 
-Puede verlo en RA en la mayoría de los móviles recientes: iPhone y iPad usan AR Quick Look con USDZ, y Android usa Scene Viewer con GLB. La RA permite observar su aspecto en una habitación. Para conocer las dimensiones de la pieza, consulta la información del texto de la ficha.
+Sí, en la mayoría de los móviles recientes. iPhone y iPad abren un USDZ en AR Quick Look, y Android abre un GLB en Scene Viewer; en tu web, model-viewer ofrece las dos vías. Si añades el ancho, el fondo o el alto de la pieza en la pestaña Tamaño de Easy Render, la RA la muestra a ese tamaño.
