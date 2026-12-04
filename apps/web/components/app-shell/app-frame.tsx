@@ -1,4 +1,4 @@
-import { getDashboardStats, listRenders } from '@easyrender/core';
+import { countArchivedRenders, getDashboardStats, listRenders } from '@easyrender/core';
 import type { ReactNode } from 'react';
 import { AccountMenu } from '@/components/account-menu';
 import { SiteChrome } from '@/components/site-chrome';
@@ -32,9 +32,10 @@ export async function AppFrame({
     );
   }
   // Each read falls back on its own, so one slow or failing query never blanks the whole shell.
-  const [stats, renders, account] = await Promise.all([
+  const [stats, renders, archivedCount, account] = await Promise.all([
     getDashboardStats(user.id).catch(() => ({ total: 0, ready: 0, inFlight: 0, byAgent: 0 })),
     listRenders(user.id, LATEST).catch(() => []),
+    countArchivedRenders(user.id).catch(() => 0),
     loadHeaderAccount(user.id),
   ]);
   const data: ShellData = {
@@ -48,6 +49,7 @@ export async function AppFrame({
       status: render.status,
       createdAt: render.createdAt.toISOString(),
     })),
+    archivedCount,
     now: Date.now(),
   };
   return (

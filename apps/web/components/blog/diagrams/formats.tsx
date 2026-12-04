@@ -54,6 +54,69 @@ export const glbAnatomy = defineDiagram(
       gltfFiles: ['clay-vase.gltf', 'clay-vase.bin', 'texture.webp'],
       gltfNote: 'Trois fichiers qui ne fonctionnent qu’ensemble.',
     },
+    de: {
+      file: 'clay-vase.glb',
+      parts: {
+        json: { title: 'JSON-Block', note: 'Beschreibt Szene, Mesh und Material' },
+        indices: { title: 'Dreiecke', note: 'Welche Eckpunkte eine Fläche bilden' },
+        vertices: { title: 'Eckpunkte', note: 'Positionen und Texturkoordinaten' },
+        texture: { title: 'Textur', note: 'Ein WebP-Bild mit 1024 px' },
+      },
+      bin: 'BIN-Block: die Binärdaten',
+      gltf: 'Dasselbe Modell als glTF',
+      gltfFiles: ['clay-vase.gltf', 'clay-vase.bin', 'texture.webp'],
+      gltfNote: 'Drei Dateien, die zusammenbleiben müssen.',
+    },
+    it: {
+      file: 'clay-vase.glb',
+      parts: {
+        json: {
+          title: 'Blocco JSON',
+          note: 'Descrizione di scena, mesh e materiale',
+        },
+        indices: {
+          title: 'Triangoli',
+          note: 'Quali vertici formano ogni faccia',
+        },
+        vertices: {
+          title: 'Vertici',
+          note: 'Posizioni e coordinate della texture',
+        },
+        texture: {
+          title: 'Texture',
+          note: 'Un’immagine WebP da 1024 px',
+        },
+      },
+      bin: 'Blocco BIN: i dati binari',
+      gltf: 'Lo stesso modello in glTF',
+      gltfFiles: ['clay-vase.gltf', 'clay-vase.bin', 'texture.webp'],
+      gltfNote: 'Tre file che funzionano solo se restano insieme.',
+    },
+    pt: {
+      file: 'clay-vase.glb',
+      parts: {
+        json: {
+          title: 'Bloco JSON',
+          note: 'Descrição da cena, malha e material',
+        },
+        indices: {
+          title: 'Triângulos',
+          note: 'Os vértices de cada face',
+        },
+        vertices: {
+          title: 'Vértices',
+          note: 'Posições e coordenadas de textura',
+        },
+        texture: {
+          title: 'Textura',
+          note: 'Uma imagem WebP de 1024 px',
+        },
+      },
+      bin: 'Bloco BIN: os dados binários',
+      gltf: 'O mesmo modelo em glTF',
+      gltfFiles: ['clay-vase.gltf', 'clay-vase.bin', 'texture.webp'],
+      gltfNote: 'Três ficheiros que só funcionam em conjunto.',
+    },
   },
   function GlbAnatomy({ t }) {
     const parts = [
@@ -133,6 +196,19 @@ export const usdzAnatomy = defineDiagram(
       images: { title: 'Texturbilder', note: 'PNG- oder JPEG-Dateien, auf die die Ebene zeigt' },
       read: 'Nichts zu entpacken: das Gerät liest jede Datei direkt aus dem Archiv.',
     },
+    fr: {
+      file: 'side-table.usdz',
+      zip: 'Archive zip sans compression',
+      layer: {
+        title: 'Couche USD',
+        note: '.usdc (binaire) ou .usda (texte) : maillage, matériaux, dimensions enregistrées',
+      },
+      images: {
+        title: 'Images de texture',
+        note: 'Fichiers PNG ou JPEG liés à la couche',
+      },
+      read: 'Aucune extraction : l’appareil lit les fichiers directement dans l’archive.',
+    },
   },
   function UsdzAnatomy({ t }) {
     return (
@@ -193,6 +269,31 @@ export const quickLookPath = defineDiagram(
       ],
       size: 'AR nutzt die Größe in der Datei. Ein Modell aus einem Foto hat keine gemessene Größe.',
       android: 'Android öffnet kein USDZ: es zeigt das GLB im Scene Viewer.',
+    },
+    fr: {
+      routes: [
+        {
+          title: 'Une page web dans Safari',
+          note: 'Lien rel="ar" autour d’une image ; Safari ajoute un badge RA',
+        },
+        {
+          title: 'Un fichier dans Messages, Mail ou Fichiers',
+          note: 'Touche la pièce jointe .usdz',
+        },
+      ],
+      quickLook: 'AR Quick Look',
+      views: [
+        {
+          title: 'Vue Objet',
+          note: 'Fais-le tourner d’un doigt',
+        },
+        {
+          title: 'Vue RA',
+          note: 'Caméra activée, touche le sol pour le placer',
+        },
+      ],
+      size: 'La RA utilise la taille enregistrée dans le fichier. Un modèle issu d’une photo n’a pas de dimensions mesurées.',
+      android: 'Android n’ouvre pas les fichiers USDZ : il affiche le GLB dans Scene Viewer.',
     },
   },
   function QuickLookPath({ t }) {

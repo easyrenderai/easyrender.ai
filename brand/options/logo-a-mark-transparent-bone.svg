@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">easyrender.ai — Isometric E — icon mark</title>
+  <desc id="description">Three separated isometric faces form a cube; the stepped left face contains a lowercase e. Original hand-drawn paths; flat monochrome artwork.</desc>
+  <g fill="#ECEBE7">
+  <g id="mark">
+    <path d="M64 16L108 41L64 66L20 41Z"/>
+    <path d="M20 48L58 70V79L32 64V71L54 84V93L32 80V87L58 102V112L20 90Z"/>
+    <path d="M70 71L108 49V90L70 112Z"/>
+  </g>
+  </g>
+</svg>
