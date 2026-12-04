@@ -4,6 +4,7 @@ import {
   BROWSER_ABORT_ERRORS,
   BROWSER_EXTENSION_ERRORS,
   EXPECTED_SERVER_ERRORS,
+  isForeignStackOverflow,
   WEBGL_UNAVAILABLE_ERRORS,
 } from './sentry-noise';
 
@@ -82,4 +83,50 @@ it('drops the aborted viewer fetch and the stackless Event rejection but keeps r
     expect(isExpected(BROWSER_ABORT_ERRORS, message)).toBe(true);
   for (const message of ['TypeError: Failed to fetch', 'Error: viewer unavailable'])
     expect(isExpected(BROWSER_ABORT_ERRORS, message)).toBe(false);
+});
+
+const overflow = (...filenames: string[]) => ({
+  exception: {
+    values: [
+      {
+        type: 'RangeError',
+        value: 'Maximum call stack size exceeded.',
+        stacktrace: { frames: filenames.map((filename) => ({ filename })) },
+      },
+    ],
+  },
+});
+
+it('drops a stack overflow that no script of ours is in, as the in-app browser injects', () => {
+  expect(
+    isForeignStackOverflow(
+      overflow(
+        'app:///try',
+        'app:///r/cmx0z8s64000008l4lfk2co89',
+        'app:///r/cmx0z8s64000008l4lfk2co89',
+      ),
+    ),
+  ).toBe(true);
+});
+
+it('keeps a stack overflow with one of our chunks in its stack, and other errors', () => {
+  expect(
+    isForeignStackOverflow(
+      overflow('app:///r/abc', 'https://easyrender.ai/_next/static/immutable/chunks/10-q1.js'),
+    ),
+  ).toBe(false);
+  expect(isForeignStackOverflow(overflow())).toBe(false);
+  expect(
+    isForeignStackOverflow({
+      exception: {
+        values: [
+          {
+            type: 'TypeError',
+            value: 'x is not a function',
+            stacktrace: { frames: [{ filename: 'app:///try' }] },
+          },
+        ],
+      },
+    }),
+  ).toBe(false);
 });
