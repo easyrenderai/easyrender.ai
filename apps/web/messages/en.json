@@ -873,7 +873,6 @@
     "agent": "Agent"
   },
   "AppShell": {
-    "model": "Model",
     "navLabel": "App navigation",
     "sidebar": "Sidebar",
     "collapseSidebar": "Collapse sidebar",
@@ -888,7 +887,6 @@
       "ready": "Ready",
       "failed": "Failed"
     },
-    "breadcrumb": "Breadcrumb",
     "panel": {
       "title": "Renders",
       "ready": "Ready",

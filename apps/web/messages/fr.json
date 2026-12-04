@@ -873,7 +873,6 @@
     "agent": "Agent"
   },
   "AppShell": {
-    "model": "Modèle",
     "navLabel": "Navigation de l’app",
     "sidebar": "Barre latérale",
     "collapseSidebar": "Masquer la barre latérale",
@@ -888,7 +887,6 @@
       "ready": "Terminé",
       "failed": "Échec"
     },
-    "breadcrumb": "Fil d’Ariane",
     "panel": {
       "title": "Rendus",
       "ready": "Prêts",

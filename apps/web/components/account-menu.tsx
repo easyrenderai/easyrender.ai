@@ -53,11 +53,12 @@ function MenuLink({
 }
 
 // The signed-in account control and a menu whose first line is the balance, linking to Credits.
-// The second line buys more in the app and opens the account page in the marketing header. The
+// The next line buys more in the app and opens the account page in the marketing header. The
 // marketing header also shows the balance on the button as a pill (hidden below sm, where the phone
-// menu carries it; the number alone below md). The app top bar has no pill: the balance is in the
-// menu only (Vincent, 2026-12-02). A failed balance read leaves the pill out and keeps the Credits
-// link, with no error.
+// menu carries it; the number alone below md). The app top bar shows the balance as its own pill
+// next to the language switch (CreditsPill, Vincent, 2026-12-04), so the app menu drops its balance
+// line while that pill is there. A failed balance read leaves the pill out and keeps the Credits
+// link in the menu, with no error.
 export function AccountMenu({
   copy,
   placement,
@@ -70,6 +71,8 @@ export function AccountMenu({
   const hasPill =
     placement === 'marketing' && copy.balanceLabel !== null && copy.balanceNumber !== null;
   const creditsLabel = copy.balanceLabel ?? copy.creditsLinkLabel;
+  // In the app the balance pill links to Credits, so the menu line would only repeat it.
+  const hasCreditsLine = placement === 'marketing' || copy.balanceLabel === null;
 
   const onButtonKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -140,10 +143,12 @@ export function AccountMenu({
         )}
         onKeyDown={onListKey}
       >
-        <MenuLink href="/credits" label={creditsLabel} onChoose={() => setIsOpen(false)}>
-          <Coins aria-hidden className="size-4" />
-          <span className="font-mono tabular-nums">{creditsLabel}</span>
-        </MenuLink>
+        {hasCreditsLine && (
+          <MenuLink href="/credits" label={creditsLabel} onChoose={() => setIsOpen(false)}>
+            <Coins aria-hidden className="size-4" />
+            <span className="font-mono tabular-nums">{creditsLabel}</span>
+          </MenuLink>
+        )}
         {placement === 'app' ? (
           // Pay-as-you-go is the quickest way to add credits. The account page is one click away in
           // the left drawer, so the app menu spends its second line on buying.

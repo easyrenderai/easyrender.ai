@@ -11,7 +11,6 @@ import { BrandMark } from '@/components/brand-mark';
 import { Button } from '@/components/ui/button';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { cn } from '@/lib/utils';
-import { AppBreadcrumb } from './app-breadcrumb';
 import { LogoToggle } from './logo-toggle';
 import { ACCOUNT_NAV, APP_NAV, isActivePath, isAdminPath, isSettingsPath } from './nav';
 import { RailItem } from './rail-item';
@@ -76,11 +75,14 @@ const RAIL_KINDS: Record<string, RailKind> = {
 export function AppShell({
   data,
   account = null,
+  credits = null,
   children,
 }: {
   data: ShellData;
   // The signed-in account control, rendered by the server frame so the balance stays a server read.
   account?: ReactNode;
+  // The balance pill, rendered by the server frame from the same read. Null when the read failed.
+  credits?: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations('AppShell');
@@ -243,12 +245,13 @@ export function AppShell({
           >
             <BrandMark className="size-[1.375rem]" />
           </Link>
-          <div className="min-w-0 flex-1 xl:basis-0">
-            <AppBreadcrumb />
-          </div>
+          {/* The top bar is icons only: the rail and the page say where you are. This spacer keeps the
+              page tabs centred. */}
+          <div className="min-w-0 flex-1 xl:basis-0" />
           {/* Page tabs, centred. Pages that have none leave it empty. */}
           <div ref={setTabsNode} className="shrink-0 empty:hidden" />
           <div className="flex shrink-0 items-center justify-end gap-1 xl:flex-1 xl:basis-0">
+            {credits}
             {account}
             {!isAdmin && (
               <div className="relative">

@@ -873,7 +873,6 @@
     "agent": "Agent"
   },
   "AppShell": {
-    "model": "Modell",
     "navLabel": "App-Navigation",
     "sidebar": "Seitenleiste",
     "collapseSidebar": "Seitenleiste ausblenden",
@@ -888,7 +887,6 @@
       "ready": "Fertig",
       "failed": "Fehlgeschlagen"
     },
-    "breadcrumb": "Brotkrumen-Navigation",
     "panel": {
       "title": "Renders",
       "ready": "Fertig",
