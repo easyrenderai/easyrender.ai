@@ -207,7 +207,12 @@ export async function advance(id: string): Promise<Render | null> {
             `${render.buildQuality ? BUILD_MODEL_2.name : BUILD_MODEL.name} ${prediction.status}`,
         );
       const glb = await download(url);
-      const quality = checkGlb(glb);
+      // The angle sheet says whether a thin model is a flat product or a broken slab. The paid
+      // redraw, when there is one, is the sheet the build ran from.
+      const sheets = storedQuality(render);
+      const quality = checkGlb(glb, {
+        sheetThinness: (sheets.finalSheet ?? sheets.draftSheet)?.thinness,
+      });
       if (!quality.ok)
         throw new TerminalRenderError(`model rejected (${quality.code}): ${quality.message}`);
       const finished = await finishMaterialFidelity(glb, render);

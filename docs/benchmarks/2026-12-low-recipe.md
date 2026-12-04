@@ -40,8 +40,10 @@ makes the views agree. TRELLIS.2 Medium, Tripo and Rodin are not better on this 
   before. The `sheet_repeated_views` check still trips on the vases, with or without the rule.
 - **TRELLIS.2 Medium can return a flat slab.** On the dog it drew a plate with the photo pasted on
   it (thinnest side 0.036 of the longest). 39 real models (dog, chairs, tables, vases, statues,
-  vendor builds) all measure 0.27 or thicker, so `checkGlb` now rejects under 0.05 and the build is
-  refunded.
+  vendor builds) all measure 0.27 or thicker, so `checkGlb` refuses a thin build and the build is
+  refunded. The first version refused anything under 0.05, which also refused real flat products
+  (mirrors, rugs, framed prints); it now judges a thin build against how thin the sheet drew the
+  product.
 - **Tripo H3.1 standard ($0.30) and Rodin Gen-2 ($0.40) on the dog:** Tripo's back and head are
   distorted, Rodin's legs are thin and the head is wrong. Neither beats TRELLIS v1 from a sheet.
 - **Logo sheets that look mirrored are mostly correct:** the back of a solid letter really is
