@@ -26,6 +26,15 @@ bun run typecheck
 
 For local API development set `EXPO_PUBLIC_API_URL` to your machine's LAN address (for example `http://192.168.1.20:3000`).
 
+### BotID and the app key
+
+Production runs BotID on sign-up, sign-in and `POST /api/renders`. The app has no browser to solve it, so
+it sends `x-easyrender-app-key` with `EXPO_PUBLIC_APP_KEY`, and the server skips BotID only when it matches
+`MOBILE_APP_KEY` (set in Vercel). Both must hold the same value: create `EXPO_PUBLIC_APP_KEY` as an EAS
+environment variable (`eas env:create --name EXPO_PUBLIC_APP_KEY --environment production --visibility plaintext`).
+It is a client proof, not a secret, because the app bundle carries it. A missing or wrong key falls back to
+the BotID check. Rotate by setting a new value in Vercel and EAS and shipping a build.
+
 ## Release pipeline
 
 Two GitHub Actions workflows live in `.github/workflows/`:
