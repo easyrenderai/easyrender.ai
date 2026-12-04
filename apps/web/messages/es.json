@@ -3817,8 +3817,7 @@
       "internal": {
         "title": "Algo salió mal",
         "body": "Esa respuesta no terminó. Un paso de pago solo se ejecuta después de que lo apruebes. Inténtalo de nuevo."
-      },
-      "delete": "No se pudo eliminar el chat. Inténtalo de nuevo."
+      }
     },
     "tools": {
       "create_render": "Crear vista previa",
@@ -3838,7 +3837,8 @@
       "list_upscales": "Buscar ampliaciones",
       "polish_product_view": "Corregir una foto de producto",
       "build_from_product_views": "Crear 3D desde fotos de producto"
-    }
+    },
+    "deleteFailed": "No se pudo eliminar el chat. Inténtalo de nuevo."
   },
   "AdminInventory": {
     "renders": "Galería de renders",

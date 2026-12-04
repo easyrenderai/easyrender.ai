@@ -3440,8 +3440,7 @@
       "internal": {
         "title": "Une erreur s’est produite",
         "body": "Cette réponse ne s’est pas terminée. Une étape payante ne s’exécute qu’après ton accord. Réessaie."
-      },
-      "delete": "Impossible de supprimer la discussion. Réessaie."
+      }
     },
     "tools": {
       "create_render": "Créer l’aperçu",
@@ -3461,7 +3460,8 @@
       "list_upscales": "Chercher des agrandissements",
       "polish_product_view": "Corriger une photo produit",
       "build_from_product_views": "Créer la 3D depuis les photos produit"
-    }
+    },
+    "deleteFailed": "Impossible de supprimer la discussion. Réessaie."
   },
   "AdminInventory": {
     "renders": "Galerie des rendus",

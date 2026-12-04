@@ -3440,8 +3440,7 @@
       "internal": {
         "title": "Algo correu mal",
         "body": "Essa resposta não terminou. Um passo pago só corre depois de o aprovares. Tenta novamente."
-      },
-      "delete": "Não foi possível eliminar a conversa. Tenta de novo."
+      }
     },
     "tools": {
       "create_render": "Criar pré-visualização",
@@ -3461,7 +3460,8 @@
       "list_upscales": "Procurar ampliações",
       "polish_product_view": "Corrigir uma foto de produto",
       "build_from_product_views": "Criar 3D a partir das fotos de produto"
-    }
+    },
+    "deleteFailed": "Não foi possível eliminar a conversa. Tenta de novo."
   },
   "AdminInventory": {
     "renders": "Galeria de renders",

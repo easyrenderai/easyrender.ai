@@ -98,7 +98,7 @@ export function AgentChatList({
           </DialogHeader>
           {isDeleteFailed && (
             <Alert variant="destructive">
-              <AlertDescription>{t('errors.delete')}</AlertDescription>
+              <AlertDescription>{t('deleteFailed')}</AlertDescription>
             </Alert>
           )}
           <DialogFooter>

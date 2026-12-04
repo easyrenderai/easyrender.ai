@@ -3440,8 +3440,7 @@
       "internal": {
         "title": "Etwas ist schiefgelaufen",
         "body": "Diese Antwort wurde nicht fertig. Ein kostenpflichtiger Schritt läuft erst nach Ihrer Freigabe. Versuchen Sie es erneut."
-      },
-      "delete": "Der Chat konnte nicht gelöscht werden. Versuche es erneut."
+      }
     },
     "tools": {
       "create_render": "Vorschau erstellen",
@@ -3461,7 +3460,8 @@
       "list_upscales": "Vergrößerungen suchen",
       "polish_product_view": "Produktfoto korrigieren",
       "build_from_product_views": "3D aus Produktfotos erstellen"
-    }
+    },
+    "deleteFailed": "Der Chat konnte nicht gelöscht werden. Versuche es erneut."
   },
   "AdminInventory": {
     "renders": "Render-Galerie",

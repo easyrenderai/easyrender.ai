@@ -3440,8 +3440,7 @@
       "internal": {
         "title": "Qualcosa è andato storto",
         "body": "Quella risposta non è stata completata. Un passaggio a pagamento parte solo dopo la tua approvazione. Riprova."
-      },
-      "delete": "Impossibile eliminare la chat. Riprova."
+      }
     },
     "tools": {
       "create_render": "Crea anteprima",
@@ -3461,7 +3460,8 @@
       "list_upscales": "Cerca ingrandimenti",
       "polish_product_view": "Correggi una foto prodotto",
       "build_from_product_views": "Crea 3D dalle foto prodotto"
-    }
+    },
+    "deleteFailed": "Impossibile eliminare la chat. Riprova."
   },
   "AdminInventory": {
     "renders": "Galleria dei render",

@@ -3817,8 +3817,7 @@
       "internal": {
         "title": "Something went wrong",
         "body": "That answer did not finish. A paid step only runs after you approve it. Try again."
-      },
-      "delete": "Couldn’t delete the chat. Try again."
+      }
     },
     "tools": {
       "create_render": "Create preview",
@@ -3838,7 +3837,8 @@
       "list_upscales": "Find enlargements",
       "polish_product_view": "Fix a product photo",
       "build_from_product_views": "Build 3D from product photos"
-    }
+    },
+    "deleteFailed": "Couldn’t delete the chat. Try again."
   },
   "AdminInventory": {
     "renders": "Renders gallery",
