@@ -451,6 +451,7 @@
         "sheet_redraw": "Korrektur der Ansichten gestartet",
         "build": "3D-Build gestartet",
         "material": "Materialien geändert",
+        "size": "Größe geändert",
         "sheet_redraw_refund": "Credits für die Korrektur erstattet",
         "rebuild_standard": "In Standard neu erstellt, Credits erstattet",
         "sheet_tile": "Ansicht neu gezeichnet",
@@ -738,7 +739,8 @@
       "outOfCredits": "Kaufe weitere Credits, um die restlichen Modelle zu erstellen.",
       "someFailed": "Einige Projekte konnten nicht gestartet werden.",
       "connection": "Prüfe deine Verbindung und versuche es erneut.",
-      "sheetOutOfCredits": "Für die Ansichten reichen deine Credits nicht aus."
+      "sheetOutOfCredits": "Für die Ansichten reichen deine Credits nicht aus.",
+      "refresh": "Deine Renders konnten nicht aktualisiert werden. Wir versuchen es erneut."
     },
     "generateSheet": "Ansichten erstellen · {credits}",
     "sheetAlt": "Generierte Ansichten von {name}",
@@ -792,7 +794,8 @@
         "generic": "Der Ordner konnte nicht gespeichert werden. Versuche es erneut.",
         "move": "Das Element konnte nicht verschoben werden. Versuche es erneut."
       }
-    }
+    },
+    "failedNote": "Fehlgeschlagen. Berechnete Credits wurden erstattet."
   },
   "ProductViews": {
     "metaTitle": "Fotos · Easy Render",
@@ -859,7 +862,8 @@
       "polishRefunded": "Das Foto konnte nicht korrigiert werden. Deine Credits wurden erstattet."
     },
     "creditBalance": "Du hast {balance} Credits. Für diesen Schritt brauchst du {credits}.",
-    "buyToBuild": "Credits für das 3D-Modell kaufen"
+    "buyToBuild": "Credits für das 3D-Modell kaufen",
+    "failedShort": "Fehlgeschlagen. Credits erstattet."
   },
   "DashboardNav": {
     "overview": "Übersicht",
@@ -2245,7 +2249,8 @@
       "paidAfterCheckout": "Konten mit späterer Zahlung",
       "paidSignupFunnelScope": "Neue Konten aus bezahlter Suche im gewählten Zeitraum, gruppiert nach Kampagne des Erstkontakts. Zählt eindeutige Konten bis zum Ende des Zeitraums. Eine übernommene Vorschau kann der Registrierung vorausgehen. Checkout bedeutet eine Credit-Kaufsitzung, die nach Registrierung und Vorschau erstellt wurde; sie beweist nicht, dass Stripe geöffnet wurde. Starts von Abo-Checkouts werden hier nicht gespeichert. Spätere Zahlung ist jede positive Zahlung nach diesem Credit-Checkout, nicht zwingend für diese Sitzung. Eine Konversionsrate anonymer Besucher wird nicht abgeleitet.",
       "renderGallery": "Render-Galerie",
-      "customers": "Kunden"
+      "customers": "Kunden",
+      "definition": "Was das bedeutet"
     }
   },
   "McpLanding": {
@@ -2967,7 +2972,6 @@
   },
   "FirstModelAdmin": {
     "title": "Experiment „Erstes Modell“",
-    "description": "A: kostenlose Ansichten, bezahltes 3D. B: ein kostenloses 3D-Modell nach Bestätigung des Kontos. Die Zuteilung beginnt bei der Winkelvorschau, vor der Registrierung.",
     "start": "14-Tage-Pilot starten",
     "pause": "Neue Angebote pausieren",
     "resume": "Teilnahme fortsetzen",
@@ -2979,7 +2983,7 @@
     "ended": "Teilnahme beendet",
     "rule": "Die Stichprobe ist doppelt so groß wie das Angebotslimit und wird 50/50 verteilt. Pausieren lässt bestehende Angebote gelten. Das Limit steht nach dem Start fest; die Frist kann verlängert werden.",
     "extend": "7 Tage verlängern",
-    "cost": "Bis zu {amount} USD geschätzte Anbieterkosten für die Gruppe mit kostenlosem Modell, inklusive Vorschauen. Wiederholungen und Infrastruktur kommen hinzu.",
+    "cost": "Bis zu {amount} geschätzte Anbieterkosten für die Gruppe mit kostenlosem Modell, inklusive Vorschauen. Wiederholungen und Infrastruktur kommen hinzu.",
     "error": "Das Experiment konnte nicht aktualisiert werden. Prüfe, ob E-Mails zur Bestätigung verfügbar sind, und versuche es erneut.",
     "busy": "Wird gespeichert…",
     "window": "Beobachtungszeitraum",
@@ -2998,14 +3002,15 @@
     "economics": "Pilotsummen bisher",
     "enrolled": "Zugeteilt",
     "granted": "Kostenlose Vergaben",
-    "providerCost": "Erfasste Render-Kosten (USD)",
+    "providerCost": "Erfasste Render-Kosten",
     "revenue": "Eingenommener Umsatz",
-    "net": "Umsatz minus erfasste Render-Kosten (USD)",
+    "net": "Umsatz minus erfasste Render-Kosten",
     "costCaveat": "Diese Summen haben unterschiedlich lange Nachbeobachtungszeiten und dienen nur der Diagnose. Render-Kosten sind Schätzungen, können fehlgeschlagene Anbieterarbeit auslassen und enthalten weder Gebühren noch Infrastruktur. Währungen bleiben getrennt; es wird keine Marge über gemischte Währungen berechnet.",
     "download": "Detaillierten Bericht herunterladen",
     "pricing": "Der Bericht teilt die Kohorten außerdem nach dem bestehenden Preisexperiment auf.",
     "unknown": "Nicht verfügbar",
-    "end": "Frist für die Teilnahme"
+    "end": "Frist für die Teilnahme",
+    "groupNote": "A: kostenlose Ansichten, bezahltes 3D. B: ein kostenloses 3D-Modell nach Bestätigung des Kontos. Die Zuteilung beginnt bei der Winkelvorschau, vor der Registrierung."
   },
   "AuthService": {
     "forgotLink": "Passwort vergessen?",
@@ -3457,7 +3462,8 @@
       "list_upscales": "Vergrößerungen suchen",
       "polish_product_view": "Produktfoto korrigieren",
       "build_from_product_views": "3D aus Produktfotos erstellen"
-    }
+    },
+    "deleteFailed": "Der Chat konnte nicht gelöscht werden. Versuche es erneut."
   },
   "AdminInventory": {
     "renders": "Render-Galerie",
@@ -3555,7 +3561,6 @@
   },
   "AdminCustomers": {
     "title": "Kunden",
-    "note": "Alle Konten mit vollständiger E-Mail-Adresse. Nur für Admins. Adresse kopieren oder die Liste als CSV exportieren. Die Marketing-Einwilligung zeigt, ob die Person Werbe-E-Mails zugestimmt hat: Nur „Abonniert“ darf sie erhalten.",
     "search": "Nach E-Mail oder Name suchen",
     "searchAction": "Suchen",
     "exportCsv": "CSV exportieren",
@@ -3613,7 +3618,8 @@
     "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
     "privateNote": "Private Notiz",
     "rating": "Bewertung",
-    "paid": "Bezahlt"
+    "paid": "Bezahlt",
+    "marketingNote": "Die Marketing-Einwilligung zeigt, ob die Person Werbe-E-Mails zugestimmt hat: Nur „Abonniert“ darf sie erhalten."
   },
   "BuyerOutreach": {
     "write": "Schreiben",
@@ -3662,5 +3668,10 @@
         "body": "{greeting}\n\nich bin Jorge von easyrender. Ich habe gesehen, dass du {piece} gut bewertet hast, und wollte dir danken.\n\nErzählst du mir, wofür du es nutzt? Onlineshop, Katalog, etwas anderes? Und wenn dir etwas fehlt oder zu viel ist, interessiert mich das auch.\n\nNoch etwas: Wäre es für dich in Ordnung, wenn ich deine Meinung auf der Website zitiere, mit oder ohne Namen?\n\nDanke,\nJorge\n\nWenn du lieber keine Mails mehr von mir möchtest, sag einfach Bescheid."
       }
     }
+  },
+  "AppState": {
+    "loading": "Wird geladen",
+    "loadError": "Diese Seite konnte nicht geladen werden",
+    "retry": "Erneut versuchen"
   }
 }

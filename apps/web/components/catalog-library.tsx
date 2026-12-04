@@ -138,6 +138,8 @@ export function CatalogLibrary({
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [building, setBuilding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // True while the last poll could not read the list, so a stale status is not taken for a live one.
+  const [isStale, setIsStale] = useState(false);
   const [dragging, setDragging] = useState(false);
   const dragDepth = useRef(0);
   const [viewerReady, setViewerReady] = useState(false);
@@ -170,7 +172,10 @@ export function CatalogLibrary({
     const run = (async () => {
       try {
         const response = await fetch('/api/renders', { cache: 'no-store' });
-        if (!response.ok) return;
+        if (!response.ok) {
+          setIsStale(true);
+          return;
+        }
         const data = (await response.json()) as {
           renders: LibraryItemView[];
           balance: number;
@@ -181,8 +186,10 @@ export function CatalogLibrary({
         setItems(data.renders);
         setFolders(data.folders);
         setBalance(data.balance);
+        setIsStale(false);
       } catch {
         // The next poll retries.
+        setIsStale(true);
       }
     })();
     polling.current = run;
@@ -610,7 +617,7 @@ export function CatalogLibrary({
           <Upload className="size-4" />
           {t('upload')}
         </Button>
-        {generate}
+        {total > 0 && generate}
       </div>
       {/* A phone: one row holds the actions and the filters, so the first tile is right below. */}
       <div className="flex items-center gap-2 md:hidden">
@@ -624,7 +631,7 @@ export function CatalogLibrary({
         >
           <Upload />
         </Button>
-        <div className="flex min-w-0 flex-1 *:min-w-0 *:flex-1">{generate}</div>
+        <div className="flex min-w-0 flex-1 *:min-w-0 *:flex-1">{total > 0 && generate}</div>
         {total > 0 && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -695,6 +702,15 @@ export function CatalogLibrary({
         )}
       </div>
 
+      {isStale && (
+        <p
+          role="status"
+          className="flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm"
+        >
+          <AlertCircle className="size-4 shrink-0" />
+          {t('errors.refresh')}
+        </p>
+      )}
       {notice && (
         <p className="flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm">
           <AlertCircle className="size-4 shrink-0" />
@@ -791,7 +807,7 @@ export function CatalogLibrary({
                 href={`/r/${item.id}`}
                 photo={`/api/renders/${item.id}/source`}
                 title={renderTitle(item) || t('untitled')}
-                status={t(`status.${item.status}`)}
+                status={item.status === 'failed' ? t('failedNote') : t(`status.${item.status}`)}
                 isFailed={item.status === 'failed'}
                 isRetrying={retrying.includes(item.id)}
                 onRetry={() => retryItem(item)}

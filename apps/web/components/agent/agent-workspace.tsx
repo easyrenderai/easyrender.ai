@@ -139,11 +139,13 @@ export function AgentWorkspace({
     if (chatId) await runTurn(chatId, 'approvals', { toolUseId: approval.toolUseId, decision });
   }
 
+  // Resolves true once the chat is gone, so the dialog knows whether to close.
   async function remove(id: string) {
-    const response = await fetch(`/api/agent/chats/${id}`, { method: 'DELETE' });
-    if (!response.ok) return;
+    const response = await fetch(`/api/agent/chats/${id}`, { method: 'DELETE' }).catch(() => null);
+    if (!response?.ok) return false;
     setChats((current) => current.filter((chat) => chat.id !== id));
     if (id === chatId) router.push('/agent');
+    return true;
   }
 
   const rows = toRows(messages);

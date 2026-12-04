@@ -124,8 +124,11 @@ CLI (`components.json` is configured), then edit.
 - Colour modifiers use the usual `/5 /10 /20 /40 /50 /60 /70 /80 /90` stops.
 
 Admin analytics adds semantic `success` for favorable KPI deltas (paired with arrows and text),
-and five muted `chart-*` data-series tokens in `globals.css`. These are data encodings, not
-chrome accents. Chart series also use labels, legends and dashed previous-period lines.
+and five `chart-*` data-series tokens in `globals.css`: one muted hue each (blue, green, amber,
+pink, coral) at the same lightness, so no series reads as another on carbon. These are data
+encodings, not chrome accents. Each series takes the next token in order and is also named
+directly on its line, never by colour alone; legends and toggles carry the same dot, and the
+previous period is dashed.
 
 ## Typography
 

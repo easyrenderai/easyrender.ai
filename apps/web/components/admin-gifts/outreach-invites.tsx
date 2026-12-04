@@ -30,6 +30,22 @@ export async function OutreachInvites({ campaign, page }: { campaign: string; pa
   ]);
   const { invites, total, redeemed, completed, page: current, pages } = results;
   const date = (value: Date) => formatter.dateTime(value, { dateStyle: 'medium' });
+  const actions = (invite: (typeof invites)[number]) =>
+    invite.status === 'pending' && (
+      <div className="flex items-center gap-2">
+        <Button size="sm" variant="ghost" asChild>
+          <Link href={`/invite/${invite.id}`} prefetch={false}>
+            {t('open')}
+          </Link>
+        </Button>
+        <form action={cancelOutreachInvite}>
+          <Input type="hidden" name="id" value={invite.id} />
+          <Button size="sm" type="submit" variant="ghost">
+            {t('revoke')}
+          </Button>
+        </form>
+      </div>
+    );
 
   return (
     <Card>
@@ -105,48 +121,43 @@ export async function OutreachInvites({ campaign, page }: { campaign: string; pa
             <TableHeader>
               <TableRow>
                 <TableHead>{t('recipient')}</TableHead>
-                <TableHead>{t('campaign')}</TableHead>
-                <TableHead>{t('credits')}</TableHead>
+                <TableHead className="hidden sm:table-cell">{t('campaign')}</TableHead>
+                <TableHead className="hidden sm:table-cell">{t('credits')}</TableHead>
                 <TableHead>{t('status')}</TableHead>
-                <TableHead>{t('firstModel')}</TableHead>
-                <TableHead>{t('actions')}</TableHead>
+                <TableHead className="hidden sm:table-cell">{t('firstModel')}</TableHead>
+                <TableHead className="hidden sm:table-cell">{t('actions')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {invites.map((invite) => (
                 <TableRow key={invite.id}>
-                  <TableCell>{invite.recipientEmail ?? '—'}</TableCell>
-                  <TableCell>
+                  <TableCell className="whitespace-normal break-all">
+                    {invite.recipientEmail ?? '—'}
+                    {/* A phone has no room for a column each: the campaign sits under the person. */}
+                    <div className="text-xs text-muted-foreground sm:hidden">
+                      {invite.campaign} · {formatter.number(invite.amount)}
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     {invite.campaign}
                     <div className="font-mono text-xs text-muted-foreground">
                       {invite.id.slice(0, 13).toUpperCase()}
                     </div>
                   </TableCell>
-                  <TableCell>{formatter.number(invite.amount)}</TableCell>
+                  <TableCell className="hidden sm:table-cell">
+                    {formatter.number(invite.amount)}
+                  </TableCell>
                   <TableCell>
                     {t(invite.status)}
                     {invite.status === 'pending' && (
                       <div className="text-xs text-muted-foreground">{date(invite.expiresAt)}</div>
                     )}
+                    <div className="sm:hidden">{actions(invite)}</div>
                   </TableCell>
-                  <TableCell>{invite.firstModelAt ? date(invite.firstModelAt) : '—'}</TableCell>
-                  <TableCell>
-                    {invite.status === 'pending' && (
-                      <div className="flex items-center gap-2">
-                        <Button size="sm" variant="ghost" asChild>
-                          <Link href={`/invite/${invite.id}`} prefetch={false}>
-                            {t('open')}
-                          </Link>
-                        </Button>
-                        <form action={cancelOutreachInvite}>
-                          <Input type="hidden" name="id" value={invite.id} />
-                          <Button size="sm" type="submit" variant="ghost">
-                            {t('revoke')}
-                          </Button>
-                        </form>
-                      </div>
-                    )}
+                  <TableCell className="hidden sm:table-cell">
+                    {invite.firstModelAt ? date(invite.firstModelAt) : '—'}
                   </TableCell>
+                  <TableCell className="hidden sm:table-cell">{actions(invite)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -157,31 +168,41 @@ export async function OutreachInvites({ campaign, page }: { campaign: string; pa
         {pages > 1 && (
           <nav
             aria-label={t('pageNumber', { page: current, pages })}
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-wrap items-center justify-between gap-3"
           >
-            {current > 1 && (
-              <Button asChild variant="outline" size="sm">
-                <Link
-                  href={{ pathname: PANEL_PATH, query: { campaign, page: current - 1 } }}
-                  prefetch={false}
-                >
-                  {t('previous')}
-                </Link>
-              </Button>
-            )}
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm tabular-nums text-muted-foreground">
               {t('pageNumber', { page: current, pages })}
             </p>
-            {current < pages && (
-              <Button asChild variant="outline" size="sm">
-                <Link
-                  href={{ pathname: PANEL_PATH, query: { campaign, page: current + 1 } }}
-                  prefetch={false}
-                >
+            <div className="flex gap-2">
+              {current > 1 ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link
+                    href={{ pathname: PANEL_PATH, query: { campaign, page: current - 1 } }}
+                    prefetch={false}
+                  >
+                    {t('previous')}
+                  </Link>
+                </Button>
+              ) : (
+                <Button variant="outline" size="sm" disabled>
+                  {t('previous')}
+                </Button>
+              )}
+              {current < pages ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link
+                    href={{ pathname: PANEL_PATH, query: { campaign, page: current + 1 } }}
+                    prefetch={false}
+                  >
+                    {t('next')}
+                  </Link>
+                </Button>
+              ) : (
+                <Button variant="outline" size="sm" disabled>
                   {t('next')}
-                </Link>
-              </Button>
-            )}
+                </Button>
+              )}
+            </div>
           </nav>
         )}
       </CardContent>

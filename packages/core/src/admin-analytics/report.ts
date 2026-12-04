@@ -194,7 +194,16 @@ export function buildReport(
     ...finance.subscriptions.map((p) => p.currency),
   ]);
   if (!currencySet.size) currencySet.add('USD');
-  const currencies = [...currencySet];
+  // The currency that earned the most in range comes first, not the one seen first: an older sale in
+  // another currency would otherwise lead the cards and leave every chart empty while revenue exists.
+  // The charts and the overview line draw `currencies[0]`. Ties keep the order they were seen in.
+  const grossByCurrency = new Map<string, number>();
+  for (const p of payments)
+    grossByCurrency.set(p.currency, (grossByCurrency.get(p.currency) ?? 0) + p.gross);
+  const currencies = [...currencySet].sort(
+    (a, b) => (grossByCurrency.get(b) ?? 0) - (grossByCurrency.get(a) ?? 0),
+  );
+  const chartCurrency = currencies[0];
   const isMulti = currencies.length > 1;
   const firstSheet = new Map<string, string>(),
     firstModel = new Map<string, string>(),
@@ -328,7 +337,7 @@ export function buildReport(
           revenue: 0,
         })),
       ...payments
-        .filter((p) => p.currency === currencies[0])
+        .filter((p) => p.currency === chartCurrency)
         .map((p) => ({
           date: bucket(p.at, range.granularity, range.timezone),
           signups: 0,
@@ -368,7 +377,7 @@ export function buildReport(
     row.previousRevenue = sum(
       finance.payments.filter(
         (p) =>
-          p.currency === currencies[0] &&
+          p.currency === chartCurrency &&
           within(p.at, range.previousStart, range.previousEnd) &&
           bucket(new Date(Date.parse(p.at) + offset), range.granularity, range.timezone) ===
             row.date,
@@ -594,17 +603,17 @@ export function buildReport(
           kind: 'area',
           rows: series,
           series: ['revenue', 'signups', 'previousRevenue', 'previousSignups'],
-          currency: currencies[0],
+          currency: chartCurrency,
         },
         { key: 'funnel', kind: 'bar', rows: funnelRows, series: ['count'] },
         {
           key: 'incomeDistribution',
           kind: 'donut',
           rows: productRows
-            .filter((r) => r.currency === currencies[0])
+            .filter((r) => r.currency === chartCurrency)
             .map((r) => ({ name: r.product, value: r.gross })),
           series: ['value'],
-          currency: currencies[0],
+          currency: chartCurrency,
         },
       );
       view.tables.push(
@@ -630,17 +639,25 @@ export function buildReport(
           quality,
         ),
       );
-      const chartRows = groups(
-        revenueTime.filter((r) => r.currency === currencies[0]),
-        (r) => r.date,
-      )
+      // A test-pricing sale (`payg:test`) is the same product as its control. Series are the
+      // products actually sold, biggest first, so top-ups and Shopify packs show up too.
+      const family = (product: string) => product.replace(/:test$/, '');
+      const inChart = revenueTime.filter((r) => r.currency === chartCurrency);
+      const chartProducts = [
+        ...groups(inChart, (r) => family(r.product)).map(
+          ([product, rr]) => [product, sum(rr, (r) => r.gross)] as const,
+        ),
+      ]
+        .sort((a, b) => b[1] - a[1])
+        .map(([product]) => product);
+      const chartRows = groups(inChart, (r) => r.date)
         .map(([date, rr]) => ({
           date,
           ...Object.fromEntries(
-            ['payg', ...PLAN_IDS].map((p) => [
+            chartProducts.map((p) => [
               p,
               sum(
-                rr.filter((r) => r.product === p),
+                rr.filter((r) => family(r.product) === p),
                 (r) => r.gross,
               ),
             ]),
@@ -651,8 +668,8 @@ export function buildReport(
         key: 'revenueTime',
         kind: 'bar',
         rows: chartRows,
-        series: ['payg', ...PLAN_IDS],
-        currency: currencies[0],
+        series: chartProducts,
+        currency: chartCurrency,
       });
       view.tables.push(
         table(
@@ -852,17 +869,17 @@ export function buildReport(
           {
             key: 'channels',
             kind: 'bar',
-            rows: rows.filter((r) => r.currency === currencies[0]),
+            rows: rows.filter((r) => r.currency === chartCurrency),
             series: ['signups', 'paying'],
           },
           {
             key: 'channelRevenue',
             kind: 'donut',
             rows: rows
-              .filter((r) => r.currency === currencies[0])
+              .filter((r) => r.currency === chartCurrency)
               .map((r) => ({ name: r.name, value: r.revenue })),
             series: ['value'],
-            currency: currencies[0],
+            currency: chartCurrency,
           },
         );
       }
@@ -932,7 +949,7 @@ export function buildReport(
         finance.payments.filter(
           (p) =>
             p.userId === u.id &&
-            p.currency === currencies[0] &&
+            p.currency === chartCurrency &&
             Date.parse(p.at) < Date.parse(range.end),
         ),
         (p) => p.gross,
@@ -951,7 +968,7 @@ export function buildReport(
         ],
         cohorts(members, range.end, range.timezone).map((row) => ({
           ...row,
-          currency: currencies[0],
+          currency: chartCurrency,
         })),
         'mixed',
         'proxy',
@@ -1155,10 +1172,10 @@ export function buildReport(
                 (l) => l.delta,
               ),
               revenue: sum(
-                payments.filter((p) => p.userId === id && p.currency === currencies[0]),
+                payments.filter((p) => p.userId === id && p.currency === chartCurrency),
                 (p) => p.gross,
               ),
-              currency: currencies[0],
+              currency: chartCurrency,
               lastActive:
                 rr
                   .map((r) => iso(r.updatedAt))

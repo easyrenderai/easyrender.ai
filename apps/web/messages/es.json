@@ -451,6 +451,7 @@
         "sheet_redraw": "Corrección de las vistas iniciada",
         "build": "Creación 3D iniciada",
         "material": "Materiales cambiados",
+        "size": "Tamaño cambiado",
         "sheet_redraw_refund": "Créditos devueltos por la corrección",
         "rebuild_standard": "Rehecho en Estándar, créditos devueltos",
         "sheet_tile": "Vista redibujada",
@@ -738,7 +739,8 @@
       "outOfCredits": "Te has quedado sin créditos. Compra más para generar el resto.",
       "someFailed": "Algunos elementos no se pudieron iniciar",
       "connection": "Algunos elementos no se pudieron iniciar. Revisa tu conexión y vuelve a intentarlo.",
-      "sheetOutOfCredits": "No tienes créditos suficientes para una hoja de ángulos. Compra más para continuar."
+      "sheetOutOfCredits": "No tienes créditos suficientes para una hoja de ángulos. Compra más para continuar.",
+      "refresh": "No pudimos actualizar tus renders. Lo intentamos de nuevo."
     },
     "generateSheet": "Ángulos · {credits}",
     "sheetAlt": "Todos los ángulos de {name}",
@@ -792,7 +794,8 @@
         "generic": "No se pudo guardar la carpeta. Inténtalo de nuevo.",
         "move": "No se pudo mover el elemento. Inténtalo de nuevo."
       }
-    }
+    },
+    "failedNote": "Error. Si se cobró algún crédito, se devolvió."
   },
   "ProductViews": {
     "metaTitle": "Fotos · Easy Render",
@@ -859,7 +862,8 @@
       "polishRefunded": "No hemos podido corregir la foto. Te hemos devuelto los créditos."
     },
     "creditBalance": "Tienes {balance} créditos. Este paso requiere {credits}.",
-    "buyToBuild": "Comprar créditos para crear el modelo 3D"
+    "buyToBuild": "Comprar créditos para crear el modelo 3D",
+    "failedShort": "Error. Créditos devueltos."
   },
   "DashboardNav": {
     "overview": "Resumen",
@@ -2161,7 +2165,8 @@
       "paidAfterCheckout": "Cuentas con pago posterior",
       "paidSignupFunnelScope": "Cuentas nuevas de búsqueda de pago en el periodo, agrupadas por campaña de primera visita. Cuenta cuentas únicas hasta el final del periodo. Una preview reclamada puede ser anterior al registro. Checkout significa una sesión de compra de créditos creada después del registro y de la preview; no demuestra que se abrió Stripe. No incluye los inicios de checkout de suscripción. Pago posterior es cualquier pago positivo después de ese checkout, no necesariamente de esa sesión. No se infiere una tasa de conversión de visitantes anónimos.",
       "renderGallery": "Galería de renders",
-      "customers": "Clientes"
+      "customers": "Clientes",
+      "definition": "Qué significa"
     }
   },
   "CreditInvite": {
@@ -3452,7 +3457,6 @@
   },
   "FirstModelAdmin": {
     "title": "Experimento del primer modelo",
-    "description": "A: ángulos gratis y 3D de pago. B: un modelo 3D gratis tras verificar la cuenta. El reparto empieza en la vista de ángulos, antes del registro.",
     "start": "Iniciar piloto de 14 días",
     "pause": "Pausar nuevas ofertas",
     "resume": "Reanudar incorporaciones",
@@ -3464,7 +3468,7 @@
     "ended": "Cupo cerrado",
     "rule": "La muestra es el doble del cupo, repartida al 50/50. Pausar respeta las ofertas existentes. El cupo se fija al iniciar; la fecha límite se puede alargar.",
     "extend": "Alargar 7 días",
-    "cost": "Hasta {amount} USD de coste estimado de proveedor para el grupo gratuito, incluidas las vistas previas. Reintentos e infraestructura van aparte.",
+    "cost": "Hasta {amount} de coste estimado de proveedor para el grupo gratuito, incluidas las vistas previas. Reintentos e infraestructura van aparte.",
     "error": "No se pudo actualizar el experimento. Comprueba el envío de emails de verificación y vuelve a intentarlo.",
     "busy": "Guardando…",
     "window": "Ventana de observación",
@@ -3483,14 +3487,15 @@
     "economics": "Totales del piloto hasta hoy",
     "enrolled": "Asignados",
     "granted": "Modelos bonificados",
-    "providerCost": "Coste de renders registrado (USD)",
+    "providerCost": "Coste de renders registrado",
     "revenue": "Ingresos cobrados",
-    "net": "Ingresos menos coste de renders registrado (USD)",
+    "net": "Ingresos menos coste de renders registrado",
     "costCaveat": "Estos totales tienen tiempos de seguimiento distintos y solo sirven de diagnóstico. Los costes son estimaciones, pueden omitir trabajo fallido del proveedor y no incluyen comisiones ni infraestructura. Las monedas se separan; no se calcula un margen combinado.",
     "download": "Descargar informe detallado",
     "pricing": "El informe también separa las cohortes por el experimento de precios existente.",
     "unknown": "No disponible",
-    "end": "Fin de incorporaciones"
+    "end": "Fin de incorporaciones",
+    "groupNote": "A: ángulos gratis y 3D de pago. B: un modelo 3D gratis tras verificar la cuenta. El reparto empieza en la vista de ángulos, antes del registro."
   },
   "ActivationErrors": {
     "unreadable": "No hemos podido leer esta foto. Elige otro archivo.",
@@ -3834,7 +3839,8 @@
       "list_upscales": "Buscar ampliaciones",
       "polish_product_view": "Corregir una foto de producto",
       "build_from_product_views": "Crear 3D desde fotos de producto"
-    }
+    },
+    "deleteFailed": "No se pudo eliminar el chat. Inténtalo de nuevo."
   },
   "AdminInventory": {
     "renders": "Galería de renders",
@@ -3932,7 +3938,6 @@
   },
   "AdminCustomers": {
     "title": "Clientes",
-    "note": "Todas las cuentas con su correo completo. Solo para administradores. Copia una dirección o exporta la lista en CSV. El consentimiento de marketing indica si la persona aceptó recibir correos promocionales: solo «Suscrito» puede recibirlos.",
     "search": "Buscar por correo o nombre",
     "searchAction": "Buscar",
     "exportCsv": "Exportar CSV",
@@ -3990,7 +3995,8 @@
     "saveError": "No se pudo guardar. Inténtalo de nuevo.",
     "privateNote": "Nota privada",
     "rating": "Valoración",
-    "paid": "Pagado"
+    "paid": "Pagado",
+    "marketingNote": "El consentimiento de marketing indica si la persona aceptó recibir correos promocionales: solo «Suscrito» puede recibirlos."
   },
   "BuyerOutreach": {
     "write": "Escribir",
@@ -4039,5 +4045,10 @@
         "body": "{greeting}\n\nSoy Jorge, de easyrender. He visto que le diste buena nota a {piece} y quería darte las gracias.\n\n¿Me cuentas para qué lo estás usando? ¿Tienda online, catálogo, otra cosa? Y si hay algo que te sobre o te falte, también me interesa.\n\nUna cosa más: ¿te importaría que citara tu opinión, con tu nombre o sin él, en la web?\n\nGracias,\nJorge\n\nSi prefieres que no te escriba, dímelo y no lo hago más."
       }
     }
+  },
+  "AppState": {
+    "loading": "Cargando",
+    "loadError": "No se pudo cargar esta página",
+    "retry": "Inténtalo de nuevo"
   }
 }

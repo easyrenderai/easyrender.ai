@@ -451,6 +451,7 @@
         "sheet_redraw": "Correzione delle viste avviata",
         "build": "Creazione 3D avviata",
         "material": "Materiali modificati",
+        "size": "Dimensioni modificate",
         "sheet_redraw_refund": "Crediti per la correzione restituiti",
         "rebuild_standard": "Rifatto in Standard, crediti restituiti",
         "sheet_tile": "Vista ridisegnata",
@@ -738,7 +739,8 @@
       "outOfCredits": "Acquista altri crediti per creare i modelli rimanenti.",
       "someFailed": "Non è stato possibile avviare alcuni progetti.",
       "connection": "Controlla la connessione e riprova.",
-      "sheetOutOfCredits": "Non hai abbastanza crediti per creare le viste."
+      "sheetOutOfCredits": "Non hai abbastanza crediti per creare le viste.",
+      "refresh": "Non siamo riusciti ad aggiornare i tuoi render. Riproviamo."
     },
     "generateSheet": "Crea le viste · {credits}",
     "sheetAlt": "Viste generate di {name}",
@@ -792,7 +794,8 @@
         "generic": "Impossibile salvare la cartella. Riprova.",
         "move": "Impossibile spostare l’elemento. Riprova."
       }
-    }
+    },
+    "failedNote": "Non riuscito. Gli eventuali crediti addebitati sono stati restituiti."
   },
   "ProductViews": {
     "metaTitle": "Foto · Easy Render",
@@ -859,7 +862,8 @@
       "polishRefunded": "Non siamo riusciti a correggere la foto. Ti abbiamo restituito i crediti."
     },
     "creditBalance": "Hai {balance} crediti. Per questo passaggio ne servono {credits}.",
-    "buyToBuild": "Acquista crediti per creare il modello 3D"
+    "buyToBuild": "Acquista crediti per creare il modello 3D",
+    "failedShort": "Non riuscito. Crediti restituiti."
   },
   "DashboardNav": {
     "overview": "Panoramica",
@@ -2245,7 +2249,8 @@
       "paidAfterCheckout": "Account con pagamento successivo",
       "paidSignupFunnelScope": "Nuovi account da ricerca a pagamento nella finestra selezionata, raggruppati per campagna del primo contatto. Conta gli account unici fino alla fine del periodo. Un’anteprima associata può precedere la registrazione. Per checkout si intende una sessione di acquisto crediti creata dopo registrazione e anteprima; non prova che Stripe sia stato aperto. Gli avvii di checkout degli abbonamenti non sono memorizzati qui. Per pagamento successivo si intende qualsiasi pagamento positivo dopo quel checkout di crediti, non necessariamente per quella sessione. Non si deduce alcun tasso di conversione dei visitatori anonimi.",
       "renderGallery": "Galleria dei render",
-      "customers": "Clienti"
+      "customers": "Clienti",
+      "definition": "Cosa significa"
     }
   },
   "McpLanding": {
@@ -2967,7 +2972,6 @@
   },
   "FirstModelAdmin": {
     "title": "Esperimento «primo modello»",
-    "description": "A: angolazioni gratuite, 3D a pagamento. B: un modello 3D gratuito dopo la verifica dell’account. L’assegnazione inizia all’anteprima degli angoli, prima della registrazione.",
     "start": "Avvia il pilota di 14 giorni",
     "pause": "Metti in pausa le nuove offerte",
     "resume": "Riprendi le iscrizioni",
@@ -2979,7 +2983,7 @@
     "ended": "Iscrizioni chiuse",
     "rule": "Il campione è il doppio del limite di offerte, assegnato 50/50. La pausa rispetta le offerte esistenti. Il limite è fisso dopo l’avvio; la scadenza può essere prorogata.",
     "extend": "Proroga di 7 giorni",
-    "cost": "Fino a {amount} USD di costo stimato del fornitore per il gruppo con modello gratuito, anteprime incluse. Nuovi tentativi e infrastruttura sono extra.",
+    "cost": "Fino a {amount} di costo stimato del fornitore per il gruppo con modello gratuito, anteprime incluse. Nuovi tentativi e infrastruttura sono extra.",
     "error": "Non è stato possibile aggiornare l’esperimento. Controlla la disponibilità dell’e-mail di verifica e riprova.",
     "busy": "Salvataggio in corso…",
     "window": "Finestra di osservazione",
@@ -2998,14 +3002,15 @@
     "economics": "Totali del pilota finora",
     "enrolled": "Assegnati",
     "granted": "Concessioni gratuite",
-    "providerCost": "Costo di render registrato (USD)",
+    "providerCost": "Costo di render registrato",
     "revenue": "Ricavi incassati",
-    "net": "Ricavi meno costo di render registrato (USD)",
+    "net": "Ricavi meno costo di render registrato",
     "costCaveat": "Questi totali hanno tempi di osservazione diseguali e servono solo alla diagnosi. I costi di render sono stime, possono omettere il lavoro fallito del fornitore ed escludono commissioni e infrastruttura. Le valute restano separate; non viene calcolato alcun margine tra valute miste.",
     "download": "Scarica il report dettagliato",
     "pricing": "Il report suddivide inoltre le coorti secondo l’esperimento di prezzo esistente.",
     "unknown": "Non disponibile",
-    "end": "Scadenza delle iscrizioni"
+    "end": "Scadenza delle iscrizioni",
+    "groupNote": "A: angolazioni gratuite, 3D a pagamento. B: un modello 3D gratuito dopo la verifica dell’account. L’assegnazione inizia all’anteprima degli angoli, prima della registrazione."
   },
   "AuthService": {
     "forgotLink": "Hai dimenticato la password?",
@@ -3457,7 +3462,8 @@
       "list_upscales": "Cerca ingrandimenti",
       "polish_product_view": "Correggi una foto prodotto",
       "build_from_product_views": "Crea 3D dalle foto prodotto"
-    }
+    },
+    "deleteFailed": "Impossibile eliminare la chat. Riprova."
   },
   "AdminInventory": {
     "renders": "Galleria dei render",
@@ -3555,7 +3561,6 @@
   },
   "AdminCustomers": {
     "title": "Clienti",
-    "note": "Tutti gli account con l'e-mail completa. Solo per amministratori. Copia un indirizzo o esporta l'elenco in CSV. Il consenso marketing indica se la persona ha accettato le e-mail promozionali: solo «Iscritto» può riceverle.",
     "search": "Cerca per e-mail o nome",
     "searchAction": "Cerca",
     "exportCsv": "Esporta CSV",
@@ -3613,7 +3618,8 @@
     "saveError": "Salvataggio non riuscito. Riprova.",
     "privateNote": "Nota privata",
     "rating": "Valutazione",
-    "paid": "Pagato"
+    "paid": "Pagato",
+    "marketingNote": "Il consenso marketing indica se la persona ha accettato le e-mail promozionali: solo «Iscritto» può riceverle."
   },
   "BuyerOutreach": {
     "write": "Scrivi",
@@ -3662,5 +3668,10 @@
         "body": "{greeting}\n\nsono Jorge di easyrender. Ho visto che hai valutato bene {piece} e volevo ringraziarti.\n\nMi racconti per cosa lo usi? Negozio online, catalogo, altro? E se c'è qualcosa di troppo o che ti manca, mi interessa.\n\nUn'ultima cosa: ti dispiace se cito il tuo parere sul sito, con o senza il tuo nome?\n\nGrazie,\nJorge\n\nSe preferisci che non ti scriva più, dimmelo e non lo farò."
       }
     }
+  },
+  "AppState": {
+    "loading": "Caricamento",
+    "loadError": "Impossibile caricare questa pagina",
+    "retry": "Riprova"
   }
 }

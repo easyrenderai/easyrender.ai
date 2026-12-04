@@ -170,7 +170,14 @@ describe('exporting a render to another 3D format', () => {
     const [request] = aws.conversions;
     const source = aws.objects.get(request.sourceKey)?.bytes ?? new Uint8Array();
     expect(readGlbMaterials(source)).toEqual([
-      { index: 0, name: null, baseColor: [0.5, 0.25, 1], roughness: 0.3, metalness: 0.1 },
+      {
+        index: 0,
+        name: null,
+        baseColor: [0.5, 0.25, 1],
+        roughness: 0.3,
+        metalness: 0.1,
+        hasShine: true,
+      },
     ]);
   });
 
