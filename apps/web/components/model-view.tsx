@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { MaterialPanel } from '@/components/material-panel';
 import { ModelViewer } from '@/components/model-viewer';
+import { PhotosPanel } from '@/components/photos-panel';
 import { RenderNextSteps } from '@/components/render-next-steps';
 import { SizePanel } from '@/components/size-panel';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { captureBrowser } from '@/lib/analytics/browser';
 import { captureArOpened } from '@/lib/analytics/funnel';
+import { cn } from '@/lib/utils';
 
 function save(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -55,6 +57,7 @@ export function ModelView({
   nextStepsHref,
   isArEnabled = true,
   feedback,
+  photos,
 }: {
   src: string;
   name: string;
@@ -69,6 +72,8 @@ export function ModelView({
   isArEnabled?: boolean;
   /** Optional owner feedback, below the editing tools so it never pushes them down the page. */
   feedback?: ReactNode;
+  /** Set for the owner: what a set of product photos costs and what they can spend. */
+  photos?: { credits: number; balance: number };
 }) {
   const t = useTranslations('Render');
   // Set when the owner saves a size: the model is then loaded again at that size.
@@ -208,10 +213,11 @@ export function ModelView({
       {downloads}
       {editableRenderId && nextStepsHref ? (
         <Tabs defaultValue="materials" className="gap-4">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className={cn('grid w-full', photos ? 'grid-cols-4' : 'grid-cols-3')}>
             <TabsTrigger value="materials">{t('tabs.materials')}</TabsTrigger>
             <TabsTrigger value="size">{t('tabs.size')}</TabsTrigger>
             <TabsTrigger value="use">{t('tabs.use')}</TabsTrigger>
+            {photos && <TabsTrigger value="photos">{t('tabs.photos')}</TabsTrigger>}
           </TabsList>
           {/* Kept mounted so an unsaved material edit survives a visit to the other tab. */}
           <TabsContent value="materials" forceMount className="data-[state=inactive]:hidden">
@@ -223,6 +229,15 @@ export function ModelView({
           <TabsContent value="use">
             <RenderNextSteps createHref={nextStepsHref} />
           </TabsContent>
+          {photos && (
+            <TabsContent value="photos">
+              <PhotosPanel
+                renderId={editableRenderId}
+                credits={photos.credits}
+                balance={photos.balance}
+              />
+            </TabsContent>
+          )}
         </Tabs>
       ) : (
         editableRenderId && (

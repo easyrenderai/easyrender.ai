@@ -410,6 +410,18 @@ export const openapi = {
         requestBody: imageBody,
       },
     },
+    '/api/renders/{id}/product-views': {
+      post: {
+        ...operation(
+          'createProductViewsFromRender',
+          'Create a paid product-view set from the photo of an owned render',
+          ['spend'],
+          ref('ViewSet'),
+          201,
+        ),
+        parameters: [id],
+      },
+    },
     '/api/product-views/{id}': {
       get: {
         ...operation(

@@ -464,7 +464,8 @@
       "history": "History",
       "materials": "Materials",
       "use": "Use it",
-      "size": "Size"
+      "size": "Size",
+      "photos": "Photos"
     },
     "review": {
       "title": "What should I check before building?",
@@ -800,13 +801,8 @@
   "ProductViews": {
     "metaTitle": "Photos · Easy Render",
     "title": "Product photos",
-    "choose": "Choose a product photo",
-    "noteLabel": "Describe the product (optional)",
-    "notePlaceholder": "Matte black metal frame, oak seat",
     "create": "Create product photos · {credits} credits",
     "buyCredits": "Buy credits to make product views",
-    "recents": "Your product photos",
-    "empty": "No product photos yet. Upload a photo to create your first set.",
     "untitled": "Untitled product",
     "viewsReady": "{count} views ready",
     "progress": "{ready} of {total} views ready",
@@ -854,7 +850,6 @@
       "duplicate": "looks like another view"
     },
     "errors": {
-      "unreadable": "Could not read this photo",
       "create": "Could not make the product views. Try again in a minute.",
       "polish": "Could not polish this view. Try again in a minute.",
       "render": "Could not start the 3D render.",
@@ -871,10 +866,8 @@
     "connectors": "Connectors",
     "credits": "Credits",
     "account": "Account",
-    "views": "Photos",
     "profile": "Profile",
-    "admin": "Admin",
-    "agent": "Agent"
+    "admin": "Admin"
   },
   "AppShell": {
     "navLabel": "App navigation",
@@ -939,8 +932,7 @@
       "byAgents": "By agents",
       "balance": "Balance",
       "sheet": "Angle sheet",
-      "build": "Build 3D",
-      "agent": "Ask in plain words. Previews are free and paid steps ask first."
+      "build": "Build 3D"
     },
     "toggleContext": "Toggle parts panel",
     "context": {
@@ -3758,19 +3750,35 @@
     "step3": "See every angle"
   },
   "Agent": {
-    "metaTitle": "Agent · Easy Render",
+    "title": "Agent",
+    "close": "Close",
+    "loading": "Loading…",
     "chats": "Chats",
     "newChat": "New chat",
     "noChats": "No chats yet",
+    "page": {
+      "overview": "Overview",
+      "library": "Library",
+      "render": "Render",
+      "renderNamed": "Render · {name}",
+      "credits": "Credits",
+      "account": "Account",
+      "connectors": "Connectors",
+      "admin": "Admin",
+      "other": "Easy Render"
+    },
     "untitled": "New chat",
     "deleteChat": "Delete chat",
     "deleteTitle": "Delete this chat?",
     "deleteBody": "The messages are removed. Renders the agent made stay in your Library.",
     "cancel": "Cancel",
-    "emptyTitle": "What should we make?",
     "suggestions": {
+      "latest": "Show my latest renders",
       "credits": "What do my credits buy?",
-      "library": "Show my latest renders"
+      "building": "Which of my renders are still building?",
+      "status": "How is this render doing?",
+      "next": "What is the next step and what does it cost?",
+      "balance": "How many credits do I have?"
     },
     "attach": "Attach a photo",
     "removePhoto": "Remove photo",
@@ -3792,9 +3800,6 @@
     "approveFree": "{action}",
     "decline": "Not now",
     "addCredits": "Add credits",
-    "unavailableTitle": "The agent is not available yet",
-    "unavailableBody": "Chat with the agent is being set up. Everything else in the app works as usual.",
-    "toLibrary": "Open Library",
     "errors": {
       "insufficient_credits": {
         "title": "You are out of credits",

@@ -10,7 +10,7 @@ import {
   listEdits,
   toView,
 } from '@easyrender/core';
-import { isBuildQuality } from '@easyrender/harness/pricing';
+import { isBuildQuality, PRODUCT_VIEWS_CREDITS } from '@easyrender/harness/pricing';
 import { Globe, Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -193,6 +193,7 @@ export default async function RenderPage({ params, searchParams }: PageProps<'/r
       owner={isOwner}
       canExport={isModelExportEnabled()}
       initialQuality={typeof quality === 'string' && isBuildQuality(quality) ? quality : 'low'}
+      photosCredits={PRODUCT_VIEWS_CREDITS}
     />
   );
 }

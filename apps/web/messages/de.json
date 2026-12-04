@@ -464,7 +464,8 @@
       "history": "Verlauf",
       "materials": "Materialien",
       "use": "Verwenden",
-      "size": "Größe"
+      "size": "Größe",
+      "photos": "Fotos"
     },
     "review": {
       "title": "Was sollte ich vor dem 3D-Aufbau prüfen?",
@@ -800,13 +801,8 @@
   "ProductViews": {
     "metaTitle": "Fotos · Easy Render",
     "title": "Produktfotos",
-    "choose": "Produktfotos auswählen",
-    "noteLabel": "Produkt beschreiben (optional)",
-    "notePlaceholder": "Mattschwarzes Metallgestell, Sitzfläche aus Eiche",
     "create": "Produktfotos erstellen · {credits} Credits",
     "buyCredits": "Credits für Produktfotos kaufen",
-    "recents": "Deine Produktfotos",
-    "empty": "Noch keine Produktfotos. Lade ein Foto hoch, um anzufangen.",
     "untitled": "Produkt ohne Titel",
     "viewsReady": "{count} Ansichten fertig",
     "progress": "{ready} von {total} Ansichten fertig",
@@ -854,7 +850,6 @@
       "duplicate": "Einer anderen Ansicht sehr ähnlich"
     },
     "errors": {
-      "unreadable": "Das Foto konnte nicht gelesen werden.",
       "create": "Die Fotos konnten nicht erstellt werden. Versuche es erneut.",
       "polish": "Das Foto konnte nicht korrigiert werden. Versuche es erneut.",
       "render": "Das 3D-Modell konnte nicht gestartet werden.",
@@ -871,10 +866,8 @@
     "connectors": "Verbindungen",
     "credits": "Credits",
     "account": "Konto",
-    "views": "Fotos",
     "profile": "Profil",
-    "admin": "Verwaltung",
-    "agent": "Agent"
+    "admin": "Verwaltung"
   },
   "AppShell": {
     "navLabel": "App-Navigation",
@@ -939,8 +932,7 @@
       "byAgents": "Von Agenten",
       "balance": "Guthaben",
       "sheet": "Winkelblatt",
-      "build": "3D erstellen",
-      "agent": "Fragen Sie in eigenen Worten. Vorschauen sind kostenlos, kostenpflichtige Schritte fragen vorher."
+      "build": "3D erstellen"
     },
     "toggleContext": "Teilebereich ein- oder ausblenden",
     "context": {
@@ -3381,19 +3373,35 @@
     "step3": "Jeden Blickwinkel ansehen"
   },
   "Agent": {
-    "metaTitle": "Agent · Easy Render",
+    "title": "Agent",
+    "close": "Schließen",
+    "loading": "Wird geladen…",
     "chats": "Chats",
     "newChat": "Neuer Chat",
     "noChats": "Noch keine Chats",
+    "page": {
+      "overview": "Übersicht",
+      "library": "Bibliothek",
+      "render": "Render",
+      "renderNamed": "Render · {name}",
+      "credits": "Credits",
+      "account": "Konto",
+      "connectors": "Verbindungen",
+      "admin": "Verwaltung",
+      "other": "Easy Render"
+    },
     "untitled": "Neuer Chat",
     "deleteChat": "Chat löschen",
     "deleteTitle": "Diesen Chat löschen?",
     "deleteBody": "Die Nachrichten werden entfernt. Renders, die der Agent erstellt hat, bleiben in Ihrer Bibliothek.",
     "cancel": "Abbrechen",
-    "emptyTitle": "Was sollen wir erstellen?",
     "suggestions": {
+      "latest": "Zeig meine letzten Renders",
       "credits": "Was bekomme ich für meine Credits?",
-      "library": "Zeig meine letzten Renders"
+      "building": "Welche meiner Renders werden noch erstellt?",
+      "status": "Wie weit ist dieses Render?",
+      "next": "Was ist der nächste Schritt und was kostet er?",
+      "balance": "Wie viele Credits habe ich?"
     },
     "attach": "Foto anhängen",
     "removePhoto": "Foto entfernen",
@@ -3415,9 +3423,6 @@
     "approveFree": "{action}",
     "decline": "Jetzt nicht",
     "addCredits": "Credits hinzufügen",
-    "unavailableTitle": "Der Agent ist noch nicht verfügbar",
-    "unavailableBody": "Der Chat mit dem Agent wird eingerichtet. Alles andere in der App funktioniert wie gewohnt.",
-    "toLibrary": "Bibliothek öffnen",
     "errors": {
       "insufficient_credits": {
         "title": "Ihre Credits sind aufgebraucht",

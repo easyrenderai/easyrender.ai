@@ -88,6 +88,7 @@ export function RenderView({
   canExport = false,
   sampleDownload,
   initialQuality = 'low',
+  photosCredits,
   packs = null,
   checkout = null,
   hasFeedback = false,
@@ -105,6 +106,8 @@ export function RenderView({
   sampleDownload?: string;
   /** The quality picked in the prompt bar, shown selected on the build button. */
   initialQuality?: BuildQuality;
+  /** What a set of product photos costs, from the price list. The Photos tab needs it. */
+  photosCredits?: number;
   /** What the build button needs to open the credit packs in place. Without it, it links to Credits. */
   packs?: { variant: PricingVariant; rate: ReturnType<typeof topupPricing> } | null;
   /** The owner's return from buying those packs: the result is read from the database on the server. */
@@ -411,6 +414,11 @@ export function RenderView({
         exportsUrl={owner && signedIn && canExport ? `${base}/exports` : null}
         editableRenderId={owner ? render.id : undefined}
         nextStepsHref={owner ? newHref : undefined}
+        photos={
+          owner && signedIn && photosCredits !== undefined
+            ? { credits: photosCredits, balance }
+            : undefined
+        }
         feedback={
           owner && signedIn && !hasFeedback ? (
             <ModelFeedback key={render.id} renderId={render.id} />

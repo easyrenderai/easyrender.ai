@@ -227,6 +227,7 @@ file, so it is not scaled.
 | Endpoint                                             | Behavior                                                                                                                     |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `POST /api/product-views`                            | Paid image-to-view-set creation; returns 201 and a view-set ID.                                                              |
+| `POST /api/renders/{id}/product-views`               | Paid product-view set from the photo of an owned render; no upload. Returns 201 and a view-set ID.                           |
 | `GET /api/product-views`                             | Recent owned sets and balance. This collection is not cursor-paginated.                                                      |
 | `GET /api/product-views/{id}`                        | Poll a view set; includes per-view readiness and operation costs.                                                            |
 | `POST .../{id}/views/{view}/polish`                  | Paid revision of one view, with `{note}`.                                                                                    |

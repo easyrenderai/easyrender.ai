@@ -1,8 +1,7 @@
 'use client';
 
 import type { AgentChatSummary } from '@easyrender/core';
-import { MessagesSquare, Plus, Trash2 } from 'lucide-react';
-import Link from 'next/link';
+import { MessagesSquare, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -17,20 +16,17 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
-// The person's chats, latest first. In the left drawer on a wide screen and in a dialog on a phone.
+// The person's chats, latest first, in a dialog opened from the sidebar's top row.
 export function AgentChatList({
   chats,
   activeId,
-  onNew,
+  onSelect,
   onDelete,
-  onPick,
 }: {
   chats: AgentChatSummary[];
   activeId: string | null;
-  onNew: () => void;
+  onSelect: (id: string) => void;
   onDelete: (id: string) => Promise<boolean>;
-  // Called after a chat is chosen, so a dialog can close itself.
-  onPick?: () => void;
 }) {
   const t = useTranslations('Agent');
   const [toDelete, setToDelete] = useState<AgentChatSummary | null>(null);
@@ -38,35 +34,26 @@ export function AgentChatList({
   const [isDeleteFailed, setIsDeleteFailed] = useState(false);
   return (
     <div className="flex h-full flex-col gap-3 p-3">
-      <Button
-        variant="outline"
-        className="w-full"
-        onClick={() => {
-          onNew();
-          onPick?.();
-        }}
-      >
-        <Plus />
-        {t('newChat')}
-      </Button>
       {chats.length === 0 ? (
         <p className="px-1 text-sm text-muted-foreground">{t('noChats')}</p>
       ) : (
         <ul className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
           {chats.map((chat) => (
             <li key={chat.id} className="group relative">
-              <Link
-                href={`/agent/${chat.id}`}
-                aria-current={chat.id === activeId ? 'page' : undefined}
-                onClick={() => onPick?.()}
+              <Button
+                variant="ghost"
+                aria-current={chat.id === activeId ? 'true' : undefined}
+                onClick={() => onSelect(chat.id)}
                 className={cn(
-                  'flex items-center gap-2 rounded-lg px-2 py-2 pr-9 text-sm outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                  'h-9 w-full justify-start gap-2 px-2 pr-9 font-normal',
                   chat.id === activeId && 'bg-accent',
                 )}
               >
-                <MessagesSquare className="size-4 shrink-0 text-muted-foreground" />
-                <span className="min-w-0 flex-1 truncate">{chat.title ?? t('untitled')}</span>
-              </Link>
+                <MessagesSquare className="text-muted-foreground" />
+                <span className="min-w-0 flex-1 truncate text-left">
+                  {chat.title ?? t('untitled')}
+                </span>
+              </Button>
               <Button
                 variant="ghost"
                 size="icon-sm"

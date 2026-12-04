@@ -1,6 +1,6 @@
 'use client';
 
-import type { LibraryFolderView, LibraryItemView, RenderView } from '@easyrender/core';
+import type { LibraryFolderView, LibraryItemView, RenderView, ViewSetView } from '@easyrender/core';
 import {
   AlertCircle,
   Box,
@@ -36,6 +36,7 @@ import {
   MoveDialog,
 } from '@/components/library-folder-dialogs';
 import { type FolderScope, LibraryPanel } from '@/components/library-panel';
+import { LibraryPhotoSets } from '@/components/library-photo-sets';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -109,6 +110,7 @@ export function CatalogLibrary({
   initial,
   initialFolders,
   initialBalance,
+  photoSets = [],
   renderCredits,
   sheetCredits,
 }: {
@@ -116,6 +118,8 @@ export function CatalogLibrary({
   initial: LibraryItemView[];
   initialFolders: LibraryFolderView[];
   initialBalance: number;
+  // Sets of product photos, listed after the renders.
+  photoSets?: ViewSetView[];
   renderCredits: number;
   sheetCredits: number;
 }) {
@@ -831,10 +835,12 @@ export function CatalogLibrary({
                 }
               />
             ))}
+            {isShowingUploads && <LibraryPhotoSets sets={photoSets} />}
           </div>
-          {visible.length === 0 && !(isShowingUploads && uploads.length > 0) && (
-            <p className="py-12 text-center text-sm text-muted-foreground">{t('emptyView')}</p>
-          )}
+          {visible.length === 0 &&
+            !(isShowingUploads && (uploads.length > 0 || photoSets.length > 0)) && (
+              <p className="py-12 text-center text-sm text-muted-foreground">{t('emptyView')}</p>
+            )}
         </>
       )}
       {nameDialog && (
