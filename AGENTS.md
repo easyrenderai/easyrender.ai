@@ -191,7 +191,7 @@ opening an issue: `gh issue list --state all --search "<keywords>"`. Full rules:
 - Kind of work is the native issue type (Bug, Feature, Task), set by the issue form. Never a label.
 - Priority is the native org Issue Field `Priority` (P0 to P3), shown on the board. Never a label.
   Every board item has one, epics included.
-- Status is the project field: Backlog, In Progress, Human Review, Done, Deferred.
+- Status is the project field: Backlog, In Progress, Review, Done, Deferred.
 - Parent and child use native sub-issues. An epic moves to In Progress when its first child starts.
 - File with the forms in `.github/ISSUE_TEMPLATE`. Acceptance criteria are EARS (`WHEN ... THE
   SYSTEM SHALL ...`). No YAML frontmatter in issue bodies.
