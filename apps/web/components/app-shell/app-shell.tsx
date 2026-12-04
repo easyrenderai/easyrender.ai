@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { cn } from '@/lib/utils';
 import { LogoToggle } from './logo-toggle';
-import { ACCOUNT_NAV, APP_NAV, isActivePath, isAdminPath, isSettingsPath } from './nav';
+import { ACCOUNT_NAV, APP_NAV, isActivePath, isSettingsPath } from './nav';
 import { RailItem } from './rail-item';
 import { RailPreview } from './rail-preview';
 import { RendersPanel } from './renders-panel';
@@ -69,8 +69,8 @@ const RAIL_KINDS: Record<string, RailKind> = {
 // The signed-in app: a thin rail of destinations that peek at their page on hover, then the page
 // in one rounded block. Left drawer: the renders list. Right drawer: what a page offers as its
 // context (a render's parts). Both drawers resize by dragging, remember their width, and collapse.
-// Settings pages (Account, Credits, Connectors) put their own list in the left drawer. Overview and
-// admin are full pages with no drawers. Below `md` the rail becomes a bottom bar and the drawers
+// Settings pages (Account, Credits, Connectors) put their own list in the left drawer. Overview is a
+// full page with no drawers. Below `md` the rail becomes a bottom bar and the drawers
 // are hidden.
 export function AppShell({
   data,
@@ -91,16 +91,14 @@ export function AppShell({
   const isMd = useMediaQuery(MD_QUERY);
   const isXl = useMediaQuery(XL_QUERY);
   const { setLeftNode, setRightNode, setTabsNode, hasRightContext, slot } = usePanelSlotState();
-  const isAdmin = isAdminPath(pathname);
   const isLibrary = pathname === '/library' || pathname.startsWith('/library/');
   const isAgent = pathname === '/agent' || pathname.startsWith('/agent/');
   // Overview is one focused upload, so it has no renders drawer (that list was a second scrollbar
-  // beside the page; the Library has the renders). Admin is a full page too.
+  // beside the page; the Library has the renders).
   const isOverview = pathname === '/dashboard';
   const isSettings = isSettingsPath(pathname);
-  const isFullPage = isAdmin || isOverview;
-  const hasLeft = isMd && !isFullPage;
-  const hasRight = isXl && !isFullPage && hasRightContext;
+  const hasLeft = isMd && !isOverview;
+  const hasRight = isXl && !isOverview && hasRightContext;
 
   const leftRef = usePanelRef();
   const rightRef = usePanelRef();
@@ -146,20 +144,14 @@ export function AppShell({
   const inFlight = data.renders.filter((render) => isInFlight(render.status)).length;
   const accountNav = ACCOUNT_NAV;
 
-  // `w-full`: settings, admin and phone pages sit in a plain flex row, not a resizable panel. Without
+  // `w-full`: settings and phone pages sit in a plain flex row, not a resizable panel. Without
   // it the scroll container shrinks to the content column and its scrollbar floats mid-page.
   const page = (
     // overflow-x is clip, not auto: a chart, date field or tooltip that paints past the column
     // must not open a horizontal scroller. iOS Safari scrolls that scroller to keep the tooltip
     // in view and the page slides left under the header.
     <main className="h-full w-full min-w-0 overflow-x-clip overflow-y-auto">
-      <div
-        className={cn(
-          'mx-auto flex min-h-full min-w-0 flex-col px-4 py-6 sm:px-6 lg:py-8',
-          // Admin tables and charts need more room than the app's pages.
-          isAdmin ? 'max-w-[90rem]' : 'max-w-5xl',
-        )}
-      >
+      <div className="mx-auto flex min-h-full min-w-0 max-w-5xl flex-col px-4 py-6 sm:px-6 lg:py-8">
         {children}
       </div>
     </main>
@@ -175,8 +167,8 @@ export function AppShell({
         aria-label={t('navLabel')}
         className="relative z-30 hidden w-14 shrink-0 flex-col items-center gap-1 py-3 md:flex"
       >
-        {/* With a drawer on the page the logo is its toggle. Overview and admin have none, so the
-            logo stays the link home there. */}
+        {/* With a drawer on the page the logo is its toggle. Overview has none, so the logo
+            stays the link home there. */}
         {hasLeft ? (
           <LogoToggle
             isOpen={isLeftOpen}
@@ -253,13 +245,11 @@ export function AppShell({
           <div className="flex shrink-0 items-center justify-end gap-1 xl:flex-1 xl:basis-0">
             {credits}
             {account}
-            {!isAdmin && (
-              <div className="relative">
-                <Suspense>
-                  <AppLocalePicker />
-                </Suspense>
-              </div>
-            )}
+            <div className="relative">
+              <Suspense>
+                <AppLocalePicker />
+              </Suspense>
+            </div>
             {hasRight && (
               <Button
                 variant="ghost"
@@ -277,7 +267,7 @@ export function AppShell({
 
         <div className="flex min-h-0 flex-1 overflow-hidden border-t bg-background md:mr-2 md:mb-2 md:rounded-lg md:border">
           <PanelSlotProvider value={panelSlot}>
-            {isMd && !isFullPage ? (
+            {isMd && !isOverview ? (
               <ResizablePanelGroup
                 orientation="horizontal"
                 id={LAYOUT_KEY}
