@@ -1,0 +1,92 @@
+[
+  {
+    "photo": "david",
+    "candidate": "hunyuan31",
+    "ok": false,
+    "note": "Prediction failed: Async prediction failed: Exception: API Error (ResourceInsufficient): Resources are insufficient. (failed twice: run 1 and one retry)",
+    "seconds": 163,
+    "costUsd": 0.5,
+    "bytes": 0
+  },
+  {
+    "photo": "david",
+    "candidate": "t2-high",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 321.331774069,
+    "costUsd": 0.4498644836966,
+    "bytes": 18723420
+  },
+  {
+    "photo": "david",
+    "candidate": "t2-mid",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 254.796415227,
+    "costUsd": 0.3567149813178,
+    "bytes": 6768892
+  },
+  {
+    "photo": "david",
+    "candidate": "trellis1",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 28.627190686,
+    "costUsd": 0.0400780669604,
+    "bytes": 3712820
+  },
+  {
+    "photo": "thinker",
+    "candidate": "t2-high",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 301.599463229,
+    "costUsd": 0.42223924852059996,
+    "bytes": 18064012
+  },
+  {
+    "photo": "thinker",
+    "candidate": "t2-mid",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 222.517354447,
+    "costUsd": 0.3115242962258,
+    "bytes": 7263992
+  },
+  {
+    "photo": "thinker",
+    "candidate": "trellis1",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 37.573212765,
+    "costUsd": 0.052602497871,
+    "bytes": 4997852
+  },
+  {
+    "photo": "venus",
+    "candidate": "t2-high",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 417.996141466,
+    "costUsd": 0.5851945980523999,
+    "bytes": 18567856
+  },
+  {
+    "photo": "venus",
+    "candidate": "t2-mid",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 111.706693865,
+    "costUsd": 0.156389371411,
+    "bytes": 7246600
+  },
+  {
+    "photo": "venus",
+    "candidate": "trellis1",
+    "ok": true,
+    "note": "valid GLB",
+    "seconds": 27.30014171,
+    "costUsd": 0.038220198393999996,
+    "bytes": 3921000
+  }
+]

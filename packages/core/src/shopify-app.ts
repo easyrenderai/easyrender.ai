@@ -14,6 +14,7 @@ import { AppError } from './errors';
 import {
   decryptToken,
   ensureShop,
+  isShopAccount,
   listShopProducts,
   type ShopifyProduct,
   signLinkState,
@@ -54,29 +55,32 @@ export type ShopifyProductRow = {
   isSelectable: boolean;
 };
 
-export type ShopifyOverview =
-  | { isLinked: false; linkUrl: string }
-  | {
-      isLinked: true;
-      // Products that still need a model and have a photo, what that costs and the owner's balance.
-      eligible: number;
-      noPhoto: number;
-      quote: CatalogQuote;
-      summary: CatalogSummary;
-      balance: number;
-      // The credit packs sold through Shopify billing, and whether one is waiting for Shopify.
-      packs: ShopifyPack[];
-      hasPendingPurchase: boolean;
-      // One row per active product: the master grid.
-      products: ShopifyProductRow[];
-    };
+export type ShopifyOverview = {
+  // Who pays: the account the app made for the shop, or an easyrender account a merchant connected.
+  account: 'shop' | 'linked';
+  // Where an existing easyrender customer connects their account. Only offered on the shop's own
+  // account: it never sells credits, so the app sends nobody off Shopify to pay.
+  linkUrl: string | null;
+  // Products that still need a model and have a photo, what that costs and the owner's balance.
+  eligible: number;
+  noPhoto: number;
+  quote: CatalogQuote;
+  summary: CatalogSummary;
+  balance: number;
+  // The credit packs sold through Shopify billing, and whether one is waiting for Shopify.
+  packs: ShopifyPack[];
+  hasPendingPurchase: boolean;
+  // One row per active product: the master grid.
+  products: ShopifyProductRow[];
+};
 
 // A product is done, or on its way, in these states; failed and needs_info are retried.
 const SETTLED = new Set(['ready', 'queued', 'drafting', 'building', 'needs_credits']);
 
 async function open(shop: string, sessionToken: string, fetchImpl: Fetch) {
   const row = await ensureShop(shop, sessionToken, fetchImpl);
-  return { row, accessToken: decryptToken(row.accessToken) };
+  if (!row.userId) throw new AppError('This store has no account yet', 500, 'no_account');
+  return { row, userId: row.userId, accessToken: decryptToken(row.accessToken) };
 }
 
 async function plan(scope: CatalogScope, products: ShopifyProduct[], only?: ReadonlySet<string>) {
@@ -176,14 +180,9 @@ export async function shopifyOverview(
   sessionToken: string,
   fetchImpl: Fetch = fetch,
 ): Promise<ShopifyOverview> {
-  const { row, accessToken } = await open(shop, sessionToken, fetchImpl);
-  if (!row.userId) {
-    return {
-      isLinked: false,
-      linkUrl: `${config.appUrl()}/shopify/connect?${new URLSearchParams({ shop, state: signLinkState(shop) })}`,
-    };
-  }
-  const scope: CatalogScope = { userId: row.userId, platform: 'shopify', store: shop };
+  const { userId, accessToken } = await open(shop, sessionToken, fetchImpl);
+  const isOwn = await isShopAccount(shop, userId);
+  const scope: CatalogScope = { userId, platform: 'shopify', store: shop };
   // A pack the merchant just approved in Shopify is credited before the balance is read.
   const waitingPurchases = await settlePendingPurchases(shop, fetchImpl);
   const [products, catalog] = await Promise.all([
@@ -204,10 +203,13 @@ export async function shopifyOverview(
 
   const { items, noPhoto } = await plan(scope, products);
   return {
-    isLinked: true,
+    account: isOwn ? 'shop' : 'linked',
+    linkUrl: isOwn
+      ? `${config.appUrl()}/shopify/connect?${new URLSearchParams({ shop, state: signLinkState(shop) })}`
+      : null,
     eligible: items.length,
     noPhoto,
-    quote: await quoteCatalog(row.userId, items.length),
+    quote: await quoteCatalog(userId, items.length),
     summary: catalog.summary,
     balance: catalog.balance,
     packs: shopifyPacks(),
@@ -231,9 +233,8 @@ export async function shopifyGenerate(
   input: { approvedCredits: number; isFirst: boolean; externalIds?: string[] },
   fetchImpl: Fetch = fetch,
 ): Promise<{ sent: number; remaining: number }> {
-  const { row, accessToken } = await open(shop, sessionToken, fetchImpl);
-  if (!row.userId) throw new AppError('Connect an easyrender account first', 409, 'not_linked');
-  const scope: CatalogScope = { userId: row.userId, platform: 'shopify', store: shop };
+  const { userId, accessToken } = await open(shop, sessionToken, fetchImpl);
+  const scope: CatalogScope = { userId, platform: 'shopify', store: shop };
   const { items } = await plan(
     scope,
     await listShopProducts(shop, accessToken, fetchImpl),
@@ -241,7 +242,7 @@ export async function shopifyGenerate(
   );
   if (items.length === 0) return { sent: 0, remaining: 0 };
 
-  const quote = await quoteCatalog(row.userId, items.length);
+  const quote = await quoteCatalog(userId, items.length);
   if (input.isFirst && quote.totalCredits > input.approvedCredits) {
     throw new AppError(
       'The price changed. Reload the page and check it again.',
