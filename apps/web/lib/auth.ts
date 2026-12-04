@@ -23,7 +23,7 @@ import {
 import { nextCookies } from 'better-auth/next-js';
 import { privacyRegion } from '@/lib/analytics/privacy-region';
 import { BOT_BLOCKED_CODE, BOT_BLOCKED_MESSAGE, isBlockedBot } from '@/lib/bot-check';
-import { queueAuthServiceEmail } from '@/lib/service-email';
+import { queueAuthServiceEmail, serviceEmailQueueFailure } from '@/lib/service-email';
 
 const cookieValue = (headers: Headers, name: string) =>
   headers.get('cookie')?.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))?.[1] ?? null;
@@ -195,8 +195,14 @@ function createAuth() {
       sendResetPassword: async (data, request) => {
         try {
           await queueAuthServiceEmail('reset_password', data, request);
-        } catch {
-          reportError(new Error('Password recovery email could not be queued'));
+        } catch (error) {
+          // The response stays the same for every address, so it never tells whether one exists.
+          const failure = serviceEmailQueueFailure(error);
+          if (!failure.isExpected)
+            reportError(new Error('Password recovery email could not be queued'), {
+              stage: 'reset_password_queue',
+              reason: failure.reason,
+            });
         }
       },
     },
@@ -211,14 +217,25 @@ function createAuth() {
       sendVerificationEmail: async (data, request) => {
         try {
           await queueAuthServiceEmail('verify_email', data, request);
-        } catch {
-          reportError(new Error('Account verification email could not be queued'));
+        } catch (error) {
+          // The account stays unverified either way; the resend on the account page recovers it.
+          const failure = serviceEmailQueueFailure(error);
+          if (!failure.isExpected)
+            reportError(new Error('Account verification email could not be queued'), {
+              stage: 'verify_email_queue',
+              reason: failure.reason,
+            });
           // Signup and social sign-in remain usable; an explicit authenticated resend is honest.
           if (request && new URL(request.url).pathname.endsWith('/send-verification-email'))
-            throw new APIError('SERVICE_UNAVAILABLE', {
-              code: 'SERVICE_EMAIL_UNAVAILABLE',
-              message: 'Service email is temporarily unavailable',
-            });
+            throw failure.isRateLimited
+              ? new APIError('TOO_MANY_REQUESTS', {
+                  code: 'SERVICE_EMAIL_RATE_LIMITED',
+                  message: 'Too many verification emails. Try again later',
+                })
+              : new APIError('SERVICE_UNAVAILABLE', {
+                  code: 'SERVICE_EMAIL_UNAVAILABLE',
+                  message: 'Service email is temporarily unavailable',
+                });
         }
       },
     },
