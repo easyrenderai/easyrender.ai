@@ -19,6 +19,7 @@ import {
   tileStates,
   withDrawingTiles,
 } from './renders-tiles';
+import { SAFETY_REFUSAL_ERROR } from './safety-refusal';
 
 // Reads a render and its lists. Only `getRender` moves a pipeline: it nudges a running render.
 const POLL_INTERVAL_MS = 5000;
@@ -29,7 +30,7 @@ export type RenderView = {
   prompt: string | null;
   name: string | null;
   error: string | null;
-  failureReason?: 'repeated_views' | 'inconsistent_structure';
+  failureReason?: 'repeated_views' | 'inconsistent_structure' | 'safety_refusal';
   failedStep?: 'preview' | 'model';
   refundedCredits?: number;
   refundedCorrectionCredits?: number;
@@ -71,11 +72,13 @@ export type RenderView = {
 export function toView(render: RenderWithTiles): RenderView {
   const failureReason =
     render.status === 'failed'
-      ? render.error?.includes('sheet_repeated_views')
-        ? 'repeated_views'
-        : render.error?.includes('sheet_inconsistent_structure')
-          ? 'inconsistent_structure'
-          : undefined
+      ? render.error === SAFETY_REFUSAL_ERROR
+        ? 'safety_refusal'
+        : render.error?.includes('sheet_repeated_views')
+          ? 'repeated_views'
+          : render.error?.includes('sheet_inconsistent_structure')
+            ? 'inconsistent_structure'
+            : undefined
       : undefined;
   const quality = storedQuality(render);
   const refundedCorrectionCredits =
@@ -91,7 +94,9 @@ export function toView(render: RenderWithTiles): RenderView {
           ? 'The generated angles changed the object structure. Try another photo. Credits, if any, were refunded.'
           : failureReason === 'repeated_views'
             ? 'We could not generate distinct angles. Try another photo. Credits, if any, were refunded.'
-            : 'Generation failed. Credits, if any, were refunded.'
+            : failureReason === 'safety_refusal'
+              ? 'We could not create this from that photo. Try another photo. Credits, if any, were refunded.'
+              : 'Generation failed. Credits, if any, were refunded.'
         : null,
     ...(failureReason ? { failureReason } : {}),
     ...(render.status === 'failed' && quality.failedStep ? { failedStep: quality.failedStep } : {}),

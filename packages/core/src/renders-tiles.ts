@@ -39,6 +39,7 @@ import {
   replicate,
 } from './renders-shared';
 import { reportError } from './report';
+import { isSafetyRefusal } from './safety-refusal';
 import { getFile, putFile } from './storage';
 
 // Redraws single tiles of the angle sheet of a preview, steered by the comments the owner pinned
@@ -317,11 +318,12 @@ async function pasteAndFinish(row: SheetTile, bytes: Uint8Array) {
 
 // A tile that could not be drawn goes back to the sheet's old tile, and its credits are returned.
 async function failTile(row: SheetTile, error: unknown, costUsd = 0) {
-  reportError(
-    error,
-    { renderId: row.renderId, tile: String(row.tile), stage: 'sheet_tile_failed' },
-    'warning',
-  );
+  if (!isSafetyRefusal(error))
+    reportError(
+      error,
+      { renderId: row.renderId, tile: String(row.tile), stage: 'sheet_tile_failed' },
+      'warning',
+    );
   await db().$transaction(async (tx) => {
     const { count } = await tx.sheetTile.updateMany({
       where: { id: row.id, status: 'drawing' },

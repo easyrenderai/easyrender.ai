@@ -53,6 +53,7 @@ import {
   MAX_UPLOAD_BYTES,
 } from './renders';
 import { reportError } from './report';
+import { isSafetyRefusal, SAFETY_REFUSAL_ERROR } from './safety-refusal';
 import { getFile, putFile } from './storage';
 import { advanceUpscale } from './upscale';
 import { zipStore } from './zip';
@@ -175,8 +176,13 @@ async function startSheet(set: ViewSet): Promise<void> {
 
 // A set that cannot get a sheet is refunded in full. Once the sheet exists nothing fails the set.
 async function failSet(id: string, error: unknown, expected?: Pick<ViewSet, 'updatedAt'>) {
-  const message = error instanceof Error ? error.message : String(error);
-  reportError(error, { viewSetId: id, stage: 'product_views' });
+  const isRefusal = isSafetyRefusal(error);
+  const message = isRefusal
+    ? SAFETY_REFUSAL_ERROR
+    : error instanceof Error
+      ? error.message
+      : String(error);
+  if (!isRefusal) reportError(error, { viewSetId: id, stage: 'product_views' });
   const set = await db().viewSet.findUnique({ where: { id } });
   if (!set) return;
   await db().$transaction(async (tx) => {

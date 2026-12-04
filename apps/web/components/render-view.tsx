@@ -356,13 +356,15 @@ export function RenderView({
               ? t('repeatedViewsFailure')
               : render.failureReason === 'inconsistent_structure'
                 ? t('inconsistentStructureFailure')
-                : t(
-                    render.failedStep === 'preview'
-                      ? 'errors.previewFailed'
-                      : render.failedStep === 'model'
-                        ? 'errors.modelFailed'
-                        : 'errors.generationFailed',
-                  )}
+                : render.failureReason === 'safety_refusal'
+                  ? t('safetyRefusalFailure')
+                  : t(
+                      render.failedStep === 'preview'
+                        ? 'errors.previewFailed'
+                        : render.failedStep === 'model'
+                          ? 'errors.modelFailed'
+                          : 'errors.generationFailed',
+                    )}
             {Boolean(render.refundedCredits) &&
               !render.failureReason &&
               ` ${t('errors.creditsReturned', { credits: render.refundedCredits ?? 0 })}`}

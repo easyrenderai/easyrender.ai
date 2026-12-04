@@ -631,6 +631,7 @@
     "sheetLoadError": "Impossibile caricare le viste. Ricarica la pagina per riprovare.",
     "repeatedViewsFailure": "Non siamo riusciti a generare angolazioni distinte. Prova un’altra foto. I crediti addebitati sono stati rimborsati.",
     "inconsistentStructureFailure": "Le angolazioni generate hanno modificato la forma del tuo oggetto. Prova un’altra foto. I crediti addebitati sono stati rimborsati.",
+    "safetyRefusalFailure": "Non siamo riusciti a creare questo da quella foto. Prova un’altra foto. I crediti addebitati sono stati rimborsati.",
     "downloadGlb": "Scarica il GLB",
     "downloadUsdz": "USDZ per Apple",
     "downloadFormat": "Scarica {format}",
