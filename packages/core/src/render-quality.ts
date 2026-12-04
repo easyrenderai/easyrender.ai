@@ -28,6 +28,9 @@ export type RenderQuality = {
   // because the sheet already came from the faster model), `sheetHedgeId` is the second prediction.
   sheetHedge?: boolean;
   sheetHedgeId?: string;
+  // A hedged draw that finished but failed the sheet checks. It is never used, and the other draw
+  // is left running instead of being cancelled; cleared when a new sheet starts.
+  sheetRejected?: { id: string; reason: string };
   // Set once a retryable poll failure has gone to Sentry, so the same outage is not reported on
   // every poll. Written by `claimPollFailureReport` in renders.ts.
   pollFailureReported?: boolean;
