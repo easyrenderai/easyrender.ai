@@ -1,4 +1,3 @@
-import { agentAvailable } from '@easyrender/mcp/agent';
 import { getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { AccountMenu } from '@/components/account-menu';
@@ -23,11 +22,7 @@ export async function AdminFrame({ userId, children }: { userId: string; childre
     ['admin', nav('admin')],
   ]) as AdminShellLabels;
   return (
-    <AdminShell
-      labels={labels}
-      isAgentAvailable={agentAvailable()}
-      account={<AccountMenu placement="app" copy={account} />}
-    >
+    <AdminShell labels={labels} account={<AccountMenu placement="app" copy={account} />}>
       {children}
     </AdminShell>
   );

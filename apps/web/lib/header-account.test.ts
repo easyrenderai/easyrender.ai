@@ -62,8 +62,6 @@ const shell: ShellData = {
   name: 'A',
   stats: { total: 0, ready: 0, inFlight: 0, byAgent: 0 },
   renders: [],
-  failedIds: [],
-  archivedCount: 0,
   now: 0,
 };
 
@@ -128,7 +126,7 @@ it('shows a zero balance', async () => {
 });
 
 it('places the account control in the signed-in app header', () => {
-  session.path = '/dashboard';
+  session.path = '/library';
   const html = renderToStaticMarkup(
     createElement(
       AppShell as (props: {
@@ -146,4 +144,22 @@ it('places the account control in the signed-in app header', () => {
   expect(html).toContain('href="/credits"');
   expect(html).toContain('120 credits');
   expect(html).toContain('Overview');
+});
+
+it('has three destinations in the rail and the bottom bar: Library, Agent and Account', () => {
+  session.path = '/library';
+  const html = renderToStaticMarkup(
+    createElement(
+      AppShell as (props: { data: ShellData; children?: ReactNode }) => ReactNode,
+      { data: shell },
+      createElement('p', null, 'page'),
+    ),
+  );
+  // The rail (desktop) and the bottom bar (phones) lead to these three and nowhere else.
+  const hrefs = new Set([...html.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]));
+  expect([...hrefs].sort()).toEqual(['/account', '/agent', '/library']);
+  // The logo and the phone's logo lead home, and home is the Library.
+  expect(html).not.toContain('href="/dashboard"');
+  // No sidebar button in the top bar: the Agent is a page.
+  expect(html).not.toContain('aria-pressed');
 });

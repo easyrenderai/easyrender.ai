@@ -14,11 +14,8 @@ export type ShellData = {
   email: string;
   name: string;
   stats: { total: number; ready: number; inFlight: number; byAgent: number };
-  // The latest renders that did not fail; the failed ones are folded into one row (`failedIds`).
+  // The latest renders that did not fail, for the Library's peek in the rail.
   renders: ShellRender[];
-  failedIds: string[];
-  // How many renders the person archived (hidden from `renders`).
-  archivedCount: number;
   // When the server read this, in ms. Relative times use it so server and client markup agree.
   now: number;
 };

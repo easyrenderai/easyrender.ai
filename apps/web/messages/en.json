@@ -460,7 +460,6 @@
       "credits": "{credits} credits"
     },
     "tabs": {
-      "views": "Views",
       "history": "History",
       "materials": "Materials",
       "use": "Use it",
@@ -638,7 +637,10 @@
     "downloadFormat": "Download {format}",
     "otherFormats": "Other formats",
     "rebuildStandard": "Rebuild in Standard, {credits, number} credits back",
-    "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once."
+    "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once.",
+    "backToLibrary": "Back to Library",
+    "openFullPage": "Open as a full page",
+    "close": "Close"
   },
   "PromptBar": {
     "steps": {
@@ -867,7 +869,8 @@
     "credits": "Credits",
     "account": "Account",
     "profile": "Profile",
-    "admin": "Admin"
+    "admin": "Admin",
+    "agent": "Agent"
   },
   "AppShell": {
     "navLabel": "App navigation",
@@ -886,23 +889,10 @@
     },
     "panel": {
       "title": "Renders",
-      "ready": "Ready",
-      "inProgress": "In progress",
-      "needsAttention": "Needs attention",
-      "empty": "Renders show up here as you make them.",
-      "archived": "Archived",
-      "archivedEmpty": "Nothing archived.",
-      "archivedButton": "Archived ({count})",
       "actions": {
-        "openNewTab": "Open in new tab",
         "rename": "Rename",
-        "archive": "Archive",
-        "unarchive": "Unarchive",
         "delete": "Delete",
-        "archiveAll": "Archive all",
         "more": "Actions for {name}",
-        "back": "Back to renders",
-        "loading": "Loading…",
         "error": "That didn’t work. Try again.",
         "busy": "This render is still being drawn. Delete it when it finishes.",
         "renameTitle": "Rename render",
@@ -922,8 +912,6 @@
       "neverUsed": "Not used yet",
       "signedIn": "Signed in",
       "credits": "Credits",
-      "inProgress": "In progress",
-      "ready": "Ready",
       "models": "Models",
       "building": "Building",
       "needYou": "Need you",
@@ -934,38 +922,14 @@
       "sheet": "Angle sheet",
       "build": "Build 3D"
     },
-    "toggleContext": "Toggle parts panel",
-    "context": {
-      "title": "Parts"
-    },
     "settings": {
       "title": "Settings"
     }
-  },
-  "AppHome": {
-    "upload": "Upload a photo",
-    "heading": "Create a 3D model from a photo",
-    "dropOverlay": "Drop photo to attach",
-    "uploading": "Uploading…",
-    "errors": {
-      "type": "Use a JPG, PNG, WebP or AVIF photo.",
-      "upload": "The upload failed. Try again.",
-      "unreadable": "Could not read this photo."
-    },
-    "freeLeft": "Free previews left today: {left} of {limit}",
-    "freeUsedUp": "No free previews left today.",
-    "buyCredits": "Buy credits",
-    "recent": "Recent",
-    "viewAll": "View all",
-    "connectAgent": "Connect an agent"
   },
   "NotFound": {
     "title": "Page not found",
     "description": "That page does not exist or has moved.",
     "home": "Go to the home page"
-  },
-  "Dashboard": {
-    "metaTitle": "Overview · Easy Render"
   },
   "Connectors": {
     "metaTitle": "Connectors · Easy Render",
@@ -3750,35 +3714,17 @@
     "step3": "See every angle"
   },
   "Agent": {
-    "title": "Agent",
-    "close": "Close",
-    "loading": "Loading…",
     "chats": "Chats",
     "newChat": "New chat",
     "noChats": "No chats yet",
-    "page": {
-      "overview": "Overview",
-      "library": "Library",
-      "render": "Render",
-      "renderNamed": "Render · {name}",
-      "credits": "Credits",
-      "account": "Account",
-      "connectors": "Connectors",
-      "admin": "Admin",
-      "other": "Easy Render"
-    },
     "untitled": "New chat",
     "deleteChat": "Delete chat",
     "deleteTitle": "Delete this chat?",
     "deleteBody": "The messages are removed. Renders the agent made stay in your Library.",
     "cancel": "Cancel",
     "suggestions": {
-      "latest": "Show my latest renders",
       "credits": "What do my credits buy?",
-      "building": "Which of my renders are still building?",
-      "status": "How is this render doing?",
-      "next": "What is the next step and what does it cost?",
-      "balance": "How many credits do I have?"
+      "library": "Show my latest renders"
     },
     "attach": "Attach a photo",
     "removePhoto": "Remove photo",
@@ -3845,7 +3791,12 @@
       "polish_product_view": "Fix a product photo",
       "build_from_product_views": "Build 3D from product photos"
     },
-    "deleteFailed": "Couldn’t delete the chat. Try again."
+    "deleteFailed": "Couldn’t delete the chat. Try again.",
+    "metaTitle": "Agent · Easy Render",
+    "emptyTitle": "What should we make?",
+    "unavailableTitle": "The agent is not available yet",
+    "unavailableBody": "Chat with the agent is being set up. Everything else in the app works as usual.",
+    "toLibrary": "Open Library"
   },
   "AdminInventory": {
     "renders": "Renders gallery",

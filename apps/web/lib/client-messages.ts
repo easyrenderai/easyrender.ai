@@ -25,7 +25,6 @@ export const CLIENT_NAMESPACES = [
   'ConnectorsPanel',
   'ConnectionCheck',
   'Converter.app',
-  'AppHome',
   'AppShell',
   'DashboardNav',
   'Gallery',

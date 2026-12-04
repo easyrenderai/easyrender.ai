@@ -74,6 +74,10 @@ test('render page: wheel scrolls the page, tools come before the rating, no made
       ).getCameraOrbit();
       return Number(orbit.radius.toFixed(3));
     });
+  // Choosing a finish above scrolled the page; start from the top so the pointer is over the viewer.
+  await scroller.evaluate((element) => {
+    element.scrollTop = 0;
+  });
   const box = await viewer.boundingBox();
   if (!box) throw new Error('viewer has no box');
   const startRadius = await radius();
@@ -97,9 +101,5 @@ test('render page: wheel scrolls the page, tools come before the rating, no made
   await page.getByLabel('Width (cm)').fill('60');
   await page.getByRole('button', { name: 'Save size' }).click();
   await expect(page.getByText('Size saved')).toBeVisible();
-  await page
-    .getByRole('tab', { name: /History/ })
-    .first()
-    .click();
   await expect(page.getByText('Size changed')).toBeVisible();
 });

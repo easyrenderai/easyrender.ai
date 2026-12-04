@@ -2,12 +2,11 @@ import { ChevronRight, Download } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { ShellPanel } from '@/components/app-shell/shell-context';
-import { RenderContextTabs } from '@/components/render-context-tabs';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 export type DetailMeta = { label: string; value: ReactNode };
 
@@ -30,13 +29,22 @@ export function RenderDetail({
   toolbar,
   history,
   historyCount = 0,
+  isModal = false,
+  leading,
+  trailing,
 }: {
   activity?: ReactNode;
   // Sits beside the title, for the one control the owner reaches for most (gallery visibility).
   toolbar?: ReactNode;
-  // The owner's history of edits: the second tab of the context panel. Without it there is no tab.
+  // The owner's history of edits, under the render's photo and views. Without it there is no card.
   history?: ReactNode;
   historyCount?: number;
+  // In the dialog the header stays put and only the body scrolls. On the page the page scrolls.
+  isModal?: boolean;
+  // The header's two ends: a way back (the page) before the title, and the icons after it
+  // (expand and close in the dialog).
+  leading?: ReactNode;
+  trailing?: ReactNode;
   isReviewingAngles?: boolean;
   title: string;
   prompt: string | null;
@@ -48,7 +56,8 @@ export function RenderDetail({
   anglesUrl?: string | null;
   meta: DetailMeta[];
   actions?: ReactNode;
-  // Inside the signed-in shell the page is split: the result in the middle, its parts in the right drawer.
+  // Inside the signed-in app the render is one layout, the same in the dialog and on the page: a
+  // header, then the result and what you can do to it beside the photo, the views and the history.
   isInApp?: boolean;
   // A finished model leads the page. Until there is one, the photo and its angles come first and
   // the viewer waits below them.
@@ -138,50 +147,64 @@ export function RenderDetail({
     </div>
   );
 
-  // Inside the app the page is split: the result and what you can do to it in the middle, and the
-  // parts it is made of (photo, angle sheet, details) in the right drawer. On a narrow screen the
-  // parts follow the result in the page.
+  // Inside the app the render is a header and two columns: the result and what you can do to it,
+  // and beside it what it is made of (photo, views, history, details). On a narrow screen the
+  // columns stack, the result first.
   if (isInApp) {
-    const views = (
-      <>
-        {inputCard}
-        {!isReviewingAngles && anglesCard}
-        <Card className="gap-3 py-4">
-          <CardHeader className="px-4">
-            <CardTitle className="text-sm">{t('details')}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 px-4">
-            {metaList}
-            {promptBlock}
-          </CardContent>
-        </Card>
-      </>
-    );
     return (
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h1 className="min-w-0 text-xl leading-tight font-semibold break-words line-clamp-2">
-            {title}
-          </h1>
+      <div className={cn('flex min-w-0 flex-col', isModal && 'min-h-0 flex-1')}>
+        <header className="flex shrink-0 items-center gap-2 border-b px-4 py-2.5">
+          {leading}
+          <h1 className="min-w-0 truncate text-lg leading-tight font-semibold">{title}</h1>
           {badgeRow}
-          {toolbar && <div className="ms-auto">{toolbar}</div>}
+          <div className="ms-auto flex shrink-0 items-center gap-1">
+            {toolbar}
+            {trailing}
+          </div>
+        </header>
+        <div className={cn(isModal && 'min-h-0 flex-1 overflow-y-auto')}>
+          <div className="grid gap-5 p-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
+            <div className="min-w-0 space-y-5">
+              {activity}
+              {isViewerFirst && viewer}
+              {isReviewingAngles && anglesCard}
+              {actions && (
+                <Card>
+                  <CardContent className="space-y-3">{actions}</CardContent>
+                </Card>
+              )}
+              {!isViewerFirst && !isReviewingAngles && viewer}
+            </div>
+            <div className="min-w-0 space-y-4">
+              {inputCard}
+              {!isReviewingAngles && anglesCard}
+              {history && (
+                <Card className="gap-3 py-4">
+                  <CardHeader className="px-4">
+                    <CardTitle className="text-sm">
+                      {t('tabs.history')}
+                      {historyCount > 0 && (
+                        <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">
+                          {historyCount}
+                        </span>
+                      )}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-4">{history}</CardContent>
+                </Card>
+              )}
+              <Card className="gap-3 py-4">
+                <CardHeader className="px-4">
+                  <CardTitle className="text-sm">{t('details')}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 px-4">
+                  {metaList}
+                  {promptBlock}
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </div>
-        {activity}
-        {isViewerFirst && viewer}
-        {isReviewingAngles && anglesCard}
-        {actions && (
-          <Card>
-            <CardContent className="space-y-3">{actions}</CardContent>
-          </Card>
-        )}
-        {!isViewerFirst && !isReviewingAngles && viewer}
-        {history ? (
-          <RenderContextTabs views={views} history={history} historyCount={historyCount} />
-        ) : (
-          <ShellPanel>
-            <div className="space-y-4 xl:p-4">{views}</div>
-          </ShellPanel>
-        )}
       </div>
     );
   }

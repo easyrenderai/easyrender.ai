@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function redeem(id: string) {
   'use server';
-  if (!isCreditInviteId(id)) redirect('/dashboard');
+  if (!isCreditInviteId(id)) redirect('/library');
   const user = await currentUser();
   if (user) await redeemCreditInvite(id, user.id);
   redirect(`/invite/${id}`);
@@ -95,7 +95,7 @@ export default async function CreditInvitePage({ params }: PageProps<'/invite/[i
           )}
           {wasUsed && (
             <Button asChild>
-              <Link href="/dashboard">{t('createModel')}</Link>
+              <Link href="/library">{t('createModel')}</Link>
             </Button>
           )}
           {!details && user && <SignOutButton />}
