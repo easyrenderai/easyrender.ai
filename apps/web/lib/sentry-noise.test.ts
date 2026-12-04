@@ -15,6 +15,8 @@ it('drops the MCP client mistakes Sentry reported as server errors', () => {
     'Pass an easyrender API key as Authorization: Bearer er_...',
     'Bad Request: Unsupported protocol version: 2026-07-28 (supported: 2025-11-25)',
     'Error: Bad Request: Parse error: Invalid JSON',
+    'Parse error: Invalid JSON',
+    'Error: Unsupported Media Type: Content-Type must be application/json',
     'Not Acceptable: Client must accept both application/json and text/event-stream',
     'sheet rejected (sheet_repeated_views): the sheet repeats the same view',
     'Error: sheet rejected (sheet_inconsistent_structure): views disagree',

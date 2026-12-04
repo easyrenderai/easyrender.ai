@@ -8,6 +8,10 @@ export const EXPECTED_SERVER_ERRORS: RegExp[] = [
   /Unsupported protocol version/,
   // Malformed MCP requests are refused by the SDK transport with a "Bad Request:" message.
   /^(?:Error: )?Bad Request: /,
+  // Invalid JSON in an MCP POST body: the SDK answers 400 with the JSON-RPC parse error (-32700).
+  /^(?:Error: )?Parse error: Invalid JSON/,
+  // A wrong content-type on an MCP POST: the SDK answers 415 and names the supported type.
+  /^(?:Error: )?Unsupported Media Type: /,
   // The SDK's 406 for a client whose Accept header lacks application/json or text/event-stream.
   // The client gets a JSON-RPC error that names the fix.
   /^(?:Error: )?Not Acceptable: /,
