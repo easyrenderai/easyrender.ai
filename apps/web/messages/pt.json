@@ -3486,7 +3486,7 @@
   "AdminInventory": {
     "renders": "Galeria de renders",
     "buyers": "Compradores · histórico",
-    "buyerEmail": "E-mail mascarado",
+    "buyerEmail": "E-mail",
     "buyerPurchases": "Compras",
     "buyerPurchased": "Créditos comprados",
     "buyerGifted": "Créditos oferecidos (líquidos)",

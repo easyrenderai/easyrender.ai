@@ -85,7 +85,7 @@ describe.skipIf(!scratch)('admin inventory on scratch Postgres', () => {
     const rendersBefore = await db().render.findMany({ where: { userId }, orderBy: { id: 'asc' } });
     const buyer = (await loadBuyers()).find((row) => row.id === userId);
     expect(buyer).toMatchObject({
-      email: 'jo***@e***.test',
+      email: `john-${run}@example.test`,
       purchases: 1,
       purchased: 500,
       gifted: 100,
