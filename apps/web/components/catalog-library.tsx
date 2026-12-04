@@ -700,7 +700,7 @@ export function CatalogLibrary({
           <AlertCircle className="size-4 shrink-0" />
           {notice}
           {pending.length > affordable && (
-            <Link href="/credits" className="underline">
+            <Link href="/credits" className="inline-flex min-h-8 items-center underline">
               {t('buyCredits')}
             </Link>
           )}
@@ -734,7 +734,7 @@ export function CatalogLibrary({
                 </span>
               )}
               {shortBy > 0 && (
-                <Link href="/credits" className="underline">
+                <Link href="/credits" className="inline-flex min-h-8 items-center underline">
                   {t('estimate.short', { credits: format.number(shortBy) })}
                 </Link>
               )}
@@ -1020,7 +1020,7 @@ function Tile({
       <figcaption className="mt-auto space-y-1.5 px-3 py-2 text-sm">
         <div className="flex items-center justify-between gap-2">
           {href ? (
-            <Link href={href} className="truncate py-1 font-medium capitalize hover:underline">
+            <Link href={href} className="truncate py-1.5 font-medium capitalize hover:underline">
               {title}
             </Link>
           ) : (

@@ -60,7 +60,7 @@ export default async function ConnectorsPage() {
                   <SiteLink
                     href={`${storeHref}?platform=${item.key === 'woo' ? 'woocommerce' : 'shopify'}`}
                     hrefLang={storeLocale}
-                    className="text-sm underline underline-offset-4"
+                    className="inline-flex min-h-8 items-center text-sm underline underline-offset-4"
                   >
                     {t('setup')}
                     {storeLocale !== locale && ` (${t('english')})`}

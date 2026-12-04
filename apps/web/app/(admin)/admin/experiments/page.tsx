@@ -17,6 +17,10 @@ import en from '@/messages/en.json';
 import es from '@/messages/es.json';
 
 export const dynamic = 'force-dynamic';
+export async function generateMetadata() {
+  const locale = (await getLocale()) === 'es' ? 'es' : 'en';
+  return { title: (locale === 'es' ? es : en).FirstModelAdmin.title };
+}
 export default async function ExperimentsPage() {
   await requireAdmin();
   const locale = (await getLocale()) === 'es' ? 'es' : 'en';

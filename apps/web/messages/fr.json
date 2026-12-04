@@ -795,7 +795,7 @@
     }
   },
   "ProductViews": {
-    "metaTitle": "Photos produit · Easy Render",
+    "metaTitle": "Photos · Easy Render",
     "title": "Photos produit",
     "choose": "Choisir une photo du produit",
     "noteLabel": "Décrire le produit (facultatif)",
@@ -867,7 +867,7 @@
     "connectors": "Connecteurs",
     "credits": "Crédits",
     "account": "Compte",
-    "views": "Photos produit",
+    "views": "Photos",
     "profile": "Profil",
     "admin": "Administration",
     "agent": "Agent"
@@ -1104,7 +1104,7 @@
       },
       "cta": "Réserver un appel"
     },
-    "metaTitle": "Acheter des crédits · Easy Render",
+    "metaTitle": "Crédits · Easy Render",
     "metaDescription": "Un modèle 3D coûte {credits} crédits ({price}). Achète des crédits selon tes besoins ou choisis Pro avec {proCredits} crédits par mois.",
     "topUp": {
       "title": "Recharger des crédits",
@@ -1251,7 +1251,7 @@
     },
     "google": "Continuer avec Google",
     "or": "ou",
-    "legalNotice": "En créant un compte, tu acceptes les <terms>Conditions d’utilisation</terms>. Consulte notre <privacy>Politique de confidentialité</privacy> pour comprendre comment nous utilisons tes données.",
+    "legalNotice": "En continuant, tu acceptes les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>.",
     "metaSignIn": "Se connecter",
     "metaSignUp": "Créer un compte",
     "referral": {
@@ -3376,7 +3376,7 @@
     "step3": "Voir tous les angles"
   },
   "Agent": {
-    "metaTitle": "Agent",
+    "metaTitle": "Agent · Easy Render",
     "chats": "Discussions",
     "newChat": "Nouvelle discussion",
     "noChats": "Aucune discussion pour l’instant",

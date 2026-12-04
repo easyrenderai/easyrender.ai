@@ -795,7 +795,7 @@
     }
   },
   "ProductViews": {
-    "metaTitle": "Product views · Easy Render",
+    "metaTitle": "Photos · Easy Render",
     "title": "Product photos",
     "choose": "Choose a product photo",
     "noteLabel": "Describe the product (optional)",
@@ -867,7 +867,7 @@
     "connectors": "Connectors",
     "credits": "Credits",
     "account": "Account",
-    "views": "Product photos",
+    "views": "Photos",
     "profile": "Profile",
     "admin": "Admin",
     "agent": "Agent"
@@ -1104,7 +1104,7 @@
       },
       "cta": "Book a call"
     },
-    "metaTitle": "Pricing: pay per 3D model · Easy Render",
+    "metaTitle": "Credits · Easy Render",
     "metaDescription": "Previews are free. A finished 3D model costs {credits} credits ({price}) and credits never expire. Pay as you go, or go Pro for {proCredits} credits a month.",
     "topUp": {
       "title": "Top up credits",
@@ -1251,7 +1251,7 @@
     },
     "google": "Continue with Google",
     "or": "or",
-    "legalNotice": "By creating an account, you agree to the <terms>Terms of Service</terms>. Read our <privacy>Privacy Policy</privacy> to understand how we use your data.",
+    "legalNotice": "By continuing, you agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
     "metaSignIn": "Sign in",
     "metaSignUp": "Create account",
     "referral": {
@@ -3753,7 +3753,7 @@
     "step3": "See every angle"
   },
   "Agent": {
-    "metaTitle": "Agent",
+    "metaTitle": "Agent · Easy Render",
     "chats": "Chats",
     "newChat": "New chat",
     "noChats": "No chats yet",
