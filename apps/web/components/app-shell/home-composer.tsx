@@ -160,7 +160,6 @@ export function HomeComposer({
           {isBusy ? <Loader2 className="animate-spin" /> : <ImagePlus />}
           {isBusy ? t('uploading') : t('upload')}
         </Button>
-        <p className="text-center text-xs text-muted-foreground">{t('hint')}</p>
         {freePreviews && freePreviews.left === 0 ? (
           <p className="text-center text-xs text-muted-foreground">
             {t('freeUsedUp')}{' '}
@@ -172,9 +171,11 @@ export function HomeComposer({
             </Link>
           </p>
         ) : (
-          <p className="text-center text-xs text-muted-foreground tabular-nums">
-            {freePreviews ? t('freeLeft', freePreviews) : t('costNote')}
-          </p>
+          freePreviews && (
+            <p className="text-center text-xs text-muted-foreground tabular-nums">
+              {t('freeLeft', freePreviews)}
+            </p>
+          )
         )}
         <div
           aria-hidden

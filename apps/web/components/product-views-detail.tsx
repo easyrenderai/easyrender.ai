@@ -236,8 +236,6 @@ export function ProductViewsDetail({
         ))}
       </ul>
 
-      <p className="text-xs text-muted-foreground">{t('aiNote')}</p>
-
       {isReady && (
         <Card>
           <CardContent className="flex flex-wrap items-center justify-between gap-4">

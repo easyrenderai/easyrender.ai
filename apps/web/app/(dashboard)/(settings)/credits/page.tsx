@@ -9,7 +9,6 @@ import {
   type PlanId,
   PUBLIC_PLAN_IDS,
   RENDER_CREDITS,
-  rendersFor,
 } from '@easyrender/harness';
 import { Check, CircleCheck, Clock3, Info } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -23,14 +22,7 @@ import { PurchaseConversion } from '@/components/purchase-conversion';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { intlLocale } from '@/i18n/config';
 import { currentUser } from '@/lib/actor';
 import { localizedAuthPath } from '@/lib/app-locale';
@@ -55,7 +47,6 @@ export async function generateMetadata(): Promise<Metadata> {
 function PlanCard({
   id,
   title,
-  description,
   price,
   note,
   badge,
@@ -65,7 +56,6 @@ function PlanCard({
 }: {
   id?: string;
   title: string;
-  description: string;
   price: string;
   note?: string;
   badge?: string;
@@ -86,7 +76,6 @@ function PlanCard({
           <CardTitle>{title}</CardTitle>
           {badge && <Badge>{badge}</Badge>}
         </div>
-        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 space-y-4">
         <p>
@@ -237,9 +226,6 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
         <PlanCard
           id="payg"
           title={t(topup.plan ? 'topUp.title' : 'payg.title')}
-          description={t(topup.plan ? 'topUp.description' : 'payg.description', {
-            plan: topup.plan ? SUBSCRIPTION_PLANS[topup.plan].label : '',
-          })}
           price={number(topup.priceCents / topup.creditsPerUnit / 100, {
             style: 'currency',
             currency: topup.currency.toUpperCase(),
@@ -268,10 +254,6 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
               key={id}
               id={id}
               title={plan.label}
-              description={t('pro.description', {
-                credits: credits(plan.monthlyCredits),
-                count: rendersFor(plan.monthlyCredits),
-              })}
               price={usd(plan.priceCents)}
               note={t('pro.note')}
               badge={id === 'pro' ? t('bestValue') : undefined}
@@ -288,7 +270,6 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
         })}
         <PlanCard
           title={t('enterprise.title')}
-          description={t('enterprise.description')}
           price={t('enterprise.price')}
           features={[
             t('enterprise.features.volume'),

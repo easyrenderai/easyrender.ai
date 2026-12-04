@@ -616,33 +616,29 @@ export function CatalogLibrary({
           <ImageUp className="size-8" />
           <span className="font-medium text-foreground">{t('empty.title')}</span>
           <span className="max-w-sm text-center text-sm font-normal">{t('empty.body')}</span>
-          <span className="max-w-sm text-center text-xs font-normal">
-            {t('empty.cost', { credits: format.number(renderCredits) })}
-          </span>
         </Button>
       ) : (
         <>
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm tabular-nums">
-            <Sparkles className="size-4 shrink-0" />
-            <span>
-              {t('estimate.prices', { credits: format.number(renderCredits) })}
-              {previewing > 0 && ` ${t('estimate.previewing', { count: previewing })}`}
-            </span>
-            {pending.length > 0 && (
-              <span className="font-medium">
-                {t('estimate.all', {
-                  count: pending.length,
-                  credits: format.number(buildAllCredits),
-                  balance: format.number(balance),
-                })}
-              </span>
-            )}
-            {shortBy > 0 && (
-              <Link href="/credits" className="underline">
-                {t('estimate.short', { credits: format.number(shortBy) })}
-              </Link>
-            )}
-          </p>
+          {(previewing > 0 || pending.length > 0 || shortBy > 0) && (
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm tabular-nums">
+              <Sparkles className="size-4 shrink-0" />
+              {previewing > 0 && <span>{t('estimate.previewing', { count: previewing })}</span>}
+              {pending.length > 0 && (
+                <span className="font-medium">
+                  {t('estimate.all', {
+                    count: pending.length,
+                    credits: format.number(buildAllCredits),
+                    balance: format.number(balance),
+                  })}
+                </span>
+              )}
+              {shortBy > 0 && (
+                <Link href="/credits" className="underline">
+                  {t('estimate.short', { credits: format.number(shortBy) })}
+                </Link>
+              )}
+            </p>
+          )}
 
           {/* Wide screens have these in the side panel. */}
           <div className="flex flex-col gap-3 md:hidden">

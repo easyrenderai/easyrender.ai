@@ -112,13 +112,7 @@ export function ConnectorsPanel({ initial, mcpUrl }: { initial: KeyRow[]; mcpUrl
       <Card className="min-w-0">
         <CardHeader>
           <CardTitle>{t('connect.title')}</CardTitle>
-          <CardDescription>
-            {created
-              ? t('connect.created')
-              : keys.length === 0
-                ? t('connect.noKeys')
-                : t('connect.hasKeys', { placeholder: 'er_your_key' })}
-          </CardDescription>
+          {created && <CardDescription>{t('connect.created')}</CardDescription>}
         </CardHeader>
         <CardContent className="space-y-4">
           {keys.length === 0 && !created && (
@@ -135,7 +129,6 @@ export function ConnectorsPanel({ initial, mcpUrl }: { initial: KeyRow[]; mcpUrl
       <Card>
         <CardHeader>
           <CardTitle>{t('keys.title')}</CardTitle>
-          <CardDescription>{t('keys.description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <form onSubmit={create} className="space-y-3" aria-busy={busy}>

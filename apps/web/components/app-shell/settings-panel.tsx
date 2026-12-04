@@ -10,7 +10,7 @@ import { SETTINGS_NAV } from './nav';
 const ICONS = { profile: UserRound, credits: Coins, connectors: Plug } as const;
 
 // The pages behind the profile, in the left drawer in place of the renders list. The rows are the
-// renders rows: a tile, a title, one line under it, the current one highlighted.
+// renders rows: a tile, a title, the current one highlighted.
 export function SettingsPanel() {
   const t = useTranslations('AppShell');
   const nav = useTranslations('DashboardNav');
@@ -37,12 +37,7 @@ export function SettingsPanel() {
               <span className="grid size-11 shrink-0 place-items-center rounded-lg border bg-muted text-muted-foreground">
                 <Icon className="size-5" />
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-medium">{nav(item.key)}</span>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {t(`settings.${item.key}`)}
-                </span>
-              </span>
+              <span className="min-w-0 flex-1 truncate text-sm font-medium">{nav(item.key)}</span>
             </Link>
           );
         })}
