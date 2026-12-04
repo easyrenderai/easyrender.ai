@@ -131,10 +131,13 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
     });
   const credits = (value: number) => number(value);
   const back = checkoutReturnPath(next);
+  // One primary button on the page: Pro. Pay as you go is secondary until a plan makes Pro's own
+  // button a manage link, and then the top-up is the primary action.
+  const paygVariant = billing.plan ? 'default' : 'outline';
   const signUp = (plan: string) => {
     const destination = `/credits?plan=${plan}${back ? `&next=${encodeURIComponent(back)}` : ''}#${plan}`;
     return (
-      <Button className="w-full" asChild>
+      <Button className="w-full" variant={plan === 'payg' ? 'outline' : 'default'} asChild>
         <Link
           href={`${localizedAuthPath(locale, '/sign-up')}?next=${encodeURIComponent(destination)}`}
         >
@@ -183,13 +186,13 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
         subject={pricing.subject}
       />
       <div className="space-y-3">
-        {/* Signed in, the breadcrumb names the page. The pricing page keeps its heading for visitors and search. */}
+        {/* Visitors get the pricing intro; signed in, the page has its heading and the balance. */}
+        {!user && <Badge variant="outline">{t('eyebrow')}</Badge>}
+        <h1 className={cn('font-semibold tracking-tight', user ? 'text-2xl' : 'text-3xl')}>
+          {t('title')}
+        </h1>
         {!user && (
-          <>
-            <Badge variant="outline">{t('eyebrow')}</Badge>
-            <h1 className="text-3xl font-semibold tracking-tight">{t('title')}</h1>
-            <p className="text-muted-foreground">{t('description', { credits: RENDER_CREDITS })}</p>
-          </>
+          <p className="text-muted-foreground">{t('description', { credits: RENDER_CREDITS })}</p>
         )}
         {user && (
           <p className="text-sm">
@@ -241,6 +244,7 @@ export default async function CreditsPage({ searchParams }: PageProps<'/credits'
                 pricingVariant={pricing.variant}
                 currency={topup.currency}
                 rate={topup}
+                buttonVariant={paygVariant}
               />
             ) : (
               signUp('payg')

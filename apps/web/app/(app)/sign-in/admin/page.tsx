@@ -11,7 +11,10 @@ import { adminSession } from '@/lib/admin-analytics/session';
 import type en from '@/messages/en.json';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: 'Admin · Easy Render',
+  robots: { index: false, follow: false },
+};
 
 type Props = {
   searchParams: Promise<{

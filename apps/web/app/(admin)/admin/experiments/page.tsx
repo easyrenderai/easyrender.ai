@@ -1,6 +1,6 @@
 import { firstModelReport } from '@easyrender/core';
 import { RENDER_COST_USD, SHEET_COST_USD } from '@easyrender/harness';
-import { getLocale, getMessages } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { InfoTip } from '@/components/admin-analytics/info-tip';
 import { FirstModelControls } from '@/components/first-model-controls';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,9 @@ import { requireAdmin } from '@/lib/admin-analytics/auth';
 import type en from '@/messages/en.json';
 
 export const dynamic = 'force-dynamic';
+export async function generateMetadata() {
+  return { title: (await getTranslations('FirstModelAdmin'))('title') };
+}
 export default async function ExperimentsPage() {
   await requireAdmin();
   const locale = await getLocale();

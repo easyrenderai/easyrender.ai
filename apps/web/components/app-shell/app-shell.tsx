@@ -244,7 +244,8 @@ export function AppShell({
           <div ref={setTabsNode} className="shrink-0 empty:hidden" />
           <div className="flex shrink-0 items-center justify-end gap-1 xl:flex-1 xl:basis-0">
             {credits}
-            {account}
+            {/* Account is in the bottom bar on phones, so the top bar drops its icon there. */}
+            <div className="max-md:hidden">{account}</div>
             <div className="relative">
               <Suspense>
                 <AppLocalePicker />

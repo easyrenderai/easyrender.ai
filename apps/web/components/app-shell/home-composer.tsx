@@ -165,7 +165,7 @@ export function HomeComposer({
             {t('freeUsedUp')}{' '}
             <Link
               href="/credits"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
+              className="inline-flex min-h-8 items-center font-medium text-foreground underline-offset-4 hover:underline"
             >
               {t('buyCredits')}
             </Link>
