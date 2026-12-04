@@ -1,7 +1,6 @@
 'use client';
 import type { OverviewPoint, OverviewSeries } from '@easyrender/core/admin-analytics';
 import type { Chart } from '@easyrender/core/admin-analytics/helpers';
-import { formatNumber } from '@easyrender/core/admin-analytics/helpers';
 import { useState } from 'react';
 import {
   Area,
@@ -26,6 +25,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
+import { useNumberFormat } from './use-number-format';
 
 const colors = [
   'var(--chart-1)',
@@ -105,6 +105,7 @@ function OverviewReadout({
   // The floating tooltip only has the numbers. The phone panel keeps the longer explanations.
   isCompact?: boolean;
 }) {
+  const formatNumber = useNumberFormat();
   return (
     <div
       className="max-w-full rounded-lg border bg-background p-2.5 text-xs"
@@ -159,6 +160,7 @@ export function OverviewChart({
   labels: Record<string, string>;
   hasMultipleCurrencies: boolean;
 }) {
+  const formatNumber = useNumberFormat();
   const [hidden, setHidden] = useState<string[]>(['newSignups']);
   const [activeDate, setActiveDate] = useState<string | null>(null);
   // Below sm the floating tooltip covers the plot. The selected point is written under the chart.

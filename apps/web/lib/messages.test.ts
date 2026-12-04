@@ -52,6 +52,97 @@ describe('QA home metadata and navigation', () => {
   });
 });
 
+// The admin follows the language switch, so every admin string is translated: a value that is the
+// same as the English one is only allowed for a product name, a symbol or a word the language
+// spells the same. A new admin key that was left in English fails here, in the language that
+// still has it.
+const ADMIN_NAMESPACES = [
+  'AdminAnalytics',
+  'AdminCustomers',
+  'AdminEmails',
+  'AdminGift',
+  'AdminInventory',
+  'FirstModelAdmin',
+  'AuthService.adminAccess',
+];
+const SPELLED_THE_SAME = new Set([
+  'AdminAnalytics.labels.attribution',
+  'AdminAnalytics.labels.auto',
+  'AdminAnalytics.labels.postgres',
+  'AdminAnalytics.labels.stripe',
+  'AdminAnalytics.labels.posthog',
+  'AdminAnalytics.labels.plan',
+  'AdminAnalytics.labels.units',
+  'AdminAnalytics.labels.date',
+  'AdminAnalytics.labels.type',
+  'AdminAnalytics.labels.at',
+  'AdminAnalytics.labels.id',
+  'AdminAnalytics.labels.name',
+  'AdminAnalytics.labels.signal',
+  'AdminAnalytics.labels.direct',
+  'AdminAnalytics.labels.source',
+  'AdminAnalytics.labels.renders',
+  'AdminAnalytics.labels.domain',
+  'AdminAnalytics.labels.payg',
+  'AdminAnalytics.labels.shopify',
+  'AdminAnalytics.labels.creator',
+  'AdminAnalytics.labels.pro',
+  'AdminAnalytics.labels.scale',
+  'AdminAnalytics.labels.no',
+  'AdminAnalytics.labels.reconciliation',
+  'AdminAnalytics.labels.database',
+  'AdminAnalytics.labels.error',
+  'AdminAnalytics.labels.activationPercent',
+  'AdminAnalytics.labels.api',
+  'AdminAnalytics.labels.mcp',
+  'AdminAnalytics.labels.web',
+  'AdminAnalytics.labels.impressions',
+  'AdminGift.eyebrow',
+  'AdminGift.date',
+  'AdminGift.movement',
+  'FirstModelAdmin.status',
+  'AdminInventory.downloadGlb',
+  'AdminInventory.pagination',
+  'AdminInventory.renderCount',
+  'AdminEmails.emailPurpose',
+  'AdminEmails.emailTotal',
+  'AdminCustomers.name',
+  'AdminCustomers.plan',
+  'AdminCustomers.credits',
+  'AdminCustomers.renders',
+  'AdminCustomers.pagination',
+  'AdminCustomers.segmentColumn',
+  'AdminCustomers.segment.lead',
+  'AdminCustomers.contact',
+  'AdminCustomers.contactTitle',
+]);
+const isAdminKey = (key: string) =>
+  ADMIN_NAMESPACES.some((namespace) => key === namespace || key.startsWith(`${namespace}.`));
+
+describe('the admin follows the language switch', () => {
+  const reference = [...flatten(en)].filter(([key]) => isAdminKey(key));
+
+  it.each(['es', 'de', 'fr', 'it', 'pt'] as const)(
+    '%s translates every admin string it does not spell like English',
+    (locale) => {
+      const messages = flatten(MESSAGES[locale]);
+      const untranslated = reference
+        .filter(([key, value]) => messages.get(key) === value && !SPELLED_THE_SAME.has(key))
+        .map(([key]) => key);
+      expect(untranslated).toEqual([]);
+    },
+  );
+
+  it.each(['en', 'de', 'fr', 'it', 'pt'] as const)(
+    '%s keeps Spanish out of the gift credits page',
+    (locale) => {
+      expect(JSON.stringify(MESSAGES[locale].AdminGift)).not.toMatch(
+        /[ñ¿¡]|administración|\bcréditos?\b.*\bcantidad\b|Introduce|Buscar/i,
+      );
+    },
+  );
+});
+
 describe('the message files', () => {
   const reference = flatten(en);
 

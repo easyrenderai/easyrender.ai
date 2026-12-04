@@ -1,9 +1,10 @@
 'use client';
-import { formatNumber } from '@easyrender/core/admin-analytics/helpers';
 import { useRouter } from 'next/navigation';
+import { useLocale } from 'next-intl';
 import { useState } from 'react';
 import { InfoTip } from '@/components/admin-analytics/info-tip';
 import { Button } from '@/components/ui/button';
+import { intlLocale } from '@/i18n/config';
 import type en from '@/messages/en.json';
 
 export function FirstModelControls({
@@ -23,6 +24,7 @@ export function FirstModelControls({
   definition: string;
 }) {
   const router = useRouter();
+  const locale = intlLocale(useLocale());
   const [cap, setCap] = useState(String(campaign?.maxOffers ?? 250));
   const [isBusy, setIsBusy] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -69,7 +71,14 @@ export function FirstModelControls({
         </div>
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        {copy.cost.replace('{amount}', formatNumber(Number(cap) * unitCostUsd, 'currency', 'USD'))}
+        {copy.cost.replace(
+          '{amount}',
+          new Intl.NumberFormat(locale, {
+            style: 'currency',
+            currency: 'USD',
+            currencyDisplay: 'code',
+          }).format(Number(cap) * unitCostUsd),
+        )}
       </p>
       <div className="flex flex-wrap gap-2">
         <Button

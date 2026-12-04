@@ -1,5 +1,4 @@
 import { firstModelReport } from '@easyrender/core';
-import { formatNumber } from '@easyrender/core/admin-analytics/helpers';
 import { RENDER_COST_USD, SHEET_COST_USD } from '@easyrender/harness';
 import { getLocale, getMessages } from 'next-intl/server';
 import { InfoTip } from '@/components/admin-analytics/info-tip';
@@ -14,15 +13,15 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { intlLocale } from '@/i18n/config';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
-import en from '@/messages/en.json';
-import es from '@/messages/es.json';
+import type en from '@/messages/en.json';
 
 export const dynamic = 'force-dynamic';
 export default async function ExperimentsPage() {
   await requireAdmin();
-  const locale = (await getLocale()) === 'es' ? 'es' : 'en';
-  const t = (locale === 'es' ? es : en).FirstModelAdmin;
+  const locale = await getLocale();
+  const t = (await getMessages()).FirstModelAdmin as unknown as typeof en.FirstModelAdmin;
   const definition = ((await getMessages()).AdminAnalytics.labels as Record<string, string>)
     .definition;
   const report = await firstModelReport();
@@ -30,9 +29,14 @@ export default async function ExperimentsPage() {
   const hasEnded = Boolean(
     campaign && (campaign.endsAt <= new Date() || campaign.enrolled >= campaign.maxOffers * 2),
   );
-  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 2 });
   // Money carries its code, as on every other admin page: "USD 12.00", "EUR 35.00".
-  const money = (amount: number, currency: string) => formatNumber(amount, 'currency', currency);
+  const money = (amount: number, currency: string) =>
+    new Intl.NumberFormat(intlLocale(locale), {
+      style: 'currency',
+      currency,
+      currencyDisplay: 'code',
+    }).format(amount);
   return (
     <div className="space-y-6" lang={locale}>
       <h1 className="text-2xl font-semibold tracking-tight">{t.title}</h1>
@@ -46,7 +50,7 @@ export default async function ExperimentsPage() {
         <CardContent className="space-y-4">
           {campaign && (
             <p className="text-sm text-muted-foreground">
-              {t.end}: {campaign.endsAt.toLocaleDateString(locale)}
+              {t.end}: {campaign.endsAt.toLocaleDateString(intlLocale(locale))}
             </p>
           )}
           <FirstModelControls
