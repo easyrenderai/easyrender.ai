@@ -2245,7 +2245,8 @@
       "paidAfterCheckout": "Konten mit späterer Zahlung",
       "paidSignupFunnelScope": "Neue Konten aus bezahlter Suche im gewählten Zeitraum, gruppiert nach Kampagne des Erstkontakts. Zählt eindeutige Konten bis zum Ende des Zeitraums. Eine übernommene Vorschau kann der Registrierung vorausgehen. Checkout bedeutet eine Credit-Kaufsitzung, die nach Registrierung und Vorschau erstellt wurde; sie beweist nicht, dass Stripe geöffnet wurde. Starts von Abo-Checkouts werden hier nicht gespeichert. Spätere Zahlung ist jede positive Zahlung nach diesem Credit-Checkout, nicht zwingend für diese Sitzung. Eine Konversionsrate anonymer Besucher wird nicht abgeleitet.",
       "renderGallery": "Render-Galerie",
-      "customers": "Kunden"
+      "customers": "Kunden",
+      "definition": "Was das bedeutet"
     }
   },
   "McpLanding": {
@@ -2967,7 +2968,6 @@
   },
   "FirstModelAdmin": {
     "title": "Experiment „Erstes Modell“",
-    "description": "A: kostenlose Ansichten, bezahltes 3D. B: ein kostenloses 3D-Modell nach Bestätigung des Kontos. Die Zuteilung beginnt bei der Winkelvorschau, vor der Registrierung.",
     "start": "14-Tage-Pilot starten",
     "pause": "Neue Angebote pausieren",
     "resume": "Teilnahme fortsetzen",
@@ -2979,7 +2979,7 @@
     "ended": "Teilnahme beendet",
     "rule": "Die Stichprobe ist doppelt so groß wie das Angebotslimit und wird 50/50 verteilt. Pausieren lässt bestehende Angebote gelten. Das Limit steht nach dem Start fest; die Frist kann verlängert werden.",
     "extend": "7 Tage verlängern",
-    "cost": "Bis zu {amount} USD geschätzte Anbieterkosten für die Gruppe mit kostenlosem Modell, inklusive Vorschauen. Wiederholungen und Infrastruktur kommen hinzu.",
+    "cost": "Bis zu {amount} geschätzte Anbieterkosten für die Gruppe mit kostenlosem Modell, inklusive Vorschauen. Wiederholungen und Infrastruktur kommen hinzu.",
     "error": "Das Experiment konnte nicht aktualisiert werden. Prüfe, ob E-Mails zur Bestätigung verfügbar sind, und versuche es erneut.",
     "busy": "Wird gespeichert…",
     "window": "Beobachtungszeitraum",
@@ -2998,14 +2998,15 @@
     "economics": "Pilotsummen bisher",
     "enrolled": "Zugeteilt",
     "granted": "Kostenlose Vergaben",
-    "providerCost": "Erfasste Render-Kosten (USD)",
+    "providerCost": "Erfasste Render-Kosten",
     "revenue": "Eingenommener Umsatz",
-    "net": "Umsatz minus erfasste Render-Kosten (USD)",
+    "net": "Umsatz minus erfasste Render-Kosten",
     "costCaveat": "Diese Summen haben unterschiedlich lange Nachbeobachtungszeiten und dienen nur der Diagnose. Render-Kosten sind Schätzungen, können fehlgeschlagene Anbieterarbeit auslassen und enthalten weder Gebühren noch Infrastruktur. Währungen bleiben getrennt; es wird keine Marge über gemischte Währungen berechnet.",
     "download": "Detaillierten Bericht herunterladen",
     "pricing": "Der Bericht teilt die Kohorten außerdem nach dem bestehenden Preisexperiment auf.",
     "unknown": "Nicht verfügbar",
-    "end": "Frist für die Teilnahme"
+    "end": "Frist für die Teilnahme",
+    "groupNote": "A: kostenlose Ansichten, bezahltes 3D. B: ein kostenloses 3D-Modell nach Bestätigung des Kontos. Die Zuteilung beginnt bei der Winkelvorschau, vor der Registrierung."
   },
   "AuthService": {
     "forgotLink": "Passwort vergessen?",
@@ -3555,7 +3556,6 @@
   },
   "AdminCustomers": {
     "title": "Kunden",
-    "note": "Alle Konten mit vollständiger E-Mail-Adresse. Nur für Admins. Adresse kopieren oder die Liste als CSV exportieren. Die Marketing-Einwilligung zeigt, ob die Person Werbe-E-Mails zugestimmt hat: Nur „Abonniert“ darf sie erhalten.",
     "search": "Nach E-Mail oder Name suchen",
     "searchAction": "Suchen",
     "exportCsv": "CSV exportieren",
@@ -3613,7 +3613,8 @@
     "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
     "privateNote": "Private Notiz",
     "rating": "Bewertung",
-    "paid": "Bezahlt"
+    "paid": "Bezahlt",
+    "marketingNote": "Die Marketing-Einwilligung zeigt, ob die Person Werbe-E-Mails zugestimmt hat: Nur „Abonniert“ darf sie erhalten."
   },
   "BuyerOutreach": {
     "write": "Schreiben",

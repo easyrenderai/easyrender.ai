@@ -2161,7 +2161,8 @@
       "paidAfterCheckout": "Cuentas con pago posterior",
       "paidSignupFunnelScope": "Cuentas nuevas de búsqueda de pago en el periodo, agrupadas por campaña de primera visita. Cuenta cuentas únicas hasta el final del periodo. Una preview reclamada puede ser anterior al registro. Checkout significa una sesión de compra de créditos creada después del registro y de la preview; no demuestra que se abrió Stripe. No incluye los inicios de checkout de suscripción. Pago posterior es cualquier pago positivo después de ese checkout, no necesariamente de esa sesión. No se infiere una tasa de conversión de visitantes anónimos.",
       "renderGallery": "Galería de renders",
-      "customers": "Clientes"
+      "customers": "Clientes",
+      "definition": "Qué significa"
     }
   },
   "CreditInvite": {
@@ -3452,7 +3453,6 @@
   },
   "FirstModelAdmin": {
     "title": "Experimento del primer modelo",
-    "description": "A: ángulos gratis y 3D de pago. B: un modelo 3D gratis tras verificar la cuenta. El reparto empieza en la vista de ángulos, antes del registro.",
     "start": "Iniciar piloto de 14 días",
     "pause": "Pausar nuevas ofertas",
     "resume": "Reanudar incorporaciones",
@@ -3464,7 +3464,7 @@
     "ended": "Cupo cerrado",
     "rule": "La muestra es el doble del cupo, repartida al 50/50. Pausar respeta las ofertas existentes. El cupo se fija al iniciar; la fecha límite se puede alargar.",
     "extend": "Alargar 7 días",
-    "cost": "Hasta {amount} USD de coste estimado de proveedor para el grupo gratuito, incluidas las vistas previas. Reintentos e infraestructura van aparte.",
+    "cost": "Hasta {amount} de coste estimado de proveedor para el grupo gratuito, incluidas las vistas previas. Reintentos e infraestructura van aparte.",
     "error": "No se pudo actualizar el experimento. Comprueba el envío de emails de verificación y vuelve a intentarlo.",
     "busy": "Guardando…",
     "window": "Ventana de observación",
@@ -3483,14 +3483,15 @@
     "economics": "Totales del piloto hasta hoy",
     "enrolled": "Asignados",
     "granted": "Modelos bonificados",
-    "providerCost": "Coste de renders registrado (USD)",
+    "providerCost": "Coste de renders registrado",
     "revenue": "Ingresos cobrados",
-    "net": "Ingresos menos coste de renders registrado (USD)",
+    "net": "Ingresos menos coste de renders registrado",
     "costCaveat": "Estos totales tienen tiempos de seguimiento distintos y solo sirven de diagnóstico. Los costes son estimaciones, pueden omitir trabajo fallido del proveedor y no incluyen comisiones ni infraestructura. Las monedas se separan; no se calcula un margen combinado.",
     "download": "Descargar informe detallado",
     "pricing": "El informe también separa las cohortes por el experimento de precios existente.",
     "unknown": "No disponible",
-    "end": "Fin de incorporaciones"
+    "end": "Fin de incorporaciones",
+    "groupNote": "A: ángulos gratis y 3D de pago. B: un modelo 3D gratis tras verificar la cuenta. El reparto empieza en la vista de ángulos, antes del registro."
   },
   "ActivationErrors": {
     "unreadable": "No hemos podido leer esta foto. Elige otro archivo.",
@@ -3932,7 +3933,6 @@
   },
   "AdminCustomers": {
     "title": "Clientes",
-    "note": "Todas las cuentas con su correo completo. Solo para administradores. Copia una dirección o exporta la lista en CSV. El consentimiento de marketing indica si la persona aceptó recibir correos promocionales: solo «Suscrito» puede recibirlos.",
     "search": "Buscar por correo o nombre",
     "searchAction": "Buscar",
     "exportCsv": "Exportar CSV",
@@ -3990,7 +3990,8 @@
     "saveError": "No se pudo guardar. Inténtalo de nuevo.",
     "privateNote": "Nota privada",
     "rating": "Valoración",
-    "paid": "Pagado"
+    "paid": "Pagado",
+    "marketingNote": "El consentimiento de marketing indica si la persona aceptó recibir correos promocionales: solo «Suscrito» puede recibirlos."
   },
   "BuyerOutreach": {
     "write": "Escribir",

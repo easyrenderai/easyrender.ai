@@ -2245,7 +2245,8 @@
       "paidAfterCheckout": "Contas com pagamento posterior",
       "paidSignupFunnelScope": "Novas contas de pesquisa paga na janela selecionada, agrupadas pela campanha do primeiro contacto. Conta contas únicas até ao fim do período. Uma pré-visualização associada pode anteceder o registo. Checkout significa uma sessão de compra de créditos criada depois do registo e da pré-visualização; não prova que o Stripe foi aberto. Os inícios de checkout de subscrição não são guardados aqui. Pagamento posterior é qualquer pagamento positivo depois desse checkout de créditos, não necessariamente o dessa sessão. Não se infere nenhuma taxa de conversão de visitantes anónimos.",
       "renderGallery": "Galeria de renders",
-      "customers": "Clientes"
+      "customers": "Clientes",
+      "definition": "O que significa"
     }
   },
   "McpLanding": {
@@ -2967,7 +2968,6 @@
   },
   "FirstModelAdmin": {
     "title": "Experiência «primeiro modelo»",
-    "description": "A: ângulos grátis, 3D pago. B: um modelo 3D grátis após a verificação da conta. A inclusão começa na pré-visualização dos ângulos, antes do registo.",
     "start": "Iniciar o piloto de 14 dias",
     "pause": "Pausar novas ofertas",
     "resume": "Retomar as inclusões",
@@ -2979,7 +2979,7 @@
     "ended": "Inclusões encerradas",
     "rule": "A amostra é o dobro do limite de ofertas, repartida 50/50. Pausar respeita as ofertas existentes. O limite fica fixo depois de iniciar; o prazo pode ser prolongado.",
     "extend": "Prolongar 7 dias",
-    "cost": "Até {amount} USD de custo estimado do fornecedor para o grupo com modelo grátis, incluindo pré-visualizações. As repetições e a infraestrutura são adicionais.",
+    "cost": "Até {amount} de custo estimado do fornecedor para o grupo com modelo grátis, incluindo pré-visualizações. As repetições e a infraestrutura são adicionais.",
     "error": "Não foi possível atualizar a experiência. Verifica a disponibilidade do e-mail de verificação e tenta novamente.",
     "busy": "A guardar…",
     "window": "Janela de observação",
@@ -2998,14 +2998,15 @@
     "economics": "Totais do piloto até agora",
     "enrolled": "Atribuídos",
     "granted": "Atribuições grátis",
-    "providerCost": "Custo de render registado (USD)",
+    "providerCost": "Custo de render registado",
     "revenue": "Receita cobrada",
-    "net": "Receita menos custo de render registado (USD)",
+    "net": "Receita menos custo de render registado",
     "costCaveat": "Estes totais têm tempos de acompanhamento desiguais e servem apenas para diagnóstico. Os custos de render são estimativas, podem omitir trabalho falhado do fornecedor e excluem taxas e infraestrutura. As moedas ficam separadas; não é calculada nenhuma margem entre moedas mistas.",
     "download": "Descarregar o relatório detalhado",
     "pricing": "O relatório também divide as coortes pela experiência de preços existente.",
     "unknown": "Não disponível",
-    "end": "Prazo das inclusões"
+    "end": "Prazo das inclusões",
+    "groupNote": "A: ângulos grátis, 3D pago. B: um modelo 3D grátis após a verificação da conta. A inclusão começa na pré-visualização dos ângulos, antes do registo."
   },
   "AuthService": {
     "forgotLink": "Esqueceste-te da palavra-passe?",
@@ -3555,7 +3556,6 @@
   },
   "AdminCustomers": {
     "title": "Clientes",
-    "note": "Todas as contas com o e-mail completo. Só para administradores. Copie um endereço ou exporte a lista em CSV. O consentimento de marketing mostra se a pessoa aceitou e-mails promocionais: só «Subscrito» pode recebê-los.",
     "search": "Pesquisar por e-mail ou nome",
     "searchAction": "Pesquisar",
     "exportCsv": "Exportar CSV",
@@ -3613,7 +3613,8 @@
     "saveError": "Não foi possível guardar. Tenta novamente.",
     "privateNote": "Nota privada",
     "rating": "Avaliação",
-    "paid": "Pago"
+    "paid": "Pago",
+    "marketingNote": "O consentimento de marketing mostra se a pessoa aceitou e-mails promocionais: só «Subscrito» pode recebê-los."
   },
   "BuyerOutreach": {
     "write": "Escrever",

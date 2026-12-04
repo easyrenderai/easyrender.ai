@@ -165,7 +165,7 @@ export default async function AnalyticsPage({
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold tracking-tight">{labels[section]}</h1>
-      <AdminControls labels={labels} range={range} />
+      <AdminControls key={`${range.start}|${range.end}`} labels={labels} range={range} />
       {section === 'attribution' && <SpendImport labels={labels} />}
       {section === 'overview' && (
         <Suspense fallback={<OverviewSkeleton />}>
