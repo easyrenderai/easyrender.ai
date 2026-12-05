@@ -1,3 +1,4 @@
+import { withStatedMetalness } from '@easyrender/harness';
 import {
   assessFidelity,
   type ColorMatchReport,
@@ -64,6 +65,8 @@ export async function finishMaterialFidelity(
         reportError(error, { renderId: render.id, stage: 'color_match' });
       }
     }
+    // Whatever the passes did, the stored file states its metalness (see withStatedMetalness).
+    bytes = withStatedMetalness(bytes);
     const artifacts = await assessFidelity(bytes, source, { context, ...correction?.camera });
     artifacts.report.correction = correction;
     artifacts.report.colorMatch = colorMatch;
@@ -98,7 +101,7 @@ export async function finishMaterialFidelity(
   } catch (error) {
     reportError(error, { renderId: render.id, stage: 'fidelity_qa' });
     return {
-      bytes,
+      bytes: withStatedMetalness(bytes),
       fidelity: { report: unavailableReport('fidelity_unavailable_review_manually') },
     };
   }

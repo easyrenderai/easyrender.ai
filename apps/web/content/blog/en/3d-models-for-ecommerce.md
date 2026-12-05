@@ -82,7 +82,7 @@ Shopify takes big files, but a shopper's phone does not want them. Scene Viewer 
 | Triangles | Up to 100,000, ideally 30,000 to 50,000         | 14,590 to 69,910                    |
 | Texture   | At most 2048 x 2048                             | One 1024 x 1024 colour texture each |
 | Materials | Up to 10                                        | One each                            |
-| File size | 10 MB; bigger models may give a poor experience | 308,448 to 1,302,804 bytes          |
+| File size | 10 MB; bigger models may give a poor experience | 308,468 to 1,302,804 bytes          |
 
 Scene Viewer also lists the glTF extensions it supports. A file that relies on one outside that list, such as WebP textures, may not open, so a GLB meant for Android AR is safest with PNG or JPEG textures. Open it on a real Android phone before you link it from a product page.
 

@@ -86,7 +86,7 @@ A Shopify aceita ficheiros grandes, mas ficheiros pesados podem dificultar a nav
 | Triângulos          | Até 100.000, idealmente 30.000 a 50.000         | 14.590 a 69.910                        |
 | Textura             | No máximo 2048 x 2048                           | Uma textura de cor de 1024 x 1024 cada |
 | Materiais           | Até 10                                          | Um cada                                |
-| Tamanho do ficheiro | 10 MB; modelos maiores podem dar má experiência | 308.448 a 1.302.804 bytes              |
+| Tamanho do ficheiro | 10 MB; modelos maiores podem dar má experiência | 308.468 a 1.302.804 bytes              |
 
 O Scene Viewer também lista as extensões glTF que suporta. Um ficheiro que dependa de uma fora dessa lista, como texturas WebP, pode não abrir, por isso um GLB para RA no Android fica mais seguro com texturas PNG ou JPEG. Abre-o num telemóvel Android real antes de o ligar a uma ficha de produto.
 

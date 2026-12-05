@@ -84,7 +84,7 @@ Shopify admite archivos grandes, pero el móvil del comprador no los quiere. Sce
 | Triángulos | Hasta 100.000, idealmente de 30.000 a 50.000                   | De 14.590 a 69.910                           |
 | Textura    | Como máximo 2048 × 2048                                        | Una textura de color de 1024 × 1024 cada uno |
 | Materiales | Hasta 10                                                       | Uno cada uno                                 |
-| Peso       | 10 MB; los modelos más grandes pueden dar una mala experiencia | De 308.448 a 1.302.804 bytes                 |
+| Peso       | 10 MB; los modelos más grandes pueden dar una mala experiencia | De 308.468 a 1.302.804 bytes                 |
 
 Scene Viewer también enumera las extensiones de glTF que admite. Un archivo que dependa de una que no esté en la lista, como las texturas WebP, puede no abrirse. Para la RA en Android, lo más seguro es un GLB con texturas PNG o JPEG. Ábrelo en un Android de verdad antes de enlazarlo desde una ficha.
 

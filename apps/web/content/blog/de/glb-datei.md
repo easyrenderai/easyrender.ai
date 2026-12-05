@@ -34,7 +34,7 @@ Wir haben fünf Modelle aus unserer Beispielgalerie auf dieselbe Weise ausgelese
 
 | Modell            | Dateigröße (Bytes) | Dreiecke | Textur (Bytes) | Geometrieanteil |
 | ----------------- | ------------------ | -------- | -------------- | --------------- |
-| Tonvase           | 308.448            | 14.590   | 51.354         | 83%             |
+| Tonvase           | 308.468            | 14.590   | 51.354         | 83%             |
 | Steinzeugvase     | 400.792            | 16.708   | 116.214        | 71%             |
 | Runder Couchtisch | 326.872            | 16.228   | 38.038         | 88%             |
 | Drehsessel        | 680.936            | 24.268   | 218.394        | 68%             |
@@ -97,7 +97,7 @@ Wir haben die Befehle mit glTF Transform 4.5 an einer Kopie des Nachttischs ausp
 | Geometrie mit Draco komprimiert (`gltf-transform draco`)     | 251.108       | 69.910   |
 | Vereinfacht (`gltf-transform simplify --ratio 0.5`)          | 1.067.956     | 55.600   |
 
-Draco lieferte die kleinste Datei, 81% kleiner. Meshopt sparte 66%; bei der Tonvase reduzierte es 308.448 auf 135.740 Bytes. Reines Vereinfachen sparte weniger als beide Verfahren: Es stoppte bei 55.600 Dreiecken, weit vor der Hälfte, weil es die Form nur innerhalb seiner Standard-Fehlergrenze verändert, und die übrigen Dreiecke blieben unkomprimiert.
+Draco lieferte die kleinste Datei, 81% kleiner. Meshopt sparte 66%; bei der Tonvase reduzierte es 308.468 auf 135.760 Bytes. Reines Vereinfachen sparte weniger als beide Verfahren: Es stoppte bei 55.600 Dreiecken, weit vor der Hälfte, weil es die Form nur innerhalb seiner Standard-Fehlergrenze verändert, und die übrigen Dreiecke blieben unkomprimiert.
 
 Komprimierung setzt Unterstützung im Betrachter voraus. model-viewer und three.js dekodieren beide Kompressionsverfahren, Scene Viewers Dokumentation listet dagegen keine der beiden Erweiterungen. Prüfe eine komprimierte Datei vor der Veröffentlichung in jedem vorgesehenen Betrachter.
 

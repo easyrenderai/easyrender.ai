@@ -34,7 +34,7 @@ Nous avons analysé de cette manière cinq modèles de notre vitrine. Chacun a u
 
 | Modèle              | Poids du fichier (octets) | Triangles | Texture (octets) | Part de géométrie |
 | ------------------- | ------------------------- | --------- | ---------------- | ----------------- |
-| Vase en terre cuite | 308 448                   | 14 590    | 51 354           | 83 %              |
+| Vase en terre cuite | 308 468                   | 14 590    | 51 354           | 83 %              |
 | Vase en grès        | 400 792                   | 16 708    | 116 214          | 71 %              |
 | Table basse ronde   | 326 872                   | 16 228    | 38 038           | 88 %              |
 | Fauteuil pivotant   | 680 936                   | 24 268    | 218 394          | 68 %              |
@@ -96,7 +96,7 @@ Pour voir l’effet de chaque commande, nous les avons lancées sur une copie de
 | Géométrie compressée avec Draco (`gltf-transform draco`)     | 251 108        | 69 910    |
 | Simplifiée (`gltf-transform simplify --ratio 0.5`)           | 1 067 956      | 55 600    |
 
-Draco a donné le plus petit fichier, 81 % plus léger. Meshopt a retiré 66 %, et sur le vase en terre cuite, il a fait passer le fichier de 308 448 à 135 740 octets. La simplification seule a moins réduit le poids que ces deux méthodes : elle s’est arrêtée à 55 600 triangles, loin de la moitié, parce qu’elle ne déforme pas le modèle au-delà de sa marge d’erreur par défaut, et les triangles restants étaient toujours stockés sans compression.
+Draco a donné le plus petit fichier, 81 % plus léger. Meshopt a retiré 66 %, et sur le vase en terre cuite, il a fait passer le fichier de 308 468 à 135 760 octets. La simplification seule a moins réduit le poids que ces deux méthodes : elle s’est arrêtée à 55 600 triangles, loin de la moitié, parce qu’elle ne déforme pas le modèle au-delà de sa marge d’erreur par défaut, et les triangles restants étaient toujours stockés sans compression.
 
 La compression impose aussi des contraintes. La visionneuse doit gérer la compression : model-viewer et three.js savent décoder les deux, mais la documentation de Scene Viewer ne cite aucune de ces extensions. Contrôle un fichier compressé dans chaque visionneuse qu’il rencontrera avant de le mettre en ligne.
 

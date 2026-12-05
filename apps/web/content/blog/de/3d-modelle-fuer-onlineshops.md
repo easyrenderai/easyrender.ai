@@ -82,7 +82,7 @@ Shopify nimmt auch große Dateien an. Auf dem Handy des Käufers können sie jed
 | Dreiecke    | Bis 100.000, ideal 30.000 bis 50.000             | 14.590 bis 69.910                  |
 | Textur      | Höchstens 2048 × 2048                            | Je eine Farbtextur mit 1024 × 1024 |
 | Materialien | Bis 10                                           | Je eines                           |
-| Dateigröße  | 10 MB, größere Modelle laufen womöglich schlecht | 308.448 bis 1.302.804 Byte         |
+| Dateigröße  | 10 MB, größere Modelle laufen womöglich schlecht | 308.468 bis 1.302.804 Byte         |
 
 Scene Viewer listet außerdem die glTF-Erweiterungen auf, die es unterstützt. Eine Datei, die auf eine Erweiterung außerhalb dieser Liste angewiesen ist, etwa WebP-Texturen, öffnet sich womöglich nicht. Eine GLB für Android-AR ist mit PNG- oder JPEG-Texturen am sichersten. Öffne sie auf einem echten Android-Handy, bevor du sie auf einer Produktseite verlinkst.
 
