@@ -84,7 +84,7 @@ Shopify accetta file grandi, ma sul telefono del cliente un file leggero si cari
 | Triangoli | Fino a 100.000, idealmente 30.000–50.000 | 14.590–69.910                           |
 | Texture   | Massimo 2048 x 2048                      | Una texture colore 1024 x 1024 ciascuno |
 | Materiali | Fino a 10                                | Uno ciascuno                            |
-| Peso      | 10 MB; oltre può peggiorare l'esperienza | 308.448–1.302.804 byte                  |
+| Peso      | 10 MB; oltre può peggiorare l'esperienza | 308.468–1.302.804 byte                  |
 
 Scene Viewer elenca anche le estensioni glTF supportate. Se il file usa un'estensione non elencata, come quella per le texture WebP, potrebbe non aprirsi: per l'AR su Android preferisci PNG o JPEG e prova il file su un telefono prima di collegarlo alla pagina.
 

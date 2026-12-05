@@ -84,7 +84,7 @@ Shopify accepte de gros fichiers, mais des fichiers lourds peuvent ralentir le c
 | Triangles        | Jusqu’à 100 000, idéalement 30 000 à 50 000    | De 14 590 à 69 910                        |
 | Texture          | 2048 x 2048 au maximum                         | Une texture couleur de 1024 x 1024 chacun |
 | Matériaux        | Jusqu’à 10                                     | Un chacun                                 |
-| Poids du fichier | 10 Mo ; au-delà, l’expérience peut se dégrader | De 308 448 à 1 302 804 octets             |
+| Poids du fichier | 10 Mo ; au-delà, l’expérience peut se dégrader | De 308 468 à 1 302 804 octets             |
 
 Scene Viewer liste aussi les extensions glTF qu’il prend en charge. Un fichier qui dépend d’une extension absente de la liste, comme les textures WebP, risque de ne pas s’ouvrir : pour l’AR sur Android, un GLB aux textures PNG ou JPEG est le plus sûr. Teste-le sur un vrai téléphone Android avant de le lier.
 

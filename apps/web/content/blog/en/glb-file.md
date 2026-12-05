@@ -36,7 +36,7 @@ We read five models from our showcase the same way. Each is one mesh with one ma
 
 | Model              | File size (bytes) | Triangles | Texture (bytes) | Share that is geometry |
 | ------------------ | ----------------- | --------- | --------------- | ---------------------- |
-| Clay vase          | 308,448           | 14,590    | 51,354          | 83%                    |
+| Clay vase          | 308,468           | 14,590    | 51,354          | 83%                    |
 | Stoneware vase     | 400,792           | 16,708    | 116,214         | 71%                    |
 | Round coffee table | 326,872           | 16,228    | 38,038          | 88%                    |
 | Swivel armchair    | 680,936           | 24,268    | 218,394         | 68%                    |
@@ -98,7 +98,7 @@ To see what each command does, we ran them on a copy of the bedside table, the m
 | Geometry compressed with Draco (`gltf-transform draco`)     | 251,108      | 69,910    |
 | Simplified (`gltf-transform simplify --ratio 0.5`)          | 1,067,956    | 55,600    |
 
-Draco gave the smallest file, 81% lighter. Meshopt took 66% off, and on the clay vase it took the file from 308,448 to 135,740 bytes. Simplifying alone saved less than either: it stopped at 55,600 triangles, short of half, because it keeps the change in shape under its default error limit, and the remaining triangles were still stored uncompressed.
+Draco gave the smallest file, 81% lighter. Meshopt took 66% off, and on the clay vase it took the file from 308,468 to 135,760 bytes. Simplifying alone saved less than either: it stopped at 55,600 triangles, short of half, because it keeps the change in shape under its default error limit, and the remaining triangles were still stored uncompressed.
 
 Smaller is not free. A viewer has to support the compression: model-viewer and three.js can decode both, but Scene Viewer's documentation lists neither extension. Check a compressed file in every viewer it will meet before it goes on a page.
 

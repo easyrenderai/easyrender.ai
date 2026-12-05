@@ -34,7 +34,7 @@ Abbiamo analizzato allo stesso modo cinque modelli della nostra galleria di esem
 
 | Modello           | Peso del file (byte) | Triangoli | Texture (byte) | Quota della geometria |
 | ----------------- | -------------------- | --------- | -------------- | --------------------- |
-| Vaso in argilla   | 308.448              | 14.590    | 51.354         | 83%                   |
+| Vaso in argilla   | 308.468              | 14.590    | 51.354         | 83%                   |
 | Vaso in gres      | 400.792              | 16.708    | 116.214        | 71%                   |
 | Tavolino rotondo  | 326.872              | 16.228    | 38.038         | 88%                   |
 | Poltrona girevole | 680.936              | 24.268    | 218.394        | 68%                   |
@@ -97,7 +97,7 @@ Abbiamo provato i comandi su una copia del comodino, il modello con più triango
 | Geometria compressa con Draco (`gltf-transform draco`)     | 251.108     | 69.910    |
 | Semplificata (`gltf-transform simplify --ratio 0.5`)       | 1.067.956   | 55.600    |
 
-Draco ha prodotto il file più leggero, con una riduzione dell'81%. Meshopt ha ridotto il peso del 66% e ha portato il vaso in argilla da 308.448 a 135.740 byte; la sola semplificazione fa risparmiare meno spazio: si è fermata a 55.600 triangoli, lontano dalla metà, perché non altera la forma oltre il suo margine di errore predefinito, e lascia la geometria non compressa.
+Draco ha prodotto il file più leggero, con una riduzione dell'81%. Meshopt ha ridotto il peso del 66% e ha portato il vaso in argilla da 308.468 a 135.760 byte; la sola semplificazione fa risparmiare meno spazio: si è fermata a 55.600 triangoli, lontano dalla metà, perché non altera la forma oltre il suo margine di errore predefinito, e lascia la geometria non compressa.
 
 Il visualizzatore deve supportare la compressione. model-viewer e three.js decodificano entrambe, ma la documentazione di Scene Viewer non elenca queste estensioni: verifica il file ovunque verrà aperto.
 

@@ -1,3 +1,4 @@
+import { readGlbMaterials } from '@easyrender/harness';
 import {
   assessFidelity,
   correctFidelity,
@@ -109,5 +110,45 @@ describe('pipeline fidelity is advisory', () => {
     const fallback = await finishMaterialFidelity(original, render);
     expect(fallback.bytes).toEqual(original);
     expect(fallback.fidelity.report.status).toBe('unavailable');
+  });
+});
+
+describe('the stored model states its metalness', () => {
+  // A generated model that leaves metalness out: glTF reads it as bare metal and every viewer
+  // draws the wood dark (the home page table looked like this before the fix).
+  const unstated = () => {
+    const json = new TextEncoder().encode(
+      JSON.stringify({
+        asset: { version: '2.0' },
+        materials: [{ pbrMetallicRoughness: { roughnessFactor: 1 } }],
+      }),
+    );
+    const padded = Math.ceil(json.byteLength / 4) * 4;
+    const out = new Uint8Array(20 + padded);
+    const view = new DataView(out.buffer);
+    view.setUint32(0, 0x46546c67, true);
+    view.setUint32(4, 2, true);
+    view.setUint32(8, out.byteLength, true);
+    view.setUint32(12, padded, true);
+    view.setUint32(16, 0x4e4f534a, true);
+    out.set(json, 20);
+    out.fill(0x20, 20 + json.byteLength);
+    return out;
+  };
+
+  it('stores metalness 0 when the material pass is skipped and the file leaves it out', async () => {
+    vi.mocked(improveMaterials).mockRejectedValue(
+      new MaterialBudgetError('Material texture budget exceeded'),
+    );
+    expect(readGlbMaterials(unstated())[0]?.metalness).toBe(1);
+    const result = await finishMaterialFidelity(unstated(), render);
+    expect(readGlbMaterials(result.bytes)[0]?.metalness).toBe(0);
+  });
+
+  it('stores metalness 0 even when the fidelity review itself fails', async () => {
+    vi.mocked(improveMaterials).mockRejectedValue(new Error('unavailable'));
+    vi.mocked(assessFidelity).mockRejectedValue(new Error('review failed'));
+    const result = await finishMaterialFidelity(unstated(), render);
+    expect(readGlbMaterials(result.bytes)[0]?.metalness).toBe(0);
   });
 });

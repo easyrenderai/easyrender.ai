@@ -34,7 +34,7 @@ Lemos da mesma forma cinco modelos da nossa galeria. Cada um é uma só malha co
 
 | Modelo                 | Tamanho (bytes) | Triângulos | Textura (bytes) | Espaço ocupado pela geometria |
 | ---------------------- | --------------- | ---------- | --------------- | ----------------------------- |
-| Vaso de barro          | 308.448         | 14.590     | 51.354          | 83%                           |
+| Vaso de barro          | 308.468         | 14.590     | 51.354          | 83%                           |
 | Vaso de grés           | 400.792         | 16.708     | 116.214         | 71%                           |
 | Mesa de centro redonda | 326.872         | 16.228     | 38.038          | 88%                           |
 | Poltrona giratória     | 680.936         | 24.268     | 218.394         | 68%                           |
@@ -96,7 +96,7 @@ Testámos os comandos numa cópia da mesa de cabeceira, o modelo com mais triân
 | Geometria comprimida com Draco (`gltf-transform draco`)     | 251.108         | 69.910     |
 | Simplificada (`gltf-transform simplify --ratio 0.5`)        | 1.067.956       | 55.600     |
 
-O Draco produziu o ficheiro mais pequeno, com uma redução de 81%. O Meshopt reduziu o tamanho em 66% e, no vaso de barro, passou de 308.448 para 135.740 bytes; simplificar sem comprimir poupou menos: parou nos 55.600 triângulos, longe de metade, porque não altera a forma além da sua margem de erro predefinida, e a geometria restante continuou sem compressão.
+O Draco produziu o ficheiro mais pequeno, com uma redução de 81%. O Meshopt reduziu o tamanho em 66% e, no vaso de barro, passou de 308.468 para 135.760 bytes; simplificar sem comprimir poupou menos: parou nos 55.600 triângulos, longe de metade, porque não altera a forma além da sua margem de erro predefinida, e a geometria restante continuou sem compressão.
 
 O visualizador tem de suportar a compressão. model-viewer e three.js descodificam ambas, mas a documentação do Scene Viewer não lista essas extensões: verifica o ficheiro em todos os destinos antes de publicar.
 

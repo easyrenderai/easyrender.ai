@@ -6,6 +6,7 @@ import {
   MAX_MATERIALS,
   readGlbMaterials,
   sanitizeMaterialEdits,
+  withStatedMetalness,
 } from './glb';
 import { checkGlb } from './guardrails';
 import { MATERIALS } from './materials';
@@ -191,6 +192,58 @@ describe('finishes', () => {
     for (const finish of FINISHES) {
       expect(profiles.has(finish.id)).toBe(true);
       expect([0, 1]).toContain(finish.metalness);
+    }
+  });
+});
+
+describe('stating the metalness a file leaves out', () => {
+  // What the home page table used to be: a wood texture, roughness stated, metalness not.
+  const unstated = () =>
+    makeGlb([{ pbrMetallicRoughness: { baseColorTexture: { index: 0 }, roughnessFactor: 1 } }]);
+
+  it('reads a material with no metallic factor or map as fully metallic, as glTF says', () => {
+    expect(readGlbMaterials(unstated())[0]?.metalness).toBe(1);
+  });
+
+  it('states metalness 0 on a material that gives neither a factor nor a map', () => {
+    const original = unstated();
+    const fixed = withStatedMetalness(original);
+    expect(readGlbMaterials(fixed)[0]).toMatchObject({ metalness: 0, roughness: 1 });
+    // The binary chunk is carried over byte for byte.
+    expect(fixed.subarray(fixed.byteLength - 16)).toEqual(
+      original.subarray(original.byteLength - 16),
+    );
+  });
+
+  it('keeps a stated factor and a metallic map as they are', () => {
+    const glb = makeGlb([
+      { name: 'Steel', pbrMetallicRoughness: { metallicFactor: 1 } },
+      { name: 'Mapped', pbrMetallicRoughness: { metallicRoughnessTexture: { index: 0 } } },
+      { name: 'Wood' },
+    ]);
+    const materials = readGlbMaterials(withStatedMetalness(glb));
+    expect(materials.map((m) => m.metalness)).toEqual([1, 1, 0]);
+  });
+
+  it('returns the same bytes when every material states its metalness, or the file is not a GLB', () => {
+    const vase = showcase('vase');
+    expect(withStatedMetalness(vase)).toBe(vase);
+    const notGlb = new Uint8Array([1, 2, 3]);
+    expect(withStatedMetalness(notGlb)).toBe(notGlb);
+  });
+
+  it('finds no showcase model that leaves its metalness to the glTF default', () => {
+    for (const name of [
+      'armchair',
+      'bedside-table',
+      'clay-vase',
+      'coffee-table',
+      'swivel-chair',
+      'table',
+      'vase',
+    ]) {
+      const model = showcase(name);
+      expect(withStatedMetalness(model), name).toBe(model);
     }
   });
 });

@@ -194,6 +194,26 @@ export function applyMaterialEdits(bytes: Uint8Array, edits: MaterialEdit[]): Ui
   return repack(bytes, parsed);
 }
 
+// A material that states neither a metallic factor nor a metallic map is fully metallic by the
+// glTF default, so every viewer (model-viewer, Quick Look, Scene Viewer) draws it as bare metal:
+// a wood table comes out darker than its photo. Generated models are furniture and decor, which
+// are almost never bare metal, so such a material gets an explicit metalness of 0. A material that
+// states its metalness, by factor or by map, is left as it is, and so is a file that cannot be
+// read: the result can always be stored.
+export function withStatedMetalness(bytes: Uint8Array): Uint8Array {
+  const parsed = parse(bytes);
+  if (!parsed) return bytes;
+  let changed = false;
+  for (const material of parsed.json.materials ?? []) {
+    const pbr = material.pbrMetallicRoughness ?? {};
+    if (pbr.metallicFactor !== undefined || pbr.metallicRoughnessTexture !== undefined) continue;
+    material.pbrMetallicRoughness = { ...pbr, metallicFactor: 0 };
+    changed = true;
+  }
+  if (!changed) return bytes;
+  return repack(bytes, parsed);
+}
+
 // The real size of a piece, in centimetres, as its owner or its store gave it. Each side is
 // optional; the AR page needs at least one to show the piece at that size.
 export type RealSize = { widthCm?: number; depthCm?: number; heightCm?: number };

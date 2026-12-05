@@ -36,7 +36,7 @@ Leímos así cinco modelos de nuestra galería. Cada uno es una sola malla con u
 
 | Modelo                 | Peso del archivo (bytes) | Triángulos | Textura (bytes) | % de geometría |
 | ---------------------- | ------------------------ | ---------- | --------------- | -------------- |
-| Jarrón de barro        | 308.448                  | 14.590     | 51.354          | 83 %           |
+| Jarrón de barro        | 308.468                  | 14.590     | 51.354          | 83 %           |
 | Jarrón de gres         | 400.792                  | 16.708     | 116.214         | 71 %           |
 | Mesa de centro redonda | 326.872                  | 16.228     | 38.038          | 88 %           |
 | Sillón giratorio       | 680.936                  | 24.268     | 218.394         | 68 %           |
@@ -98,7 +98,7 @@ Para ver qué hace cada comando, los probamos con una copia de la mesilla de noc
 | Geometría comprimida con Draco (`gltf-transform draco`)     | 251.108      | 69.910     |
 | Simplificada (`gltf-transform simplify --ratio 0.5`)        | 1.067.956    | 55.600     |
 
-Draco dio el archivo más pequeño, un 81 % más ligero. Meshopt quitó un 66 %, y en el jarrón de barro bajó el archivo de 308.448 a 135.740 bytes. Simplificar por sí solo ahorró menos que cualquiera de los dos: se paró en 55.600 triángulos, lejos de la mitad, porque no deja que la forma cambie más de su margen de error por defecto, y los triángulos que quedaban seguían guardados sin comprimir.
+Draco dio el archivo más pequeño, un 81 % más ligero. Meshopt quitó un 66 %, y en el jarrón de barro bajó el archivo de 308.468 a 135.760 bytes. Simplificar por sí solo ahorró menos que cualquiera de los dos: se paró en 55.600 triángulos, lejos de la mitad, porque no deja que la forma cambie más de su margen de error por defecto, y los triángulos que quedaban seguían guardados sin comprimir.
 
 Que pese menos tiene un precio. El visor tiene que admitir la compresión: model-viewer y three.js descodifican las dos, pero la documentación de Scene Viewer no recoge ninguna de las dos extensiones. Revisa el archivo comprimido en todos los visores donde se vaya a abrir antes de subirlo a una página.
 

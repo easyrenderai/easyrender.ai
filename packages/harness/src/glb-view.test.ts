@@ -77,7 +77,11 @@ describe('the lighter GLB a viewer loads', () => {
     const light = await optimizeGlbForViewing(original);
     expect(light).not.toBeNull();
     expect(light?.byteLength).toBeLessThan(original.byteLength / 2);
-    expect(readGlbMaterials(light as Uint8Array)).toEqual(readGlbMaterials(original));
+    // The same look: colour, roughness and metalness. glTF Transform leaves out a factor equal to
+    // its default (roughness 1), so whether the file states it (`hasShine`) is not compared.
+    const look = (bytes: Uint8Array) =>
+      readGlbMaterials(bytes).map(({ hasShine: _, ...material }) => material);
+    expect(look(light as Uint8Array)).toEqual(look(original));
     const document = await read(light as Uint8Array);
     const [texture] = document.getRoot().listTextures();
     expect(texture?.getMimeType()).toBe('image/jpeg');
