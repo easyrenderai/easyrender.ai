@@ -11,6 +11,7 @@ import {
 } from './catalog';
 import { config } from './config';
 import { AppError } from './errors';
+import { storedQuality } from './render-quality';
 import {
   decryptToken,
   ensureShop,
@@ -128,7 +129,7 @@ async function stagesOf(
   const running = items.filter((item) => ['drafting', 'building'].includes(item.state));
   const renders = await db().render.findMany({
     where: { id: { in: running.flatMap((item) => (item.renderId ? [item.renderId] : [])) } },
-    select: { id: true, status: true, buildPredictionId: true },
+    select: { id: true, status: true, buildPredictionId: true, quality: true },
   });
   const byRender = new Map(renders.map((render) => [render.id, render]));
   const stages = new Map<string, ShopifyProductStage>();
@@ -137,7 +138,8 @@ async function stagesOf(
     let stage: ShopifyProductStage = 'sheet';
     if (render?.status === 'preview_ready') stage = 'starting_build';
     else if (render?.status === 'rendering') {
-      stage = render.buildPredictionId ? 'model' : 'final_sheet';
+      stage =
+        render.buildPredictionId || storedQuality(render).buildFallback ? 'model' : 'final_sheet';
     }
     stages.set(item.externalId, stage);
   }

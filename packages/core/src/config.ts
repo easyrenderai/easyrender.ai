@@ -6,6 +6,8 @@ export const config = {
       '',
     ),
   replicateToken: () => process.env.REPLICATE_API_TOKEN ?? '',
+  // Runway builds the 3D model when Replicate cannot. Off until this is set; nothing else changes.
+  runwaySecret: () => process.env.RUNWAYML_API_SECRET ?? '',
   // The Agent chat is off until this is set; the rest of the app does not need it.
   openrouterKey: () => process.env.OPENROUTER_API_KEY ?? '',
   // OpenRouter's Anthropic-compatible endpoint. Only tests and local mocks change it.

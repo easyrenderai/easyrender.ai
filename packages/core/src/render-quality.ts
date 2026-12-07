@@ -34,6 +34,10 @@ export type RenderQuality = {
   // Set once a retryable poll failure has gone to Sentry, so the same outage is not reported on
   // every poll. Written by `claimPollFailureReport` in renders.ts.
   pollFailureReported?: boolean;
+  // The 3D build moved to the fallback provider after Replicate could not build it. It is claimed
+  // first (no `taskId`), then holds the task id once the provider accepted the job. Set once: a
+  // fallback that fails too ends the render and refunds it.
+  buildFallback?: { claimedAt: string; taskId?: string };
 };
 
 export function storedQuality(render: Pick<Render, 'quality'>): RenderQuality {

@@ -7,8 +7,12 @@ import {
   checkSheet,
   download,
   findGlbUrl,
+  isBuildQuality,
+  isRunwayDone,
   isSettled,
   type Prediction,
+  runwayCostUsd,
+  runwayGlbUrl,
   SHEET_MODEL,
   sheetOutputUrl,
 } from '@easyrender/harness';
@@ -17,8 +21,16 @@ import { config } from './config';
 import { finishMaterialFidelity } from './render-fidelity';
 import { storedQuality, withQuality } from './render-quality';
 import { storeViewModel } from './render-view-model';
+import { buildOnFallback } from './renders-build';
 import { fail, TerminalRenderError } from './renders-fail';
-import { DAY_MS, harness, isUncertainStart, renderStage, replicate } from './renders-shared';
+import {
+  DAY_MS,
+  harness,
+  isUncertainStart,
+  renderStage,
+  replicate,
+  runway,
+} from './renders-shared';
 import {
   isHedgeableSheet,
   rejectSheetDraw,
@@ -63,13 +75,15 @@ export async function advance(id: string): Promise<Render | null> {
   const age = Date.now() - render.updatedAt.getTime();
   const stale = age > STALE_MS;
   const isUnstarted = age > NEVER_STARTED_MS;
+  // A build the fallback provider took over has no Replicate prediction to wait for.
+  const fallback = storedQuality(render).buildFallback;
 
   try {
     // Never started (the request died between claiming the render and starting Replicate).
     if (
       isUnstarted &&
       ((render.status === 'drafting' && !render.sheetPredictionId) ||
-        (render.status === 'rendering' && !render.buildPredictionId))
+        (render.status === 'rendering' && !render.buildPredictionId && !fallback))
     ) {
       throw new TerminalRenderError(
         'never started',
@@ -81,7 +95,8 @@ export async function advance(id: string): Promise<Render | null> {
       stale &&
       render.status === 'rendering' &&
       render.buildClaimedAt &&
-      !render.buildPredictionId
+      !render.buildPredictionId &&
+      !fallback
     ) {
       throw new TerminalRenderError('3D render never started', 'build_never_started');
     }
@@ -217,19 +232,48 @@ export async function advance(id: string): Promise<Render | null> {
         }
     }
 
-    if (render.status === 'rendering' && render.buildPredictionId) {
-      const prediction = await replicate().get(render.buildPredictionId);
-      if (!isSettled(prediction.status)) {
-        if (stale) throw new TerminalRenderError('3D render timed out');
-        return render;
+    if (render.status === 'rendering' && (render.buildPredictionId || fallback)) {
+      let build: { url: string; costUsd: number } | null;
+      if (fallback) {
+        // Claimed but never started (the worker died, or the answer was lost): nothing to read.
+        if (!fallback.taskId) {
+          if (isUnstarted)
+            throw new TerminalRenderError('3D render never started', 'build_never_started');
+          return render;
+        }
+        build = await readFallbackBuild(fallback.taskId, stale);
+      } else {
+        const prediction = await replicate().get(render.buildPredictionId as string);
+        if (!isSettled(prediction.status)) {
+          if (stale) throw new TerminalRenderError('3D render timed out');
+          return render;
+        }
+        const url = prediction.status === 'succeeded' ? findGlbUrl(prediction.output) : null;
+        if (!url) {
+          const reason =
+            prediction.error ??
+            `${render.buildQuality ? BUILD_MODEL_2.name : BUILD_MODEL.name} ${prediction.status}`;
+          // Replicate could not build it: the fallback provider gets one go, unless the photo was
+          // refused on content grounds, which the other provider would refuse too.
+          const quality = isBuildQuality(render.buildQuality) ? render.buildQuality : 'low';
+          const taken = await buildOnFallback(
+            render,
+            quality,
+            new TerminalRenderError(reason),
+            'build_fallback',
+          );
+          if (taken) return taken;
+          // A refused fallback start has moved the render's timestamp, so it fails against what is
+          // stored now, not against what this pass first read.
+          const current = await db().render.findUnique({ where: { id } });
+          if (current?.status === 'rendering')
+            await fail(id, new TerminalRenderError(reason), current);
+          return db().render.findUnique({ where: { id } });
+        }
+        build = { url, costUsd: buildCostUsd(prediction.metrics?.predict_time) };
       }
-      const url = prediction.status === 'succeeded' ? findGlbUrl(prediction.output) : null;
-      if (!url)
-        throw new TerminalRenderError(
-          prediction.error ??
-            `${render.buildQuality ? BUILD_MODEL_2.name : BUILD_MODEL.name} ${prediction.status}`,
-        );
-      const glb = await download(url);
+      if (!build) return render;
+      const glb = await download(build.url);
       // The angle sheet says whether a thin model is a flat product or a broken slab. The paid
       // redraw, when there is one, is the sheet the build ran from.
       const sheets = storedQuality(render);
@@ -259,7 +303,7 @@ export async function advance(id: string): Promise<Render | null> {
               glb: { ...quality.measures, bytes: finished.bytes.byteLength },
               fidelity: finished.fidelity,
             }),
-            costUsd: { increment: buildCostUsd(prediction.metrics?.predict_time) },
+            costUsd: { increment: build.costUsd },
           },
         });
         if (result.count) await queueRenderServiceEmail(id, tx);
@@ -290,6 +334,27 @@ export async function advance(id: string): Promise<Render | null> {
     }
   }
   return db().render.findUnique({ where: { id } });
+}
+
+// Reads the fallback provider's task. Null while it is still running; a task that ended without a
+// model ends the render, which refunds it.
+async function readFallbackBuild(
+  taskId: string,
+  stale: boolean,
+): Promise<{ url: string; costUsd: number } | null> {
+  const client = runway();
+  if (!client) throw new Error('The 3D fallback provider is not configured');
+  const task = await client.getTask(taskId);
+  if (!isRunwayDone(task.status)) {
+    if (stale) throw new TerminalRenderError('3D render timed out');
+    return null;
+  }
+  const url = runwayGlbUrl(task);
+  if (!url) {
+    const code = task.failureCode ? ` (${task.failureCode})` : '';
+    throw new TerminalRenderError(`3D fallback ${task.status.toLowerCase()}${code}`);
+  }
+  return { url, costUsd: runwayCostUsd(task) };
 }
 
 // A fetch that hit its own AbortSignal.timeout (a slow provider download) clears on the next poll.

@@ -72,3 +72,12 @@ then fails.
 **How to apply:** do not widen it to the paid build or to redraws. Cost is one extra Lite sheet only on slow
 draws; whether Replicate bills the cancelled draw is unverified. Tune `SHEET_HEDGE_MS` only from
 real durations (the admin duration chart), not from the bake-off.
+
+## 3D build fallback (2026-12-07)
+
+When Replicate cannot build the model (the start is rejected, or the prediction ends without a GLB),
+`buildOnFallback` in `renders-build.ts` sends the photo to Runway once (`packages/harness/src/runway.ts`,
+task id in `quality.buildFallback`). **Why:** Vincent chose "fallback only"; Runway adds no model and
+no saving, it is insurance. **How to apply:** it is off until `RUNWAYML_API_SECRET` is set in Vercel.
+The buyer pays nothing more; if the fallback fails too the render fails and refunds as before. A photo
+refused on content grounds is never sent on. Never name Runway on a public page.

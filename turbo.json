@@ -8,6 +8,7 @@
         "VERCEL_ENV",
         "REPLICATE_API_TOKEN",
         "REPLICATE_API_BASE_URL",
+        "RUNWAYML_API_SECRET",
         "OPENROUTER_API_KEY",
         "MOBILE_APP_KEY",
         "OPENROUTER_BASE_URL",
