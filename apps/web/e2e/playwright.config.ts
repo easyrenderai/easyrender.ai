@@ -34,6 +34,12 @@ export default defineConfig({
   testMatch: ['*.spec.ts', 'paid-flow/*.spec.ts'],
   globalSetup: './global-setup.ts',
   workers: 1,
+  // `next dev` compiles a route on its first visit and reloads on a file change, so an assertion that
+  // holds within 5 s on a warm server can miss it on a cold CI runner. Every failure of this job
+  // since the render fallback change was one of those waits (#501), never a different outcome.
+  expect: { timeout: 15_000 },
+  // One retry in CI. The report marks a test that needed it as flaky, so it stays visible.
+  retries: process.env.CI ? 1 : 0,
   reporter: [
     ['list'],
     ['json', { outputFile: `${output}/playwright-results.json` }],

@@ -21,8 +21,9 @@ the date, the script, the workflow run, cost, timing and what passed.
 ## How to run one
 
 Both run from the manual workflow `.github/workflows/sheet-bakeoff.yml` ("Sheet bake-off"). It spends
-real Replicate credits, so it needs `confirm=spend` as input and the repository secret
-`REPLICATE_API_TOKEN`.
+real Replicate credits, so it needs `confirm=spend` as input and a repository secret: `REPLICATE_BENCH_TOKEN`
+when set, else `REPLICATE_API_TOKEN`. Set `REPLICATE_BENCH_TOKEN` to a token of its own so the
+Replicate bill splits benchmark spend from production spend.
 
 ```bash
 # angle sheets (and the TRELLIS build of each) over the showcase photos

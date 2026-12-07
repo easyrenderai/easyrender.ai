@@ -48,7 +48,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Run the spike
         env:
-          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_BENCH_TOKEN || secrets.REPLICATE_API_TOKEN }}
           CAP: ${{ inputs.cap }}
           CANDIDATES: ${{ inputs.candidates }}
           PHOTOS: ${{ inputs.photos }}

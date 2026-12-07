@@ -96,6 +96,15 @@ describe('client messages', () => {
     expect(app).not.toHaveProperty('AdminCustomers');
     expect(app).not.toHaveProperty('AdminGift');
     expect(app).not.toHaveProperty('AdminInventory');
+    // The stage beside the sign-in form reads Studio.lens in the browser.
+    const auth = pickClientMessages(en, 'auth');
+    expect(lookup(auth, 'Studio.lens')).toEqual(lookup(en, 'Studio.lens'));
+    expect(lookup(auth, 'Studio.hero')).toBeUndefined();
+    expect(lookup(app, 'Studio.lens')).toBeUndefined();
+    // The hub draws the studio wheel in the browser.
+    const account = pickClientMessages(en, 'account');
+    expect(lookup(account, 'Studio.wheel')).toEqual(lookup(en, 'Studio.wheel'));
+    expect(account).not.toHaveProperty('AdminCustomers');
     expect(admin).toHaveProperty('AdminCustomers');
     expect(admin).not.toHaveProperty('Studio');
   });

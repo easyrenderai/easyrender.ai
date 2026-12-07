@@ -7,7 +7,7 @@ import { SiteChrome } from '@/components/site-chrome';
 // they are rendered per request, in the language the app remembers for the visitor.
 export default function AccountMarketingLayout({ children }: { children: ReactNode }) {
   return (
-    <IntlBoundary>
+    <IntlBoundary scope="account">
       <SiteChrome>{children}</SiteChrome>
     </IntlBoundary>
   );
