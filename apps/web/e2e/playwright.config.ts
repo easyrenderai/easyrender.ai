@@ -2,7 +2,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from '@playwright/test';
-import { APP_ORIGIN, MOCK_ORIGIN, MOCK_TOKEN } from './paid-flow/endpoints';
+import { ADMIN_EMAIL, APP_ORIGIN, MOCK_ORIGIN, MOCK_TOKEN } from './paid-flow/endpoints';
 
 // `bun run e2e` (apps/web): starts the Replicate stand-in and `next dev` against a scratch
 // Postgres, then runs every spec here. Stripe is absent, so checkout is the dev checkout, and
@@ -74,6 +74,8 @@ export default defineConfig({
         APP_URL: APP_ORIGIN,
         // No Stripe key: checkout is the dev checkout, which grants credits without a charge.
         STRIPE_SECRET_KEY: '',
+        // The admin area lets in this one verified account (admin-customers.spec.ts).
+        ADMIN_EMAILS: ADMIN_EMAIL,
         REPLICATE_API_TOKEN: MOCK_TOKEN,
         REPLICATE_API_BASE_URL: `${MOCK_ORIGIN}/v1`,
         // The Agent page lists its chats only when a key is set. No spec sends a message.
