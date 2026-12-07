@@ -75,8 +75,10 @@ test('the Library keeps its controls to one row on a phone and counts only what 
   // A photo that cannot be read still leaves a tile with room for its pane.
   const lost = page.locator('figure').filter({ hasText: 'Lost photo' });
   await expect(lost.getByRole('img', { name: 'Lost photo' })).toBeVisible();
-  const lostBox = await lost.getByRole('img', { name: 'Lost photo' }).boundingBox();
-  expect(lostBox?.height).toBeGreaterThan(100);
+  // The box is null while the tile re-renders after hydration: read it until it has a height.
+  await expect
+    .poll(async () => (await lost.getByRole('img', { name: 'Lost photo' }).boundingBox())?.height)
+    .toBeGreaterThan(100);
   // Every tile in a row is one height: no gaps under short tiles.
   const heights = await page
     .locator('figure')

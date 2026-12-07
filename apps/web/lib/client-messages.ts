@@ -51,7 +51,7 @@ export const CLIENT_NAMESPACES = [
   'Studio.wheel',
 ] as const;
 
-export type ClientMessageScope = 'all' | 'marketing' | 'app' | 'admin';
+export type ClientMessageScope = 'all' | 'marketing' | 'app' | 'auth' | 'account' | 'admin';
 
 // Static marketing, pricing, tool and blog pages: excludes dashboard, library, agent, shopify,
 // admin and render-editor copy so edge-cached HTML stays lean.
@@ -99,6 +99,13 @@ const APP_CLIENT_NAMESPACES = CLIENT_NAMESPACES.filter(
   (path) => !ADMIN_ONLY_NAMESPACES.has(path) && !STUDIO_ONLY_NAMESPACES.has(path),
 );
 
+// Sign in and sign up: the app's namespaces plus the stage that sits beside the form.
+const AUTH_CLIENT_NAMESPACES = [...APP_CLIENT_NAMESPACES, 'Studio.lens'] as const;
+
+// The per-request pages inside the marketing frame (hub, explorer, AR view, consent screen): the
+// app's namespaces plus the studio sections the hub and the explorer draw.
+const ACCOUNT_CLIENT_NAMESPACES = [...APP_CLIENT_NAMESPACES, ...STUDIO_ONLY_NAMESPACES] as const;
+
 // Admin routes: only the shell, switcher, agent sidebar, analytics consent and admin panels.
 const ADMIN_CLIENT_NAMESPACES = [
   'Agent',
@@ -116,6 +123,8 @@ const SCOPED_NAMESPACES: Record<ClientMessageScope, readonly string[]> = {
   all: CLIENT_NAMESPACES,
   marketing: MARKETING_CLIENT_NAMESPACES,
   app: APP_CLIENT_NAMESPACES,
+  auth: AUTH_CLIENT_NAMESPACES,
+  account: ACCOUNT_CLIENT_NAMESPACES,
   admin: ADMIN_CLIENT_NAMESPACES,
 };
 
