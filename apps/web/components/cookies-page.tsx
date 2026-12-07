@@ -16,6 +16,7 @@ export async function CookiesPage() {
             'ga',
             'advertising',
             'posthog',
+            'replay',
             'attribution',
           ] as const
         ).map((key) => (
