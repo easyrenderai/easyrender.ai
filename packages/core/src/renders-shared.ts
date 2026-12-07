@@ -3,6 +3,7 @@ import { db, type Prisma, type Render } from '@easyrender/db';
 import {
   type Check,
   createReplicate,
+  createRunway,
   loadHarness,
   normalizePhoto,
   type Passed,
@@ -60,6 +61,11 @@ export async function acceptPhoto(photo: { bytes: Uint8Array; contentType: strin
 
 export const harness = () => loadHarness({ token: config.harnessToken() });
 export const replicate = () => createReplicate(config.replicateToken());
+// The 3D build fallback: null while no Runway secret is set.
+export const runway = () => {
+  const secret = config.runwaySecret();
+  return secret ? createRunway(secret) : null;
+};
 export const extension = (contentType: string) =>
   contentType.split('/')[1]?.replace('jpeg', 'jpg') ?? 'bin';
 

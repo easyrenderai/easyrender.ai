@@ -12,7 +12,7 @@ import { config } from './config';
 import { grantCreditsInTransaction, spendCreditsInTransaction } from './credits';
 import { AppError, notFound } from './errors';
 import { grantFirstModelInTransaction } from './first-model-experiment';
-import { withQuality } from './render-quality';
+import { storedQuality, withQuality } from './render-quality';
 import { fail, TerminalRenderError } from './renders-fail';
 import {
   type Actor,
@@ -20,13 +20,17 @@ import {
   assertGenerationConcurrency,
   assertNoTilesDrawing,
   canAccess,
+  failureContext,
   harness,
   isUncertainStart,
   lockRenderActor,
   persistStartedPrediction,
+  renderStage,
   replicate,
+  runway,
 } from './renders-shared';
 import { reportError } from './report';
+import { isSafetyRefusal } from './safety-refusal';
 import { getFile } from './storage';
 
 // The paid step: spends credits, then builds the 3D model. Low (the default) builds from the photo
@@ -120,12 +124,58 @@ export async function startBuild(
       reportError(error, { renderId: id, stage: 'render_start_uncertain' });
       return (await db().render.findUnique({ where: { id } })) as Render;
     }
+    const rescued = await buildOnFallback(render, quality, error, 'render_start_fallback');
+    if (rescued) return rescued;
     await fail(id, error);
     throw new AppError(
       'Could not start the 3D render. Your credits were refunded.',
       502,
       'upstream',
     );
+  }
+}
+
+// The 3D build when Replicate could not run it: the same photo goes to the fallback provider,
+// once. `cause` is what Replicate answered. Returns the render once the fallback owns the build
+// (started, or claimed with an unknown outcome that the timeout settles), and null when there is
+// no fallback to use or it was refused, so the caller fails the render and refunds it. The claim
+// comes before the provider call, so polling and a webhook cannot both start a build.
+export async function buildOnFallback(
+  render: Render,
+  quality: BuildQuality,
+  cause: unknown,
+  stage: string,
+): Promise<Render | null> {
+  const client = runway();
+  if (!client || isSafetyRefusal(cause) || storedQuality(render).buildFallback) return null;
+  const claimedAt = new Date();
+  const { count } = await db().render.updateMany({
+    where: { ...renderStage(render), updatedAt: render.updatedAt },
+    data: {
+      buildClaimedAt: render.buildClaimedAt ?? claimedAt,
+      quality: withQuality(render, { buildFallback: { claimedAt: claimedAt.toISOString() } }),
+    },
+  });
+  // Someone else moved the render: the caller must not refund over their work.
+  if (!count) return (await db().render.findUnique({ where: { id: render.id } })) as Render;
+  reportError(cause, { renderId: render.id, stage, ...failureContext(cause) }, 'warning');
+  const claimed = await db().render.findUniqueOrThrow({ where: { id: render.id } });
+  try {
+    const source = await getFile(render.sourceKey);
+    const task = await client.startMesh(source, 'image/jpeg', quality);
+    return await persistStartedPrediction(claimed, {
+      quality: withQuality(claimed, {
+        buildFallback: { claimedAt: claimedAt.toISOString(), taskId: task.id },
+      }),
+    });
+  } catch (error) {
+    if (isUncertainStart(error)) {
+      // The task may exist, so it is not replayed or refunded now: the render times out.
+      reportError(error, { renderId: render.id, stage: `${stage}_uncertain` });
+      return (await db().render.findUnique({ where: { id: render.id } })) as Render;
+    }
+    reportError(error, { renderId: render.id, stage: `${stage}_failed`, ...failureContext(error) });
+    return null;
   }
 }
 
@@ -209,6 +259,7 @@ export async function rebuildStandard(id: string, actor: Actor): Promise<Render>
           glb: undefined,
           fidelity: undefined,
           pollFailureReported: undefined,
+          buildFallback: undefined,
         }),
       },
     });
@@ -240,6 +291,8 @@ export async function rebuildStandard(id: string, actor: Actor): Promise<Render>
       reportError(error, { renderId: id, stage: 'rebuild_start_uncertain' });
       return (await db().render.findUnique({ where: { id } })) as Render;
     }
+    const rescued = await buildOnFallback(claimed, 'low', error, 'rebuild_start_fallback');
+    if (rescued) return rescued;
     await fail(id, error);
     throw new AppError(
       'Could not start the 3D render. Your credits were refunded.',
