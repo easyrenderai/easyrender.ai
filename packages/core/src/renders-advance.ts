@@ -77,6 +77,8 @@ export async function advance(id: string): Promise<Render | null> {
   const isUnstarted = age > NEVER_STARTED_MS;
   // A build the fallback provider took over has no Replicate prediction to wait for.
   const fallback = storedQuality(render).buildFallback;
+  // What a failure is committed against: the render as read, or as stored after a claim moved it.
+  let failAgainst: Render = render;
 
   try {
     // Never started (the request died between claiming the render and starting Replicate).
@@ -265,10 +267,8 @@ export async function advance(id: string): Promise<Render | null> {
           if (taken) return taken;
           // A refused fallback start has moved the render's timestamp, so it fails against what is
           // stored now, not against what this pass first read.
-          const current = await db().render.findUnique({ where: { id } });
-          if (current?.status === 'rendering')
-            await fail(id, new TerminalRenderError(reason), current);
-          return db().render.findUnique({ where: { id } });
+          failAgainst = (await db().render.findUnique({ where: { id } })) ?? render;
+          throw new TerminalRenderError(reason);
         }
         build = { url, costUsd: buildCostUsd(prediction.metrics?.predict_time) };
       }
@@ -328,7 +328,7 @@ export async function advance(id: string): Promise<Render | null> {
       (error instanceof TerminalRenderError || stale) &&
       (current?.status === 'drafting' || current?.status === 'rendering')
     ) {
-      await fail(id, error, render);
+      await fail(id, error, failAgainst);
     } else if (!isTransientTimeout(error) && (await claimPollFailureReport(id))) {
       reportError(error, { renderId: id, stage: 'render_poll_retryable' });
     }
