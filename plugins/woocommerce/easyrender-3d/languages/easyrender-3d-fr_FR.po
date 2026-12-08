@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easyrender 3D & AR 0.1.0\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s ready, %2$s in progress, %3$s waiting"
+msgstr "%1$s prêts, %2$s en cours, %3$s en attente"
+
+msgid "%s are waiting for credits"
+msgstr "%s attendent des crédits"
+
+msgid "%s failed and can be retried"
+msgstr "%s ont échoué et peuvent être relancés"
+
+msgid "%s have no https photo and are skipped"
+msgstr "%s n’ont pas de photo https et sont ignorés"
+
+msgid "%s need a usable photo"
+msgstr "%s ont besoin d’une photo utilisable"
+
+msgid "3D"
+msgstr "3D"
+
+msgid "3D & AR"
+msgstr "3D & RA"
+
+msgid "3D ready"
+msgstr "3D prête"
+
+msgid "API key"
+msgstr "Clé d’API"
+
+msgid "Checking your catalogue…"
+msgstr "Vérification de ton catalogue…"
+
+msgid "Create a key at %s and paste it here."
+msgstr "Crée une clé sur %s et colle-la ici."
+
+msgid "Every product with a photo already has a 3D model or is on its way."
+msgstr "Tous les produits avec une photo ont déjà un modèle 3D ou sont en route."
+
+msgid "Failed, will retry"
+msgstr "Échec, nouvelle tentative prévue"
+
+msgid "Generate 3D for %1$s products (%2$s credits)"
+msgstr "Générer la 3D de %1$s produits (%2$s crédits)"
+
+msgid "In progress"
+msgstr "En cours"
+
+msgid "Needs a usable photo"
+msgstr "Besoin d’une photo utilisable"
+
+msgid "QR code: scan with your phone to see this piece in your room"
+msgstr "Code QR : scanne-le avec ton téléphone pour voir cette pièce dans ta pièce"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Scan with your phone to see it in your room"
+msgstr "Scanne avec ton téléphone pour la voir chez toi"
+
+msgid "Something went wrong:"
+msgstr "Une erreur s’est produite :"
+
+msgid "Starting… %s products queued"
+msgstr "Démarrage… %s produits en file d’attente"
+
+msgid "The price changed. Reload the page and check it again."
+msgstr "Le prix a changé. Recharge la page et vérifie-le à nouveau."
+
+msgid "Turn your catalogue into 3D models. Shoppers see each piece in their own room from a button or a QR code on the product page."
+msgstr "Transforme ton catalogue en modèles 3D. Tes clients voient chaque pièce chez eux, depuis un bouton ou un code QR sur la fiche produit."
+
+msgid "View in your room"
+msgstr "Voir chez toi"
+
+msgid "Waiting for credits"
+msgstr "En attente de crédits"
+
+msgid "You are not allowed to do this."
+msgstr "Tu n’as pas l’autorisation de faire cela."

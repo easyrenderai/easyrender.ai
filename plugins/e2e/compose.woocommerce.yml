@@ -46,6 +46,8 @@ services:
         define( 'WP_DEBUG', true );
         define( 'WP_DEBUG_LOG', '/var/www/html/wp-content/debug.log' );
         define( 'WP_DEBUG_DISPLAY', false );
+        define( 'WP_MEMORY_LIMIT', '512M' );
+        define( 'WP_MAX_MEMORY_LIMIT', '512M' );
     volumes:
       - wpdata:/var/www/html
       - ../woocommerce/easyrender-3d:/var/www/html/wp-content/plugins/easyrender-3d:ro
@@ -62,6 +64,8 @@ services:
       WORDPRESS_DB_USER: wp
       WORDPRESS_DB_PASSWORD: wp
       WORDPRESS_DB_NAME: wp
+      # The WooCommerce autoloader outgrew PHP's 128M default (11.3.1 failed in `wc product create`).
+      WP_CLI_PHP_ARGS: "-d memory_limit=512M"
     volumes:
       - wpdata:/var/www/html
       - ../woocommerce/easyrender-3d:/var/www/html/wp-content/plugins/easyrender-3d:ro
