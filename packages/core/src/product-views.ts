@@ -44,6 +44,7 @@ import {
 import { config } from './config';
 import { grantCreditsInTransaction, spendCreditsInTransaction } from './credits';
 import { AppError, notFound } from './errors';
+import { screenPhoto } from './photo-screen';
 import {
   type Actor,
   acceptPhoto,
@@ -245,6 +246,7 @@ export async function createViewSet(input: {
   const accepted = await acceptPhoto(input);
   const photo = await checkPhoto(accepted.bytes);
   if (!photo.ok) throw new AppError(photo.message, 422, photo.code);
+  await screenPhoto(actor, accepted.bytes);
   const note = checkNote(input.prompt);
   if (!note.ok) throw new AppError(note.message, 400, note.code);
 

@@ -15,6 +15,9 @@ export const config = {
   // Read-only token for the private easyrenderai/harness repo. Without it the defaults are used.
   harnessToken: () => process.env.HARNESS_GITHUB_TOKEN ?? '',
   sheetEnabled: () => process.env.SHEET_ENABLED !== 'false',
+  // Looks at each uploaded photo for explicit content before anything is generated. On by default;
+  // it also needs OPENROUTER_API_KEY, and does nothing without it.
+  photoScreenEnabled: () => process.env.PHOTO_SCREEN_ENABLED !== 'false',
   freePreviewsPerDay: () => Number(process.env.FREE_PREVIEWS_PER_DAY ?? 2),
   paidPreviewsPerDay: () => Number(process.env.PAID_PREVIEWS_PER_DAY ?? 30),
   isProduction: () => process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview',

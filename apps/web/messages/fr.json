@@ -3093,7 +3093,9 @@
     "offerUnavailable": "Le modèle gratuit n’est plus disponible pour cet aperçu. Consulte les options ci-dessous.",
     "staleState": "Ce projet a changé. Actualise la page, puis réessaie.",
     "rateLimit": "Trop de demandes. Attends une minute et réessaie.",
-    "botBlocked": "Nous n’avons pas pu vérifier ce navigateur. Recharge la page et réessaie."
+    "botBlocked": "Nous n’avons pas pu vérifier ce navigateur. Recharge la page et réessaie.",
+    "adultContent": "Cette photo ne peut pas être utilisée. Easy Render n’accepte pas les images explicites.",
+    "uploadBlocked": "Les envois sont bloqués pour ce compte après plusieurs photos explicites. Contacte le support si c’est une erreur."
   },
   "Viewer": {
     "metaTitle": "Visionneuse 3D en ligne : ouvre des fichiers GLB, OBJ, FBX et STL · Easy Render",

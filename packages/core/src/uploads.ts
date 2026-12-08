@@ -2,6 +2,7 @@ import { db } from '@easyrender/db';
 import { checkPhoto } from '@easyrender/harness';
 import { consumeApiRateLimit } from './api-limits';
 import { AppError, notFound } from './errors';
+import { screenPhoto } from './photo-screen';
 import { type Actor, acceptPhoto, extension, IMAGE_TYPES, MAX_UPLOAD_BYTES } from './renders';
 import { reportError } from './report';
 import { deleteUploadFile, getFile, putFile } from './storage';
@@ -19,6 +20,7 @@ export async function createUploadedImage(actor: Actor, bytes: Uint8Array, conte
   const photo = await acceptPhoto({ bytes, contentType });
   const checked = await checkPhoto(photo.bytes);
   if (!checked.ok) throw new AppError(checked.message, 422, checked.code);
+  await screenPhoto(actor, photo.bytes);
   const sourceKey = await putFile(
     `uploads/photo.${extension(photo.contentType)}`,
     photo.bytes,

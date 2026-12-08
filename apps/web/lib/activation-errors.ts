@@ -18,6 +18,8 @@ const keys = {
   bad_state: 'staleState',
   rate_limit: 'rateLimit',
   bot_detected: 'botBlocked',
+  adult_content: 'adultContent',
+  upload_blocked: 'uploadBlocked',
 } as const;
 
 export function activationErrorKey(data: unknown) {

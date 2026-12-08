@@ -874,3 +874,19 @@ model ServiceEmailSuppression {
   reason String
   createdAt DateTime @default(now())
 }
+
+// One refused photo: an upload the photo screen judged explicit. Counted per account, cookie and
+// network to block repeat uploaders. The photo itself is never stored. Delete a person's rows to
+// lift a block.
+model PhotoStrike {
+  id        String   @id @default(cuid())
+  userId    String?
+  anonId    String?
+  ipHash    String?
+  source    String   @default("web")
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([anonId, createdAt])
+  @@index([ipHash, createdAt])
+}
