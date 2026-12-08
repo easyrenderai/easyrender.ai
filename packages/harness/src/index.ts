@@ -9,6 +9,7 @@ export * from './pricing';
 export * from './remote';
 export * from './replicate';
 export * from './runway';
+export * from './sculpture';
 export * from './sheet';
 export * from './skills';
 export * from './tile';
