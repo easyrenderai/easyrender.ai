@@ -1,3 +1,4 @@
+import { pricingFor, SUBSCRIPTION_PLANS } from '@easyrender/harness/pricing';
 import { describe, expect, it } from 'vitest';
 import {
   type AdminCustomer,
@@ -6,6 +7,7 @@ import {
   customerSegment,
   customersCsv,
   marketingConsent,
+  monthlyPlanCredits,
 } from './customers';
 
 const customer = (overrides: Partial<AdminCustomer> = {}): AdminCustomer => ({
@@ -124,5 +126,43 @@ describe('customers CSV', () => {
     ]).split('\r\n');
     expect(row).toContain(`"'=HYPERLINK(""http://evil.test"")"`);
     expect(row).toContain('"","","120","300","4","","","","","none"');
+  });
+});
+
+describe('monthly plan credits', () => {
+  it('judges a price-experiment account by the credits its invoices add, not the default plan', () => {
+    const variant = pricingFor('test').plans.pro.monthlyCredits;
+    expect(variant).toBeLessThan(SUBSCRIPTION_PLANS.pro.monthlyCredits);
+    expect(monthlyPlanCredits('pro', variant)).toBe(variant);
+  });
+
+  it('falls back to the default plan size with no invoice and has none for an unknown plan', () => {
+    expect(monthlyPlanCredits('pro')).toBe(SUBSCRIPTION_PLANS.pro.monthlyCredits);
+    expect(monthlyPlanCredits('pro', 0)).toBe(SUBSCRIPTION_PLANS.pro.monthlyCredits);
+    expect(monthlyPlanCredits('enterprise')).toBeNull();
+    expect(monthlyPlanCredits(null, 100)).toBeNull();
+  });
+
+  it('puts a variant subscriber who used a fifth of their own plan out of at risk', () => {
+    const own = monthlyPlanCredits('pro', pricingFor('test').plans.pro.monthlyCredits);
+    const input = {
+      now: new Date('2026-12-08T00:00:00Z'),
+      createdAt: new Date('2026-10-01T00:00:00Z'),
+      lastActiveAt: new Date('2026-12-07T00:00:00Z'),
+      isSubscribed: true,
+      hasPaid: true,
+      planCredits: own,
+    };
+    // Between a fifth of the variant plan and a fifth of the default plan.
+    const used = Math.ceil((own ?? 0) * 0.2) + 1;
+    expect(used).toBeLessThan(SUBSCRIPTION_PLANS.pro.monthlyCredits * 0.2);
+    expect(customerSegment({ ...input, creditsUsed30d: used })).toBe('active');
+    expect(
+      customerSegment({
+        ...input,
+        planCredits: SUBSCRIPTION_PLANS.pro.monthlyCredits,
+        creditsUsed30d: used,
+      }),
+    ).toBe('atRisk');
   });
 });
