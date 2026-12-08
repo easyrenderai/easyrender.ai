@@ -10,6 +10,7 @@ import {
   listEdits,
   toView,
 } from '@easyrender/core';
+import { defaultBuildQuality } from '@easyrender/harness';
 import { isBuildQuality, PRODUCT_VIEWS_CREDITS } from '@easyrender/harness/pricing';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -92,7 +93,12 @@ export async function RenderScreen({
       balance={balance}
       owner={isOwner}
       canExport={isModelExportEnabled()}
-      initialQuality={typeof quality === 'string' && isBuildQuality(quality) ? quality : 'low'}
+      initialQuality={
+        typeof quality === 'string' && isBuildQuality(quality)
+          ? quality
+          : // A statue builds best at Medium; the owner can still pick Low or High.
+            defaultBuildQuality(render.name, render.prompt)
+      }
       photosCredits={PRODUCT_VIEWS_CREDITS}
     />
   );
