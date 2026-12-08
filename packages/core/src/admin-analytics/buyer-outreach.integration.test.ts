@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { db } from '@easyrender/db';
+import { pricingFor } from '@easyrender/harness/pricing';
 import { afterAll, describe, expect, it } from 'vitest';
 import { loadAdminCustomers, markCustomerContacted, setCustomerContact } from './customers';
 
@@ -97,5 +98,27 @@ describe.skipIf(!url)('buyers in the customers list, against Postgres', () => {
     expect(row.contact).toMatchObject({ status: 'contacted', note: 'pidió factura' });
     expect(row.contact?.lastContactedAt).not.toBeNull();
     expect(await markCustomerContacted('missing', 'admin')).toBe('not_found');
+  });
+
+  it('measures a subscriber on a price-experiment plan against the credits that invoice added', async () => {
+    const variant = pricingFor('test').plans.pro.monthlyCredits;
+    const subscriber = await account('variant');
+    await db().user.update({
+      where: { id: subscriber.id },
+      data: { subscriptionPlan: 'pro', subscriptionStatus: 'active' },
+    });
+    await db().purchase.create({
+      data: {
+        userId: subscriber.id,
+        stripeSessionId: `in_${randomUUID()}`,
+        packId: 'pro:test',
+        credits: variant,
+        amountCents: 1000,
+        status: 'paid',
+        paidAt: new Date(),
+      },
+    });
+    const [row] = (await loadAdminCustomers('1', subscriber.id)).customers;
+    expect(row.planCredits).toBe(variant);
   });
 });

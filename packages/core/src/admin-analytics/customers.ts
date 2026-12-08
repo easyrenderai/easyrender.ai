@@ -1,5 +1,5 @@
 import { db } from '@easyrender/db';
-import { SUBSCRIPTION_PLANS } from '@easyrender/harness/pricing';
+import { PLAN_IDS, SUBSCRIPTION_PLANS } from '@easyrender/harness/pricing';
 import {
   OUTREACH_SEGMENTS,
   type OutreachSegment,
@@ -83,6 +83,17 @@ export function marketingConsent(
 }
 
 /**
+ * Credits a plan adds each month for this account. The last paid invoice wins because a price
+ * experiment variant adds fewer credits than the default plan; with no invoice (a plan set by
+ * hand) the default plan size stands. An unknown plan has none.
+ */
+export function monthlyPlanCredits(plan: string | null, invoicedCredits?: number): number | null {
+  if (!plan || !Object.hasOwn(SUBSCRIPTION_PLANS, plan)) return null;
+  if (invoicedCredits !== undefined && invoicedCredits > 0) return invoicedCredits;
+  return SUBSCRIPTION_PLANS[plan as keyof typeof SUBSCRIPTION_PLANS].monthlyCredits;
+}
+
+/**
  * Where an account stands, first match wins. A subscriber who stopped building or uses little of
  * the plan is at risk; anyone else recently active is active; a very recent signup is new; an
  * account that never built or paid is a lead; the rest used the product once and went quiet.
@@ -139,6 +150,7 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
     locales,
     latestRenders,
     feedback,
+    planInvoices,
   ] = await Promise.all([
     db().user.findMany({
       take: ROW_LIMIT + 1,
@@ -212,8 +224,22 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
         render: { select: { userId: true, prompt: true, name: true } },
       },
     }),
+    // The newest paid invoice of each plan an account was billed on: it holds the credits that
+    // account's price variant adds each month (see `onInvoicePaid`).
+    db().purchase.findMany({
+      where: {
+        status: 'paid',
+        packId: { in: PLAN_IDS.flatMap((plan) => [plan, `${plan}:test`]) },
+      },
+      distinct: ['userId', 'packId'],
+      orderBy: [{ userId: 'asc' }, { packId: 'asc' }, { paidAt: 'desc' }],
+      take: ROW_LIMIT + 1,
+      select: { userId: true, packId: true, credits: true },
+    }),
   ]);
-  if ([users, locales, latestRenders, feedback].some((rows) => rows.length > ROW_LIMIT))
+  if (
+    [users, locales, latestRenders, feedback, planInvoices].some((rows) => rows.length > ROW_LIMIT)
+  )
     throw new Error('analyticsRowLimit');
   const renderBy = new Map(renders.map((row) => [row.userId, row]));
   const spendBy = new Map(spend.map((row) => [row.userId, row._max.createdAt]));
@@ -228,6 +254,9 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
   const modelsBy = new Map(models.map((row) => [row.userId, row._count._all]));
   const localeBy = new Map(locales.map((row) => [row.userId, row.notificationLocale]));
   const latestBy = new Map(latestRenders.map((row) => [row.userId, row]));
+  const invoicedBy = new Map(
+    planInvoices.map((row) => [`${row.userId}:${row.packId.split(':')[0]}`, row.credits]),
+  );
   const feedbackBy = new Map<string, typeof feedback>();
   for (const row of feedback) {
     const userId = row.render.userId;
@@ -239,10 +268,7 @@ async function loadAllCustomers(now = new Date()): Promise<AdminCustomer[]> {
     const isSubscribed =
       user.subscriptionStatus === 'active' || user.subscriptionStatus === 'trialing';
     const plan = user.subscriptionPlan;
-    const planCredits =
-      plan && Object.hasOwn(SUBSCRIPTION_PLANS, plan)
-        ? SUBSCRIPTION_PLANS[plan as keyof typeof SUBSCRIPTION_PLANS].monthlyCredits
-        : null;
+    const planCredits = monthlyPlanCredits(plan, invoicedBy.get(`${user.id}:${plan}`));
     const creditsUsed30d = usedBy.get(user.id) ?? 0;
     const contact = user.customerContact;
     const isBuyer = paidBy.has(user.id) || user.subscriptionStatus !== null;
