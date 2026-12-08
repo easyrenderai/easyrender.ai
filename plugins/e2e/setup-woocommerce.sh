@@ -6,7 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 THEME="${THEME:-storefront}"
 C="docker compose -f compose.woocommerce.yml"
-WP="$C run --rm -T wpcli wp"
+# PHP runs wp-cli with a 128M limit and WooCommerce 11 outgrows it, so raise it for the phar itself.
+WP="$C run --rm -T wpcli php -d memory_limit=512M /usr/local/bin/wp"
 
 $C up -d db api wordpress
 echo "waiting for WordPress files"
