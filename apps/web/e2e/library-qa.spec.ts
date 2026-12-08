@@ -1,8 +1,17 @@
 import { execFileSync } from 'node:child_process';
-import { expect, type Locator, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { APP_ORIGIN } from './paid-flow/endpoints';
 
 test.setTimeout(120_000);
+
+async function waitForDesktopLibrary(page: Page) {
+  // SSR cards are visible before hydration. The desktop media query then replaces their
+  // subtree, which can detach a link between pointer-down and pointer-up. This filter is
+  // portaled into the drawer only after the desktop Library has mounted with its handlers.
+  await expect(
+    page.getByRole('navigation', { name: 'Library' }).getByRole('button', { name: /^All \d/ }),
+  ).toBeVisible();
+}
 
 // A breakpoint/hydration change can remount a card while scrolling; measure the current DOM.
 async function expectActionClickable(action: Locator) {
@@ -36,7 +45,36 @@ test.beforeEach(async ({ page, context }) => {
   execFileSync('bun', ['e2e/seed-library-tidy.ts', user.id], { env: process.env });
   await page.setViewportSize({ width: 1888, height: 951 });
   await page.goto(`${APP_ORIGIN}/library`);
+  await waitForDesktopLibrary(page);
   await expect(page.locator('figure').first()).toBeVisible();
+});
+
+test('desktop Library readiness waits for hydration even when cards are already visible', async ({
+  page,
+}) => {
+  let releaseScripts = () => {};
+  const scripts = new Promise<void>((resolve) => {
+    releaseScripts = resolve;
+  });
+  await page.route('**/_next/static/**/*.js', async (route) => {
+    await scripts;
+    await route.continue();
+  });
+  try {
+    await page.reload({ waitUntil: 'commit' });
+    // The old readiness assertion succeeds with JavaScript still blocked.
+    await expect(page.locator('figure').first()).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Library' })).toBeHidden();
+  } finally {
+    releaseScripts();
+  }
+  await waitForDesktopLibrary(page);
+  await page.getByRole('link', { name: 'Armchair with sheet', exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page).toHaveURL(/\/library\/[^/]+$/);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page).toHaveURL(`${APP_ORIGIN}/library`);
 });
 
 test('failed cards remain visible in All and in the Failed filter with Retry', async ({ page }) => {
@@ -264,6 +302,7 @@ for (const close of ['Escape', 'Close'] as const) {
       await expect(page).toHaveURL(`${APP_ORIGIN}/library?filter=done`);
     };
     await page.goto(`${APP_ORIGIN}/library?filter=done`);
+    await waitForDesktopLibrary(page);
     await page.getByRole('link', { name: 'Armchair', exact: true }).click();
     await expect(dialog).toBeVisible();
     await closeModal();
@@ -289,6 +328,7 @@ for (const close of ['Escape', 'Close'] as const) {
     await page.goto(modalUrl);
     await expect(page).toHaveURL(/\/r\/[^/]+$/);
     await page.goto(`${APP_ORIGIN}/library?filter=done`);
+    await waitForDesktopLibrary(page);
     await page.getByRole('link', { name: 'Armchair', exact: true }).click();
     await expect(dialog).toBeVisible();
     await closeModal();
