@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import { APP_ORIGIN } from './paid-flow/endpoints';
 
-test('failed renders stay out of the Library until asked for', async ({
+test('failed renders remain in All and can be filtered with Retry', async ({
   page,
   context,
 }, testInfo) => {
@@ -25,12 +25,12 @@ test('failed renders stay out of the Library until asked for', async ({
   ] as const) {
     await page.setViewportSize(viewport);
 
-    // The Library: All has the model only; the Failed filter has the four, each with Retry.
+    // The Library: All has the model and failed cards; the Failed filter has the four, each with Retry.
     await page.goto(`${APP_ORIGIN}/library`);
-    await expect(page.getByRole('link', { name: 'Rectangular dining table' })).toHaveCount(1, {
+    await expect(page.getByRole('link', { name: 'Rectangular dining table' })).toHaveCount(5, {
       timeout: 60_000,
     });
-    await expect(page.getByRole('button', { name: 'Retry' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Retry' })).toHaveCount(4);
     const all = testInfo.outputPath(`library-all-${label}.png`);
     await page.screenshot({ path: all });
     await testInfo.attach(`library-all-${label}`, { path: all, contentType: 'image/png' });

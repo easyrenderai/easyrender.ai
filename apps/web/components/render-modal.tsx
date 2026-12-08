@@ -1,18 +1,29 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 // A render over the page it was opened from, like the Claude desktop app: the app stays under a
-// dimmed backdrop, and closing (the close icon, Esc or a click outside) goes back to it. Wide
+// dimmed backdrop, and closing (the close icon, Esc or a click outside) returns to it. Wide
 // screens get a centred dialog, phones a sheet from the bottom edge.
 export function RenderModal({ children }: { children: ReactNode }) {
   const t = useTranslations('Render');
   const router = useRouter();
+  const params = useSearchParams();
+  const isClosing = useRef(false);
+  const close = () => {
+    if (isClosing.current) return;
+    isClosing.current = true;
+    // History can contain another modal or a full render page. One explicit replacement keeps
+    // every close path in the Library, with its query, even after browser Back or repeated Esc.
+    // The empty @modal/page route clears the intercepted slot when this navigation commits.
+    const query = params.toString();
+    router.replace(`/library${query ? `?${query}` : ''}`, { scroll: false });
+  };
   return (
-    <Dialog open onOpenChange={(isOpen) => !isOpen && router.back()}>
+    <Dialog open onOpenChange={(isOpen) => !isOpen && close()}>
       <DialogContent
         showCloseButton={false}
         aria-describedby={undefined}

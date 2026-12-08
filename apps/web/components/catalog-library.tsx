@@ -18,7 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import {
   type PointerEvent,
@@ -75,8 +75,7 @@ type View = 'photo' | '3d' | 'compare';
 type Filter = LibraryFilter;
 
 const FILTERS: { id: Filter; match: (item: RenderView) => boolean }[] = [
-  // Failed attempts have their own filter, so they do not bury the models in the default view.
-  { id: 'all', match: (item) => item.status !== 'failed' },
+  { id: 'all', match: () => true },
   { id: 'needs', match: (item) => item.status === 'preview_ready' },
   {
     id: 'working',
@@ -127,6 +126,8 @@ export function CatalogLibrary({
   const localizedError = useActivationError();
   const format = useFormatter();
   const router = useRouter();
+  // Carry the Library query through the modal URL so every close path can restore it directly.
+  const query = useSearchParams().toString();
   const [items, setItems] = useState(initial);
   const [folders, setFolders] = useState(initialFolders);
   const [scope, setScope] = useState<FolderScope>('all');
@@ -467,8 +468,8 @@ export function CatalogLibrary({
     () => Object.fromEntries(FILTERS.map((f) => [f.id, scoped.filter(f.match).length])),
     [scoped],
   ) as Record<Filter, number>;
-  // Failed attempts live behind their own filter, so the folder counts leave them out too.
-  const listed = useMemo(() => items.filter((item) => item.status !== 'failed'), [items]);
+  // Folder and status counts describe every card, including failed attempts with Retry.
+  const listed = items;
   const folderCounts = useMemo(() => {
     const byFolder: Record<string, number> = {};
     for (const item of listed)
@@ -810,7 +811,7 @@ export function CatalogLibrary({
               <Tile
                 key={item.id}
                 view={view}
-                href={`/library/${item.id}`}
+                href={`/library/${item.id}${query ? `?${query}` : ''}`}
                 photo={`/api/renders/${item.id}/source`}
                 title={renderTitle(item) || t('untitled')}
                 status={item.status === 'failed' ? t('failedNote') : t(`status.${item.status}`)}
@@ -818,22 +819,24 @@ export function CatalogLibrary({
                 isRetrying={retrying.includes(item.id)}
                 onRetry={() => retryItem(item)}
                 onMove={() => setMoving(item)}
-                pane={
-                  <ModelPane
-                    item={item}
-                    viewerReady={viewerReady}
-                    canBuild={!building && balance >= owed(item)}
-                    canSheet={balance >= sheetCredits}
-                    renderCredits={owed(item)}
-                    sheetCredits={sheetCredits}
-                    onBuild={() => build([item])}
-                    onSheet={() => makeSheet(item)}
-                    onBuyCredits={
-                      balance < owed(item)
-                        ? () => captureBuildBlocked(item.id, owed(item), balance)
-                        : undefined
-                    }
-                  />
+                pane={<ModelPane item={item} viewerReady={viewerReady} />}
+                actions={
+                  item.status === 'preview_ready' && !item.hasModel ? (
+                    <ModelActions
+                      item={item}
+                      canBuild={!building && balance >= owed(item)}
+                      canSheet={balance >= sheetCredits}
+                      renderCredits={owed(item)}
+                      sheetCredits={sheetCredits}
+                      onBuild={() => build([item])}
+                      onSheet={() => makeSheet(item)}
+                      onBuyCredits={
+                        balance < owed(item)
+                          ? () => captureBuildBlocked(item.id, owed(item), balance)
+                          : undefined
+                      }
+                    />
+                  ) : null
                 }
               />
             ))}
@@ -911,6 +914,7 @@ function Tile({
   title,
   status,
   pane,
+  actions,
   href,
   onMove,
   onRetry,
@@ -923,6 +927,7 @@ function Tile({
   title: string;
   status: string;
   pane: ReactNode;
+  actions?: ReactNode;
   href?: string;
   // Opens the folder picker for this item.
   onMove?: () => void;
@@ -945,6 +950,7 @@ function Tile({
   // A drag that starts on the handle or on the photo half moves the divider. A drag that starts on
   // the 3D half is left to the viewer, which turns the model.
   const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.closest('a, button')) return;
     const next = splitAt(event.clientX);
     if (next > split + 5) return;
     isDragging.current = true;
@@ -1039,6 +1045,11 @@ function Tile({
               </div>
             </>
           )}
+          {actions && (
+            <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-2 bg-background/80 p-2">
+              {actions}
+            </div>
+          )}
         </div>
       )}
       <figcaption className="mt-auto space-y-1.5 px-3 py-2 text-sm">
@@ -1103,28 +1114,7 @@ function Pane({ icon, text, children }: { icon: ReactNode; text: string; childre
   );
 }
 
-function ModelPane({
-  item,
-  viewerReady,
-  canBuild,
-  canSheet,
-  renderCredits,
-  sheetCredits,
-  onBuild,
-  onSheet,
-  onBuyCredits,
-}: {
-  item: RenderView;
-  viewerReady: boolean;
-  canBuild: boolean;
-  canSheet: boolean;
-  renderCredits: number;
-  sheetCredits: number;
-  onBuild: () => void;
-  onSheet: () => void;
-  /** Set when the balance is short for this build: reports the block when Buy credits is pressed. */
-  onBuyCredits?: () => void;
-}) {
+function ModelPane({ item, viewerReady }: { item: RenderView; viewerReady: boolean }) {
   const t = useTranslations('Library');
   if (item.hasModel) {
     return viewerReady ? (
@@ -1151,19 +1141,7 @@ function ModelPane({
     case 'failed':
       return <Pane icon={<AlertCircle className="size-5" />} text={t('pane.failed')} />;
     default: {
-      const buy = !canBuild && !(canSheet && !item.hasSheet);
-      const build = buy ? (
-        <Button size="sm" asChild>
-          <Link href="/credits" onClick={onBuyCredits}>
-            {t('buyCredits')}
-          </Link>
-        </Button>
-      ) : (
-        <Button size="sm" variant="outline" disabled={!canBuild} onClick={onBuild}>
-          {t('generateOne', { credits: renderCredits })}
-        </Button>
-      );
-      // The angle sheet is the preview: show it here, with the 3D action on top.
+      // Only media is clipped by the compare slider; actions live outside that layer.
       if (item.hasSheet) {
         return (
           <>
@@ -1174,23 +1152,55 @@ function ModelPane({
               loading="lazy"
               className="absolute inset-0 size-full bg-white object-cover"
             />
-            <div className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/50 to-transparent p-2 pt-8">
-              {build}
-            </div>
           </>
         );
       }
-      return (
-        <Pane icon={<Box className="size-5" />} text={t('status.preview_ready')}>
-          {canSheet && (
-            <Button size="sm" variant="secondary" onClick={onSheet}>
-              <Grid3x3 className="size-4" />
-              {t('generateSheet', { credits: sheetCredits })}
-            </Button>
-          )}
-          {build}
-        </Pane>
-      );
+      return <Pane icon={<Box className="size-5" />} text={t('status.preview_ready')} />;
     }
   }
+}
+
+function ModelActions({
+  item,
+  canBuild,
+  canSheet,
+  renderCredits,
+  sheetCredits,
+  onBuild,
+  onSheet,
+  onBuyCredits,
+}: {
+  item: RenderView;
+  canBuild: boolean;
+  canSheet: boolean;
+  renderCredits: number;
+  sheetCredits: number;
+  onBuild: () => void;
+  onSheet: () => void;
+  onBuyCredits?: () => void;
+}) {
+  const t = useTranslations('Library');
+  const buy = !canBuild && !(canSheet && !item.hasSheet);
+  const build = buy ? (
+    <Button size="sm" asChild>
+      <Link href="/credits" onClick={onBuyCredits}>
+        {t('buyCredits')}
+      </Link>
+    </Button>
+  ) : (
+    <Button size="sm" variant="outline" disabled={!canBuild} onClick={onBuild}>
+      {t('generateOne', { credits: renderCredits })}
+    </Button>
+  );
+  return (
+    <>
+      {!item.hasSheet && canSheet && (
+        <Button size="sm" variant="secondary" onClick={onSheet}>
+          <Grid3x3 className="size-4" />
+          {t('generateSheet', { credits: sheetCredits })}
+        </Button>
+      )}
+      {build}
+    </>
+  );
 }

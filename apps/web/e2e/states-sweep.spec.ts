@@ -11,14 +11,18 @@ const seed = (name: string, userId: string) =>
 
 async function newUser(context: import('@playwright/test').BrowserContext, label: string) {
   const signup = await context.request.post(`${APP_ORIGIN}/api/auth/sign-up/email`, {
-    headers: { origin: APP_ORIGIN },
+    headers: {
+      origin: APP_ORIGIN,
+      // Repeated specs create separate users; they must not share the sign-up rate limit.
+      'x-forwarded-for': `127.${crypto.getRandomValues(new Uint8Array(3)).join('.')}`,
+    },
     data: {
       name: label,
       email: `${label}-${crypto.randomUUID()}@example.invalid`,
       password: 'states-fixture-password',
     },
   });
-  expect(signup.ok()).toBe(true);
+  expect(signup.ok(), `Sign-up returned ${signup.status()}`).toBe(true);
   return ((await signup.json()) as { user: { id: string } }).user.id;
 }
 
@@ -44,7 +48,10 @@ test('a failed set, a stalled refresh, a failed delete and a double revoke each 
   // Product photos are tiles in the Library: a failed set says its credits came back, and shows no
   // spinner.
   await page.goto(`${APP_ORIGIN}/library`);
-  const failedSet = page.getByRole('link', { name: /Failed vase/ });
+  // A render card can have the same title; this assertion is about the product-photo set.
+  const failedSet = page
+    .getByRole('link', { name: /Failed vase/ })
+    .and(page.locator('a[href^="/views/"]'));
   await expect(failedSet).toContainText('Failed. Credits refunded.', { timeout: 90_000 });
   await expect(failedSet.locator('svg.animate-spin')).toHaveCount(0);
 

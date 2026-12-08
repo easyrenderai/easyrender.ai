@@ -1,5 +1,6 @@
 'use client';
 
+import { PanelLeftOpen } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -9,6 +10,11 @@ import { AppLocalePicker } from '@/components/app-locale-picker';
 import { BrandMark } from '@/components/brand-mark';
 import { Button } from '@/components/ui/button';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
+import {
+  SHELL_LEFT as LEFT,
+  SHELL_MAIN_MIN as MAIN_MIN,
+  readShellLayout,
+} from '@/lib/shell-layout';
 import { cn } from '@/lib/utils';
 import { LogoToggle } from './logo-toggle';
 import { ACCOUNT_NAV, APP_NAV, isActivePath, isSettingsPath } from './nav';
@@ -19,9 +25,8 @@ import { MD_QUERY, PanelSlotProvider, useMediaQuery, usePanelSlotState } from '.
 import { isInFlight, type ShellData } from './types';
 
 const LAYOUT_KEY = 'er-shell';
-// Drawer widths are in pixels. The page keeps at least MAIN_MIN, so the drawer cannot crowd it out.
-const LEFT = { initial: 288, min: 220, max: 480 };
-const MAIN_MIN = 360;
+const PANEL_IDS = ['left', 'main'];
+const STORAGE_KEY = `react-resizable-panels:${LAYOUT_KEY}:${PANEL_IDS.join(':')}`;
 // Opening or closing a drawer slides it over 250ms with the studio easing. Only motion-safe users
 // get the transition; with reduced motion the drawers snap as before.
 const PANEL_TRANSITION =
@@ -35,14 +40,18 @@ const CLIP = { overflow: 'hidden' } as const;
 const layoutStorage = {
   getItem(key: string) {
     try {
-      return window.localStorage.getItem(key);
+      // Ignore old right-sidebar/main-only layouts, including the hook's legacy fallback key.
+      if (key !== STORAGE_KEY) return null;
+      const width = document.getElementById(`${LAYOUT_KEY}-container`)?.clientWidth ?? 0;
+      const layout = readShellLayout(window.localStorage.getItem(key), width);
+      return layout ? JSON.stringify(layout) : null;
     } catch {
       return null;
     }
   },
   setItem(key: string, value: string) {
     try {
-      window.localStorage.setItem(key, value);
+      if (key === STORAGE_KEY) window.localStorage.setItem(key, value);
     } catch {
       // Not persisted; the drawers still resize for this visit.
     }
@@ -136,10 +145,11 @@ export function AppShell({
 
   const leftRef = usePanelRef();
   const [isLeftOpen, setIsLeftOpen] = useState(true);
-  const panelIds = ['main', ...(hasLeft ? ['left'] : [])].sort();
   const { defaultLayout, onLayoutChanged } = useDefaultLayout({
     id: LAYOUT_KEY,
-    panelIds,
+    // The group only mounts with both panels. Do not select a main-only saved layout during
+    // the server/mobile snapshot before the desktop media query resolves.
+    panelIds: PANEL_IDS,
     storage: layoutStorage,
   });
 
@@ -230,6 +240,17 @@ export function AppShell({
           >
             <BrandMark className="size-[1.375rem]" />
           </Link>
+          {hasLeft && !isLeftOpen && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => toggle(leftRef)}
+              aria-label={t('expandSidebar')}
+              title={t('expandSidebar')}
+            >
+              <PanelLeftOpen />
+            </Button>
+          )}
           {/* The top bar is icons only: the rail and the page say where you are. */}
           <div className="min-w-0 flex-1" />
           <div className="flex shrink-0 items-center justify-end gap-1">
@@ -244,7 +265,10 @@ export function AppShell({
           </div>
         </header>
 
-        <div className="relative flex min-h-0 flex-1 overflow-hidden border-t bg-background md:mr-2 md:mb-2 md:rounded-lg md:border">
+        <div
+          id={`${LAYOUT_KEY}-container`}
+          className="relative flex min-h-0 flex-1 overflow-hidden border-t bg-background md:mr-2 md:mb-2 md:rounded-lg md:border"
+        >
           <PanelSlotProvider value={slot}>
             {hasLeft ? (
               <ResizablePanelGroup

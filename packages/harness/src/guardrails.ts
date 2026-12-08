@@ -180,20 +180,33 @@ export async function checkPhoto(bytes: Uint8Array): Promise<Check<PhotoMeasures
 
 const MASK_SIZE = 96;
 
-// Footprint of the object in a cell: 1 where the pixel is clearly off-white.
+// Estimate a light studio background from the cell's border, including cream/off-white.
+// A fixed white threshold turns a cream cell into a solid square and destroys its footprint.
+function objectMask(data: Uint8Array, width: number, height: number, channels: number) {
+  const border: number[][] = [[], [], []];
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (x !== 0 && y !== 0 && x !== width - 1 && y !== height - 1) continue;
+      for (let c = 0; c < 3; c++) border[c]?.push(data[(y * width + x) * channels + c] ?? 255);
+    }
+  }
+  const background = border.map(
+    (values) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)] ?? 255,
+  );
+  // Dark/cluttered borders are not evidence of a studio background: keep the white fallback.
+  if (Math.min(...background) < 180) background.fill(255);
+  return Uint8Array.from({ length: width * height }, (_, p) =>
+    background.some((value, c) => Math.abs((data[p * channels + c] ?? 255) - value) > 20) ? 1 : 0,
+  );
+}
+
 async function footprint(cell: Uint8Array): Promise<Uint8Array> {
   const { data, info } = await sharp(cell)
     .resize(MASK_SIZE, MASK_SIZE, { fit: 'fill' })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  const mask = new Uint8Array(MASK_SIZE * MASK_SIZE);
-  for (let i = 0; i < mask.length; i++) {
-    const at = i * info.channels;
-    mask[i] =
-      Math.min(data[at] as number, data[at + 1] as number, data[at + 2] as number) < 235 ? 1 : 0;
-  }
-  return mask;
+  return objectMask(data, info.width, info.height, info.channels);
 }
 
 // How well a footprint matches itself turned by `degrees` about its centre of mass (1 is a match).
@@ -231,7 +244,7 @@ function turnedOverlap(mask: Uint8Array, degrees: number): number {
   return both / either;
 }
 
-// Eight identical turnaround views are right for a product that looks the same from every side,
+// Similar turnaround views are right for a product that looks the same from every side,
 // and wrong when the model copied one view of anything else. The top-down view decides: a round
 // product has a round top, a copied view of a chair or table does not.
 async function isRoundProduct(top: Uint8Array, limits: Limits): Promise<boolean> {
@@ -291,8 +304,9 @@ export async function checkSheet(
         .removeAlpha()
         .raw()
         .toBuffer({ resolveWithObject: true });
-      // Background is the white of the cell border; anything clearly off-white is object.
+      // Read foreground relative to the studio background at the cell border.
       // Derive the greyscale signature from the same RGB buffer instead of decoding each cell twice.
+      const mask = objectMask(data, info.width, info.height, info.channels);
       let object = 0;
       const columns = new Array<number>(info.width).fill(0);
       const rows = new Array<number>(info.height).fill(0);
@@ -302,7 +316,7 @@ export async function checkSheet(
         const g = data[i + 1] as number;
         const b = data[i + 2] as number;
         signature[p] = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
-        if (Math.min(r, g, b) < 235) {
+        if (mask[p]) {
           object++;
           columns[p % info.width]++;
           rows[Math.floor(p / info.width)]++;
@@ -333,7 +347,12 @@ export async function checkSheet(
   );
   const repeated = nearest.filter((gap) => gap < limits.duplicateViewDistance).length;
   const isRound =
-    repeated === ring.length &&
+    repeated > limits.maxDuplicateViews &&
+    // The top must be a different camera view too, not the same circular picture pasted nine times.
+    ring.every(
+      (view) =>
+        distance(view, signatures[VIEWS.length - 1] as Uint8Array) >= limits.duplicateViewDistance,
+    ) &&
     (await isRoundProduct(cells[VIEWS.length - 1] as Uint8Array, limits));
   if (repeated > limits.maxDuplicateViews && !isRound) {
     return reject(
