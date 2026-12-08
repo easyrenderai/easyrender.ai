@@ -8,6 +8,7 @@ import {
   download,
   findGlbUrl,
   isBuildQuality,
+  isLineDrawing,
   isRunwayDone,
   isSettled,
   type Prediction,
@@ -41,7 +42,7 @@ import {
 import { recoverSheetTiles } from './renders-tiles';
 import { reportError } from './report';
 import { queuePreviewFollowup, queueRenderServiceEmail } from './service-email';
-import { putFile } from './storage';
+import { getFile, putFile } from './storage';
 
 // A sheet takes ~1 minute and a 3D build ~2: anything still running after this has been lost.
 const STALE_MS = 45 * 60 * 1000;
@@ -277,8 +278,11 @@ export async function advance(id: string): Promise<Render | null> {
       // The angle sheet says whether a thin model is a flat product or a broken slab. The paid
       // redraw, when there is one, is the sheet the build ran from.
       const sheets = storedQuality(render);
+      // A sketch cannot be told from a flat product by its own sheet, so the source says which.
+      const isDrawing = await sourceIsDrawing(render.sourceKey);
       const quality = checkGlb(glb, {
         sheetThinness: (sheets.finalSheet ?? sheets.draftSheet)?.thinness,
+        isDrawing,
       });
       if (!quality.ok)
         throw new TerminalRenderError(`model rejected (${quality.code}): ${quality.message}`);
@@ -334,6 +338,16 @@ export async function advance(id: string): Promise<Render | null> {
     }
   }
   return db().render.findUnique({ where: { id } });
+}
+
+// Whether the photo the render started from is a line drawing. A source that cannot be read is
+// treated as a photo: the check then stays as it was.
+async function sourceIsDrawing(sourceKey: string): Promise<boolean> {
+  try {
+    return await isLineDrawing(await getFile(sourceKey));
+  } catch {
+    return false;
+  }
 }
 
 // Reads the fallback provider's task. Null while it is still running; a task that ended without a

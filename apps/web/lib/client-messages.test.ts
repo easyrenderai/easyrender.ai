@@ -107,5 +107,7 @@ describe('client messages', () => {
     expect(account).not.toHaveProperty('AdminCustomers');
     expect(admin).toHaveProperty('AdminCustomers');
     expect(admin).not.toHaveProperty('Studio');
+    // The admin render dialog opens the 3D viewer, whose download button reads Render.downloadFormat.
+    expect(lookup(admin, 'Render.downloadFormat')).toEqual(lookup(en, 'Render.downloadFormat'));
   });
 });

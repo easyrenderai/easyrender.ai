@@ -58,6 +58,16 @@ export const LIMITS = {
   flatGlbThickness: 0.01,
   thinGlbThickness: 0.05,
   solidSheetThinness: 0.25,
+  // A model built from a drawing is never a rug or a mirror: the sheet cannot say it is flat,
+  // because the sheet is drawn from the sketch too. A thin result is the sketch pasted on a card.
+  // Real models of solid objects are 0.28 or thicker, so it is refused under this.
+  drawingGlbThickness: 0.15,
+  // A photo counts as a drawing when most of it is paper (bright and neutral), it has real dark
+  // strokes and next to no colour: see `isLineDrawing`.
+  drawingMinPaper: 0.5,
+  drawingMinInk: 0.02,
+  drawingMaxInk: 0.3,
+  drawingMaxColour: 0.03,
   // Two views count as the same picture when their 64px greyscale copies differ by less than
   // this fraction. Measured: distinct turnaround views differ by 0.03+, a sheet that repeats one
   // view differs by under 0.01.
@@ -98,6 +108,44 @@ export function checkNote(note: string | null | undefined): Check {
 }
 
 const round = (value: number) => Math.round(value * 10_000) / 10_000;
+
+// Whether an upload is a line drawing, a sketch or a black-and-white illustration instead of a
+// photograph: mostly bright neutral paper, a thin share of dark strokes and almost no colour. A
+// photo of a product has shading and colour, so it fails the colour or the ink test. Any failure
+// to read the image counts as not a drawing.
+export async function isLineDrawing(bytes: Uint8Array, limits: Limits = LIMITS): Promise<boolean> {
+  try {
+    const { data, info } = await sharp(bytes)
+      .flatten({ background: '#ffffff' })
+      .resize(160, 160, { fit: 'inside' })
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const pixels = info.width * info.height;
+    if (!pixels) return false;
+    let paper = 0;
+    let ink = 0;
+    let colour = 0;
+    for (let i = 0; i < data.length; i += info.channels) {
+      const r = data[i] as number;
+      const g = data[i + 1] as number;
+      const b = data[i + 2] as number;
+      const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+      if (luma >= 190 && chroma < 40) paper++;
+      if (luma < 150) ink++;
+      if (chroma >= 45) colour++;
+    }
+    return (
+      paper / pixels >= limits.drawingMinPaper &&
+      ink / pixels >= limits.drawingMinInk &&
+      ink / pixels <= limits.drawingMaxInk &&
+      colour / pixels <= limits.drawingMaxColour
+    );
+  } catch {
+    return false;
+  }
+}
 
 // Brightness spread and 3x3 Laplacian variance from a single 256px greyscale decode.
 async function photoSpreadAndSharpness(
@@ -388,7 +436,7 @@ export async function checkSheet(
 // angle sheet drew and tells which, see `LIMITS`.
 export function checkGlb(
   bytes: Uint8Array,
-  context: { sheetThinness?: number } = {},
+  context: { sheetThinness?: number; isDrawing?: boolean } = {},
   limits: Limits = LIMITS,
 ): Check<GlbMeasures> {
   if (bytes.byteLength < LIMITS.minGlbBytes)
@@ -406,6 +454,12 @@ export function checkGlb(
     const sides = [size.width, size.height, size.depth].sort((a, b) => a - b);
     const thickness = (sides[2] ?? 0) > 0 ? (sides[0] ?? 0) / (sides[2] ?? 1) : 1;
     const isSolidSheet = (context.sheetThinness ?? 0) >= limits.solidSheetThinness;
+    if (context.isDrawing && thickness < limits.drawingGlbThickness) {
+      return reject(
+        'glb_flat',
+        'The 3D model came back as a flat card with the drawing on it instead of a solid object.',
+      );
+    }
     if (
       thickness < limits.degenerateGlbThickness ||
       (thickness >= limits.flatGlbThickness && thickness < limits.thinGlbThickness && isSolidSheet)

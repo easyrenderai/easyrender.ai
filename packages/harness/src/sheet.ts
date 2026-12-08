@@ -31,6 +31,13 @@ Plain pure white background, even soft studio light, no cast shadows. Nine equal
 export const POSE_RULE =
   'Pose consistency: every cell shows the same pose of the same subject and only the camera moves. Keep every limb, the head, the tail, straps and accessories exactly where the reference photo has them. Never change a posture (for example from squatting to sitting or standing) and never turn a limb to a different position between cells. For a part the photo does not show, extend the surface that is visible instead of redesigning it.';
 
+// A line drawing or sketch has no light, no depth and no material, so a model told to "keep every
+// detail" redraws the outlines flat in all nine cells and the 3D step builds a card with the sketch
+// printed on it. The rule is conditional, so a photo is unaffected: only a drawing is read as a
+// real object and drawn solid and shaded.
+export const DRAWING_RULE =
+  'Drawings: if the reference is a drawing, sketch, line art or illustration instead of a photo, treat it as the design of a real, solid, physical object with volume, depth and real materials. In every cell draw that object as a shaded studio product render: soft light and shadow shaping its form, opaque matte or satin materials, and no outlines, no pencil or ink strokes, no paper texture and no flat cartoon fills. Keep the drawn proportions and every part, and give each side a believable three-dimensional form.';
+
 // The skill adds category rules, the materials add what each material can physically do, and the
 // user's note is appended as guidance; none of them replaces the turnaround instructions.
 export function sheetPrompt(
@@ -45,6 +52,7 @@ export function sheetPrompt(
     `Product guidance: ${skill.guidance}`,
     'Structural consistency: preserve the exact number, placement and thickness of legs, supports and panels in the reference. Empty space between parts must remain empty in every view. Never fill the space under an open-legged table or invent solid side panels, backs, doors or walls on unseen faces. Use orthographic front, back, left and right views at the same elevation and scale; opposite views must describe the same physical structure.',
     POSE_RULE,
+    DRAWING_RULE,
   ];
   const rules = materialRules(materials);
   if (rules) parts.push(rules);
