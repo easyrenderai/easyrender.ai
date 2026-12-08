@@ -12,6 +12,7 @@
         "OPENROUTER_API_KEY",
         "MOBILE_APP_KEY",
         "OPENROUTER_BASE_URL",
+        "PHOTO_SCREEN_ENABLED",
         "HARNESS_GITHUB_TOKEN",
         "BETTER_AUTH_*",
         "GOOGLE_CLIENT_ID",

@@ -23,6 +23,7 @@ vi.mock('@easyrender/db', () => ({
 }));
 vi.mock('./storage', () => ({ getFile: state.getFile, putFile: state.putFile }));
 vi.mock('./api-limits', () => ({ consumeApiRateLimit: vi.fn() }));
+vi.mock('./photo-screen', () => ({ screenPhoto: vi.fn() }));
 
 const { createUploadedImage, getUploadedImage } = await import('./uploads');
 

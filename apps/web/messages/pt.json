@@ -3093,7 +3093,9 @@
     "offerUnavailable": "A oferta do modelo gratuito deixou de estar disponível para esta pré-visualização. Consulta as opções abaixo.",
     "staleState": "O projeto mudou. Atualiza a página e tenta novamente.",
     "rateLimit": "Demasiados pedidos. Espera um minuto e tenta novamente.",
-    "botBlocked": "Não conseguimos verificar este navegador. Recarrega a página e tenta novamente."
+    "botBlocked": "Não conseguimos verificar este navegador. Recarrega a página e tenta novamente.",
+    "adultContent": "Esta fotografia não pode ser usada. O Easy Render não aceita imagens explícitas.",
+    "uploadBlocked": "Os envios estão bloqueados para esta conta após várias fotografias explícitas. Contacta o suporte se for engano."
   },
   "Viewer": {
     "metaTitle": "Visualizador 3D online: abre ficheiros GLB, OBJ, FBX e STL · Easy Render",

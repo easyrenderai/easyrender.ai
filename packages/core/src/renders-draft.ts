@@ -5,6 +5,7 @@ import { captureRender } from './analytics';
 import { type Attribution, classifyCountry, normalizeAttribution } from './attribution';
 import { config } from './config';
 import { AppError } from './errors';
+import { screenPhoto } from './photo-screen';
 import type { RenderQuality } from './render-quality';
 import { fail } from './renders-fail';
 import {
@@ -148,6 +149,7 @@ export async function createDraft(input: {
   // A bad photo or note is refused before a quota reservation or generation.
   const accepted = await acceptPhoto(input);
   const photo = enforce(await checkPhoto(accepted.bytes));
+  await screenPhoto(input.actor, accepted.bytes);
   const quality: RenderQuality = { photo: { ...photo.measures, warnings: photo.warnings } };
   const reservation = await db().$transaction(async (tx) => {
     await lockRenderActor(tx, input.actor);

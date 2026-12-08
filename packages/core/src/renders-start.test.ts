@@ -32,6 +32,7 @@ vi.mock('./config', () => ({
 }));
 vi.mock('./analytics', () => ({ captureRender: vi.fn(), deferAnalytics: vi.fn() }));
 vi.mock('./report', () => ({ reportError: vi.fn() }));
+vi.mock('./photo-screen', () => ({ screenPhoto: vi.fn() }));
 vi.mock('./credits', () => ({
   spendCreditsInTransaction: vi.fn(),
   grantCreditsInTransaction: vi.fn(),

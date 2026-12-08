@@ -3470,7 +3470,9 @@
     "offerUnavailable": "The free model offer is no longer available for this preview. Check the options below.",
     "staleState": "This project changed. Refresh the page and try again.",
     "rateLimit": "Too many requests. Wait a minute and try again.",
-    "botBlocked": "We couldn’t verify this browser. Reload the page and try again."
+    "botBlocked": "We couldn’t verify this browser. Reload the page and try again.",
+    "adultContent": "This photo can’t be used. Easy Render doesn’t accept explicit images.",
+    "uploadBlocked": "Uploads are blocked for this account after repeated explicit photos. Contact support if this is a mistake."
   },
   "Viewer": {
     "metaTitle": "3D Viewer Online: open GLB, OBJ, FBX and STL files · Easy Render",
