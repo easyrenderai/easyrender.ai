@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { checkGlb, checkNote, checkPhoto, checkSheet } from './guardrails';
+import { parseHarness } from './remote';
 import { cutCells, sheetPrompt } from './sheet';
 import { DEFAULT_SKILL, selectSkill } from './skills';
 
@@ -203,6 +204,85 @@ describe(
       const cells = await cellsOf(name);
       return assemble([...Array.from({ length: 8 }, () => cells[0] as Uint8Array), top]);
     };
+
+    // A round stone table: eight cylindrical elevations and a genuinely top-down circle.
+    // Lighting/material variation can leave only some of the elevations with a near twin.
+    async function roundTable(repeated: number, background: string, isCopiedTop = false) {
+      const cells = await Promise.all(
+        Array.from({ length: 9 }, async (_, index) => {
+          const shade = index < repeated || index === 8 ? 170 : 130 - (index - repeated) * 40;
+          const shape =
+            index === 8 && !isCopiedTop
+              ? `<circle cx="150" cy="150" r="100" fill="rgb(${shade},${shade},${shade})"/>`
+              : `<path d="M50 110 A100 40 0 0 1 250 110 V190 A100 40 0 0 1 50 190 Z" fill="rgb(${shade},${shade},${shade})"/>`;
+          return sharp(
+            Buffer.from(
+              `<svg width="300" height="300"><rect width="300" height="300" fill="${background}"/>${shape}</svg>`,
+            ),
+          )
+            .png()
+            .toBuffer();
+        }),
+      );
+      return assemble(cells);
+    }
+
+    it.each([5, 6, 7, 8])(
+      'accepts a round table with %i repeated elevations on white or cream',
+      async (repeated) => {
+        // Exercise limits arriving through the remote parser as well as bundled defaults.
+        const limits = parseHarness({
+          limits: { duplicateViewDistance: 0.015, maxDuplicateViews: 3, roundTopOverlap: 0.93 },
+        })?.limits;
+        for (const background of ['#ffffff', '#f5eeda']) {
+          const check = await checkSheet(await roundTable(repeated, background), limits);
+          expect(check.ok && check.warnings).toContain('same_from_every_side');
+          expect(check.ok && check.measures.repeatedViews).toBe(repeated);
+          expect(check.ok && check.measures.thinness).toBeLessThan(0.9);
+        }
+      },
+    );
+
+    it('rejects a cylinder elevation pasted into every cell on a cream background', async () => {
+      const check = await checkSheet(await roundTable(8, '#f5eeda', true));
+      expect(!check.ok && check.code).toBe('sheet_repeated_views');
+    });
+
+    it('rejects identical circular pictures even when the copied top footprint is round', async () => {
+      const cells = await cutCells(await roundTable(8, '#f5eeda'));
+      const check = await checkSheet(
+        await assemble(Array.from({ length: 9 }, () => cells[8] as Uint8Array)),
+      );
+      expect(!check.ok && check.code).toBe('sheet_repeated_views');
+    });
+
+    it('does not count a blank cream background as an object', async () => {
+      const check = await checkSheet(await flat(900, 900, '#f5eeda'));
+      expect(!check.ok && check.code).toBe('sheet_empty');
+    });
+
+    it('keeps distinct armchair views on cream and rejects pasted armchair views', async () => {
+      const { data, info } = await sharp(showcase('armchair-angles.jpg'))
+        .removeAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      for (let i = 0; i < data.length; i += info.channels) {
+        if (Math.min(data[i], data[i + 1], data[i + 2]) >= 235) {
+          data[i] = 245;
+          data[i + 1] = 238;
+          data[i + 2] = 218;
+        }
+      }
+      const sheet = await sharp(data, { raw: info }).png().toBuffer();
+      expect((await checkSheet(sheet)).ok).toBe(true);
+      const cells = await cutCells(sheet);
+      const copied = await assemble([
+        ...Array.from({ length: 8 }, () => cells[0] as Uint8Array),
+        cells[8] as Uint8Array,
+      ]);
+      const check = await checkSheet(copied);
+      expect(!check.ok && check.code).toBe('sheet_repeated_views');
+    });
 
     it('reads a mirror as thin: wide in front and back, a sliver from the sides and the top', async () => {
       // Width and height of the dark panel in the nine cells, a different size in each.
