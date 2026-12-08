@@ -106,7 +106,8 @@ const AUTH_CLIENT_NAMESPACES = [...APP_CLIENT_NAMESPACES, 'Studio.lens'] as cons
 // app's namespaces plus the studio sections the hub and the explorer draw.
 const ACCOUNT_CLIENT_NAMESPACES = [...APP_CLIENT_NAMESPACES, ...STUDIO_ONLY_NAMESPACES] as const;
 
-// Admin routes: only the shell, switcher, agent sidebar, analytics consent and admin panels.
+// Admin routes: only the shell, switcher, agent sidebar, analytics consent and admin panels. The
+// render inventory opens the 3D viewer (`ModelView`), whose labels live under `Render`.
 const ADMIN_CLIENT_NAMESPACES = [
   'Agent',
   'Analytics',
@@ -117,6 +118,7 @@ const ADMIN_CLIENT_NAMESPACES = [
   'AdminInventory',
   'DashboardNav',
   'LocaleSwitcher',
+  'Render',
 ] as const;
 
 const SCOPED_NAMESPACES: Record<ClientMessageScope, readonly string[]> = {

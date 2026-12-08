@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { checkGlb, checkNote, checkPhoto, checkSheet } from './guardrails';
+import { checkGlb, checkNote, checkPhoto, checkSheet, isLineDrawing } from './guardrails';
 import { parseHarness } from './remote';
 import { cutCells, sheetPrompt } from './sheet';
 import { DEFAULT_SKILL, selectSkill } from './skills';
@@ -50,6 +50,35 @@ describe('skills', () => {
   it('keeps the pose the same in every cell, even when the harness swaps the template', () => {
     expect(sheetPrompt(null)).toContain('Pose consistency: every cell shows the same pose');
     expect(sheetPrompt(null, DEFAULT_SKILL, 'Custom template.')).toContain('Pose consistency');
+  });
+});
+
+describe('drawings', () => {
+  // A robot sketched in dark strokes on white paper, and the same shape painted in colour.
+  const strokes = (colour?: string) =>
+    sharp({ create: { width: 600, height: 800, channels: 3, background: '#ffffff' } })
+      .composite([
+        {
+          input: Buffer.from(
+            `<svg width="600" height="800" xmlns="http://www.w3.org/2000/svg"><g fill="${colour ?? 'none'}" stroke="#222" stroke-width="6"><rect x="200" y="80" width="200" height="160"/><rect x="170" y="260" width="260" height="320"/><rect x="200" y="600" width="70" height="150"/><rect x="330" y="600" width="70" height="150"/></g></svg>`,
+          ),
+        },
+      ])
+      .png()
+      .toBuffer()
+      .then((buffer) => new Uint8Array(buffer));
+
+  it('tells a line drawing from a photo', async () => {
+    expect(await isLineDrawing(await strokes())).toBe(true);
+    expect(await isLineDrawing(await strokes('#d33'))).toBe(false);
+    expect(await isLineDrawing(await noise(600, 800))).toBe(false);
+    expect(await isLineDrawing(await flat(600, 800))).toBe(false); // a blank page has no strokes
+    expect(await isLineDrawing(new Uint8Array([1, 2, 3]))).toBe(false);
+  });
+
+  it('asks for a solid shaded object, whatever template the harness uses', () => {
+    expect(sheetPrompt(null)).toContain('Drawings: if the reference is a drawing');
+    expect(sheetPrompt(null, DEFAULT_SKILL, 'Custom template.')).toContain('no outlines');
   });
 });
 
@@ -447,6 +476,20 @@ describe('glb guardrail', () => {
       const check = checkGlb(box([1, 0.7, 0.0005]), context);
       expect(!check.ok && check.code).toBe('glb_flat');
     }
+  });
+
+  it('rejects a thin model built from a drawing even when its sheet drew it flat', () => {
+    // A sketch pasted on a card: the sheet is drawn from the sketch, so it cannot vouch for it.
+    for (const sheetThinness of [0.04, 0.5, undefined]) {
+      const check = checkGlb(box([0.5, 1, 0.08]), { sheetThinness, isDrawing: true });
+      expect(!check.ok && check.code).toBe('glb_flat');
+    }
+    // The same slab from a photo is a framed print the sheet drew flat, and is kept.
+    expect(checkGlb(box([0.5, 1, 0.08]), drawnFlat).ok).toBe(true);
+  });
+
+  it('keeps a solid model built from a drawing', () => {
+    expect(checkGlb(box([0.4, 1, 0.3]), { sheetThinness: 0.3, isDrawing: true }).ok).toBe(true);
   });
 
   it('accepts solid models, including a thin but real object', () => {

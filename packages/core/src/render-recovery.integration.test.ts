@@ -112,7 +112,7 @@ run('render recovery (real database)', () => {
 
     expect((await advance(render.id))?.status).toBe('ready');
 
-    expect(glbChecks.contexts).toEqual([{ sheetThinness: 0.04 }]);
+    expect(glbChecks.contexts).toEqual([{ sheetThinness: 0.04, isDrawing: false }]);
   });
 
   it('reports a retryable poll failure once per render and keeps its timeout deadline', async () => {
