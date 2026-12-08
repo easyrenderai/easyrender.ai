@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easyrender 3D & AR 0.1.0\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s ready, %2$s in progress, %3$s waiting"
+msgstr "%1$s fertig, %2$s in Arbeit, %3$s wartend"
+
+msgid "%s are waiting for credits"
+msgstr "%s warten auf Credits"
+
+msgid "%s failed and can be retried"
+msgstr "%s sind fehlgeschlagen und können erneut versucht werden"
+
+msgid "%s have no https photo and are skipped"
+msgstr "%s haben kein https-Foto und werden übersprungen"
+
+msgid "%s need a usable photo"
+msgstr "%s brauchen ein brauchbares Foto"
+
+msgid "3D"
+msgstr "3D"
+
+msgid "3D & AR"
+msgstr "3D & AR"
+
+msgid "3D ready"
+msgstr "3D fertig"
+
+msgid "API key"
+msgstr "API-Schlüssel"
+
+msgid "Checking your catalogue…"
+msgstr "Dein Katalog wird geprüft…"
+
+msgid "Create a key at %s and paste it here."
+msgstr "Erstelle einen Schlüssel unter %s und füge ihn hier ein."
+
+msgid "Every product with a photo already has a 3D model or is on its way."
+msgstr "Jedes Produkt mit Foto hat schon ein 3D-Modell oder ist unterwegs."
+
+msgid "Failed, will retry"
+msgstr "Fehlgeschlagen, wird erneut versucht"
+
+msgid "Generate 3D for %1$s products (%2$s credits)"
+msgstr "3D für %1$s Produkte erstellen (%2$s Credits)"
+
+msgid "In progress"
+msgstr "In Arbeit"
+
+msgid "Needs a usable photo"
+msgstr "Braucht ein brauchbares Foto"
+
+msgid "QR code: scan with your phone to see this piece in your room"
+msgstr "QR-Code: Scanne ihn mit dem Handy, um dieses Stück in deinem Raum zu sehen"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Scan with your phone to see it in your room"
+msgstr "Scanne mit dem Handy, um es in deinem Raum zu sehen"
+
+msgid "Something went wrong:"
+msgstr "Etwas ist schiefgelaufen:"
+
+msgid "Starting… %s products queued"
+msgstr "Start… %s Produkte in der Warteschlange"
+
+msgid "The price changed. Reload the page and check it again."
+msgstr "Der Preis hat sich geändert. Lade die Seite neu und prüfe ihn erneut."
+
+msgid "Turn your catalogue into 3D models. Shoppers see each piece in their own room from a button or a QR code on the product page."
+msgstr "Verwandle deinen Katalog in 3D-Modelle. Deine Kundschaft sieht jedes Stück im eigenen Raum, über einen Button oder einen QR-Code auf der Produktseite."
+
+msgid "View in your room"
+msgstr "In deinem Raum ansehen"
+
+msgid "Waiting for credits"
+msgstr "Wartet auf Credits"
+
+msgid "You are not allowed to do this."
+msgstr "Dazu hast du keine Berechtigung."
