@@ -18,7 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import {
   type PointerEvent,
@@ -126,6 +126,8 @@ export function CatalogLibrary({
   const localizedError = useActivationError();
   const format = useFormatter();
   const router = useRouter();
+  // Carry the Library query through the modal URL so every close path can restore it directly.
+  const query = useSearchParams().toString();
   const [items, setItems] = useState(initial);
   const [folders, setFolders] = useState(initialFolders);
   const [scope, setScope] = useState<FolderScope>('all');
@@ -809,7 +811,7 @@ export function CatalogLibrary({
               <Tile
                 key={item.id}
                 view={view}
-                href={`/library/${item.id}`}
+                href={`/library/${item.id}${query ? `?${query}` : ''}`}
                 photo={`/api/renders/${item.id}/source`}
                 title={renderTitle(item) || t('untitled')}
                 status={item.status === 'failed' ? t('failedNote') : t(`status.${item.status}`)}

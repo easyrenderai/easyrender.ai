@@ -77,7 +77,7 @@ test('desktop filters have width and receive clicks, and remain usable after col
   }
   await page.getByRole('button', { name: 'Collapse sidebar' }).click();
   await page.reload();
-  await page.getByRole('button', { name: 'Expand sidebar' }).click();
+  await page.locator('header').getByRole('button', { name: 'Expand sidebar' }).click();
   await page
     .getByRole('navigation', { name: 'Library' })
     .getByRole('button', { name: /^Failed/ })
@@ -206,4 +206,136 @@ test('a preview that fails during polling stays in All with Retry', async ({ pag
   await expect(
     page.getByRole('navigation', { name: 'Library' }).getByRole('button', { name: /^All 8/ }),
   ).toBeVisible();
+});
+
+for (const [label, saved] of [
+  ['collapsed', '{"left":0,"main":100}'],
+  ['stale right sidebar', '{"left":0,"main":80,"right":20}'],
+  ['undersized', '{"left":5,"main":95}'],
+  ['malformed', '{broken'],
+] as const) {
+  test(`saved ${label} drawer layout leaves filters discoverable and clickable`, async ({
+    page,
+  }, testInfo) => {
+    await page.evaluate((value) => {
+      localStorage.setItem('react-resizable-panels:er-shell:left:main', value);
+      // A server/mobile snapshot must not choose this layout on desktop hydration.
+      localStorage.setItem('react-resizable-panels:er-shell:main', '{"main":100}');
+      localStorage.setItem(
+        'react-resizable-panels:er-shell',
+        '{"left,main,right":{"layout":[0,80,20]}}',
+      );
+    }, saved);
+    await page.reload();
+    if (label === 'collapsed') {
+      const reopen = page.locator('header').getByRole('button', { name: 'Expand sidebar' });
+      await expectActionClickable(reopen);
+      for (const colorScheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+        await page.screenshot({ path: testInfo.outputPath(`collapsed-1888-${colorScheme}.png`) });
+      }
+      await reopen.click();
+    }
+    const drawer = page.getByRole('navigation', { name: 'Library' });
+    await expect(async () => {
+      const bounds = await page.locator('[data-panel][id="left"]').boundingBox();
+      expect(bounds?.width).toBeGreaterThanOrEqual(220);
+      if (label !== 'collapsed') expect(bounds?.width).toBeCloseTo(288, 0);
+    }).toPass({ timeout: 15_000 });
+    await drawer.getByRole('button', { name: /^Failed/ }).click();
+    await expect(page.locator('figure')).toHaveCount(2);
+    await drawer.getByRole('button', { name: /^All \d/ }).click();
+    await page.setViewportSize({ width: 500, height: 951 });
+    await page.getByRole('button', { name: 'Library', exact: true }).click();
+    await page.getByRole('menuitem', { name: /^Failed/ }).click();
+    await expect(page.locator('figure')).toHaveCount(2);
+  });
+}
+
+for (const close of ['Escape', 'Close'] as const) {
+  test(`${close} returns to the Library after full-page Back, nested focus and direct entry`, async ({
+    page,
+  }) => {
+    const dialog = page.getByRole('dialog');
+    const closeModal = async () => {
+      if (close === 'Escape') await page.keyboard.press('Escape');
+      else await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+      await expect(dialog).toBeHidden();
+      await expect(page).toHaveURL(`${APP_ORIGIN}/library?filter=done`);
+    };
+    await page.goto(`${APP_ORIGIN}/library?filter=done`);
+    await page.getByRole('link', { name: 'Armchair', exact: true }).click();
+    await expect(dialog).toBeVisible();
+    await closeModal();
+    await page.getByRole('link', { name: 'Bedside table', exact: true }).click();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(page).toHaveURL(`${APP_ORIGIN}/library?filter=done`);
+    await page.getByRole('link', { name: 'Armchair', exact: true }).click();
+    await expect(page).toHaveURL(/\/library\/[^/?]+\?filter=done$/);
+    const modalUrl = page.url();
+    await page.getByRole('link', { name: 'Open as a full page' }).click();
+    await expect(page).toHaveURL(/\/r\/[^/]+$/);
+    await page.goBack();
+    await expect(dialog).toBeVisible();
+    await closeModal();
+    await page.getByRole('link', { name: 'Armchair', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Actions for Armchair' }).click();
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toBeHidden();
+    await closeModal();
+    // A hard load redirects to /r; the next Library visit still opens/closes normally.
+    await page.goto(modalUrl);
+    await expect(page).toHaveURL(/\/r\/[^/]+$/);
+    await page.goto(`${APP_ORIGIN}/library?filter=done`);
+    await page.getByRole('link', { name: 'Armchair', exact: true }).click();
+    await expect(dialog).toBeVisible();
+    await closeModal();
+    await expect(page.locator('figure')).toHaveCount(2);
+  });
+
+  test(`${close} closes even when the previous history entry is another modal URL`, async ({
+    page,
+  }) => {
+    await page.getByRole('link', { name: 'Armchair with sheet', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    // Replay a restored/duplicated modal history entry: back() cannot close this entry.
+    await page.evaluate(() => history.pushState(history.state, '', location.href));
+    if (close === 'Escape') await page.keyboard.press('Escape');
+    else await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(page).toHaveURL(`${APP_ORIGIN}/library`);
+    await expect(dialog).toBeHidden();
+  });
+}
+
+test('Esc from a sheet editor or a focused viewer control closes only the active layer', async ({
+  page,
+}) => {
+  await page.getByRole('link', { name: 'Armchair with sheet', exact: true }).click();
+  const render = page.getByRole('dialog', { name: 'Details', exact: true });
+  await render.getByRole('button', { name: 'Fix one view' }).click();
+  const editor = page.getByRole('dialog', { name: 'Fix a view', exact: true });
+  await editor.locator('div.cursor-crosshair').click({ position: { x: 100, y: 100 } });
+  await expect(editor.getByRole('textbox', { name: 'What should change here?' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(editor).toBeHidden();
+  await expect(render).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(render).toBeHidden();
+  await expect(page).toHaveURL(`${APP_ORIGIN}/library`);
+
+  await page.getByRole('link', { name: 'Armchair', exact: true }).click();
+  await render.getByRole('button', { name: 'Stone', exact: true }).first().click();
+  const slider = render.getByRole('slider').first();
+  await slider.focus();
+  await expect(slider).toBeFocused();
+  // Repeated dismissals while navigation is pending must never pop a second history entry.
+  const historyLength = await page.evaluate(() => history.length);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await expect(render).toBeHidden();
+  await expect(page).toHaveURL(`${APP_ORIGIN}/library`);
+  expect(await page.evaluate(() => history.length)).toBe(historyLength);
 });
