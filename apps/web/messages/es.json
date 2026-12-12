@@ -658,7 +658,8 @@
       "small": "Usa la foto original con mayor resolución.",
       "large": "Elige una foto más pequeña y vuelve a intentarlo.",
       "aspect": "Usa una foto que muestre el producto completo, sin un recorte demasiado estrecho.",
-      "blank": "La imagen parece vacía. Elige una foto donde se vea el producto."
+      "blank": "La imagen parece vacía. Elige una foto donde se vea el producto.",
+      "remote": "No hemos podido abrir esa imagen. Guárdala en tu dispositivo y súbela aquí."
     },
     "photoSize": "Foto · {size}",
     "removePhoto": "Quitar foto",
@@ -687,7 +688,8 @@
     "seeExample": "O explora un ejemplo terminado:",
     "startPreview": "Subir una foto",
     "compactNote": "Vista previa gratis, sin tarjeta. Crear el modelo 3D descargable cuesta créditos.",
-    "tryNote": "Vista previa gratis. Creas una cuenta gratis para ver el resultado."
+    "tryNote": "Vista previa gratis. Creas una cuenta gratis para ver el resultado.",
+    "photoFrom": "Foto de {host}"
   },
   "Library": {
     "metaTitle": "Biblioteca · Easy Render",

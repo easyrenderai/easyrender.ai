@@ -1,0 +1,23 @@
+{
+  "name": "@easyrender/extension",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Easy Render for Chrome: right-click a product photo to start a 3D preview on easyrender.ai",
+  "author": "easyrender.ai",
+  "repository": "https://github.com/easyrenderai/easyrender.ai",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "EASYRENDER_EXTENSION_SITE_URL=${EASYRENDER_EXTENSION_SITE_URL:-http://localhost:3000} node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test src",
+    "pack": "node scripts/build.mjs && node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "@types/chrome": "0.3.10",
+    "@types/node": "26.6.6",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3"
+  }
+}

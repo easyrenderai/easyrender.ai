@@ -658,7 +658,8 @@
       "small": "Use a higher-resolution original photo.",
       "large": "Choose a smaller photo and try again.",
       "aspect": "Use a photo that shows the whole product, rather than a very narrow crop.",
-      "blank": "This image appears blank. Choose a photo with the product visible."
+      "blank": "This image appears blank. Choose a photo with the product visible.",
+      "remote": "We couldn’t open that image. Save it to your device and upload it here."
     },
     "photoSize": "Photo · {size}",
     "removePhoto": "Remove photo",
@@ -687,7 +688,8 @@
     "seeExample": "Or explore a finished example:",
     "startPreview": "Upload a photo",
     "compactNote": "Free preview, no card. Creating the downloadable 3D model uses credits.",
-    "tryNote": "Free preview. You create a free account to see the result."
+    "tryNote": "Free preview. You create a free account to see the result.",
+    "photoFrom": "Photo from {host}"
   },
   "Library": {
     "metaTitle": "Library · Easy Render",

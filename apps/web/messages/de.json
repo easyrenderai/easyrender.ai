@@ -658,7 +658,8 @@
       "small": "Verwende das Originalfoto mit höherer Auflösung.",
       "large": "Wähle ein kleineres Foto und versuche es erneut.",
       "aspect": "Verwende ein Foto des ganzen Produkts statt eines sehr schmalen Ausschnitts.",
-      "blank": "Das Bild scheint leer zu sein. Wähle ein Foto, auf dem das Produkt sichtbar ist."
+      "blank": "Das Bild scheint leer zu sein. Wähle ein Foto, auf dem das Produkt sichtbar ist.",
+      "remote": "Wir konnten dieses Bild nicht öffnen. Speichere es auf deinem Gerät und lade es hier hoch."
     },
     "photoSize": "Foto · {size}",
     "removePhoto": "Foto entfernen",
@@ -687,7 +688,8 @@
     "seeExample": "Oder ein fertiges Beispiel ansehen:",
     "startPreview": "Foto hochladen",
     "compactNote": "Kostenlose Vorschau ohne Karte. Das 3D-Modell zum Herunterladen kostet Credits.",
-    "tryNote": "Kostenlose Vorschau. Für das Ergebnis erstellst du ein kostenloses Konto."
+    "tryNote": "Kostenlose Vorschau. Für das Ergebnis erstellst du ein kostenloses Konto.",
+    "photoFrom": "Foto von {host}"
   },
   "Library": {
     "metaTitle": "Bibliothek · Easy Render",

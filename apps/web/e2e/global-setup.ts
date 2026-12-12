@@ -11,6 +11,7 @@ const PUBLIC_ROUTES = [
   '/credits',
   '/sign-up',
   '/sign-in',
+  '/try',
   '/cookies',
   '/privacy',
   '/terms',

@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { PromptBar } from '@/components/prompt-bar';
 import { StudioShell } from '@/components/studio/shell';
 import { noindexMetadata } from '@/lib/seo/metadata';
+import { sharedImageUrl } from '@/lib/shared-image';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Try');
@@ -10,9 +11,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // The test flow behind the home's "Try it free": one photo, a free preview that starts at once,
-// and a sign-up on the result page to see it. The upload itself is the PromptBar.
-export default async function TryPage() {
+// and a sign-up on the result page to see it. The upload itself is the PromptBar. `?image=` brings
+// a photo by address (the Chrome extension's "Turn into 3D"); it waits for a click to start.
+export default async function TryPage({ searchParams }: PageProps<'/try'>) {
   const t = await getTranslations('Try');
+  const imageUrl = sharedImageUrl((await searchParams).image);
   const steps = [t('step1'), t('step2'), t('step3')];
   return (
     <StudioShell>
@@ -23,7 +26,7 @@ export default async function TryPage() {
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">{t('description')}</p>
         </header>
-        <PromptBar />
+        <PromptBar key={imageUrl ?? ''} imageUrl={imageUrl} />
         <ol className="grid gap-3 text-sm text-muted-foreground sm:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step} className="flex items-center gap-3 sm:flex-col sm:text-center">
