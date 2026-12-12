@@ -21,6 +21,7 @@ there, never copy a number into docs.
 apps/web        Next.js 16 App Router: marketing, dashboard, REST API, MCP (/api/mcp), OAuth
 apps/mobile     Expo app. Own bun.lock, NOT in the root workspace (React Native pins react 19.3.0)
 apps/desktop    Electron shell that loads the hosted web app. Own bun.lock, NOT in the root workspace
+apps/extension  Chrome extension: right-click a photo to open it in /try. Own bun.lock, NOT in root workspace
 packages/core   credits, billing, API keys, OAuth, renders, storage (framework-free)
 packages/db     Prisma schema and client (Postgres)
 packages/harness  Replicate pipeline, models, pricing, guardrails, skills loader
@@ -96,6 +97,7 @@ bun run --cwd apps/web e2e        # browser tests: paid flow + specs, on `next d
 bun run db:generate               # prisma generate
 cd apps/mobile && bun install && bunx expo export --platform android   # mobile bundle check
 cd apps/desktop && bun install && bun run typecheck && bun run test    # desktop; `bun run dev` opens the window
+cd apps/extension && bun install && bun run typecheck && bun run test  # extension; `bun run dev` builds dist/ for localhost
 cd services/model-export && python -m pytest                           # converter; needs Python 3.13 and requirements-dev.txt
 ```
 

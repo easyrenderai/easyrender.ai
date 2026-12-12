@@ -658,7 +658,8 @@
       "small": "Utilise la photo originale en meilleure résolution.",
       "large": "Choisis une photo plus petite et réessaie.",
       "aspect": "Utilise une photo montrant tout le produit, sans cadrage trop étroit.",
-      "blank": "Cette image semble vide. Choisis une photo où le produit est visible."
+      "blank": "Cette image semble vide. Choisis une photo où le produit est visible.",
+      "remote": "Nous n’avons pas pu ouvrir cette image. Enregistre-la sur ton appareil et importe-la ici."
     },
     "photoSize": "Photo · {size}",
     "removePhoto": "Retirer la photo",
@@ -687,7 +688,8 @@
     "seeExample": "Ou explore un exemple terminé :",
     "startPreview": "Importer une photo",
     "compactNote": "Aperçu gratuit, sans carte. La création du modèle 3D téléchargeable coûte des crédits.",
-    "tryNote": "Aperçu gratuit. Tu crées un compte gratuit pour voir le résultat."
+    "tryNote": "Aperçu gratuit. Tu crées un compte gratuit pour voir le résultat.",
+    "photoFrom": "Photo de {host}"
   },
   "Library": {
     "metaTitle": "Bibliothèque · Easy Render",

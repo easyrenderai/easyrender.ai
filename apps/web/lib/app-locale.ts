@@ -25,6 +25,9 @@ const APP_SECTIONS = new Set([
   'reset-password',
   'verify-email',
   'invite',
+  // The free preview behind "Try it free" and the Chrome extension: per request already, so it
+  // follows the visitor's language instead of always opening in English.
+  'try',
 ]);
 
 export const isAppLocalePath = (pathname: string) => APP_SECTIONS.has(pathname.split('/')[1] ?? '');

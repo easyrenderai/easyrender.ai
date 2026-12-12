@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "Easy Render : photo en 3D",
+    "description": "Store and toolbar name."
+  },
+  "extDescription": {
+    "message": "Fais un clic droit sur la photo d’un produit pour la transformer en modèle 3D avec Easy Render. Aperçu gratuit, sans carte.",
+    "description": "Store summary, at most 132 characters."
+  },
+  "menuTitle": {
+    "message": "Transformer en 3D avec Easy Render",
+    "description": "Right-click menu item on an image."
+  },
+  "actionTitle": {
+    "message": "Ouvrir Easy Render",
+    "description": "Tooltip of the toolbar button."
+  }
+}
