@@ -22,10 +22,21 @@ export function fetchableImage(srcUrl: string | undefined): string | null {
   return url.href;
 }
 
-export function tryLink(srcUrl?: string, site: string = SITE_URL): string {
+// The site's languages (apps/web/i18n/config.ts). /try opens in the browser's language when it is
+// one of them, and in the visitor's saved choice or English otherwise.
+const LANGUAGES = ['en', 'es', 'de', 'fr', 'it', 'pt'];
+
+export function siteLanguage(uiLanguage: string | undefined): string | null {
+  const language = uiLanguage?.toLowerCase().split(/[-_]/)[0] ?? '';
+  return LANGUAGES.includes(language) ? language : null;
+}
+
+export function tryLink(srcUrl?: string, site: string = SITE_URL, uiLanguage?: string): string {
   const link = new URL('/try', site);
   const image = fetchableImage(srcUrl);
   if (image) link.searchParams.set('image', image);
+  const language = siteLanguage(uiLanguage);
+  if (language) link.searchParams.set('locale', language);
   link.searchParams.set('utm_source', 'chrome_extension');
   link.searchParams.set('utm_medium', 'extension');
   link.searchParams.set('utm_campaign', image ? 'image_menu' : 'toolbar');

@@ -18,6 +18,8 @@ unchanged.
   `data:`, `blob:` or plain `http:` image opens `/try` without a photo, to upload by hand.
 - **Nothing starts by itself:** opening `/try?image=…` only shows the photo. The preview starts on
   the click, so a link from another site cannot spend a preview.
+- **Language:** the link carries `locale` when Chrome's interface language is one of the site's
+  six, so `/try` opens in it; otherwise the visitor's saved choice or English applies.
 - **Attribution:** the link carries `utm_source=chrome_extension`, `utm_medium=extension` and
   `utm_campaign=image_menu` or `toolbar`.
 

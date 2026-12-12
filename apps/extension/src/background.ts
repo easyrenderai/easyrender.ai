@@ -26,8 +26,11 @@ function open(url: string, tab?: chrome.tabs.Tab) {
 }
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === MENU_ID) open(tryLink(info.srcUrl, site), tab);
+  if (info.menuItemId === MENU_ID)
+    open(tryLink(info.srcUrl, site, chrome.i18n.getUILanguage()), tab);
 });
 
 // The toolbar button has no popup: it opens /try to upload a photo.
-chrome.action.onClicked.addListener((tab) => open(tryLink(undefined, site), tab));
+chrome.action.onClicked.addListener((tab) =>
+  open(tryLink(undefined, site, chrome.i18n.getUILanguage()), tab),
+);

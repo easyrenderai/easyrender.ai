@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { fetchableImage, SITE_URL, tryLink } from './try-link';
+import { fetchableImage, SITE_URL, siteLanguage, tryLink } from './try-link';
 
 const params = (link: string) => Object.fromEntries(new URL(link).searchParams);
 
@@ -37,5 +37,14 @@ describe('the link a click opens', () => {
 
   it('points at another site when the build asks for one', () => {
     expect(tryLink(undefined, 'http://localhost:3000')).toStartWith('http://localhost:3000/try?');
+  });
+
+  it("opens /try in the browser's language when the site has it", () => {
+    expect(params(tryLink(undefined, SITE_URL, 'es-419')).locale).toBe('es');
+    expect(params(tryLink(undefined, SITE_URL, 'pt_BR')).locale).toBe('pt');
+    expect(params(tryLink(undefined, SITE_URL, 'DE')).locale).toBe('de');
+    // A language the site does not have leaves the choice to the visitor's saved preference.
+    expect(siteLanguage('ja')).toBeNull();
+    expect(params(tryLink(undefined, SITE_URL, 'ja')).locale).toBeUndefined();
   });
 });

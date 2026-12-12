@@ -22,7 +22,13 @@ it('remembers the language of a direct visit to a localized landing for the crea
   const app = await proxy(request('/dashboard?locale=es'));
   const preference = app.cookies.get('er_app_locale')?.value;
   expect(preference).toBe('es');
-  for (const path of ['/dashboard', '/r/example', '/credits?next=%2Fr%2Fexample', '/views']) {
+  for (const path of [
+    '/dashboard',
+    '/r/example',
+    '/credits?next=%2Fr%2Fexample',
+    '/views',
+    '/try',
+  ]) {
     const response = await proxy(request(path, `er_app_locale=${preference}`));
     expect(response.headers.get('x-middleware-request-x-easyrender-locale')).toBe('es');
   }
@@ -35,6 +41,7 @@ it('keeps indexed pages in the language of their URL and honors an explicit app 
     ['/fr/tarifs?locale=de', 'fr'],
     ['/credits?locale=de', 'de'],
     ['/forgot-password?locale=pt', 'pt'],
+    ['/try?locale=it', 'it'],
     ['/r/example?locale=xx', 'es'],
   ]) {
     const response = await proxy(request(path, preferred));
