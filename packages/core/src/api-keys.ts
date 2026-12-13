@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { db, Prisma } from '@easyrender/db';
 import { config } from './config';
-import { AppError } from './errors';
+import { AppError, isDatabaseDisconnect } from './errors';
 
 const hash = (raw: string) => createHash('sha256').update(raw).digest('hex');
 
@@ -144,7 +144,12 @@ export async function verifyApiKeyPrincipal(
   raw: string | null | undefined,
 ): Promise<ApiKeyPrincipal | null> {
   if (!raw?.startsWith('er_')) return null;
-  const key = await db().apiKey.findUnique({ where: { hash: hash(raw) } });
+  // Retry only the read. The usage write and subsequent rate-limit charge must never be replayed.
+  const lookup = () => db().apiKey.findUnique({ where: { hash: hash(raw) } });
+  const key = await lookup().catch((error: unknown) => {
+    if (!isDatabaseDisconnect(error)) throw error;
+    return lookup();
+  });
   if (!key) return null;
   if (key.resource && key.resource !== `${config.appUrl()}/api/mcp`) return null;
   const now = new Date();
