@@ -44,3 +44,19 @@ describe('API key validation races', () => {
     expect(await verifyApiKey('er_test')).toBeNull();
   });
 });
+
+it('retries an interrupted key read once and still fails closed on revocation', async () => {
+  state.findUnique
+    .mockRejectedValueOnce(new Error('Connection terminated unexpectedly'))
+    .mockResolvedValueOnce(null);
+  expect(await verifyApiKeyPrincipal('er_test')).toBeNull();
+  expect(state.updateMany).not.toHaveBeenCalled();
+});
+it('does not replay a usage write on disconnect', async () => {
+  state.findUnique.mockResolvedValue(key);
+  state.updateMany.mockRejectedValue(new Error('Connection terminated unexpectedly'));
+  await expect(verifyApiKeyPrincipal('er_test')).rejects.toThrow(
+    'Connection terminated unexpectedly',
+  );
+  expect(state.updateMany).toHaveBeenCalledTimes(1);
+});

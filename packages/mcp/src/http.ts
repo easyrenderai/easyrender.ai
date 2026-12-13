@@ -3,6 +3,7 @@ import {
   type Actor,
   ApiRateLimitError,
   AppError,
+  isDatabaseDisconnect,
   isRetryable,
   reportError,
   resourceMetadataUrl,
@@ -129,7 +130,15 @@ export async function serveMcpRequest(
     return new Response(null, { status: 204, headers: { ...CORS, ...requestHeaders } });
   let server: ReturnType<typeof createMcpServer> | undefined;
   try {
-    const actor = await resolveActor(request);
+    const actor = await resolveActor(request).catch((error: unknown) => {
+      // No tool has run yet. Once dispatch starts, a mutation may already have committed.
+      if (!isDatabaseDisconnect(error)) throw error;
+      throw new AppError(
+        'Authentication service temporarily unavailable.',
+        503,
+        'auth_unavailable',
+      );
+    });
     if (!actor && request.method !== 'POST')
       return failure(401, MCP_UNAUTHORIZED_MESSAGE, 'unauthorized', {
         ...requestHeaders,
@@ -189,6 +198,7 @@ export async function serveMcpRequest(
     if (error instanceof AppError)
       return failure(error.status, error.message, error.code, {
         ...requestHeaders,
+        ...(error.code === 'auth_unavailable' ? { 'retry-after': '1' } : {}),
         ...(error instanceof ApiRateLimitError ? { 'retry-after': String(error.retryAfter) } : {}),
       });
     reportError(error, { stage: 'mcp-http', requestId });

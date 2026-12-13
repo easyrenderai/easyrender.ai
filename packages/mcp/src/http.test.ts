@@ -180,3 +180,15 @@ it('keeps reporting a genuine internal failure', async () => {
   expect(response.status).toBe(500);
   expect(reportError).toHaveBeenCalled();
 });
+
+it('allows a retry only for a disconnect before MCP dispatch', async () => {
+  const resolve = vi.fn().mockRejectedValue(new Error('Connection terminated unexpectedly'));
+  const response = await serveMcpRequest(
+    new Request('https://easyrender.ai/api/mcp', { method: 'POST' }),
+    resolve,
+  );
+  expect(response.status).toBe(503);
+  expect(response.headers.get('retry-after')).toBe('1');
+  expect((await response.json()).error.data.retryable).toBe(true);
+  expect(resolve).toHaveBeenCalledTimes(1);
+});

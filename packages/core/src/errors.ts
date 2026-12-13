@@ -8,6 +8,14 @@ export class AppError extends Error {
   }
 }
 
+export function isDatabaseDisconnect(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    (error.message === 'Connection terminated unexpectedly' ||
+      error.message.endsWith('\nConnection terminated unexpectedly'))
+  );
+}
+
 export const notFound = () => new AppError('Render not found', 404, 'not_found');
 
 // Statuses a caller can wait out: a limit (429) or a provider or gateway failure (502, 503, 504).
