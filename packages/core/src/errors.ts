@@ -47,3 +47,54 @@ export function isRetryable(error: unknown): boolean {
     !CONFIG_CODES.has(error.code)
   );
 }
+
+// SQLSTATE class 53, "insufficient resources": the database refuses work because it is out of
+// something (53000 plan quota, 53100 disk, 53200 memory, 53300 connections). Waiting can fix it, so
+// it is a retryable 503, never a 500 that looks like a bug.
+const CAPACITY_SQLSTATE = /^53[0-9A-Z]{3}$/;
+const CAPACITY_IN_MESSAGE = /Code: `(53[0-9A-Z]{3})`/;
+
+function sqlState(value: unknown): string | null {
+  return typeof value === 'string' && CAPACITY_SQLSTATE.test(value) ? value : null;
+}
+
+function field(value: unknown, key: string): unknown {
+  return value !== null && typeof value === 'object' ? Reflect.get(value, key) : undefined;
+}
+
+/**
+ * The SQLSTATE when the database refused a query for lack of resources, else null. It reads the
+ * code from pg (`code`), from Prisma's driver adapter (`meta.driverAdapterError.cause.originalCode`)
+ * and from Prisma's message (`Code: \`53000\``), following `cause` a few levels down.
+ */
+export function databaseCapacityCode(error: unknown, depth = 0): string | null {
+  if (error instanceof DatabaseCapacityError) return error.sqlState;
+  if (error === null || typeof error !== 'object' || depth > 4) return null;
+  const adapterCause = field(field(field(error, 'meta'), 'driverAdapterError'), 'cause');
+  const message = field(error, 'message');
+  const inMessage =
+    typeof message === 'string' ? CAPACITY_IN_MESSAGE.exec(message)?.[1] : undefined;
+  return (
+    sqlState(field(error, 'code')) ??
+    sqlState(field(adapterCause, 'originalCode')) ??
+    inMessage ??
+    databaseCapacityCode(field(error, 'cause'), depth + 1)
+  );
+}
+
+export const DATABASE_RETRY_AFTER_SECONDS = 300;
+
+/** The database is over a limit: a retryable 503, so webhook senders and agents try again later. */
+export class DatabaseCapacityError extends AppError {
+  readonly retryAfter = DATABASE_RETRY_AFTER_SECONDS;
+  constructor(readonly sqlState: string) {
+    super('The database is temporarily unavailable. Retry later.', 503, 'database_unavailable');
+  }
+}
+
+/** A capacity refusal as a `DatabaseCapacityError`; any other error as it was. */
+export function asCapacityError(error: unknown): unknown {
+  if (error instanceof DatabaseCapacityError) return error;
+  const code = databaseCapacityCode(error);
+  return code ? new DatabaseCapacityError(code) : error;
+}

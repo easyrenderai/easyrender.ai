@@ -4,9 +4,11 @@ import {
   BROWSER_ABORT_ERRORS,
   BROWSER_EXTENSION_ERRORS,
   EXPECTED_SERVER_ERRORS,
+  groupDatabaseCapacity,
   isForeignStackOverflow,
   WEBGL_UNAVAILABLE_ERRORS,
 } from './sentry-noise';
+import { mailingPrivacyOptions } from './sentry-privacy';
 
 const isExpected = (patterns: RegExp[], message: string) =>
   patterns.some((pattern) => pattern.test(message));
@@ -129,4 +131,24 @@ it('keeps a stack overflow with one of our chunks in its stack, and other errors
       },
     }),
   ).toBe(false);
+});
+
+it('groups every database-over-limit error into one fatal issue per SQLSTATE (#540)', () => {
+  const event = (value: string, url = 'https://easyrender.ai/api/mcp') => ({
+    request: { url },
+    exception: { values: [{ type: 'PrismaClientKnownRequestError', value }] },
+  });
+  const quota =
+    'Invalid `prisma.apiRateWindow.upsert()` invocation: Database error. Code: `53000`. Message: `ERROR: Your account or project has exceeded the compute time quota.`';
+  const grouped = [
+    mailingPrivacyOptions.beforeSend(event(quota)),
+    mailingPrivacyOptions.beforeSend(event(quota, 'https://easyrender.ai/api/webhooks/email')),
+  ];
+  for (const sent of grouped)
+    expect(sent).toMatchObject({ fingerprint: ['database-capacity', '53000'], level: 'fatal' });
+  expect(groupDatabaseCapacity(event('connect failed: SQLSTATE 53300'))).toMatchObject({
+    fingerprint: ['database-capacity', '53300'],
+  });
+  for (const other of ['Database error. Code: `23505`', 'timeout after 53000ms'])
+    expect(groupDatabaseCapacity(event(other))).not.toHaveProperty('fingerprint');
 });

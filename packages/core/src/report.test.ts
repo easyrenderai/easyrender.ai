@@ -27,3 +27,32 @@ describe('reportError', () => {
     });
   });
 });
+
+describe('reportError on a database over its limit', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  // The shape @prisma/adapter-pg produced in production (issue #540).
+  const quotaError = Object.assign(
+    new Error(
+      'Invalid `prisma.apiRateWindow.upsert()` invocation: Database error. Code: `53000`. ' +
+        'Message: `Your account or project has exceeded the quota.`',
+    ),
+    {
+      code: 'P2039',
+      meta: { driverAdapterError: { cause: { originalCode: '53000', kind: 'postgres' } } },
+    },
+  );
+
+  it('sends one alert that names the limit, grouped by SQLSTATE', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.mocked(captureException).mockClear();
+    reportError(quotaError, { route: 'mcp' });
+    reportError(quotaError, { route: 'email-webhook' });
+    const calls = vi.mocked(captureException).mock.calls;
+    expect(calls).toHaveLength(2);
+    for (const [sent, hint] of calls) {
+      expect(String(sent)).toMatch(/Database over its limit \(SQLSTATE 53000 .*plan quota/);
+      expect(hint).toMatchObject({ fingerprint: ['database-capacity', '53000'], level: 'fatal' });
+    }
+  });
+});

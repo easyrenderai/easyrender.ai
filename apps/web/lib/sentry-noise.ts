@@ -73,3 +73,19 @@ export function isForeignStackOverflow(event: StackEvent): boolean {
     return frames.length > 0 && !frames.some((frame) => frame.filename?.includes('/_next/'));
   });
 }
+
+type GroupedEvent = StackEvent & { fingerprint?: string[]; level?: string };
+
+// A database over its limit (SQLSTATE class 53, issue #540) fails every query at once, and each
+// route's error is its own Sentry issue: one outage became a dozen alerts. Errors that do not go
+// through `reportError` (Next's request handler, the MCP integration) are grouped here instead, as
+// one fatal issue per SQLSTATE.
+const CAPACITY_ERROR = /(?:Code: `|SQLSTATE )(53[0-9A-Z]{3})\b/;
+
+export function groupDatabaseCapacity<T extends GroupedEvent>(event: T): T {
+  for (const error of event.exception?.values ?? []) {
+    const code = CAPACITY_ERROR.exec(error.value ?? '')?.[1];
+    if (code) return { ...event, fingerprint: ['database-capacity', code], level: 'fatal' };
+  }
+  return event;
+}
