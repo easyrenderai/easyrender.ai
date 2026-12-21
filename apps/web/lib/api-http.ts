@@ -1,5 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { ApiRateLimitError, AppError, bearerToken, isRetryable } from '@easyrender/core';
+import {
+  ApiRateLimitError,
+  AppError,
+  asCapacityError,
+  bearerToken,
+  isRetryable,
+} from '@easyrender/core';
 import { errorResponse } from './http';
 
 const CORS = {
@@ -27,14 +33,16 @@ export async function apiHandle(request: Request, action: () => Promise<Response
     }
     response = await action();
   } catch (error) {
-    response = errorResponse(error, requestId);
-    const body = await response.json();
-    const retryable = isRetryable(error);
+    const failed = errorResponse(error, requestId);
+    const body = await failed.json();
+    const retryable = isRetryable(asCapacityError(error));
     response = Response.json(
       { ...body, request_id: requestId, retryable },
-      { status: response.status },
+      { status: failed.status },
     );
-    if (error instanceof ApiRateLimitError)
+    const retryAfter = failed.headers.get('retry-after');
+    if (retryAfter) response.headers.set('retry-after', retryAfter);
+    else if (error instanceof ApiRateLimitError)
       response.headers.set('retry-after', String(error.retryAfter));
     else if (response.status === 429) response.headers.set('retry-after', '60');
   }

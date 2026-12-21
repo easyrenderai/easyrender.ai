@@ -1,5 +1,10 @@
 import { createHash } from 'node:crypto';
-import { bearerToken, consumeApiRateLimit, verifyApiKeyPrincipal } from '@easyrender/core';
+import {
+  bearerToken,
+  consumeApiRateLimit,
+  consumeLocalRateLimit,
+  verifyApiKeyPrincipal,
+} from '@easyrender/core';
 import { serveMcpRequest } from '@easyrender/mcp/http';
 import { privacyRegion } from '@/lib/analytics/privacy-region';
 
@@ -16,7 +21,9 @@ const serve = (request: Request) =>
         incoming.headers.get('x-real-ip') ||
         'unknown';
       const subject = createHash('sha256').update(ip).digest('hex');
-      await consumeApiRateLimit(`mcp:anonymous:${subject}`, 120);
+      // Anonymous calls are discovery only (initialize, tools/list) and must not touch the
+      // database: a write per request kept it from suspending until its quota ran out (#540).
+      consumeLocalRateLimit(`mcp:anonymous:${subject}`, 120);
       return null;
     }
     await consumeApiRateLimit(`api:${principal.id}`, 120);

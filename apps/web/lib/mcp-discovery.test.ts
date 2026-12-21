@@ -18,14 +18,14 @@ vi.mock('@easyrender/core', async (original) => ({
 import { POST } from '@/app/api/mcp/route';
 import { config } from '@/proxy';
 
-function request(body: unknown, authorization?: string) {
+function request(body: unknown, authorization?: string, ip = '192.0.2.1') {
   return new Request('https://easyrender.ai/api/mcp', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
       accept: 'application/json, text/event-stream',
       'mcp-protocol-version': '2025-11-25',
-      'x-forwarded-for': '192.0.2.1',
+      'x-forwarded-for': ip,
       cookie: 'better-auth.session_token=not-an-api-key',
       ...(authorization ? { authorization } : {}),
     },
@@ -95,7 +95,8 @@ it('allows an anonymous discovery handshake and lists the real tool schemas', as
     expect.objectContaining({ name: 'render_3d', inputSchema: expect.any(Object) }),
   );
   expect(mocks.renders).not.toHaveBeenCalled();
-  expect(mocks.limit).toHaveBeenCalledWith(expect.stringMatching(/^mcp:anonymous:/), 120);
+  // Discovery never writes to the database (#540): only signed-in calls use the stored window.
+  expect(mocks.limit).not.toHaveBeenCalled();
 });
 
 it('publishes a static server card matching the initialize metadata outside the proxy', async () => {
@@ -203,12 +204,16 @@ it.each(['resources/read', 'prompts/get', 'future/private-method'])(
   },
 );
 
-it('rate limits anonymous requests with retry information', async () => {
-  const { ApiRateLimitError } = await import('@easyrender/core');
-  mocks.limit.mockRejectedValue(new ApiRateLimitError(12));
-  const response = await POST(request(rpc('tools/list')));
+it('rate limits anonymous requests with retry information, without the database', async () => {
+  const ip = '198.51.100.7';
+  for (let call = 0; call < 120; call += 1) {
+    expect((await POST(request(rpc('ping'), undefined, ip))).status).toBe(200);
+  }
+  const response = await POST(request(rpc('tools/list'), undefined, ip));
   expect(response.status).toBe(429);
-  expect(response.headers.get('retry-after')).toBe('12');
+  expect(Number(response.headers.get('retry-after'))).toBeGreaterThan(0);
+  expect((await POST(request(rpc('ping')))).status).toBe(200);
+  expect(mocks.limit).not.toHaveBeenCalled();
 });
 
 it('serves the exact public Glama claim without authentication or MCP dispatch', async () => {

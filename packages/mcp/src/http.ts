@@ -3,6 +3,8 @@ import {
   type Actor,
   ApiRateLimitError,
   AppError,
+  DatabaseCapacityError,
+  databaseCapacityCode,
   isDatabaseDisconnect,
   isRetryable,
   reportError,
@@ -132,6 +134,11 @@ export async function serveMcpRequest(
   try {
     const actor = await resolveActor(request).catch((error: unknown) => {
       // No tool has run yet. Once dispatch starts, a mutation may already have committed.
+      const capacity = databaseCapacityCode(error);
+      if (capacity) {
+        reportError(error, { stage: 'mcp-auth', requestId });
+        throw new DatabaseCapacityError(capacity);
+      }
       if (!isDatabaseDisconnect(error)) throw error;
       throw new AppError(
         'Authentication service temporarily unavailable.',
@@ -199,7 +206,9 @@ export async function serveMcpRequest(
       return failure(error.status, error.message, error.code, {
         ...requestHeaders,
         ...(error.code === 'auth_unavailable' ? { 'retry-after': '1' } : {}),
-        ...(error instanceof ApiRateLimitError ? { 'retry-after': String(error.retryAfter) } : {}),
+        ...(error instanceof ApiRateLimitError || error instanceof DatabaseCapacityError
+          ? { 'retry-after': String(error.retryAfter) }
+          : {}),
       });
     reportError(error, { stage: 'mcp-http', requestId });
     return failure(

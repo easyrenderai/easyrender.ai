@@ -10,6 +10,7 @@ export * from './config';
 export * from './credit-invites';
 export * from './credit-quote';
 export * from './credits';
+export { checkDatabaseUsage } from './database-usage';
 export * from './errors';
 export * from './first-model-experiment';
 export * from './google-measurement';

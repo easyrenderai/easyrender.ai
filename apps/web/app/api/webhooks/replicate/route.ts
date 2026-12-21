@@ -3,12 +3,27 @@ import {
   advanceSheetTiles,
   advanceUpscale,
   advanceViewSet,
+  asCapacityError,
+  DatabaseCapacityError,
   reportError,
   tickForRender,
 } from '@easyrender/core';
 import { NextResponse } from 'next/server';
 
 export const maxDuration = 60;
+
+// A failed step answers non-2xx so Replicate sends the webhook again. A database over its limit
+// answers 503 with Retry-After: the step was not stored and waiting is the fix (issue #540).
+function failed(error: unknown, context: Record<string, string>) {
+  reportError(error, { ...context, stage: 'replicate-webhook' });
+  const capacity = asCapacityError(error);
+  if (capacity instanceof DatabaseCapacityError)
+    return NextResponse.json(
+      { ok: false, code: capacity.code },
+      { status: 503, headers: { 'retry-after': String(capacity.retryAfter) } },
+    );
+  return NextResponse.json({ ok: false }, { status: 500 });
+}
 
 // The payload is not trusted: advance() re-reads the prediction from Replicate itself. A
 // `render` id moves a 3D render on; a `views` id moves a product views set on; a `tiles` id moves the redrawn tiles of a sheet on; an `upscale` id moves an enlargement on.
@@ -19,8 +34,7 @@ export async function POST(request: Request) {
     try {
       await advanceViewSet(viewSetId);
     } catch (error) {
-      reportError(error, { viewSetId, stage: 'replicate-webhook' });
-      return NextResponse.json({ ok: false }, { status: 500 });
+      return failed(error, { viewSetId });
     }
     return NextResponse.json({ ok: true });
   }
@@ -29,8 +43,7 @@ export async function POST(request: Request) {
     try {
       await advanceUpscale(upscaleId);
     } catch (error) {
-      reportError(error, { upscaleId, stage: 'replicate-webhook' });
-      return NextResponse.json({ ok: false }, { status: 500 });
+      return failed(error, { upscaleId });
     }
     return NextResponse.json({ ok: true });
   }
@@ -39,8 +52,7 @@ export async function POST(request: Request) {
     try {
       await advanceSheetTiles(tilesRenderId);
     } catch (error) {
-      reportError(error, { renderId: tilesRenderId, stage: 'replicate-webhook' });
-      return NextResponse.json({ ok: false }, { status: 500 });
+      return failed(error, { renderId: tilesRenderId });
     }
     return NextResponse.json({ ok: true });
   }
@@ -51,8 +63,7 @@ export async function POST(request: Request) {
     // A store's product moves on to its next step as soon as its render does.
     await tickForRender(id);
   } catch (error) {
-    reportError(error, { renderId: id, stage: 'replicate-webhook' });
-    return NextResponse.json({ ok: false }, { status: 500 });
+    return failed(error, { renderId: id });
   }
   return NextResponse.json({ ok: true });
 }

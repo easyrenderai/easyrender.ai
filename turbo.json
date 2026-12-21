@@ -49,6 +49,8 @@
         "GA_MEASUREMENT_ID",
         "GA_MEASUREMENT_API_SECRET",
         "CRON_SECRET",
+        "NEON_API_KEY",
+        "NEON_PROJECT_ID",
         "EMAIL_ONBOARDING_ENABLED",
         "RESEND_API_KEY",
         "RESEND_WEBHOOK_SECRET",

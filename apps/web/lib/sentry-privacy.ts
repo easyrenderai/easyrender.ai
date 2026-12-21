@@ -4,7 +4,7 @@ import {
   redactMailingTokens,
   type TelemetryEvent,
 } from './mailing-privacy';
-import { isForeignStackOverflow } from './sentry-noise';
+import { groupDatabaseCapacity, isForeignStackOverflow } from './sentry-noise';
 
 function isFeedbackLocation(value: unknown): boolean {
   return typeof value === 'string' && /\/api\/renders\/[^/?\s]+\/feedback(?:[?\s]|$)/.test(value);
@@ -37,7 +37,8 @@ function filterPrivateBreadcrumb<T>(crumb: T): T | null {
 // filter below (dropped on a token route, token redacted everywhere else).
 export const mailingPrivacyOptions = {
   traceLifecycle: 'static',
-  beforeSend: filterPrivateTelemetry,
+  beforeSend: <T extends TelemetryEvent & Parameters<typeof groupDatabaseCapacity>[0]>(event: T) =>
+    filterPrivateTelemetry(groupDatabaseCapacity(event)),
   beforeSendTransaction: filterPrivateTelemetry,
   beforeBreadcrumb: filterPrivateBreadcrumb,
 } as const;

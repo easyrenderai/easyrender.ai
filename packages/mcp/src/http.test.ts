@@ -181,6 +181,24 @@ it('keeps reporting a genuine internal failure', async () => {
   expect(reportError).toHaveBeenCalled();
 });
 
+it('answers a retryable 503 and one alert when the database is over its limit', async () => {
+  const quota = Object.assign(
+    new Error('Database error. Code: `53000`. Message: `exceeded the quota`'),
+    { code: 'P2039', meta: { driverAdapterError: { cause: { originalCode: '53000' } } } },
+  );
+  const response = await serveMcpRequest(
+    new Request('https://easyrender.ai/api/mcp', { method: 'POST' }),
+    vi.fn().mockRejectedValue(quota),
+  );
+  expect(response.status).toBe(503);
+  expect(response.headers.get('retry-after')).toBe('300');
+  expect((await response.json()).error.data).toMatchObject({
+    code: 'database_unavailable',
+    retryable: true,
+  });
+  expect(reportError).toHaveBeenCalledTimes(1);
+});
+
 it('allows a retry only for a disconnect before MCP dispatch', async () => {
   const resolve = vi.fn().mockRejectedValue(new Error('Connection terminated unexpectedly'));
   const response = await serveMcpRequest(

@@ -37,6 +37,8 @@ vi.mock('@easyrender/core', () => ({
       super(message);
     }
   },
+  asCapacityError: (error: unknown) => error,
+  DatabaseCapacityError: class extends Error {},
   reportError: mocks.report,
   dispatchMailingConfirmation: mocks.dispatch,
   mailingStatus: mocks.status,
