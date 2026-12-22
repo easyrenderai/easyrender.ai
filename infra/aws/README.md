@@ -6,6 +6,7 @@ deploy or by a merge: a change to a template reaches AWS only when someone deplo
 | Template              | Stack                        | Region    | What it holds                                                                               |
 | --------------------- | ---------------------------- | --------- | ------------------------------------------------------------------------------------------- |
 | `storage.yml`         | `easyrenderai-storage`       | eu-west-1 | Assets bucket, exports bucket, the CloudFront distribution, the Vercel OIDC role            |
+| `database.yml`        | `easyrender-database`        | eu-west-1 | PostgreSQL 17 RDS instance (`db.t4g.micro`), TLS enforced, password in Secrets Manager      |
 | `cdn-certificate.yml` | `easyrender-cdn-certificate` | us-east-1 | The certificate for `cdn.easyrender.ai` (CloudFront reads certificates from us-east-1 only) |
 | `exports.yml`         | `easyrender-exports`         | eu-west-1 | The Blender converter as an on-demand Lambda function, its image registry, its roles        |
 | `outage-alarm.yml`    | `easyrender-outage-alarm`    | us-east-1 | Route 53 health check on the production site, CloudWatch alarm, SNS email topic             |
@@ -124,6 +125,47 @@ easyrender-outage-alarm-down --state-value ALARM --state-reason "test"`. A new a
 `INSUFFICIENT_DATA` for its first minutes, then `OK`, which sends the recovery mail once: that is the
 sign it works. The test stack must read `ALARM` with the reason "Threshold Crossed: 2 datapoints
 [0.0, 0.0]"; "no datapoints" means it has not measured anything yet.
+
+## Database (AWS RDS PostgreSQL)
+
+`database.yml` provisions an always-on PostgreSQL 17 RDS instance (`db.t4g.micro`, `gp3` 20–100 GiB
+with autoscaling, encrypted at rest, 7-day automated backups, `rds.force_ssl=1`). RDS generates and
+manages the master password in AWS Secrets Manager (`ManageMasterUserPassword: true`), so no
+database password is ever passed through CloudFormation parameters or committed to git.
+
+```bash
+# 1. Deploy the stack into the default VPC in eu-west-1.
+VPC_ID="$(aws ec2 describe-vpcs --region eu-west-1 --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text)"
+SUBNET_IDS="$(aws ec2 describe-subnets --region eu-west-1 --filters Name=vpc-id,Values="${VPC_ID}" --query 'Subnets[*].SubnetId' --output text | tr '\t' ',')"
+
+aws cloudformation deploy --region eu-west-1 --stack-name easyrender-database \
+  --template-file infra/aws/database.yml \
+  --parameter-overrides VpcId="${VPC_ID}" SubnetIds="${SUBNET_IDS}"
+
+# 2. Build DATABASE_URL from the stack outputs + Secrets Manager (never echo it in logs).
+ENDPOINT="$(aws cloudformation describe-stacks --region eu-west-1 --stack-name easyrender-database \
+  --query "Stacks[0].Outputs[?OutputKey=='EndpointAddress'].OutputValue" --output text)"
+SECRET_ARN="$(aws cloudformation describe-stacks --region eu-west-1 --stack-name easyrender-database \
+  --query "Stacks[0].Outputs[?OutputKey=='MasterUserSecretArn'].OutputValue" --output text)"
+# Retrieve password from AWS Secrets Manager (secret JSON has {"username","password"}).
+# Format: postgresql://easyrender:<url-encoded-password>@<ENDPOINT>:5432/easyrender?sslmode=require
+```
+
+`packages/db` automatically verifies `*.rds.amazonaws.com` connections against the bundled AWS RDS
+`eu-west-1` root CA (`packages/db/certs/rds-eu-west-1-bundle.pem`) at both runtime (`PrismaPg`) and
+build time (`prisma.config.mjs`).
+
+### Migrating data from Neon to RDS
+
+```bash
+# Dump from the old Neon direct URL and restore into the new RDS instance:
+pg_dump --no-owner --no-acl --format=custom "$OLD_NEON_DIRECT_URL" -f easyrender-neon.dump
+pg_restore --no-owner --no-acl --dbname="$NEW_RDS_DATABASE_URL" easyrender-neon.dump
+rm -f easyrender-neon.dump
+```
+
+Then set both `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in Vercel to the new RDS URL and cut a
+release (`RELEASING.md`). Keep the Neon project untouched until 24 hours after cutover.
 
 ## Outputs the app uses
 

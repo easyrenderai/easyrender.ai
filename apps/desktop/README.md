@@ -29,8 +29,24 @@ Replicate and the shell only shows it.
 cd apps/desktop
 bun install
 bun run dev        # builds, then opens the window on http://localhost:3000/dashboard
+bun run dev:studio # builds, then opens Local 3D Studio directly
 bun run start      # builds, then opens the window on production
 ```
+
+## Local 3D Studio
+
+Press `Cmd/Ctrl+5` (or `Go -> Local 3D Studio`, or `bun run dev:studio`) to open the local 3D
+studio window. It runs in its own isolated Electron window with a dedicated preload
+(`preload-studio.cjs`), so the hosted web app window never gains access to local CLI execution.
+
+- **Local subscriptions ($0 cloud spend):** detects and runs your local `claude` CLI
+  (`claude-opus-5-6`) and `codex` CLI (`gpt-6.3-astra`) alongside local `blender`.
+- **Generate 3D (`Photo -> GLB`):** builds hard-edged products with separate named parts in
+  Blender, exports the GLB, reopens it in a fresh scene for a verification preview, and supports
+  single-model (Opus 5.6 or Astra 6.3) or dual-stage (Opus 5.6 plan + Astra 6.3 build) runs.
+- **Clean up 3D (`GLB -> Cleaned GLB`):** runs deterministic Blender cleanup (merge vertices,
+  remove loose fragments, strip raw Bump nodes, guarantee UVs, render reopened-GLB preview) or
+  full AI-guided cleanup with Claude Opus 5.6 / Astra 6.3.
 
 Start `bun run dev` at the repo root first when you use the local URL. `EASYRENDER_DESKTOP_APP_URL`
 overrides the URL (https, or http on localhost only), for example a Vercel preview.

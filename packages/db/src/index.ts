@@ -1,5 +1,6 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client';
+import { buildPgPoolConfig } from './connection';
 
 export * from '../generated/prisma/client';
 
@@ -8,18 +9,8 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 function createPrismaClient(): PrismaClient {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL is not set');
-  // pg already treats sslmode=require as verify-full; saying so explicitly silences its deprecation warning.
-  const connectionString = url.replace(
-    /sslmode=(prefer|require|verify-ca)\b/,
-    'sslmode=verify-full',
-  );
   return new PrismaClient({
-    adapter: new PrismaPg({
-      connectionString,
-      max: 5,
-      connectionTimeoutMillis: 10_000,
-      idleTimeoutMillis: 15_000,
-    }),
+    adapter: new PrismaPg(buildPgPoolConfig(url)),
     log: ['error'],
   });
 }
