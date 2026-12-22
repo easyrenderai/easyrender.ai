@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "bun run build && EASYRENDER_DESKTOP_APP_URL=${EASYRENDER_DESKTOP_APP_URL:-http://localhost:3000/dashboard} electron dist/main.js",
+    "dev:studio": "bun run build && EASYRENDER_DESKTOP_MODE=studio electron dist/main.js",
     "start": "bun run build && electron dist/main.js",
     "typecheck": "tsc --noEmit",
     "test": "bun test src",

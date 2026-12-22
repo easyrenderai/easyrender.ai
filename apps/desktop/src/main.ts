@@ -1,8 +1,11 @@
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import {
   app,
   BrowserWindow,
+  dialog,
   type Event as ElectronEvent,
+  ipcMain,
   Menu,
   type MenuItemConstructorOptions,
   nativeTheme,
@@ -16,6 +19,8 @@ import {
   resolveDeepLink,
 } from './shared/app-url';
 import { offlineDataUrl } from './shared/offline-page';
+import type { StudioFileFilter, StudioJobEvent, StudioJobRequest } from './shared/studio-types';
+import { LocalStudioRunner } from './studio/runner';
 
 const appUrl = resolveAppUrl(process.env.EASYRENDER_DESKTOP_APP_URL);
 const appOrigin = appUrl.origin;
@@ -30,6 +35,8 @@ const ERR_ABORTED = -3;
 const SHOW_FALLBACK_MS = 2000;
 
 let mainWindow: BrowserWindow | null = null;
+let studioWindow: BrowserWindow | null = null;
+let studioRunner: LocalStudioRunner | null = null;
 // macOS delivers cold-start open-url events before whenReady() resolves.
 let pendingDeepLink: string | null = null;
 
@@ -115,6 +122,107 @@ function showWindow(): BrowserWindow {
   return mainWindow;
 }
 
+function getStudioRunner(): LocalStudioRunner {
+  if (!studioRunner) {
+    studioRunner = new LocalStudioRunner({
+      userDataDir: app.getPath('userData'),
+      cleanupScriptPath: path.join(__dirname, 'blender-cleanup.py'),
+      emit: (event: StudioJobEvent) => {
+        if (studioWindow && !studioWindow.isDestroyed()) {
+          studioWindow.webContents.send('studio:jobEvent', event);
+        }
+      },
+    });
+  }
+  return studioRunner;
+}
+
+function showStudioWindow(): BrowserWindow {
+  if (studioWindow && !studioWindow.isDestroyed()) {
+    if (studioWindow.isMinimized()) studioWindow.restore();
+    studioWindow.show();
+    studioWindow.focus();
+    return studioWindow;
+  }
+
+  const window = new BrowserWindow({
+    width: 1280,
+    height: 860,
+    minWidth: 960,
+    minHeight: 640,
+    show: false,
+    title: 'Local 3D Studio · Easy Render',
+    backgroundColor: BACKGROUND_DARK,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload-studio.cjs'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+
+  window.once('ready-to-show', () => {
+    if (!window.isDestroyed()) window.show();
+  });
+  window.webContents.on('will-navigate', (event) => event.preventDefault());
+  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  window.on('closed', () => {
+    if (studioWindow === window) studioWindow = null;
+  });
+
+  studioWindow = window;
+  void window.loadFile(path.join(__dirname, 'studio.html'));
+  return window;
+}
+
+function registerStudioIpc(): void {
+  const runner = getStudioRunner();
+  ipcMain.handle('studio:detectTools', () => runner.detectTools());
+  ipcMain.handle(
+    'studio:pickFile',
+    async (_event, payload: { title: string; filters: StudioFileFilter[] }) => {
+      const parent = studioWindow ?? mainWindow;
+      const result = parent
+        ? await dialog.showOpenDialog(parent, {
+            title: payload.title,
+            properties: ['openFile'],
+            filters: payload.filters,
+          })
+        : await dialog.showOpenDialog({
+            title: payload.title,
+            properties: ['openFile'],
+            filters: payload.filters,
+          });
+      return result.canceled ? null : (result.filePaths[0] ?? null);
+    },
+  );
+  ipcMain.handle('studio:startJob', (_event, request: StudioJobRequest) =>
+    runner.startJob(request),
+  );
+  ipcMain.handle('studio:cancelJob', (_event, jobId: string) => runner.cancelJob(jobId));
+  ipcMain.handle('studio:listJobs', () => runner.listJobs());
+  ipcMain.handle('studio:openPath', async (_event, targetPath: string) => {
+    await shell.openPath(targetPath);
+  });
+  ipcMain.handle('studio:openInBlender', async (_event, glbPath: string) => {
+    const tools = await runner.detectTools();
+    const blenderBin = tools.blender.binaryPath;
+    if (!blenderBin) {
+      await shell.showItemInFolder(glbPath);
+      return;
+    }
+    const importExpr = `import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=${JSON.stringify(glbPath)})`;
+    const child = spawn(blenderBin, ['--python-expr', importExpr], {
+      detached: true,
+      stdio: 'ignore',
+    });
+    child.unref();
+  });
+  ipcMain.handle('studio:openWebApp', () => {
+    showWindow();
+  });
+}
+
 function openDeepLink(link: string): void {
   const target = resolveDeepLink(link, appOrigin);
   if (!target) return;
@@ -131,6 +239,8 @@ function buildMenu(): void {
     { label: 'Library', accelerator: 'CmdOrCtrl+2', click: () => go('/library') },
     { label: 'Connectors', accelerator: 'CmdOrCtrl+3', click: () => go('/connectors') },
     { label: 'Credits', accelerator: 'CmdOrCtrl+4', click: () => go('/credits') },
+    { type: 'separator' },
+    { label: 'Local 3D Studio', accelerator: 'CmdOrCtrl+5', click: () => showStudioWindow() },
   ];
   const template: MenuItemConstructorOptions[] = [
     ...(isMac ? [{ role: 'appMenu' } as MenuItemConstructorOptions] : []),
@@ -192,17 +302,27 @@ if (!app.requestSingleInstanceLock()) {
     .whenReady()
     .then(() => {
       app.setAsDefaultProtocolClient(APP_PROTOCOL);
+      registerStudioIpc();
       buildMenu();
       const launchLink = pendingDeepLink ?? findDeepLinkInArgv(process.argv);
       pendingDeepLink = null;
-      const initialUrl =
-        (launchLink && resolveDeepLink(launchLink, appOrigin)) || appUrl.toString();
-      mainWindow = createWindow(initialUrl);
+      if (!launchLink && process.env.EASYRENDER_DESKTOP_MODE === 'studio') {
+        showStudioWindow();
+      } else {
+        const initialUrl =
+          (launchLink && resolveDeepLink(launchLink, appOrigin)) || appUrl.toString();
+        mainWindow = createWindow(initialUrl);
+      }
       app.on('activate', () => {
-        showWindow();
+        if (studioWindow && !mainWindow) showStudioWindow();
+        else showWindow();
       });
     })
     .catch(() => app.quit());
+
+  app.on('before-quit', () => {
+    studioRunner?.dispose();
+  });
 
   app.on('window-all-closed', () => {
     if (!isMac) app.quit();

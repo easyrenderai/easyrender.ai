@@ -1,0 +1,158 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: easyrender.ai PostgreSQL database (AWS RDS, eu-west-1). Encrypted, TLS enforced, master password managed in AWS Secrets Manager.
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC that holds the RDS instance (default VPC for Vercel public access over TLS).
+  SubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: At least two subnets in different Availability Zones for the DB subnet group.
+  DBInstanceIdentifier:
+    Type: String
+    Default: easyrender-prod
+    Description: RDS DB instance identifier.
+  DBName:
+    Type: String
+    Default: easyrender
+    AllowedPattern: "[a-zA-Z][a-zA-Z0-9_]*"
+    Description: Initial PostgreSQL database name.
+  MasterUsername:
+    Type: String
+    Default: easyrender
+    AllowedPattern: "[a-zA-Z][a-zA-Z0-9_]*"
+    Description: Master PostgreSQL role name. Password is generated and stored in Secrets Manager.
+  DBInstanceClass:
+    Type: String
+    Default: db.t4g.micro
+    AllowedValues:
+      - db.t4g.micro
+      - db.t4g.small
+      - db.t4g.medium
+      - db.t4g.large
+    Description: Instance size. db.t4g.micro (~$13/mo) is the baseline.
+  EngineVersion:
+    Type: String
+    Default: "17"
+    Description: PostgreSQL major or minor version.
+  AllocatedStorage:
+    Type: Number
+    Default: 20
+    MinValue: 20
+    MaxValue: 1000
+    Description: Initial gp3 storage in GiB.
+  MaxAllocatedStorage:
+    Type: Number
+    Default: 100
+    MinValue: 20
+    MaxValue: 2000
+    Description: Upper bound for RDS storage autoscaling in GiB.
+  BackupRetentionPeriod:
+    Type: Number
+    Default: 7
+    MinValue: 1
+    MaxValue: 35
+    Description: Automated daily backup retention in days.
+  DeletionProtection:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: Prevents accidental deletion of the production database.
+  AllowedCidr:
+    Type: String
+    Default: 0.0.0.0/0
+    Description: >-
+      CIDR allowed to reach port 5432. Vercel Pro serverless functions use dynamic egress IPs, so
+      0.0.0.0/0 is required unless routed through a static proxy. TLS (rds.force_ssl=1) and
+      Secrets Manager credentials protect the endpoint.
+
+Conditions:
+  HasDeletionProtection: !Equals [!Ref DeletionProtection, "true"]
+
+Resources:
+  DatabaseSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PostgreSQL TLS access for easyrender.ai (Vercel + operator)
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          CidrIp: !Ref AllowedCidr
+          Description: PostgreSQL over TLS
+      Tags:
+        - Key: Name
+          Value: !Sub "${AWS::StackName}-sg"
+
+  DatabaseSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Subnets for easyrender.ai RDS PostgreSQL
+      SubnetIds: !Ref SubnetIds
+      Tags:
+        - Key: Name
+          Value: !Sub "${AWS::StackName}-subnets"
+
+  DatabaseParameterGroup:
+    Type: AWS::RDS::DBParameterGroup
+    Properties:
+      Description: easyrender.ai PostgreSQL 17 parameters (force TLS)
+      Family: postgres17
+      Parameters:
+        rds.force_ssl: "1"
+        log_min_duration_statement: "1000"
+
+  Database:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      DBInstanceIdentifier: !Ref DBInstanceIdentifier
+      DBName: !Ref DBName
+      Engine: postgres
+      EngineVersion: !Ref EngineVersion
+      DBInstanceClass: !Ref DBInstanceClass
+      AllocatedStorage: !Ref AllocatedStorage
+      MaxAllocatedStorage: !Ref MaxAllocatedStorage
+      StorageType: gp3
+      StorageEncrypted: true
+      MasterUsername: !Ref MasterUsername
+      ManageMasterUserPassword: true
+      DBSubnetGroupName: !Ref DatabaseSubnetGroup
+      DBParameterGroupName: !Ref DatabaseParameterGroup
+      VPCSecurityGroups:
+        - !Ref DatabaseSecurityGroup
+      PubliclyAccessible: true
+      MultiAZ: false
+      AutoMinorVersionUpgrade: true
+      BackupRetentionPeriod: !Ref BackupRetentionPeriod
+      PreferredBackupWindow: "02:00-03:00"
+      PreferredMaintenanceWindow: "sun:03:30-sun:04:30"
+      CopyTagsToSnapshot: true
+      DeletionProtection: !If [HasDeletionProtection, true, false]
+      EnablePerformanceInsights: true
+      PerformanceInsightsRetentionPeriod: 7
+      Tags:
+        - Key: Project
+          Value: easyrender.ai
+
+Outputs:
+  EndpointAddress:
+    Description: PostgreSQL hostname for DATABASE_URL.
+    Value: !GetAtt Database.Endpoint.Address
+  EndpointPort:
+    Description: PostgreSQL port.
+    Value: !GetAtt Database.Endpoint.Port
+  DBName:
+    Description: Database name.
+    Value: !Ref DBName
+  MasterUsername:
+    Description: Master role name.
+    Value: !Ref MasterUsername
+  MasterUserSecretArn:
+    Description: Secrets Manager ARN holding the generated master password (never committed).
+    Value: !GetAtt Database.MasterUserSecret.SecretArn
+  DBInstanceArn:
+    Description: ARN of the RDS instance.
+    Value: !GetAtt Database.DBInstanceArn

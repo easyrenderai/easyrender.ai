@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' file: data:; style-src 'self'; script-src 'self';"
+    />
+    <title>Local 3D Studio · Easy Render</title>
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>Local 3D Studio</h1>
+          <span class="subtitle">Local subscriptions · $0 cloud spend</span>
+        </div>
+        <div class="topbar-actions">
+          <div id="tools-bar" class="tools-bar" aria-live="polite"></div>
+          <button id="btn-refresh-tools" class="btn btn-ghost" type="button">Refresh tools</button>
+          <button id="btn-open-web" class="btn btn-ghost" type="button">Open Web Library</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="section-header">
+            <h2>Jobs</h2>
+            <span id="job-count" class="mono muted">0</span>
+          </div>
+          <div id="job-list" class="job-list"></div>
+        </aside>
+
+        <section class="composer-column">
+          <div class="card">
+            <div class="segmented" role="tablist" aria-label="Job mode">
+              <button
+                id="mode-generate"
+                class="seg-btn is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                Generate 3D (Photo → GLB)
+              </button>
+              <button
+                id="mode-cleanup"
+                class="seg-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                Clean up 3D Render (GLB)
+              </button>
+            </div>
+
+            <div class="field-group">
+              <label for="model-select">Local Engine</label>
+              <select id="model-select" class="input">
+                <option value="dual-opus-astra">
+                  Dual: Claude Opus 5.6 (plan) + Astra 6.3 (build)
+                </option>
+                <option value="claude-opus-5-6">Claude Opus 5.6 (local claude CLI)</option>
+                <option value="gpt-6.3-astra">Astra 6.3 (local codex CLI)</option>
+                <option value="blender-only">Blender Fast Cleanup (deterministic script)</option>
+              </select>
+            </div>
+
+            <div id="glb-field" class="field-group is-hidden">
+              <label for="glb-path">Input 3D Model (.glb)</label>
+              <div class="picker-row">
+                <input
+                  id="glb-path"
+                  class="input mono"
+                  type="text"
+                  readonly
+                  placeholder="Select a TRELLIS or existing .glb file"
+                />
+                <button id="btn-pick-glb" class="btn btn-secondary" type="button">Choose GLB</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="photo-path" id="photo-label">Product Photo (.png, .jpg, .webp)</label>
+              <div class="picker-row">
+                <input
+                  id="photo-path"
+                  class="input mono"
+                  type="text"
+                  readonly
+                  placeholder="Select a product reference photo"
+                />
+                <button id="btn-pick-photo" class="btn btn-secondary" type="button">
+                  Choose Photo
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="dimensions-input">Real-world dimensions (cm, optional)</label>
+              <input
+                id="dimensions-input"
+                class="input mono"
+                type="text"
+                placeholder="e.g. 50 x 40 x 60"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="prompt-input">Instructions</label>
+              <textarea
+                id="prompt-input"
+                class="input textarea"
+                rows="4"
+                placeholder="Describe materials, hard-edged parts, or cleanup fixes (e.g. oak top, brushed brass handles, preserve exact drawer front)."
+              ></textarea>
+            </div>
+
+            <div id="form-error" class="alert is-hidden" role="alert"></div>
+
+            <div class="actions-row">
+              <button id="btn-run" class="btn btn-primary" type="button">Run Local Job</button>
+              <button id="btn-cancel" class="btn btn-danger is-hidden" type="button">Cancel</button>
+            </div>
+          </div>
+
+          <div class="card output-card">
+            <div class="section-header">
+              <div>
+                <h2 id="active-job-title">No job selected</h2>
+                <p id="active-job-meta" class="muted mono"></p>
+              </div>
+              <div class="output-actions">
+                <button id="btn-open-folder" class="btn btn-ghost is-hidden" type="button">
+                  Open Folder
+                </button>
+                <button id="btn-open-blender" class="btn btn-secondary is-hidden" type="button">
+                  Open in Blender
+                </button>
+              </div>
+            </div>
+
+            <div id="preview-strip" class="preview-strip is-hidden"></div>
+            <pre id="job-logs" class="logs mono">Select a product photo or GLB and start a local job.</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./studio.js"></script>
+  </body>
+</html>
