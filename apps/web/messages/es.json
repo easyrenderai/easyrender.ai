@@ -1567,6 +1567,11 @@
       "toc": "En esta página",
       "backToIndex": "Todas las guías",
       "modelHint": "Arrastra para girarlo",
+      "code": {
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "copyError": "No se ha podido copiar. Selecciona el código y cópialo a mano."
+      },
       "cta": {
         "title": "Pruébalo con una foto",
         "button": "Subir una foto"

@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { BlogModel } from '@/components/blog/blog-model';
 import { DIAGRAMS } from '@/components/blog/diagrams';
+import { CodeSnippet } from '@/components/code-snippet';
 import {
   Accordion,
   AccordionContent,
@@ -28,7 +29,7 @@ import { plainText } from './posts';
 // reading measure of the text around them.
 //
 // Renders the markdown subset the guides are written in: headings, paragraphs, lists, quotes,
-// rules, tables, images, 3D models and drawn diagrams from the closed lists in images.ts, and
+// rules, tables, fenced code, images, 3D models and drawn diagrams from the closed lists in images.ts, and
 // inline emphasis, code and links. It returns React elements rather than HTML, so no
 // post can inject markup into the page, and there is no markdown dependency to keep current.
 //
@@ -42,6 +43,7 @@ export type Block =
   | { kind: 'quote'; text: string }
   | { kind: 'media'; items: Media[] }
   | { kind: 'table'; header: string[]; rows: string[][] }
+  | { kind: 'code'; label: string; code: string }
   | { kind: 'rule' };
 
 /** A picture or a 3D model. Image lines with no blank line between them form one media block,
@@ -65,6 +67,10 @@ const QUOTE = /^>\s?(.*)$/;
 const RULE = /^(-{3,}|\*{3,}|_{3,})$/;
 const TABLE_ROW = /^\|.*\|$/;
 const TABLE_DIVIDER = /^\|(\s*:?-{3,}:?\s*\|)+$/;
+
+// The line that opens a code block: the language, then the label shown above the code.
+const FENCE = /^```(\S+)(?:\s+(.*))?$/;
+const FENCE_END = '```';
 
 const cells = (row: string) =>
   row
@@ -98,6 +104,22 @@ export function parseBlocks(markdown: string): Block[] {
     const line = (lines[index] as string).trim();
     if (!line) {
       index += 1;
+      continue;
+    }
+
+    // Code runs to its closing fence and keeps every space and blank line. Without a closing fence
+    // it stays text, so a typo shows up in review instead of eating the rest of the page.
+    const fence = FENCE.exec(line);
+    const fenceEnd = fence
+      ? lines.findIndex((next, at) => at > index && next.trim() === FENCE_END)
+      : -1;
+    if (fence && fenceEnd > index) {
+      blocks.push({
+        kind: 'code',
+        label: fence[2] ?? (fence[1] as string),
+        code: lines.slice(index + 1, fenceEnd).join('\n'),
+      });
+      index = fenceEnd + 1;
       continue;
     }
 
@@ -175,7 +197,7 @@ export function parseBlocks(markdown: string): Block[] {
     while (index < lines.length) {
       const next = (lines[index] as string).trim();
       if (!next || RULE.test(next) || HEADING.test(next) || QUOTE.test(next)) break;
-      if (parts.length && parseImage(next)?.size) break;
+      if (parts.length && (FENCE.test(next) || parseImage(next)?.size)) break;
       if (UNORDERED.test(next) || ORDERED.test(next)) break;
       parts.push(next);
       index += 1;
@@ -315,9 +337,17 @@ function Figure({
   );
 }
 
+/** The words of the copy button over a code block. */
+export type CodeLabels = Pick<
+  ComponentProps<typeof CodeSnippet>,
+  'copyLabel' | 'copiedLabel' | 'errorLabel'
+>;
+const NO_LABELS: CodeLabels = { copyLabel: '', copiedLabel: '', errorLabel: '' };
+
 /** What a block needs from the page around it. */
 type BlockContext = {
   hint: string;
+  codeLabels: CodeLabels;
   isLive: LinkGate;
   locale: string;
   /** The picture right under the first paragraph, the one image loaded straight away. */
@@ -338,7 +368,7 @@ export function heroSource(blocks: Block[]): string | undefined {
 function renderBlock(
   block: Block,
   key: string,
-  { hint: modelHint, isLive, locale, heroSrc, ids }: BlockContext,
+  { hint: modelHint, codeLabels, isLive, locale, heroSrc, ids }: BlockContext,
 ) {
   switch (block.kind) {
     case 'rule':
@@ -366,6 +396,12 @@ function renderBlock(
               isGrid
             />
           ))}
+        </div>
+      );
+    case 'code':
+      return (
+        <div key={key} data-wide="" className="mt-8">
+          <CodeSnippet code={block.code} label={block.label} {...codeLabels} />
         </div>
       );
     case 'table':
@@ -613,11 +649,13 @@ export function Markdown({
   source,
   isLive = ALWAYS,
   modelHint = '',
+  codeLabels = NO_LABELS,
   locale = 'en',
 }: {
   source: string;
   isLive?: LinkGate;
   modelHint?: string;
+  codeLabels?: CodeLabels;
   /** The guide's language, for the words inside diagrams. */
   locale?: string;
 }) {
@@ -625,6 +663,7 @@ export function Markdown({
   const heroSrc = heroSource(blocks);
   const context: BlockContext = {
     hint: modelHint,
+    codeLabels,
     isLive,
     locale,
     ids: tableOfContents(blocks).ids,

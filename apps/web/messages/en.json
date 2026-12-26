@@ -1567,6 +1567,11 @@
       "toc": "On this page",
       "backToIndex": "All guides",
       "modelHint": "Drag to turn",
+      "code": {
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyError": "Could not copy. Select the code and copy it manually."
+      },
       "cta": {
         "title": "Try it with one photo",
         "button": "Upload a photo"

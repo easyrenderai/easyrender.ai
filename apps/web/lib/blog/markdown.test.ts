@@ -36,6 +36,29 @@ describe('the markdown subset the guides are written in', () => {
     ]);
   });
 
+  it('keeps a fenced code block exactly as written, with its label', () => {
+    const code = ['<style>', '  model-viewer { width: 100%; }', '', '## not a heading', '</style>'];
+    expect(
+      parseBlocks(['Paste this:', '```html The tag', ...code, '```', 'Then save.'].join('\n')),
+    ).toEqual([
+      { kind: 'paragraph', text: 'Paste this:' },
+      { kind: 'code', label: 'The tag', code: code.join('\n') },
+      { kind: 'paragraph', text: 'Then save.' },
+    ]);
+  });
+
+  it('labels a code block with its language when it has no label, and never swallows the guide', () => {
+    expect(parseBlocks('```bash\ncurl -sI\n```')).toEqual([
+      { kind: 'code', label: 'bash', code: 'curl -sI' },
+    ]);
+    // A fence that is never closed stays visible as text instead of eating the rest of the page.
+    expect(parseBlocks('```html\n<p>\n\n## Next').at(-1)).toEqual({
+      kind: 'heading',
+      level: 2,
+      text: 'Next',
+    });
+  });
+
   it('starts a new block as soon as one begins, without a blank line', () => {
     expect(parseBlocks('Some words.\n## A heading')).toEqual([
       { kind: 'paragraph', text: 'Some words.' },

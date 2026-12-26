@@ -104,6 +104,10 @@ export const stripComments = (text: string): string =>
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
+/** A body without its fenced code: nobody reads a snippet word by word. */
+export const withoutCode = (body: string): string =>
+  body.replace(/^```\S+[^\n]*\n[\s\S]*?\n```$/gm, '');
+
 /** Markdown inline syntax reduced to its words. */
 export const plainText = (markdown: string): string =>
   markdown
@@ -120,10 +124,10 @@ const WORDS_PER_MINUTE = 230;
 
 /**
  * Minutes to read a post body, rounded up, never under one. Computed from the words themselves
- * (no figures, captions or table pipes counted), so it is never typed into a post by hand.
+ * (no code, figures, captions or table pipes counted), so it is never typed into a post by hand.
  */
 export function readingMinutes(body: string): number {
-  const prose = body
+  const prose = withoutCode(body)
     .split('\n')
     .filter((line) => !/^\s*!\[/.test(line))
     .join(' ');
