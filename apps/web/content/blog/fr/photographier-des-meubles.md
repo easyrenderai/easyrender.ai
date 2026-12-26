@@ -94,6 +94,8 @@ Ouvre la galerie sur un téléphone, à la taille de la grille, là où la plupa
 
 Les places de marché ajoutent leurs propres règles. Le [guide des photos produit d’Amazon](https://sell.amazon.com/blog/product-photos) présente le fond blanc comme la norme du secteur et le choix par défaut sur Amazon, et conseille que le produit occupe au moins 85 % du cadre. Le guide pour [photographier un produit sur fond blanc](/fr/guides/photos-produit-fond-blanc) explique comment y arriver sans perdre le contour d’une chaise claire.
 
+Avant de mettre les photos en ligne, donne à chaque fichier un nom qui dit ce qu’on y voit et rédige son texte alternatif. Le guide pour [placer tes photos de meubles dans Google Images](/fr/guides/seo-magasin-de-meubles) donne un exemple des deux.
+
 ## Pourquoi une bonne photo de meuble compte aussi pour le modèle 3D ?
 
 La même photo de trois quarts peut devenir un modèle 3D que l’acheteur fait tourner à l’écran et place chez lui en réalité augmentée, sur son téléphone. Tout outil qui passe de l’image à la 3D lit la forme dans les pixels qu’il reçoit : il doit déduire les côtés que ton appareil n’a pas vus.

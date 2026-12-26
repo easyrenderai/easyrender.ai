@@ -130,6 +130,8 @@ Teste die Wege, bevor du dich festlegst. Schick ein Produkt durch zwei davon, et
 
 Vergleiche bei einem großen Katalog die Möglichkeiten zur Stapelverarbeitung und den Preis pro Modell. Starte in Easy Render mit einem Produkt. Die Vorschau ist im Rahmen deines Tageslimits kostenlos. Erstelle das 3D-Modell, wenn dich die Ansichten überzeugen.
 
+Ein Modell hilft nur Leuten, die auf deiner Produktseite landen. Wie sie dorthin kommen und was Google zu 3D-Modellen sagt, liest du unter [SEO für Möbelshops](/de/ratgeber/seo-moebelhaus).
+
 ## Wie bringst du 3D Schritt für Schritt in den Shop?
 
 So würden wir bei einer ersten Runde vorgehen:

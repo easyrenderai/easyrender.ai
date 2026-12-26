@@ -132,6 +132,8 @@ Prova due metodi sullo stesso prodotto, per esempio scansione con il telefono e 
 
 Per cataloghi grandi valuta caricamenti multipli e costo per modello. Easy Render permette di caricare un gruppo di foto, verificare l'anteprima gratuita di ciascuna e creare solo i modelli che ti convincono. I costi sono sulla [pagina prezzi di Easy Render](/it/prezzi).
 
+Un modello aiuta solo chi arriva alla pagina. [Come farti trovare su Google con un negozio di mobili](/it/guide/seo-negozio-di-arredamento) spiega questo passaggio e che cosa dice Google dei modelli 3D.
+
 ## Come aggiungi il 3D al negozio?
 
 Per il primo gruppo segui questo ordine:

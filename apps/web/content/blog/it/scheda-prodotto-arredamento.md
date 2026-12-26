@@ -65,6 +65,8 @@ Dai anche a ogni finitura il suo indirizzo. Le [linee guida di Google sulle vari
 
 **Come verificarlo.** Su un telefono seleziona una finitura alla volta e controlla che cambino la foto principale, il prezzo, la riga della disponibilità, i tempi di consegna e la barra degli indirizzi. Poi prova una finitura esaurita e una con tempi di produzione più lunghi.
 
+Quale di questi indirizzi Google deve considerare principale, e cosa fare con i filtri, lo trovi nella [guida SEO per negozi di arredamento](/it/guide/seo-negozio-di-arredamento).
+
 ## Quali foto servono nella galleria, e in che ordine?
 
 Ogni immagine della galleria deve avere un compito. Una galleria di mobili che ripete la foto principale in tre ritagli non risponde a nessuna delle domande viste sopra.

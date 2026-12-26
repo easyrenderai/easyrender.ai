@@ -65,6 +65,8 @@ Dá também a cada acabamento o seu endereço. As [diretrizes da Google para var
 
 **Como testar.** No telemóvel, escolhe cada acabamento à vez e confirma que a fotografia principal, o preço, a linha de stock, o prazo de entrega e a barra de endereço mudam todos. Depois testa um acabamento esgotado e outro com um prazo de produção mais longo.
 
+Qual desses endereços o Google deve tratar como principal, e o que fazer com os filtros, está no [guia de SEO para lojas de móveis](/pt/guias/seo-para-lojas-de-moveis).
+
 ## Que imagens precisa a galeria, e por que ordem?
 
 Cada imagem da galeria deve ter uma função. Uma galeria de mobiliário que só repete a fotografia principal em três recortes não responde a nenhuma das perguntas anteriores.

@@ -65,6 +65,8 @@ Gib jeder Ausführung auch eine eigene Adresse. Googles [Richtlinien für Produk
 
 **So testest du es.** Wähl auf dem Handy jede Ausführung nacheinander und prüf, ob sich Hauptfoto, Preis, Lagerzeile, Lieferzeit und Adressleiste ändern. Teste danach eine Ausführung, die nicht vorrätig ist, und eine mit längerer Lieferzeit.
 
+Welche dieser Adressen Google als Hauptadresse behandeln soll und was mit deinen Filtern passiert, steht im [SEO-Ratgeber für Möbelhäuser](/de/ratgeber/seo-moebelhaus).
+
 ## Welche Bilder braucht die Galerie, und in welcher Reihenfolge?
 
 Jedes Bild in der Galerie sollte eine Aufgabe haben. Eine Möbelgalerie, die nur das Hauptfoto in drei Ausschnitten wiederholt, beantwortet keine der Fragen oben.

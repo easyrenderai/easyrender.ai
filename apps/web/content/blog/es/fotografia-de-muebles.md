@@ -94,6 +94,8 @@ Abre la galería en el móvil, al tamaño de la cuadrícula, que es donde la ve 
 
 Los marketplaces añaden sus propias reglas. La [guía de fotos de producto de Amazon](https://sell.amazon.com/blog/product-photos) llama al fondo blanco el estándar del sector y la opción por defecto en Amazon, y aconseja que el producto ocupe al menos el 85 % del encuadre. La guía de [fotografía de producto con fondo blanco](/es/guias/fotografia-producto-fondo-blanco) explica cómo conseguirlo sin perder el borde de una silla clara.
 
+Antes de subir las fotos, pon a cada archivo un nombre que diga qué se ve y escribe su texto alternativo. En [cómo llevar las fotos de tus muebles a Google Imágenes](/es/guias/seo-para-tiendas-de-muebles) tienes un ejemplo de cada cosa.
+
 ## ¿Por qué una buena foto del mueble también importa para el modelo 3D?
 
 La misma foto de tres cuartos puede convertirse en un modelo 3D que el comprador gira en pantalla y ve en su casa con realidad aumentada en el móvil. Cualquier herramienta de imagen a 3D lee la forma a partir de los píxeles que recibe, así que tiene que deducir los lados que tu cámara no vio.

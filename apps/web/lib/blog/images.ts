@@ -252,6 +252,11 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/illustrations/augmented-reality-in-retail/hero.webp': { width: 1280, height: 720 },
   // /showcase/swivel-chair.glb in Blender 5.2.3, from above at 60 degrees, mesh and texture unchanged.
   '/blog/illustrations/augmented-reality-in-retail/chair-above.webp': { width: 1280, height: 960 },
+  // A walnut wardrobe modelled and rendered in Blender 5.2.3 LTS (wardrobe.py).
+  '/blog/illustrations/furniture-store-seo/hero.webp': { width: 1280, height: 720 },
+  // /showcase/table.glb in Blender 5.2.3 LTS, from above at 55 degrees, mesh and texture unchanged:
+  // one render cut to 16:9, 4:3 and 1:1 (table_above.py, then ratios.py).
+  '/blog/illustrations/furniture-store-seo/image-ratios.webp': { width: 1920, height: 586 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -334,6 +339,8 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'qr-link-path',
   'retail-ar-types',
   'ar-pilot-loop',
+  'furniture-url-map',
+  'filter-url-count',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 
