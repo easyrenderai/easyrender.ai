@@ -98,9 +98,19 @@ const PRICE_TOKENS: Record<string, string> = {
 export const fillPrices = (text: string): string =>
   text.replace(/\{\{(\w+)\}\}/g, (match, name: string) => PRICE_TOKENS[name] ?? match);
 
+/** Removes every match, and again until none is left: a removal can join two halves into a new one. */
+export const removeAll = (text: string, pattern: RegExp): string => {
+  let previous: string;
+  let result = text;
+  do {
+    previous = result;
+    result = result.replace(pattern, '');
+  } while (result !== previous);
+  return result;
+};
+
 export const stripComments = (text: string): string =>
-  text
-    .replace(/<!--[\s\S]*?-->/g, '')
+  removeAll(text, /<!--[\s\S]*?-->/g)
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 

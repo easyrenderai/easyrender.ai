@@ -123,7 +123,7 @@ describe('the markdown subset the guides are written in', () => {
       'image',
       'model',
     ]);
-    expect(parseBlocks(pair.replace('\n', '\n\n')).map((block) => block.kind)).toEqual([
+    expect(parseBlocks(pair.replaceAll('\n', '\n\n')).map((block) => block.kind)).toEqual([
       'media',
       'media',
     ]);
