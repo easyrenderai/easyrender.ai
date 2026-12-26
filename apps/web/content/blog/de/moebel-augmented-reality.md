@@ -24,6 +24,8 @@ Sie zeigt das Möbel im eigenen Raum: seine Form, seine Oberfläche und wie es n
 
 Bei Easy Render zeigt AR das Möbel in echter Größe, sobald du im Tab „Größe“ der Render-Seite seine Breite, Tiefe oder Höhe in cm einträgst. Ohne diese Maße öffnet sich das Modell in einer beliebigen Größe, und Kunden passen es mit zwei Fingern an.
 
+Du weißt noch nicht, ob diese Art von AR zu deinem Shop passt? [Augmented Reality im Einzelhandel](/de/ratgeber/augmented-reality-einzelhandel) vergleicht sie mit den anderen Arten und nennt zu jedem Beispiel die Quelle.
+
 ## Welcher AR-Weg öffnet sich auf welchem Gerät?
 
 Jede Plattform hat ihren eigenen Viewer, und jeder will seine eigene Datei. Apples [AR Quick Look](https://developer.apple.com/quick-look-gallery/) öffnet USDZ-Dateien aus Safari auf iPhone und iPad. Googles [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=de) öffnet GLB- oder glTF-Dateien auf Android-Smartphones mit ARCore, also den Google Play-Diensten für AR.

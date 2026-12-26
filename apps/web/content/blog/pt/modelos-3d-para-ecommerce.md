@@ -59,6 +59,8 @@ Não publicamos resultados de conversão nem de devoluções associados ao 3D. T
 
 Escolhe cinco a dez produtos que vão ter modelo e um grupo equivalente de produtos parecidos que não vão ter. Mantém preços, fotografias e textos iguais nos dois grupos durante quatro a seis semanas. Depois compara as adições ao carrinho por visualização de produto entre os dois grupos e analisa a interação com o visualizador.
 
+Para testares a RA da mesma forma, usa [este plano de teste para lojas](/pt/guias/realidade-aumentada-no-retalho): traz uma regra de decisão e uma tabela semanal que podes copiar.
+
 No teu próprio sítio, o [model-viewer](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/ar.ts) dispara eventos que podes enviar para a tua ferramenta de análise. Um evento `camera-change` com origem `user-interaction` quer dizer que o cliente rodou o modelo. O evento `ar-status` indica uma sessão de RA a começar ou a falhar, e `quick-look-button-tapped` dispara quando um iPhone passa para o Quick Look.
 
 ## De que ficheiros precisa uma loja para ter 3D?

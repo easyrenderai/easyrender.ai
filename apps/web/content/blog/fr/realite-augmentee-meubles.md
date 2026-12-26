@@ -24,6 +24,8 @@ Elle montre le meuble chez lui : sa forme, sa finition et l’effet qu’il fai
 
 Une fois que tu as saisi sa largeur, sa profondeur ou sa hauteur dans l’onglet Taille de son rendu Easy Render, le client voit le meuble à la taille réelle indiquée. Sans ces dimensions, le modèle s’ouvre à une taille arbitraire, et le client l’ajuste en pinçant l’écran.
 
+Si tu hésites encore pour ta boutique, [le guide de la réalité augmentée dans le retail](/fr/guides/realite-augmentee-magasin) compare cet usage aux autres, avec la source de chaque exemple.
+
 ## Quelle voie de réalité augmentée s’ouvre sur chaque téléphone ?
 
 Chaque plateforme a sa visionneuse native, et chacune veut son propre fichier. [AR Quick Look](https://developer.apple.com/quick-look-gallery/), chez Apple, ouvre les fichiers USDZ depuis Safari sur iPhone et iPad. [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=fr), chez Google, ouvre les fichiers GLB ou glTF sur les téléphones Android compatibles ARCore, les services Google Play pour la réalité augmentée.

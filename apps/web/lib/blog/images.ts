@@ -249,6 +249,9 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/illustrations/ar-qr-code/margin-four.webp': { width: 1200, height: 1200 },
   '/blog/illustrations/ar-qr-code/curve-half.webp': { width: 1200, height: 1200 },
   '/blog/illustrations/ar-qr-code/curve-full.webp': { width: 1200, height: 1200 },
+  '/blog/illustrations/augmented-reality-in-retail/hero.webp': { width: 1280, height: 720 },
+  // /showcase/swivel-chair.glb in Blender 5.2.3, from above at 60 degrees, mesh and texture unchanged.
+  '/blog/illustrations/augmented-reality-in-retail/chair-above.webp': { width: 1280, height: 960 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -329,6 +332,8 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'embed-request-order',
   'qr-print-anatomy',
   'qr-link-path',
+  'retail-ar-types',
+  'ar-pilot-loop',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 

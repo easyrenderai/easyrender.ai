@@ -24,6 +24,8 @@ Mostra a peça na sala dele: a forma, o acabamento e o aspeto ao lado do sofá q
 
 Num modelo do Easy Render, o comprador vê a peça em tamanho real quando o vendedor junta a largura, a profundidade ou a altura dela no separador Tamanho. Sem essas medidas, o modelo abre com um tamanho arbitrário e o comprador ajusta-o com dois dedos.
 
+Se ainda não sabes se é disto que a tua loja precisa, [o guia da realidade aumentada no retalho](/pt/guias/realidade-aumentada-no-retalho) compara esta forma de RA com as outras que as lojas usam, com a fonte de cada exemplo.
+
 ## Que caminho de realidade aumentada abre em cada telemóvel?
 
 Cada plataforma tem o seu visualizador nativo, e cada um quer o seu ficheiro. O [AR Quick Look](https://developer.apple.com/quick-look-gallery/) da Apple abre ficheiros USDZ a partir do Safari no iPhone e no iPad. O [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) da Google abre ficheiros GLB ou glTF nos telemóveis Android compatíveis com o ARCore, os Google Play Services para RA.

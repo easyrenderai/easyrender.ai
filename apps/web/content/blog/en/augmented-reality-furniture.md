@@ -24,6 +24,8 @@ It shows the piece in their room: its shape, its finish and how it looks next to
 
 How big it looks depends on the file. Once the seller adds the piece's width, depth or height in Easy Render's Size tab, the shopper sees it at its real size. Without them, the model opens at an arbitrary size and the shopper resizes it with a pinch.
 
+Not sure this is the right kind of AR for your shop? [Augmented reality in retail](/learn/augmented-reality-in-retail) compares it with the other kinds stores use, with a source for every example.
+
 ## Which AR route opens on each phone?
 
 Each platform has its own native viewer, and each one wants its own file. Apple's [AR Quick Look](https://developer.apple.com/quick-look-gallery/) opens USDZ files from Safari on iPhone and iPad. Google's [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) opens GLB or glTF files on Android phones that support ARCore, the Google Play Services for AR.

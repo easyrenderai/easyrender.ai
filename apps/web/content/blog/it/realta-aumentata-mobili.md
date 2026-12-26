@@ -24,6 +24,8 @@ Mostra il pezzo nella sua stanza: la forma, la finitura e l’effetto accanto al
 
 La grandezza dipende dalle misure. Se aggiungi la larghezza, la profondità o l’altezza del pezzo nella scheda Dimensioni di Easy Render, chi compra lo vede alle dimensioni reali che hai inserito. Senza misure la grandezza è arbitraria, e il cliente la regola stringendo o allargando due dita.
 
+Se non sai ancora se questo tipo di AR fa per il tuo negozio, [la guida alla realtà aumentata nel retail](/it/guide/realta-aumentata-retail) lo confronta con gli altri tipi usati dai negozi, con la fonte di ogni esempio.
+
 ## Quale visualizzatore si apre su ogni telefono?
 
 Ogni piattaforma ha il suo visualizzatore nativo, e ognuno vuole il suo file. [AR Quick Look](https://developer.apple.com/quick-look-gallery/) di Apple apre i file USDZ da Safari su iPhone e iPad. [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer) di Google apre file GLB o glTF sui telefoni Android che supportano ARCore, cioè i Google Play Services per AR.

@@ -24,6 +24,8 @@ Le enseña la pieza en su casa: la forma, el acabado y cómo queda junto al sof�
 
 Si añades el ancho, el fondo o el alto de la pieza en la pestaña Tamaño de Easy Render, la realidad aumentada la muestra al tamaño real que has introducido. Sin esas medidas, el modelo se abre con un tamaño arbitrario, de alrededor de un metro en su lado más largo, y el comprador lo ajusta pellizcando la pantalla.
 
+Si aún no sabes si es lo que necesita tu tienda, [la guía de realidad aumentada en tiendas](/es/guias/realidad-aumentada-en-tiendas) compara esta vista en casa con los otros tipos de RA que usan los comercios, con la fuente de cada ejemplo.
+
 ## ¿Qué visor se abre en cada móvil?
 
 Cada plataforma tiene su visor nativo, y cada uno pide su archivo. [AR Quick Look](https://developer.apple.com/quick-look-gallery/), de Apple, abre archivos USDZ desde Safari en iPhone y iPad. [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), de Google, abre GLB o glTF en los móviles Android compatibles con ARCore, los Servicios de Google Play para RA.

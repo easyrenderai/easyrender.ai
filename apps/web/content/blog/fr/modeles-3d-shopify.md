@@ -78,7 +78,7 @@ Cherche « médias produit » ou « modèles 3D » dans les fonctionnalités de 
 
 Sur iPhone ou iPad, un thème compatible transmet le modèle à [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), la visionneuse d’Apple pour l’USDZ. Sur Android, la réalité augmentée passe par Scene Viewer de Google lorsque le thème la propose.
 
-Teste l’aller-retour complet, pas seulement l’ouverture. Un client qui ouvre la réalité augmentée doit revenir sur la fiche produit avec la variante choisie, sans rechargement.
+Teste l’aller-retour complet, pas seulement l’ouverture. Un client qui ouvre la réalité augmentée doit revenir sur la fiche produit avec la variante choisie, sans rechargement. Pour voir comment d’autres enseignes nomment ce bouton, regarde ces [exemples de réalité augmentée dans le commerce](/fr/guides/realite-augmentee-magasin).
 
 | Session                                 | Résultat attendu                                                         |
 | --------------------------------------- | ------------------------------------------------------------------------ |

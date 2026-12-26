@@ -78,7 +78,7 @@ Busca en las características del tema «contenido multimedia» o «modelos 3D»
 
 En un iPhone o un iPad, un tema compatible pasa el modelo a [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), el visor de Apple para USDZ. En Android, la RA va por Scene Viewer de Google cuando el tema la ofrece.
 
-Prueba el viaje completo, no solo la apertura. Quien abre la RA debe volver a la ficha con la variante que eligió, sin recargar la página.
+Prueba el viaje completo, no solo la apertura. Quien abre la RA debe volver a la ficha con la variante que eligió, sin recargar la página. Para ver cómo llaman otras tiendas al botón de RA, mira estos [ejemplos de realidad aumentada en comercios](/es/guias/realidad-aumentada-en-tiendas).
 
 | Sesión                         | Resultado esperado                                                   |
 | ------------------------------ | -------------------------------------------------------------------- |

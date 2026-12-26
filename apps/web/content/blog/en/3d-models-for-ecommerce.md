@@ -57,6 +57,8 @@ We do not publish conversion or return figures for 3D. Treat any figure you read
 
 Pick five to ten products that get a model and a matched group of similar products that do not. Keep prices, photos and text unchanged on both for four to six weeks. Then compare add-to-cart per product view between the two groups, and read the return reasons.
 
+To test AR the same way, [a small pilot plan for stores](/learn/augmented-reality-in-retail) has a decision rule and a weekly table you can copy.
+
 On your own site, [model-viewer](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/ar.ts) fires events you can send to your analytics. A `camera-change` event whose source is `user-interaction` means the shopper turned the model. An `ar-status` event reports an AR session starting or failing, and `quick-look-button-tapped` fires when an iPhone hands over to Quick Look.
 
 ## Which files does a store need for 3D?

@@ -57,6 +57,8 @@ Wir veröffentlichen keine Zahlen zu Konversion oder Retouren durch 3D. Behandle
 
 Wähl fünf bis zehn Produkte, die ein Modell bekommen, und eine passende Gruppe ähnlicher Produkte ohne Modell. Lass Preise, Fotos und Texte bei beiden vier bis sechs Wochen unverändert. Vergleich dann die Warenkorbrate pro Produktaufruf zwischen den beiden Gruppen und lies die Retourengründe.
 
+Willst du AR auf dieselbe Weise testen, findest du im [Testplan für AR im Shop](/de/ratgeber/augmented-reality-einzelhandel) eine Entscheidungsregel und eine Wochentabelle zum Kopieren.
+
 Auf deiner eigenen Website löst [model-viewer](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/ar.ts) Ereignisse aus, die du an deine Webanalyse schicken kannst. Ein `camera-change`-Ereignis mit der Quelle `user-interaction` heißt, dass der Käufer das Modell gedreht hat. `ar-status` meldet, ob eine AR-Sitzung startet oder scheitert, und `quick-look-button-tapped` feuert, wenn ein iPhone an Quick Look übergibt.
 
 ## Welche Dateien braucht ein Shop für 3D?
