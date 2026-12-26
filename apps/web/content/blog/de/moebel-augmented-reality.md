@@ -47,6 +47,8 @@ Teste also genau den Aufbau, den du ausrollst. Eine eigene USDZ kann nach einer 
 
 Scan dann den QR-Code mit der Handykamera und lies die Adresse, bevor du sie öffnest. Sie sollte Produkt und Variante enthalten und ohne Login aufgehen, denn weder Quick Look noch Scene Viewer laden eine Datei, die hinter einem Login liegt.
 
+Derselbe Link funktioniert auch auf Papier, wenn du an Händler verkaufst. Wie groß der Code gedruckt wird und wie viel weißen Rand er braucht, steht in [QR-Codes im Line Sheet für Händler](/de/ratgeber/line-sheet-grosshandel).
+
 ## Schritt 2: Die Seite auf dem Smartphone öffnen
 
 Auf dem Smartphone zeigt die Seite zuerst das Modell im Browser und darunter einen Button, der die Kamera öffnet. So funktionieren die öffentlichen Modellseiten von Easy Render: Unter dem Modell steht der Button „In deinem Zuhause ansehen“, und dieselbe Seite antwortet auf den QR-Code vom Computer.

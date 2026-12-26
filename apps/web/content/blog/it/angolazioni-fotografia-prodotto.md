@@ -26,6 +26,8 @@ Scegli invece un fronte dritto quando è la faccia a identificare l'articolo pi�
 
 Qualunque sia la scelta, usa la stessa angolazione principale per tutti i prodotti di una collezione. Shopify consiglia un unico rapporto d'aspetto per tutte le immagini principali nella sua [guida ai contenuti multimediali dei prodotti](https://help.shopify.com/it/manual/products/product-media/product-media-types), e la stessa logica vale per l'angolazione: una griglia di viste diverse appare disordinata.
 
+La regola vale anche su carta. In [una line sheet per i negozi](/it/guide/line-sheet-catalogo-ingrosso) una pagina ospita da quattro a sei prodotti, e un'angolazione diversa salta all'occhio.
+
 ## Quali viste compongono un set completo?
 
 Rivenditori e marchi che si scambiano immagini di catalogo seguono spesso la [specifica GS1 per le immagini di prodotto](https://ref.gs1.org/standards/product-image-specification/4.4.0/), che dà un nome a viste standard come fronte, retro, sinistra, destra, alto e basso. Se usi gli stessi nomi nella lista degli scatti, fornitore, fotografo e marketplace intendono la stessa foto.

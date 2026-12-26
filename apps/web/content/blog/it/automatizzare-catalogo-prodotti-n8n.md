@@ -47,6 +47,8 @@ Tieni l’identità del prodotto separata dallo stato dell’automazione. Una nu
 
 Tieni lo stato del servizio in una colonna separata dal tuo `state`. Un render può essere `preview_ready` sul servizio mentre la tua riga dice `rejected`, e sono vere entrambe le cose.
 
+Se vendi anche ai negozi, gli stessi SKU valgono per [il foglio di calcolo della tua line sheet](/it/guide/line-sheet-catalogo-ingrosso), con misure, prezzi all’ingrosso e un link 3D per ogni pezzo.
+
 ## Come eviti che due esecuzioni prendano lo stesso prodotto?
 
 Una cella di un foglio di calcolo non è un blocco. Due esecuzioni pianificate possono leggere entrambe "vuoto" e creare entrambe del lavoro. Tieni la coda in una [Data table](https://docs.n8n.io/data/data-tables/) di n8n o nel tuo database, dove un aggiornamento può controllare lo stato precedente nello stesso passaggio.

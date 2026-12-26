@@ -26,6 +26,8 @@ Usa un frontal cuando la cara del producto sea lo que lo identifica: una caja, u
 
 Elijas lo que elijas, usa el mismo ángulo principal en toda la colección. Shopify aconseja una sola proporción para todas las imágenes principales en su [guía de contenido multimedia](https://help.shopify.com/es/manual/products/product-media/product-media-types), y con el ángulo pasa lo mismo: una cuadrícula con vistas mezcladas se ve desordenada.
 
+La regla vale también en papel. En [un catálogo mayorista con precios](/es/guias/line-sheet-catalogo-mayorista) entran de cuatro a seis productos por página, y un ángulo distinto salta a la vista.
+
 ## ¿Qué vistas forman una serie completa?
 
 Las marcas y los distribuidores que se intercambian imágenes de catálogo suelen seguir la [especificación de imágenes de producto de GS1](https://ref.gs1.org/standards/product-image-specification/4.4.0/), que nombra vistas estándar como frontal, trasera, izquierda, derecha, superior e inferior. Usar esos mismos nombres en tu lista de tomas hace que proveedor, fotógrafo y marketplace hablen de la misma foto.
