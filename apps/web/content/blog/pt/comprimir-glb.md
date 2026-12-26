@@ -113,6 +113,8 @@ Se quiseres um só comando para uma primeira passagem rápida, `gltf-transform o
 
 Passa o novo ficheiro pelo [glTF Validator](https://github.com/KhronosGroup/glTF-Validator) e depois abre-o na página real e num telemóvel. Roda-o devagar e olha para os pormenores que quem compra ampliaria, como um puxador, uma costura ou um rótulo impresso.
 
+Se a tua página ainda não tem visualizador, o guia para [mostrar um modelo 3D na tua própria página](/pt/guias/incorporar-modelo-3d-no-site) dá-te o código para colar e explica as mensagens de erro do navegador quando o modelo não carrega.
+
 O empacotamento não é um passo de compressão. Um GLB e o mesmo modelo em ficheiros glTF separados pesam quase o mesmo, como mostra [GLB ou glTF](/pt/guias/glb-vs-gltf) com um vaso.
 
 Se ainda estás a escolher como obter um modelo, [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara os caminhos. O Easy Render constrói um GLB e um USDZ a partir de uma fotografia de produto, com uma pré-visualização grátis dos ângulos antes de gastares créditos no modelo final; os valores estão nos [preços do Easy Render](/pt/precos).

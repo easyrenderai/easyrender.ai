@@ -1,3 +1,5 @@
+import type { ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { parseBlocks, renderInline, slugify, tableOfContents, tocOf } from './markdown';
 
@@ -143,6 +145,20 @@ describe('the markdown subset the guides are written in', () => {
     expect(parseBlocks('| not | a table |')).toEqual([
       { kind: 'paragraph', text: '| not | a table |' },
     ]);
+  });
+
+  it('reads code inside bold and bold inside a link', () => {
+    const html = renderToStaticMarkup(
+      renderInline('**`src`:** see [**Copy URL**](https://example.com/help)'),
+    );
+    expect(html).toMatch(/^<strong><code[^>]*>src<\/code>:<\/strong> see /);
+    expect(html).toMatch(/<a [^>]*><strong>Copy URL<\/strong><\/a>$/);
+  });
+
+  it('keeps a link to a section of the same guide in the same tab', () => {
+    const [link] = renderInline('[the table](#the-table)') as [ReactElement<{ target?: string }>];
+    expect(link.props).toMatchObject({ href: '#the-table' });
+    expect(link.props.target).toBeUndefined();
   });
 
   it('shows a link to a guide that is not out yet as its text, and other links as links', () => {

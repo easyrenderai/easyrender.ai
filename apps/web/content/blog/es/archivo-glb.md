@@ -81,7 +81,7 @@ Para ver qué lleva dentro sin un visor, ejecuta `gltf-transform inspect` de [gl
 
 ## ¿Para qué se usa un archivo GLB?
 
-En las fichas de producto, Shopify acepta archivos GLB como contenido multimedia del producto. En una web propia, el componente de código abierto [model-viewer](https://modelviewer.dev/) de Google muestra un GLB con un fragmento corto de código, con giro y zoom incluidos.
+En las fichas de producto, Shopify acepta archivos GLB como contenido multimedia del producto. En una web propia, el componente de código abierto [model-viewer](https://modelviewer.dev/) de Google muestra un GLB con un fragmento corto de código, con giro y zoom incluidos. El código para copiar y una página de prueba están en [cómo mostrar un GLB en tu web](/es/guias/insertar-modelo-3d-en-web).
 
 Fuera del comercio electrónico, el GLB es habitual en el 3D para la web, los videojuegos y las apps de realidad aumentada, porque es compacto, abierto y lo lee casi cualquier programa 3D. Blender lo exporta, y también la mayoría de las herramientas de escaneo y de IA.
 

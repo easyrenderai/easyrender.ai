@@ -4,6 +4,7 @@ import { generatorFairTest } from './best-ai-3d-model-generators';
 import { blenderMcpHandoff } from './blender-mcp-product-workflow';
 import { assistant3dRoutes } from './chatgpt-3d-model';
 import { sideboardPhotoPick, storeFiles } from './ecommerce';
+import { embedRequestOrder } from './embed-3d-model';
 import { glbAnatomy, quickLookPath, usdzAnatomy } from './formats';
 import { finishVariantSync, furniturePageLayout } from './furniture-product-page-best-practices';
 import { glbUsdzPairing } from './glb-vs-usdz';
@@ -68,4 +69,5 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'shopify-mcp-steps': shopifyMcpSteps,
   'shopify-draft-vs-active': shopifyDraftVsActive,
   'assistant-3d-routes': assistant3dRoutes,
+  'embed-request-order': embedRequestOrder,
 };

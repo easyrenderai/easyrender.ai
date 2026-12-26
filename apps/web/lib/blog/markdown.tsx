@@ -208,7 +208,8 @@ export function parseBlocks(markdown: string): Block[] {
   return blocks;
 }
 
-// `**bold**`, `*italic*`, `` `code` `` and `[text](href)`, in one pass so nesting cannot loop.
+// `**bold**`, `*italic*`, `` `code` `` and `[text](href)`, read once per level: bold may hold
+// code, and a link may hold either.
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
 
 /**
@@ -236,7 +237,7 @@ export function renderInline(text: string, isLive: LinkGate = ALWAYS): ReactNode
     key += 1;
 
     if (token.startsWith('**')) {
-      nodes.push(<strong key={key}>{token.slice(2, -2)}</strong>);
+      nodes.push(<strong key={key}>{renderInline(token.slice(2, -2), isLive)}</strong>);
     } else if (token.startsWith('`')) {
       nodes.push(
         <code
@@ -252,14 +253,18 @@ export function renderInline(text: string, isLive: LinkGate = ALWAYS): ReactNode
         nodes.push(token);
       } else {
         const href = link[2] as string;
-        const label = link[1] as string;
+        const label = renderInline(link[1] as string, isLive);
         nodes.push(
           href.startsWith('/') && !isLive(href) ? (
-            label
+            plainText(link[1] as string)
           ) : href.startsWith('/') ? (
             <Link key={key} href={href} className={LINK}>
               {label}
             </Link>
+          ) : href.startsWith('#') ? (
+            <a key={key} href={href} className={LINK}>
+              {label}
+            </a>
           ) : (
             <a key={key} href={href} rel="noopener noreferrer" target="_blank" className={LINK}>
               {label}

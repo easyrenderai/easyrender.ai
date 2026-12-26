@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Vase</title>
+<script type="module" src="/model-viewer.min.js"></script>
+<style>body{margin:0;font:16px system-ui}model-viewer{width:100%;max-width:640px;aspect-ratio:1/1;height:auto;background:#f4f4f2}</style></head><body>
+<model-viewer
+  src="/index.html"
+  poster="/poster.jpg"
+  alt="Clay vase with a narrow neck"
+  camera-controls
+  touch-action="pan-y"
+  loading="lazy"
+  ar
+></model-viewer>
+<script>window.ev=[];const m=document.querySelector("model-viewer");for(const n of["load","error","model-visibility"])m.addEventListener(n,e=>window.ev.push([n,e.detail&&(e.detail.type||e.detail.visible||e.detail.url),Math.round(performance.now())]));</script></body></html>
