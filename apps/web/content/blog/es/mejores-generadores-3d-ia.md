@@ -29,6 +29,8 @@ Seis criterios cubren casi cualquier trabajo con producto. Comprueba cada uno en
 - **Revisión antes de pagar.** Si puedes ver el producto desde varios ángulos antes de generar el modelo completo.
 - **Licencia.** De quién es el resultado, si el plan gratuito permite uso comercial y en qué países se puede usar legalmente el modelo.
 
+Si ya usas ChatGPT, Claude o Gemini, para una forma sencilla quizá no te haga falta un generador. [Qué puede hacer hoy ChatGPT en 3D](/es/guias/chatgpt-modelos-3d) explica cuándo basta con un script y cuándo conviene partir de una foto.
+
 ## ¿Qué generadores merece la pena probar primero?
 
 Estos son cinco candidatos con puntos fuertes distintos, descritos a partir de su propia documentación, consultada el 2 de diciembre de 2026. Es una lista para probar, no un ranking: no los hemos pasado los cinco por el mismo producto, así que ninguna fila es un veredicto de calidad.

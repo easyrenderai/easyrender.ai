@@ -231,6 +231,12 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/illustrations/line-sheet/hero.webp': { width: 1920, height: 1080 },
   // A counter bell modelled and rendered in Blender 5.2.3 LTS, every part a lathe mesh.
   '/blog/illustrations/shopify-mcp/hero.webp': { width: 1920, height: 1080 },
+  // A spinning top modelled and rendered in Blender 5.2.3 LTS, one lathe mesh.
+  '/blog/illustrations/chatgpt-3d-model/hero.webp': { width: 1920, height: 1080 },
+  // Blender renders of GLBs that scripts made, unaltered: prompt-blender.glb whole, then the leg end
+  // of stool.glb and stool_v2.glb with the floor cut open (docs/blog/drafts/evidence/chatgpt-3d-model).
+  '/blog/illustrations/chatgpt-3d-model/stool.webp': { width: 1600, height: 1200 },
+  '/blog/illustrations/chatgpt-3d-model/stool-foot.webp': { width: 1600, height: 900 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -307,6 +313,7 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'delivery-terms-handover',
   'shopify-mcp-steps',
   'shopify-draft-vs-active',
+  'assistant-3d-routes',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 
@@ -358,6 +365,14 @@ export const BLOG_MODELS: Record<string, BlogModel> = {
     width: 960,
     height: 960,
     orbit: '30deg 75deg auto',
+  },
+  // Not easyrender output: a stool built by a Blender script an assistant wrote, an unchanged copy
+  // of docs/blog/drafts/evidence/chatgpt-3d-model/prompt-blender.glb. Its caption says so.
+  '/blog/models/chatgpt-stool.glb': {
+    poster: '/blog/models/chatgpt-stool.webp',
+    width: 960,
+    height: 960,
+    orbit: '-100deg 62deg auto',
   },
 };
 

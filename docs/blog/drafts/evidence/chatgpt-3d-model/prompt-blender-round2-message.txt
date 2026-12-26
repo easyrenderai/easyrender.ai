@@ -1,0 +1,11 @@
+I ran it in Blender 5.2.3 LTS and it stopped with this error:
+
+ERROR Array length mismatch (got 10368, expected more)
+Traceback (most recent call last):
+  File "stool.py", line 265, in <module>
+    main()
+  File "stool.py", line 233, in main
+    stool = build_stool()
+  File "stool.py", line 212, in build_stool
+    uv_layer.data.foreach_set("uv", np.array(data.uvs, dtype=np.float32).ravel())
+RuntimeError: internal error setting the array

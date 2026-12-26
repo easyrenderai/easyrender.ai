@@ -29,6 +29,8 @@ Six critères couvrent l’essentiel du travail produit. Vérifie chacun dans la
 - **Vérification avant paiement.** La possibilité de voir le produit sous plusieurs angles avant que le modèle complet soit construit.
 - **Licence.** À qui appartient le résultat, si une offre gratuite autorise l’usage commercial, et où le modèle peut légalement servir.
 
+Si tu utilises déjà ChatGPT, Claude ou Gemini, tu peux parfois te passer de générateur pour une forme simple. [Ce que ChatGPT sait faire en 3D aujourd’hui](/fr/guides/chatgpt-modele-3d) montre quand un script suffit et quand il vaut mieux partir d’une photo.
+
 ## Quels générateurs méritent un premier test ?
 
 Voici cinq candidats aux points forts différents, décrits d’après leur propre documentation, lue le 2 décembre 2026. C’est une sélection à tester, pas un classement : nous n’avons pas lancé les cinq sur le même produit, donc aucune ligne n’est un verdict de qualité.

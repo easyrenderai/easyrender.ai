@@ -56,6 +56,8 @@ No Claude Code, `claude mcp add --transport http easyrender https://easyrender.a
 
 ![Quem faz o quê: o modelo do produto nasce de uma fotografia e chega como ficheiro, tu abres uma cópia da cena, e o Claude com um conector do Blender lista os objetos, posiciona, enquadra, ilumina e faz o render](diagram:blender-mcp-handoff "Esquema, não uma captura de ecrã: o modelo é criado e aprovado primeiro, e depois o Claude só edita a cena à volta dele.")
 
+Para uma prateleira ou uma caixa simples com medidas conhecidas, o Claude também pode escrever o script que constrói o modelo. [Criar modelos 3D com o Claude ou o ChatGPT](/pt/guias/chatgpt-modelos-3d) traz um prompt para copiares e as medidas que verificámos no resultado.
+
 ## Como montas um primeiro teste seguro?
 
 O `execute_blender_code` executa qualquer Python que o Claude escreva dentro da tua sessão, com as permissões dos teus ficheiros. O README comunitário diz para guardares o trabalho antes de o usar e lembra que o socket não tem autenticação, por isso qualquer pessoa que chegue à porta pode executar código no Blender. Até conheceres um conector, trata-o assim.

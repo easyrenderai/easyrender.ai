@@ -217,7 +217,10 @@ export function renderInline(text: string, isLive: LinkGate = ALWAYS): ReactNode
       nodes.push(<strong key={key}>{token.slice(2, -2)}</strong>);
     } else if (token.startsWith('`')) {
       nodes.push(
-        <code key={key} className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em]">
+        <code
+          key={key}
+          className="break-words rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em]"
+        >
           {token.slice(1, -1)}
         </code>,
       );

@@ -52,6 +52,8 @@ Un modelo estándar cuesta {{renderCredits}} créditos, y `get_credits` te da el
 
 ![Quién hace qué: el modelo sale de una foto y llega como archivo, tú abres una copia de la escena, y Claude con un conector de Blender lista objetos, coloca, encuadra, ilumina y renderiza](diagram:blender-mcp-handoff "Diagrama, no una captura: el modelo se crea y se aprueba primero, y después Claude solo edita la escena que lo rodea.")
 
+Para una estantería o una caja sencilla con medidas conocidas, Claude también puede escribir el script que construye el modelo. [Crear modelos 3D con Claude o ChatGPT](/es/guias/chatgpt-modelos-3d) trae un prompt para copiar y las medidas que comprobamos en el resultado.
+
 ## ¿Cómo preparas una primera prueba segura?
 
 `execute_blender_code` ejecuta cualquier Python que escriba Claude dentro de tu sesión, con tus permisos sobre los archivos. El README comunitario te pide guardar el trabajo antes de usarlo y avisa de que su socket no tiene autenticación: cualquiera que llegue al puerto puede ejecutar código en Blender. Trata igual cualquier conector hasta conocerlo.

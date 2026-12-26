@@ -60,6 +60,8 @@ Une construction standard coûte {{renderCredits}} crédits, et `get_credits` re
 
 ![Qui fait quoi : le modèle du produit vient d’une photo et arrive sous forme de fichier, tu ouvres une copie de la scène, et Claude, avec un connecteur Blender, liste les objets, place, cadre, éclaire et rend](diagram:blender-mcp-handoff "Schéma, pas une capture d’écran : le modèle est fabriqué et validé d’abord, puis Claude ne modifie que la scène autour.")
 
+Pour une étagère ou une boîte toute simple dont tu connais les dimensions, Claude peut aussi écrire le script qui construit le modèle. [Créer un modèle 3D avec Claude ou ChatGPT](/fr/guides/chatgpt-modele-3d) te donne un prompt à copier et les dimensions mesurées sur le résultat.
+
 ## Comment préparer un premier test sans risque ?
 
 `execute_blender_code` exécute dans ta session n’importe quel code Python écrit par Claude, avec tes droits sur les fichiers.

@@ -52,6 +52,8 @@ Ein Standardbau kostet {{renderCredits}} Credits, und `get_credits` liefert das 
 
 ![Wer was macht: Das Produktmodell entsteht aus einem Foto und kommt als Datei an, du öffnest eine Kopie der Szene, und Claude mit einem Blender-Connector listet Objekte auf, platziert, rahmt, beleuchtet und rendert](diagram:blender-mcp-handoff "Schema, kein Screenshot: Das Modell wird zuerst gebaut und freigegeben, danach bearbeitet Claude nur die Szene darum herum.")
 
+Für ein schlichtes Regal oder eine Kiste mit bekannten Maßen kann Claude auch das Skript schreiben, das das Modell baut. In [3D-Modelle mit Claude oder ChatGPT erstellen](/de/ratgeber/chatgpt-3d-modelle) findest du einen Prompt zum Kopieren und die Maße, die wir am Ergebnis nachgemessen haben.
+
 ## Wie richtest du einen sicheren ersten Test ein?
 
 `execute_blender_code` führt jedes Python, das Claude schreibt, in deiner Sitzung aus, mit deinen Dateirechten. Die Community-README rät, vorher zu speichern, und weist darauf hin, dass ihr Socket keine Authentifizierung hat, sodass jeder, der den Port erreicht, Code in Blender ausführen kann. Behandle jeden Connector so, bis du ihn kennst. Menüs und Felder von Blender stehen hier so, wie sie in der englischen Oberfläche heißen.
