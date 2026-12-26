@@ -78,6 +78,8 @@ Aus demselben Foto kann ein 3D-Modell werden, und ein Werkzeug für Bild zu 3D l
 
 Zwei Lichtfehler kosten am meisten. Ein harter Reflex auf einer glänzenden Schale kann als Muster auf der Oberfläche gelesen werden statt als Spiegelung. Ein ausgefressenes Spitzlicht auf einem cremefarbenen Lampenschirm lässt dort keine Textur übrig, also behebst du beides beim Shooting mit einer größeren Lichtquelle und knapperer Belichtung.
 
+Auch mit dem fertigen Modell zählt das Licht. Wenn du [ein 3D-Produktbild ausleuchtest](/de/ratgeber/3d-produktvisualisierung), macht eine größere Lichtquelle den Schatten ebenfalls weicher, und du kannst sie verschieben, ohne neu zu fotografieren.
+
 Easy Render prüft jedes Foto, bevor Credits abgebucht werden, und lehnt ein flaches, einfarbiges Bild ab, ein schlecht ausgeleuchtetes Foto kostet also kein Modell. Die kostenlose Vorschau der Blickwinkel zeigt dann, ob die Form gehalten hat. Was ein fertiges Modell danach kostet, steht auf der Seite mit den [Easy-Render-Preisen](/de/preise).
 
 [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen) zeigt die Schritte, und [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht alle anderen Wege. Für den Rest der Galerie lies [Produktfotografie im Onlineshop](/de/ratgeber/produktfotografie-onlineshop), und für einen Hintergrund, der weiß bleibt, ohne helle Kanten zu verlieren, [Produktfotos mit weißem Hintergrund](/de/ratgeber/produktfotos-weisser-hintergrund).

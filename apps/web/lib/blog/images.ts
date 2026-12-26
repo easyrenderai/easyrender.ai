@@ -277,6 +277,13 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   // without the MTL and without the picture: same camera and light (three_states.py, join.py).
   '/blog/illustrations/obj-file/three-states.webp': { width: 1800, height: 672 },
 
+  // Headphones modelled in Blender for this guide and rendered with its own steps: the same model,
+  // camera and materials in all of them (docs/blog/drafts/evidence/3d-product-rendering).
+  '/blog/illustrations/3d-product-rendering/hero.webp': { width: 1280, height: 720 },
+  '/blog/illustrations/3d-product-rendering/two-lights.webp': { width: 1600, height: 800 },
+  '/blog/illustrations/3d-product-rendering/white-background.webp': { width: 1800, height: 600 },
+  '/blog/illustrations/3d-product-rendering/shadow-samples.webp': { width: 1800, height: 600 },
+
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
   // with blog heroes. Registered here so Markdown can render them.
@@ -363,6 +370,7 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'sketch-route',
   'scan-photos-or-one-photo',
   'obj-links',
+  'light-setup',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 

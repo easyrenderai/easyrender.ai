@@ -78,6 +78,8 @@ La même photo peut devenir un modèle 3D, et un outil qui passe de l’image à
 
 Deux défauts d’éclairage coûtent le plus cher. Un reflet dur sur un bol brillant peut passer pour un motif de la surface, et une haute lumière brûlée sur un abat-jour crème ne laisse aucune texture à lire à cet endroit. Corrige les deux à la prise de vue, avec une source plus grande et une exposition plus basse.
 
+Une fois le modèle prêt, la lumière compte toujours. Quand tu [éclaires un rendu 3D de produit](/fr/guides/rendu-3d-produit), une source plus grande donne aussi une ombre plus douce, et tu peux la déplacer sans refaire de photo.
+
 Easy Render vérifie chaque photo avant de dépenser le moindre crédit et refuse une image plate d’une seule couleur : une photo mal éclairée ne te coûte jamais un modèle. L’aperçu gratuit des angles montre ensuite si la forme a tenu, et les [tarifs d’Easy Render](/fr/tarifs) indiquent ce que coûte le modèle terminé.
 
 Les étapes sont dans [créer un modèle 3D à partir de photos](/fr/guides/creer-un-modele-3d-a-partir-de-photos), et [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d) compare toutes les autres voies. Pour le reste de la galerie, lis [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce), et pour un fond qui reste blanc sans perdre les bords clairs, [les photos produit sur fond blanc](/fr/guides/photos-produit-fond-blanc).

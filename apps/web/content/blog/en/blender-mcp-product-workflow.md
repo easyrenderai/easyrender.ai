@@ -87,6 +87,8 @@ Give Claude one operation per message and ask it to report what it changed. Thes
 
 After each step, look before you continue. Ask for a viewport screenshot, or read the Outliner yourself, and compare the object list with what you expected. A step that adds three objects when you asked for one is a reason to undo, not to carry on.
 
+The light and the 96 samples are a starting point. To choose them yourself, [render the product in Blender by hand](/learn/3d-product-rendering) with one light and check the shadow at full size.
+
 ## What should Claude never change?
 
 The product file is the approved result, so the scene work must leave it alone. Put the rule in the first message, and check it at the end against numbers you wrote down at import.

@@ -1,0 +1,73 @@
+3D product rendering: what was measured, 26 and 27 December 2026
+
+NOT USED: chair.py, run4.py, run5.py, A-high-key.webp, B-low-key.webp, shadow-crops.webp and white-three-transforms.webp are
+an earlier test with the swivel chair. Nothing of them is in the guide.
+
+MACHINE  Apple M3 Max, 14-core CPU, 30-core GPU, 36 GB, macOS 14.6.1, Blender 5.2.3 LTS, Metal
+PRODUCT  headphones.py: 0.21 x 0.095 x 0.19 m, 317,968 triangles
+SCENE    tests.py: the steps of the guide at real size, 2000 x 2000 pixels, camera 85 mm, 38 degrees from the front, 9 degrees up,
+         0.67 m away (3.2 times the product). Everything else is Blender's default: 12 bounces, OpenImageDenoise on the CPU.
+SETS     bright: world white, strength 1, Standard, floor as Shadow Catcher, one square area light of 0.42 m (2 x the product),
+                 0.52 m away (2.5 x), 45 degrees to the left of the camera and 45 up, 5 W. A black plane for the metal to reflect,
+                 0.25 x 0.19 m, 0.29 m away, 66 degrees to the left, out of the picture, with Ray Visibility > Shadow off.
+         dark:   world strength 0, AgX, floor of base colour 0.02, main light of 0.21 m (1 x), same place, 8 W;
+                 back light of 0.21 m, 0.52 m away, behind to the right (150 degrees from the camera), 40 up, 4 W.
+
+HOW TO REPEAT
+  blender -b --factory-startup -P tests.py -- <folder> <pair | white | reference | samples | fixes | scale>
+  python3 measure.py <folder> <folder for the figures>
+
+RESULTS (measure.py)
+FLOOR bright          corners: top 255 255, bottom 248 250
+FLOOR bright-no-card  corners: top 255 255, bottom 254 251
+DARK left edge, from the top, every 200 px: [0, 0, 0, 0, 4, 24, 46, 61, 68, 75]  biggest step between two rows: 0.7
+SCALE five times bigger and 25 times the watts: average difference 0.09 of 255
+SAMPLES 64 against 256, with Denoise: bright 0.20, dark 0.17
+PRODUCT covers 20.6 % of the picture; transparent corner: alpha 0
+WHITE AgX                          top left [197. 197. 197.]  bottom right [195. 195. 195.]  product [121. 103.  94.], mean 106  clipped in the product: all three channels 0.0 %, any 0.0 %
+WHITE Khronos PBR Neutral          top left [239. 239. 239.]  bottom right [237. 237. 237.]  product [116.  93.  81.], mean 96  clipped in the product: all three channels 0.0 %, any 0.0 %
+WHITE Standard                     top left [255. 255. 255.]  bottom right [250. 250. 250.]  product [130. 110. 101.], mean 113  clipped in the product: all three channels 2.7 %, any 3.0 %
+WHITE Transparent PNG laid on 255  top left [255. 255. 255.]  bottom right [244. 244. 244.]  product [130. 110. 101.], mean 113  clipped in the product: all three channels 2.7 %, any 3.0 %
+SHADOW darkest 1 %: in the scene 126, in the PNG on white 60
+TIME s16-raw        median   1.33 s  runs [1.41, 1.33, 1.29]  load [4.7, 3.6, 2.8]  difference: whole 4.49, shadow 7.41
+TIME s64-raw        median   3.16 s  runs [3.21, 3.16, 3.11]  load [4.7, 3.4, 2.6]  difference: whole 1.94, shadow 2.46
+TIME s256-raw       median  10.41 s  runs [10.64, 10.41, 10.4]  load [5.2, 3.2, 2.2]  difference: whole 0.95, shadow 0.96
+TIME s1024-raw      median  39.38 s  runs [40.32, 39.38, 39.07]  load [4.1, 2.6, 2.4]  difference: whole 0.53, shadow 0.51
+TIME s16-clean      median   5.51 s  runs [4.94, 5.56, 5.51]  load [4.1, 2.6, 2.7]  difference: whole 0.96, shadow 0.60
+TIME s64-clean      median   7.11 s  runs [6.93, 7.2, 7.11]  load [3.9, 2.7, 2.6]  difference: whole 0.69, shadow 0.46
+TIME s256-clean     median  14.87 s  runs [14.69, 14.87, 15.02]  load [3.6, 2.8, 2.2]  difference: whole 0.52, shadow 0.39
+TIME recipe-bright  median  10.69 s  runs [10.63, 10.79, 10.69]  load [2.5, 3.4, 3.6]
+TIME recipe-dark    median   7.46 s  runs [7.46, 7.58, 7.19]  load [3.3, 3.5, 3.1]
+TIME recipe-cpu     median  41.46 s  runs [38.55, 41.46, 45.66]  load [17.4, 27.4, 29.5]
+TIME eevee          median   1.48 s  runs [1.55, 1.48, 1.47]  load [29.5, 27.2, 27.2]
+TIME and difference: s16-raw is 16 samples without Denoise, s16-clean is 16 with Denoise. Median of three rounds, one render after
+another, saving the PNG included. The s rows have Noise Threshold off, so that the samples are fixed; the recipe rows have it on, as
+Blender comes. Difference is the root mean square error, 0 to 255, against 4,096 samples without Denoise and with another seed.
+
+FIXES (tests.py fixes; fix-roughness.webp, fix-lens.webp)
+  leather, Roughness 0.10, 0.44 and 0.70: small hard glints as on varnish; soft broad shine; no shine, chalky
+  same size in the picture:
+  24 mm, camera 0.19 m away: the near cup looks 1.79 times as tall as the far one
+  50 mm, camera 0.39 m away: 1.30 times
+  85 mm, camera 0.67 m away: 1.17 times
+
+THE FIRST TIMED SET, NOT USED. Three rounds that started after a 167 s reference render, with the computer in use. The first
+round was up to twice as slow as the third, so the whole set was repeated on its own. Seconds in each round:
+  s16-raw        [1.83, 1.51, 1.41]
+  s64-raw        [4.49, 5.01, 3.48]
+  s256-raw       [17.37, 16.1, 12.28]
+  s1024-raw      [92.28, 56.85, 44.69]
+  s16-clean      [10.26, 4.99, 4.91]
+  s64-clean      [13.88, 7.23, 7.23]
+  s256-clean     [27.94, 16.77, 16.05]
+  recipe-bright  [11.68, 11.21, 11.19]
+  recipe-dark    [7.26, 7.21, 7.49]
+  recipe-cpu     [36.67, 35.81, 37.56]
+  eevee          [1.2, 1.21, 1.24]
+During the set that is used, no other render was running, but the computer was not empty: the screen was on, with Chrome and
+Claude open, and short peaks of both. The three GPU rounds agree within 13 % (16 samples with Denoise) and within 5 % in the rest
+of the table. The CPU rounds do not: 38.6, 41.5 and 45.7 s, slower each time.
+
+THE JPG ON WHITE, UP TO THE EDGE (the reader's recipe, checked again by an independent run)
+  Standard, floor as Shadow Catcher: top corners 255, bottom corners 247 to 251, right edge 219 where the shadow reaches it
+  floor hidden from the render and Exposure 0.1: 255 at every corner and edge, no shadow

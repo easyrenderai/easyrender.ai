@@ -97,6 +97,8 @@ Donne à Claude une seule opération par message et demande-lui d’indiquer ce 
 
 Après chaque étape, regarde avant de continuer. Demande une capture du viewport, ou lis toi-même l’Outliner, et compare la liste des objets avec ce que tu attendais. Une étape qui ajoute trois objets quand tu en demandais un est une raison d’annuler, pas de poursuivre.
 
+La lumière et les 96 échantillons sont un point de départ. Pour les choisir toi-même, [fais le rendu du produit à la main dans Blender](/fr/guides/rendu-3d-produit) avec une seule lumière et vérifie l’ombre à 100 %.
+
 ## Que Claude ne doit-il jamais modifier ?
 
 Le fichier du produit est le résultat validé : la mise en scène doit le laisser tranquille. Pose la règle dès le premier message, et vérifie-la à la fin avec les chiffres notés à l’import.

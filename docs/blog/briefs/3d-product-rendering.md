@@ -2,7 +2,7 @@
 
 ## Intent and goals
 
-- Fecha: sin asignar (la decide Jorge)
+- Fecha: 2027-02-02 (calendario de dos por semana)
 - Topic: `making`
 - Título EN: `3D product rendering: how it works and what it costs`
 - Descripción EN: `How a 3D product render is made, with the light, camera and sample settings we tested, public prices per image, and when a photo is the better choice.`
@@ -259,11 +259,133 @@ FAQ:
 **Enlaces**
 
 - Enlaza a: `3d-modeling-cost` (precio del modelo), `blender-mcp-product-workflow` (montar la escena con un agente), `white-background-product-photography` (el mismo problema con cámara). Página de producto: `/pricing`.
-- Deben enlazarla:
+- Enlazan aquí: puestos el 26-dic-2026, ver «SEO e interlinking».
   - `3d-modeling-cost`, sección "What are you paying for?": distinguir el modelo de la imagen.
   - `blender-mcp-product-workflow`, sección "What should the first instructions say?": ajustes de luz y muestras.
   - `product-photography-lighting`, sección "Why does lighting matter for a 3D model too?": la misma luz, en digital.
 
+## SEO e interlinking (fase 4)
+
+26-dic-2026. Las búsquedas salen de una herramienta que solo da resultados de EE. UU. y sin posiciones, y que no muestra ni el fragmento destacado ni "Otras preguntas". **Las páginas de resultados de España, Alemania, Francia, Italia y Portugal siguen sin ver.**
+
+**Búsquedas y qué sale**
+
+| Búsqueda                               | Qué sale                                                                                              | Qué parte de la guía responde                           |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 3d product rendering                   | Explicaciones de marcas y estudios (Shopify, Adobe, Chaos, Dassault, ufo3d, cgifurniture) y servicios | La apertura y la primera sección                        |
+| product rendering                      | Casi solo definiciones: Shopify, Autodesk, Chaos, Dassault                                            | La primera sección. Es la más difícil                   |
+| 3d product rendering cost, price       | Blogs de quien vende renders: Twine, 7CGI, cgifurniture, Cad Crowd                                    | La tabla de tarifas y la cuenta por imagen              |
+| how to render a product in blender     | Cursos, complementos de pago, foros y artículos sueltos                                               | Los seis pasos y la tabla de errores                    |
+| render de producto, render 3d producto | Shopify, estudios traducidos (Maverick Frame), Tripo y Fiverr                                         | Precio y pasos                                          |
+| produktrendering                       | Páginas suecas, neerlandesas e inglesas, y un servicio en alemán                                      | Confirma "Produktvisualisierung" como palabra principal |
+| rendu 3d produit                       | Servicios (Fiverr, ComeUp, Innowise), Dassault y cursos                                               | Precio y foto o render                                  |
+| rendering prodotto                     | Programas (SolidWorks, Onshape), Fiverr y Maverick Frame                                              | Precio y foto o render                                  |
+| render de produto 3d                   | Páginas brasileñas y servicios                                                                        | Precio y pasos, en pt-PT                                |
+
+**Qué puede ganar.** No "3d product rendering services": quien la busca quiere contratar y esta página no vende renders. "Product rendering" a secas también queda lejos. La baza es **el precio por imagen**: de las cuatro guías leídas, ninguna compara tarifas de estudios con nombre. Shopify da un rango en una línea, Twine da rangos casi sin fuente, y ufo3d y Render Roll publican los suyos. La segunda es **Blender**: Hyper3D da ajustes, pero no las muestras, ni cómo dejar el fondo blanco, ni una prueba medida.
+
+**Primera pregunta:** qué es, en una sección corta que separa modelo, render y visor. Después, cuánto cuesta.
+
+**Orden: precio antes que Blender, se mantiene.** El precio tiene búsquedas medidas en este brief y los pasos de Blender no, y lo necesita también quien no va a abrir Blender. "Foto o render" cierra esa decisión y va bien en medio. Quien llega por Blender necesita un salto al principio (propuesta D).
+
+**Propuestas para el inglés** (sin aplicar; texto exacto en el informe)
+
+- A. Título con las dos cosas que se pueden ganar: precio por imagen y Blender.
+- B. Descripción que empieza por el precio.
+- C. Apertura: los cuatro estudios dan aparte el precio del modelo; "usually" se queda corto.
+- D. Salto a los pasos de Blender, bajo la portada.
+- E. Cuatro H2: Blender como se busca, y "render" o "Blender" en luz, muestras y fondo blanco para no chocar con las guías de fotografía.
+- F. Una frase con "product visualisation" y "CGI". El borrador no usa ninguna de las dos, y la primera es la secundaria con más búsquedas.
+- G. Google exige conservar los metadatos que marcan una imagen creada con IA. Falta en la guía, y una de las cuatro tarifas termina sus escenas con IA.
+- H. FAQ "Is 3D rendering cheaper than product photography?" en lugar de la de Blender gratis, que repite la apertura. La fuente de la licencia pasa al inicio de los pasos.
+- I. Precisión: los £450 de Navir valen si hay archivos CAD, y la comparación de £140 con £1.060 es sin impuestos.
+- J. Enlace a `product-photography-cost`, en el PR de esa guía.
+
+**Reparto entre páginas**
+
+| Página                                 | Su trabajo                                             | Roce                                                                                      |
+| -------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `3d-product-rendering`                 | Precio de la **imagen** y cómo hacerla desde un modelo |                                                                                           |
+| `3d-modeling-cost`                     | Precio del **modelo**                                  | Aquí el modelo es una columna y un enlace. Bien así                                       |
+| `blender-mcp-product-workflow`         | Que un agente monte la escena                          | Aquí, a mano. No nombrar MCP en ningún H2                                                 |
+| `white-background-product-photography` | Fondo blanco con cámara                                | El H2 actual no dice que es Blender (propuesta E)                                         |
+| `product-photography-lighting`         | Luces reales                                           | El H2 actual sirve para las dos (propuesta E)                                             |
+| `product-photography-cost`             | Precio de la **foto**, con quince estudios             | Aquí solo Martin Edwards. No añadir más fotógrafos ni usar "photography pricing" en un H2 |
+
+**Slugs, títulos y descripciones.** Se confirman los seis slugs del brief.
+
+| Idioma | Slug                         | Título (H1)                                                           |
+| ------ | ---------------------------- | --------------------------------------------------------------------- |
+| en     | `3d-product-rendering`       | 3D product rendering: price per image and Blender steps (propuesta A) |
+| es     | `render-de-producto`         | Render de producto: precio por imagen y pasos en Blender              |
+| de     | `3d-produktvisualisierung`   | 3D-Produktvisualisierung: Kosten pro Bild und Anleitung               |
+| fr     | `rendu-3d-produit`           | Rendu 3D de produit : prix par image et étapes dans Blender           |
+| it     | `rendering-prodotto`         | Rendering di prodotto: costo per immagine e guida a Blender           |
+| pt-PT  | `renderizacao-3d-de-produto` | Renderização 3D de produto: preços e passos no Blender                |
+
+- en: `What 3D product rendering costs per image in four public price lists, when a photo is the better choice, and how to render your own product in Blender.`
+- es: `Cuánto cuesta un render de producto en cuatro tarifas públicas, cuándo conviene más una foto y cómo hacer tu primer render en Blender, paso a paso.`
+- de: `Was eine 3D-Produktvisualisierung pro Bild kostet, laut vier Preislisten, wann ein Foto besser ist und wie du dein Produkt selbst in Blender renderst.`
+- fr: `Ce que coûte un rendu 3D de produit dans quatre grilles tarifaires publiques, quand préférer une photo et comment faire ton premier rendu dans Blender.`
+- it: `Quanto costa un rendering di prodotto in quattro listini pubblici, quando conviene una foto e come fare il tuo primo rendering in Blender, passo passo.`
+- pt-PT: `Quanto custa a renderização 3D de um produto em quatro tabelas de preços públicas, quando compensa uma fotografia e como fazer a primeira no Blender.`
+
+El alemán dice "Anleitung" porque "Blender-Schritte" suena traducido; Blender va en la descripción. En portugués, el texto debe usar también "render 3D", que es como lo dice la guía de Blender MCP.
+
+**Enlaces hacia esta guía**, tres por idioma, puestos el 26-dic-2026. Son los tres del brief: siguen encajando y no habían recibido enlaces en las últimas guías. Hasta el 2 de febrero salen como texto y las frases se entienden igual:
+
+- `3d-modeling-cost`, "What are you paying for?": párrafo propio al final. El modelo y la imagen se piden en líneas distintas.
+- `blender-mcp-product-workflow`, "What should the first instructions say?": párrafo propio al final, para elegir a mano la luz y las muestras.
+- `product-photography-lighting`, "Why does lighting matter for a 3D model too?": párrafo propio tras los dos fallos de luz.
+
+**Enlaces internos que salen, para traducir**
+
+| en                                            | es                                             | de                                              | fr                                        | it                                            | pt                                           |
+| --------------------------------------------- | ---------------------------------------------- | ----------------------------------------------- | ----------------------------------------- | --------------------------------------------- | -------------------------------------------- |
+| `/learn/3d-modeling-cost`                     | `/es/guias/cuanto-cuesta-un-modelo-3d`         | `/de/ratgeber/kosten-3d-modell-erstellen`       | `/fr/guides/prix-modelisation-3d-produit` | `/it/guide/costo-modello-3d-prodotto`         | `/pt/guias/custo-modelo-3d-de-produto`       |
+| `/learn/blender-mcp-product-workflow`         | `/es/guias/blender-mcp-flujo-producto`         | `/de/ratgeber/blender-mcp-claude`               | `/fr/guides/blender-mcp-claude`           | `/it/guide/blender-mcp-claude`                | `/pt/guias/blender-mcp-claude`               |
+| `/learn/product-photography-lighting`         | `/es/guias/iluminacion-fotografia-de-producto` | `/de/ratgeber/beleuchtung-produktfotografie`    | `/fr/guides/eclairage-photo-produit`      | `/it/guide/illuminazione-fotografia-prodotto` | `/pt/guias/iluminacao-fotografia-de-produto` |
+| `/learn/white-background-product-photography` | `/es/guias/fotografia-producto-fondo-blanco`   | `/de/ratgeber/produktfotos-weisser-hintergrund` | `/fr/guides/photos-produit-fond-blanc`    | `/it/guide/foto-prodotto-sfondo-bianco`       | `/pt/guias/fotografias-produto-fundo-branco` |
+| `/learn/how-to-make-a-3d-model`               | `/es/guias/como-hacer-un-modelo-3d`            | `/de/ratgeber/3d-modell-erstellen`              | `/fr/guides/comment-faire-un-modele-3d`   | `/it/guide/come-creare-un-modello-3d`         | `/pt/guias/como-criar-um-modelo-3d`          |
+| `/#try`                                       | `/es#try`                                      | `/de#try`                                       | `/fr#try`                                 | `/it#try`                                     | `/pt#try`                                    |
+| `/pricing`                                    | `/es/precios`                                  | `/de/preise`                                    | `/fr/tarifs`                              | `/it/prezzi`                                  | `/pt/precos`                                 |
+
+Las siete existen en los seis idiomas, así que de, fr, it y pt no necesitan ningún arreglo. No añadir `/3d-viewer`, `/3d-converter` ni `/models`: solo existen en inglés y español.
+
+**Botones de Easy Render**, copiados de `apps/web/messages`:
+
+| en                | es                  | de                       | fr                 | it                 | pt                      |
+| ----------------- | ------------------- | ------------------------ | ------------------ | ------------------ | ----------------------- |
+| Upload a photo    | Subir una foto      | Foto hochladen           | Importer une photo | Carica una foto    | Carregar uma fotografia |
+| Correct the views | Corregir las vistas | Ansichten korrigieren    | Corriger les vues  | Correggi le viste  | Corrigir as vistas      |
+| Fix one view      | Corregir una vista  | Eine Ansicht korrigieren | Corriger une vue   | Correggi una vista | Corrigir uma vista      |
+| Create 3D model   | Crear modelo 3D     | 3D-Modell erstellen      | Créer le modèle 3D | Crea il modello 3D | Criar o modelo 3D       |
+| Size              | Tamaño              | Größe                    | Taille             | Dimensioni         | Tamanho                 |
+
+**Fuentes, comprobadas el 26-dic-2026.** Las doce abren y los precios coinciden con la guía. La página de Martin Edwards rechazó una comprobación automática (403) y se leyó con otra herramienta: que alguien la abra a mano antes de publicar. En las traducciones cambia el idioma:
+
+- Google: `support.google.com/merchants/answer/6324350?hl={es,de,fr,it,pt-PT}`, como en las demás guías.
+- Etsy: `help.etsy.com/hc/{es,de,fr,it,pt}/articles/115015663347`.
+- Blender: `docs.blender.org/manual/{es,de,fr,it,pt}/latest/…`. Abren; puede haber partes sin traducir.
+- Lampyre: `www.lampyre.net/tarifs/` en francés. Navir, Render Roll, Marjoram, 3Dstudio.co y Martin Edwards, en inglés en todos los idiomas y con sus monedas sin convertir.
+
+**Enlaces a estudios y `nofollow`.** `lib/blog/markdown.tsx` pone `noopener noreferrer` en todos los enlaces externos y no tiene forma de marcar uno como `nofollow`. Las otras guías enlazan igual a Meshy, Tripo o Brandboom. Google dice que un enlace editorial normal no necesita `rel`, y reserva `sponsored` para los pagados. Aquí son fuentes de un precio, así que no hace falta. Cambiaría si algún estudio pagara o hubiera afiliación.
+
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+27 dic 2026, revisor independiente: FAIL con seis puntos, todos aplicados tal como los propuso (PASS condicionado a ello). Siguió los pasos por script en Blender 5.2.3 con otros dos modelos.
+
+1. Tras importar, el producto era un punto en la pantalla y las medidas de un modelo en varias partes eran las de una sola: **Frame Selected**, visor para la medida total y cómo mover la vista en un portátil.
+2. Cámara y luz: giros con **Orbit Right** y **Orbit Up**, alejar la cámara, y la luz ya está seleccionada.
+3. El campo se llama **View** dentro de **Color Management**, no «View Transform».
+4. La comparación con la foto usaba solo la tarifa más cara: ahora da los dos extremos.
+5. Faltaba pulsar **Save size** en nuestra app.
+6. Un producto blanco puede necesitar la luz a 0.
+
+El objeto de prueba final son unos auriculares modelados para la guía, no la butaca de «First-hand data». Sin comprobar: Windows, un equipo sin tarjeta gráfica y los pasos hechos a mano con ratón.
+
+## Native review
+
+27 dic 2026. Un revisor nativo por idioma, distinto de quien tradujo: es, de, fr, it y pt en PASS. Cambios tardíos del inglés, ya en los seis: ángulo de la cámara explicado, confirmar al borrar el cubo, qué es «hardware» para Google, rango completo de Lampyre, pestañas de Blender con icono y qué es un archivo CAD.
+
+Antes de publicar (semana del 2 de febrero): reabrir las cuatro tarifas y la de Martin Edwards (esta, a mano: rechazó un acceso automático). Opcional: añadir un estudio español con tarifa publicada.

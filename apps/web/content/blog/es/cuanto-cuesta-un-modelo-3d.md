@@ -30,6 +30,8 @@ Compara presupuestos sobre una misma entrega: el producto, sus variantes, el vis
 
 Esa misma página fija la entrega para una tienda Shopify: un GLB de unos 4 MB y nunca de más de 15 MB. Pon esas cifras en el encargo, porque aligerar después un archivo pesado también es trabajo que se paga.
 
+El modelo es un trabajo y cada imagen que sale de él es otro. Si también necesitas imágenes fijas, pídelas en una línea aparte y compara [el precio por imagen de un render de producto](/es/guias/render-de-producto).
+
 ## ¿Cuánto cuesta el tiempo de un modelador 3D?
 
 La mayoría de los modeladores presupuestan por modelo, pero el precio sale de las horas. Una referencia con fecha ayuda a valorarlo. La [Oficina de Estadísticas Laborales de Estados Unidos](https://www.bls.gov/ooh/arts-and-design/multimedia-artists-and-animators.htm) da un salario mediano de 102.030 dólares al año, o 49,06 dólares la hora, para artistas de efectos especiales y animadores en mayo de 2025.

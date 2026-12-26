@@ -1,4 +1,5 @@
 import { stagingPlacementFlow } from './3d-furniture-models-home-staging';
+import { lightSetup } from './3d-product-rendering';
 import { aiEditRisk, aiReviewLoop } from './ai-product-photography';
 import { qrLinkPath, qrPrintAnatomy } from './ar-qr-code';
 import { arPilotLoop, retailArTypes } from './augmented-reality-in-retail';
@@ -85,4 +86,5 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'sketch-route': sketchRoute,
   'scan-photos-or-one-photo': scanPhotosOrOnePhoto,
   'obj-links': objLinks,
+  'light-setup': lightSetup,
 };

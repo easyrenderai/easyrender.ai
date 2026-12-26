@@ -91,6 +91,8 @@ Dá ao Claude uma operação por mensagem e pede-lhe que diga o que mudou. Estas
 
 Depois de cada passo, observa antes de continuar. Pede uma captura do viewport, ou lê tu o Outliner, e compara a lista de objetos com o que esperavas. Um passo que acrescenta três objetos quando pediste um é motivo para anular, não para continuar.
 
+A luz e as 96 amostras são um ponto de partida. Para as escolheres tu, [faz a renderização do produto à mão no Blender](/pt/guias/renderizacao-3d-de-produto) com uma só luz e verifica a sombra a 100%.
+
 ## O que é que o Claude nunca deve mudar?
 
 O ficheiro do produto é o resultado aprovado, por isso o trabalho na cena não lhe pode tocar. Põe essa regra na primeira mensagem e confirma-a no fim com os números que anotaste na importação.

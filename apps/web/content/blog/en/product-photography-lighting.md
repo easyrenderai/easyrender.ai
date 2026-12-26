@@ -76,6 +76,8 @@ The same photo can become a 3D model, and an image-to-3D tool reads shape from t
 
 Two lighting faults cost the most. A hard reflection on a glossy bowl can read as a pattern on the surface rather than a reflection, and a clipped highlight on a cream lampshade leaves no texture to read in that area. Fix both at the shoot with a larger source and a lower exposure.
 
+Once you have the model, light still matters. When you [light a 3D product render](/learn/3d-product-rendering), a larger light also gives a softer shadow, and you can move it without shooting again.
+
 Easy Render checks each photo before any credits are spent and rejects a flat, single-colour image, so a badly lit frame never costs a model. The free angle preview then shows whether the shape held. [How to make a 3D model from photos](/learn/how-to-make-a-3d-model-from-photos) shows the steps, and [how to make a 3D model](/learn/how-to-make-a-3d-model) compares every other route.
 
 The [Easy Render models page](/models) explains which models turn the photo into the sheet and the 3D file. For the rest of the gallery, see [product photography for ecommerce](/learn/product-photography-for-ecommerce), and for a backdrop that stays white without losing pale edges, see [white background product photography](/learn/white-background-product-photography).

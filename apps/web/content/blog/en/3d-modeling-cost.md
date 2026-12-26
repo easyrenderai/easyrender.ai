@@ -30,6 +30,8 @@ Compare fees against one specific deliverable: the product, its variants, the ta
 
 That same page sets the deliverable for a Shopify store: one GLB of about 4 MB, and never more than 15 MB. Put those numbers in the brief, because cutting a heavy file down afterwards is paid work too.
 
+The model is one job and each picture made from it is another. If you also need still images, ask for them on a separate line and compare [the price per image of a 3D product render](/learn/3d-product-rendering).
+
 ## What does a 3D modeller's time cost?
 
 Most modellers quote per model, but the quote is built from hours. A dated reference helps you sanity-check it. The [US Bureau of Labor Statistics](https://www.bls.gov/ooh/arts-and-design/multimedia-artists-and-animators.htm) gives a median wage of 102,030 US dollars a year, or 49.06 dollars an hour, for special effects artists and animators in May 2025.
