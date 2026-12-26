@@ -13,6 +13,7 @@ import {
   EXPORT_FORMATS,
   type ExportFormat,
   extensionOf,
+  missingMaterialFiles,
   pickModelFile,
   VIEWER_ACCEPT,
   VIEWER_FORMATS,
@@ -21,7 +22,18 @@ import {
 } from '@/lib/viewer/formats';
 import { handOffFiles } from '@/lib/viewer/handoff';
 
-type Picked = { files: File[]; main: File; format: ViewerFormat };
+type Picked = {
+  files: File[];
+  main: File;
+  format: ViewerFormat;
+  /** The .mtl files an OBJ names that were not dropped with it. */
+  missingMaterials: string[];
+};
+
+// An OBJ names its .mtl in the first lines, before any geometry: no need to read the whole file.
+const OBJ_HEAD_BYTES = 64 * 1024;
+// STL and PLY carry the shape alone, so nothing is lost by converting to them without the .mtl.
+const hasMaterials = (format: ExportFormat) => format !== 'stl' && format !== 'ply';
 
 type Failure =
   | { kind: 'unsupported'; extension: string }
@@ -78,7 +90,7 @@ export function FileConverter({ intro, viewerHref }: { intro: ReactNode; viewerH
     setJob(next);
   }
 
-  function choose(files: File[]) {
+  async function choose(files: File[]) {
     if (files.length === 0) return;
     const model = pickModelFile(files);
     if (!model) {
@@ -94,9 +106,19 @@ export function FileConverter({ intro, viewerHref }: { intro: ReactNode; viewerH
       reset({ status: 'error', failure: { kind: 'tooLarge' } });
       return;
     }
-    setPicked({ files, main: model.file, format: model.format });
+    setPicked({ files, main: model.file, format: model.format, missingMaterials: [] });
     setTarget(defaultTarget(model.format));
     reset();
+    if (model.format !== 'obj') return;
+    // A file that cannot be read fails the conversion itself, with its own message.
+    const head = await model.file
+      .slice(0, OBJ_HEAD_BYTES)
+      .text()
+      .catch(() => '');
+    const missingMaterials = missingMaterialFiles(head, files);
+    setPicked((current) =>
+      current?.main === model.file ? { ...current, missingMaterials } : current,
+    );
   }
 
   async function convert() {
@@ -147,7 +169,7 @@ export function FileConverter({ intro, viewerHref }: { intro: ReactNode; viewerH
     event.preventDefault();
     dragDepth.current = 0;
     setDragging(false);
-    choose(Array.from(event.dataTransfer.files));
+    void choose(Array.from(event.dataTransfer.files));
   }
 
   const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
@@ -231,6 +253,12 @@ export function FileConverter({ intro, viewerHref }: { intro: ReactNode; viewerH
                 </div>
               </fieldset>
 
+              {picked.missingMaterials.length > 0 && hasMaterials(target) && (
+                <p role="status" className="text-sm text-muted-foreground">
+                  {t('missingMaterials', { files: picked.missingMaterials.join(', ') })}
+                </p>
+              )}
+
               {isWorking ? (
                 <ol role="status" className="space-y-2">
                   <Step state={job.stage === 'reading' ? 'active' : 'done'}>
@@ -307,7 +335,7 @@ export function FileConverter({ intro, viewerHref }: { intro: ReactNode; viewerH
           const files = Array.from(event.target.files ?? []);
           // Reset so picking the same file again still fires a change.
           event.target.value = '';
-          choose(files);
+          void choose(files);
         }}
       />
 
