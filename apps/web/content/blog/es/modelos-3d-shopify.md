@@ -12,7 +12,7 @@ keyword: "modelos 3d shopify"
 cta: "Sube la foto de un producto, revisa gratis la vista previa de ángulos y añade después el GLB a un producto en borrador de Shopify."
 ---
 
-Para añadir un modelo 3D a un producto de Shopify, sube un archivo GLB o USDZ en la sección de contenido multimedia del producto, en el administrador. Shopify acepta archivos de hasta 500 MB y optimiza cualquier modelo de más de 15 MB. Tu tema tiene que admitir medios 3D, y una foto clara debe seguir la primera en la galería.
+Para añadir un modelo 3D a un producto de Shopify, sube un archivo GLB o USDZ en la sección Multimedia del producto, en el panel de control. Shopify acepta archivos de hasta 500 MB y optimiza cualquier modelo de más de 15 MB. Tu tema tiene que admitir medios 3D, y una foto clara debe seguir la primera en la galería.
 
 ![Una caja de envío abierta dibujada mitad en cartón verde y mitad en arcilla gris mate con una malla blanca, sobre fondo oscuro](/blog/illustrations/shopify-3d-models/hero.webp "Ilustración, no un resultado de Easy Render: una caja de envío abierta dibujada en cartón verde por un lado y como malla de arcilla por el otro.")
 
@@ -47,15 +47,17 @@ El peso decide cuánto espera el comprador. Shopify optimiza todo lo que pase de
 | Si el procesamiento ha terminado           | Contenido multimedia del producto en borrador |
 | Miniatura y posición en la galería         | Vista previa del tema de la tienda            |
 
-## ¿Cómo añades el modelo en el administrador de Shopify?
+## ¿Cómo añades el modelo en el panel de control de Shopify?
 
-1. En el administrador de Shopify, abre Productos y elige uno. Para la primera prueba, pon su estado en Borrador, así los compradores no lo ven todavía.
-2. En la sección de contenido multimedia, sube el archivo GLB o USDZ con el botón de subida o arrástralo encima. En la app móvil de Shopify, el icono + de esa misma sección añade contenido.
+1. En el panel de control de Shopify, abre **Productos** y elige uno. Para la primera prueba, duplícalo y deja la copia en **Borrador**. No cambies el estado del original, porque dejaría de estar a la venta.
+2. En la sección **Multimedia**, haz clic en **Subir nuevo** y elige el archivo GLB o USDZ, o arrástralo encima. En la app móvil de Shopify, el icono + de esa misma sección añade contenido.
 3. Espera a que termine el procesamiento y guarda el producto.
 4. Arrastra una foto clara a la primera posición. Ese elemento destacado sale en las colecciones, el carrito y el pago, donde un modelo que gira no ayuda.
 5. Abre la vista previa del producto, selecciona el modelo en la galería y gíralo para ver la trasera y la base.
 
 Si Shopify rechaza la subida, compara primero el formato y el peso con la tabla de arriba. Después vuelve a abrir el archivo en tu visor, porque un GLB que no se abre ahí tampoco se procesará en Shopify.
+
+Si no sabes qué productos siguen sin modelo, un asistente de IA puede darte la lista. [Qué MCP de Shopify conectar](/es/guias/shopify-mcp) explica cómo hacerlo con acceso de solo lectura; el GLB lo sigues subiendo tú, con los pasos de arriba.
 
 ## ¿Tu tema muestra modelos 3D?
 
@@ -63,14 +65,14 @@ La subida puede funcionar y la tienda seguir sin enseñar nada. La [página de S
 
 Busca en las características del tema «contenido multimedia» o «modelos 3D» antes de culpar al archivo. Una plantilla de producto personalizada o muy retocada puede mostrar solo imágenes, así que prueba esa plantilla y no la del tema por defecto.
 
-| Síntoma                                             | Dónde revisar                                                     |
-| --------------------------------------------------- | ----------------------------------------------------------------- |
-| La subida se rechaza                                | Formato y límites de archivo                                      |
-| Se abre en el administrador pero falta en la tienda | Compatibilidad del tema con medios 3D y su versión                |
-| Funciona el visor, pero no se abre la RA            | El dispositivo, el navegador y el archivo procesado               |
-| Sale el modelo antes que la foto principal          | El orden en el contenido multimedia                               |
-| El acabado cambia al abrir el modelo                | Compara el archivo original con el procesado bajo una luz similar |
-| El modelo tarda en el móvil                         | El peso de descarga y cuánto tarda en poder girarse               |
+| Síntoma                                                 | Dónde revisar                                                     |
+| ------------------------------------------------------- | ----------------------------------------------------------------- |
+| La subida se rechaza                                    | Formato y límites de archivo                                      |
+| Se abre en el panel de control, pero falta en la tienda | Compatibilidad del tema con medios 3D y su versión                |
+| Funciona el visor, pero no se abre la RA                | El dispositivo, el navegador y el archivo procesado               |
+| Sale el modelo antes que la foto principal              | El orden en el contenido multimedia                               |
+| El acabado cambia al abrir el modelo                    | Compara el archivo original con el procesado bajo una luz similar |
+| El modelo tarda en el móvil                             | El peso de descarga y cuánto tarda en poder girarse               |
 
 ## ¿Cómo abre el comprador el modelo en RA?
 

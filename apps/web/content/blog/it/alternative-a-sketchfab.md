@@ -70,6 +70,8 @@ Ospitare il file da te sostituisce la piattaforma con due pezzi: il file su un h
 4. **Caricalo tardi.** `loading="lazy"` aspetta che il visualizzatore si avvicini allo schermo, così un modello più in basso nella pagina non rallenta la prima vista.
 5. **Attiva l’AR.** L’attributo `ar` aggiunge il pulsante AR. Il valore predefinito di `ar-modes` è `webxr scene-viewer quick-look`, e senza `ios-src` model-viewer genera al volo uno USDZ quando si preme il pulsante.
 
+Il codice di questi passi, pronto da copiare, è nella guida su [come inserire un modello 3D nel tuo sito](/it/guide/inserire-modello-3d-sito-web). Lì trovi anche che cosa permettono WordPress, Wix, Squarespace e Webflow e che cosa controllare se il modello non si vede.
+
 Calcola un pomeriggio su un tema che conosci e una giornata se non ne hai mai modificato uno. Il costo dopo è la manutenzione: aggiorni il file e ricontrolli la pagina dopo ogni aggiornamento del tema o della libreria.
 
 ## Come confronti le opzioni con lo stesso file?

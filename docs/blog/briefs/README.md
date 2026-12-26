@@ -23,3 +23,16 @@ rewriting the posts, and recorded as `PASS` or `GAPS` rather than `BACK TO STAGE
 to fix are listed in each brief and have not been applied.
 
 On 11-nov-2026 the seven briefs were updated with a live SERP read (WebSearch and official pages, no Ahrefs units). Each brief now has a `Live SERP read (11-nov-2026)` section under the original SERP gaps.
+
+Thirteen briefs were written on 24-dic-2026, before any draft. They have no publication date yet,
+and each one lists what is still missing under `PENDIENTE`:
+
+- Stores and selling: [line-sheet](line-sheet.md), [ar-qr-code](ar-qr-code.md),
+  [augmented-reality-in-retail](augmented-reality-in-retail.md),
+  [embed-3d-model](embed-3d-model.md), [furniture-store-seo](furniture-store-seo.md)
+- Agents: [shopify-mcp](shopify-mcp.md), [chatgpt-3d-model](chatgpt-3d-model.md)
+- Making and files: [sketch-to-3d-model](sketch-to-3d-model.md),
+  [lidar-vs-photo](lidar-vs-photo.md), [obj-file](obj-file.md),
+  [3d-product-rendering](3d-product-rendering.md)
+- Photos: [product-photography-cost](product-photography-cost.md),
+  [label-ai-product-images](label-ai-product-images.md)

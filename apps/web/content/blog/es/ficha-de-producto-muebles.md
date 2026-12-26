@@ -42,7 +42,7 @@ Las pruebas de usabilidad de Baymard sobre [imágenes de medidas](https://baymar
 4. **Añade las medidas que deciden la compra.** Altura y fondo de asiento en sillas y sofás, altura libre bajo el tablero en un escritorio, fondo con puertas o cajones abiertos en un aparador, medida del colchón en una cama.
 5. **Separa el mueble de sus bultos.** Indica cada caja si llega en varias, porque una escalera limita la caja, no el mueble montado.
 
-Escribe el texto alternativo de la imagen de medidas con las propias medidas, para que un lector de pantalla reciba los mismos datos. Comprueba cada cifra con la ficha del proveedor o con un metro; un fondo equivocado se paga con una devolución.
+Escribe el texto alternativo de la imagen de medidas con las propias medidas, para que un lector de pantalla reciba los mismos datos. Comprueba cada cifra con la ficha o el [catálogo mayorista del proveedor](/es/guias/line-sheet-catalogo-mayorista), o con un metro; un fondo equivocado se paga con una devolución.
 
 | Tipo de mueble   | Medidas que añadir a ancho, fondo y alto                  | Para qué las necesita el cliente                 |
 | ---------------- | --------------------------------------------------------- | ------------------------------------------------ |

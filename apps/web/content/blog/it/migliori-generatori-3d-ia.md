@@ -29,6 +29,8 @@ Sei criteri coprono quasi tutto il lavoro sui prodotti. Verificali nella documen
 - **Controllo prima di pagare.** Se puoi vedere il prodotto da più angolazioni prima che venga costruito il modello completo.
 - **Licenza.** Di chi è il risultato, se un piano gratuito permette l’uso commerciale e dove il modello si può usare legalmente.
 
+Se usi già ChatGPT, Claude o Gemini, per una forma semplice potresti non aver bisogno di un generatore. [Che cosa sa fare oggi ChatGPT in 3D](/it/guide/chatgpt-modelli-3d) spiega quando basta uno script e quando conviene partire da una foto.
+
 ## Quali generatori vale la pena provare per primi?
 
 Ecco cinque candidati con punti di forza diversi, descritti dalla loro documentazione, letta il 2 dicembre 2026. È una rosa da provare, non una classifica: non abbiamo provato tutti e cinque sullo stesso prodotto, quindi nessuna riga è un giudizio sulla qualità.

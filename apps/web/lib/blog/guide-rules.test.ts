@@ -15,7 +15,7 @@ import {
   schemaImage,
 } from './images';
 import { heroSource, Markdown, parseBlocks, sections } from './markdown';
-import { type BlogPost, readPosts } from './posts';
+import { type BlogPost, readPosts, withoutCode } from './posts';
 
 // Stage 5 of the blog pipeline (docs/blog/PIPELINE.md): the rules every guide is built to, checked
 // on every push so a guide that skips one cannot be merged. They apply to every guide in every
@@ -56,7 +56,7 @@ const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 
 /** The prose of a body, without picture lines and table rows, for the creatives ratio. */
 const textOnly = (body: string) =>
-  body
+  withoutCode(body)
     .split('\n')
     .filter((line) => !parseImage(line) && !/^\|/.test(line.trim()))
     .join('\n');

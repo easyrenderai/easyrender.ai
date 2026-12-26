@@ -49,13 +49,15 @@ Le poids décide du temps d’attente de tes clients. Shopify optimise tout ce q
 
 ## Comment ajouter le modèle dans l’interface Shopify ?
 
-1. Dans l’interface administrateur Shopify, ouvre **Produits** et choisis un produit. Pour le premier essai, passe son statut en **Brouillon** afin que tes clients ne le voient pas encore.
+1. Dans l’interface administrateur Shopify, ouvre **Produits** et choisis un produit. Pour le premier essai, duplique-le et mets la copie en **Brouillon**, sans toucher à l’original : un produit passé en brouillon n’est plus en vente.
 2. Dans la section des médias, importe le fichier GLB ou USDZ avec le bouton d’import ou glisse-le sur la section. Dans l’application mobile Shopify, l’icône + de la même section ajoute des médias.
 3. Attends la fin du traitement, puis enregistre le produit.
 4. Fais glisser une photo claire en première position. Ce média principal s’affiche dans les collections, le panier et le paiement, là où un modèle qui tourne n’aide pas.
 5. Ouvre l’aperçu du produit, sélectionne le modèle dans la galerie et fais-le tourner jusqu’à l’arrière et au dessous.
 
 Si Shopify refuse l’import, compare d’abord le format et le poids avec le tableau ci-dessus. Rouvre ensuite le fichier dans ta visionneuse : un GLB qui ne s’y ouvre pas ne sera pas traité par Shopify non plus.
+
+Si tu ne sais pas quels produits n’ont pas encore de modèle, un assistant IA peut t’en donner la liste. [Quel serveur MCP Shopify connecter](/fr/guides/shopify-mcp) explique comment le faire en lecture seule ; le GLB, lui, s’ajoute toujours à la main, avec les étapes ci-dessus.
 
 ## Ton thème affiche-t-il les modèles 3D ?
 

@@ -96,6 +96,8 @@ O custo de cada qualidade de construção está nos [preços do Easy Render](/pt
 
 Na primeira versão, faz a consulta periódica do estado com nós normais do n8n, fora de uma conversa livre com o agente. Guarda o ID do render, usa uma espera limitada e para quando o modelo estiver pronto ou a tentativa falhar. Assim a recuperação não depende da forma como o modelo redige a resposta.
 
+Para poucos produtos, talvez nem precises de um fluxo. [Como ligar o Claude à Shopify com MCP](/pt/guias/shopify-mcp) leva para um chat a mesma pré-visualização, a mesma aprovação e o mesmo teto de créditos, e esclarece quem carrega o GLB final.
+
 ## O que deve o agente devolver a quem fez o pedido?
 
 Devolve a referência de origem, o ID do render guardado, o estado atual e a ação seguinte. Indica que uma ligação privada ao visualizador exige acesso de proprietário. Se o destinatário precisar de um ficheiro, usa um passo de descarga autenticado.

@@ -227,6 +227,7 @@ describe('readingMinutes', () => {
     expect(readingMinutes(words(230))).toBe(1);
     expect(readingMinutes(words(231))).toBe(2);
     expect(readingMinutes(words(2300))).toBe(10);
+    expect(readingMinutes(`${words(230)}\n\n\`\`\`html Tag\n${words(400)}\n\`\`\``)).toBe(1);
   });
 
   it('counts the words a reader reads, not image lines, link targets or markup', () => {

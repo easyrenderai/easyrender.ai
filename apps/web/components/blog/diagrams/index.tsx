@@ -2,7 +2,9 @@ import { stagingPlacementFlow } from './3d-furniture-models-home-staging';
 import { aiEditRisk, aiReviewLoop } from './ai-product-photography';
 import { generatorFairTest } from './best-ai-3d-model-generators';
 import { blenderMcpHandoff } from './blender-mcp-product-workflow';
+import { assistant3dRoutes } from './chatgpt-3d-model';
 import { sideboardPhotoPick, storeFiles } from './ecommerce';
+import { embedRequestOrder } from './embed-3d-model';
 import { glbAnatomy, quickLookPath, usdzAnatomy } from './formats';
 import { finishVariantSync, furniturePageLayout } from './furniture-product-page-best-practices';
 import { glbUsdzPairing } from './glb-vs-usdz';
@@ -12,6 +14,7 @@ import {
 } from './import-furniture-models-into-sketchup';
 import { jewelryFocusStack, jewelryLightSetup } from './jewelry-photography';
 import type { Diagram } from './kit';
+import { deliveryTermsHandover, lineSheetAnatomy } from './line-sheet';
 import { geometryOrTexture, silhouetteSegments } from './low-poly-vs-high-poly';
 import { blockoutSideTable, methodDecisionTree, photogrammetryRings } from './methods';
 import { catalogRowStates } from './n8n-batch-3d-catalog';
@@ -19,6 +22,7 @@ import { objFbxPackages } from './obj-vs-fbx';
 import { imageTo3dPipeline, photoVsPhotogrammetry } from './photo-to-3d';
 import { cameraHeight, lensDistance, windowLightSetup } from './photography';
 import { shoeCameraHeight, shoeCameraPositions } from './shoe-photography';
+import { shopifyDraftVsActive, shopifyMcpSteps } from './shopify-mcp';
 import { hostedVsSelfHosted } from './sketchfab';
 import { listingTitle, vintageShotList } from './vintage';
 
@@ -60,4 +64,10 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'geometry-or-texture': geometryOrTexture,
   'silhouette-segments': silhouetteSegments,
   'generator-fair-test': generatorFairTest,
+  'line-sheet-anatomy': lineSheetAnatomy,
+  'delivery-terms-handover': deliveryTermsHandover,
+  'shopify-mcp-steps': shopifyMcpSteps,
+  'shopify-draft-vs-active': shopifyDraftVsActive,
+  'assistant-3d-routes': assistant3dRoutes,
+  'embed-request-order': embedRequestOrder,
 };

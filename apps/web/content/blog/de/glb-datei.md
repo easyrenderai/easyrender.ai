@@ -80,7 +80,7 @@ Ohne Betrachter zeigt `gltf-transform inspect` aus [glTF Transform](https://gltf
 
 ## Wofür wird eine GLB-Datei verwendet?
 
-Shopify nimmt GLB als Produktmedium an. Auf einer selbst gebauten Website zeigt die quelloffene Komponente [model-viewer](https://modelviewer.dev/) von Google eine GLB mit einem kurzen Codeabschnitt an. Drehen und Zoomen sind bereits enthalten.
+Shopify nimmt GLB als Produktmedium an. Auf einer selbst gebauten Website zeigt die quelloffene Komponente [model-viewer](https://modelviewer.dev/) von Google eine GLB mit einem kurzen Codeabschnitt an. Drehen und Zoomen sind bereits enthalten, und den Code samt Testseite findest du unter [GLB auf der eigenen Website anzeigen](/de/ratgeber/3d-modell-in-website-einbinden).
 
 Außerhalb des Onlinehandels ist GLB in Web-3D, Spielen und AR-Anwendungen verbreitet, weil es kompakt, offen und mit den meisten 3D-Programmen lesbar ist. Blender exportiert es ebenso wie die meisten Scan- und KI-Werkzeuge.
 

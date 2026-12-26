@@ -49,13 +49,15 @@ Die Dateigröße entscheidet, wie lange Kunden warten. Shopify optimiert alles �
 
 ## Wie lädst du das Modell im Shopify-Adminbereich hoch?
 
-1. Öffne im Shopify-Adminbereich **Produkte** und wähl ein Produkt aus. Setz für den ersten Test den Status auf **Entwurf**, damit Kunden es noch nicht sehen.
+1. Öffne im Shopify-Adminbereich **Produkte** und wähl ein Produkt aus. Nimm für den ersten Test ein Duplikat im Status **Entwurf**, denn das Original würde als Entwurf aus dem Verkauf verschwinden.
 2. Lade die GLB- oder USDZ-Datei im Bereich **Medien** über die Upload-Schaltfläche hoch oder zieh sie auf den Bereich. In der Shopify-App fügt das Plus-Symbol im selben Bereich Medien hinzu.
 3. Warte, bis die Verarbeitung fertig ist, und speichere das Produkt.
 4. Zieh ein klares Foto an die erste Stelle. Dieses Hauptmedium erscheint in Kollektionen, im Warenkorb und im Checkout, wo ein drehbares Modell nicht hilft.
 5. Öffne die Produktvorschau, wähl das Modell in der Galerie aus und dreh es bis zur Rückseite und Unterseite.
 
 Lehnt Shopify den Upload ab, vergleich zuerst Format und Größe mit der Tabelle oben. Öffne die Datei danach erneut in deinem Viewer, denn eine GLB, die sich dort nicht öffnen lässt, verarbeitet auch Shopify nicht.
+
+Weißt du nicht, welchen Produkten noch ein Modell fehlt, kann ein KI-Assistent sie dir auflisten. Wie das mit reinem Lesezugriff geht, zeigt der [Ratgeber zum Shopify-MCP-Server](/de/ratgeber/shopify-mcp). Die GLB lädst du weiterhin selbst hoch, mit den Schritten oben.
 
 ## Zeigt dein Theme 3D-Modelle an?
 

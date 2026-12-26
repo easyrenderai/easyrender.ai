@@ -1,3 +1,5 @@
+import type { ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { parseBlocks, renderInline, slugify, tableOfContents, tocOf } from './markdown';
 
@@ -34,6 +36,29 @@ describe('the markdown subset the guides are written in', () => {
       { kind: 'rule' },
       { kind: 'heading', level: 3, text: 'Fine print' },
     ]);
+  });
+
+  it('keeps a fenced code block exactly as written, with its label', () => {
+    const code = ['<style>', '  model-viewer { width: 100%; }', '', '## not a heading', '</style>'];
+    expect(
+      parseBlocks(['Paste this:', '```html The tag', ...code, '```', 'Then save.'].join('\n')),
+    ).toEqual([
+      { kind: 'paragraph', text: 'Paste this:' },
+      { kind: 'code', label: 'The tag', code: code.join('\n') },
+      { kind: 'paragraph', text: 'Then save.' },
+    ]);
+  });
+
+  it('labels a code block with its language when it has no label, and never swallows the guide', () => {
+    expect(parseBlocks('```bash\ncurl -sI\n```')).toEqual([
+      { kind: 'code', label: 'bash', code: 'curl -sI' },
+    ]);
+    // A fence that is never closed stays visible as text instead of eating the rest of the page.
+    expect(parseBlocks('```html\n<p>\n\n## Next').at(-1)).toEqual({
+      kind: 'heading',
+      level: 2,
+      text: 'Next',
+    });
   });
 
   it('starts a new block as soon as one begins, without a blank line', () => {
@@ -120,6 +145,20 @@ describe('the markdown subset the guides are written in', () => {
     expect(parseBlocks('| not | a table |')).toEqual([
       { kind: 'paragraph', text: '| not | a table |' },
     ]);
+  });
+
+  it('reads code inside bold and bold inside a link', () => {
+    const html = renderToStaticMarkup(
+      renderInline('**`src`:** see [**Copy URL**](https://example.com/help)'),
+    );
+    expect(html).toMatch(/^<strong><code[^>]*>src<\/code>:<\/strong> see /);
+    expect(html).toMatch(/<a [^>]*><strong>Copy URL<\/strong><\/a>$/);
+  });
+
+  it('keeps a link to a section of the same guide in the same tab', () => {
+    const [link] = renderInline('[the table](#the-table)') as [ReactElement<{ target?: string }>];
+    expect(link.props).toMatchObject({ href: '#the-table' });
+    expect(link.props.target).toBeUndefined();
   });
 
   it('shows a link to a guide that is not out yet as its text, and other links as links', () => {

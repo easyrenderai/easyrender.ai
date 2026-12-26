@@ -37,6 +37,8 @@ Le projet communautaire [MCP for Blender](https://github.com/ahujasid/blender-mc
 
 Les noms d’outils de Blender Lab viennent de sa [liste d’outils publiée](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), qui comprend aussi des outils en arrière-plan capables d’ouvrir un fichier `.blend` sans interface. Pour mettre en scène un produit, le connecteur officiel suffit : tu apportes le modèle, et Claude n’a besoin que de lire, d’exécuter du Python et de regarder.
 
+Chez Shopify, c’est un peu pareil : plusieurs serveurs portent le même nom. Si le modèle doit finir dans ta boutique, [le comparatif des serveurs MCP de Shopify](/fr/guides/shopify-mcp) t’indique lequel choisir et comment ajouter le GLB au produit.
+
 ## D’où vient le modèle du produit ?
 
 Le connecteur de scène dispose un modèle ; il ne décide pas de l’apparence de ton produit. Fabrique d’abord ce modèle à partir de la photo produit et valide-le avant que Blender n’entre en jeu. Séparer ces deux tâches garantit qu’une demande de mise en scène ne modifie jamais le produit en douce.
@@ -57,6 +59,8 @@ Une construction standard coûte {{renderCredits}} crédits, et `get_credits` re
 `get_render` exporte aussi en OBJ ou en FBX si ta chaîne en a besoin. Dans Claude Code, `claude mcp add --transport http easyrender https://easyrender.ai/api/mcp` ajoute le serveur et `/mcp` te connecte, comme l’explique [le guide MCP de Claude Code](https://code.claude.com/docs/fr/mcp).
 
 ![Qui fait quoi : le modèle du produit vient d’une photo et arrive sous forme de fichier, tu ouvres une copie de la scène, et Claude, avec un connecteur Blender, liste les objets, place, cadre, éclaire et rend](diagram:blender-mcp-handoff "Schéma, pas une capture d’écran : le modèle est fabriqué et validé d’abord, puis Claude ne modifie que la scène autour.")
+
+Pour une étagère ou une boîte toute simple dont tu connais les dimensions, Claude peut aussi écrire le script qui construit le modèle. [Créer un modèle 3D avec Claude ou ChatGPT](/fr/guides/chatgpt-modele-3d) te donne un prompt à copier et les dimensions mesurées sur le résultat.
 
 ## Comment préparer un premier test sans risque ?
 

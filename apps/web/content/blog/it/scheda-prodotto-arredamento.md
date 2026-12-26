@@ -42,7 +42,7 @@ I test di usabilità di Baymard sulle [immagini delle misure](https://baymard.co
 4. **Aggiungi le misure che decidono l’acquisto.** Altezza e profondità della seduta per sedie e divani, altezza sotto il piano per una scrivania, profondità con ante o cassetti aperti per una madia, misura del materasso per un letto.
 5. **Separa il mobile dai suoi colli.** Elenca ogni scatola quando la spedizione è in più colli, perché una scala limita la scatola, non il mobile montato.
 
-Scrivi il testo alternativo dell’immagine delle misure con le misure stesse, così un lettore di schermo riceve le stesse informazioni. Controlla ogni cifra con la scheda del fornitore o con il metro: una profondità sbagliata costa un reso.
+Scrivi il testo alternativo dell’immagine delle misure con le misure stesse, così un lettore di schermo riceve le stesse informazioni. Controlla ogni cifra con la scheda o la [line sheet del fornitore](/it/guide/line-sheet-catalogo-ingrosso), oppure con il metro: una profondità sbagliata costa un reso.
 
 | Tipo di mobile   | Misure da aggiungere a larghezza, profondità e altezza                 | Perché servono a chi compra                              |
 | ---------------- | ---------------------------------------------------------------------- | -------------------------------------------------------- |

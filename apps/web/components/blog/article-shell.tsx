@@ -129,6 +129,11 @@ export async function ArticleShell({
                 isLive={isLiveBlogLink(locale)}
                 locale={locale}
                 modelHint={modelHint}
+                codeLabels={{
+                  copyLabel: t('post.code.copy'),
+                  copiedLabel: t('post.code.copied'),
+                  errorLabel: t('post.code.copyError'),
+                }}
               />
             </div>
 

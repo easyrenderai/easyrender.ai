@@ -47,6 +47,8 @@ Abre a página do modelo num computador e confirma que o modelo no navegador, o 
 
 Depois lê o código QR com a câmara de um telemóvel e confirma o endereço antes de o abrires. Deve levar o produto e a variante, e tem de abrir sem início de sessão, porque nem o Quick Look nem o Scene Viewer conseguem carregar um ficheiro que esteja por trás de um.
 
+O mesmo link funciona em papel se venderes a lojas. O tamanho de impressão e a margem branca do código estão em [como pôr um código QR por peça no catálogo para revendedores](/pt/guias/catalogo-por-grosso).
+
 ## Passo 2: abre a página no telemóvel
 
 No telemóvel, a página mostra primeiro o modelo no navegador e um botão para abrir a câmara. Nas páginas públicas de modelo do Easy Render, o botão Ver na tua casa fica por baixo do modelo. Num telemóvel que ainda não abriu o site em português, a página surge em inglês e o botão diz View in your room.

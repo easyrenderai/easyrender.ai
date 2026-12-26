@@ -89,6 +89,8 @@ KI-Werkzeuge erzeugen ein Modell aus einem Foto, das heißt Bild-zu-3D, oder aus
 
 Das Grundprinzip ist bei diesen Werkzeugen ähnlich: ein scharfes Foto des ganzen Objekts vor schlichtem Hintergrund, dann die Prüfung der verdeckten Seiten, bevor du das Ergebnis behältst. Wie du so ein Foto machst, mit Licht, Hintergrund und Blickwinkel, steht in [Produktfotografie im Onlineshop](/de/ratgeber/produktfotografie-onlineshop).
 
+Chat-Assistenten sind ein Fall für sich. [Kann ChatGPT 3D-Modelle erstellen?](/de/ratgeber/chatgpt-3d-modelle) erklärt die drei Wege, auf denen sie dir helfen können, und warum ein Skript besser zu einem schlichten Regal passt als zu einem Polstersessel.
+
 ![Eine matte Steinzeugvase auf ihrem Katalogfoto, frontal vor weißem Hintergrund](/showcase/vase.jpg "Das eine Foto.")
 ![Das 3D-Modell, das Easy Render aus diesem Foto gebaut hat, eine helle Steinzeugvase in einem Viewer, die sich drehen lässt](/showcase/vase.glb "Das Modell, das Easy Render daraus gebaut hat, über ein kostenloses Ansichtsblatt, Texturen für diese Seite komprimiert: 16.708 Dreiecke. Dreh es und prüf die Rückseite, die das Foto nie gezeigt hat.")
 

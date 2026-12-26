@@ -70,6 +70,8 @@ L’auto-hébergement remplace la plateforme par deux éléments : le fichier, 
 4. **Charge-le tard.** `loading="lazy"` attend que la visionneuse approche de l’écran, si bien qu’un modèle placé plus bas ne ralentit pas le premier affichage.
 5. **Active la réalité augmentée.** L’attribut `ar` ajoute le bouton. La valeur par défaut de `ar-modes` est `webxr scene-viewer quick-look`, et sans `ios-src`, model-viewer génère un USDZ à la volée quand on appuie sur le bouton.
 
+Le code de ces étapes, prêt à copier, est dans notre guide pour [intégrer un modèle 3D sur ton site](/fr/guides/integrer-modele-3d-site-web). Tu y trouveras aussi ce que permettent WordPress, Wix, Squarespace et Webflow, et ce qu’il faut vérifier quand le modèle ne s’affiche pas.
+
 Compte un après-midi sur un thème que tu connais, une journée si tu n’en as jamais modifié. Le coût, ensuite, c’est l’entretien : tu mets le fichier à jour et tu vérifies la page après chaque mise à jour du thème ou de la bibliothèque.
 
 ## Comment comparer les options avec le même fichier ?

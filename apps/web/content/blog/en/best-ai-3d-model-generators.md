@@ -29,6 +29,8 @@ Six criteria cover most product work. Check each one in the vendor's own docs be
 - **Review before paying.** Whether you can see the product from several angles before the full model is built.
 - **Licence.** Who owns the output, whether a free plan allows commercial use, and where the model may legally be used.
 
+If you already use ChatGPT, Claude or Gemini, you may not need a generator for a simple shape. [What ChatGPT can do in 3D today](/learn/can-chatgpt-make-3d-models) shows when a script is enough and when to start from a photo.
+
 ## Which generators are worth a first test?
 
 Here are five candidates with different strengths, described from their own documentation, read on 2 December 2026. This is a shortlist to test, not a ranking: we have not run all five on the same product, so no row here is a quality verdict.

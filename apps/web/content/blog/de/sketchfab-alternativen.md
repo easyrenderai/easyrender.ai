@@ -70,6 +70,8 @@ Beim Selbsthosten ersetzen zwei Bausteine die Plattform: die Datei auf einem Hos
 4. **Lade spät.** `loading="lazy"` wartet, bis der Viewer in die Nähe des Bildschirms kommt, damit ein weiter unten platziertes Modell den ersten Seitenaufbau nicht bremst.
 5. **Schalte AR ein.** Das Attribut `ar` fügt den AR-Button hinzu. Der Standardwert von `ar-modes` ist `webxr scene-viewer quick-look`, und ohne `ios-src` erzeugt model-viewer beim Antippen des Buttons eine USDZ im Hintergrund.
 
+Den fertigen Code für diese Schritte findest du in [3D-Modell in deine Website einbinden](/de/ratgeber/3d-modell-in-website-einbinden). Dort steht auch, was WordPress, Wix, Squarespace und Webflow zulassen und was du prüfst, wenn das Modell nicht erscheint.
+
 Rechne mit einem Nachmittag bei einem Theme, das du kennst, und mit einem Tag, wenn du noch nie eines bearbeitet hast. Danach kostet dich vor allem die Pflege: Du aktualisierst die Datei und prüfst die Seite nach jedem Update von Theme oder Bibliothek.
 
 ## Wie vergleichst du die Optionen mit derselben Datei?

@@ -79,6 +79,8 @@ As ferramentas de IA fazem um modelo a partir de uma fotografia, o chamado image
 
 O método é o mesmo em todas as ferramentas: uma fotografia nítida do objeto inteiro sobre fundo simples e, depois, uma verificação dos lados escondidos antes de ficares com o resultado. Cada passo está em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias).
 
+Um assistente de chat é um caso à parte. [O ChatGPT consegue criar modelos 3D?](/pt/guias/chatgpt-modelos-3d) explica as três formas de o fazer e porque é que um script resulta melhor numa prateleira simples do que numa poltrona estofada.
+
 ![Uma jarra de grés mate na fotografia de catálogo, de frente e sobre fundo branco](/showcase/vase.jpg "A única fotografia.")
 ![O modelo 3D que o Easy Render construiu a partir dessa fotografia, uma jarra de grés clara num visualizador que se pode rodar](/showcase/vase.glb "O modelo que o Easy Render construiu a partir dela, através de uma folha de ângulos grátis, com as texturas comprimidas para esta página: 16 708 triângulos. Roda-o e confere as costas, que a fotografia nunca mostrou.")
 
