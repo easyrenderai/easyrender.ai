@@ -95,6 +95,8 @@ Altera os materiais dentro do componente, para todas as cópias da peça no mode
 
 Se precisares de COLLADA, exporta-o de um programa que ainda o escreva. O Blender 5.2, que usámos na verificação acima, já não inclui o COLLADA nos [formatos de importação e exportação](https://docs.blender.org/manual/en/5.2/files/import_export.html) do seu manual.
 
+Se o fornecedor só tem um OBJ, [abre-o, verifica a cor e o tamanho e guarda-o como GLB](/pt/guias/ficheiro-obj) antes de o importares.
+
 Se o teu SketchUp não lê GLB e quem envia o modelo te oferece OBJ ou FBX, [OBJ ou FBX](/pt/guias/obj-vs-fbx) explica o que leva cada um e como chegam as texturas.
 
 Para emagrecer um ficheiro denso antes de o importar, [como comprimir um GLB](/pt/guias/comprimir-glb) compara a redução da malha e das texturas com resultados medidos, e [low poly ou high poly](/pt/guias/low-poly-vs-high-poly) diz que pormenor manter como geometria. [Que formato de ficheiro 3D escolher](/pt/guias/formatos-de-ficheiros-3d) explica onde encaixam o GLB, o USDZ, o OBJ e o FBX.

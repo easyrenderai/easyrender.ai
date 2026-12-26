@@ -97,6 +97,8 @@ Change materials inside the component, so every copy of the piece in the model f
 
 If you need COLLADA, export it from a program that still writes it. Blender 5.2, which we used for the check above, no longer lists COLLADA in its manual's [import and export formats](https://docs.blender.org/manual/en/5.2/files/import_export.html).
 
+If the supplier only has an OBJ, [open it, check its colour and size, and save it as a GLB](/learn/obj-file) before you import it.
+
 To slim down a dense file before import, [how to compress a GLB](/learn/compress-glb) compares mesh and texture reduction with measured results. [Which 3D file format to choose](/learn/3d-file-formats) explains where GLB, USDZ, OBJ and FBX each fit. If a client asks for OBJ or FBX instead, [OBJ vs FBX](/learn/obj-vs-fbx) explains what each one carries.
 
 ## How do you know the import worked?

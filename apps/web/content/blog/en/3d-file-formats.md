@@ -51,6 +51,8 @@ USDZ is Apple's AR format, built on Pixar's USD. The [OpenUSD USDZ specification
 
 OBJ is plain text with basic geometry and material support. The [Blender OBJ manual](https://docs.blender.org/manual/en/latest/files/import_export/obj.html) lists what it cannot hold: armatures, lights, cameras, empty objects, parenting or transformations. Its materials live in a separate MTL file that points to image files by path.
 
+If a supplier has just sent you one, start with [what an OBJ file is and which files must come with it](/learn/obj-file).
+
 FBX is mainly used to move character animation between programs. The [Blender FBX manual](https://docs.blender.org/manual/en/4.5/addons/import_export/scene_fbx.html) notes that its material model is a fixed, simpler one, so node-based shading is converted on the way in and out.
 
 ## Which format does each platform accept?

@@ -106,7 +106,7 @@ Le [manuel de Unity](https://docs.unity.com/en-us/engine/current/manual/assets-a
 | Le FBX arrive sans textures                     | Path Mode laissé sur Auto, images non intégrées  | Règle Path Mode sur Copy et active Embed Textures                                       |
 | Ombrage dur, à facettes                         | Normales ou lissage non exportés                 | Exporte les normales ; pour le FBX, essaie Smoothing sur Normals Only                   |
 
-Corrige une seule cause par export et revérifie dans le dossier vide. Avec deux changements à la fois, impossible de savoir lequel a fonctionné.
+Corrige une seule cause par export et revérifie dans le dossier vide. Avec deux changements à la fois, impossible de savoir lequel a fonctionné. Si le fichier vient de quelqu’un d’autre, regarde [comment ouvrir un OBJ et retrouver sa couleur](/fr/guides/fichier-obj).
 
 ## Quelle place pour Easy Render ?
 

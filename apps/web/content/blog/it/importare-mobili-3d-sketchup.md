@@ -97,6 +97,8 @@ Modifica i materiali dentro il componente, così ogni copia del pezzo nel modell
 
 Se ti serve il COLLADA, esportalo da un programma che lo scrive ancora. Blender 5.2, che abbiamo usato per il controllo qui sopra, non elenca più il COLLADA tra i [formati di importazione ed esportazione](https://docs.blender.org/manual/it/5.2/files/import_export.html) del suo manuale.
 
+Se il fornitore ha solo un OBJ, [aprilo, controlla colore e misure e salvalo come GLB](/it/guide/file-obj) prima di importarlo.
+
 Per alleggerire un file denso prima dell’importazione, [come comprimere un file GLB](/it/guide/comprimere-glb) confronta la riduzione di mesh e texture con risultati misurati. [Quale formato di file 3D scegliere](/it/guide/formati-file-3d) spiega dove servono GLB, USDZ, OBJ e FBX.
 
 Se al posto del GLB ricevi un OBJ o un FBX, [OBJ o FBX](/it/guide/obj-vs-fbx) spiega che cosa porta ciascun file e che cosa può andare perso.

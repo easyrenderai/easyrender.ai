@@ -270,6 +270,12 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/illustrations/sketch-to-3d-model/drawing-ready.webp': { width: 1600, height: 900 },
   // A stone garden lantern modelled and rendered in Blender 5.2.3 LTS (stone_lantern.py).
   '/blog/illustrations/lidar-vs-photo/hero.webp': { width: 1280, height: 720 },
+  // A six-piece burr puzzle modelled and rendered in Blender 5.2.3 LTS (burr_puzzle.py); its bars fit
+  // without overlaps and come apart (burr_check.py).
+  '/blog/illustrations/obj-file/hero.webp': { width: 1280, height: 720 },
+  // /showcase/coffee-table.glb exported to OBJ and opened in Blender 5.2.3 LTS with all its files,
+  // without the MTL and without the picture: same camera and light (three_states.py, join.py).
+  '/blog/illustrations/obj-file/three-states.webp': { width: 1800, height: 672 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -356,6 +362,7 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'filter-url-count',
   'sketch-route',
   'scan-photos-or-one-photo',
+  'obj-links',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 

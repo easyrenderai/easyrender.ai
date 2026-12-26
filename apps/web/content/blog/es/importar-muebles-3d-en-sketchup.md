@@ -95,6 +95,8 @@ Cambia los materiales dentro del componente, para que todas las copias de la pie
 
 Si necesitas COLLADA, expórtalo desde un programa que todavía lo genere. Blender 5.2, que usamos para la comprobación anterior, ya no incluye COLLADA en la [lista de formatos de importación y exportación](https://docs.blender.org/manual/es/5.2/files/import_export.html) de su manual.
 
+Si el proveedor solo tiene un OBJ, [ábrelo, revisa su color y su tamaño y guárdalo como GLB](/es/guias/archivo-obj) antes de importarlo.
+
 Para aligerar un archivo denso antes de importarlo, [cómo comprimir un GLB](/es/guias/comprimir-glb) compara la reducción de malla y de texturas con resultados medidos, y [low poly o high poly](/es/guias/low-poly-vs-high-poly), qué geometría conservar. [Qué formato 3D elegir](/es/guias/formatos-de-archivo-3d) explica dónde encajan GLB, USDZ, OBJ y FBX, y [OBJ o FBX](/es/guias/obj-vs-fbx), cuál de esos dos enviar.
 
 ## ¿Cómo sabes que la importación ha salido bien?
