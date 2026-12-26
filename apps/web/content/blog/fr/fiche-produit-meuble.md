@@ -42,7 +42,7 @@ Les tests d’utilisabilité de Baymard sur les [images de dimensions](https://b
 4. **Ajoute les mesures qui décident l’achat.** Hauteur et profondeur d’assise pour les chaises et canapés, hauteur sous plateau pour un bureau, profondeur portes ou tiroirs ouverts pour un buffet, taille de matelas pour un lit.
 5. **Distingue le meuble de ses colis.** Indique chaque carton quand il en part plusieurs, car un escalier limite le colis, pas le meuble monté.
 
-Rédige le texte alternatif de l’image de dimensions avec les mesures elles-mêmes, pour qu’un lecteur d’écran reçoive les mêmes informations. Vérifie chaque chiffre sur la fiche du fournisseur ou au mètre ruban : une profondeur fausse coûte un retour.
+Rédige le texte alternatif de l’image de dimensions avec les mesures elles-mêmes, pour qu’un lecteur d’écran reçoive les mêmes informations. Vérifie chaque chiffre sur la fiche ou la [line sheet du fournisseur](/fr/guides/line-sheet), ou au mètre ruban : une profondeur fausse coûte un retour.
 
 | Type de meuble   | Mesures à ajouter à largeur, profondeur, hauteur                   | Ce que le client en fait                               |
 | ---------------- | ------------------------------------------------------------------ | ------------------------------------------------------ |

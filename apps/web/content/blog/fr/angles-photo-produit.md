@@ -26,6 +26,8 @@ Choisis plutôt une face stricte quand c’est elle qui identifie l’article le
 
 Quel que soit ton choix, garde le même angle principal pour tous les produits d’une collection. Shopify conseille un format unique pour toutes les images principales dans son [guide des médias produit](https://help.shopify.com/fr/manual/products/product-media/product-media-types), et la même logique vaut pour l’angle : une grille aux vues mélangées paraît désordonnée.
 
+La règle vaut aussi sur papier. Sur [une line sheet destinée aux boutiques](/fr/guides/line-sheet), quatre à six produits partagent la page, et un angle différent saute aux yeux.
+
 ## Quelles vues forment un jeu complet ?
 
 Les enseignes et les marques qui s’échangent des images de catalogue suivent souvent la [spécification d’images produit de GS1](https://ref.gs1.org/standards/product-image-specification/4.4.0/), qui nomme des vues standard : face, dos, gauche, droite, dessus et dessous. Si ta liste de prises de vue emploie les mêmes noms, ton fournisseur, ton photographe et la place de marché parlent de la même image.

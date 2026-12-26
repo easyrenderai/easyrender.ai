@@ -26,6 +26,8 @@ Use a straight front instead when the face identifies the item fastest: a boxed 
 
 Whatever you choose, use the same lead angle for every product in a collection. Shopify advises one aspect ratio for all main images in its [product media guide](https://help.shopify.com/en/manual/products/product-media/product-media-types), and the same logic applies to the angle: a grid of mixed views looks ragged.
 
+The rule also holds on paper. On [a line sheet for shops](/learn/line-sheet), four to six products share a page, so one odd angle stands out.
+
 ## Which views make up a complete set?
 
 Retailers and brands that exchange catalogue images often follow the [GS1 product image specification](https://ref.gs1.org/standards/product-image-specification/4.4.0/), which names standard views such as front, back, left, right, top and bottom. Using the same names in your shot list means a supplier, a photographer and a marketplace mean the same picture.

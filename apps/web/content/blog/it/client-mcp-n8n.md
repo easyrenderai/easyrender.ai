@@ -96,6 +96,8 @@ Subito prima della costruzione, aggiorna `get_render` e `get_credits`. Lega l’
 
 Nella prima versione, esegui il controllo periodico dello stato con normali nodi di n8n, fuori da una conversazione libera con l’agente. Salva l’ID del render, usa un’attesa con un limite e fermati quando il modello è pronto o il tentativo fallisce. Così il recupero non dipende da come il modello formula la sua risposta.
 
+Per pochi prodotti forse non ti serve un workflow. La guida su [come collegare Claude a Shopify con MCP](/it/guide/shopify-mcp) porta in una chat la stessa anteprima, la stessa approvazione e lo stesso tetto di crediti, e chiarisce chi carica il GLB finito.
+
 ## Che cosa deve restituire l’agente a chi ha fatto la richiesta?
 
 Restituisci lo SKU di origine, l’ID del render salvato, lo stato attuale e la prossima azione. Indica che un link privato al visualizzatore richiede l’accesso del proprietario. Se chi riceve ha bisogno di un file, usa un passaggio di download autenticato.

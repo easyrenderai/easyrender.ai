@@ -35,6 +35,8 @@ O projeto comunitário [MCP for Blender](https://github.com/ahujasid/blender-mcp
 
 Os nomes das ferramentas do Blender Lab vêm da sua [lista de ferramentas publicada](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), que também tem ferramentas de segundo plano que abrem um ficheiro `.blend` sem interface. Para preparar um produto, o conector oficial chega: tu trazes o modelo, e o Claude só precisa de ler, executar Python e observar.
 
+Com a Shopify passa-se algo parecido: vários servidores partilham o mesmo nome. Se o modelo vai acabar na tua loja, a [comparação dos servidores MCP da Shopify](/pt/guias/shopify-mcp) diz-te qual escolher e como juntar o GLB ao produto.
+
 ## De onde vem o modelo do produto?
 
 O conector da cena organiza um modelo; não decide o aspeto do teu produto. Cria primeiro esse modelo a partir da fotografia do produto e aprova-o antes de o Blender entrar. Separar estes dois trabalhos garante que um pedido sobre a cena nunca muda o produto às escondidas.

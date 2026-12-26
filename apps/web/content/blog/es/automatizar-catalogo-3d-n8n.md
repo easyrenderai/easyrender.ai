@@ -45,6 +45,8 @@ Separa la identidad del producto del estado de la automatización. Una foto nuev
 
 Guarda el estado del servicio en una columna distinta de tu `state`. Un render puede estar en `preview_ready` en el servicio mientras tu fila dice `rechazada`, y las dos cosas son ciertas.
 
+Si también vendes a tiendas, los mismos SKU sirven para [la hoja de cálculo de tu line sheet](/es/guias/line-sheet-catalogo-mayorista), con medidas, precios y un enlace 3D por pieza.
+
 ## ¿Cómo evitas que dos ejecuciones cojan el mismo producto?
 
 Una celda de hoja de cálculo no es un bloqueo. Dos ejecuciones programadas pueden leer «vacío» a la vez y crear trabajo las dos. Lleva la cola en una [tabla de datos de n8n](https://docs.n8n.io/data/data-tables/) o en tu propia base de datos, donde una actualización puede comprobar el estado anterior en el mismo paso.

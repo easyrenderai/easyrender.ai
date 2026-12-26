@@ -47,6 +47,8 @@ Apri dal computer la pagina del modello e controlla che modello nel browser, nom
 
 Poi inquadra il codice QR con la fotocamera del telefono e leggi l’indirizzo prima di aprirlo. Deve contenere il prodotto e la variante, e deve aprirsi senza login, perché né Quick Look né Scene Viewer riescono a caricare un file che ne sta dietro.
 
+Lo stesso link funziona anche su carta se vendi ai negozi. La dimensione di stampa e il margine bianco del codice sono spiegati in [come fare un catalogo per l’ingrosso con un codice QR per pezzo](/it/guide/line-sheet-catalogo-ingrosso).
+
 ## Passo 2: apri la pagina sul telefono
 
 Sul telefono la pagina mostra prima il modello nel browser e un pulsante per aprire la fotocamera. Le pagine pubbliche dei modelli di Easy Render funzionano così, con un pulsante «Guardalo a casa tua» sotto il modello, e la stessa pagina risponde al codice QR del computer.

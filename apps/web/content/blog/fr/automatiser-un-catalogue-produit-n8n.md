@@ -47,6 +47,8 @@ Sépare l’identité du produit de l’état de l’automatisation. Une nouvell
 
 Garde le statut du service dans une colonne distincte de ton `state`. Un rendu peut être `preview_ready` côté service pendant que ta ligne indique `rejected`, et les deux sont vrais.
 
+Si tu vends aussi à des boutiques, les mêmes SKU servent dans [le tableur de ta line sheet](/fr/guides/line-sheet), avec les dimensions, les prix de gros et un lien 3D par pièce.
+
 ## Comment empêcher deux exécutions de prendre le même produit ?
 
 Une cellule de tableur n’est pas un verrou. Deux exécutions planifiées peuvent lire « vide » toutes les deux et lancer chacune un travail. Stocke la file dans une [Data table](https://docs.n8n.io/data/data-tables/) n8n ou dans ta propre base, où une mise à jour peut vérifier l’ancien état dans la même opération.
