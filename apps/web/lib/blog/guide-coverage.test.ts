@@ -135,6 +135,7 @@ const SOURCES: Record<string, readonly string[]> = {
   '/blog/figures/3d-models-for-ecommerce/clay-vase-model-views.webp': [
     'render:3d-models-for-ecommerce',
   ],
+  '/blog/figures/line-sheet/assembled-and-packed.webp': ['render:line-sheet'],
 };
 
 /**
@@ -147,6 +148,8 @@ const ONE_OFF_PER_LANGUAGE = [
   '/blog/figures/n8n-product-pages-images-3d/workflow',
   '/blog/figures/n8n-image-to-3d-workflow/polling-diagram',
   '/blog/figures/n8n-ai-agent-3d-mcp/agent',
+  '/blog/figures/line-sheet/sample-page',
+  '/blog/figures/line-sheet/template-rows',
 ];
 
 /** Setups and screenshots made once for their guide, one file for every language. */
