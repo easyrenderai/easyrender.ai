@@ -47,7 +47,7 @@ Abre a página do modelo num computador e confirma que o modelo no navegador, o 
 
 Depois lê o código QR com a câmara de um telemóvel e confirma o endereço antes de o abrires. Deve levar o produto e a variante, e tem de abrir sem início de sessão, porque nem o Quick Look nem o Scene Viewer conseguem carregar um ficheiro que esteja por trás de um.
 
-O mesmo link funciona em papel se venderes a lojas. O tamanho de impressão e a margem branca do código estão em [como pôr um código QR por peça no catálogo para revendedores](/pt/guias/catalogo-por-grosso).
+O mesmo link funciona em papel se venderes a lojas. O tamanho de impressão e a margem branca do código estão em [como pôr um código QR por peça no catálogo para revendedores](/pt/guias/catalogo-por-grosso). Para uma etiqueta, uma caixa ou uma montra, [como imprimir um código QR de realidade aumentada](/pt/guias/codigo-qr-realidade-aumentada) explica o tamanho, o papel e o teste a fazer antes.
 
 ## Passo 2: abre a página no telemóvel
 

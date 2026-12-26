@@ -242,6 +242,13 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   // Real screenshots of size-no.html and size-yes.html in the evidence folder.
   '/blog/illustrations/embed-3d-model/no-size.webp': { width: 1600, height: 1067 },
   '/blog/illustrations/embed-3d-model/with-size.webp': { width: 1600, height: 1067 },
+  // A beech tabletop easel with a blank card, built and rendered in Blender 5.2.3 LTS (easel.py).
+  '/blog/illustrations/ar-qr-code/hero.webp': { width: 1280, height: 720 },
+  // Real test images from docs/blog/drafts/evidence/ar-qr-code/test.py.
+  '/blog/illustrations/ar-qr-code/margin-none.webp': { width: 1200, height: 1200 },
+  '/blog/illustrations/ar-qr-code/margin-four.webp': { width: 1200, height: 1200 },
+  '/blog/illustrations/ar-qr-code/curve-half.webp': { width: 1200, height: 1200 },
+  '/blog/illustrations/ar-qr-code/curve-full.webp': { width: 1200, height: 1200 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -320,6 +327,8 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'shopify-draft-vs-active',
   'assistant-3d-routes',
   'embed-request-order',
+  'qr-print-anatomy',
+  'qr-link-path',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 

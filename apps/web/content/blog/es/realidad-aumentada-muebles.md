@@ -47,7 +47,7 @@ Abre la página del modelo en un ordenador y comprueba que el visor, el nombre d
 
 Después escanea el QR con la cámara del móvil y lee la dirección antes de abrirla. Debe llevar el producto y la variante, y abrirse sin iniciar sesión, porque ni Quick Look ni Scene Viewer pueden cargar un archivo que esté detrás de un acceso.
 
-El mismo enlace funciona en papel si vendes a tiendas. El tamaño de impresión y el margen blanco del código están en [cómo poner un QR por pieza en tu catálogo mayorista](/es/guias/line-sheet-catalogo-mayorista).
+El mismo enlace funciona en papel si vendes a tiendas. El tamaño de impresión y el margen blanco del código están en [cómo poner un QR por pieza en tu catálogo mayorista](/es/guias/line-sheet-catalogo-mayorista). Para una etiqueta, una caja o un escaparate, [cómo imprimir un QR de realidad aumentada](/es/guias/codigo-qr-realidad-aumentada) explica el tamaño, el papel y la prueba que conviene hacer antes.
 
 ## Paso 2: abre la página en el móvil
 

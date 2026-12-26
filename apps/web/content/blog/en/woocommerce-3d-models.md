@@ -80,6 +80,8 @@ Credits are spent as each model starts building, never before your click. A fini
 
 On a phone, View in your room opens the model’s 3D and AR page. From there an iPhone or iPad hands over to [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) and an Android phone to [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), with no app to install. On a computer, the shopper scans the QR code to carry the same page to a phone.
 
+To put the same page on a hang tag or a box, make a code for print. [Putting an AR QR code on a product](/learn/ar-qr-code) explains which address goes inside and how much white to leave around it.
+
 A product without a finished model shows no button, so a catalogue that is half processed never shows an empty control. To place the button somewhere else, such as a product tab, use the shortcode `[easyrender_ar id="123"]` with the WooCommerce product ID.
 
 If you uninstall the plugin, the button disappears from your product pages and the models stay in your Easy Render account. Nothing in your product data or gallery has to be cleaned up by hand.

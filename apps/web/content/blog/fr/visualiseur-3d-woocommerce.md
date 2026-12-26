@@ -82,6 +82,8 @@ L’interface du connecteur est en anglais. Voici ce que veut dire chaque état 
 
 Sur un téléphone, « View in your room » ouvre la page 3D et réalité augmentée du modèle. De là, un iPhone ou un iPad passe la main à [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) et un téléphone Android à [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=fr), sans application à installer. Sur un ordinateur, le client scanne le QR code pour ouvrir la même page sur son téléphone.
 
+Pour ouvrir la même page depuis une étiquette ou un carton, crée un code destiné à l’impression. [Mettre un QR code de réalité augmentée sur un produit](/fr/guides/qr-code-realite-augmentee) explique quelle adresse y placer et combien de blanc laisser autour.
+
 Un produit sans modèle terminé n’affiche aucun bouton : un catalogue traité à moitié ne montre jamais de commande vide. Pour placer le bouton ailleurs, par exemple dans un onglet produit, utilise le shortcode `[easyrender_ar id="123"]` avec l’identifiant du produit WooCommerce.
 
 Si tu désinstalles l’extension, le bouton disparaît de tes fiches et les modèles restent dans ton compte Easy Render. Rien n’est à nettoyer à la main dans tes données produit ni dans ta galerie.

@@ -208,7 +208,7 @@ Schick das PDF, um die Kollektion vorzustellen, und die Tabelle an Händler, die
 
 Druck den Code mindestens 20 mm breit. Wir haben einen für die 33 Zeichen lange Beispieladresse erzeugt, mit Fehlerkorrektur M: 29 × 29 Module, bei dieser Größe je 0,69 mm breit. Eine Adresse mit 108 Zeichen und Kampagnenparametern brauchte 45 × 45, da schrumpft jedes Modul auf 0,44 mm.
 
-[DENSO WAVE, das Unternehmen hinter dem QR-Code](https://www.qrcode.com/en/howto/code.html), verlangt auf jeder Seite einen freien Rand von vier Modulen. In unserem Beispiel ergibt das ein weißes Quadrat von 25,5 mm.
+[DENSO WAVE, das Unternehmen hinter dem QR-Code](https://www.qrcode.com/en/howto/code.html), verlangt auf jeder Seite einen freien Rand von vier Modulen. In unserem Beispiel ergibt das ein weißes Quadrat von 25,5 mm. Welche Farben und Papiere sich eignen und wie du einen Probedruck testest, steht im [Ratgeber zu QR-Codes, die AR öffnen](/de/ratgeber/qr-code-augmented-reality).
 
 Was der Einkäufer auf iPhone oder Android sieht, erklärt [Augmented Reality für Möbel](/de/ratgeber/moebel-augmented-reality). Dieselben Modelle passen auch auf Produktseiten; wie das geht, zeigt [3D-Modelle für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops).
 

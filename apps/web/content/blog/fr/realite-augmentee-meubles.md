@@ -49,7 +49,7 @@ Ouvre la page du modèle sur un ordinateur et vérifie que le modèle, le nom du
 
 Scanne ensuite le QR code avec l’appareil photo d’un téléphone et lis l’adresse avant de l’ouvrir. Elle doit contenir le produit et la variante, et s’ouvrir sans connexion, car ni Quick Look ni Scene Viewer ne peuvent charger un fichier protégé par un identifiant.
 
-Le même lien fonctionne sur papier si tu vends à des boutiques. La taille d’impression et la marge blanche du code sont expliquées dans [le guide de la line sheet avec QR code](/fr/guides/line-sheet).
+Le même lien fonctionne sur papier si tu vends à des boutiques. La taille d’impression et la marge blanche du code sont expliquées dans [le guide de la line sheet avec QR code](/fr/guides/line-sheet). Pour une étiquette, un carton ou une vitrine, [comment imprimer un QR code de réalité augmentée](/fr/guides/qr-code-realite-augmentee) indique la taille, le papier et le test à faire avant le tirage.
 
 ## Étape 2 : ouvre la page sur un téléphone
 

@@ -2,10 +2,10 @@
 
 ## Intent and goals
 
-- Fecha: sin asignar (la decide Jorge)
+- Fecha: 2027-01-12
 - Topic: `stores`
-- Título EN: `AR QR code: how to print one that opens a product in AR`
-- Descripción EN: `Print a QR code that opens a product in AR: size, white margin, contrast and finish, what each phone opens, and how to keep the link working.`
+- Título EN: `AR QR code: how to make and print one for your product`
+- Descripción EN: `Make an AR QR code for free and print it so phones read it: size, white margin, paper, what iPhone and Android open, and how to keep the link working.`
 
 | Idioma     | Keyword principal             | Volumen/KD      | Slug                            |
 | ---------- | ----------------------------- | --------------- | ------------------------------- |
@@ -174,6 +174,39 @@ Lectura honesta: el blanco no hace falta para todos los lectores, pero quien imp
 
 Las imágenes de la prueba no están en el repo: si la figura se usa, se repite con estos mismos parámetros.
 
+### Experimento 3: blanco, colores, logotipo y curva (26-dic-2026, sustituye al 2)
+
+24 códigos (tres longitudes de dirección, cuatro productos, niveles M y H), 8 píxeles por módulo y desenfoque leve. Lectores: Vision de Apple (macOS 14.6.1) y OpenCV 4.11.0. Se cuentan los 23 que los dos leen en el caso normal; el otro falla en OpenCV incluso sin tocar nada. Es una prueba digital: ni papel, ni cámaras de móvil.
+
+| Caso                                                      | Vision | OpenCV |
+| --------------------------------------------------------- | ------ | ------ |
+| 0 módulos de blanco, sobre blanco                         | 23     | 23     |
+| 0 módulos, sobre negro                                    | 23     | 0      |
+| 0 módulos, sobre cuadros                                  | 23     | 3      |
+| 0 módulos, sobre color kraft                              | 23     | 10     |
+| 1 módulo, sobre negro                                     | 23     | 19     |
+| 2, 3 o 4 módulos, sobre cualquiera de los cuatro fondos   | 23     | 23     |
+| Colores invertidos (claro sobre oscuro)                   | 23     | 0      |
+| Amarillo, azul pastel o gris sobre blanco, negro en kraft | 23     | 23     |
+| Tapado el centro: 15 % y 25 % del ancho                   | 23     | 23     |
+| Tapado el centro: 35 % del ancho                          | 17     | 11     |
+
+**Curva.** El código, con su blanco, pegado alrededor de un cilindro vertical. El arco es la parte de la vuelta que ocupa. `ancho máximo = diámetro × 3,14 × arco / 360`; 60 grados son 0,52 veces el diámetro.
+
+| Arco       | Ancho sobre el diámetro | De frente: Vision / OpenCV | Desde 20 grados a un lado: Vision / OpenCV |
+| ---------- | ----------------------- | -------------------------- | ------------------------------------------ |
+| 15 grados  | 0,13                    | 23 / 23                    | 23 / 23                                    |
+| 30 grados  | 0,26                    | 23 / 23                    | 23 / 8                                     |
+| 45 grados  | 0,39                    | 23 / 23                    | 23 / 0                                     |
+| 60 grados  | 0,52                    | 23 / 23                    | 23 / 0                                     |
+| 75 grados  | 0,65                    | 23 / 20                    | 23 / 0                                     |
+| 90 grados  | 0,79                    | 19 / 8                     | 23 / 0                                     |
+| 120 grados | 1,05                    | 11 / 0                     | 0 / 0                                      |
+
+Qué se puede decir: mejor una etiqueta plana. Si tiene que ir en curva, como mucho la mitad del diámetro, y probarlo también desde un lado, donde falla antes. Los colores pastel se leyeron en pantalla: eso no contradice a GS1, que habla de papel, luz y tinta.
+
+Scripts y resultado: `docs/blog/drafts/evidence/ar-qr-code/` (`gen.cjs`, `test.py`, `vision.swift`, `results.txt`).
+
 ### Lo que existe en el repo
 
 - Página de AR por modelo: `apps/web/app/(marketing)/(account)/ar/[id]/page.tsx`. En teléfono muestra un botón; en ordenador, el modelo y un QR.
@@ -260,11 +293,81 @@ FAQ:
 **Enlaces**
 
 - Enlaza a: `augmented-reality-furniture` (qué ocurre al abrirse la cámara), `usdz-file` (Quick Look en una página web), `line-sheet` cuando se publique. Página de producto: `/ecommerce`.
-- Deben enlazarla:
-  - `augmented-reality-furniture`, sección "Step 1: Test the product page on a computer", donde aparece el QR.
-  - `usdz-file`, sección "How does AR Quick Look work on a web page?", al final.
-  - `woocommerce-3d-models`, sección "What does the shopper see?".
+- Deben enlazarla: puestos el 26-dic-2026, ver "SEO e interlinking (fase 4)".
+
+## SEO e interlinking (fase 4)
+
+26-dic-2026. Buscado con una herramienta que solo da resultados de EE. UU. y sin posiciones: vale para saber qué tipo de página sale, no en qué puesto. Para es, de, fr, it y pt es una aproximación.
+
+**Búsquedas y qué sale**
+
+| Búsqueda                             | Qué sale                                                                                                           | Qué quiere el lector                        |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| ar qr code                           | Casi todo, blogs de generadores de QR (Uniqode, Scanova, Bitly, Flowcode, QR TIGER) y una app con ese nombre       | Hacer uno, casi siempre con una herramienta |
+| augmented reality qr code            | Los mismos blogs y la documentación de Microsoft para cascos de realidad mixta                                     | Qué es y cómo se hace                       |
+| qr code for 3d model                 | Dos cosas: abrir un modelo con un QR (KeyShot, foro de Babylon.js) y, sobre todo, imprimir en 3D un QR con relieve | Dividida; solo la primera es nuestra        |
+| la misma idea en es, de, fr, it y pt | Las traducciones de QR TIGER, y luego guías generales para crear un QR y material de escuelas                      | Hacer uno                                   |
+
+Domina el generador, seguido del artículo que explica qué es y acaba vendiendo uno. Los ejemplos de marketing van dentro de esos artículos. De las páginas abiertas (Uniqode, QR TIGER y KeyShot), ninguna da el tamaño de impresión ni el blanco.
+
+**Decisiones**
+
+- Título, descripción y un H2 dicen ahora cómo hacer el código, y que es gratis. Antes solo hablaban de imprimir.
+- No se persigue "3d qr code" ni el QR impreso en 3D: es otra búsqueda.
+- No se hace una lista de generadores. La guía da dos caminos gratuitos: navegador e Inkscape.
+
+**Reparto entre páginas**
+
+| Página                        | Su trabajo                                                             |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| `ar-qr-code`                  | hacer, imprimir y mantener el código que abre la AR                    |
+| `augmented-reality-furniture` | comprobar la AR en el teléfono, desde que se abre la página            |
+| `line-sheet`                  | montar el catálogo mayorista; del QR, solo su sitio y su tamaño mínimo |
+| `usdz-file`                   | el archivo que abre un iPhone                                          |
+| `embed-3d-model`              | poner el modelo en una página web                                      |
+| `augmented-reality-in-retail` | ejemplos de tiendas y qué tipo de AR elegir; del QR, una fila y enlace |
+
+**Slugs y H1 propuestos**
+
+| Idioma | Slug                            | H1                                                     |
+| ------ | ------------------------------- | ------------------------------------------------------ |
+| en     | `ar-qr-code`                    | AR QR code: how to make and print one for your product |
+| es     | `codigo-qr-realidad-aumentada`  | QR de realidad aumentada: cómo crearlo e imprimirlo    |
+| de     | `qr-code-augmented-reality`     | AR-QR-Code erstellen und richtig drucken               |
+| fr     | `qr-code-realite-augmentee`     | QR code en réalité augmentée : le créer et l’imprimer  |
+| it     | `qr-code-realta-aumentata`      | QR code in realtà aumentata: come crearlo e stamparlo  |
+| pt-PT  | `codigo-qr-realidade-aumentada` | Código QR de realidade aumentada: criar e imprimir     |
+
+**Enlaces hacia esta guía**, tres por idioma, puestos el 26-dic-2026:
+
+- `augmented-reality-furniture`, sección "Step 1: Test the product page on a computer", en el párrafo del enlace en papel.
+- `line-sheet`, en el párrafo de los cuatro módulos de blanco.
+- `woocommerce-3d-models`, sección "What does the shopper see?", después del QR en pantalla.
+
+`usdz-file` se descarta como origen: no habla de códigos QR.
+
+**Fuentes.** Abiertas las 18 el 26-dic-2026, con los dos PDF de GS1 leídos en texto. Todas apoyan su frase salvo un matiz: la ayuda de Shopify dice que los navegadores guardan las redirecciones 301, pero no dice en ningún sitio que las suyas lo sean.
 
 ## Depth gate
 
 Pendiente: se rellena en la fase 3.
+
+## Depth gate
+
+26-dic-2026, revisor independiente (`claude-opus-5-6`). Primer veredicto: FAIL con siete puntos (pasos de Inkscape incompletos, fórmula del tamaño ambigua, nivel Q, quién pone la redirección, destino del código de Easy Render, una celda sobre Scene Viewer y dos límites sin su origen). Aplicados los siete, y también los cuatro puntos menores del texto: **PASS**. El nombre del menú de Inkscape, `Edit > Resize Page to Selection`, está en su código fuente (`share/ui/menus.ui`).
+
+Sin comprobar: los pasos de Chrome, Edge e Inkscape no se han ejecutado, y no hay prueba en papel ni con teléfonos. La guía lo dice.
+
+## Revisión nativa (fase 6b)
+
+26-dic-2026, un subagente independiente por idioma que no había escrito el texto, con Opus 5.6 (`claude-opus-5-6`).
+
+| Idioma | Slug                            | Veredicto | Sin confirmar            |
+| ------ | ------------------------------- | --------- | ------------------------ |
+| es     | `codigo-qr-realidad-aumentada`  | PASS      | Ruta del menú de Shopify |
+| de     | `qr-code-augmented-reality`     | PASS      | Etiquetas de Shopify     |
+| fr     | `qr-code-realite-augmentee`     | PASS      | Etiquetas de Shopify     |
+| it     | `qr-code-realta-aumentata`      | PASS      | Etiquetas de Shopify     |
+| pt     | `codigo-qr-realidade-aumentada` | PASS      | Etiquetas de Shopify     |
+
+El francés cambió el título por "QR code de réalité augmentée : le créer et l’imprimer". El submenú actual de Inkscape es "Barcode / QR Code": va primero en los seis idiomas.

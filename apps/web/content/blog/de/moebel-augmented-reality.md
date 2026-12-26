@@ -47,7 +47,7 @@ Teste also genau den Aufbau, den du ausrollst. Eine eigene USDZ kann nach einer 
 
 Scan dann den QR-Code mit der Handykamera und lies die Adresse, bevor du sie öffnest. Sie sollte Produkt und Variante enthalten und ohne Login aufgehen, denn weder Quick Look noch Scene Viewer laden eine Datei, die hinter einem Login liegt.
 
-Derselbe Link funktioniert auch auf Papier, wenn du an Händler verkaufst. Wie groß der Code gedruckt wird und wie viel weißen Rand er braucht, steht in [QR-Codes im Line Sheet für Händler](/de/ratgeber/line-sheet-grosshandel).
+Derselbe Link funktioniert auch auf Papier, wenn du an Händler verkaufst. Wie groß der Code gedruckt wird und wie viel weißen Rand er braucht, steht in [QR-Codes im Line Sheet für Händler](/de/ratgeber/line-sheet-grosshandel). Für Anhänger, Karton oder Schaufenster erklärt [AR-QR-Codes drucken](/de/ratgeber/qr-code-augmented-reality) Größe, Papier und den Probedruck.
 
 ## Schritt 2: Die Seite auf dem Smartphone öffnen
 

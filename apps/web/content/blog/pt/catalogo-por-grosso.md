@@ -206,7 +206,7 @@ Com um link em cada ficha, quem compra pode rodar a peça, ver as costas e pô-l
 
 Dá ao código impresso pelo menos 20 mm. Gerámos um para o endereço de exemplo, com 33 caracteres e correção de erros de nível M: 29 × 29 módulos, cada um com 0,69 mm de largura nesse tamanho. Um endereço de 108 caracteres, com parâmetros de campanha, precisou de 45 × 45, o que reduz cada módulo a 0,44 mm.
 
-A [DENSO WAVE, a empresa por trás do código QR](https://www.qrcode.com/en/howto/code.html), pede uma margem livre de quatro módulos em cada lado. No nosso exemplo, dá um quadrado branco de 25,5 mm.
+A [DENSO WAVE, a empresa por trás do código QR](https://www.qrcode.com/en/howto/code.html), pede uma margem livre de quatro módulos em cada lado. No nosso exemplo, dá um quadrado branco de 25,5 mm. As cores e os papéis que funcionam, e a forma de testar uma cópia antes da tiragem, estão no [guia dos códigos QR que abrem a RA](/pt/guias/codigo-qr-realidade-aumentada).
 
 [Como funciona a realidade aumentada para móveis](/pt/guias/realidade-aumentada-moveis) explica o que vê o comprador num iPhone ou num telemóvel Android. Os mesmos modelos servem também para as fichas da loja online, como mostra o guia de [modelos 3D para ecommerce](/pt/guias/modelos-3d-para-ecommerce).
 

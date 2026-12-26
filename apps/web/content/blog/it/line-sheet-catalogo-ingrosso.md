@@ -206,7 +206,7 @@ Con un link su ogni scheda, chi compra per il negozio gira il pezzo, vede il ret
 
 Stampa il codice largo almeno 20 mm. Ne abbiamo generato uno per l’indirizzo di esempio, lungo 33 caratteri, con livello di correzione degli errori M: 29 × 29 moduli, ognuno di 0,69 mm a quella dimensione. Un indirizzo di 108 caratteri con i parametri di campagna ne richiedeva 45 × 45, e ogni modulo scende a 0,44 mm.
 
-[DENSO WAVE, l’azienda che ha creato il codice QR](https://www.qrcode.com/en/howto/code.html), chiede un margine libero di quattro moduli su ogni lato. Nel nostro esempio è un quadrato bianco di 25,5 mm.
+[DENSO WAVE, l’azienda che ha creato il codice QR](https://www.qrcode.com/en/howto/code.html), chiede un margine libero di quattro moduli su ogni lato. Nel nostro esempio è un quadrato bianco di 25,5 mm. La [guida ai codici QR che aprono l’AR](/it/guide/qr-code-realta-aumentata) spiega quali colori e quale carta funzionano e come provare una copia prima della tiratura.
 
 [Come funziona la realtà aumentata per i mobili](/it/guide/realta-aumentata-mobili) spiega che cosa si vede su un iPhone o su un telefono Android. Gli stessi modelli servono anche per le [schede prodotto in 3D di un negozio online](/it/guide/modelli-3d-ecommerce).
 
