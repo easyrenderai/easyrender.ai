@@ -33,6 +33,8 @@ A dicembre 2026 conviene conoscere due connettori. Blender Lab ne pubblica uno n
 
 I nomi degli strumenti di Blender Lab vengono dal suo [elenco pubblicato](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), che comprende anche strumenti in background che aprono un file `.blend` senza interfaccia. Per ambientare un prodotto basta il connettore ufficiale: il modello lo porti tu, e a Claude serve solo leggere, eseguire Python e guardare.
 
+Con Shopify succede qualcosa di simile: più server condividono lo stesso nome. Se il modello deve finire nel tuo negozio, il [confronto tra i server MCP di Shopify](/it/guide/shopify-mcp) ti dice quale scegliere e come aggiungere il GLB al prodotto.
+
 ## Da dove arriva il modello del prodotto?
 
 Il connettore di scena sistema un modello; non decide che aspetto ha il tuo prodotto. Crea prima quel modello dalla foto del prodotto e approvalo prima di coinvolgere Blender. Tenere separati i due lavori vuol dire che una richiesta sulla scena non può mai cambiare il prodotto di nascosto.
@@ -49,6 +51,8 @@ Con Easy Render la foto diventa un’anteprima privata con una tavola delle ango
 Una costruzione standard costa {{renderCredits}} crediti, e `get_credits` restituisce il preventivo aggiornato prima che tu approvi qualcosa. `get_render` esporta anche OBJ o FBX se la tua pipeline li richiede. In Claude Code, `claude mcp add --transport http easyrender https://easyrender.ai/api/mcp` aggiunge il server e `/mcp` ti fa accedere, secondo [la guida MCP di Claude Code](https://code.claude.com/docs/en/mcp).
 
 ![Chi fa che cosa: il modello del prodotto nasce da una foto e arriva come file, tu apri una copia della scena, e Claude con un connettore Blender elenca gli oggetti, posiziona, inquadra, illumina e renderizza](diagram:blender-mcp-handoff "Schema, non uno screenshot: il modello viene creato e approvato prima, poi Claude modifica solo la scena che lo circonda.")
+
+Per uno scaffale o una scatola semplice con misure note, Claude può anche scrivere lo script che costruisce il modello. [Creare modelli 3D con Claude o ChatGPT](/it/guide/chatgpt-modelli-3d) contiene un prompt da copiare e le misure che abbiamo verificato sul risultato.
 
 ## Come prepari una prima prova sicura?
 

@@ -33,6 +33,8 @@ Two connectors are worth knowing in December 2026. Blender Lab publishes one in 
 
 The Blender Lab tool names come from its [published tool list](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), which also has background tools that open a `.blend` file without the interface. For product staging the official connector is enough: you bring the model, and Claude only needs to read, run Python and look.
 
+Shopify has a similar naming problem, with several servers behind one name. If the model ends up in your store, [this comparison of Shopify's MCP servers](/learn/shopify-mcp) tells you which one to add and how the GLB gets onto the product.
+
 ## Where does the product model come from?
 
 The scene connector arranges a model; it does not decide what your product looks like. Make that model from the product photo first and approve it before Blender is involved. Keeping those two jobs apart means a scene request can never quietly change the product.
@@ -49,6 +51,8 @@ With Easy Render, the photo becomes a private preview with an angle sheet, free 
 A standard build is {{renderCredits}} credits, and `get_credits` returns the live quote before you approve anything. `get_render` also exports OBJ or FBX if your pipeline needs them. In Claude Code, `claude mcp add --transport http easyrender https://easyrender.ai/api/mcp` adds the server, and `/mcp` signs you in, per [the Claude Code MCP guide](https://code.claude.com/docs/en/mcp).
 
 ![Who does what: the product model comes from a photo and arrives as a file, you open a copy of the scene, and Claude with a Blender connector lists objects, places, frames, lights and renders](diagram:blender-mcp-handoff "Diagram, not a screenshot: the model is made and approved first, then Claude edits only the scene around it.")
+
+For a plain shelf or box with known sizes, Claude can also write the script that builds the model. [Making 3D models with Claude or ChatGPT](/learn/can-chatgpt-make-3d-models) has a prompt to paste and the sizes we measured in the result.
 
 ## How do you set up a safe first test?
 

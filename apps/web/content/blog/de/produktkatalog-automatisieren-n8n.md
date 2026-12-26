@@ -45,6 +45,8 @@ Halt die Identität des Produkts getrennt vom Zustand der Automatisierung. Ein n
 
 Speichere den Status des Dienstes in einer anderen Spalte als deinen eigenen `state`. Ein Render kann beim Dienst `preview_ready` sein, während deine Zeile `rejected` sagt, und beides stimmt.
 
+Verkaufst du auch an Händler, gelten dieselben SKUs in [der Tabelle für dein Line Sheet](/de/ratgeber/line-sheet-grosshandel), mit Maßen, Großhandelspreisen und einem 3D-Link pro Stück.
+
 ## Wie verhinderst du, dass zwei Läufe dasselbe Produkt nehmen?
 
 Eine Tabellenzelle ist keine Sperre. Zwei geplante Ausführungen können beide „leer“ lesen und beide Arbeit anlegen. Führ die Warteschlange in einer n8n-[Data Table](https://docs.n8n.io/data/data-tables/) oder in deiner eigenen Datenbank, wo ein Update den alten Zustand im selben Schritt prüfen kann.

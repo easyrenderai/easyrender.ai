@@ -157,6 +157,25 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   },
   // /showcase/clay-vase.glb from four three-quarter angles, 90 degrees apart.
   '/blog/figures/3d-models-for-ecommerce/clay-vase-model-views.webp': { width: 1618, height: 520 },
+  // An A4 line sheet page and the first columns of its spreadsheet, both made from the same invented
+  // rows as /blog/files/line-sheet-template-{locale}.xlsx, one file per language. The four photos on
+  // them are Blender 5.2.3 LTS renders of /showcase/coffee-table.glb, table.glb (metalness set to
+  // 0), clay-vase.glb and swivel-chair.glb, same camera height and light, mesh and texture unchanged.
+  '/blog/figures/line-sheet/sample-page-en.webp': { width: 1588, height: 2246 },
+  '/blog/figures/line-sheet/template-rows-en.webp': { width: 2056, height: 1056 },
+  '/blog/figures/line-sheet/sample-page-es.webp': { width: 1588, height: 2246 },
+  '/blog/figures/line-sheet/template-rows-es.webp': { width: 2056, height: 1056 },
+  '/blog/figures/line-sheet/sample-page-de.webp': { width: 1588, height: 2246 },
+  '/blog/figures/line-sheet/template-rows-de.webp': { width: 2056, height: 1056 },
+  '/blog/figures/line-sheet/sample-page-fr.webp': { width: 1588, height: 2246 },
+  '/blog/figures/line-sheet/template-rows-fr.webp': { width: 2056, height: 1056 },
+  '/blog/figures/line-sheet/sample-page-it.webp': { width: 1588, height: 2246 },
+  '/blog/figures/line-sheet/template-rows-it.webp': { width: 2056, height: 1056 },
+  '/blog/figures/line-sheet/sample-page-pt.webp': { width: 1588, height: 2246 },
+  '/blog/figures/line-sheet/template-rows-pt.webp': { width: 2056, height: 1056 },
+  // /showcase/coffee-table.glb at its own proportions, 45 cm wide, next to a modelled 52 x 52 x 18 cm
+  // carton, in Blender 5.2.3 LTS.
+  '/blog/figures/line-sheet/assembled-and-packed.webp': { width: 1600, height: 900 },
 
   // Drawn illustrations, see ILLUSTRATION_DIR below.
   '/blog/illustrations/product-photography-lighting/hero.webp': { width: 1280, height: 720 },
@@ -208,6 +227,16 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/illustrations/shoe-photography/hero.webp': { width: 1280, height: 720 },
   '/blog/illustrations/low-poly-vs-high-poly/hero.webp': { width: 1280, height: 720 },
   '/blog/illustrations/best-ai-3d-model-generators/hero.webp': { width: 1280, height: 720 },
+  // A basket modelled and rendered in Blender 5.2.3 LTS, every rod a mesh.
+  '/blog/illustrations/line-sheet/hero.webp': { width: 1920, height: 1080 },
+  // A counter bell modelled and rendered in Blender 5.2.3 LTS, every part a lathe mesh.
+  '/blog/illustrations/shopify-mcp/hero.webp': { width: 1920, height: 1080 },
+  // A spinning top modelled and rendered in Blender 5.2.3 LTS, one lathe mesh.
+  '/blog/illustrations/chatgpt-3d-model/hero.webp': { width: 1920, height: 1080 },
+  // Blender renders of GLBs that scripts made, unaltered: prompt-blender.glb whole, then the leg end
+  // of stool.glb and stool_v2.glb with the floor cut open (docs/blog/drafts/evidence/chatgpt-3d-model).
+  '/blog/illustrations/chatgpt-3d-model/stool.webp': { width: 1600, height: 1200 },
+  '/blog/illustrations/chatgpt-3d-model/stool-foot.webp': { width: 1600, height: 900 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -280,6 +309,11 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'geometry-or-texture',
   'silhouette-segments',
   'generator-fair-test',
+  'line-sheet-anatomy',
+  'delivery-terms-handover',
+  'shopify-mcp-steps',
+  'shopify-draft-vs-active',
+  'assistant-3d-routes',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 
@@ -331,6 +365,14 @@ export const BLOG_MODELS: Record<string, BlogModel> = {
     width: 960,
     height: 960,
     orbit: '30deg 75deg auto',
+  },
+  // Not easyrender output: a stool built by a Blender script an assistant wrote, an unchanged copy
+  // of docs/blog/drafts/evidence/chatgpt-3d-model/prompt-blender.glb. Its caption says so.
+  '/blog/models/chatgpt-stool.glb': {
+    poster: '/blog/models/chatgpt-stool.webp',
+    width: 960,
+    height: 960,
+    orbit: '-100deg 62deg auto',
   },
 };
 

@@ -33,6 +33,8 @@ Zwei Connectors solltest du im Dezember 2026 kennen. Blender Lab veröffentlicht
 
 Die Werkzeugnamen von Blender Lab stammen aus der [veröffentlichten Werkzeugliste](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), die auch Hintergrundwerkzeuge enthält, die eine `.blend`-Datei ohne Oberfläche öffnen. Für die Inszenierung eines Produkts reicht der offizielle Connector: Du bringst das Modell mit, und Claude muss nur lesen, Python ausführen und hinschauen.
 
+Bei Shopify ist es ähnlich: Mehrere Server teilen sich einen Namen. Soll das Modell am Ende in deinem Shop stehen, zeigt dir der [Vergleich der MCP-Server von Shopify](/de/ratgeber/shopify-mcp), welchen du brauchst und wie die GLB ans Produkt kommt.
+
 ## Woher kommt das Produktmodell?
 
 Der Szenen-Connector arrangiert ein Modell, er entscheidet nicht, wie dein Produkt aussieht. Erstell dieses Modell zuerst aus dem Produktfoto und gib es frei, bevor Blender ins Spiel kommt. Hältst du die beiden Aufgaben getrennt, kann eine Anweisung zur Szene das Produkt nie unbemerkt verändern.
@@ -49,6 +51,8 @@ Mit Easy Render wird das Foto zu einer privaten Vorschau, einem Ansichtsblatt, k
 Ein Standardbau kostet {{renderCredits}} Credits, und `get_credits` liefert das aktuelle Angebot, bevor du etwas freigibst; alle Pakete zeigen die [Easy-Render-Preise](/de/preise). `get_render` exportiert auch OBJ oder FBX, wenn deine Pipeline sie braucht. In Claude Code fügt `claude mcp add --transport http easyrender https://easyrender.ai/api/mcp` den Server hinzu, und `/mcp` meldet dich an, wie es die [MCP-Anleitung von Claude Code](https://code.claude.com/docs/en/mcp) beschreibt.
 
 ![Wer was macht: Das Produktmodell entsteht aus einem Foto und kommt als Datei an, du öffnest eine Kopie der Szene, und Claude mit einem Blender-Connector listet Objekte auf, platziert, rahmt, beleuchtet und rendert](diagram:blender-mcp-handoff "Schema, kein Screenshot: Das Modell wird zuerst gebaut und freigegeben, danach bearbeitet Claude nur die Szene darum herum.")
+
+Für ein schlichtes Regal oder eine Kiste mit bekannten Maßen kann Claude auch das Skript schreiben, das das Modell baut. In [3D-Modelle mit Claude oder ChatGPT erstellen](/de/ratgeber/chatgpt-3d-modelle) findest du einen Prompt zum Kopieren und die Maße, die wir am Ergebnis nachgemessen haben.
 
 ## Wie richtest du einen sicheren ersten Test ein?
 

@@ -79,6 +79,8 @@ Gli strumenti di IA creano un modello da una foto, il cosiddetto image-to-3D, o 
 
 Il metodo è lo stesso in ogni strumento: una foto nitida dell'oggetto intero su uno sfondo semplice, poi il controllo dei lati nascosti prima di tenere il risultato. Ogni passo è in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto).
 
+Un assistente di chat è un caso a parte. [ChatGPT può creare modelli 3D?](/it/guide/chatgpt-modelli-3d) spiega i tre modi in cui può aiutarti e perché uno script va meglio per uno scaffale semplice che per una poltrona imbottita.
+
 Per scegliere quali strumenti provare, [modellazione 3D con IA: i generatori da provare](/it/guide/migliori-generatori-3d-ia) li confronta per input, formati, anteprima e licenza.
 
 ![Un vaso in gres opaco nella sua foto di catalogo, frontale su fondo bianco](/showcase/vase.jpg "L'unica foto.")

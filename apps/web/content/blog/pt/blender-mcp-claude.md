@@ -35,6 +35,8 @@ O projeto comunitário [MCP for Blender](https://github.com/ahujasid/blender-mcp
 
 Os nomes das ferramentas do Blender Lab vêm da sua [lista de ferramentas publicada](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), que também tem ferramentas de segundo plano que abrem um ficheiro `.blend` sem interface. Para preparar um produto, o conector oficial chega: tu trazes o modelo, e o Claude só precisa de ler, executar Python e observar.
 
+Com a Shopify passa-se algo parecido: vários servidores partilham o mesmo nome. Se o modelo vai acabar na tua loja, a [comparação dos servidores MCP da Shopify](/pt/guias/shopify-mcp) diz-te qual escolher e como juntar o GLB ao produto.
+
 ## De onde vem o modelo do produto?
 
 O conector da cena organiza um modelo; não decide o aspeto do teu produto. Cria primeiro esse modelo a partir da fotografia do produto e aprova-o antes de o Blender entrar. Separar estes dois trabalhos garante que um pedido sobre a cena nunca muda o produto às escondidas.
@@ -53,6 +55,8 @@ Um modelo normal custa {{renderCredits}} créditos, como indicam os [preços do 
 No Claude Code, `claude mcp add --transport http easyrender https://easyrender.ai/api/mcp` acrescenta o servidor e `/mcp` inicia a sessão, segundo [o guia de MCP do Claude Code](https://code.claude.com/docs/en/mcp).
 
 ![Quem faz o quê: o modelo do produto nasce de uma fotografia e chega como ficheiro, tu abres uma cópia da cena, e o Claude com um conector do Blender lista os objetos, posiciona, enquadra, ilumina e faz o render](diagram:blender-mcp-handoff "Esquema, não uma captura de ecrã: o modelo é criado e aprovado primeiro, e depois o Claude só edita a cena à volta dele.")
+
+Para uma prateleira ou uma caixa simples com medidas conhecidas, o Claude também pode escrever o script que constrói o modelo. [Criar modelos 3D com o Claude ou o ChatGPT](/pt/guias/chatgpt-modelos-3d) traz um prompt para copiares e as medidas que verificámos no resultado.
 
 ## Como montas um primeiro teste seguro?
 

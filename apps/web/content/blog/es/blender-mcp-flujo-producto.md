@@ -33,6 +33,8 @@ En diciembre de 2026 hay dos conectores que conocer. Blender Lab publica uno en 
 
 Los nombres de herramientas de Blender Lab salen de su [lista publicada de herramientas](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), que también incluye herramientas en segundo plano que abren un `.blend` sin interfaz. Para montar escenas de producto, el conector oficial basta: tú pones el modelo y Claude solo necesita leer, ejecutar Python y mirar.
 
+Con Shopify pasa algo parecido: varios servidores comparten nombre. Si el modelo va a acabar en tu tienda, la [comparativa de servidores MCP de Shopify](/es/guias/shopify-mcp) te dice cuál conectar y cómo llega el GLB al producto.
+
 ## ¿De dónde sale el modelo del producto?
 
 El conector de escena coloca un modelo; no decide cómo es tu producto. Crea ese modelo a partir de la foto y apruébalo antes de que entre Blender. Al separar los dos trabajos, una petición sobre la escena nunca puede cambiar el producto sin que te enteres.
@@ -49,6 +51,8 @@ Con Easy Render, la foto se convierte en una previsualización privada con hoja 
 Un modelo estándar cuesta {{renderCredits}} créditos, y `get_credits` te da el presupuesto en vivo antes de aprobar nada. `get_render` también exporta OBJ o FBX si tu flujo los necesita. En Claude Code, `claude mcp add --transport http easyrender https://easyrender.ai/api/mcp` añade el servidor y `/mcp` inicia la sesión, según la [guía de MCP de Claude Code](https://code.claude.com/docs/en/mcp).
 
 ![Quién hace qué: el modelo sale de una foto y llega como archivo, tú abres una copia de la escena, y Claude con un conector de Blender lista objetos, coloca, encuadra, ilumina y renderiza](diagram:blender-mcp-handoff "Diagrama, no una captura: el modelo se crea y se aprueba primero, y después Claude solo edita la escena que lo rodea.")
+
+Para una estantería o una caja sencilla con medidas conocidas, Claude también puede escribir el script que construye el modelo. [Crear modelos 3D con Claude o ChatGPT](/es/guias/chatgpt-modelos-3d) trae un prompt para copiar y las medidas que comprobamos en el resultado.
 
 ## ¿Cómo preparas una primera prueba segura?
 
