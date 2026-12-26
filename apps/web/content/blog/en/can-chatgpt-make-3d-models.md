@@ -25,7 +25,7 @@ Two questions pick the route:
 - **Can you describe it with cylinders, boxes and sizes?** Ask for code.
 - **Does it exist, and can you photograph it?** Use a connected tool, or upload the photo to an image-to-3D tool yourself.
 
-If both answers are no, the object is still an idea. That is what the drawing is for.
+If both answers are no, the object is still an idea. That is what the drawing is for. If you have already drawn it by hand, see [how to scan a drawing and take it to 3D](/learn/sketch-to-3d-model).
 
 ![One request to an assistant splits into three routes: code that a program runs to make a 3D file, a reference picture that an image-to-3D tool turns into a model, and a connected 3D tool that returns the model](diagram:assistant-3d-routes "Diagram, not a screenshot: the same request, and what you hold at the end of each route.")
 

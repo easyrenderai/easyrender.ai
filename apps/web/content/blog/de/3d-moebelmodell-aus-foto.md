@@ -22,7 +22,7 @@ Eine Vase oder eine Lampe ist meist eine geschlossene Form. Ein Möbelstück bes
 
 Möbel haben außerdem eine Rückseite, die Käufern wichtig ist. Ein Sofa, das frei im Raum stehen soll, oder ein Esszimmerstuhl, den man am Tisch von hinten sieht, muss von allen Seiten fertig aussehen. Ein einzelnes Foto zeigt höchstens zwei Seiten, der Rest wird vorhergesagt, und genau den prüfst du.
 
-Die allgemeine Methode für jeden Gegenstand steht in [ein 3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen). Dieser Ratgeber zeigt, was sich bei Sofas, Stühlen, Tischen und Schränken ändert.
+Die allgemeine Methode für jeden Gegenstand steht in [ein 3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen). Dieser Ratgeber zeigt, was sich bei Sofas, Stühlen, Tischen und Schränken ändert. Gibt es das Möbel erst als Skizze, lies zuerst, [wie aus einer Möbelskizze ein 3D-Modell wird](/de/ratgeber/zeichnung-in-3d-umwandeln).
 
 ## Was muss das Foto bei welchem Möbel zeigen?
 

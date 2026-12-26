@@ -25,7 +25,7 @@ Deux questions suffisent pour choisir :
 - **Peux-tu décrire l’objet avec des cylindres, des boîtes et des dimensions ?** Demande du code.
 - **Existe-t-il, et peux-tu le prendre en photo ?** Utilise un outil connecté, ou importe toi-même la photo dans un outil qui transforme une image en 3D.
 
-Si tu réponds non aux deux, ton objet n’est encore qu’une idée. C’est là que le dessin est utile.
+Si tu réponds non aux deux, ton objet n’est encore qu’une idée. C’est là que le dessin est utile. Si tu l’as déjà dessiné à la main, regarde [comment numériser le croquis et le passer en 3D](/fr/guides/croquis-en-modele-3d).
 
 ![Une même demande faite à un assistant mène à trois méthodes : du code qu’un programme exécute pour créer un fichier 3D, une image de référence qu’un autre outil transforme en modèle 3D, et un outil 3D connecté qui renvoie le modèle](diagram:assistant-3d-routes "Schéma, pas une capture d’écran : la même demande, et ce que tu as en main au bout de chaque méthode.")
 

@@ -22,7 +22,7 @@ Um vaso ou um candeeiro são quase sempre uma única forma fechada. Um móvel é
 
 Os móveis também têm costas que importam a quem compra. Um sofá que vai ficar no meio da sala, ou uma cadeira de jantar vista de trás à mesa, tem de parecer acabado de todos os lados. Uma fotografia mostra no máximo duas faces, por isso o resto é previsto, e é isso que tens de rever.
 
-O método geral para qualquer objeto está em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias). Este guia trata do que muda em sofás, cadeiras, mesas e móveis de arrumação.
+O método geral para qualquer objeto está em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias). Este guia trata do que muda em sofás, cadeiras, mesas e móveis de arrumação. Se a peça ainda é só um desenho, começa por [transformar o esboço de um móvel em 3D](/pt/guias/esboco-para-modelo-3d).
 
 ## O que deve mostrar a fotografia em cada tipo de móvel?
 

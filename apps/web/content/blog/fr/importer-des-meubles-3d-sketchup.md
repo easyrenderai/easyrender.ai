@@ -53,7 +53,7 @@ Ces étapes suivent le [guide SketchUp sur les fichiers glTF](https://help.sketc
 3. **Laisse activée l’option Conserver l’origine du dessin** (Preserve Drawing Origin). Elle est active par défaut et reprend l’origine enregistrée dans le fichier. Ne la désactive que si tu veux placer le meuble avec le curseur.
 4. **Clique sur Importer et place-le.** Fais-en le tour une fois avec l’outil Orbite (Orbit), dans un style ombré avec textures.
 5. **Vérifie la taille.** Mesure largeur, profondeur et hauteur avec l’outil Mètre (Tape Measure). Si elles diffèrent de la fiche technique, redimensionne le modèle uniformément avec l’outil Échelle (Scale) : tire une poignée d’angle et saisis le facteur, largeur mesurée divisée par largeur importée. Un GLB Easy Render dont tu as saisi les dimensions dans l’onglet Taille arrive à cette taille : l’étape sert alors de vérification.
-6. **Vérifie l’orientation.** Si le meuble est couché sur le dos, fais-le pivoter de 90 degrés autour de l’axe rouge avec l’outil Rotation (Rotate). S’il regarde le mur, fais-le pivoter autour de l’axe bleu.
+6. **Vérifie l’orientation.** Si le meuble est couché sur le dos, fais-le pivoter de 90 degrés autour de l’axe rouge avec l’outil Faire pivoter (Rotate). S’il regarde le mur, fais-le pivoter autour de l’axe bleu.
 
 Enregistre ce fichier comme l’original propre du meuble. Tout ce qui suit, des composants aux retouches de matériaux, se fait sur une copie.
 

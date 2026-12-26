@@ -18,7 +18,7 @@ Ein 3D-Modell erstellen kannst du auf fünf Wegen: selbst in Software wie Blende
 
 ## Welche Methode solltest du wählen?
 
-Gibt es das Objekt noch nicht, modellierst du es in Software oder beauftragst einen Artist. Existiert es bereits und steht es vor dir, scannst du es. Hast du nur ein Foto davon, nimmst du Bild-zu-3D.
+Gibt es das Objekt noch nicht, modellierst du es in Software oder beauftragst einen Artist. Existiert es bereits und steht es vor dir, scannst du es. Hast du nur ein Foto oder eine Zeichnung, nimmst du Bild-zu-3D.
 
 ![Entscheidungsbaum: Gibt es das Objekt noch nicht, in Software modellieren oder einen Artist beauftragen. Existiert es bereits, aber du hast nur ein Foto, KI-Bild-zu-3D. Steht es vor dir, LiDAR für große, einfache Formen und Photogrammetrie für detailreiche Oberflächen](diagram:method-decision-tree "Die drei Fragen hinter der Tabelle unten. Ein 3D-Artist ist außerdem immer dann die Antwort, wenn das Modell exakt sein muss.")
 
@@ -88,6 +88,8 @@ Geh langsam, mit gleichbleibendem Abstand, und sorg für gutes Licht im Raum: Di
 KI-Werkzeuge erzeugen ein Modell aus einem Foto, das heißt Bild-zu-3D, oder aus einer Textbeschreibung, das heißt Text-zu-3D. Bild-zu-3D orientiert sich am Aussehen eines echten Produkts. Text-zu-3D erzeugt einen Entwurf, der sich nicht als Abbild eines konkreten Verkaufsartikels eignet.
 
 Das Grundprinzip ist bei diesen Werkzeugen ähnlich: ein scharfes Foto des ganzen Objekts vor schlichtem Hintergrund, dann die Prüfung der verdeckten Seiten, bevor du das Ergebnis behältst. Wie du so ein Foto machst, mit Licht, Hintergrund und Blickwinkel, steht in [Produktfotografie im Onlineshop](/de/ratgeber/produktfotografie-onlineshop).
+
+Gibt es das Objekt bisher nur auf Papier, lies, [wie du eine Zeichnung in 3D umwandelst](/de/ratgeber/zeichnung-in-3d-umwandeln). Dort steht, welche Ansicht du zeichnest, wie du sie scannst und wann du besser von Hand nachmodellierst, statt KI zu nutzen.
 
 Chat-Assistenten sind ein Fall für sich. [Kann ChatGPT 3D-Modelle erstellen?](/de/ratgeber/chatgpt-3d-modelle) erklärt die drei Wege, auf denen sie dir helfen können, und warum ein Skript besser zu einem schlichten Regal passt als zu einem Polstersessel.
 

@@ -20,7 +20,7 @@ You can make a 3D model in five ways: build it in software like Blender, scan th
 
 ## Which method should you pick?
 
-If the object does not exist yet, model it in software or hire an artist. If it exists and is in front of you, scan it. If all you have is a photo of it, use image-to-3D.
+If the object does not exist yet, model it in software or hire an artist. If it exists and is in front of you, scan it. If all you have is a photo or a drawing, use image-to-3D.
 
 ![Decision tree: if the object does not exist yet, model it in software or hire an artist; if it exists but you only have a photo, use AI image-to-3D; if it is in front of you, use LiDAR for large simple shapes and photogrammetry for detailed surfaces](diagram:method-decision-tree "The three questions behind the table below. A 3D artist is also the answer whenever the model has to be exact.")
 
@@ -90,6 +90,8 @@ Walk slowly, at an even distance, and keep the room well lit: the depth comes fr
 AI tools make a model from a photo, called image-to-3D, or from a written description, called text-to-3D. Image-to-3D keeps the look of a real product. Text-to-3D invents one, which is fine for a concept and wrong for something you sell.
 
 The method is the same in every tool: one sharp photo of the whole object on a plain background, then a check of the hidden sides before you keep the result. Each step is in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
+
+If the object only exists on paper, [turning a sketch into a 3D model](/learn/sketch-to-3d-model) covers which view to draw, how to scan it, and when tracing by hand works better than AI.
 
 A chat assistant is a different case. [Can ChatGPT make 3D models?](/learn/can-chatgpt-make-3d-models) covers the three ways it can help, and why a script suits a plain shelf better than an upholstered armchair.
 

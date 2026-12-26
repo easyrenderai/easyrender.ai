@@ -26,6 +26,7 @@ import { imageTo3dPipeline, photoVsPhotogrammetry } from './photo-to-3d';
 import { cameraHeight, lensDistance, windowLightSetup } from './photography';
 import { shoeCameraHeight, shoeCameraPositions } from './shoe-photography';
 import { shopifyDraftVsActive, shopifyMcpSteps } from './shopify-mcp';
+import { sketchRoute } from './sketch-to-3d-model';
 import { hostedVsSelfHosted } from './sketchfab';
 import { listingTitle, vintageShotList } from './vintage';
 
@@ -79,4 +80,5 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'ar-pilot-loop': arPilotLoop,
   'furniture-url-map': furnitureUrlMap,
   'filter-url-count': filterUrlCount,
+  'sketch-route': sketchRoute,
 };

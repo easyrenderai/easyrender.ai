@@ -22,7 +22,7 @@ Un jarrón o una lámpara son casi siempre una sola forma cerrada. Un mueble es 
 
 Además, el mueble tiene una trasera que al comprador le importa. Un sofá que va en mitad del salón o una silla de comedor que se ve por detrás tienen que parecer acabados por todos los lados. Una foto enseña como mucho dos caras, así que el resto se deduce, y eso es justo lo que tienes que revisar.
 
-El método general para cualquier objeto está en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos). Esta guía se centra en lo que cambia con sofás, sillas, mesas y aparadores.
+El método general para cualquier objeto está en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos). Esta guía se centra en lo que cambia con sofás, sillas, mesas y aparadores. Si la pieza todavía es solo un dibujo, empieza por [convertir el dibujo de un mueble en 3D](/es/guias/boceto-a-modelo-3d).
 
 ## ¿Qué tiene que enseñar la foto según el mueble?
 

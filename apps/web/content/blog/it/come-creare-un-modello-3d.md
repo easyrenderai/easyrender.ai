@@ -20,7 +20,7 @@ Puoi creare un modello 3D in cinque modi: costruirlo in un programma come Blende
 
 ## Quale metodo scegliere?
 
-Se l'oggetto non esiste ancora, modellalo in un programma o incarica un artista. Se esiste ed è davanti a te, scansionalo. Se di quell'oggetto hai solo una foto, usa il metodo da immagine a 3D.
+Se l'oggetto non esiste ancora, modellalo in un programma o incarica un artista. Se esiste ed è davanti a te, scansionalo. Se hai solo una foto o un disegno, usa il metodo da immagine a 3D.
 
 ![Albero decisionale: se l'oggetto non esiste ancora, modellalo in un programma o incarica un artista; se esiste ma hai solo una foto, usa l'IA da immagine a 3D; se ce l'hai davanti, LiDAR per forme grandi e semplici e fotogrammetria per superfici ricche di dettaglio](diagram:method-decision-tree "Le tre domande dietro la tabella qui sotto. Un artista 3D è la risposta anche quando il modello deve essere esatto.")
 
@@ -78,6 +78,8 @@ Il LiDAR è rapido e gestisce bene le forme grandi e semplici, come un divano. R
 Gli strumenti di IA creano un modello da una foto, il cosiddetto image-to-3D, o da una descrizione scritta, il text-to-3D. Il primo conserva l'aspetto di un prodotto reale. Il secondo inventa un oggetto: è utile per un concept, ma non per riprodurre un prodotto in vendita.
 
 Il metodo è lo stesso in ogni strumento: una foto nitida dell'oggetto intero su uno sfondo semplice, poi il controllo dei lati nascosti prima di tenere il risultato. Ogni passo è in [come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto).
+
+Se l'oggetto esiste solo sulla carta, la guida per [passare da uno schizzo a un modello 3D](/it/guide/da-schizzo-a-modello-3d) spiega quale vista disegnare, come scansionarla e quando ricalcare a mano è meglio che usare l'IA.
 
 Un assistente di chat è un caso a parte. [ChatGPT può creare modelli 3D?](/it/guide/chatgpt-modelli-3d) spiega i tre modi in cui può aiutarti e perché uno script va meglio per uno scaffale semplice che per una poltrona imbottita.
 

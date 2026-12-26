@@ -20,7 +20,7 @@ Puedes hacer un modelo 3D de cinco maneras: construirlo en un programa como Blen
 
 ## ¿Qué método te conviene?
 
-Si el objeto aún no existe, modélalo en un programa o encárgaselo a un artista. Si existe y lo tienes delante, escanéalo. Si solo tienes una foto, usa imagen a 3D.
+Si el objeto aún no existe, modélalo en un programa o encárgaselo a un artista. Si existe y lo tienes delante, escanéalo. Si solo tienes una foto o un dibujo, usa imagen a 3D.
 
 ![Árbol de decisión: si el objeto aún no existe, modélalo en un programa o encárgaselo a un artista; si existe pero solo tienes una foto, usa IA de imagen a 3D; si lo tienes delante, LiDAR para formas grandes y sencillas y fotogrametría para superficies con detalle](diagram:method-decision-tree "Las tres preguntas detrás de la tabla de abajo. Un artista 3D también es la respuesta cuando el modelo tiene que ser exacto.")
 
@@ -90,6 +90,8 @@ Camina despacio, a la misma distancia, y con la habitación bien iluminada: la p
 Las herramientas de IA hacen un modelo a partir de una foto, lo que se llama imagen a 3D, o a partir de una descripción escrita, texto a 3D. La imagen a 3D conserva el aspecto de un producto real. El texto a 3D se lo inventa, lo cual vale para un concepto y no para algo que vendes.
 
 El método es el mismo en todas las herramientas: una foto nítida del objeto entero sobre un fondo liso, y una revisión de los lados ocultos antes de quedarte con el resultado. Cada paso está en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
+
+Si el objeto solo existe en papel, la guía para [pasar de un boceto a un modelo 3D](/es/guias/boceto-a-modelo-3d) explica qué vista dibujar, cómo escanearla y cuándo es mejor calcar a mano que usar IA.
 
 Un asistente de chat es otro caso. [¿Puede ChatGPT hacer modelos 3D?](/es/guias/chatgpt-modelos-3d) repasa las tres formas en que puede ayudarte y por qué un script va mejor con una estantería sencilla que con una butaca tapizada.
 

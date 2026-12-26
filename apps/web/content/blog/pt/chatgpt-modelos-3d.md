@@ -25,7 +25,7 @@ Duas perguntas bastam para escolheres a via:
 - **Consegues descrever o objeto com cilindros, caixas e medidas?** Pede código.
 - **Existe e podes fotografá-lo?** Usa uma ferramenta ligada, ou carrega tu a fotografia numa ferramenta de image-to-3D.
 
-Se a resposta a ambas for não, o objeto ainda é uma ideia. É para isso que serve o desenho.
+Se a resposta a ambas for não, o objeto ainda é uma ideia. É para isso que serve o desenho. Se já o desenhaste à mão, vê [como digitalizar o desenho e passá-lo a 3D](/pt/guias/esboco-para-modelo-3d).
 
 ![Um pedido a um assistente divide-se em três vias: código que um programa executa para criar um ficheiro 3D, uma imagem de referência que uma ferramenta de image-to-3D transforma em modelo, e uma ferramenta 3D ligada que devolve o modelo](diagram:assistant-3d-routes "Esquema, não uma captura de ecrã: o mesmo pedido e aquilo com que ficas no fim de cada via.")
 

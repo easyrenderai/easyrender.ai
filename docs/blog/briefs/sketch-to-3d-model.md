@@ -2,19 +2,19 @@
 
 ## Intent and goals
 
-- Fecha: sin asignar (la decide Jorge)
+- Fecha: 2027-01-21 (calendario de dos por semana, pendiente del sí de Jorge)
 - Tema: making
 - Título EN propuesto: `Sketch to 3D model: from a furniture drawing to a GLB`
 - Descripción EN propuesta: `Turn a furniture or decor sketch into a 3D model: what the drawing must show, how to scan it, and when to trace it, use AI or use CAD.`
 
-| Idioma     | Palabra clave                                                                                                      | Volumen/KD      | Slug                      |
-| ---------- | ------------------------------------------------------------------------------------------------------------------ | --------------- | ------------------------- |
-| en         | sketch to 3d model (secundarias: sketch to 3d 150/sin dato, drawing to 3d model 90/2, 2d drawing to 3d model 70/0) | US 150/sin dato | `sketch-to-3d-model`      |
-| es         | dibujo a 3d (secundaria: convertir dibujo en 3d, 0)                                                                | ES 10/sin dato  | `boceto-a-modelo-3d`      |
-| de         | zeichnung in 3d umwandeln (secundaria: skizze in 3d umwandeln, 10/sin dato)                                        | DE 50/0         | `skizze-in-3d-modell`     |
-| fr         | transformer un dessin en 3d (secundaria: croquis en 3d, 10/sin dato)                                               | FR 10/sin dato  | `croquis-en-modele-3d`    |
-| it         | da disegno a 3d (secundaria: schizzo 3d, 0)                                                                        | IT 10/sin dato  | `da-schizzo-a-modello-3d` |
-| pt (pt-PT) | esboço para modelo 3d                                                                                              | sin dato        | `esboco-para-modelo-3d`   |
+| Idioma     | Palabra clave                                                                                                      | Volumen/KD      | Slug                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ | --------------- | --------------------------- |
+| en         | sketch to 3d model (secundarias: sketch to 3d 150/sin dato, drawing to 3d model 90/2, 2d drawing to 3d model 70/0) | US 150/sin dato | `sketch-to-3d-model`        |
+| es         | dibujo a 3d (secundaria: convertir dibujo en 3d, 0)                                                                | ES 10/sin dato  | `boceto-a-modelo-3d`        |
+| de         | zeichnung in 3d umwandeln (secundaria: skizze in 3d umwandeln, 10/sin dato)                                        | DE 50/0         | `zeichnung-in-3d-umwandeln` |
+| fr         | transformer un dessin en 3d (secundaria: croquis en 3d, 10/sin dato)                                               | FR 10/sin dato  | `croquis-en-modele-3d`      |
+| it         | da disegno a 3d (secundaria: schizzo 3d, 0)                                                                        | IT 10/sin dato  | `da-schizzo-a-modello-3d`   |
+| pt (pt-PT) | esboço para modelo 3d                                                                                              | sin dato        | `esboco-para-modelo-3d`     |
 
 En francés no usar «dessin en 3d» (600/0): quien lo busca quiere dibujos con ilusión óptica. El volumen está en EN y, algo, en DE; los otros cuatro idiomas salen por la regla de publicar en seis, no por tráfico.
 
@@ -117,6 +117,14 @@ Sirve con dibujo de frente o de lado. Un tres cuartos a mano no se calca en vist
 - Etiquetas de Blender verificadas en local: `Add → Image → Reference…`, `Background…`, `Mesh Plane…`, `Empty Image`.
 - Archivos: `docs/blog/drafts/evidence/sketch-to-3d-model/` (`side-front.webp`, `side-quarter.webp`, `side-table.glb`, `simple.py`).
 
+**Medición hecha el 26-dic-2026: qué es `Size` y si la fórmula cuadra**
+
+- `measure_size.py` (Blender 5.2.3 LTS, sin ventana) dibuja la vista 3D del propio Blender a 5.000 px por metro y mide en ella. Regla: una caja de 0,50 × 0,55 m, que sale en 2.500 × 2.750 px.
+- **`Size` es el lado más largo de la imagen.** Con `Size` = 1 m: cuadrada (1200 × 1200 px) 0,9996 × 0,9996 m; apaisada (1200 × 940) 0,9996 × 0,7832 m; vertical (860 × 1200) 0,7164 × 0,9996 m. Los 0,4 mm que faltan son 2 px de la medición.
+- **La fórmula cuadra.** Con `Size` = 0,50 × 1200 ÷ 804 = 0,7463 m, la mesita mide 500,0 × 550,0 mm en los tres recortes y sus bordes caen sobre los de la caja de 0,50 m. Error por debajo de 1 px de la medición: 0,2 mm.
+- Los 804 px van de borde exterior a borde exterior. Si se mide de centro a centro de la línea (4 px de grosor), sale 0,75 m y la pieza queda 2,5 mm más ancha.
+- Esto resuelve el PENDIENTE del paso B3. Es un dibujo hecho desde un modelo: en un boceto a mano, el error lo pone la mano.
+
 **PENDIENTE antes de redactar: la prueba con bocetos**
 
 PENDIENTE. Necesita créditos y el visto bueno de Jorge, y a alguien que dibuje a mano. Los dibujos deben ser del equipo, con permiso para publicarlos.
@@ -203,8 +211,121 @@ FAQ (respuestas de 40-60 palabras)
 
 - Salen a: `how-to-make-a-3d-model` (desde «Which route should you pick?»), `furniture-model-from-photo` (si la pieza ya existe), `import-furniture-models-into-sketchup` (tras descargar el GLB), `/compare/3d-modeler-vs-ai` (si se piensa en contratar).
 - Página de producto: `/pricing`, en los seis idiomas.
-- Deben enlazar aquí: `how-to-make-a-3d-model`, sección «Method 4: Generate it with AI»; `3d-modeling-cost`, FAQ «What changes if I already have CAD files?»; `furniture-model-from-photo`, sección «What must the photo show for each type of furniture?».
+- Enlazan aquí: puestos el 26-dic-2026, ver «SEO e interlinking».
+
+## SEO e interlinking (fase 4)
+
+26-dic-2026. Las búsquedas salen de una herramienta que solo da resultados de EE. UU. y sin posiciones. **Las páginas de resultados de España, Alemania, Francia, Italia y Portugal siguen sin verse**: lo de abajo sobre otros idiomas es orientativo.
+
+**Búsquedas y qué sale**
+
+| Búsqueda               | Qué sale                                                                           | Qué parte de la guía responde                                   |
+| ---------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| sketch to 3d model     | Artículos de investigación y la Wikipedia                                          | Toda la guía                                                    |
+| sketch to 3d           | Convertidores (Meshy, CyberLink), tutoriales (Meshy, all3dp) y ayuda de SOLIDWORKS | La sección de IA y la tabla de rutas                            |
+| drawing to 3d model    | Tutoriales, ayuda de SketchUp y artículos de investigación                         | La sección de IA, si el encabezado dice "drawing" (propuesta C) |
+| 2d drawing to 3d model | Intención CAD: Autodesk, DraftSight, SOLIDWORKS                                    | "What if your drawing has dimensions?", en corto (propuesta D)  |
+| es, it y pt            | Meshy, Tripo y Hyper3D, traducidos, junto a 3ds.com, Autodesk o ZWSOFT             | Igual                                                           |
+| de y fr                | Primero CAD (Autodesk, 3ds.com); después Meshy y Tripo                             | Igual                                                           |
+
+**Qué puede ganar.** Los términos cortos piden una herramienta o un programa de CAD, y una guía no los va a encabezar. El sitio de esta página es el "cómo se hace" con un mueble: qué vista dibujar, cómo escanearla, cuándo no usar IA, calcar en SketchUp y comprobar la proporción. El tutorial de Meshy (actualizado el 21-ago-2026) es el rival más completo que se ha podido leer: cubre IA, Blender y CAD, pero no da pasos de SketchUp, ni una guía para muebles, ni una sección sobre proporciones. all3dp y Tripo devolvieron un 403 y no se han leído.
+
+**Propuestas para el inglés** (sin aplicar; texto exacto en el informe)
+
+- A. Título sin "GLB", que quien trae un boceto puede no conocer.
+- B. Descripción con "sketch or drawing".
+- C. H2 de la IA con "drawing into a 3D model".
+- D. H2 del plano con cotas con "2D drawing".
+- E. H2 de las rutas con los nombres de los programas.
+- F. FAQ: cambiar la del taller, que repite lo dicho en las rutas, por "Can I turn a sketch into a 3D model for free?".
+
+La apertura se queda como está.
+
+**Reparto entre páginas**
+
+| Página                       | Su trabajo                         | Roce                                                                                          |
+| ---------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| `sketch-to-3d-model`         | la pieza no existe y hay un dibujo |                                                                                               |
+| `how-to-make-a-3d-model`     | comparar todos los métodos         | Los dos hablan de IA y de modelar a mano. Allí se elige método; aquí, qué hacer con el dibujo |
+| `furniture-model-from-photo` | la pieza existe y se fotografía    | Contar patas y revisar la trasera. Aquí se cuenta contra el dibujo, no contra el mueble       |
+| `can-chatgpt-make-3d-models` | solo hay una idea y un asistente   | La imagen de referencia. Allí la dibuja el asistente; aquí la dibujas tú                      |
+| `3d-modeling-cost`           | cuánto cuesta un modelo            | Ninguno, mientras aquí no se hable de tarifas                                                 |
+| `/compare/3d-modeler-vs-ai`  | contratar o usar IA                | Una frase, con enlace                                                                         |
+
+**Slugs, títulos y descripciones**
+
+| Idioma | Slug                        | Título (H1)                                                        |
+| ------ | --------------------------- | ------------------------------------------------------------------ |
+| en     | `sketch-to-3d-model`        | Sketch to 3D model: turn a furniture drawing into 3D (propuesta A) |
+| es     | `boceto-a-modelo-3d`        | De boceto a modelo 3D: convierte el dibujo de un mueble            |
+| de     | `zeichnung-in-3d-umwandeln` | Zeichnung in 3D umwandeln: von der Skizze zum Möbelmodell          |
+| fr     | `croquis-en-modele-3d`      | Du croquis au modèle 3D : transformer un dessin de meuble          |
+| it     | `da-schizzo-a-modello-3d`   | Da schizzo a modello 3D: trasforma il disegno di un mobile         |
+| pt-PT  | `esboco-para-modelo-3d`     | Esboço para modelo 3D: transforma o desenho de um móvel            |
+
+- es: `Pasa el dibujo de un mueble a modelo 3D: qué vista dibujar, cómo escanearla y cuándo usar IA, calcar en Blender o SketchUp, o trabajar en CAD.`
+- de: `Von der Möbelskizze zum 3D-Modell: welche Ansicht du zeichnest, wie du sie scannst und wann KI, Blender, SketchUp oder CAD der richtige Weg ist.`
+- fr: `Passe d’un croquis de meuble à un modèle 3D : quelle vue dessiner, comment la numériser, et quand choisir l’IA, Blender, SketchUp ou la CAO.`
+- it: `Dal disegno di un mobile al modello 3D: quale vista disegnare, come scansionarla e quando usare l’IA, ricalcare in Blender o SketchUp, o passare al CAD.`
+- pt-PT: `Do desenho de um móvel ao modelo 3D: que vista desenhar, como digitalizá-la e quando usar IA, decalcar no Blender ou no SketchUp, ou passar a CAD.`
+
+Cambia solo el slug alemán: antes `skizze-in-3d-modell`. "Zeichnung in 3D umwandeln" es la palabra clave del brief y la única traducción con algo de demanda medida; "Skizze" va en el título. En los demás, el slug dice boceto y el título añade dibujo. En francés, ni el slug ni el título llevan «dessin en 3d».
+
+**Enlaces hacia esta guía**, tres por idioma, puestos el 26-dic-2026:
+
+- `how-to-make-a-3d-model`, "Method 4: Generate it with AI": párrafo nuevo tras el de la foto, para quien solo tiene un papel.
+- `furniture-model-from-photo`, "Why is furniture harder than other products?": última frase, donde se dice qué cubre cada guía.
+- `can-chatgpt-make-3d-models`, "Can ChatGPT make a 3D model you can open elsewhere?": tras "the object is still an idea".
+
+La FAQ de CAD de `3d-modeling-cost` se descartó: ese lector ya tiene archivos, no un dibujo.
+
+Hasta el 21-ene-2027 el enlace sale como texto, sin URL (`isLiveBlogLink` en `apps/web/lib/blog/posts.ts`), y las frases se leen bien así. El cron de publicación de ese día refresca las guías para que aparezca.
+
+**Enlaces que salen, para traducir**
+
+| en                                             | es                                          | de                                               | fr                                                | it                                       | pt                                                 |
+| ---------------------------------------------- | ------------------------------------------- | ------------------------------------------------ | ------------------------------------------------- | ---------------------------------------- | -------------------------------------------------- |
+| `/learn/furniture-model-from-photo`            | `/es/guias/modelo-3d-mueble-desde-foto`     | `/de/ratgeber/3d-moebelmodell-aus-foto`          | `/fr/guides/modele-3d-de-meuble-depuis-une-photo` | `/it/guide/modello-3d-mobile-da-foto`    | `/pt/guias/modelo-3d-movel-a-partir-de-fotografia` |
+| `/learn/can-chatgpt-make-3d-models`            | `/es/guias/chatgpt-modelos-3d`              | `/de/ratgeber/chatgpt-3d-modelle`                | `/fr/guides/chatgpt-modele-3d`                    | `/it/guide/chatgpt-modelli-3d`           | `/pt/guias/chatgpt-modelos-3d`                     |
+| `/learn/how-to-make-a-3d-model`                | `/es/guias/como-hacer-un-modelo-3d`         | `/de/ratgeber/3d-modell-erstellen`               | `/fr/guides/comment-faire-un-modele-3d`           | `/it/guide/come-creare-un-modello-3d`    | `/pt/guias/como-criar-um-modelo-3d`                |
+| `/learn/import-furniture-models-into-sketchup` | `/es/guias/importar-muebles-3d-en-sketchup` | `/de/ratgeber/moebel-in-sketchup-importieren`    | `/fr/guides/importer-des-meubles-3d-sketchup`     | `/it/guide/importare-mobili-3d-sketchup` | `/pt/guias/importar-moveis-3d-sketchup`            |
+| `/compare/3d-modeler-vs-ai`                    | `/es/comparativas/modelador-3d-o-ia`        | `/de/vergleich/vergleich-3d-modellierer-oder-ki` | `/fr/comparatifs/modeleur-3d-ou-ia`               | `/it/confronti/modellatore-3d-o-ai`      | `/pt/comparacoes/modelador-3d-ou-ia`               |
+| `/pricing`                                     | `/es/precios`                               | `/de/preise`                                     | `/fr/tarifs`                                      | `/it/prezzi`                             | `/pt/precos`                                       |
+| `/3d-viewer`                                   | `/es/visor-3d`                              | sin publicar                                     | sin publicar                                      | sin publicar                             | sin publicar                                       |
+
+El visor solo está publicado en inglés y español (`apps/web/lib/seo/routes.ts`). En de, fr, it y pt, la frase habla de un visor que muestre las medidas, sin enlace.
+
+**Fuentes, comprobadas el 26-dic-2026.** Las de Apple, Google, SketchUp y Autodesk dicen lo que cita el texto. `docs.blender.org` y `wiki.freecad.org` rechazan la lectura automática: lo citado se ha confirmado en el código del manual de Blender y en el repositorio oficial de documentación de FreeCAD, pero falta abrir a mano las dos URL públicas. Alternativa para FreeCAD: https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Std_Import.md.
 
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+26-dic-2026. Revisor independiente (`claude-opus-5-6`), que no escribió la guía. Primera lectura: **FAIL**, ocho puntos. Aplicados los ocho con el texto propuesto: **PASS**, como indicó el revisor.
+
+1. Los pasos de IA describían una caja de descripción y un botón que ya no están en la subida: la vista previa arranca al elegir el archivo. El material se nombra en `Correct the views`.
+2. La vista previa gratis tiene un límite diario: dicho donde se invita a volver a subir y en la FAQ.
+3. Blender: alternativa al teclado numérico, casilla de `Opacity`, `Size` propio del lateral, cómo leer los píxeles y cómo colocar el dibujo sobre el cubo.
+4. SketchUp: grupos, profundidad real y patas traseras.
+5. CAD: qué hacer después de calibrar (`Extrude`, `Pad`).
+6. PDF a imagen también fuera de Mac.
+7. Lo que es consejo nuestro se presenta como consejo: la prueba con bocetos a mano no se ha hecho.
+8. Los pies de imagen explican los números de las patas y las cotas.
+
+También, de lo no bloqueante: fuera la FAQ de la trasera, fila nueva para el dibujo demasiado claro y versiones de SketchUp que abren GLB.
+
+Sin comprobar: un boceto real a mano subido al producto; SketchUp, Fusion y FreeCAD con el programa abierto.
+
+## Native review
+
+26-dic-2026. Cada idioma lo revisó un agente distinto del que lo escribió (`claude-opus-5-6`).
+
+| Idioma | Veredicto | Lo principal que cambió                                                                             |
+| ------ | --------- | --------------------------------------------------------------------------------------------------- |
+| es     | PASS      | "fondo real" en vez de "grosor" al extruir en SketchUp; "Cinta métrica" en vez de "Medir"           |
+| de     | PASS      | El encabezado de planos con cotas nombra el CAD; aclarado "Aufpolsterung" de FreeCAD                |
+| fr     | PASS      | Los dos nombres franceses de la vista superior de SketchUp; frases que sonaban traducidas           |
+| it     | PASS      | "Dimensione" y "Dimensioni" de Blender, distinguidas; "costruirà il mobile dal file" en la apertura |
+| pt-PT  | PASS      | "sem perspetiva" en vez de "a direito"; título nuevo                                                |
+
+De las revisiones salieron dos cambios para los seis idiomas en la parte de Blender: seleccionar el dibujo antes de moverlo, y una introducción que ya no lo coloca "detrás" del modelo. También se corrigieron dos nombres de herramienta en las guías de SketchUp en es y fr.
+
+Sin comprobar con el programa abierto: SketchUp, Fusion y FreeCAD en es, de, fr, it y pt-PT. Los enlaces de docs.blender.org y wiki.freecad.org no admiten lectura automática: abrirlos a mano.

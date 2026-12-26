@@ -155,6 +155,9 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
     width: 1200,
     height: 800,
   },
+  // Blender's own 3D view of a front drawing used as a reference image, with the first boxes of the
+  // table over it (Depth: Front, Opacity 0.35). Drawn off screen by tracing_view.py.
+  '/blog/figures/sketch-to-3d-model/tracing-view.webp': { width: 1600, height: 1000 },
   // /showcase/clay-vase.glb from four three-quarter angles, 90 degrees apart.
   '/blog/figures/3d-models-for-ecommerce/clay-vase-model-views.webp': { width: 1618, height: 520 },
   // An A4 line sheet page and the first columns of its spreadsheet, both made from the same invented
@@ -257,6 +260,11 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   // /showcase/table.glb in Blender 5.2.3 LTS, from above at 55 degrees, mesh and texture unchanged:
   // one render cut to 16:9, 4:3 and 1:1 (table_above.py, then ratios.py).
   '/blog/illustrations/furniture-store-seo/image-ratios.webp': { width: 1920, height: 586 },
+  // An ash rocking chair modelled and rendered in Blender 5.2.3 LTS (rocking_chair.py).
+  '/blog/illustrations/sketch-to-3d-model/hero.webp': { width: 1280, height: 720 },
+  // Line art of a modelled side table, not hand sketches: drawing_views.py and drawing_ready.py.
+  '/blog/illustrations/sketch-to-3d-model/drawing-views.webp': { width: 1600, height: 860 },
+  '/blog/illustrations/sketch-to-3d-model/drawing-ready.webp': { width: 1600, height: 900 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -341,6 +349,7 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'ar-pilot-loop',
   'furniture-url-map',
   'filter-url-count',
+  'sketch-route',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 

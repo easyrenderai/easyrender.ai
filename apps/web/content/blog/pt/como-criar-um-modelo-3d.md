@@ -20,7 +20,7 @@ Podes criar um modelo 3D de cinco formas: construí-lo num programa como o Blend
 
 ## Que método deves escolher?
 
-Se o objeto ainda não existe, modela-o num programa ou encomenda-o a um artista. Se existe e está à tua frente, digitaliza-o. Se só tens uma fotografia dele, usa o image-to-3D.
+Se o objeto ainda não existe, modela-o num programa ou encomenda-o a um artista. Se existe e está à tua frente, digitaliza-o. Se só tens uma fotografia ou um desenho, usa o image-to-3D.
 
 ![Árvore de decisão: se o objeto ainda não existe, modela-o num programa ou encomenda-o a um artista; se existe mas só tens uma fotografia, usa IA de image-to-3D; se está à tua frente, LiDAR para formas grandes e simples e fotogrametria para superfícies com pormenor](diagram:method-decision-tree "As três perguntas por trás da tabela abaixo. Um artista 3D também é a resposta sempre que o modelo tiver de ser exato.")
 
@@ -78,6 +78,8 @@ O LiDAR é rápido e lida bem com formas grandes e simples, como um sofá. Regis
 As ferramentas de IA fazem um modelo a partir de uma fotografia, o chamado image-to-3D, ou a partir de uma descrição escrita, o text-to-3D. O image-to-3D mantém o aspeto de um produto real. O text-to-3D inventa um, o que serve para um conceito e não para algo que vende.
 
 O método é o mesmo em todas as ferramentas: uma fotografia nítida do objeto inteiro sobre fundo simples e, depois, uma verificação dos lados escondidos antes de ficares com o resultado. Cada passo está em [como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias).
+
+Se o objeto só existe no papel, o guia para [passar de um esboço a um modelo 3D](/pt/guias/esboco-para-modelo-3d) explica que vista desenhar, como digitalizá-la e quando é melhor decalcar à mão do que usar IA.
 
 Um assistente de chat é um caso à parte. [O ChatGPT consegue criar modelos 3D?](/pt/guias/chatgpt-modelos-3d) explica as três formas de o fazer e porque é que um script resulta melhor numa prateleira simples do que numa poltrona estofada.
 

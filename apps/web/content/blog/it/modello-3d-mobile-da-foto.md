@@ -22,7 +22,7 @@ Un vaso o una lampada sono per lo più un'unica forma chiusa. Un mobile è un in
 
 I mobili hanno anche un retro che interessa a chi compra. Un divano che starà al centro della stanza, o una sedia da pranzo vista da dietro al tavolo, deve apparire rifinito da ogni lato. Una singola foto mostra al massimo due facce, quindi il resto viene previsto, ed è proprio quello che devi controllare.
 
-Il metodo generale per qualsiasi oggetto è nella guida per [creare un modello 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Qui trovi cosa cambia per divani, sedie, tavoli e mobili contenitori.
+Il metodo generale per qualsiasi oggetto è nella guida per [creare un modello 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Qui trovi cosa cambia per divani, sedie, tavoli e mobili contenitori. Se il mobile è ancora solo un disegno, guarda prima [come trasformare lo schizzo di un mobile in 3D](/it/guide/da-schizzo-a-modello-3d).
 
 ## Cosa deve mostrare la foto per ogni tipo di mobile?
 

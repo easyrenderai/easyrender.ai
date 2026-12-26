@@ -52,7 +52,7 @@ Estos pasos siguen la [guía de SketchUp para trabajar con archivos glTF](https:
 2. **Elige Archivo → Importar.** Selecciona el archivo `.glb` y abre Opciones.
 3. **Deja activado Conservar el origen del dibujo.** Viene activado y usa el origen guardado en el archivo. Desactívalo solo si quieres colocar la pieza con el cursor.
 4. **Pulsa Importar y colócala.** Dale una vuelta con la herramienta Orbitar, en un estilo sombreado con texturas.
-5. **Comprueba las medidas.** Mide ancho, fondo y alto con la herramienta Medir (_Tape Measure_). Si no coinciden con la ficha, escala el modelo de forma uniforme con la herramienta Escala: arrastra una esquina y escribe el factor, que es el ancho de la ficha entre el ancho importado. Si el modelo viene de Easy Render con sus medidas añadidas en la pestaña Tamaño, ya entra a ese tamaño y este paso se queda en una comprobación.
+5. **Comprueba las medidas.** Mide ancho, fondo y alto con la herramienta Cinta métrica (_Tape Measure_). Si no coinciden con la ficha, escala el modelo de forma uniforme con la herramienta Escala: arrastra una esquina y escribe el factor, que es el ancho de la ficha entre el ancho importado. Si el modelo viene de Easy Render con sus medidas añadidas en la pestaña Tamaño, ya entra a ese tamaño y este paso se queda en una comprobación.
 6. **Comprueba la orientación.** Si la pieza está tumbada de espaldas, gírala 90 grados sobre el eje rojo con la herramienta Rotar. Si mira a la pared, gírala sobre el eje azul.
 
 Guarda este archivo como original limpio de la pieza. Todo lo que viene después, de los componentes a los cambios de material, se hace sobre una copia.
@@ -101,7 +101,7 @@ Para aligerar un archivo denso antes de importarlo, [cómo comprimir un GLB](/es
 
 Haz tres comprobaciones en SketchUp antes de llevar la pieza a un proyecto:
 
-1. **Medidas.** Ancho, fondo y alto medidos con la herramienta Medir coinciden con la ficha dentro de tu margen, por ejemplo un centímetro.
+1. **Medidas.** Ancho, fondo y alto medidos con la herramienta Cinta métrica coinciden con la ficha dentro de tu margen, por ejemplo un centímetro.
 2. **Contacto.** La pieza se apoya en el plano del suelo con las patas tocándolo.
 3. **Inserción.** Una copia nueva arrastrada desde el panel Componentes encaja en el suelo y la pared por su esquina trasera.
 
@@ -125,7 +125,7 @@ Sí, si la licencia permite tu uso. Importa el modelo primero en un archivo vac�
 
 ### ¿Por qué el modelo llega con un tamaño equivocado?
 
-Normalmente porque un paso de conversión leyó mal las unidades, o porque el modelo nunca se ajustó a la pieza real. glTF guarda metros, así que un paso que los lea como pulgadas o centímetros cambia el tamaño. Mide el ancho con la herramienta Medir, compáralo con la ficha y escala toda la pieza de forma uniforme.
+Normalmente porque un paso de conversión leyó mal las unidades, o porque el modelo nunca se ajustó a la pieza real. glTF guarda metros, así que un paso que los lea como pulgadas o centímetros cambia el tamaño. Mide el ancho con la herramienta Cinta métrica, compáralo con la ficha y escala toda la pieza de forma uniforme.
 
 ### ¿Debo descomponer el modelo importado?
 
