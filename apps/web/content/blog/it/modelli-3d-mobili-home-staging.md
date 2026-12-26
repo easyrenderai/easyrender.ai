@@ -97,6 +97,8 @@ Controlli gratis la tavola delle angolazioni con un account gratuito, senza cart
 
 Come deve essere la foto è spiegato in [come creare il modello 3D di un mobile da una foto](/it/guide/modello-3d-mobile-da-foto), e le altre strade, dalla fotogrammetria a un artista 3D, sono confrontate in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
+Se il mobile del cliente è davanti a te e hai un iPhone Pro, una scansione registra il retro vero invece di prevederlo. Guarda [quando conviene scansionare con il LiDAR e quando basta una foto](/it/guide/lidar-iphone-o-foto).
+
 Se modifichi il pezzo in Blender e devi rimandarlo in GLB, [come esportare un GLB da Blender con le texture](/it/guide/esportare-glb-blender) spiega le impostazioni di esportazione. Per far inserire, inquadrare e illuminare il pezzo a Claude in una copia della scena, leggi [Blender MCP con Claude](/it/guide/blender-mcp-claude).
 
 ## FAQ

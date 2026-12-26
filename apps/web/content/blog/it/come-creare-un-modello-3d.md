@@ -69,7 +69,7 @@ Puoi usarla dal telefono con RealityScan e Polycam oppure dal computer con il pr
 
 ## Metodo 3: scansione LiDAR con il telefono
 
-Gli iPhone Pro dall'iPhone 12 Pro in poi, e i modelli recenti di iPad Pro, hanno un [sensore LiDAR](https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/) che misura direttamente la profondità. App come Polycam lo usano per costruire un modello mentre giri intorno all'oggetto.
+Gli iPhone Pro dall'[iPhone 12 Pro](https://support.apple.com/it-it/guide/iphone/aside/iphc07537a89/ios) in poi, e i [modelli recenti di iPad Pro](https://support.apple.com/it-it/guide/ipad/aside/ipad8a95fdc0/ipados), hanno un sensore LiDAR che misura direttamente la profondità. App come Polycam lo usano per costruire un modello mentre giri intorno all'oggetto. Per sapere se il tuo ce l'ha, guarda l'[elenco di iPhone e iPad con LiDAR](/it/guide/lidar-iphone-o-foto).
 
 Il LiDAR è rapido e gestisce bene le forme grandi e semplici, come un divano. Registra meno dettaglio della fotogrammetria, quindi gambe tornite e sedute intrecciate possono risultare irregolari.
 

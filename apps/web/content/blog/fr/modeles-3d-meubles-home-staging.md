@@ -95,6 +95,8 @@ Les home stagers n’ont souvent qu’une photo : le fauteuil du client, un buf
 
 Tu vérifies la planche de vues avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’à la construction du modèle (voir les [tarifs d’Easy Render](/fr/tarifs)). La photo à prévoir est décrite dans [créer le modèle 3D d’un meuble depuis une photo](/fr/guides/modele-3d-de-meuble-depuis-une-photo), et les autres voies, de la photogrammétrie à l’artiste 3D, sont comparées dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 
+Si le meuble du client est devant toi et que tu as un iPhone Pro, un scan enregistre le vrai dos au lieu de le deviner. Regarde [quand scanner avec le LiDAR et quand une photo suffit](/fr/guides/lidar-iphone-ou-photo).
+
 Si tu retouches la pièce dans Blender et dois la renvoyer en GLB, [exporter un GLB depuis Blender](/fr/guides/exporter-glb-blender) couvre les réglages d’export. Si le même meuble est vendu en ligne, [la fiche produit meuble](/fr/guides/fiche-produit-meuble) liste ce que sa page doit montrer.
 
 ## FAQ

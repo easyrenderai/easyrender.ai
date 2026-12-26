@@ -79,7 +79,7 @@ Cuándo compensa montar esta captura, frente a una sola foto, lo explicamos en [
 
 ## Método 3: escaneo LiDAR con el móvil
 
-Los iPhone Pro desde el iPhone 12 Pro, y los iPad Pro recientes, llevan un [sensor LiDAR](https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/) que mide la profundidad de forma directa. Aplicaciones como Polycam lo usan para construir un modelo mientras das la vuelta al objeto.
+Los iPhone Pro desde el [iPhone 12 Pro](https://support.apple.com/es-es/guide/iphone/aside/iphc07537a89/ios), y los [iPad Pro recientes](https://support.apple.com/es-es/guide/ipad/aside/ipad8a95fdc0/ipados), llevan un sensor LiDAR que mide la profundidad de forma directa. Aplicaciones como Polycam lo usan para construir un modelo mientras das la vuelta al objeto. Para saber si el tuyo lo lleva, mira la [lista de iPhone y iPad con LiDAR](/es/guias/lidar-iphone-o-foto).
 
 El LiDAR es rápido y se defiende bien con formas grandes y sencillas, como un sofá. Registra menos detalle que la fotogrametría, así que las patas torneadas y los asientos de rejilla salen deformes.
 

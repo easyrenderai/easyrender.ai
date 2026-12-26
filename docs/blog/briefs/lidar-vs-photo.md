@@ -2,7 +2,7 @@
 
 ## Intent and goals
 
-- Fecha: sin asignar (la decide Jorge)
+- Fecha: 2027-01-26 (calendario de dos por semana, pendiente del sí de Jorge)
 - Tema: making
 - Título EN propuesto: `LiDAR scanner on iPhone vs one photo: which to use`
 - Descripción EN propuesta: `See which iPhones and iPads have LiDAR, what it captures well, and when to scan, take many photos or use one photo for a 3D model.`
@@ -190,10 +190,133 @@ FAQ (respuestas de 40-60 palabras)
 
 - Salen a: `how-to-make-a-3d-model` (método 3), `how-to-make-a-3d-model-from-photos` (desde «What if you only have a photo?»), `/compare/polycam` y `/compare/photogrammetry-software` (desde la decisión).
 - Página de producto: `/pricing`, en los seis idiomas.
-- Deben enlazar aquí: `how-to-make-a-3d-model`, sección «Method 3: LiDAR scanning on a phone»; `how-to-make-a-3d-model-from-photos`, sección «How to make a 3D model from photos: one photo or many?»; `3d-models-for-ecommerce`, sección «Scan the product».
+- Enlazan aquí: puestos el 26-dic-2026, ver «SEO e interlinking».
 
 **Mantenimiento.** Revisar la lista de aparatos cada septiembre u octubre, tras la presentación de Apple.
 
+## SEO e interlinking (fase 4)
+
+26-dic-2026. Las búsquedas salen de una herramienta que solo da resultados de EE. UU. y sin posiciones, y que no muestra ni el fragmento destacado ni "Otras preguntas". **Las páginas de resultados de España, Alemania, Francia, Italia y Portugal siguen sin verse**: lo de otros idiomas es orientativo.
+
+**Búsquedas y qué sale**
+
+| Búsqueda                 | Qué sale                                                                                                | Qué parte de la guía responde                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| lidar scanner iphone     | Fichas de App Store primero; después qué es y cómo se usa (Engadget, BGR, How-To Geek, MakeUseOf)       | La lista y "Which app do you open?"               |
+| iphone lidar             | Qué es, para qué sirve y cómo se usa                                                                    | "What does the LiDAR scanner actually measure?"   |
+| which iphones have lidar | La lista de Apple, Coolblue, KnowYourMobile, RoomSketcher y un hilo sobre el 16e                        | La apertura y la tabla de aparatos                |
+| iphone 3d scanner        | Apps y pruebas de apps; también "con cualquier iPhone, sin LiDAR"                                       | Los pasos con Reality Composer y la FAQ sin LiDAR |
+| es, fr, it               | "Qué modelos lo tienen" y "para qué sirve" (Applesfera, Phonandroid, Presse-citron, TechRadar, Fastweb) | La tabla y la sección del sensor                  |
+| de                       | Casi todo fichas de App Store e iphone-ticker.de                                                        | La app y los pasos del escaneo                    |
+
+**Qué puede ganar.** La mayoría busca una app, una lista o saber para qué sirve el sensor, no un modelo 3D. Contra App Store y Apple no se gana. Lo que sí está al alcance es la pregunta de los modelos: de lo leído, Engadget acaba en el 17 Pro e iGeeksBlog en el 15 Pro, y ninguno pone al lado los que NO lo llevan. La segunda baza es la decisión entre escanear, hacer muchas fotos o usar una. Es tráfico informativo: pocos lectores vienen a subir una foto.
+
+**Propuestas para el inglés** (sin aplicar; texto exacto en el informe)
+
+- A. Título que empieza por los modelos, no por la comparación.
+- B. Descripción con la app y "scan an object".
+- C. Apertura: primera frase que sirva sola como respuesta, y sin decir que todos los iPad Pro lo llevan.
+- D. H2 del sensor: qué hace, con una frase que resuma los usos.
+- E. "Which app do you open?" pasa de H3 a H2 y sube.
+- F. La simulación pasa a un H2 propio sobre precisión, después de los pasos.
+- G. H2 de los pasos con "3D scan".
+- H. FAQ: una sobre el iPhone 16 y 17, y "How do I use the LiDAR scanner on my iPhone?" en lugar de la de precisión.
+- I. Comprobar el modelo con la página de Apple que nombra el sensor en cada iPhone.
+
+**Orden propuesto:** lista, qué hace el sensor, funciones de Apple, app, elegir método, pasos, precisión, una sola foto, errores, FAQ.
+
+**Reparto entre páginas**
+
+| Página                               | Su trabajo                                         | Roce                                                                                 |
+| ------------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `lidar-vs-photo`                     | qué aparatos lo llevan, qué hace y cuándo escanear |                                                                                      |
+| `how-to-make-a-3d-model`             | los cinco métodos; el 3 es LiDAR en dos párrafos   | Ninguno si aquel no crece: la lista y los pasos van aquí                             |
+| `how-to-make-a-3d-model-from-photos` | qué foto usar y cómo revisar el modelo             | Los dos eligen entre LiDAR, muchas fotos y una. Allí en cuatro casos; aquí con tabla |
+| `/compare/polycam`                   | elegir app por precio y exportación                | La FAQ "Can I make a model without LiDAR?". Aquí no se comparan apps ni precios      |
+| `/compare/photogrammetry-software`   | elegir programa para muchas fotos                  | El cristal y los espejos salen en las dos FAQ                                        |
+
+**Slugs, títulos y descripciones.** Se confirman los slugs del brief.
+
+| Idioma | Slug                            | Título (H1)                                                              |
+| ------ | ------------------------------- | ------------------------------------------------------------------------ |
+| en     | `lidar-scanner-iphone-vs-photo` | iPhone LiDAR scanner: which models have it, when to use it (propuesta A) |
+| es     | `lidar-iphone-o-foto`           | LiDAR en el iPhone: qué modelos lo tienen y para qué sirve               |
+| de     | `lidar-iphone-oder-foto`        | LiDAR im iPhone: welche Modelle es haben, wie du 3D scannst              |
+| fr     | `lidar-iphone-ou-photo`         | LiDAR sur iPhone : quels modèles l’ont et à quoi ça sert                 |
+| it     | `lidar-iphone-o-foto`           | LiDAR su iPhone: quali modelli ce l’hanno e a cosa serve                 |
+| pt-PT  | `lidar-iphone-ou-fotografia`    | LiDAR no iPhone: que modelos o têm e para que serve                      |
+
+- es: `Lista de iPhone y iPad con LiDAR, qué mide el sensor y cuándo conviene escanear un objeto en 3D con el móvil, hacer muchas fotos o usar una sola.`
+- de: `Welche iPhones und iPads LiDAR haben, was der Sensor misst und wann du mit dem Handy in 3D scannst, viele Fotos machst oder ein Foto reicht.`
+- fr: `La liste des iPhone et iPad avec LiDAR, ce que mesure le capteur, et quand scanner un objet en 3D, prendre plusieurs photos ou en utiliser une seule.`
+- it: `L’elenco di iPhone e iPad con LiDAR, che cosa misura il sensore e quando fare la scansione 3D di un oggetto, scattare molte foto o usarne una sola.`
+- pt-PT: `A lista de iPhones e iPads com LiDAR, o que mede o sensor e quando digitalizar um objeto em 3D, tirar muitas fotografias ou usar uma só.`
+
+En es, fr, it y pt la segunda pregunta es para qué sirve; en alemán, cómo escanear con el móvil, que es donde está su demanda secundaria. Si el inglés no aplica D, la sección del sensor tiene que contestar igualmente "para qué sirve" en las traducciones, porque el título lo promete.
+
+**Enlaces hacia esta guía**, tres por idioma, puestos el 26-dic-2026 en guías ya fechadas antes del 26 de enero:
+
+- `how-to-make-a-3d-model`, "Method 3: LiDAR scanning on a phone": última frase, con la lista de aparatos.
+- `how-to-make-a-3d-model-from-photos`, sección de una foto o muchas: última frase del párrafo del LiDAR.
+- `3d-furniture-models-home-staging`, "Where does a model made from a photo fit in?": párrafo nuevo, para quien tiene delante la pieza del cliente. Sustituye a `3d-models-for-ecommerce`, que ya recibió enlaces de las dos guías anteriores.
+
+En el método 3 se ha cambiado la fuente: la nota de prensa del iPad Pro es de marzo de 2020, anterior al primer iPhone con LiDAR. Ahora se citan las dos listas de Apple, la de iPhone y la de iPad, en cada idioma. No se dejó solo el enlace a esta guía porque hasta el 26 de enero sale como texto y la frase se quedaría sin fuente.
+
+**Enlaces internos que salen, para traducir**
+
+| en                                          | es                                                    | de                                                 | fr                                                 | it                                         | pt                                                     |
+| ------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------ |
+| `/learn/how-to-make-a-3d-model`             | `/es/guias/como-hacer-un-modelo-3d`                   | `/de/ratgeber/3d-modell-erstellen`                 | `/fr/guides/comment-faire-un-modele-3d`            | `/it/guide/come-creare-un-modello-3d`      | `/pt/guias/como-criar-um-modelo-3d`                    |
+| `/learn/how-to-make-a-3d-model-from-photos` | `/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos` | `/de/ratgeber/3d-modell-aus-fotos-erstellen`       | `/fr/guides/creer-un-modele-3d-a-partir-de-photos` | `/it/guide/creare-un-modello-3d-da-foto`   | `/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias` |
+| `/compare/polycam`                          | `/es/comparativas/polycam`                            | no existe                                          | no existe                                          | no existe                                  | no existe                                              |
+| `/compare/photogrammetry-software`          | `/es/comparativas/software-de-fotogrametria`          | `/de/vergleich/vergleich-photogrammetrie-software` | `/fr/comparatifs/logiciel-de-photogrammetrie`      | `/it/confronti/software-di-fotogrammetria` | `/pt/comparacoes/software-de-fotogrametria`            |
+| `/pricing`                                  | `/es/precios`                                         | `/de/preise`                                       | `/fr/tarifs`                                       | `/it/prezzi`                               | `/pt/precos`                                           |
+| `/#try`                                     | `/es#try`                                             | `/de#try`                                          | `/fr#try`                                          | `/it#try`                                  | `/pt#try`                                              |
+
+Esta guía no enlaza a `/3d-viewer`. La comparación con Polycam solo existe en inglés y español: en de, fr, it y pt, esa frase enlaza a la de programas de fotogrametría o se quita.
+
+**Enlaces a Apple por idioma.** En las direcciones de soporte cambia el código: `es-es`, `de-de`, `fr-fr`, `it-it`, `pt-pt`. Todas abren y están en su idioma.
+
+| Página                      | Inglés                                                                             | Traducciones                                                        |
+| --------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| iPhone con LiDAR            | `support.apple.com/en-gb/guide/iphone/aside/iphc07537a89/ios`                      | `support.apple.com/{código}/guide/iphone/aside/iphc07537a89/ios`    |
+| iPad con LiDAR              | `support.apple.com/en-gb/guide/ipad/aside/ipad8a95fdc0/ipados`                     | `support.apple.com/{código}/guide/ipad/aside/ipad8a95fdc0/ipados`   |
+| Datos del iPhone            | `support.apple.com/guide/iphone/get-information-about-your-iphone-iph3dd5fc7e/ios` | `support.apple.com/{código}/guide/iphone/iph3dd5fc7e/ios`           |
+| Identificar el modelo       | `support.apple.com/en-us/108044`                                                   | `support.apple.com/{código}/108044`                                 |
+| Especificaciones del 18 Pro | `www.apple.com/iphone-18-pro/specs/`                                               | `www.apple.com/{es,de,fr,it,pt}/iphone-18-pro/specs/`               |
+| Reality Composer            | `apps.apple.com/us/app/reality-composer/id1462358802`                              | `apps.apple.com/{es,de,fr,it,pt}/app/reality-composer/id1462358802` |
+
+La documentación y los vídeos de developer.apple.com, el estudio y la guía de Rutgers se enlazan en inglés en todos los idiomas.
+
+**Fuentes, comprobadas el 26-dic-2026.** Lo citado de Apple y de Rutgers coincide con el texto. La página del estudio en PMC pide una verificación de navegador a los lectores automáticos: las cifras se han comprobado en la copia de Europe PMC, y falta abrir a mano el enlace público. RoomSketcher devolvió un 403 y no se ha leído.
+
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+26-dic-2026. Revisor independiente (`claude-opus-5-6`), que no escribió la guía. Primera lectura: **FAIL**, seis puntos. Aplicados los seis con el texto propuesto: **PASS**, como indicó el revisor.
+
+1. La simulación a 25 cm no puede ser un solo instante: la mesa no cabe en un encuadre. Dicho en el texto, en la tabla y en el pie; la parte de 250 cm sí lo es.
+2. Dos frases sin fuente (la luz y el alcance): cambiadas por lo que dicen Apple y el estudio.
+3. Escaneo: cómo empezar y terminar la captura, dónde queda el archivo, menús de Blender para el GLB y aviso de que no hemos hecho estos pasos en un teléfono.
+4. Lista de aparatos: iPhone SE, iPad Pro de 10,5 y 9,7 pulgadas, y cómo comprobar un iPad.
+5. La tabla de decisión no cubría una pieza con veta con un iPhone Pro ni una pieza pequeña con detalle.
+6. El uso de la cámara (enfoque con poca luz y retratos en modo Noche), que faltaba.
+
+También, de lo no bloqueante: el estudio midió 14 cajas, no muebles, y la app Medidas entra en la FAQ.
+
+La prueba real con tres piezas no se hizo: la sección se quitó y la guía no da tiempos ni resultados.
+
+## Native review
+
+26-dic-2026. Cada idioma lo revisó un agente distinto del que lo escribió (`claude-opus-5-6`).
+
+| Idioma | Veredicto | Lo principal que cambió                                                                                      |
+| ------ | --------- | ------------------------------------------------------------------------------------------------------------ |
+| es     | PASS      | Unas 35 frases que sonaban traducidas; "estampado" en vez de "dibujo"; "indicador circular" en vez de "dial" |
+| de     | PASS      | "ohne Muster" en vez de "schlicht"; el modo área ya no se lee como una superficie plana; título nuevo        |
+| fr     | PASS      | Título nuevo; "un mode qui capture une zone sans en faire le tour" en vez de "mode zone"                     |
+| it     | PASS      | "liscio e in tinta unita" en la primera mención; "modellatore 3D" en vez de "artista 3D"                     |
+| pt-PT  | PASS      | "peça opaca" en vez de "maciça"; nombres de Apple explicados en portugués                                    |
+
+De las revisiones salieron cambios para los seis idiomas: el escaneo de objetos pide un iPhone Pro desde el 12 o un iPad Pro desde 2021 (el iPad Pro de 2020 lleva LiDAR, pero no Object Capture), y una línea sobre la tabla dice qué cuenta como "Pro".
+
+Sin comprobar: los pasos de Reality Composer en un teléfono y los nombres de sus botones fuera del inglés; la página pública del estudio en PMC, que hay que abrir a mano.

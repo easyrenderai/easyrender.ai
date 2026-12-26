@@ -24,7 +24,7 @@ El número de fotos depende de una sola pregunta: ¿tienes el objeto delante? La
 
 La fotogrametría une fotos solapadas en un modelo. [Polycam](https://learn.poly.cam/hc/en-us/articles/27425185907348-How-to-Use-Object-Mode) pide al menos 20, con un 70 % de solape, y 100 o más si la pieza tiene mucho detalle. [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobile/realityscan-step-by-step-guide) empieza a procesar a partir de 20 imágenes, admite hasta 300 y pide círculos y arcos a varias alturas.
 
-El LiDAR de un iPhone Pro o un iPad Pro mide la profundidad mientras rodeas la pieza. Va rápido con formas grandes y lisas, y pierde los detalles finos, como los barrotes torneados de una silla.
+El LiDAR de un iPhone Pro o un iPad Pro mide la profundidad mientras rodeas la pieza. Va rápido con formas grandes y lisas, y pierde los detalles finos, como los barrotes torneados de una silla. Antes de empezar, mira [qué iPhone llevan LiDAR y cómo escanear un mueble con uno](/es/guias/lidar-iphone-o-foto).
 
 ![Dos vías una junto a otra: la fotogrametría toma de 20 a más de 100 fotos solapadas de un objeto que tienes delante y ve todas sus superficies; la imagen a 3D toma una foto y deduce los lados que no ve](diagram:photo-vs-photogrammetry "La fotogrametría mide lo que vio la cámara. La imagen a 3D parte de una foto, así que los lados que la cámara no vio se deducen de esa imagen. Cifras de fotos de la guía del modo objeto de Polycam.")
 

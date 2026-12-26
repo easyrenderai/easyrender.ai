@@ -79,7 +79,7 @@ RealityScan and Polycam run it on a phone, and the open-source [Meshroom](https:
 
 ## Method 3: LiDAR scanning on a phone
 
-Pro iPhones from the iPhone 12 Pro on, and recent iPad Pro models, have a [LiDAR sensor](https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/) that measures depth directly. Apps like Polycam use it to build a model as you walk round the object.
+Pro iPhones from the [iPhone 12 Pro on](https://support.apple.com/en-gb/guide/iphone/aside/iphc07537a89/ios), and [recent iPad Pro models](https://support.apple.com/en-gb/guide/ipad/aside/ipad8a95fdc0/ipados), have a LiDAR sensor that measures depth directly. Apps like Polycam use it to build a model as you walk round the object. To see if yours has one, check the [list of iPhones and iPads with LiDAR](/learn/lidar-scanner-iphone-vs-photo).
 
 LiDAR is quick and handles large, simple shapes like a sofa well. It records less detail than photogrammetry, so turned legs and woven seats come out lumpy.
 

@@ -22,7 +22,7 @@ Il numero di foto dipende da una domanda: hai l'oggetto davanti? Per la fotogram
 
 La fotogrammetria unisce foto sovrapposte in un modello. [Polycam](https://learn.poly.cam/hc/en-us/articles/27425185907348-How-to-Use-Object-Mode) ne chiede almeno 20, con circa il 70% di sovrapposizione, e per gli oggetti ricchi di dettagli ne servono 100 o più. [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobile/realityscan-step-by-step-guide) inizia l'analisi dopo 20 immagini, ne accetta fino a 300 e chiede giri e archi a più altezze.
 
-Il LiDAR, su iPhone Pro o iPad Pro, misura la profondità mentre giri intorno al pezzo. È rapido sulle forme grandi e semplici e perde i dettagli fini, come i montanti torniti di una sedia.
+Il LiDAR, su iPhone Pro o iPad Pro, misura la profondità mentre giri intorno al pezzo. È rapido sulle forme grandi e semplici e perde i dettagli fini, come i montanti torniti di una sedia. Prima di iniziare, guarda [quali iPhone hanno il LiDAR e come usarlo per scansionare un mobile](/it/guide/lidar-iphone-o-foto).
 
 ![Due strade affiancate: la fotogrammetria prende da 20 a oltre 100 foto sovrapposte di un oggetto che hai davanti e vede ogni superficie; da immagine a 3D parte da una foto e stima i lati che non vede](diagram:photo-vs-photogrammetry "La fotogrammetria misura ciò che la fotocamera ha visto. Da immagine a 3D lavora con una foto, e i lati non visibili si deducono da quell’immagine. Numero di foto secondo la guida di Polycam alla modalità oggetto.")
 

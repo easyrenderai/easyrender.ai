@@ -24,7 +24,7 @@ The number of photos follows from one question: is the object in front of you? P
 
 Photogrammetry stitches overlapping photos into a model. [Polycam](https://learn.poly.cam/hc/en-us/articles/27425185907348-How-to-Use-Object-Mode) asks for at least 20, with about 70% overlap, and detailed objects need 100 or more. [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobile/realityscan-step-by-step-guide) starts analysing after 20 images, takes up to 300, and asks for circles and arches at several heights.
 
-LiDAR, on an iPhone Pro or iPad Pro, measures depth as you walk round the piece. It is quick on big, plain shapes and loses fine detail such as turned spindles.
+LiDAR, on an iPhone Pro or iPad Pro, measures depth as you walk round the piece. It is quick on big, plain shapes and loses fine detail such as turned spindles. Before you start, check [which iPhones have LiDAR and how to scan a piece of furniture with one](/learn/lidar-scanner-iphone-vs-photo).
 
 ![Two routes side by side: photogrammetry takes 20 to 100 or more overlapping photos of an object you have in front of you and sees every surface; image-to-3D takes one photo and predicts the sides it cannot see](diagram:photo-vs-photogrammetry "Photogrammetry measures what the camera saw. Image-to-3D works from one photo, so the sides the camera did not see come from that picture. Photo counts from Polycam's object-mode guide.")
 

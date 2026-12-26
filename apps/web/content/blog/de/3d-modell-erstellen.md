@@ -77,7 +77,7 @@ Wann sich dieser Aufwand lohnt, zeigt [Photogrammetrie-Software oder KI mit eine
 
 ## Methode 3: LiDAR-Scan mit dem Handy
 
-Pro-iPhones ab dem iPhone 12 Pro und aktuelle iPad-Pro-Modelle haben einen [LiDAR-Sensor](https://www.apple.com/de/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/), der Tiefe direkt misst. Apps wie Polycam nutzen ihn, um ein Modell zu bauen, während du um das Objekt herumgehst.
+Pro-iPhones ab dem [iPhone 12 Pro](https://support.apple.com/de-de/guide/iphone/aside/iphc07537a89/ios) und [aktuelle iPad-Pro-Modelle](https://support.apple.com/de-de/guide/ipad/aside/ipad8a95fdc0/ipados) haben einen LiDAR-Sensor, der Tiefe direkt misst. Apps wie Polycam nutzen ihn, um ein Modell zu bauen, während du um das Objekt herumgehst. Ob deins dabei ist, zeigt die [Liste der iPhones und iPads mit LiDAR](/de/ratgeber/lidar-iphone-oder-foto).
 
 LiDAR ist schnell und kommt mit großen, einfachen Formen wie einem Sofa gut zurecht. Es erfasst weniger Details als die Photogrammetrie, deshalb werden gedrechselte Beine und geflochtene Sitze klumpig.
 

@@ -77,7 +77,7 @@ Le comparatif [photogrammétrie ou IA depuis une photo](/fr/comparatifs/logiciel
 
 ## Méthode 3 : le scan LiDAR sur téléphone
 
-Les iPhone Pro depuis l'iPhone 12 Pro et les iPad Pro récents possèdent un [capteur LiDAR](https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/) qui mesure directement la profondeur. Des applications comme Polycam construisent un modèle pendant que tu tournes autour de l'objet.
+Les iPhone Pro depuis l'[iPhone 12 Pro](https://support.apple.com/fr-fr/guide/iphone/aside/iphc07537a89/ios) et les [iPad Pro récents](https://support.apple.com/fr-fr/guide/ipad/aside/ipad8a95fdc0/ipados) possèdent un capteur LiDAR qui mesure directement la profondeur. Des applications comme Polycam construisent un modèle pendant que tu tournes autour de l'objet. Pour savoir si le tien en a un, consulte la [liste des iPhone et iPad équipés du LiDAR](/fr/guides/lidar-iphone-ou-photo).
 
 Le LiDAR va vite et convient aux grandes formes simples, comme un canapé. Il enregistre moins de détails que la photogrammétrie : pieds tournés et assises tissées paraissent bosselés.
 
