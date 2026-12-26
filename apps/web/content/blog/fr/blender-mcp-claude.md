@@ -37,6 +37,8 @@ Le projet communautaire [MCP for Blender](https://github.com/ahujasid/blender-mc
 
 Les noms d’outils de Blender Lab viennent de sa [liste d’outils publiée](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), qui comprend aussi des outils en arrière-plan capables d’ouvrir un fichier `.blend` sans interface. Pour mettre en scène un produit, le connecteur officiel suffit : tu apportes le modèle, et Claude n’a besoin que de lire, d’exécuter du Python et de regarder.
 
+Chez Shopify, c’est un peu pareil : plusieurs serveurs portent le même nom. Si le modèle doit finir dans ta boutique, [le comparatif des serveurs MCP de Shopify](/fr/guides/shopify-mcp) t’indique lequel choisir et comment ajouter le GLB au produit.
+
 ## D’où vient le modèle du produit ?
 
 Le connecteur de scène dispose un modèle ; il ne décide pas de l’apparence de ton produit. Fabrique d’abord ce modèle à partir de la photo produit et valide-le avant que Blender n’entre en jeu. Séparer ces deux tâches garantit qu’une demande de mise en scène ne modifie jamais le produit en douce.

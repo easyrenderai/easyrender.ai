@@ -33,6 +33,8 @@ Two connectors are worth knowing in December 2026. Blender Lab publishes one in 
 
 The Blender Lab tool names come from its [published tool list](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), which also has background tools that open a `.blend` file without the interface. For product staging the official connector is enough: you bring the model, and Claude only needs to read, run Python and look.
 
+Shopify has a similar naming problem, with several servers behind one name. If the model ends up in your store, [this comparison of Shopify's MCP servers](/learn/shopify-mcp) tells you which one to add and how the GLB gets onto the product.
+
 ## Where does the product model come from?
 
 The scene connector arranges a model; it does not decide what your product looks like. Make that model from the product photo first and approve it before Blender is involved. Keeping those two jobs apart means a scene request can never quietly change the product.

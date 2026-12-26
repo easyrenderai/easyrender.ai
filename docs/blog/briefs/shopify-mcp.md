@@ -134,6 +134,15 @@ No usar `productCreateMedia` en ejemplos nuevos: está obsoleta. No usar `produc
 - PENDIENTE: comprobar si el conector acepta `fileCreate` con una URL pública de un GLB. La Admin API lo admite. Hasta probarlo, no aparece en la guía.
 - PENDIENTE: capturas reales de los permisos, del `Model3d` en Files y del producto en `DRAFT`.
 
+**Cambios al redactar (26-dic-2026)**
+
+- El GLB se puede subir directamente en `Media` del producto (ayuda de Shopify, "add media"). El paso 9 (`fileUpdate`) sobra en el flujo principal y el conector puede quedarse en solo lectura. `fileUpdate` queda como opción para lotes subidos a Files, y pide escritura.
+- Al duplicar un producto, Shopify no copia los modelos 3D ni los vídeos. Tras el ensayo en la copia, el archivo se añade al original con `Select existing`.
+- Para desarrolladores basta `stagedUploadsCreate`, `POST` y `productUpdate` con `media` (Admin API 2026-10). `fileCreate` no hace falta.
+- La ayuda de Shopify CLI ya no muestra los comandos; están en la referencia `shopify store auth` y `shopify store execute` de shopify.dev.
+- Nueva petición anónima a `https://setup.shopify.com/mcp`: siguen siendo 21 herramientas. Su guía interna de archivos (`use_skill`, solo lectura) manda los modelos 3D a `Content` → `Files` y unirlos con `fileUpdate`, nunca por URL.
+- El campo de imagen de la Admin API admite `maxWidth`: sirve para no pasar de los 4 MiB de `image_url`.
+
 ## Sources
 
 Todas leídas el 24-dic-2026.
@@ -219,4 +228,86 @@ FAQ:
 
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+```
+Verdict: BACK TO STAGE 2
+Date and session: 26-dic-2026, sesión independiente que no escribió el borrador
+1 Methods ✗ cuatro pasos no se pueden seguir al pie de la letra: usuario limitado, solo lectura, dónde se ven las vistas y el modelo, y añadir media a un producto que ya tiene fotos (B1, B2, B3, B5); la protección de gasto cubre una sola herramienta (B4)
+2 Goals ✓ cobertura, efectos secundarios y gasto, cada uno con su medida
+3 Errors ✓ diez entradas concretas
+4 Own point of view ✓ lista de herramientas leída del servidor de Shopify, tamaños de tres GLB propios, consejo de ensayar en una copia
+5 Sourced data ✓ los datos con enlace coinciden con la página oficial; excepciones en B1 y B6
+6 No padding ✓
+7 Originality ✓ rechazo de 3D en el conector, estado borrador del producto frente al archivo, unir sin borrar fotos, quién hace cada paso
+8 Comparisons ✗ la fila del Dev MCP dice "No" y enlaza a un toolkit que sí puede cambiar la tienda (B6)
+9 Tone ✓
+10 Claims ✓ sin precio escrito, sin "no account", sin ventas ni devoluciones; el tamaño va ligado a las medidas. claims.md no está en este equipo: revisado con el resumen de la rúbrica y el tono de voz
+11 Creatives ✓ sobre el plan: hero bajo el primer párrafo, diagrama de carriles y segundo diagrama borrador/activo. Imágenes finales sin juzgar
+12 Own output ✓
+Items to fix: B1 a B6
+```
+
+**Bloquea**
+
+- **B1. Usuario limitado (paso 2 de conexión).** "Sign in as a limited staff user." En Basic y Starter no hay usuarios de equipo, solo el dueño; empiezan en Grow. Además, un usuario con permiso solo para algunas apps no puede instalar otras. Decir qué hacer en Basic y qué permiso de instalación hace falta. Fuentes: `help.shopify.com/en/manual/your-account/users/users-plan-requirements` y `.../users/roles/permissions/store-permissions`.
+- **B2. Solo lectura (paso 3 de conexión).** "Approve reading, decline writing." La ayuda no describe un selector: el conector pide un nivel y el dueño lo aprueba o lo rechaza. Falta qué hacer si la primera petición ya incluye escritura. La vía documentada es un usuario que no puede editar productos, porque el conector no puede superarlo. Fuente: `.../connecting-ai-tools/authorizing-access`.
+- **B3. Dónde se miran las vistas y el modelo.** "Now look at the nine views next to the real piece" y "Open the finished model". La vista previa es privada y `result()` en `packages/mcp/src/protocol.ts` solo devuelve `links.page` si el render es público. La guía nunca nombra la Library de easyrender.ai, donde están las vistas, la pestaña Size y la descarga.
+- **B4. Herramientas que gastan.** "set `render_3d`, which spends credits, to Always ask" deja sin proteger `start_render_sheet`, `redraw_render_sheet`, `redraw_render_sheet_tiles`, `upscale_image`, `create_product_views`, `polish_product_view` y `build_from_product_views` (`packages/mcp/src/extended-tools.ts`, permiso `spend`). La ayuda de Claude avisa de que "Always ask" solo vale para la herramienta elegida.
+- **B5. Añadir media cuando ya hay fotos.** "click **Upload new** and select the GLB" y "click **Select existing** in its media". Con media en el producto, que es siempre el caso aquí, primero se pulsa el icono de añadir y luego se elige la opción. Fuente: `.../products/product-media/add-media`.
+- **B6. Fila del Dev MCP.** "No, it looks up docs and checks code" es cierto del Dev MCP, pero el enlace lleva al AI Toolkit, cuya instalación recomendada incluye gestión de la tienda con Shopify CLI. Decirlo en la celda. Fuente: `shopify.dev/docs/api/ai-toolkit`, "Store management".
+
+**Opcional**
+
+- Tabla de la Admin API: añadir `httpMethod: POST` en el paso 1. El valor por defecto documentado de `StagedUploadInput` es `PUT` y el ejemplo de referencia con `MODEL_3D` envía `POST`; la guía de media lo omite.
+- "the same key with the same photo returns the same preview": también deben coincidir nombre y nota, o responde `idempotency_conflict` (`packages/core/src/renders-draft.ts`).
+- "3D files still go in by hand through the admin": acotar al conector, porque la guía enseña después la Admin API. Que el conector acepte un GLB por URL pública sigue sin probarse.
+- Pasar a escritura no exige reinstalar: Shopify pide autorizar el aumento. Útil en la sección de lotes.
+- `fileUpdate` pide además que el usuario pueda editar archivos.
+- Decir cómo ver la copia en el móvil: `Preview` también está en la app de Shopify.
+
+**Comprobado y correcto**
+
+- Conector: 20 MB, sin vídeo ni 3D, cambios uno a uno, bloqueos de dinero y ajustes, reinstalar para bajar el acceso, chat nuevo al cambiar de tienda.
+- Servidor de Shopify, petición anónima de solo lectura: 21 herramientas, `graphql_mutation` destructiva, `upload_file` devuelve un enlace. Su guía de archivos pide `fileUpdate` con `referencesToAdd` y nunca la URL. La ficha de Claude anuncia 25.
+- Files: 200 archivos por subida; 250 vídeos y modelos 3D en Basic.
+- Duplicar: opción de borrador; no copia modelos 3D ni vídeos. `Preview` en un borrador: lo confirman hilos de la comunidad con personal de Shopify, no la página de ayuda.
+- Admin API 2026-10: `productUpdate` con `media`, `fileSize` como texto, `productSet.files` sustituye la lista, `productCreateMedia` obsoleta. CLI: mutaciones apagadas por defecto.
+- Easy Render: `create_render`, `get_render`, `hasSheet`, `max_credits`, `budget_exceeded`, `preview_limit`, `get_credits`, 4 MiB, descarga del GLB por el dueño y medidas aplicadas al GLB y a la RA.
+- El texto no afirma que hayamos hecho el recorrido completo en una tienda.
+
+**Sin comprobar:** pantalla real de permisos del conector, `fileUpdate` con un `Model3d` por el conector y los nombres de botones dentro del admin (solo la ayuda). No se ha publicado el veredicto en el PR.
+
+### Segunda ronda
+
+```
+Verdict: BACK TO STAGE 2
+Date and session: 26-dic-2026, misma sesión independiente, solo los pasajes cambiados
+B1 a B6: resueltos
+1 Methods ✗ el nuevo H2 promete ChatGPT y los pasos solo sirven para Claude (B7)
+8 Comparisons ✓
+11 Creatives ✗ una etiqueta del segundo diagrama es falsa (B8)
+Resto de puntos: sin cambios, ✓
+Items to fix: B7 y B8
+```
+
+- **B7. ChatGPT en el H2, Claude en los pasos.** Paso 1: "In Claude, open its Shopify listing on a desktop browser and connect your store." Paso 3: "On Basic, set the tools that change data to **Always ask**." Falta dónde se instala en ChatGPT, y "Always ask" es un ajuste de Claude que se presenta como general. La frase del paso 3 la propuse yo en la primera ronda. Salida común a los dos: rechazar la petición. En el paso 5, la página `/mcp` a la que se manda al lector tampoco nombra ChatGPT (sin menciones en `messages/en.json` ni en los componentes): no prometer ahí su configuración. Fuentes: `.../connecting-ai-tools/shopify-plugin-for-chatgpt` y `.../connecting-ai-tools/authorizing-access`.
+- **B8. Etiqueta del diagrama `shopify-draft-vs-active`.** "Files have no status of their own" es falso: el archivo tiene estado de proceso, y la propia guía manda esperar a `READY`. Lo que no tiene es estado de borrador. Corregir en los seis idiomas.
+
+**Opcional:** en el paso 6, "make product views" deja fuera `polish_product_view` y `build_from_product_views`.
+
+**Correcto en lo nuevo:** entrada y descripción, la frase de analíticas y temas (no puede borrar un tema), `httpMethod: POST`, ampliar el acceso sin reinstalar, permisos para `fileUpdate`, clave con foto, nombre y nota, y Library. Con B7 y B8 corregidos según el texto propuesto, el veredicto pasa a PASS sin otra ronda. Diagramas revisados en el código, no en pantalla.
+
+B7, B8 y el punto opcional de la ronda 2 están aplicados con el texto propuesto (26-dic-2026). Según el veredicto, eso cuenta como `PASS`.
+
+## Revisión nativa (fase 6b)
+
+26-dic-2026, un subagente independiente por idioma que no había escrito el texto, con Opus 5.6 (`claude-opus-5-6`). El slug es `shopify-mcp` en los seis idiomas.
+
+| Idioma | Veredicto | Sin confirmar                                                           |
+| ------ | --------- | ----------------------------------------------------------------------- |
+| es     | PASS      | Botones de Shopify vistos en extractos de su ayuda, no en un panel real |
+| de     | PASS      | Botones de Shopify en alemán                                            |
+| fr     | PASS      | "Charger un nouveau fichier" y "Sélectionner un fichier existant"       |
+| it     | PASS      | Nada                                                                    |
+| pt     | PASS      | Etiquetas en pt-PT; la guía las describe con palabras                   |
+
+Después de los veredictos solo cambiaron el separador del diagrama en móvil (un punto medio en vez de dos puntos) y el campo `keyword` de `de`.

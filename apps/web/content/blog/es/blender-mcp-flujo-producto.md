@@ -33,6 +33,8 @@ En diciembre de 2026 hay dos conectores que conocer. Blender Lab publica uno en 
 
 Los nombres de herramientas de Blender Lab salen de su [lista publicada de herramientas](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), que también incluye herramientas en segundo plano que abren un `.blend` sin interfaz. Para montar escenas de producto, el conector oficial basta: tú pones el modelo y Claude solo necesita leer, ejecutar Python y mirar.
 
+Con Shopify pasa algo parecido: varios servidores comparten nombre. Si el modelo va a acabar en tu tienda, la [comparativa de servidores MCP de Shopify](/es/guias/shopify-mcp) te dice cuál conectar y cómo llega el GLB al producto.
+
 ## ¿De dónde sale el modelo del producto?
 
 El conector de escena coloca un modelo; no decide cómo es tu producto. Crea ese modelo a partir de la foto y apruébalo antes de que entre Blender. Al separar los dos trabajos, una petición sobre la escena nunca puede cambiar el producto sin que te enteres.
