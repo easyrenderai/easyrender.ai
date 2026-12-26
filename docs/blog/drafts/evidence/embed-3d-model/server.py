@@ -5,8 +5,9 @@ class H(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     def do_GET(self):
         u = urllib.parse.urlparse(self.path); q = dict(urllib.parse.parse_qsl(u.query))
-        f = os.path.join(root, os.path.basename(u.path) or "index.html")
-        if not os.path.isfile(f): self.send_error(404); return
+        # The path comes from the folder listing, never from the request.
+        f = {e.name: e.path for e in os.scandir(root) if e.is_file()}.get(u.path.lstrip("/") or "index.html")
+        if f is None: self.send_error(404); return
         b = open(f, "rb").read(); ext = f.rsplit(".", 1)[1]
         ct = q.get("ct") or {"html":"text/html; charset=utf-8","js":"text/javascript","glb":"model/gltf-binary","jpg":"image/jpeg","webp":"image/webp"}[ext]
         enc = None
