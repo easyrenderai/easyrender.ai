@@ -111,6 +111,8 @@ Für einen schnellen ersten Durchgang mit einem einzigen Befehl verkettet `gltf-
 
 Lass den [glTF Validator](https://github.com/KhronosGroup/glTF-Validator) über die neue Datei laufen und öffne sie dann auf der echten Seite und auf einem Handy. Dreh sie langsam und sieh dir die Details an, die Käufer heranzoomen würden, etwa einen Griff, eine Naht oder ein aufgedrucktes Etikett.
 
+Hat deine Seite noch keinen Viewer, bekommst du in der [Anleitung zum Einbinden eines 3D-Modells](/de/ratgeber/3d-modell-in-website-einbinden) den Code zum Einfügen. Sie erklärt auch die Fehlermeldungen im Browser, wenn das Modell nicht lädt.
+
 Das Verpacken ist kein Kompressionsschritt. Eine GLB und dasselbe Modell als getrennte glTF-Dateien wiegen fast gleich viel, wie [GLB vs. glTF](/de/ratgeber/glb-vs-gltf) an einer Vase zeigt.
 
 Wenn du noch überlegst, wie du überhaupt zu einem Modell kommst, vergleicht [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) die Wege. Easy Render erstellt aus einem Produktfoto eine GLB und eine USDZ, mit einer kostenlosen Vorschau aus allen Blickwinkeln, bevor du Credits für das fertige Modell ausgibst. Was das kostet, steht auf der [Easy-Render-Preisseite](/de/preise).

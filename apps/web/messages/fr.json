@@ -1567,6 +1567,11 @@
       "toc": "Sur cette page",
       "backToIndex": "Tous les guides",
       "modelHint": "Glisse pour tourner",
+      "code": {
+        "copy": "Copier",
+        "copied": "Copié",
+        "copyError": "Impossible de copier. Sélectionne le code et copie-le à la main."
+      },
       "cta": {
         "title": "Essaie avec une photo",
         "button": "Importer une photo"

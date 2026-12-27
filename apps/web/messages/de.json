@@ -1567,6 +1567,11 @@
       "toc": "Auf dieser Seite",
       "backToIndex": "Alle Ratgeber",
       "modelHint": "Zum Drehen ziehen",
+      "code": {
+        "copy": "Kopieren",
+        "copied": "Kopiert",
+        "copyError": "Kopieren hat nicht geklappt. Markiere den Code und kopiere ihn von Hand."
+      },
       "cta": {
         "title": "Probiere es mit einem Foto",
         "button": "Foto hochladen"

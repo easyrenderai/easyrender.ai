@@ -2,7 +2,7 @@
 
 ## Intent and goals
 
-- Fecha: sin asignar (la decide Jorge)
+- Fecha: 2027-01-07
 - Tema: stores
 - Título EN: `How to embed a 3D model in your website`
 - Descripción EN: `Put a GLB on your own page with one tag: hosting, CORS, poster and lazy loading, plus what WordPress, Wix, Squarespace and Webflow allow.`
@@ -168,9 +168,29 @@ Nota de método: la primera pasada dio "no cargado" en casi todos los casos porq
 
 Guardado en `docs/blog/drafts/evidence/embed-3d-model/`: `server.py` y las páginas `index.html`, `nocors.html` y `lazy.html`. El modelo, el póster y el script se copian al lado para repetirlo.
 
+**Repetición en dos navegadores (26-dic-2026).** Mismo servidor y mismo jarrón. Chromium 158 y el motor de Safari 17.6 en macOS (WKWebView). Los once casos dan el mismo resultado en los dos; Firefox no se ha probado.
+
+| Caso                                                                  | Chromium 158                                  | Safari 17.6                             | Lo que ve el visitante |
+| --------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------- | ---------------------- |
+| Etiqueta correcta                                                     | Carga                                         | Carga                                   | El modelo              |
+| GLB como `application/octet-stream`                                   | Carga                                         | Carga                                   | El modelo              |
+| GLB como `text/html` con `nosniff`                                    | Carga                                         | Carga                                   | El modelo              |
+| Otro dominio con CORS                                                 | Carga                                         | Carga                                   | El modelo              |
+| Otro dominio sin CORS                                                 | `loadfailure`; "blocked by CORS policy"       | `loadfailure`; "Load failed"            | El póster quieto       |
+| Nombre con otras mayúsculas (404)                                     | `loadfailure`; "responded with 404"           | igual                                   | El póster quieto       |
+| La URL devuelve una página web, no el archivo (enlace de "compartir") | `loadfailure`; "Unexpected token '<'"         | `loadfailure`; "Unrecognized token '<'" | El póster quieto       |
+| Script servido como `text/plain`                                      | "Expected a JavaScript-or-Wasm module script" | No arranca                              | Nada, hueco de 0 px    |
+| Script sin `type="module"`                                            | "Unexpected token 'export'"                   | "Unexpected keyword 'export'"           | Nada                   |
+| Sin tamaño en CSS                                                     | 300 × 150 px                                  | 300 × 150 px                            | Visor diminuto         |
+| Página abierta con doble clic (`file://`), script y GLB al lado       | "blocked by CORS policy", origen `null`       | No arranca                              | Nada                   |
+
+Lo nuevo frente a la primera pasada: el enlace de compartir que devuelve una página, y el doble clic sobre el archivo HTML. Son los dos tropiezos de quien prueba por primera vez.
+
+**El código de la guía, tal como está escrito (26-dic-2026).** Extraído del texto y ejecutado en el motor de Safari 17.6 y en Chromium 158, con el marco de roble: la página `test.html` carga desde el servidor local; las dos piezas juntas cargan; la página dentro del iframe carga; el aviso de error añade su línea cuando falta el GLB. Con doble clic sobre `test.html`, el visor arranca y el modelo no llega (`Load failed` en Safari): hueco vacío. Los pasos de Windows no se han ejecutado.
+
 **PENDIENTE antes de redactar**
 
-- PENDIENTE: repetir la tabla de fallos en Safari y Firefox.
+- PENDIENTE: repetir la tabla de fallos en Firefox.
 - PENDIENTE: iPhone y Android reales, con HTTPS, para el botón de AR.
 - PENDIENTE: una página de prueba en cada plataforma. Hace falta una cuenta en Wix, Squarespace, Webflow y WordPress, con el plan que admite código. Anotar si la URL del GLB subido a Wix y a Squarespace trae CORS: la documentación leída no lo dice.
 - PENDIENTE: subir un GLB a un WordPress local con `upload_mimes`. Aquí no hay PHP ni Docker.
@@ -260,8 +280,69 @@ Reglas para la redacción:
 **Enlaces**
 
 - Desde esta guía: `compress-glb` (en "How do you keep the page fast"), `sketchfab` (en "Should you use a hosted viewer instead"), `woocommerce-3d-models` (en la fila de WordPress), `usdz-file` (en la FAQ del iPhone). Página de producto: `/ecommerce`. Herramienta gratis `/3d-viewer` para revisar el archivo, solo en las versiones en y es.
-- Hacia esta guía: `sketchfab`, sección "How do you publish a GLB on your own page?"; `compress-glb`, sección "What should you check before publishing?"; `woocommerce-3d-models`, sección "If you already have a GLB".
+- Hacia esta guía: puestos el 26-dic-2026, ver la sección SEO.
+
+## SEO
+
+26-dic-2026. Buscado con una herramienta que solo da resultados de EE. UU. y sin posiciones. Para es, de, fr, it y pt es una aproximación, y no hay volúmenes con los que comparar.
+
+**Slugs y H1 confirmados**
+
+| Idioma | Keyword                               | Slug                             | H1                                             |
+| ------ | ------------------------------------- | -------------------------------- | ---------------------------------------------- |
+| en     | embed 3d model in website             | `embed-3d-model-in-website`      | How to embed a 3D model in your website        |
+| es     | insertar modelo 3d en web             | `insertar-modelo-3d-en-web`      | Cómo insertar un modelo 3D en tu página web    |
+| de     | 3d modell in website einbinden        | `3d-modell-in-website-einbinden` | 3D-Modell in deine Website einbinden           |
+| fr     | intégrer un modèle 3d sur un site web | `integrer-modele-3d-site-web`    | Comment intégrer un modèle 3D sur ton site web |
+| it     | inserire modello 3d in un sito web    | `inserire-modello-3d-sito-web`   | Come inserire un modello 3D nel tuo sito web   |
+| pt-PT  | incorporar modelo 3d no site          | `incorporar-modelo-3d-no-site`   | Como incorporar um modelo 3D no teu site       |
+
+**Qué sale en los resultados**
+
+- "embed 3d model in website" y "how do i embed a 3d model viewer on my website": el artículo de web.dev sobre `model-viewer`, el codelab de Google y las páginas de Sketchfab para insertar. La guía encaja, y la primera pregunta de la FAQ contesta la segunda búsqueda.
+- "wordpress 3d model viewer": casi todo son fichas de plugins. Quien busca eso quiere un plugin, así que para esta guía es secundaria.
+- "3d viewer for website": mezcla de widgets, servicios y visores online. Secundaria.
+- es, de, fr, it y pt: dominan las traducciones de web.dev y del codelab de Google.
+
+**Reparto de búsquedas**
+
+| Página                  | Se queda con                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| `embed-3d-model`        | insertar un GLB propio en una web o en un constructor de webs, y por qué falla |
+| `sketchfab`             | alternativas a Sketchfab: elegir un servicio que aloja el modelo               |
+| `woocommerce-3d-models` | visor 3D de producto en WooCommerce                                            |
+| `shopify-3d-models`     | modelos 3D en productos de Shopify                                             |
+| `compress-glb`          | bajar el peso de un GLB                                                        |
+| `/3d-viewer`            | abrir y revisar un archivo 3D online, sin publicarlo                           |
+
+**Enlaces hacia esta guía**, puestos en los seis idiomas el 26-dic-2026:
+
+- `sketchfab`, sección "How do you publish a GLB on your own page?", después de los cinco pasos.
+- `compress-glb`, sección "What should you check before publishing?", después de abrir el archivo en la página real.
+- `glb-file`, sección "What is a GLB file used for?", donde habla de una web propia. Sustituye a `woocommerce-3d-models`: esta guía manda a los lectores de WooCommerce a la suya, y `glb-file` ya hablaba del código que se pega.
 
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+26-dic-2026, revisor independiente (Opus 5.6). Ronda 1: ocho puntos bloqueantes, con la indicación de que cuenta como **PASS** si entran con su texto. Los ocho están aplicados.
+
+- B1 subir el GLB antes de pegar el código, y cómo. B2 dirección completa en `src` y `poster`.
+- B3 `curl.exe` en Windows y el mismo dominio, con `www`, en la prueba y en el mensaje al hosting.
+- B4 panel HTML de WordPress 7. B5 menú de Wix y cómo copiar la dirección del archivo. B6 modo seguro de Squarespace y elemento `Code Embed` de Webflow.
+- B7 lo que espera es casi la mitad, y solo si el visor está más abajo. B8 "motor de Safari", no la aplicación.
+- Opcionales aplicados: plugin de WordPress como alternativa sin probar, y el nombre del menú en Safari.
+
+Sin comprobar: cuentas en las cinco plataformas, AR en un móvil, Windows y Firefox. La guía lo dice.
+
+## Revisión nativa (fase 6b)
+
+26-dic-2026, un subagente independiente por idioma que no había escrito el texto, con Opus 5.6 (`claude-opus-5-6`).
+
+| Idioma | Slug                             | Veredicto                                       | Sin confirmar                          |
+| ------ | -------------------------------- | ----------------------------------------------- | -------------------------------------- |
+| es     | `insertar-modelo-3d-en-web`      | PASS, tras poner el comando `curl` en una línea | Etiquetas de Edge                      |
+| de     | `3d-modell-in-website-einbinden` | PASS                                            | Etiquetas de Edge, Firefox y Webflow   |
+| fr     | `integrer-modele-3d-site-web`    | PASS                                            | Botón de WordPress 7 en hosting propio |
+| it     | `inserire-modello-3d-sito-web`   | PASS                                            | Etiquetas de Edge                      |
+| pt     | `incorporar-modelo-3d-no-site`   | PASS                                            | Etiquetas de Edge                      |
+
+El revisor español encontró que el comando partido con `\` no funciona en PowerShell: está en una sola línea en los seis idiomas. En de, fr, it y pt la página de producto es la de precios, porque `/ecommerce` y `/3d-viewer` no están publicadas ahí.

@@ -237,6 +237,11 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   // of stool.glb and stool_v2.glb with the floor cut open (docs/blog/drafts/evidence/chatgpt-3d-model).
   '/blog/illustrations/chatgpt-3d-model/stool.webp': { width: 1600, height: 1200 },
   '/blog/illustrations/chatgpt-3d-model/stool-foot.webp': { width: 1600, height: 900 },
+  // An oak tabletop frame built and rendered in Blender 5.2.3 LTS, the same object as oak-frame.glb.
+  '/blog/illustrations/embed-3d-model/hero.webp': { width: 1280, height: 720 },
+  // Real screenshots of size-no.html and size-yes.html in the evidence folder.
+  '/blog/illustrations/embed-3d-model/no-size.webp': { width: 1600, height: 1067 },
+  '/blog/illustrations/embed-3d-model/with-size.webp': { width: 1600, height: 1067 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -314,6 +319,7 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'shopify-mcp-steps',
   'shopify-draft-vs-active',
   'assistant-3d-routes',
+  'embed-request-order',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 
@@ -373,6 +379,14 @@ export const BLOG_MODELS: Record<string, BlogModel> = {
     width: 960,
     height: 960,
     orbit: '-100deg 62deg auto',
+  },
+  // Not easyrender output: an empty oak frame built by a Blender script, wood grain included
+  // (docs/blog/drafts/evidence/embed-3d-model/oak_frame.py). Its caption says so.
+  '/blog/models/oak-frame.glb': {
+    poster: '/blog/models/oak-frame.webp',
+    width: 960,
+    height: 960,
+    orbit: '-35deg 72deg auto',
   },
 };
 

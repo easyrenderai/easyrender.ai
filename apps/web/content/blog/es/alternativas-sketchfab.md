@@ -70,6 +70,8 @@ Alojarlo tú cambia la plataforma por dos piezas: el archivo en un alojamiento q
 4. **Cárgalo tarde.** Con `loading="lazy"` el visor espera a acercarse a la pantalla, así que un modelo más abajo no frena la primera vista.
 5. **Activa la RA.** El atributo `ar` añade el botón. El valor por defecto de `ar-modes` es `webxr scene-viewer quick-look` y, sin `ios-src`, model-viewer genera un USDZ al momento cuando se pulsa el botón.
 
+El código de estos pasos, listo para copiar, está en [cómo insertar un modelo 3D en tu web](/es/guias/insertar-modelo-3d-en-web). También explica qué permiten WordPress, Wix, Squarespace y Webflow, y qué revisar si el modelo no aparece.
+
 Calcula una tarde si conoces bien tu plantilla y un día si nunca la has tocado. Después queda el mantenimiento: actualizas el archivo y revisas la ficha tras cada cambio de plantilla o de librería.
 
 ## ¿Cómo comparas las opciones con el mismo archivo?

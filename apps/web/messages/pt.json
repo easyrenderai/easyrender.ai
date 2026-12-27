@@ -1567,6 +1567,11 @@
       "toc": "Nesta página",
       "backToIndex": "Todos os guias",
       "modelHint": "Arrasta para rodar",
+      "code": {
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "copyError": "Não foi possível copiar. Seleciona o código e copia-o à mão."
+      },
       "cta": {
         "title": "Experimenta com uma fotografia",
         "button": "Carregar fotografia"

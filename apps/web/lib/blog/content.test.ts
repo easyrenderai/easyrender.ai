@@ -5,7 +5,7 @@ import { DIAGRAMS } from '@/components/blog/diagrams';
 import { LOCALES } from '@/i18n/config';
 import { postTitle } from '@/lib/seo/pages';
 import { BLOG_DIAGRAMS, parseImage } from './images';
-import { readPosts } from './posts';
+import { readPosts, withoutCode } from './posts';
 
 // The English guides, checked against the rules they are written to: the SEO limits, the tone
 // guide (decisiones/tono-de-voz.md, section 5b) and decisiones/claims.md. A guide that breaks one
@@ -19,9 +19,9 @@ const raw = (slug: string) =>
 
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 
-/** Prose paragraphs of a body: not headings, lists, quotes, images, tables or rules. */
+/** Prose paragraphs of a body: not code, headings, lists, quotes, images, tables or rules. */
 const paragraphs = (body: string) =>
-  body
+  withoutCode(body)
     .split(/\n{2,}/)
     .map((block) => block.trim())
     .filter((block) => block && !/^(#{2,4}\s|[-*]\s|\d+[.)]\s|>|!\[|\||-{3,})/.test(block));

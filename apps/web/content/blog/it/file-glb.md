@@ -80,7 +80,7 @@ Per ispezionarlo senza visualizzatore usa `gltf-transform inspect` di [glTF Tran
 
 ## A cosa serve un file GLB?
 
-Shopify accetta GLB come contenuto prodotto. Sul tuo sito, il componente open source [model-viewer](https://modelviewer.dev/) di Google lo mostra con poche righe di codice e include rotazione e zoom.
+Shopify accetta GLB come contenuto prodotto. Sul tuo sito, il componente open source [model-viewer](https://modelviewer.dev/) di Google lo mostra con poche righe di codice e include rotazione e zoom. Il codice da copiare e una pagina di prova sono nella guida su [come mettere un GLB sul tuo sito](/it/guide/inserire-modello-3d-sito-web).
 
 GLB è usato anche per 3D sul web, videogiochi e app AR: è compatto, aperto e leggibile da molti programmi. Lo esportano Blender e la maggior parte degli strumenti di scansione e IA. Per mostrarlo su una pagina ospitata invece che nel negozio, le [alternative a Sketchfab](/it/guide/alternative-a-sketchfab) confrontano accesso, embed e limiti.
 

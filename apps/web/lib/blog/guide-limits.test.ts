@@ -5,6 +5,7 @@ import { type Locale, ROUTABLE_LOCALES } from '@/i18n/config';
 import { postTitle } from '@/lib/seo/pages';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
 import { parseImage } from './images';
+import { tocOf } from './markdown';
 import { readPosts, TOPICS } from './posts';
 
 // The floor every guide meets, in every language, published or scheduled. These came out of the
@@ -162,6 +163,12 @@ for (const locale of ROUTABLE_LOCALES) {
           expect(GENERIC_ANCHORS.has(link.text.toLowerCase()), `anchor "${link.text}"`).toBe(false);
           expect(/^https?:\/\//.test(link.text), `bare URL anchor "${link.text}"`).toBe(false);
         }
+      });
+
+      it('only links to sections of its own page that exist', () => {
+        const ids = new Set(tocOf(post.body).map((entry) => entry.id));
+        for (const [, id] of post.body.matchAll(/\]\(#([^)\s]+)\)/g))
+          expect(ids.has(id as string), `#${id}`).toBe(true);
       });
 
       it('only links to guides of its language that exist', () => {

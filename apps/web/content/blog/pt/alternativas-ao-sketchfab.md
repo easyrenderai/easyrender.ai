@@ -70,6 +70,8 @@ Alojar tu o modelo substitui a plataforma por duas peças: o ficheiro num alojam
 4. **Carrega-o mais tarde.** `loading="lazy"` espera até o visualizador se aproximar do ecrã, para um modelo mais abaixo não atrasar a primeira vista.
 5. **Liga a RA.** O atributo `ar` acrescenta o botão de RA. O valor por omissão de `ar-modes` é `webxr scene-viewer quick-look` e, sem um `ios-src`, o model-viewer gera um USDZ na hora em que se carrega no botão.
 
+O código destes passos, pronto a copiar, está em [como incorporar um modelo 3D no teu site](/pt/guias/incorporar-modelo-3d-no-site). Lá vês também o que o WordPress, o Wix, o Squarespace e o Webflow permitem e o que verificar quando o modelo não aparece.
+
 Conta com uma tarde num tema que conheces e com um dia se nunca editaste um. Depois disso, o custo é a manutenção: atualizas o ficheiro e verificas a página a cada atualização do tema ou da biblioteca.
 
 ## Como comparas as opções com o mesmo ficheiro?

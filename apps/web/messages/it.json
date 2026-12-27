@@ -1567,6 +1567,11 @@
       "toc": "In questa pagina",
       "backToIndex": "Tutte le guide",
       "modelHint": "Trascina per ruotare",
+      "code": {
+        "copy": "Copia",
+        "copied": "Copiato",
+        "copyError": "Copia non riuscita. Seleziona il codice e copialo a mano."
+      },
       "cta": {
         "title": "Prova con una foto",
         "button": "Carica una foto"

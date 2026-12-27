@@ -70,6 +70,8 @@ Self-hosting replaces the platform with two pieces: the file on hosting you cont
 4. **Load it late.** `loading="lazy"` waits until the viewer nears the screen, so a model lower on the page does not slow the first view.
 5. **Turn on AR.** The `ar` attribute adds the AR button. The default `ar-modes` is `webxr scene-viewer quick-look`, and without an `ios-src` model-viewer generates a USDZ on the fly when the button is pressed.
 
+The code for these steps, ready to copy, is in [how to embed a 3D model in your website](/learn/embed-3d-model-in-website). It also covers what WordPress, Wix, Squarespace and Webflow allow, and what to check when the model does not show.
+
 Plan for an afternoon on a theme you know and a day if you have never edited one. The cost after that is upkeep: you update the file, and you check the page after each theme or library update.
 
 ## How do you compare the options with the same file?
