@@ -3,7 +3,7 @@
 group: "3d-modeling-cost"
 topic: making
 title: "Quanto costa un modello 3D di prodotto: prezzi e ore"
-description: "Quanto costa un modello 3D: prezzi e ore pubblicati per una lampada, un divano o una scarpa, il costo per modello approvato e una richiesta da copiare."
+description: "Quanto costa un modello 3D: prezzi e ore pubblicati per lampada, divano o scarpa, costo per modello approvato e richiesta di preventivo da copiare."
 date: 2026-12-03
 updated: 2026-12-27
 author: Jorge Rodríguez

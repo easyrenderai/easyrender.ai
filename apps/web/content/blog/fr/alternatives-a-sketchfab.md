@@ -3,7 +3,7 @@
 group: "sketchfab"
 topic: stores
 title: "Alternatives à Sketchfab : 4 façons de publier un modèle 3D"
-description: "Quatre alternatives à Sketchfab pour ta boutique : p3d.in, Vectary, Shopify et ta propre page avec model-viewer, leurs limites, l’AR et un test."
+description: "Quatre alternatives à Sketchfab pour ta boutique : p3d.in, Vectary, Shopify ou ta propre page avec model-viewer. Limites des offres, AR et test à faire."
 date: 2026-12-06
 updated: 2026-12-27
 author: Jorge Rodríguez

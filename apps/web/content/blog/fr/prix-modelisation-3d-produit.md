@@ -74,8 +74,8 @@ Envoie la même demande à tous les modeleurs. Copie cette liste et complète-la
 1. **Produit :** son nom, sa largeur, sa profondeur et sa hauteur en millimètres, et des photos de tous les côtés.
 2. **Variantes :** les couleurs et les matières qu’il te faut, et si chacune fait l’objet d’un fichier séparé.
 3. **Fichiers :** un GLB d’environ 4 Mo, un USDZ, et le fichier source modifiable si tu veux le garder.
-4. **Révisions :** le nombre d’allers-retours compris, et le prix d’un de plus.
-5. **Droits :** l’autorisation écrite d’utiliser le modèle dans ta boutique, tes publicités et les places de marché.
+4. **Révisions :** le nombre d’allers-retours compris, et le prix d’un aller-retour supplémentaire.
+5. **Droits :** l’autorisation écrite d’utiliser le modèle dans ta boutique, dans tes publicités et sur les places de marché.
 6. **Prix et date :** le prix d’un modèle, le prix pour dix, et la date de livraison.
 
 ## Comment comparer le vrai coût par modèle validé ?

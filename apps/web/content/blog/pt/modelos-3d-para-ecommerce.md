@@ -3,7 +3,7 @@
 group: 3d-models-for-ecommerce
 topic: stores
 title: "Modelos 3D para ecommerce: 4 formas de os obter"
-description: "Quatro formas de obter modelos 3D para ecommerce, do artista 3D à IA com uma fotografia: o que pedem, que ficheiros a Shopify aceita e onde mais servem."
+description: "Quatro formas de obter modelos 3D para ecommerce, do artista à IA com uma fotografia: o que pedem, os ficheiros que a Shopify aceita e outros usos."
 date: 2026-11-13
 updated: 2026-12-27
 keyword: "modelos 3d para ecommerce"

@@ -76,11 +76,11 @@ Scene Viewer listet außerdem die glTF-Erweiterungen auf, die es unterstützt. E
 
 Eine GLB lässt sich auch außerhalb deiner Produktseite nutzen. Das nehmen diese Kanäle an, Stand 27. Dezember 2026.
 
-| Kanal                                  | Was er annimmt                                                                                   | Vorher prüfen                                                                                        |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Produktseite bei Amazon                | Dein Modell, hochgeladen über den Image Manager in Seller Central. Amazon berechnet dafür nichts | Ob es die Funktion in deinem Land und deiner Kategorie gibt                                          |
-| Google Suche, über das Merchant Center | Ein Link zu einer GLB oder glTF im Produktfeed, empfohlen sind 10 MB, höchstens 15 MB            | Nur Haushaltswaren und Schuhe, die in den USA, Kanada, Australien, Japan oder Indien verkauft werden |
-| E-Mail oder Chat                       | Ein Link zur öffentlichen Seite deines Easy-Render-Modells mit Viewer und AR-Button              | Ob du das Modell auf öffentlich gestellt hast                                                        |
+| Kanal                                  | Was er annimmt                                                                                   | Vorher prüfen                                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Produktseite bei Amazon                | Dein Modell, hochgeladen über den Image Manager in Seller Central. Amazon berechnet dafür nichts | Ob es die Funktion in deinem Land und deiner Kategorie gibt                                                          |
+| Google Suche, über das Merchant Center | Ein Link zu einer GLB oder glTF im Produktfeed, empfohlen sind 10 MB, höchstens 15 MB            | Nur Artikel für Haus und Wohnung sowie Schuhe, die in den USA, Kanada, Australien, Japan oder Indien verkauft werden |
+| E-Mail oder Chat                       | Ein Link zur öffentlichen Seite deines Easy-Render-Modells mit Viewer und AR-Button              | Ob du das Modell auf öffentlich gestellt hast                                                                        |
 
 Quellen sind die [Amazon-Seite zu 3D und AR](https://sell.amazon.com/tools/3d-ar), die sich an Verkäufer in den USA richtet, und die Google-Hilfe dazu, [wo 3D-Modelle erscheinen](https://support.google.com/merchants/answer/13675100) und [welche Datei Google annimmt](https://support.google.com/merchants/answer/13674896).
 
