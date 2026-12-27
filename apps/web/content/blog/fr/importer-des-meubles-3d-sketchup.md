@@ -95,6 +95,8 @@ Modifie les matériaux à l’intérieur du composant, pour que chaque copie du 
 
 S’il te faut du COLLADA, exporte-le depuis un logiciel qui l’écrit encore. Blender 5.2, utilisé pour le contrôle ci-dessus, ne cite plus le COLLADA dans les [formats d’import et d’export](https://docs.blender.org/manual/fr/5.2/files/import_export.html) de son manuel.
 
+Si le fournisseur n’a qu’un OBJ, [ouvre-le, vérifie sa couleur et sa taille, puis enregistre-le en GLB](/fr/guides/fichier-obj) avant de l’importer.
+
 Pour alléger un fichier dense avant l’import, [compresser un GLB](/fr/guides/compresser-glb) compare la réduction du maillage et des textures avec des résultats mesurés. [Quel format de fichier 3D choisir](/fr/guides/formats-de-fichiers-3d) explique la place de chacun entre GLB, USDZ, OBJ et FBX.
 
 Si un collègue demande un OBJ ou un FBX plutôt qu’un GLB, [OBJ ou FBX](/fr/guides/obj-vs-fbx) dit lequel envoyer. Pour un meuble trop dense, [low poly ou high poly](/fr/guides/low-poly-vs-high-poly) montre où garder la géométrie.

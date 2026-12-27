@@ -51,6 +51,8 @@ USDZ è il formato AR di Apple, costruito su USD di Pixar. La [specifica USDZ di
 
 OBJ è testo semplice con geometria e materiali di base. Il [manuale di Blender su OBJ](https://docs.blender.org/manual/en/latest/files/import_export/obj.html) elenca ciò che non può contenere: armature, luci, telecamere, oggetti vuoti, gerarchie o trasformazioni. I materiali stanno in un file MTL separato che rimanda alle immagini tramite percorso.
 
+Se un fornitore te ne ha appena mandato uno, guarda prima [che cos'è un file OBJ e quali file devono accompagnarlo](/it/guide/file-obj).
+
 FBX si usa soprattutto per spostare animazioni di personaggi tra programmi. Il [manuale di Blender su FBX](https://docs.blender.org/manual/en/4.5/addons/import_export/scene_fbx.html) avverte che il suo modello di materiale è fisso e più semplice, quindi lo shading a nodi viene convertito sia in importazione sia in esportazione.
 
 ## Quale formato accetta ogni piattaforma?

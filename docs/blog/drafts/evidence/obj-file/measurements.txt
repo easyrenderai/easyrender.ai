@@ -1,0 +1,73 @@
+coffee-table.glb exported to OBJ, Blender 5.2.3 LTS, 26 December 2026
+(export_png2.py, then measure.py on the folder it writes)
+
+Source: apps/web/public/showcase/coffee-table.glb, 326872 bytes
+
+f          16228 lines    766834 bytes  46.1 %
+vn         16050 lines    409629 bytes  24.6 %
+v           9490 lines    285949 bytes  17.2 %
+vt          9490 lines    199290 bytes  12.0 %
+#              2 lines        38 bytes   0.0 %
+mtllib         1 lines        24 bytes   0.0 %
+usemtl         1 lines        18 bytes   0.0 %
+o              1 lines        13 bytes   0.0 %
+s              1 lines         4 bytes   0.0 %
+lines 51264
+coffee-table-color.png          876196 bytes
+coffee-table.mtl                   239 bytes
+coffee-table.obj               1661799 bytes
+ZIP of the set 1370537 bytes
+
+First lines of the OBJ
+# Blender 5.2.3 LTS
+# www.blender.org
+mtllib coffee-table.mtl
+o geometry_0
+v 0.247812 0.476056 -0.024269
+v 0.247762 0.478024 -0.022470
+v 0.249437 0.476314 -0.007009
+vn 0.9892 0.1117 -0.0948
+vt 0.958879 0.264526
+f 1/1/1 2/2/1 3/3/1
+
+The MTL
+# Blender 5.2.3 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Material_0
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd coffee-table-color.png
+
+Direct export with path_mode COPY, picture still packed: OBJ 1661799 bytes, MTL 239 bytes with no map_Kd
+(Kd 0.800000 0.800000 0.800000 instead), no picture written.
+
+Opened in Blender (three_states.py). Every time: 16228 triangles, 0.500 x 0.500 m, 0.485 m high.
+For the picture, the normals are smoothed the same way in the three renders (the file has one flat normal for each face).
+The number of triangles does not change.
+  all the files        wood; no message
+  OBJ only             plain grey; "cannot read from MTL file"
+  OBJ and MTL          magenta; "Cannot load image file"
+  map_Kd C:\Users\Ana\Desktop\coffee-table-color.png, picture beside the OBJ
+                       wood: it warns "Cannot load image file" and then finds the picture
+
+Dropped on /3d-viewer, local build, headless Chromium, 1280 x 800 (viewer-four-drops.webp, in this order)
+  all the files        wood; no message; Materials 1, Textures 1
+  OBJ only             plain cream white; no message; Materials 1, Textures 0
+  OBJ and MTL          black, with a bluish shine on the top; Materials 1, Textures 1; under the model:
+                       "Not found among the files you dropped: coffee-table-color.png. Drop them together with
+                       the model to see it complete."
+  map_Kd with somebody else's path, picture dropped too
+                       wood; no message
+  Every time: OBJ, 1.6 MB, 16,228 triangles, 48,684 vertices, size 0.5 x 0.485 x 0.5 (no unit).
+
+Dropped on /3d-converter, to GLB
+  all the files        converts, 2.5 MB
+  OBJ only             converts with no warning, 1.5 MB, without the colour
+  OBJ and MTL          stops: "This model needs files that were not dropped with it: coffee-table-color.png.
+                       Drop them all together."

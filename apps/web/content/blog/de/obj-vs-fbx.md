@@ -103,7 +103,7 @@ Das [Handbuch von Unity](https://docs.unity.com/en-us/engine/current/manual/asse
 | Die FBX kommt ohne Texturen an               | Path Mode auf Auto gelassen, Bilder nicht eingebettet    | Path Mode auf Copy stellen und Embed Textures einschalten                 |
 | Harte, facettierte Schattierung              | Normalen oder Glättung wurden nicht exportiert           | Normalen exportieren; bei FBX Smoothing auf Normals Only versuchen        |
 
-Behebe pro Export eine Ursache und prüf erneut im leeren Ordner. Zwei Änderungen auf einmal machen es unmöglich zu sagen, welche gewirkt hat.
+Behebe pro Export eine Ursache und prüf erneut im leeren Ordner. Zwei Änderungen auf einmal machen es unmöglich zu sagen, welche gewirkt hat. Hast du die Datei bekommen und nicht selbst exportiert, lies, [wie du eine OBJ-Datei öffnest und die Farbe zurückholst](/de/ratgeber/obj-datei).
 
 ## Wo passt Easy Render hinein?
 

@@ -97,6 +97,8 @@ Der glTF-Import von SketchUp übersetzt das PBR-Material in SketchUps eigenes. L
 
 Brauchst du COLLADA, exportier es aus einem Programm, das das Format noch schreibt. Blender 5.2, mit dem wir die Prüfung oben gemacht haben, führt COLLADA in den [Import- und Exportformaten seines Handbuchs](https://docs.blender.org/manual/en/5.2/files/import_export.html) nicht mehr auf.
 
+Hat der Lieferant nur eine OBJ, [öffne sie, prüf Farbe und Größe und speicher sie als GLB](/de/ratgeber/obj-datei), bevor du sie importierst.
+
 Um eine dichte Datei vor dem Import zu verschlanken, vergleicht [GLB komprimieren](/de/ratgeber/glb-komprimieren) die Reduktion von Geometrie und Texturen mit gemessenen Ergebnissen. Wo du Dreiecke sparen kannst, ohne den Umriss zu verlieren, zeigt [Low Poly vs High Poly](/de/ratgeber/low-poly-vs-high-poly).
 
 Wo GLB, USDZ, OBJ und FBX jeweils hinpassen, erklärt [3D-Dateiformate im Überblick](/de/ratgeber/3d-dateiformate). Verlangt jemand statt der GLB eine OBJ oder FBX, hilft [OBJ oder FBX](/de/ratgeber/obj-vs-fbx) bei der Wahl.

@@ -51,6 +51,8 @@ O USDZ é o formato de RA da Apple, assente no USD da Pixar. A [especificação 
 
 O OBJ é texto simples, com geometria e suporte básico de materiais. O [manual do Blender sobre OBJ](https://docs.blender.org/manual/en/latest/files/import_export/obj.html) enumera o que não consegue guardar: esqueletos, luzes, câmaras, objetos vazios, hierarquias ou transformações. Os materiais ficam num ficheiro MTL que aponta para as imagens pelo caminho.
 
+Se um fornecedor acabou de te enviar um, vê primeiro [o que é um ficheiro OBJ e que ficheiros o devem acompanhar](/pt/guias/ficheiro-obj).
+
 O FBX serve sobretudo para passar animação de personagens entre programas. O [manual do Blender sobre FBX](https://docs.blender.org/manual/en/4.5/addons/import_export/scene_fbx.html) nota que o seu modelo de material é fixo e mais simples, por isso os materiais feitos com nós são convertidos à entrada e à saída.
 
 ## Que formato aceita cada plataforma?

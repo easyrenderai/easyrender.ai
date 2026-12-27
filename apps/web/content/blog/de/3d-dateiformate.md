@@ -51,6 +51,8 @@ USDZ ist Apples AR-Format und baut auf Pixars USD auf. Die [OpenUSD-Spezifikatio
 
 OBJ ist reiner Text mit einfacher Geometrie und Materialunterstützung. Das [Blender-Handbuch zu OBJ](https://docs.blender.org/manual/en/latest/files/import_export/obj.html) zählt auf, was es nicht speichern kann: Armatures, Lichter, Kameras, leere Objekte, Hierarchien oder Transformationen. Seine Materialien liegen in einer eigenen MTL-Datei, die über Pfade auf Bilddateien verweist.
 
+Hat dir ein Lieferant gerade eine OBJ geschickt, lies zuerst, [was eine OBJ-Datei ist und welche Dateien dazugehören](/de/ratgeber/obj-datei).
+
 FBX dient vor allem dazu, Figurenanimation zwischen Programmen zu übertragen. Das [Blender-Handbuch zu FBX](https://docs.blender.org/manual/en/4.5/addons/import_export/scene_fbx.html) weist darauf hin, dass sein Materialmodell fest und einfacher ist. Node-basierte Shader werden deshalb beim Import und Export umgewandelt.
 
 Welches der beiden Formate du einem Empfänger schickst und wie die Texturen mitkommen, zeigt [OBJ oder FBX](/de/ratgeber/obj-vs-fbx).

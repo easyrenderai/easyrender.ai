@@ -2,7 +2,7 @@
 
 ## Intent and goals
 
-- Fecha: sin asignar (la decide Jorge)
+- Fecha: 2027-01-28 (calendario de dos por semana, pendiente del sí de Jorge)
 - Tema: formats
 - Título EN propuesto: `OBJ file: what it is, how to open it, why it looks grey`
 - Descripción EN propuesta: `An OBJ file stores a 3D shape as plain text. See what each line means, which files must travel with it, and how to fix a grey model.`
@@ -235,8 +235,162 @@ FAQ (respuestas de 40-60 palabras)
 
 - Salen a: `obj-vs-fbx` (desde «Which files must come with an OBJ?»), `3d-file-formats` y `glb-file` (desde «When should you ask for a GLB instead?»), `import-furniture-models-into-sketchup` (desde el tamaño).
 - Página de producto: `/3d-viewer` y `/3d-converter` en EN y ES. En DE, FR, IT y PT esas herramientas no existen: enlazar `/learn`.
-- Deben enlazar aquí: `obj-vs-fbx`, sección «What does each format carry?»; `3d-file-formats`, sección «What does each format actually store?»; `glb-file`, FAQ «How do you convert a GLB to another format?».
+- Enlazan aquí: puestos el 26-dic-2026, ver «SEO e interlinking».
+
+## SEO e interlinking (fase 4)
+
+26-dic-2026. Las búsquedas salen de una herramienta que solo da resultados de EE. UU. y sin posiciones, y que no muestra ni el fragmento destacado ni "Otras preguntas". **Las páginas de resultados de España, Alemania, Francia, Italia y Portugal siguen sin verse**: lo de otros idiomas es orientativo.
+
+**Búsquedas y qué sale**
+
+| Búsqueda                            | Qué sale                                                                                                               | Qué parte de la guía responde                  |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| what is an obj file                 | Definiciones: Adobe, Lenovo, FileInfo, fileformat.com, Library of Congress, Wikipedia, MakeUseOf                       | La apertura y la primera sección               |
+| obj file                            | Referencias del formato: Wikipedia, Library of Congress y apuntes de universidades                                     | "What is inside an OBJ file?"                  |
+| how to open obj file                | Listas de programas (FileInfo, FilExt, Adobe) y visores de otras herramientas (Meshy, Tripo)                           | "How do you open an OBJ file?"                 |
+| obj gris, sin textura, falta el mtl | Solo foros e incidencias: Autodesk, SketchUp, Sweet Home 3D, Blender, Roblox                                           | "Why does my OBJ look grey, white or pink?"    |
+| what is an mtl file                 | Library of Congress, FileInfo, fileformat.com, Virtuall                                                                | La tabla de archivos y una FAQ (propuesta G)   |
+| es, de, fr, it, pt                  | FileInfo, fileformat.com, Lenovo y Hyper3D traducidos; en alemán, giga.de. Casi todos juntan "qué es" y "cómo abrirlo" | Apertura, tabla de archivos y sección de abrir |
+
+**Qué puede ganar.** "obj file" a secas es difícil: domina la referencia técnica. La baza es el modelo gris: ahí solo salen foros, y ninguna de las cinco páginas leídas (Adobe, FileInfo, Hyper3D, MakeUseOf, giga.de) explica por qué pasa. La segunda es Windows: Hyper3D todavía recomienda Paint 3D y FileInfo aún enseña 3D Builder, los dos retirados de la tienda. Es tráfico informativo: quien llega tiene un archivo, no una foto que subir.
+
+**Primera pregunta:** qué es, en dos frases. Después, qué debe acompañarlo, cómo abrirlo y por qué sale gris.
+
+**Orden: se mantiene.** Quien busca "what is" o "how to open" no pide las líneas `v` y `f`. Quien busca "obj file" a secas a veces sí, y para él basta un enlace interno desde la primera sección. Subir una pantalla de anatomía retrasaría lo único que nadie más resuelve.
+
+**Propuestas para el inglés** (sin aplicar; texto exacto en el informe)
+
+- A. Título en forma de pregunta, como el de `glb-file`.
+- B. Descripción que termina en recuperar el color.
+- C. Apertura que también dice cómo abrirlo y usa la palabra "textures".
+- D. Primera sección: la definición con la Library of Congress pasa delante de la tabla, con un salto a la anatomía.
+- E. H2 del color con "no texture", que es como se busca. El borrador dice casi siempre "picture".
+- F. Windows: añadir que Paint 3D y 3D Builder tampoco están en la tienda.
+- G. FAQ "What is an MTL file?" en lugar de "Can I delete the MTL file?".
+- H. FAQ nueva sobre los `.obj` de Visual Studio, que no son modelos 3D.
+- I. Cierre: el texto invita a soltar un OBJ en el visor, pero el botón de la caja sube una foto.
+
+**Reparto entre páginas**
+
+| Página            | Su trabajo                                              | Roce                                                                                        |
+| ----------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `obj-file`        | He recibido un OBJ: qué es, abrirlo, recuperar el color |                                                                                             |
+| `obj-vs-fbx`      | Voy a enviar uno: cuál y cómo exportarlo                | Su tabla de errores trata el gris en una fila, desde el lado de quien exporta. No ampliarla |
+| `3d-file-formats` | Elegir entre todos los formatos                         | Ninguno si aquí no entra tabla de formatos ni STL                                           |
+| `glb-file`        | Qué es un GLB y cómo revisarlo                          | La sección "When should you ask for a GLB instead?" se queda en un párrafo y enlaza         |
+| `/3d-viewer`      | "obj viewer"                                            | No usar "OBJ viewer" en título, H2 ni ancla                                                 |
+| `/3d-converter`   | "glb to obj", "obj to glb"                              | El H3 sigue siendo "Save it as one file", sin "OBJ to GLB"                                  |
+
+**Slugs, títulos y descripciones.** Se confirman los slugs del brief.
+
+| Idioma | Slug           | Título (H1)                                                            |
+| ------ | -------------- | ---------------------------------------------------------------------- |
+| en     | `obj-file`     | What is an OBJ file? How to open it and fix a grey model (propuesta A) |
+| es     | `archivo-obj`  | Archivo OBJ: qué es, cómo abrirlo y por qué se ve gris                 |
+| de     | `obj-datei`    | Was ist eine OBJ-Datei? Öffnen und graue Modelle reparieren            |
+| fr     | `fichier-obj`  | Fichier OBJ : le comprendre, l’ouvrir, corriger le gris                |
+| it     | `file-obj`     | File OBJ: cos’è, come aprirlo e perché appare grigio                   |
+| pt-PT  | `ficheiro-obj` | Ficheiro OBJ: o que é, como o abres e porque fica cinzento             |
+
+- en: `What an OBJ file is, how to open it on Windows, Mac or in a browser, which files must come with it, and how to get the colour back if it looks grey.`
+- es: `Qué es un archivo OBJ, cómo abrirlo en Windows, Mac o el navegador, qué archivos deben acompañarlo y cómo recuperar el color si el modelo sale gris.`
+- de: `Was eine OBJ-Datei ist, wie du sie unter Windows, am Mac oder im Browser öffnest, was dazugehört und wie die Farbe zurückkommt, wenn alles grau ist.`
+- fr: `Ce qu’est un fichier OBJ, comment l’ouvrir sous Windows, sur Mac ou dans le navigateur, quels fichiers l’accompagnent et que faire si le modèle est gris.`
+- it: `Cos’è un file OBJ, come aprirlo su Windows, Mac o nel browser, quali file devono accompagnarlo e come recuperare il colore se il modello è grigio.`
+- pt-PT: `O que é um ficheiro OBJ, como o abrir no Windows, no Mac ou no navegador, que ficheiros o acompanham e como recuperar a cor se o modelo ficar cinzento.`
+
+El alemán va en pregunta porque "was ist eine obj datei" es su secundaria. Los demás empiezan por su palabra clave.
+
+**Enlaces hacia esta guía**, tres por idioma, puestos el 26-dic-2026. Hasta el 28 de enero salen como texto y las frases se entienden igual:
+
+- `obj-vs-fbx`, "What goes wrong, and how do you fix it?": última frase del cierre, para quien recibió el archivo.
+- `3d-file-formats`, "What does each format actually store?": párrafo propio tras el del OBJ, con el ancla "what an OBJ file is…".
+- `import-furniture-models-into-sketchup`, "What goes wrong when importing furniture into SketchUp?": párrafo propio, para quien solo tiene un OBJ y necesita un GLB.
+
+Sustituye a `glb-file`, que el brief proponía y ya recibió enlaces de guías anteriores.
+
+**Enlaces internos que salen, para traducir**
+
+| en                                             | es                                          | de                                            | fr                                            | it                                       | pt                                      |
+| ---------------------------------------------- | ------------------------------------------- | --------------------------------------------- | --------------------------------------------- | ---------------------------------------- | --------------------------------------- |
+| `/learn/glb-file`                              | `/es/guias/archivo-glb`                     | `/de/ratgeber/glb-datei`                      | `/fr/guides/fichier-glb`                      | `/it/guide/file-glb`                     | `/pt/guias/ficheiro-glb`                |
+| `/learn/obj-vs-fbx`                            | `/es/guias/obj-vs-fbx`                      | `/de/ratgeber/obj-vs-fbx`                     | `/fr/guides/obj-vs-fbx`                       | `/it/guide/obj-vs-fbx`                   | `/pt/guias/obj-vs-fbx`                  |
+| `/learn/3d-file-formats`                       | `/es/guias/formatos-de-archivo-3d`          | `/de/ratgeber/3d-dateiformate`                | `/fr/guides/formats-de-fichiers-3d`           | `/it/guide/formati-file-3d`              | `/pt/guias/formatos-de-ficheiros-3d`    |
+| `/learn/import-furniture-models-into-sketchup` | `/es/guias/importar-muebles-3d-en-sketchup` | `/de/ratgeber/moebel-in-sketchup-importieren` | `/fr/guides/importer-des-meubles-3d-sketchup` | `/it/guide/importare-mobili-3d-sketchup` | `/pt/guias/importar-moveis-3d-sketchup` |
+| `/learn/how-to-make-a-3d-model`                | `/es/guias/como-hacer-un-modelo-3d`         | `/de/ratgeber/3d-modell-erstellen`            | `/fr/guides/comment-faire-un-modele-3d`       | `/it/guide/come-creare-un-modello-3d`    | `/pt/guias/como-criar-um-modelo-3d`     |
+| `/3d-viewer`                                   | `/es/visor-3d`                              | texto, sin enlace                             | texto, sin enlace                             | texto, sin enlace                        | texto, sin enlace                       |
+| `/3d-converter`                                | `/es/convertidor-3d`                        | texto, sin enlace                             | texto, sin enlace                             | texto, sin enlace                        | texto, sin enlace                       |
+| no hace falta                                  | no hace falta                               | `/de/preise`                                  | `/fr/tarifs`                                  | `/it/prezzi`                             | `/pt/precos`                            |
+
+**Visor y convertidor en de, fr, it y pt.** Esas páginas solo existen en inglés y español. Las traducciones dan la dirección como texto, en formato de código, con el aviso de que está en inglés, igual que las guías anteriores, y copian los botones en inglés, que es lo que verá el lector. En español los botones son **Convertir a** y **Convertir a GLB**.
+
+**de**
+
+- Paso 1: `Öffne den kostenlosen 3D-Viewer von Easy Render unter easyrender.ai/3d-viewer. Die Seite ist auf Englisch, du ziehst dort aber nur deine Dateien hinein.`
+- Imagen que falta: `Fehlt ein Bild, meldet der Viewer **Not found among the files you dropped** und nennt den Dateinamen.`
+- Un solo archivo: `Öffne den kostenlosen 3D-Konverter unter easyrender.ai/3d-converter (Seite auf Englisch) und zieh die OBJ, die MTL und die Bilder zusammen hinein. Wähl unter **Convert to** das Format **GLB** und klick auf **Convert to GLB**. Die neue Datei landet mit der Farbe in deinem Download-Ordner.`
+- Precio: `Was ein Modell aus einem Foto kostet, zeigen die [Easy-Render-Preise](/de/preise).`
+
+**fr**
+
+- Paso 1: `Ouvre easyrender.ai/3d-viewer, la visionneuse 3D gratuite d’Easy Render. La page est en anglais, mais tu n’as qu’à y déposer tes fichiers.`
+- Imagen que falta: `S’il manque une image, la visionneuse affiche **Not found among the files you dropped** et donne son nom.`
+- Un solo archivo: `Ouvre easyrender.ai/3d-converter, le convertisseur 3D gratuit (page en anglais), et déposes-y ensemble l’OBJ, le MTL et les images. Sous **Convert to**, choisis **GLB**, puis clique sur **Convert to GLB**. Le nouveau fichier arrive dans ton dossier de téléchargements, couleur comprise.`
+- Precio: `Le prix d’un modèle créé à partir d’une photo est indiqué dans les [tarifs d’Easy Render](/fr/tarifs).`
+
+**it**
+
+- Paso 1: `Apri il visualizzatore 3D gratuito di Easy Render su easyrender.ai/3d-viewer. La pagina è in inglese, ma devi solo trascinarci i tuoi file.`
+- Imagen que falta: `Se manca un’immagine, il visualizzatore scrive **Not found among the files you dropped** e ne indica il nome.`
+- Un solo archivo: `Apri il convertitore 3D gratuito su easyrender.ai/3d-converter (pagina in inglese) e trascinaci insieme l’OBJ, l’MTL e le immagini. Sotto **Convert to** scegli **GLB**, poi fai clic su **Convert to GLB**. Il nuovo file arriva nella cartella dei download, con il colore dentro.`
+- Precio: `Quanto costa un modello creato da una foto è scritto nei [prezzi di Easy Render](/it/prezzi).`
+
+**pt**
+
+- Paso 1: `Abre o visualizador 3D gratuito do Easy Render em easyrender.ai/3d-viewer. A página está em inglês, mas só tens de arrastar para lá os teus ficheiros.`
+- Imagen que falta: `Se faltar uma imagem, o visualizador mostra **Not found among the files you dropped** e diz o nome dela.`
+- Un solo archivo: `Abre o conversor 3D gratuito em easyrender.ai/3d-converter (página em inglês) e arrasta para lá o OBJ, o MTL e as imagens, tudo junto. Em **Convert to**, escolhe **GLB** e clica em **Convert to GLB**. O ficheiro novo vai para a pasta das transferências, já com a cor.`
+- Precio: `O custo de um modelo feito a partir de uma fotografia está nos [preços do Easy Render](/pt/precos).`
+
+La frase del precio va al final de "When should you ask for a GLB instead?". Hace falta: `guide-limits.test.ts` exige un enlace a una página de producto, y sin visor ni convertidor esas cuatro versiones se quedarían sin ninguno.
+
+**Fuentes, comprobadas el 26-dic-2026.** Las ocho abren y dicen lo que se cita, incluida la página pública del manual de Blender que antes daba 403. En las traducciones cambia el código de idioma:
+
+- Apple: `support.apple.com/{es-es,de-de,fr-fr,it-it,pt-pt}/guide/preview/prvwenxw4tm2/mac`. Todas nombran el OBJ.
+- Microsoft: `learn.microsoft.com/{es-es,de-de,fr-fr,it-it,pt-pt}/windows/whats-new/deprecated-features` y `…/deprecated-features-resources`. La segunda ya recoge la retirada de julio en los cinco idiomas; la primera abre, sin leer su traducción.
+- Blender: `docs.blender.org/manual/{es,de,fr,it,pt}/5.2/files/import_export/obj.html`. Abren; puede haber partes sin traducir.
+- Library of Congress y Paul Bourke: en inglés en todos los idiomas.
+- Para la propuesta H: `learn.microsoft.com/en-us/cpp/build/reference/dot-obj-files-as-linker-input`.
 
 ## Depth gate
 
 Pendiente: se rellena en la fase 3.
+
+## Depth gate (guía 10)
+
+26 dic 2026, revisor independiente: FAIL con seis puntos, todos aplicados tal como los propuso (PASS condicionado a ello).
+
+1. Volver a importar en la misma escena de Blender deja el modelo rosa: el paso final empieza en un archivo nuevo.
+2. Imágenes en una subcarpeta: se dejan donde están; para el visor se copian junto al OBJ.
+3. Cómo abrir un OBJ o un MTL en un editor de texto y cómo ver las extensiones antes de renombrar.
+4. **Shade Smooth** no corrige un OBJ con líneas `vn` planas; pestaña de material vacía: **New**.
+5. «Otros programas usan blanco, gris o negro» no tenía pruebas suficientes: «otros colores», también en el diagrama.
+6. Tras convertir, abrir el GLB y mirar el color.
+
+También entraron los puntos menores. Sin comprobar: Windows, si Vista Previa muestra la textura, y abrir un OBJ en el móvil (no se afirma nada).
+
+## Native review
+
+26 dic 2026. Un agente independiente por idioma (Opus 5.6), distinto del que escribió.
+
+| Idioma | Slug           | Veredicto |
+| ------ | -------------- | --------- |
+| es     | `archivo-obj`  | PASS      |
+| de     | `obj-datei`    | PASS      |
+| fr     | `fichier-obj`  | PASS      |
+| it     | `file-obj`     | PASS      |
+| pt     | `ficheiro-obj` | PASS      |
+
+Los títulos y descripciones finales son los de cada guía: en francés y portugués cambiaron en la revisión respecto a la tabla de SEO.
+
+Sin confirmar en pantalla: los menús de Windows (extensiones y Bloc de notas), «Abrir con > Otra» en Finder y las etiquetas de Blender, que salen de sus archivos de idioma.

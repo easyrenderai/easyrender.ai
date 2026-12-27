@@ -22,6 +22,7 @@ import { deliveryTermsHandover, lineSheetAnatomy } from './line-sheet';
 import { geometryOrTexture, silhouetteSegments } from './low-poly-vs-high-poly';
 import { blockoutSideTable, methodDecisionTree, photogrammetryRings } from './methods';
 import { catalogRowStates } from './n8n-batch-3d-catalog';
+import { objLinks } from './obj-file';
 import { objFbxPackages } from './obj-vs-fbx';
 import { imageTo3dPipeline, photoVsPhotogrammetry } from './photo-to-3d';
 import { cameraHeight, lensDistance, windowLightSetup } from './photography';
@@ -83,4 +84,5 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'filter-url-count': filterUrlCount,
   'sketch-route': sketchRoute,
   'scan-photos-or-one-photo': scanPhotosOrOnePhoto,
+  'obj-links': objLinks,
 };

@@ -105,7 +105,7 @@ O [manual do Unity](https://docs.unity.com/en-us/engine/current/manual/assets-an
 | O FBX chega sem texturas                      | Path Mode ficou em Auto, imagens não incorporadas | Põe Path Mode em Copy e liga Embed Textures                        |
 | Sombreamento duro, facetado                   | As normais ou a suavização não foram exportadas   | Exporta as normais; no FBX, experimenta Smoothing em Normals Only  |
 
-Corrige uma causa por exportação e volta a verificar na pasta vazia. Duas alterações de uma vez tornam impossível saber qual resultou.
+Corrige uma causa por exportação e volta a verificar na pasta vazia. Duas alterações de uma vez tornam impossível saber qual resultou. Se recebeste o ficheiro em vez de o exportares, vê [como abrir um OBJ e recuperar a cor](/pt/guias/ficheiro-obj).
 
 ## Onde entra o Easy Render?
 
