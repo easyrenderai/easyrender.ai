@@ -321,10 +321,6 @@
       "bedside-table": {
         "title": "Comodino",
         "prompt": "Comodino in legno massello con cassetto"
-      },
-      "table": {
-        "title": "Tavolo in legno",
-        "prompt": "Tavolo rettangolare in legno"
       }
     }
   },
@@ -2717,7 +2713,7 @@
     },
     "format": {
       "title": "Prova un file GLB reale",
-      "body": "Confronta la foto originale, le viste generate e il modello interattivo. Puoi scaricare il GLB dalla scheda del modello."
+      "body": "Confronta la foto originale e il modello interattivo. Puoi scaricare il GLB dalla scheda del modello."
     },
     "tools": {
       "title": "Confronta lo stesso prodotto, oltre alle funzioni",

@@ -321,10 +321,6 @@
       "bedside-table": {
         "title": "Nachttisch",
         "prompt": "Nachttisch aus Massivholz mit Schublade"
-      },
-      "table": {
-        "title": "Holztisch",
-        "prompt": "Rechteckiger Holztisch"
       }
     }
   },
@@ -2717,7 +2713,7 @@
     },
     "format": {
       "title": "Ein echtes GLB-Beispiel ansehen",
-      "body": "Vergleiche Originalfoto, erzeugte Ansichten und interaktives Modell. Auf der Modellseite kannst du die GLB-Datei herunterladen."
+      "body": "Vergleiche Originalfoto und interaktives Modell. Auf der Modellseite kannst du die GLB-Datei herunterladen."
     },
     "tools": {
       "title": "Vergleiche dasselbe Produkt, nicht nur Funktionen",

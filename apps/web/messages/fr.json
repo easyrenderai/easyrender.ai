@@ -321,10 +321,6 @@
       "bedside-table": {
         "title": "Table de chevet",
         "prompt": "Table de chevet en bois massif avec tiroir"
-      },
-      "table": {
-        "title": "Table en bois",
-        "prompt": "Table rectangulaire en bois"
       }
     }
   },
@@ -2717,7 +2713,7 @@
     },
     "format": {
       "title": "Découvre un exemple de fichier GLB",
-      "body": "Compare la photo d’origine, les vues générées et le modèle interactif. Tu peux télécharger le GLB depuis la fiche du modèle."
+      "body": "Compare la photo d’origine et le modèle interactif. Tu peux télécharger le GLB depuis la fiche du modèle."
     },
     "tools": {
       "title": "Compare les résultats avec la même photo",

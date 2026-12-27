@@ -321,10 +321,6 @@
       "bedside-table": {
         "title": "Mesita de noche",
         "prompt": "Mesita de noche de madera maciza con cajón"
-      },
-      "table": {
-        "title": "Mesa de madera",
-        "prompt": "Mesa rectangular de madera"
       }
     }
   },
@@ -3202,7 +3198,7 @@
     },
     "format": {
       "title": "Prueba con un archivo GLB real",
-      "body": "Compara la foto original, las vistas generadas y el modelo interactivo. Puedes descargar el GLB de ejemplo desde la ficha."
+      "body": "Compara la foto original y el modelo interactivo. Puedes descargar el GLB de ejemplo desde la ficha."
     },
     "tools": {
       "title": "Compara los resultados con la misma foto",

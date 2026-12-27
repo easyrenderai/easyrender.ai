@@ -12,7 +12,6 @@ import {
   ArrowLeft,
   Box,
   CircleCheck,
-  Download,
   Globe,
   Grid3x3,
   Loader2,
@@ -92,7 +91,6 @@ export function RenderView({
   balance,
   owner,
   canExport = false,
-  sampleDownload,
   initialQuality = 'low',
   photosCredits,
   packs = null,
@@ -111,7 +109,6 @@ export function RenderView({
   owner: boolean;
   /** The deployment can convert models to OBJ, FBX and BLEND. */
   canExport?: boolean;
-  sampleDownload?: string;
   /** The quality picked in the prompt bar, shown selected on the build button. */
   initialQuality?: BuildQuality;
   /** What a set of product photos costs, from the price list. The Photos tab needs it. */
@@ -899,25 +896,12 @@ export function RenderView({
       )}
     </>
   ) : (
-    <>
-      <Button className="w-full" asChild>
-        <SiteLink
-          href={newHref}
-          onClick={signedIn ? undefined : () => captureTryCta('render_page')}
-        >
-          <Sparkles />
-          {t('makeYourOwn')}
-        </SiteLink>
-      </Button>
-      {sampleDownload && (
-        <Button className="w-full" variant="outline" asChild>
-          <a href={sampleDownload} download>
-            <Download />
-            {t('downloadGlb')}
-          </a>
-        </Button>
-      )}
-    </>
+    <Button className="w-full" asChild>
+      <SiteLink href={newHref} onClick={signedIn ? undefined : () => captureTryCta('render_page')}>
+        <Sparkles />
+        {t('makeYourOwn')}
+      </SiteLink>
+    </Button>
   );
 
   return (

@@ -5,7 +5,6 @@ import {
   getBalance,
   getRender,
   hasModelFeedback,
-  isListed,
   isModelExportEnabled,
   listEdits,
   toView,
@@ -13,10 +12,8 @@ import {
 import { defaultBuildQuality } from '@easyrender/harness';
 import { isBuildQuality, PRODUCT_VIEWS_CREDITS } from '@easyrender/harness/pricing';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
 import { RenderView } from '@/components/render-view';
 import { resolveViewerActor } from '@/lib/actor';
-import { TABLE_EXAMPLE } from '@/lib/marketing-examples';
 import { currentTopupPricing, viewerPricing } from '@/lib/pricing';
 
 type Query = {
@@ -43,7 +40,6 @@ export async function RenderScreen({
     throw error;
   });
   const isOwner = canAccess(render, actor);
-  const isTableExample = id === TABLE_EXAMPLE.id && isListed(render);
   // Credits bought from the build button come back here. The result is read from the database, never
   // from the query string, and only the owner sees it.
   const checkout =
@@ -59,10 +55,9 @@ export async function RenderScreen({
         }
       : null;
   // Fetch independent account, feedback, edit history, checkout confirmation and pricing together.
-  const [balance, hasFeedback, showcaseT, edits, confirmed, packs] = await Promise.all([
+  const [balance, hasFeedback, edits, confirmed, packs] = await Promise.all([
     actor.userId ? getBalance(actor.userId) : 0,
     actor.userId && render.userId === actor.userId ? hasModelFeedback(id, actor) : true,
-    isTableExample && !isOwner ? getTranslations('Showcase') : null,
     // The history is the owner's to read; a failed read leaves the tab empty rather than the page broken.
     isOwner && actor.userId ? listEdits(id, actor).catch(() => []) : [],
     checkout?.sessionId && actor.userId
@@ -75,18 +70,13 @@ export async function RenderScreen({
           .catch(() => null)
       : null,
   ]);
-  const initial = toView(render);
-  if (showcaseT) {
-    initial.name = showcaseT('items.table.title');
-  }
   return (
     <RenderView
       layout={layout}
       hasFeedback={hasFeedback}
       packs={packs}
       checkout={checkout ? { ...checkout, confirmed } : null}
-      initial={initial}
-      sampleDownload={isTableExample ? TABLE_EXAMPLE.model : undefined}
+      initial={toView(render)}
       edits={edits}
       now={Date.now()}
       signedIn={Boolean(actor.userId)}

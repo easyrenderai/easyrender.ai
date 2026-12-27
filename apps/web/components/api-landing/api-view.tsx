@@ -15,7 +15,7 @@ import { StudioShell } from '@/components/studio/shell';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { localizedAuthPath } from '@/lib/app-locale';
-import { TABLE_EXAMPLE } from '@/lib/marketing-examples';
+import { MODEL_EXAMPLE } from '@/lib/marketing-examples';
 import { ROUTES } from '@/lib/seo/routes';
 import { API_EXAMPLES, API_SETUP } from './examples';
 
@@ -98,13 +98,13 @@ export async function ApiView({ locale }: { locale: Locale }) {
               label={t(`examples.${FIRST_REQUEST.key}.label`)}
               {...copyLabels}
             />
-            {/* What the requests end in: an existing public render, not a new generation. */}
+            {/* What the requests end in: an example already in the repo, not a new generation. */}
             <figure className="flex items-center gap-4 rounded-xl border bg-card p-4">
               <div className="w-32 shrink-0 sm:w-48">
                 <BlogModel
-                  src={TABLE_EXAMPLE.model}
+                  src={MODEL_EXAMPLE.model}
                   alt={result('model.alt')}
-                  poster={{ src: TABLE_EXAMPLE.photo, width: 1000, height: 1000 }}
+                  poster={{ src: MODEL_EXAMPLE.photo, width: 720, height: 720 }}
                   orbit="30deg 75deg auto"
                   hint={result('model.hint')}
                 />

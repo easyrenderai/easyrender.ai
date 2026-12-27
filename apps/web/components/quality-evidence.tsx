@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
-import { TABLE_EXAMPLE } from '@/lib/marketing-examples';
+import { MODEL_EXAMPLE } from '@/lib/marketing-examples';
 import { ROUTES } from '@/lib/seo/routes';
 
 /** Public evidence stays separate from benchmark scores and production quality guarantees. */
@@ -23,7 +23,7 @@ export function QualityEvidence({
           <Link href={`${ROUTES.home.paths[locale]}#try`}>{copy.upload}</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href={`/r/${TABLE_EXAMPLE.id}`}>{copy.sample}</Link>
+          <Link href={`/r/${MODEL_EXAMPLE.id}`}>{copy.sample}</Link>
         </Button>
         {showEvals && (
           <Button asChild variant="ghost">
