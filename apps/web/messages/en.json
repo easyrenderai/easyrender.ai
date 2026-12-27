@@ -321,10 +321,6 @@
       "bedside-table": {
         "title": "Bedside table",
         "prompt": "Solid wood bedside table with a drawer"
-      },
-      "table": {
-        "title": "Wooden table",
-        "prompt": "Rectangular wooden table"
       }
     }
   },
@@ -3202,7 +3198,7 @@
     },
     "format": {
       "title": "Explore a real GLB example",
-      "body": "Compare the source photo, generated views and interactive 3D model. Download the sample GLB from the model page."
+      "body": "Compare the source photo and the interactive 3D model. Download the sample GLB from the model page."
     },
     "tools": {
       "title": "Compare the same product, not just feature lists",

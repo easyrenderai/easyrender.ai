@@ -16,7 +16,7 @@ import {
   captureBrowser,
   observeRender,
 } from '@/lib/analytics/browser';
-import { TRY_ONE_EXAMPLES } from '@/lib/marketing-examples';
+import { TRY_EXAMPLES } from '@/lib/marketing-examples';
 import { prepare } from '@/lib/prepare-image';
 
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
@@ -215,7 +215,7 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
       )}
       <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
         <span className="text-muted-foreground">{t('seeExample')}</span>
-        {TRY_ONE_EXAMPLES.map((example) => (
+        {TRY_EXAMPLES.map((example) => (
           <Button key={example.id} variant="outline" size="sm" asChild>
             <Link href={`/r/${example.id}`}>
               <Image

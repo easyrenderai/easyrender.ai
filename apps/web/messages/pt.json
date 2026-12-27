@@ -321,10 +321,6 @@
       "bedside-table": {
         "title": "Mesa de cabeceira",
         "prompt": "Mesa de cabeceira em madeira maciça com gaveta"
-      },
-      "table": {
-        "title": "Mesa de madeira",
-        "prompt": "Mesa retangular de madeira"
       }
     }
   },
@@ -2717,7 +2713,7 @@
     },
     "format": {
       "title": "Vê um ficheiro GLB real",
-      "body": "Compara a fotografia original, as vistas geradas e o modelo interativo. Podes descarregar o GLB na ficha do modelo."
+      "body": "Compara a fotografia original e o modelo interativo. Podes descarregar o GLB na ficha do modelo."
     },
     "tools": {
       "title": "Compara os resultados com a mesma fotografia",

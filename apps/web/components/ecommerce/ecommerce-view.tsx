@@ -40,7 +40,7 @@ import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { localizedAuthPath } from '@/lib/app-locale';
 import { postsOnTopics } from '@/lib/blog/posts';
-import { TABLE_EXAMPLE as sample } from '@/lib/marketing-examples';
+import { MODEL_EXAMPLE as sample } from '@/lib/marketing-examples';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
 import { SITE_URL } from '@/lib/seo/site';
@@ -116,7 +116,7 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
   };
 
   // The product page of the example store. The button and the QR code are real: they open the
-  // AR page of an existing public model made from this photo.
+  // AR page of the example model made from this photo.
   const store = (
     <figure className="min-w-0 overflow-hidden rounded-xl border bg-card">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-2.5 text-xs text-muted-foreground">
@@ -127,8 +127,8 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
         <Image
           src={sample.photo}
           alt={t('mock.photoAlt')}
-          width={1000}
-          height={1000}
+          width={720}
+          height={720}
           sizes="(max-width: 639px) 100vw, 280px"
           quality={85}
           className="aspect-square w-full rounded-lg object-cover"
