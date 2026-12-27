@@ -95,6 +95,8 @@ A menudo solo hay una foto: el sillón del cliente, un aparador vintage, una lá
 
 Revisas una hoja de ángulos gratis, con una cuenta gratuita, sin tarjeta, y solo gastas {{renderCredits}} créditos cuando generas el modelo. Cómo tiene que ser la foto está en [cómo crear un modelo 3D de un mueble desde una foto](/es/guias/modelo-3d-mueble-desde-foto), y el resto de caminos, de la fotogrametría a un artista 3D, se comparan en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 
+Si tienes delante la pieza del cliente y un iPhone Pro a mano, un escaneo recoge la trasera real en vez de deducirla. Mira [cuándo escanear con LiDAR y cuándo basta una foto](/es/guias/lidar-iphone-o-foto).
+
 Si editas la pieza en Blender y tienes que enviarla en GLB, [cómo exportar un GLB desde Blender con texturas](/es/guias/exportar-glb-blender) explica los ajustes de exportación.
 
 ## Preguntas frecuentes

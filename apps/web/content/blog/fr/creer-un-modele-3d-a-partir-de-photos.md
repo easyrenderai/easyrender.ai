@@ -22,7 +22,7 @@ Le nombre de photos dépend d'une question : as-tu l'objet devant toi ? La photo
 
 La photogrammétrie assemble des photos qui se recouvrent. [Polycam](https://learn.poly.cam/hc/en-us/articles/27425185907348-How-to-Use-Object-Mode) en demande au moins 20, avec environ 70 % de recouvrement, et 100 ou plus pour les objets détaillés. [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobile/realityscan-step-by-step-guide) commence l'analyse après 20 images, en accepte jusqu'à 300 et recommande des prises de vue en cercle et en arc à plusieurs hauteurs.
 
-Sur un iPhone Pro ou un iPad Pro, le LiDAR mesure la profondeur pendant que tu tournes autour du meuble. Il capture rapidement les grandes formes simples, mais restitue moins bien les détails fins, comme les barreaux tournés.
+Sur un iPhone Pro ou un iPad Pro, le LiDAR mesure la profondeur pendant que tu tournes autour du meuble. Il capture rapidement les grandes formes simples, mais restitue moins bien les détails fins, comme les barreaux tournés. Avant de commencer, regarde [quels iPhone ont un LiDAR et comment t'en servir pour scanner un meuble](/fr/guides/lidar-iphone-ou-photo).
 
 ![Deux méthodes : la photogrammétrie utilise 20 à 100 photos ou plus d'un objet accessible et observe chaque surface ; l'image-vers-3D utilise une seule photo dont elle déduit les côtés hors champ](diagram:photo-vs-photogrammetry "La photogrammétrie mesure ce que l'appareil a vu. L'image-vers-3D part d'une photo : les côtés hors champ sont déduits de cette image. Nombre de photos issu du guide Polycam.")
 

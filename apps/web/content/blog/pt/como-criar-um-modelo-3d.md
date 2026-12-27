@@ -69,7 +69,7 @@ O RealityScan e a Polycam fazem-na no telemóvel, e o [Meshroom](https://alicevi
 
 ## Método 3: digitalização LiDAR no telemóvel
 
-Os iPhone Pro a partir do iPhone 12 Pro, e os iPad Pro recentes, têm um [sensor LiDAR](https://www.apple.com/newsroom/2020/03/apple-unveils-new-ipad-pro-with-lidar-scanner-and-trackpad-support-in-ipados/) que mede a profundidade diretamente. Aplicações como a Polycam usam-no para construir um modelo enquanto andas à volta do objeto.
+Os iPhone Pro a partir do [iPhone 12 Pro](https://support.apple.com/pt-pt/guide/iphone/aside/iphc07537a89/ios), e os [iPad Pro recentes](https://support.apple.com/pt-pt/guide/ipad/aside/ipad8a95fdc0/ipados), têm um sensor LiDAR que mede a profundidade diretamente. Aplicações como a Polycam usam-no para construir um modelo enquanto andas à volta do objeto. Para saberes se o teu o tem, consulta a [lista de iPhones e iPads com LiDAR](/pt/guias/lidar-iphone-ou-fotografia).
 
 O LiDAR é rápido e lida bem com formas grandes e simples, como um sofá. Regista menos pormenor do que a fotogrametria, por isso as pernas torneadas e os assentos entrançados podem ficar irregulares.
 

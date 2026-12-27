@@ -17,6 +17,7 @@ import {
 } from './import-furniture-models-into-sketchup';
 import { jewelryFocusStack, jewelryLightSetup } from './jewelry-photography';
 import type { Diagram } from './kit';
+import { scanPhotosOrOnePhoto } from './lidar-vs-photo';
 import { deliveryTermsHandover, lineSheetAnatomy } from './line-sheet';
 import { geometryOrTexture, silhouetteSegments } from './low-poly-vs-high-poly';
 import { blockoutSideTable, methodDecisionTree, photogrammetryRings } from './methods';
@@ -81,4 +82,5 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'furniture-url-map': furnitureUrlMap,
   'filter-url-count': filterUrlCount,
   'sketch-route': sketchRoute,
+  'scan-photos-or-one-photo': scanPhotosOrOnePhoto,
 };

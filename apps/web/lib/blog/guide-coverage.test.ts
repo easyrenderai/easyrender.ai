@@ -154,6 +154,7 @@ const ONE_OFF_PER_LANGUAGE = [
 
 /** Setups and screenshots made once for their guide, one file for every language. */
 const ONE_OFF_FILES = [
+  '/blog/figures/lidar-vs-photo/point-density.webp',
   '/blog/figures/sketch-to-3d-model/tracing-view.webp',
   '/blog/figures/product-photography-lighting/matte-setup.webp',
   '/blog/figures/product-photography-lighting/gloss-setup.webp',

@@ -95,6 +95,8 @@ Stager haben oft nur ein Foto: den eigenen Sessel des Kunden, ein Vintage-Sidebo
 
 Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust; Tarife und Pakete stehen in den [Easy-Render-Preisen](/de/preise). Wie das Foto aussehen sollte, steht in [3D-Möbelmodell aus einem Foto](/de/ratgeber/3d-moebelmodell-aus-foto). Die anderen Wege, von Photogrammetrie bis zum 3D-Artist, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
+Steht das Stück des Kunden vor dir und hast du ein iPhone Pro, erfasst ein Scan die echte Rückseite, statt sie abzuleiten. Lies, [wann sich ein LiDAR-Scan lohnt und wann ein Foto reicht](/de/ratgeber/lidar-iphone-oder-foto).
+
 Bearbeitest du das Stück in Blender und musst es als GLB weitergeben, findest du die Exporteinstellungen in [GLB aus Blender exportieren](/de/ratgeber/blender-glb-exportieren). Boden, Licht und Kamera in Blender kann auch Claude setzen, wie [Blender MCP mit Claude](/de/ratgeber/blender-mcp-claude) zeigt.
 
 ## FAQ

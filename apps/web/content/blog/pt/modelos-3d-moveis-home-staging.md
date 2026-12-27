@@ -97,6 +97,8 @@ Vês a folha de ângulos de graça, com uma conta gratuita e sem cartão, e só 
 
 Os outros caminhos, da fotogrametria a um artista 3D, estão comparados em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d). Se editares a peça no Blender e precisares de a enviar como GLB, [como exportar um GLB do Blender com texturas](/pt/guias/exportar-glb-blender) cobre as definições de exportação.
 
+Se a peça do cliente está à tua frente e tens um iPhone Pro, uma digitalização regista as costas reais em vez de as prever. Vê [quando vale a pena digitalizar com LiDAR e quando basta uma fotografia](/pt/guias/lidar-iphone-ou-fotografia).
+
 Para pedir ao Claude a câmara, a luz e o render de uma peça, [o Blender MCP com o Claude](/pt/guias/blender-mcp-claude) trabalha numa cópia da cena e não mexe na malha do produto.
 
 ## Perguntas frequentes

@@ -22,7 +22,7 @@ Die Zahl der Fotos hängt von einer Frage ab: Steht der Gegenstand vor dir? Foto
 
 Fotogrammetrie setzt überlappende Fotos zu einem Modell zusammen. [Polycam](https://learn.poly.cam/hc/en-us/articles/27425185907348-How-to-Use-Object-Mode) verlangt mindestens 20 mit etwa 70% Überlappung, bei detailreichen Objekten 100 oder mehr. [RealityScan](https://dev.epicgames.com/documentation/realityscan-mobile/realityscan-step-by-step-guide) beginnt nach 20 Bildern mit der Analyse, nimmt bis zu 300 an und empfiehlt Kreise und Bögen auf verschiedenen Höhen.
 
-LiDAR auf einem iPhone Pro oder iPad Pro misst die Tiefe, während du um das Möbelstück gehst. Das geht bei großen, einfachen Formen schnell, erfasst aber feine Details wie gedrechselte Stäbe weniger gut.
+LiDAR auf einem iPhone Pro oder iPad Pro misst die Tiefe, während du um das Möbelstück gehst. Das geht bei großen, einfachen Formen schnell, erfasst aber feine Details wie gedrechselte Stäbe weniger gut. Schau vorher nach, [welche iPhones LiDAR haben und wie du damit ein Möbelstück scannst](/de/ratgeber/lidar-iphone-oder-foto).
 
 ![Zwei Wege im Vergleich: Fotogrammetrie nutzt 20 bis 100 oder mehr überlappende Fotos eines vorhandenen Objekts; KI leitet aus einem Foto auch die nicht fotografierten Seiten ab](diagram:photo-vs-photogrammetry "Fotogrammetrie vermisst, was die Kamera gesehen hat. Bei einem 3D-Modell aus nur einem Foto werden auch die nicht gezeigten Seiten aus diesem Bild abgeleitet. Fotozahlen nach Polycams Anleitung zum Objektmodus.")
 

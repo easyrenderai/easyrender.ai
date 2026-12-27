@@ -95,6 +95,8 @@ Stagers often have a photo and nothing else: the client's own armchair, a vintag
 
 You check a free angle sheet with a free account, no card, and spend {{renderCredits}} credits only when you build the model. How the photo should look is in [how to make a 3D model of furniture from a photo](/learn/furniture-model-from-photo), and the other routes, from photogrammetry to a 3D artist, are compared in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
+If the client's piece is standing in front of you and you have a Pro iPhone, a scan records the real back instead of predicting it. See [when to scan with LiDAR and when one photo is enough](/learn/lidar-scanner-iphone-vs-photo).
+
 If you edit the piece in Blender and need to send it on as a GLB, [how to export GLB from Blender with textures](/learn/blender-export-glb) covers the export settings. To let Claude place it in the scene for you, [Blender MCP: stage a product model with Claude](/learn/blender-mcp-product-workflow) shows the steps.
 
 ## FAQ
