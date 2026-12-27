@@ -74,6 +74,8 @@ Inspect every mask on a mid-grey or dark layer at full size. A halo that is invi
 
 Keep a soft contact shadow under the base unless a channel asks you to remove it. Without it, a chair on pure white looks pasted on, and the shopper loses the cue of where the legs meet the floor.
 
+Brightening the backdrop you photographed is plain retouching. If an AI tool generates a new background instead, [write that in the file's metadata](/learn/label-ai-generated-product-images#how-do-you-check-and-write-ai-metadata-in-an-image).
+
 ## Export for each destination
 
 Keep the untouched original with the lighting and framing notes, and export one copy per channel from it. A square JPEG of 2048 pixels on each side, in sRGB, matches Shopify's recommendation and clears Amazon's zoom size of more than 1,000 pixels.

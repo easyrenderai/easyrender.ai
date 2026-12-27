@@ -80,6 +80,8 @@ Every picture in the gallery should have one job. A furniture gallery that only 
 
 For the files, Shopify recommends [2048 × 2048 pixels for square product images](https://help.shopify.com/en/manual/products/product-media/product-media-types) and accepts up to 5000 × 5000. From 31 January 2027, Google Merchant Center asks for [at least 500 × 500 pixels and up to 10 additional images](https://support.google.com/merchants/answer/7052112) per product, which is a useful cap for the gallery you feed to Shopping ads.
 
+If AI generated the room around the piece, Merchant Center also asks for metadata that says so. [A visible label next to the picture](/learn/label-ai-generated-product-images#where-does-the-ai-label-go-on-a-product-page) is a separate question, and it depends on what AI changed.
+
 ![Four views of the same grey upholstered swivel chair on a grey floor: front, three-quarter, side and back](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "The Easy Render swivel chair model rendered in Blender 5.2.3 from the front, three-quarter, side and back, with one light and one camera height: the sequence a gallery opens with.")
 
 We rendered those four views from the swivel chair model in our showcase the way a studio shoots a gallery: one light, one camera height, the chair turned between shots. The back earns its slot here, because a swivel chair in a living room is seen from every side.

@@ -80,6 +80,8 @@ Chaque photo de la galerie doit avoir un rôle. Une galerie de meuble qui répè
 
 Pour les fichiers, Shopify recommande [2 048 × 2 048 pixels pour les images produit carrées](https://help.shopify.com/fr/manual/products/product-media/product-media-types) et accepte jusqu’à 5 000 × 5 000. À partir du 31 janvier 2027, Google Merchant Center demande [au moins 500 × 500 pixels et jusqu’à 10 images supplémentaires](https://support.google.com/merchants/answer/7052112?hl=fr) par produit, une limite utile pour la galerie envoyée aux annonces Shopping.
 
+Si l’IA a généré le décor autour du meuble, Merchant Center demande aussi des métadonnées qui le signalent. [Une mention visible à côté de l’image](/fr/guides/mention-image-generee-par-ia#ou-placer-la-mention-ia-sur-une-fiche-produit) est une autre question, et elle dépend de ce que l’IA a modifié.
+
 ![Quatre vues du même fauteuil pivotant gris rembourré sur un sol gris : face, trois quarts, côté et dos](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "Le modèle Easy Render du fauteuil pivotant rendu dans Blender 5.2.3 de face, de trois quarts, de côté et de dos, avec une lumière et une hauteur de caméra : la séquence qui ouvre une galerie.")
 
 Nous avons rendu ces quatre vues à partir du modèle de fauteuil pivotant de notre vitrine, comme un studio photographie une galerie : une lumière, une hauteur de caméra, le fauteuil tourné entre chaque prise. Le dos a sa place ici, car un fauteuil pivotant au milieu d’un salon se voit de tous les côtés.

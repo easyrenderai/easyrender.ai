@@ -80,6 +80,8 @@ Ogni immagine della galleria deve avere un compito. Una galleria di mobili che r
 
 Per i file, Shopify consiglia [2048 × 2048 pixel per le immagini quadrate dei prodotti](https://help.shopify.com/it/manual/products/product-media/product-media-types) e accetta fino a 5000 × 5000. Dal 31 gennaio 2027, Google Merchant Center chiede [almeno 500 × 500 pixel e fino a 10 immagini aggiuntive](https://support.google.com/merchants/answer/7052112?hl=it) per prodotto, un tetto utile per la galleria che invii agli annunci Shopping.
 
+Se l’IA ha generato la stanza intorno al mobile, Merchant Center chiede anche che i metadati lo dicano. [Un avviso visibile accanto all’immagine](/it/guide/etichettare-immagini-generate-con-ia#dove-va-l-avviso-sull-ia-nella-pagina-prodotto) è un’altra questione, e dipende da che cosa ha cambiato l’IA.
+
 ![Quattro viste della stessa poltroncina girevole imbottita grigia su un pavimento grigio: fronte, tre quarti, lato e retro](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "Il modello Easy Render della poltroncina girevole renderizzato in Blender 5.2.3 di fronte, di tre quarti, di lato e da dietro, con una luce e un’altezza di camera: la sequenza con cui si apre una galleria.")
 
 Abbiamo renderizzato queste quattro viste dal modello della poltroncina girevole della nostra vetrina come uno studio fotografa una galleria: una luce, un’altezza di camera, la poltroncina ruotata tra uno scatto e l’altro. Qui il retro si guadagna il suo posto, perché una poltroncina girevole in soggiorno si vede da ogni lato.

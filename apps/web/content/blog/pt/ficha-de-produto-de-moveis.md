@@ -80,6 +80,8 @@ Cada imagem da galeria deve ter uma função. Uma galeria de mobiliário que só
 
 Quanto aos ficheiros, a Shopify recomenda [2048 × 2048 píxeis para imagens de produto quadradas](https://help.shopify.com/en/manual/products/product-media/product-media-types) e aceita até 5000 × 5000. A partir de 31 de janeiro de 2027, o Google Merchant Center pede [pelo menos 500 × 500 píxeis e até 10 imagens adicionais](https://support.google.com/merchants/answer/7052112?hl=pt-PT) por produto, um limite útil para a galeria que envias para os anúncios do Shopping.
 
+Se a IA gerou a divisão à volta da peça, o Merchant Center pede também metadados que o indiquem. [Um aviso visível junto à imagem](/pt/guias/rotular-imagens-geradas-por-ia#onde-fica-o-aviso-de-ia-na-pagina-de-produto) é outra questão, e depende do que a IA mudou.
+
 ![Quatro vistas da mesma poltrona giratória estofada em cinzento sobre um chão cinzento: frente, três quartos, lado e costas](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "O modelo da poltrona giratória do Easy Render renderizado no Blender 5.2.3 de frente, a três quartos, de lado e de costas, com uma só luz e a câmara à mesma altura: a sequência com que abre uma galeria.")
 
 Renderizámos essas quatro vistas a partir do modelo da poltrona giratória da nossa montra, como um estúdio fotografa uma galeria: uma luz, uma altura de câmara e a peça rodada entre fotografias. Aqui as costas merecem o lugar, porque uma poltrona giratória numa sala é vista de todos os lados.

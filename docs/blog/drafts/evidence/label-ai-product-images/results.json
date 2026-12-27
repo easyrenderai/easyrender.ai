@@ -1,0 +1,368 @@
+{
+  "value_written": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+  "packet_bytes": 457,
+  "versions": {
+    "sharp": "0.35.5",
+    "libvips": "8.18.7",
+    "node": "24.14.0",
+    "Pillow": "11.3.0",
+    "libwebp in Pillow": "1.5.0",
+    "python": "3.9.6",
+    "cwebp": "1.6.0",
+    "webpmux": "1.6.0",
+    "ffmpeg": "8.1.1",
+    "sips": "sips-306",
+    "macOS": "14.6.1"
+  },
+  "files": [
+    {
+      "file": "test.jpg",
+      "tool": "start",
+      "how": "sharp withXmp",
+      "bytes": 24766,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "sharp-default.jpg",
+      "tool": "sharp",
+      "how": "default",
+      "bytes": 8438,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "sharp-keep.jpg",
+      "tool": "sharp",
+      "how": ".keepMetadata()",
+      "bytes": 9118,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "sharp-default.webp",
+      "tool": "sharp",
+      "how": "default",
+      "bytes": 2004,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "sharp-keep.webp",
+      "tool": "sharp",
+      "how": ".keepMetadata()",
+      "bytes": 2682,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "sharp-default.avif",
+      "tool": "sharp",
+      "how": "default",
+      "bytes": 1075,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "sharp-keep.avif",
+      "tool": "sharp",
+      "how": ".keepMetadata()",
+      "bytes": 1861,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "sharp-default.png",
+      "tool": "sharp",
+      "how": "default",
+      "bytes": 9193,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "sharp-keep.png",
+      "tool": "sharp",
+      "how": ".keepMetadata()",
+      "bytes": 9717,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": false
+    },
+    {
+      "file": "pillow-default.jpg",
+      "tool": "Pillow",
+      "how": "default",
+      "bytes": 17188,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "pillow-xmp.jpg",
+      "tool": "Pillow",
+      "how": "xmp=",
+      "bytes": 17678,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "pillow-default.webp",
+      "tool": "Pillow",
+      "how": "default",
+      "bytes": 2080,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "pillow-xmp.webp",
+      "tool": "Pillow",
+      "how": "xmp=",
+      "bytes": 2564,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "pillow-default.png",
+      "tool": "Pillow",
+      "how": "default",
+      "bytes": 6269,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "pillow-pnginfo.png",
+      "tool": "Pillow",
+      "how": "pnginfo= with add_itxt",
+      "bytes": 6760,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "cwebp-default.webp",
+      "tool": "cwebp",
+      "how": "default",
+      "bytes": 5806,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "cwebp-all.webp",
+      "tool": "cwebp",
+      "how": "-metadata all",
+      "bytes": 6290,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "cwebp-xmp.webp",
+      "tool": "cwebp",
+      "how": "-metadata xmp",
+      "bytes": 6290,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "ffmpeg-default.jpg",
+      "tool": "ffmpeg",
+      "how": "default",
+      "bytes": 7857,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "ffmpeg-map.jpg",
+      "tool": "ffmpeg",
+      "how": "-map_metadata 0",
+      "bytes": 7857,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "ffmpeg-default.png",
+      "tool": "ffmpeg",
+      "how": "default",
+      "bytes": 5760,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "ffmpeg-map.png",
+      "tool": "ffmpeg",
+      "how": "-map_metadata 0",
+      "bytes": 5760,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "sips-resize.jpg",
+      "tool": "sips",
+      "how": "default, -Z 800",
+      "bytes": 21272,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "sips-convert.png",
+      "tool": "sips",
+      "how": "default, -s format",
+      "bytes": 46339,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "sips-convert.heic",
+      "tool": "sips",
+      "how": "default, -s format",
+      "bytes": 7958,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "route-sips-cwebp.webp",
+      "tool": "route",
+      "how": "resize, then WebP: sips, then cwebp by default",
+      "bytes": 2074,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "route-sips-cwebp-all.webp",
+      "tool": "route",
+      "how": "resize, then WebP: sips, then cwebp -metadata all",
+      "bytes": 4650,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "route-sharp-cwebp-all.webp",
+      "tool": "route",
+      "how": "resize, then WebP: sharp by default, then cwebp -metadata all",
+      "bytes": 2188,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "finished.webp",
+      "tool": "last step",
+      "how": "finished file, before",
+      "bytes": 2080,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "finished.jpg",
+      "tool": "last step",
+      "how": "finished file, before",
+      "bytes": 17188,
+      "value": null,
+      "full_address_kept": false,
+      "found_in_bytes": false
+    },
+    {
+      "file": "last-sharp.webp",
+      "tool": "last step",
+      "how": "sharp withXmp",
+      "bytes": 2580,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "last-pillow.webp",
+      "tool": "last step",
+      "how": "Pillow xmp=",
+      "bytes": 2580,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "last-sharp.jpg",
+      "tool": "last step",
+      "how": "sharp withXmp",
+      "bytes": 9682,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "last-pillow.jpg",
+      "tool": "last step",
+      "how": "Pillow xmp=",
+      "bytes": 17685,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    },
+    {
+      "file": "last-webpmux.webp",
+      "tool": "last step",
+      "how": "webpmux -set xmp",
+      "bytes": 2564,
+      "value": "trainedAlgorithmicMedia",
+      "full_address_kept": true,
+      "found_in_bytes": true
+    }
+  ],
+  "notes": [
+    "ffmpeg, default, ffmpeg-default.webp: no file. Error selecting an encoder",
+    "ffmpeg, -map_metadata 0, ffmpeg-map.webp: no file. Error selecting an encoder",
+    "sips, default, -s format, sips-convert.avif: no file. Error: Unsupported output format public.avif",
+    "sips, default, -s format, sips-convert.webp: no file. Error: Unsupported output format org.webmproject.webp",
+    "sharp-keep.png: the packet carries the value but a plain search of the bytes does not find it (compressed)"
+  ],
+  "last_step_rewrites_pixels": [
+    {
+      "file": "last-sharp.webp",
+      "pixels_changed_percent": 4.24,
+      "largest_change_of_255": 10
+    },
+    {
+      "file": "last-sharp.jpg",
+      "pixels_changed_percent": 3.98,
+      "largest_change_of_255": 8
+    },
+    {
+      "file": "last-pillow.webp",
+      "pixels_changed_percent": 4.24,
+      "largest_change_of_255": 10
+    },
+    {
+      "file": "last-pillow.jpg",
+      "pixels_changed_percent": 3.98,
+      "largest_change_of_255": 8
+    },
+    {
+      "file": "last-webpmux.webp",
+      "pixels_changed_percent": 0.0,
+      "largest_change_of_255": 0
+    }
+  ]
+}

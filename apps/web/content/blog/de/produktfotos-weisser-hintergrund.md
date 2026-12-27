@@ -74,6 +74,8 @@ Prüf jede Maske auf einer mittelgrauen oder dunklen Ebene in voller Größe. Ei
 
 Lass unter dem Fuß einen weichen Kontaktschatten stehen, außer ein Kanal verlangt etwas anderes. Ohne ihn wirkt ein Stuhl auf reinem Weiß wie aufgeklebt, und der Käufer sieht nicht mehr, wo die Beine den Boden berühren.
 
+Den fotografierten Hintergrund aufzuhellen ist normale Retusche. Generiert ein KI-Tool stattdessen einen neuen, [schreib das in die Metadaten der Datei](/de/ratgeber/ki-produktbilder-kennzeichnen#wie-prufst-und-schreibst-du-ki-metadaten-in-einem-bild).
+
 ## Wie exportierst du für jeden Kanal?
 
 Bewahre das unbearbeitete Original mit den Notizen zu Licht und Bildausschnitt auf und exportiere daraus eine Kopie pro Kanal. Ein quadratisches JPEG mit 2048 Pixeln Seitenlänge in sRGB entspricht Shopifys Empfehlung und liegt über Amazons Zoom-Grenze von mehr als 1.000 Pixeln.

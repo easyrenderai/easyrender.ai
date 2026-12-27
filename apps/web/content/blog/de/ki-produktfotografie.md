@@ -82,6 +82,8 @@ Google Merchant Center legt fest, dass [alle mit generativer KI erstellten Bilde
 
 Das IPTC-Vokabular trennt die zwei Fälle, die dir am häufigsten begegnen. [Seine Definitionen](https://cv.iptc.org/newscodes/digitalsourcetype/) beschreiben „Created using Generative AI“ für ein vollständig generiertes Bild und „Edited using Generative AI“ für Inpainting oder Outpainting an einem echten Foto. Wähl in deinem Editor die Exporteinstellungen, die diese Felder erhalten.
 
+[Welchen KI-Metadatenwert du schreibst](/de/ratgeber/ki-produktbilder-kennzeichnen#welche-metadaten-gehoren-in-ki-produktbilder), hängt davon ab, wie das Bild entstanden ist. Ein echtes Produkt vor generiertem Hintergrund ist ein eigener Fall, und manche Tools löschen das Feld beim Verkleinern oder Umwandeln.
+
 Halt generierte Requisiten aus dem Hauptbild heraus, denn sie wirken wie Produkte, die zusammen mit deinem verkauft werden. Eine gestaltete Szene mit Vase und Teppich gehört weiter nach unten in die Galerie, und das Hauptbild zeigt nur, was im Karton liegt.
 
 ## Was geht bei KI-Produktbildern schief, und wie behebst du es?
@@ -122,4 +124,4 @@ Ja, Werkzeuge können aus einem einzigen Foto zusätzliche Ansichten, Szenen und
 
 ### Wie kennzeichne ich KI-Bilder für Kunden?
 
-Lass die KI-Metadaten in der Datei und halte dich an die Kennzeichnungsregeln des jeweiligen Marktplatzes. Im eigenen Shop reicht für die meisten Kataloge ein kurzer Hinweis unter einem Stimmungsbild, etwa „gestaltete Szene, Produkt separat fotografiert“. Bezeichne eine generierte Ansicht nie als Foto.
+Lass die KI-Metadaten in der Datei und halte dich an die Kennzeichnungsregeln des jeweiligen Marktplatzes. Im eigenen Shop würden wir einen kurzen Hinweis neben das Bild setzen, etwa „Echtes Produkt, KI-generierter Hintergrund“. [Welche Bilder diesen Hinweis brauchen](/de/ratgeber/ki-produktbilder-kennzeichnen), hängt davon ab, ob KI die Umgebung oder das Produkt selbst verändert hat. Bezeichne eine generierte Ansicht nie als Foto.

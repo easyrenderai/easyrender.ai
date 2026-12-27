@@ -8,17 +8,17 @@ Fecha: sin asignar (la decide Jorge)
 - Título EN propuesto: `How to label AI-generated product images in your store`
 - Descripción EN propuesta: `What the EU AI Act, Google, Amazon, Etsy and Meta ask of AI product images, which metadata to write, and how to check that it survives export.`
 
-| Idioma     | Keyword                                  | Volumen / KD                                                                | Slug                                  |
-| ---------- | ---------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------- |
-| en         | ai image metadata                        | 40 / 0 (US)                                                                 | label-ai-generated-product-images     |
-| en         | ai generated image metadata              | 0 / sin dato (US)                                                           | (misma página)                        |
-| en         | ai generated product images              | 200 / 67 (US), apoyo: la intención principal es de `ai-product-photography` | (misma página)                        |
-| es         | etiquetar imágenes de producto con ia    | sin dato                                                                    | etiquetar-imagenes-de-producto-con-ia |
-| de         | ki bilder kennzeichnungspflicht          | 300 / 31 (DE)                                                               | ki-produktbilder-kennzeichnen         |
-| de         | ki bilder kennzeichnen                   | 100 / sin dato (DE)                                                         | (misma página)                        |
-| fr         | image générée par ia mention obligatoire | 40 / sin dato (FR)                                                          | mention-image-generee-par-ia          |
-| it         | etichettare immagini prodotto ia         | sin dato                                                                    | etichettare-immagini-prodotto-ia      |
-| pt (pt-PT) | rotular imagens de produto com ia        | sin dato                                                                    | rotular-imagens-de-produto-com-ia     |
+| Idioma     | Keyword                                  | Volumen / KD                                                                | Slug                                 |
+| ---------- | ---------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------ |
+| en         | ai image metadata                        | 40 / 0 (US)                                                                 | label-ai-generated-product-images    |
+| en         | ai generated image metadata              | 0 / sin dato (US)                                                           | (misma página)                       |
+| en         | ai generated product images              | 200 / 67 (US), apoyo: la intención principal es de `ai-product-photography` | (misma página)                       |
+| es         | etiquetar imágenes generadas con ia      | sin dato                                                                    | etiquetar-imagenes-generadas-con-ia  |
+| de         | ki bilder kennzeichnungspflicht          | 300 / 31 (DE)                                                               | ki-produktbilder-kennzeichnen        |
+| de         | ki bilder kennzeichnen                   | 100 / sin dato (DE)                                                         | (misma página)                       |
+| fr         | image générée par ia mention obligatoire | 40 / sin dato (FR)                                                          | mention-image-generee-par-ia         |
+| it         | etichettare immagini generate con ia     | sin dato                                                                    | etichettare-immagini-generate-con-ia |
+| pt (pt-PT) | rotular imagens geradas por ia           | sin dato                                                                    | rotular-imagens-geradas-por-ia       |
 
 **Intención.** Quien vende online ya usa imágenes hechas o editadas con IA y quiere saber tres cosas: si la ley le obliga a avisar, qué le pide cada plataforma y qué dato escribir en el archivo. En alemán y francés la búsqueda es legal ("Pflicht", "obligatoire"), así que esas versiones abren con la ley. En inglés manda la búsqueda de metadatos.
 
@@ -348,4 +348,265 @@ Intro (40-60 palabras, respuesta directa): escribe el valor IPTC que toca en cad
 
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+```
+Verdict: BACK TO STAGE 2
+Date and session: 27-dic-2026, independent depth editor (did not write the guide)
+1 Methods ✗ Amazon's keyword is asked for but writing dc:subject is never taught. The person row says "One of the three AI values above" without saying which. The rest is taught as steps, and every code block ran.
+2 Goals ✓ Right value, label where due, tag still in the live file; each has a check (IPTC reader, live address, 59/149 sample).
+3 Errors ✓ Eight symptom, cause, fix rows. The Google "text over it" row is wrong (blocking point 1).
+4 Own point of view ✓ Own export test (results.json), our reading of redrawn views, the wording of the labels, the order of work.
+5 Sourced data ✗ Three statements do not hold as written: labels on Google images, shops outside the EU, and "the page gives no instruction" (points 1, 3 and 6). The rest matches its source.
+6 No padding ✓ Long (about 3,200 words with tables). Optional cuts are below.
+7 Originality ✓ Not in the pages read: a test of which export tools drop the tag, and a table that separates compositeSynthetic, compositeWithTrainedAlgorithmicMedia and trainedAlgorithmicMedia by product case. Read: fast.io, Google 14572008, deep-image.ai, craftshift, Photoroom, Orbitvu; sanity.io returned 410. They came from a web search tool, not from a live Google US SERP. craftshift covers two things we lack: Google's exception for AI labels and the Code's placement rule.
+8 Comparisons ✓ Platform and export tables state criteria and a verdict per row.
+9 Tone ✓ Second person, short paragraphs, no em dashes. Opening 55 words, FAQ answers 47 to 52.
+10 Claims ✓ No size, fit, printing, price or performance claim. Two mentions of Easy Render, both neutral.
+11 Creatives ✗ Hero right and in place; pepper mill right. The ai-label-decision diagram sends a real product with an AI person to "The visible label is optional" (point 2). Diagrams judged from source, not seen in a browser.
+12 Own output ✓ Nothing on our own output or on whether we write the metadata.
+Items to fix (blocking):
+- 1 Visible label: Google allows self-applied AI labels on images (merchants/answer/17231950); the Commission's icon page and the Code of Practice (Section 2, 1.2.1 c) want the label in the image or shown over it. The guide says the opposite of the first and omits the second.
+- 2 AI people: missing from the law table (guidelines 113 and examples after 124), wrong branch in the diagram, vague value, no steps for Amazon's dc:subject.
+- 3 Outside the EU: point 13 includes posting on the globally accessible internet; the guide and FAQ leave it out.
+- 4 Opening: "when shoppers could take it for a real photo" contradicts the "Optional" row for a real product on a generated background.
+- 5 C2PA / Content Credentials: never mentioned; Google asks not to remove them and a Pillow save drops them.
+- 6 compositeSynthetic in Merchant Center: say that Google does not confirm it is enough.
+Non-blocking: Pillow xmp= does nothing for PNG (tested, 11.3.0); Amazon's list of formats has no WebP; no route for a reader without Adobe; "It is a deep fake" is firmer than the example; Article 99 not named for the fines.
+Checked: regulation (Art. 2, 3, 50, 99, 111, 113), guidelines points 5, 10-17, 92, 111-131 and 141-155, Commission pages, Code of Practice PDF, IPTC vocabulary and guide, Google, Amazon, Etsy help and Meta pages. Not opened: the Etsy Seller Handbook article (its recommendation is also on the Etsy help page, which was read) and IPTC's reader with a file of ours.
+PR comment: not posted, by instruction.
+```
+
+## Draft facts
+
+Páginas abiertas de nuevo el 27-dic-2026 al escribir la guía en inglés, salvo las dos de Etsy.
+
+**Correcciones al brief**
+
+- Los puntos 237 y 250 no existen: las directrices acaban en el 155. El ejemplo de la agencia está bajo el punto 14. El de las descripciones de producto está en el apartado 6.2.1, tras el punto 131, y no se usa en la guía.
+- El borrado de fondos del punto 92 es una excepción al 50(2), la marca que pone el proveedor. No es una regla para la tienda, y la guía lo dice así.
+- Merchant Center nombra `TrainedAlgorithmicMedia` como la etiqueta para las imágenes creadas con IA generativa. `CompositeSynthetic` y `AlgorithmicMedia` aparecen entre los valores que no hay que borrar. Elegir `compositeSynthetic` para un producto real con fondo generado es criterio nuestro, no una instrucción de Google.
+- Meta no explica en esa página cómo detecta la IA; "si detecta" era una deducción. Dice que etiqueta imágenes creadas o editadas con herramientas de terceros, que generar el fondo es una edición importante y que no todos los anuncios llevan "AI info".
+- ffmpeg: la prueba repetida incluye `-map_metadata 0` y tampoco conserva el dato en JPEG ni en PNG (`docs/blog/drafts/evidence/label-ai-product-images/results.json`).
+
+**Datos usados**
+
+| Dato                                                                                                                                                                                                                                                                                                                                                                                                                   | URL                                                                                         | Leído                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Art. 50(2), 50(4) y 50(5); definiciones 3(4) y 3(60); aplicación desde el 2-ago-2026; multas del art. 99, la menor de las dos cifras para pymes                                                                                                                                                                                                                                                                        | https://publications.europa.eu/resource/celex/02024R1689-20260727                           | 27-dic-2026                                                           |
+| Directrices C/2026/6005: no vinculantes (5), alcance fuera de la UE (13), agencia (ejemplo bajo el 14), edición estándar (92), bienes de consumo como objetos (113), sin intención y fotorrealismo (114), fondos y color (116) y ejemplos siguientes, marca legible por máquina insuficiente (117), publicidad engañosa (129), aviso claro (142), primera exposición (143), multas (152), sin efecto retroactivo (154) | https://publications.europa.eu/resource/oj/C_202606005                                      | 27-dic-2026                                                           |
+| Página de la Comisión sobre las directrices                                                                                                                                                                                                                                                                                                                                                                            | https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations    | 27-dic-2026                                                           |
+| Iconos de la UE: gratis, opcionales, no prueban el cumplimiento; texto alternativo recomendado                                                                                                                                                                                                                                                                                                                         | https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content   | 27-dic-2026                                                           |
+| Merchant Center: metadato obligatorio, no borrarlo, tres valores                                                                                                                                                                                                                                                                                                                                                       | https://support.google.com/merchants/answer/14743464?hl=en                                  | 27-dic-2026                                                           |
+| Merchant Center, `image_link`: texto añadido causa rechazo; quitar los datos privados y conservar los de IA                                                                                                                                                                                                                                                                                                            | https://support.google.com/merchants/answer/6324350?hl=en                                   | 27-dic-2026                                                           |
+| Google Search: cuatro valores, entre las propiedades recomendadas                                                                                                                                                                                                                                                                                                                                                      | https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata | 27-dic-2026                                                           |
+| Amazon (EE. UU.): `contains-synthetic-performer` en `dc:subject`, representar bien el producto, fondo blanco puro en la principal                                                                                                                                                                                                                                                                                      | https://sellercentral.amazon.com/help/hub/reference/external/G1881                          | 27-dic-2026                                                           |
+| Meta: "AI info", ediciones importantes, sin etiqueta por tamaño o color                                                                                                                                                                                                                                                                                                                                                | https://www.meta.com/en-gb/help/artificial-intelligence/355108217670024/                    | 27-dic-2026                                                           |
+| Etsy: una foto real sin editar por anuncio                                                                                                                                                                                                                                                                                                                                                                             | https://www.etsy.com/legal/policy/listing-image-requirements/253962679005                   | 24-dic-2026; el 27 respondió con un control antibots y no se insistió |
+| Etsy: contar en la descripción que hay imágenes editadas, como recomendación                                                                                                                                                                                                                                                                                                                                           | https://www.etsy.com/seller-handbook/article/1522733284810                                  | 24-dic-2026; igual                                                    |
+| IPTC: nombres y definiciones de los valores                                                                                                                                                                                                                                                                                                                                                                            | https://cv.iptc.org/newscodes/digitalsourcetype/                                            | 27-dic-2026                                                           |
+| IPTC: ejemplos de cada valor (Generative Fill; montaje con un elemento de IA); el campo va solo en XMP                                                                                                                                                                                                                                                                                                                 | https://iptc.org/std/photometadata/documentation/userguide/                                 | 27-dic-2026                                                           |
+| Lector de IPTC: por dirección o archivo. Con su imagen de referencia muestra "Digital Source Type"                                                                                                                                                                                                                                                                                                                     | https://getpmd.iptc.org/getiptcpmd.html                                                     | 27-dic-2026                                                           |
+| Extensión de IPTC para Chrome y Firefox                                                                                                                                                                                                                                                                                                                                                                                | https://iptc.org/standards/photo-metadata/browser-extensions/                               | 27-dic-2026                                                           |
+| Panel Custom Metadata de Adobe: instalación, Bridge recomendado, vista IPTC 2024.1. Lo dice IPTC; no se encontró una página de ayuda de Adobe que nombre este campo                                                                                                                                                                                                                                                    | https://iptc.org/standards/photo-metadata/custom-metadata-panel/                            | 27-dic-2026                                                           |
+| Los campos de lista cerrada del panel se eligen en un desplegable                                                                                                                                                                                                                                                                                                                                                      | https://iptc.org/standards/photo-metadata/adobe-custom-metadata-panel-iptc-user-guide/      | 27-dic-2026                                                           |
+| sharp borra los metadatos por defecto; `keepMetadata()`                                                                                                                                                                                                                                                                                                                                                                | https://sharp.pixelplumbing.com/api-output/                                                 | 27-dic-2026                                                           |
+| cwebp: `-metadata`, por defecto `none`                                                                                                                                                                                                                                                                                                                                                                                 | https://developers.google.com/speed/webp/docs/cwebp                                         | 27-dic-2026                                                           |
+| webpmux: `-set xmp` y `-get xmp`                                                                                                                                                                                                                                                                                                                                                                                       | https://developers.google.com/speed/webp/docs/webpmux                                       | 27-dic-2026                                                           |
+| WordPress: GD siempre borra los perfiles                                                                                                                                                                                                                                                                                                                                                                               | https://developer.wordpress.org/reference/hooks/image_strip_meta/                           | 27-dic-2026                                                           |
+| WordPress: el código de Imagick protege `xmp`                                                                                                                                                                                                                                                                                                                                                                          | https://developer.wordpress.org/reference/classes/wp_image_editor_imagick/strip_meta/       | 27-dic-2026                                                           |
+
+**Ejecutado por nosotros el 27-dic-2026:** los tres bloques de la guía (`label.xmp`, webpmux 1.6.0 y Pillow 11.3.0) sobre una imagen lisa de 1600 × 1600. El valor se leyó entero en el WebP y en el JPEG, y webpmux no cambió ningún píxel. El tamaño de la muestra, 59 y 149, sale de la fórmula del brief.
+
+**Para una persona**
+
+- Abrir las dos páginas de Etsy y confirmar la regla. Varios medios dicen que Etsy la hará cumplir desde principios de 2027; no está confirmado en su página y no se menciona en la guía.
+- Probar el panel de Adobe en Bridge y mirar cómo nombra los valores.
+- Revisión jurídica del apartado de ley y de la fila "vista nueva redibujada", que es criterio nuestro.
+
+## SEO e interlinking (fase 4)
+
+27-dic-2026. La herramienta de búsqueda solo da resultados de EE. UU., sin posiciones. Se buscó en cada idioma, pero **las páginas de resultados de Alemania, Francia, España, Italia y Portugal siguen sin ver**.
+
+**Búsquedas y qué sale**
+
+| Búsqueda                                                                   | Qué sale                                                             | Qué quiere el lector                                                                    | Qué parte de la guía responde                                                                                   |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| ai image metadata product images / how to add ai metadata, Merchant Center | Ayuda de Google, IPTC, Search Engine Land                            | El valor exacto y cómo escribirlo                                                       | La apertura, la primera tabla, "What metadata should…?" y "How do you check and write AI metadata in an image?" |
+| do I have to label AI-generated product images                             | Google, eMarketer, soona, Nightjar, Rewarx, Shopware                 | Un sí o un no, por plataforma                                                           | La columna "Visible label?", la parte de ley y la tabla de plataformas                                          |
+| EU AI Act product photos label                                             | Comisión, EUR-Lex, despachos                                         | Ejemplos de producto                                                                    | "When is a product photo a 'deep fake'?"                                                                        |
+| ki bilder kennzeichnungspflicht (onlineshop)                               | IT-Recht Kanzlei, Händlerbund, e-recht24, t3n, cámaras de comercio   | Si hay obligación, qué pasa con el fondo generado y el texto del aviso                  | La parte de ley, la tabla de ejemplos y los avisos para copiar                                                  |
+| image générée par ia mention obligatoire                                   | Lefebvre Dalloz, Asamblea Nacional, Journal du Net, Photoroom, blogs | Si es obligatorio hoy y qué frase poner. Varias páginas son anteriores a agosto de 2026 | Lo mismo                                                                                                        |
+| etiquetar imágenes generadas con ia (tienda online)                        | Marketing4ecommerce, Ecija, Adsmurai, Meta, Wix                      | Si afecta a una ficha de producto. Las páginas se contradicen                           | La parte de ley y la tabla de plataformas                                                                       |
+| immagini generate con ia obbligo etichetta                                 | Comisión, Agenda Digitale, MediaWorld, Punto Informatico (Etsy)      | Cuándo salta la obligación                                                              | La parte de ley y la fila de Etsy                                                                               |
+| imagens geradas por ia obrigatório identificar                             | Ecija, Cuatrecasas, Comisión, DECO, Marketeer                        | Regla general. No salió ninguna página para tiendas                                     | La parte de ley y los ejemplos                                                                                  |
+
+**Qué puede ganar.** Los despachos explican la ley, y Google su metadato. No salió ninguna página que junte el tipo de imagen, el aviso y el valor en una tabla, ni una prueba de qué exportación borra el dato. En Alemania compiten despachos y asociaciones: ahí la entrada es "Produktbilder", no la consulta general.
+
+**Cambios hechos en el inglés**
+
+- Título: "How to label AI product images: metadata and rules". La palabra "metadata" no estaba. Se va "AI-generated product images", cuya intención es de `ai-product-photography`.
+- Descripción: ahora nombra la UE y las cuatro plataformas.
+- Apertura: nombra el campo ("Digital Source Type") y se entiende fuera de la página.
+- H2: "Where does the AI label go on a product page?", "What do Google, Amazon, Etsy and Meta ask of AI images?" y "How do you check and write AI metadata in an image?". Los anteriores no se entendían solos en el índice. **Las anclas cambian con ellos.**
+- FAQ: "Do I need to label AI images I made before August 2026?".
+- Precisión en "Google's two pages don't match": Merchant Center pide `TrainedAlgorithmicMedia`, y los otros dos valores están en su lista de etiquetas que no hay que borrar. "The safe choice" pasa a "we'd pick", porque `compositeSynthetic` es criterio nuestro (ver Draft facts).
+
+Orden, tablas, resto de la FAQ y código quedan igual. Los dos H2 que son preguntas del encargo no se tocan.
+
+**Recortes propuestos, sin aplicar**
+
+- Tabla de errores: las filas "The label is in the terms of sale" y "The label is there, but the product has another colour" repiten el apartado del aviso y la cuarta pregunta de la FAQ.
+
+**Reparto entre páginas**
+
+| Página                                 | Su trabajo                                              | Roce                                                                                                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label-ai-generated-product-images`    | Aviso, metadato, ley y reglas de plataforma             |                                                                                                                                                                                                     |
+| `ai-product-photography`               | Qué generar y cómo revisarlo ("AI product photography") | Su apartado "What do stores and marketplaces require for AI images?" resume lo mismo en tres párrafos. Se queda corto y enlaza aquí. No llevar "AI product photography" a título ni H2 de esta guía |
+| `white-background-product-photography` | Conseguir el fondo blanco                               | Ninguno                                                                                                                                                                                             |
+| `product-photography-cost`             | Cuánto cuesta                                           | Ninguno                                                                                                                                                                                             |
+
+**Slugs, títulos y descripciones.** Ningún slug existe ya. Cambian es, it y pt: "etiquetar imágenes con IA" también significa que la IA pone las etiquetas.
+
+| Idioma | Palabra clave                            | Slug                                   | Título (H1)                                                |
+| ------ | ---------------------------------------- | -------------------------------------- | ---------------------------------------------------------- |
+| en     | ai image metadata                        | `label-ai-generated-product-images`    | How to label AI product images: metadata and rules         |
+| es     | etiquetar imágenes generadas con ia      | `etiquetar-imagenes-generadas-con-ia`  | Imágenes de producto con IA: cuándo y cómo etiquetarlas    |
+| de     | ki bilder kennzeichnungspflicht          | `ki-produktbilder-kennzeichnen`        | KI-Bilder im Shop: Wann gilt die Kennzeichnungspflicht?    |
+| fr     | image générée par ia mention obligatoire | `mention-image-generee-par-ia`         | Image générée par IA : mention obligatoire en e-commerce ? |
+| it     | etichettare immagini generate con ia     | `etichettare-immagini-generate-con-ia` | Immagini prodotto generate con IA: quando etichettarle     |
+| pt-PT  | rotular imagens geradas por ia           | `rotular-imagens-geradas-por-ia`       | Imagens de produto geradas por IA: quando as rotular       |
+
+- en: `Which AI product images need a visible label, which metadata value to write, what the EU, Google, Amazon, Etsy and Meta ask, and how to check the file.`
+- es: `Qué imágenes hechas con IA necesitan un aviso visible según la UE, qué piden Google, Amazon, Etsy y Meta, y qué metadato escribir en el archivo.`
+- de: `Welche KI-Produktbilder seit August 2026 einen sichtbaren Hinweis brauchen, was Google, Amazon, Etsy und Meta verlangen und was in die Datei gehört.`
+- fr: `Quand la loi européenne impose une mention visible sur une image produit, ce que demandent Google, Amazon, Etsy et Meta, et quoi écrire dans le fichier.`
+- it: `Quali immagini create con l'IA richiedono un avviso visibile per l'UE, cosa chiedono Google, Amazon, Etsy e Meta e quale metadato scrivere nel file.`
+- pt-PT: `Que imagens criadas com IA precisam de um aviso visível segundo a UE, o que pedem Google, Amazon, Etsy e Meta, e que metadado escrever no ficheiro.`
+
+**Alemán y francés: la ley antes, sin mover apartados**
+
+1. Título y descripción empiezan por la obligación.
+2. La apertura da primero la respuesta legal, con datos que ya están en la guía. Los dos códigos salen de la apertura y se quedan en la tabla que viene justo después. Propuesta para que el traductor la pula:
+   - de: "KI-Produktbilder musst du in der EU nur in bestimmten Fällen kennzeichnen. Seit dem 2. August 2026 gilt die Pflicht für Deepfakes, also KI-Bilder, die etwas Bestehendem ähneln und fälschlich echt wirken; im Zweifel setzt du einen sichtbaren Hinweis neben das Bild. In die Datei schreibst du außerdem den Metadatenwert, den Google Merchant Center verlangt."
+   - fr: "Dans l'UE, seules certaines images de produit générées par IA doivent porter une mention. Depuis le 2 août 2026, c'est le cas des hypertrucages, des images qui ressemblent à quelque chose d'existant et passent à tort pour authentiques ; dans le doute, place une mention à côté de l'image. Écris aussi dans le fichier la valeur exigée par Google Merchant Center."
+3. En el párrafo de "This is not legal advice", una frase más con enlace a la sección de ley de la misma página: "[Was das Gesetz verlangt](#ancla) steht weiter unten" / "[Ce que la loi impose](#ancla) est expliqué plus bas". El ancla es el H2 traducido.
+4. El H2 de ley lleva la palabra buscada: "Kennzeichnungspflicht" en alemán, "mention" y "obligatoire" en francés.
+
+es, it y pt siguen el orden y la apertura del inglés.
+
+**Ángulo y términos oficiales**, leídos en el Reglamento y en las directrices en cada idioma. La primera vez, el término con su explicación; después, palabras normales:
+
+| Idioma | Deep fake                         | Deployer                     | Ángulo                                                                      |
+| ------ | --------------------------------- | ---------------------------- | --------------------------------------------------------------------------- |
+| es     | ultrafalsificación (deep fake)    | responsable del despliegue   | No todo lo hecho con IA se etiqueta: los artículos que salen se contradicen |
+| de     | Deepfake                          | Betreiber                    | Pflicht, el fondo generado y el texto del aviso                             |
+| fr     | hypertrucage (deep fake)          | déployeur                    | Qué es obligatorio hoy y qué frase poner                                    |
+| it     | deep fake                         | deployer                     | Cuándo salta la obligación, y Etsy                                          |
+| pt     | falsificação profunda (deep fake) | responsável pela implantação | Aplicado a una tienda; usar "rotular", como la Comisión                     |
+
+"Betreiber" en alemán también es quien lleva la tienda: aclararlo en la primera mención.
+
+**Enlaces oficiales en cada idioma**, abiertos el 27-dic-2026 salvo donde se dice:
+
+| Página                                              | Versión local                                                                                                                                                                                                          |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reglamento y directrices (`publications.europa.eu`) | La misma dirección da el texto en el idioma del navegador. Comprobado en los cinco. No cambiar la URL                                                                                                                  |
+| Comisión, directrices                               | `https://digital-strategy.ec.europa.eu/{es,de,it,pt}/policies/guidelines-ai-transparency-obligations`                                                                                                                  |
+| Comisión, iconos                                    | `https://digital-strategy.ec.europa.eu/{es,de,it,pt}/policies/eu-icons-labelling-ai-generated-content`                                                                                                                 |
+| Las dos de la Comisión en francés                   | **Sin confirmar:** el servidor respondió 429 y no se insistió. Abrirlas a mano; si no, enlazar la inglesa                                                                                                              |
+| Merchant Center, contenido con IA                   | `https://support.google.com/merchants/answer/14743464?hl={es,de,fr,it,pt-PT}`. En portugués sale texto de Brasil                                                                                                       |
+| Merchant Center, `image_link`                       | `https://support.google.com/merchants/answer/6324350?hl={es,de,fr,it}`; en pt se abrió con `hl=pt` y las otras guías usan `pt-PT`                                                                                      |
+| Google Search                                       | `https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata?hl={es,de,fr,it,pt-br}`. Es traducción automática de Google: los valores se copian del inglés. En pt se abrió con `hl=pt` |
+| Meta                                                | `https://www.meta.com/{es-es,de-de,fr-fr,it-it,pt-pt}/help/artificial-intelligence/355108217670024/`. Se abrieron, pero solo se pudo leer el título. **Mirar a mano cómo se llama "AI info" en cada idioma**           |
+| Amazon                                              | Seller Central de .de, .fr, .es y .it carga sin el texto del artículo: sin confirmar. Enlazar la de EE. UU. y decir que es la de EE. UU.                                                                               |
+| Etsy                                                | No abierta: el 27-dic respondió con un control antibots. Enlazar la inglesa                                                                                                                                            |
+| IPTC, sharp, webpmux, cwebp, WordPress              | En inglés                                                                                                                                                                                                              |
+
+**Enlaces hacia esta guía**, puestos en inglés el 27-dic-2026. Los traductores ponen la misma frase en el mismo sitio. Hasta el 9 de febrero salen como texto, y las frases se leen bien así:
+
+| Guía                                    | Sitio exacto                                                                                                                    | Ancla (texto)                       | Lleva a                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ------------------------------- |
+| `ai-product-photography`                | "What do stores and marketplaces require for AI images?": párrafo nuevo tras el de IPTC, antes de "Keep generated props…"       | Which AI metadata value to write    | Sección del metadato            |
+| `ai-product-photography`                | FAQ "How do I label AI images for customers?": respuesta cambiada entera                                                        | Which images need that label        | Inicio                          |
+| `jewelry-photography`                   | "What size and format do stores ask for?", último párrafo: segunda frase de tres                                                | its own metadata value              | Sección del metadato            |
+| `furniture-product-page-best-practices` | "Which pictures does the gallery need…?": párrafo nuevo tras el de tamaños de archivo, antes de la imagen de la silla giratoria | A visible label next to the picture | Sección del aviso               |
+| `product-photography-cost`              | "Where does AI fit in the budget?": segunda frase del párrafo "Keep a real photo for Etsy"                                      | their own rules for AI images       | Sección de plataformas          |
+| `white-background-product-photography`  | "How much should you retouch?": párrafo nuevo al final                                                                          | write that in the file's metadata   | Sección de escribir el metadato |
+
+La FAQ de `ai-product-photography` decía que una nota como "styled scene, product photographed separately" basta "for most catalogues". Chocaba con esta guía, y el ejemplo es ahora "Real product, AI-generated background". **Hay que cambiarla también en los cinco idiomas.**
+
+| Archivo                                 | es                                 | de                                 | fr                          | it                            | pt                                 |
+| --------------------------------------- | ---------------------------------- | ---------------------------------- | --------------------------- | ----------------------------- | ---------------------------------- |
+| `ai-product-photography`                | `fotografia-de-producto-con-ia`    | `ki-produktfotografie`             | `photo-produit-ia`          | `fotografia-prodotto-ia`      | `fotografia-de-produto-com-ia`     |
+| `jewelry-photography`                   | `fotografia-de-joyas`              | `schmuck-fotografieren`            | `photographie-bijoux`       | `fotografia-gioielli`         | `fotografia-de-joias`              |
+| `furniture-product-page-best-practices` | `ficha-de-producto-muebles`        | `produktseite-moebel`              | `fiche-produit-meuble`      | `scheda-prodotto-arredamento` | `ficha-de-produto-de-moveis`       |
+| `product-photography-cost`              | `precio-fotografia-de-producto`    | `produktfotografie-preise`         | `tarif-photo-produit`       | `prezzi-fotografia-prodotti`  | `preco-fotografia-de-produto`      |
+| `white-background-product-photography`  | `fotografia-producto-fondo-blanco` | `produktfotos-weisser-hintergrund` | `photos-produit-fond-blanc` | `foto-prodotto-sfondo-bianco` | `fotografias-produto-fundo-branco` |
+
+Las anclas inglesas son `#what-metadata-should-ai-generated-product-images-carry`, `#where-does-the-ai-label-go-on-a-product-page`, `#what-do-google-amazon-etsy-and-meta-ask-of-ai-images` y `#how-do-you-check-and-write-ai-metadata-in-an-image`. En cada idioma salen del H2 traducido: minúsculas, sin acentos y con guiones; la ß se queda. Los H3 no tienen ancla.
+
+**Enlaces internos que salen, para traducir**
+
+| en                                            | es                                                | de                                              | fr                                           | it                                        | pt                                               |
+| --------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- | -------------------------------------------- | ----------------------------------------- | ------------------------------------------------ |
+| `/learn/ai-product-photography`               | `/es/guias/fotografia-de-producto-con-ia`         | `/de/ratgeber/ki-produktfotografie`             | `/fr/guides/photo-produit-ia`                | `/it/guide/fotografia-prodotto-ia`        | `/pt/guias/fotografia-de-produto-com-ia`         |
+| `/learn/product-photography-for-ecommerce`    | `/es/guias/fotografia-de-producto-para-ecommerce` | `/de/ratgeber/produktfotografie-onlineshop`     | `/fr/guides/photographie-produit-e-commerce` | `/it/guide/fotografia-prodotto-ecommerce` | `/pt/guias/fotografia-de-produto-para-ecommerce` |
+| `/learn/white-background-product-photography` | `/es/guias/fotografia-producto-fondo-blanco`      | `/de/ratgeber/produktfotos-weisser-hintergrund` | `/fr/guides/photos-produit-fond-blanc`       | `/it/guide/foto-prodotto-sfondo-bianco`   | `/pt/guias/fotografias-produto-fundo-branco`     |
+| `/learn/how-to-make-a-3d-model`               | `/es/guias/como-hacer-un-modelo-3d`               | `/de/ratgeber/3d-modell-erstellen`              | `/fr/guides/comment-faire-un-modele-3d`      | `/it/guide/come-creare-un-modello-3d`     | `/pt/guias/como-criar-um-modelo-3d`              |
+| `/models`                                     | `/es/modelos`                                     | no publicada                                    | no publicada                                 | no publicada                              | no publicada                                     |
+
+En de, fr, it y pt se quita la frase de la página de modelos (punto 5 de "What should you consider…?"). El test pide un enlace a una página de producto: va a los precios, en el párrafo que enlaza a "how to make a 3D model", con una frase sin cifras del tipo "what each step costs is on the pricing page". Direcciones: `/de/preise`, `/fr/tarifs`, `/it/prezzi`, `/pt/precos`.
+
+Dos enlaces llevan a una sección de la guía de fotos con IA:
+
+| Idioma | Qué ediciones son seguras                                     | Cómo revisar una imagen                                  |
+| ------ | ------------------------------------------------------------- | -------------------------------------------------------- |
+| en     | `#which-ai-edits-are-safe-for-a-product-listing`              | `#how-do-you-check-an-ai-image-before-you-publish-it`    |
+| es     | `#que-retoques-con-ia-son-seguros-en-una-ficha-de-producto`   | `#como-revisas-una-imagen-de-ia-antes-de-publicarla`     |
+| de     | `#welche-ki-bearbeitungen-sind-fur-ein-produktangebot-sicher` | `#wie-prufst-du-ein-ki-bild-bevor-du-es-veroffentlichst` |
+| fr     | `#quelles-retouches-par-ia-sont-sures-pour-une-fiche-produit` | `#comment-verifier-une-image-d-ia-avant-de-la-publier`   |
+| it     | `#quali-modifiche-ia-sono-sicure-per-una-scheda-prodotto`     | `#come-controlli-un-immagine-ia-prima-di-pubblicarla`    |
+| pt     | `#que-edicoes-com-ia-sao-seguras-numa-ficha-de-produto`       | `#como-verificas-uma-imagem-de-ia-antes-de-a-publicar`   |
+
+**Dudas para una persona**
+
+- Merchant Center pide literalmente `TrainedAlgorithmicMedia` para "all images created using generative AI". La guía recomienda `compositeSynthetic` para un producto real con fondo generado. Preguntar a su soporte.
+- Etsy: la guía de precios dice "with some exceptions" (help.etsy.com, leído el 24-dic) y esta no menciona excepciones. Igualarlas cuando alguien abra las páginas.
+
+### Precisiones del 27 de diciembre de 2026 (releídas en la fuente)
+
+- Merchant Center: "All images created using generative AI must contain meta data indicating that the image was AI-generated by using the IPTC DigitalSourceType TrainedAlgorithmicMedia metadata tag". Los otros dos valores solo están en la lista de los que hay que conservar. No dice nada de un producto real sobre fondo generado.
+- Etsy (https://help.etsy.com/hc/en-us/articles/115015663347): "at least one unedited photo of the actual item against a real background", con "some exceptions". No da fecha de aplicación.
+
+### Después del Depth gate (27 de diciembre de 2026)
+
+Los seis puntos bloqueantes están aplicados; con ellos la guía cuenta como PASS. También casi todos los no bloqueantes y los dos recortes de la tabla de errores.
+
+- **Dónde va el aviso:** opcional, debajo de la foto; si la imagen puede ser un deep fake, sobre la imagen. Google acepta avisos de IA encima de la foto (support.google.com/merchants/answer/17231950). Amazon no admite texto en la foto.
+- **Personas creadas con IA:** en la primera tabla, en la de ley y en el diagrama. Añadido el bloque con la palabra clave de Amazon; probado en JPEG y WebP.
+- **Tiendas de fuera de la UE:** publicar un deep fake en la web abierta es uno de los ejemplos (punto 13).
+- **Content Credentials (C2PA):** guardar otra vez el archivo puede quitar la firma.
+- **Feed de Merchant Center:** Google no confirma que `compositeSynthetic` baste; se ofrece la opción estricta.
+- La FAQ queda en cuatro preguntas. Las aperturas propuestas para de y fr dicen "junto a la imagen": ahora es "en la imagen o justo al lado".
+- La recomendación de Etsy está en su página de ayuda, ya abierta: la duda sobre las excepciones queda resuelta.
+
+**Semana de publicación:** reabrir Google, Amazon, Etsy y Meta. Etsy podría exigir ya la foto sin editar. Que un abogado lea la parte de ley y una persona pruebe los pasos de Adobe Bridge.
+
+## Native review
+
+27 dic 2026. Un revisor nativo por idioma, distinto de quien tradujo: es, de, fr, it y pt en PASS. Cada uno comparó la parte legal con el texto oficial en su idioma. Cambios tardíos del inglés, ya en los seis:
+
+1. Etsy recomienda avisar en la descripción si las fotos se editaron con IA, no con cualquier edición.
+2. Lo que podría existir de forma plausible también cuenta como deep fake (punto 113).
+3. En la guía de joyas, el valor propio es para una foto editada con IA, no retocada a mano.
+4. En la FAQ de la guía de fotografía con IA, la nota junto a la imagen se da como consejo.
+
+**Sin confirmar:** el nombre que da Meta a "AI info". En pt está comprobado en su página; en es y de sale de un extracto y de las palabras clave; en fr e it se deja en inglés. Los menús de Bridge en cada idioma tampoco se han visto.
+
+**Para el abogado:** el punto 13 (tiendas de fuera de la UE). El inglés dice "foresees"; el alemán oficial es algo más fuerte ("plant").
+
+## Checks
+
+- Los bloques XML, montados como dice la guía, se leen igual en un JPEG y en un WebP, con la palabra clave de Amazon.
+- Las cifras de las filas de tabla, los códigos y los bloques de código coinciden con el inglés. En de y fr faltan dos códigos en el texto porque su apertura empieza por la ley.
+- Con el reloj en el 9 de febrero, las seis páginas dan 200 a 375 y 1280 px, sin desbordes, imágenes rotas ni anclas muertas.

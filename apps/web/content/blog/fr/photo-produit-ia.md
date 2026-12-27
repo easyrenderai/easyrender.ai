@@ -82,6 +82,8 @@ Google Merchant Center indique que [toutes les images créées par IA générati
 
 Le vocabulaire IPTC distingue les deux cas les plus fréquents. [Ses définitions](https://cv.iptc.org/newscodes/digitalsourcetype/) prévoient « Created using Generative AI » pour une image entièrement générée et « Edited using Generative AI » pour une retouche ou une extension par IA d’une vraie photo. Choisis dans ton logiciel les réglages d’export qui conservent ces champs.
 
+[La valeur d’IA à écrire dans les métadonnées](/fr/guides/mention-image-generee-par-ia#quelles-metadonnees-doit-contenir-une-image-produit-generee-par-ia) dépend de la façon dont l’image a été faite. Un produit réel sur un fond généré est un cas à part, et certains outils suppriment le champ quand ils redimensionnent ou convertissent l’image.
+
 Laisse les objets générés hors de l’image principale, car ils passent pour des produits vendus avec le tien. Une mise en scène avec un vase et un tapis a sa place plus bas dans la galerie, après une image principale qui ne montre que ce qu’il y a dans le carton.
 
 ## Quels défauts reviennent sur les images d’IA, et comment les corriger ?
@@ -124,4 +126,4 @@ Oui. Les outils savent dessiner des angles, des scènes et des recadrages suppl�
 
 ### Comment signaler les images d’IA aux clients ?
 
-Garde les métadonnées d’IA dans le fichier et suis les règles de transparence propres à chaque place de marché. Sur ta boutique, une courte mention sous une image d’ambiance, comme « mise en scène, produit photographié à part », suffit pour la plupart des catalogues. Ne présente jamais une vue générée comme une photographie.
+Garde les métadonnées d’IA dans le fichier et suis les règles de transparence des places de marché. Sur ta boutique, nous mettrions une courte mention à côté de l’image, comme « Produit réel, arrière-plan généré par IA ». Ce que l’IA a modifié, décor ou produit, détermine [quelles images en ont besoin](/fr/guides/mention-image-generee-par-ia). Ne présente jamais une vue générée comme une photographie.

@@ -80,6 +80,8 @@ Jedes Bild in der Galerie sollte eine Aufgabe haben. Eine Möbelgalerie, die nur
 
 Für die Dateien empfiehlt Shopify [2048 × 2048 Pixel für quadratische Produktbilder](https://help.shopify.com/de/manual/products/product-media/product-media-types) und nimmt bis zu 5000 × 5000 an. Das Google Merchant Center verlangt ab dem 31. Januar 2027 [mindestens 500 × 500 Pixel und erlaubt bis zu 10 zusätzliche Bilder](https://support.google.com/merchants/answer/7052112?hl=de) pro Produkt, eine sinnvolle Obergrenze für die Galerie, die du in Shopping-Anzeigen einspeist.
 
+Hat KI den Raum um das Möbelstück generiert, verlangt das Merchant Center außerdem Metadaten, die das angeben. [Ein sichtbarer Hinweis neben dem Bild](/de/ratgeber/ki-produktbilder-kennzeichnen#wo-steht-der-ki-hinweis-auf-der-produktseite) ist eine andere Frage, und die hängt davon ab, was KI verändert hat.
+
 ![Vier Ansichten desselben grau gepolsterten Drehsessels auf grauem Boden: von vorn, schräg von vorn, von der Seite und von hinten](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "Das Easy-Render-Modell des Drehsessels, in Blender 5.2.3 von vorn, schräg von vorn, seitlich und von hinten gerendert, mit einem Licht und einer Kamerahöhe: die Reihenfolge, mit der eine Galerie beginnt.")
 
 Diese vier Ansichten haben wir aus dem Drehsessel-Modell in unserem Showcase so gerendert, wie ein Studio eine Galerie fotografiert: ein Licht, eine Kamerahöhe, der Sessel zwischen den Aufnahmen gedreht. Die Rückseite verdient hier ihren Platz, denn einen Drehsessel im Wohnzimmer sieht man von allen Seiten.

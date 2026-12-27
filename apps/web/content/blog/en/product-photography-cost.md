@@ -160,7 +160,7 @@ If you already built the product's [3D model](/learn/how-to-make-a-3d-model) wit
 
 In the worksheet, write 1 in **Products**, 9 in **Views per product** and 0 as the price per image. Put what the credits cost you in **Session fee**, and your checking time in **Your hours** with its cost per hour. In **Approved images**, write the views you'll publish.
 
-**Keep a real photo for Etsy.** It asks for [at least one unedited photo](https://help.etsy.com/hc/en-us/articles/115015663347) of the actual item in each listing, with some exceptions.
+**Keep a real photo for Etsy.** It asks for [at least one unedited photo](https://help.etsy.com/hc/en-us/articles/115015663347) of the actual item in each listing, with some exceptions. Google, Amazon and Meta have [their own rules for AI images](/learn/label-ai-generated-product-images#what-do-google-amazon-etsy-and-meta-ask-of-ai-images).
 
 If the product comes in many colours, compare with [3D product rendering](/learn/3d-product-rendering) as well: you pay for the model once, and each colour is one more image.
 

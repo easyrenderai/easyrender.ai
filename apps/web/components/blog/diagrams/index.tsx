@@ -18,6 +18,11 @@ import {
 } from './import-furniture-models-into-sketchup';
 import { jewelryFocusStack, jewelryLightSetup } from './jewelry-photography';
 import type { Diagram } from './kit';
+import {
+  aiLabelDecision,
+  metadataExportPath,
+  visibleLabelExample,
+} from './label-ai-product-images';
 import { scanPhotosOrOnePhoto } from './lidar-vs-photo';
 import { deliveryTermsHandover, lineSheetAnatomy } from './line-sheet';
 import { geometryOrTexture, silhouetteSegments } from './low-poly-vs-high-poly';
@@ -90,4 +95,7 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'light-setup': lightSetup,
   'photo-order-cost': photoOrderCost,
   'price-tiers': priceTiers,
+  'ai-label-decision': aiLabelDecision,
+  'metadata-export-path': metadataExportPath,
+  'visible-label-example': visibleLabelExample,
 };
