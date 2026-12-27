@@ -3308,6 +3308,7 @@
       "change": "Ändern",
       "privacy": "Ihre Datei bleibt auf Ihrem Gerät. Es wird nichts hochgeladen.",
       "targetLabel": "Konvertieren in",
+      "missingMaterials": "Die Farben dieser OBJ stehen in einer Datei, die nicht mit abgelegt wurde: {files}. Beide zusammen ablegen oder trotzdem ohne diese Farben konvertieren.",
       "convert": "In {format} konvertieren",
       "steps": {
         "reading": "Datei wird gelesen",
