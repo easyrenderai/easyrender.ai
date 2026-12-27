@@ -24,6 +24,8 @@ L’éditeur de médias de Shopify fait un travail proche directement dans l’i
 
 D’autres outils vont plus loin et dessinent le produit lui-même : une face que tu n’as jamais photographiée, une autre couleur, un mannequin qui le porte. Ce sont les retouches qui demandent le plus de soin, parce que le résultat est une prédiction de l’apparence du produit.
 
+Tous ces outils partent d’une photo du vrai produit. Si tu comptes payer pour cette unique photo, [renseigne-toi d’abord sur le minimum de commande et les frais de réservation](/fr/guides/tarif-photo-produit#qu-est-ce-que-le-prix-par-photo-ne-comprend-pas) : ils peuvent coûter plus cher que la photo elle-même.
+
 ## Quelles retouches par IA sont sûres pour une fiche produit ?
 
 Classe chaque retouche selon la part du produit qu’elle redessine. Une retouche qui garde les pixels du produit et change ce qui l’entoure se vérifie facilement. Une retouche qui redessine le produit peut modifier une couture, une charnière ou une lettre, et ces changements se repèrent mal d’un coup d’œil.

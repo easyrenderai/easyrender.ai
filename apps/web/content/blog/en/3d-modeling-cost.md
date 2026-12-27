@@ -95,7 +95,7 @@ The model is rarely the last line of the bill. Four items appear after the first
 1. **A second file for Apple AR.** iPhone and iPad AR use USDZ, so budget a conversion and a check on a real device.
 2. **Variants.** Five colours of one sofa are five texture sets or five files, each reviewed on its own.
 3. **Compression.** A file over the store's limit needs reducing, as covered in [how to compress a GLB](/learn/compress-glb).
-4. **Re-shoots.** A photo that hides the legs or the back costs a new shoot before any route can work.
+4. **Re-shoots.** A photo that hides the legs or the back costs a new shoot before any route can work. If a studio takes your photos, ask [who pays when one has to be repeated](/learn/product-photography-cost).
 
 Try one simple product and one difficult one, and note where the revision time goes before you extrapolate to the whole catalogue. Our [3D modeller vs AI comparison](/compare/3d-modeler-vs-ai) explains when commissioning wins, and [3D for ecommerce](/learn/3d-models-for-ecommerce) covers which route suits which product. To pick a route in the first place, start with [how to make a 3D model](/learn/how-to-make-a-3d-model).
 

@@ -34,6 +34,8 @@ The rest of the kit is cheap:
 - A sheet of plain white printer paper, to set the white balance of each series.
 - Masking tape, to mark where the tripod and the product stand so every shot matches.
 
+Before you buy any of it, count your photos. If you only need a few, compare the kit and your hours with [what a studio charges for the same photos](/learn/product-photography-cost).
+
 ## Which camera settings should you use on a phone?
 
 A phone decides exposure, focus and colour for every frame on its own, and it decides differently each time. Take those decisions away from it before the first shot, in this order:

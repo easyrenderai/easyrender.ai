@@ -105,6 +105,8 @@ Quand tu as le produit en main, qu’il te faut peu d’images et que ses colori
 
 Pour quatre rendus avec leur modèle, il faut compter, d’après les grilles ci-dessus, de 29 à 70 € pour un produit simple chez Lampyre, et 1 060 £ chez Navir. Ne pars donc pas du principe que l’un ou l’autre coûte moins cher : demande les deux totaux, et compare aussi des exemples.
 
+Pour d’autres grilles tarifaires de photographes, regarde [ce que coûte une photo produit](/fr/guides/tarif-photo-produit).
+
 | Ta situation                                                   | Commence par                                       |
 | -------------------------------------------------------------- | -------------------------------------------------- |
 | Tu as la pièce et il te faut quelques images                   | Une photo                                          |

@@ -1,5 +1,5 @@
 """A small evaluator for the formulas in the template (IF, IFERROR, INDEX, MATCH, SUMIF, ...)."""
-import re, datetime
+import re, math, datetime
 from openpyxl import load_workbook
 from openpyxl.formula import Tokenizer
 from openpyxl.utils import range_boundaries, get_column_letter as L
@@ -25,9 +25,9 @@ def evaluate_workbook(path):
         def nxt():
             nonlocal pos; pos+=1; return toks[pos-1]
         num=lambda v:0 if v is None else v
-        PREC=[('=','<>','<','>','<=','>='),('+','-'),('*','/')]
+        PREC=[('=','<>','<','>','<=','>='),('&',),('+','-'),('*','/')]
         def expr(l=0):
-            if l==3: return atom()
+            if l==4: return atom()
             left=expr(l+1)
             while peek() and peek().type=='OPERATOR-INFIX' and peek().value in PREC[l]:
                 op=nxt().value; right=expr(l+1); left=(lambda a,b,op:lambda:bin_(a(),op,b()))(left,right,op)
@@ -38,6 +38,7 @@ def evaluate_workbook(path):
                 if b is None: b='' if isinstance(a,str) else 0
                 eq=(a.lower()==b.lower()) if isinstance(a,str) and isinstance(b,str) else a==b
                 return eq if op=='=' else not eq
+            if op=='&': return ''.join('' if v is None else f'{v:g}' if isinstance(v,float) else str(v) for v in(a,b))
             a,b=num(a),num(b)
             if op in('<','>','<=','>='):
                 ka,kb=(isinstance(a,str),a),(isinstance(b,str),b); return {'<':ka<kb,'>':ka>kb,'<=':ka<=kb,'>=':ka>=kb}[op]
@@ -71,6 +72,7 @@ def evaluate_workbook(path):
             if n=='COUNT': return sum(N(v) for v in flat(a))
             if n=='SUM': return sum(v for v in flat(a) if N(v))
             if n=='MAX': return max([v for v in flat(a) if N(v)] or [0])
+            if n=='ROUND': x,d=num(a[0]()),a[1](); return math.floor(x*10**d+.5)/10**d
             if n=='MOD':
                 x,y=num(a[0]()),num(a[1]())
                 if y==0: raise XlErr('#DIV/0!')

@@ -95,7 +95,7 @@ O modelo raramente é a última linha da fatura. Há quatro custos que aparecem 
 1. **Um segundo ficheiro para a realidade aumentada da Apple.** O iPhone e o iPad usam USDZ, por isso conta com uma conversão e um teste num dispositivo real.
 2. **Variantes.** Cinco cores do mesmo sofá são cinco conjuntos de texturas ou cinco ficheiros, cada um revisto à parte.
 3. **Compressão.** Um ficheiro acima do limite da loja tem de ser reduzido, como se explica em [como comprimir um GLB](/pt/guias/comprimir-glb).
-4. **Novas sessões fotográficas.** Uma fotografia que esconde as pernas ou as costas obriga a fotografar outra vez antes de qualquer caminho funcionar.
+4. **Novas sessões fotográficas.** Uma fotografia que esconde as pernas ou as costas obriga a fotografar outra vez antes de qualquer caminho funcionar. Se for um estúdio a tirar as tuas fotografias, pergunta [quem paga quando é preciso repetir uma](/pt/guias/preco-fotografia-de-produto).
 
 Experimenta um produto simples e um difícil, e anota para onde vai o tempo de revisão antes de extrapolares para o catálogo inteiro. A nossa comparação [modelador 3D ou IA](/pt/comparacoes/modelador-3d-ou-ia) explica quando compensa encomendar, e [modelos 3D para ecommerce](/pt/guias/modelos-3d-para-ecommerce) mostra que caminho serve cada produto. Para escolher o caminho logo à partida, começa por [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 

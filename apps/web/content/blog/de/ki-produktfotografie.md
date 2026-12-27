@@ -24,6 +24,8 @@ Der Medieneditor von Shopify erledigt Ähnliches direkt im Adminbereich. Die [Me
 
 Andere Werkzeuge gehen weiter und zeichnen das Produkt selbst: eine Seite, die du nie fotografiert hast, eine andere Farbe, ein Model, das es trägt. Diese Bearbeitungen brauchen die meiste Sorgfalt, denn das Ergebnis ist eine Vorhersage, wie das Produkt aussieht.
 
+All das beginnt mit einem Foto des echten Produkts. Willst du dieses eine Foto machen lassen, [frag vorher nach Mindestauftragswert und Buchungsgebühr](/de/ratgeber/produktfotografie-preise#was-steckt-nicht-im-preis-pro-foto), denn beides kann mehr kosten als das Foto selbst.
+
 ## Welche KI-Bearbeitungen sind für ein Produktangebot sicher?
 
 Sortier jede Bearbeitung danach, wie viel vom Produkt sie neu zeichnet. Eine Bearbeitung, die die Pixel des Produkts behält und nur die Umgebung ändert, lässt sich leicht prüfen. Eine, die das Produkt neu zeichnet, kann eine Naht, ein Scharnier oder einen Buchstaben verändern, und solche Änderungen sieht man auf den ersten Blick kaum.

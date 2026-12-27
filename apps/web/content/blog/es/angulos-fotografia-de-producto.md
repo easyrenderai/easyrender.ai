@@ -73,6 +73,8 @@ Las que resuelvan las dudas, y ninguna más. Google Merchant Center admite hasta
 
 En la mayoría de los muebles y productos de decoración acabamos en cinco a siete: el tres cuartos principal, frontal, lateral, trasera, uno o dos detalles y una foto de ambiente. Quita cualquier vista que repita lo que ya contaba la anterior.
 
+Si las hace un estudio, cada vista adicional suma una foto más por producto a la factura. [Calcula el coste de todo el pedido](/es/guias/precio-fotografia-de-producto) antes de decidir cuántas.
+
 Revisa la galería al tamaño de la ficha, en el móvil, antes de publicar.
 
 | Comprobación         | Acción                                                                        |

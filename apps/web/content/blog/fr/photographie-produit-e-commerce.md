@@ -32,6 +32,8 @@ Le reste du kit coûte peu :
 - Une feuille de papier blanc d’imprimante, pour régler la balance des blancs de chaque série.
 - Du ruban de masquage, pour marquer l’emplacement du trépied et du produit et retrouver le même cadrage à chaque vue.
 
+Avant d’acheter quoi que ce soit, compte tes photos. S’il ne t’en faut que quelques-unes, compare le matériel et tes heures avec [ce qu’un studio demande pour les mêmes photos](/fr/guides/tarif-photo-produit).
+
 ## Quels réglages utiliser sur un téléphone ?
 
 Un téléphone décide seul de l’exposition, de la mise au point et de la couleur de chaque image, et il en décide différemment à chaque fois. Fixe ces réglages avant la première photo, dans cet ordre :

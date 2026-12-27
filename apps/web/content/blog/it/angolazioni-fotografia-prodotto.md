@@ -73,6 +73,8 @@ Quante bastano a rispondere alle domande, non di più. Google Merchant Center ac
 
 Per la maggior parte dei mobili e degli articoli per la casa arriviamo a cinque-sette foto: il tre quarti principale, fronte, fianco, retro, uno o due dettagli e un'ambientata. Elimina ogni vista che ripete le informazioni di quella precedente.
 
+Se le foto le fa uno studio, ogni vista in più aggiunge al conto una foto per prodotto. [Calcola il costo dell'intero ordine](/it/guide/prezzi-fotografia-prodotti) prima di decidere quante farne.
+
 Prima di pubblicare, controlla la galleria alla dimensione della scheda, su un telefono.
 
 | Controllo             | Azione                                                                         |

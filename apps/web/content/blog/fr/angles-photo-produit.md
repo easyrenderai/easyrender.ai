@@ -73,6 +73,8 @@ Assez pour répondre aux questions, et pas plus. Google Merchant Center accepte 
 
 Pour la plupart des meubles et des objets de déco, nous arrivons à cinq à sept : la vue principale de trois quarts, la face, le profil, le dos, un ou deux détails et une mise en situation. Supprime toute vue qui répète l’information de la précédente.
 
+Si un studio fait les photos, chaque vue en plus ajoute une photo par produit à la facture. [Calcule le coût de toute la commande](/fr/guides/tarif-photo-produit) avant d’arrêter un nombre.
+
 Vérifie la galerie à la taille de la fiche, sur un téléphone, avant de publier.
 
 | Contrôle                 | Action                                                                            |

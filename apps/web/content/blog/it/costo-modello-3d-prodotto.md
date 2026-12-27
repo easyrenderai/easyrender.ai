@@ -95,7 +95,7 @@ Il modello è raramente l’ultima voce del conto. Quattro voci compaiono dopo i
 1. **Un secondo file per la realtà aumentata Apple.** La realtà aumentata su iPhone e iPad usa l’USDZ, quindi metti in conto una conversione e una prova su un dispositivo vero.
 2. **Le varianti.** Cinque colori dello stesso divano sono cinque set di texture o cinque file, ognuno da controllare per conto suo.
 3. **La compressione.** Un file oltre il limite del negozio va alleggerito, come spiega [come comprimere un file GLB](/it/guide/comprimere-glb).
-4. **I nuovi scatti.** Una foto che nasconde le gambe o il retro costa un nuovo servizio fotografico prima che qualunque strada possa funzionare.
+4. **I nuovi scatti.** Una foto che nasconde le gambe o il retro costa un nuovo servizio fotografico prima che qualunque strada possa funzionare. Se le foto te le fa uno studio, chiedi [chi paga quando una è da rifare](/it/guide/prezzi-fotografia-prodotti).
 
 Prova un prodotto semplice e uno difficile, e annota dove va il tempo delle revisioni prima di proiettare i numeri su tutto il catalogo.
 

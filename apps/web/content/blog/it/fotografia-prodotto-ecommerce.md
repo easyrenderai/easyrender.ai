@@ -32,6 +32,8 @@ Il resto dell'attrezzatura costa poco:
 - Un foglio bianco da stampante, per regolare il bilanciamento del bianco di ogni serie.
 - Nastro di carta, per segnare dove stanno treppiede e prodotto, così mantieni la stessa inquadratura.
 
+Prima di comprare qualcosa, conta le foto. Se te ne servono poche, confronta l'attrezzatura e le tue ore con [quanto chiede uno studio per le stesse foto](/it/guide/prezzi-fotografia-prodotti).
+
 ## Quali impostazioni usare sul telefono?
 
 Il telefono decide da solo esposizione, messa a fuoco e colore di ogni scatto, e ogni volta decide in modo diverso. Imposta questi parametri prima della prima foto, in quest'ordine:

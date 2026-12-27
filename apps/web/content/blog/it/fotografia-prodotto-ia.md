@@ -24,6 +24,8 @@ L’editor dei media di Shopify fa un lavoro simile dentro il pannello di contro
 
 Altri strumenti vanno oltre e disegnano il prodotto stesso: un lato che non hai mai fotografato, un colore diverso, una modella che lo indossa. Sono le modifiche che richiedono più attenzione, perché il risultato è una previsione di come appare il prodotto.
 
+In tutti questi casi si parte da una foto del prodotto vero. Se pensi di pagare per quell’unica foto, [chiedi prima se ci sono un ordine minimo o costi di prenotazione](/it/guide/prezzi-fotografia-prodotti#che-cosa-resta-fuori-dal-prezzo-per-foto), perché possono costare più della foto stessa.
+
 ## Quali modifiche IA sono sicure per una scheda prodotto?
 
 Ordina ogni modifica in base a quanto del prodotto ridisegna. Una modifica che tiene i pixel del prodotto e cambia ciò che li circonda è facile da controllare. Una modifica che ridisegna il prodotto può cambiare una cucitura, una cerniera o una lettera, e sono cambiamenti difficili da notare a colpo d’occhio.

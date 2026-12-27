@@ -24,6 +24,8 @@ O editor de multimédia da Shopify faz um trabalho parecido dentro do painel de 
 
 Outras ferramentas vão mais longe e desenham o próprio produto: um lado que nunca fotografaste, outra cor, um modelo a usá-lo. São estas as edições que pedem mais cuidado, porque o resultado é uma previsão do aspeto do produto.
 
+Todas estas edições partem de uma fotografia do produto real. Se vais pagar por essa única fotografia, [pergunta primeiro pela encomenda mínima e pela taxa de reserva](/pt/guias/preco-fotografia-de-produto#o-que-fica-fora-do-preco-por-foto), porque podem custar mais do que a própria fotografia.
+
 ## Que edições com IA são seguras numa ficha de produto?
 
 Ordena cada edição pela parte do produto que volta a desenhar. Uma edição que mantém os píxeis do produto e muda o que os rodeia é fácil de verificar. Uma edição que redesenha o produto pode mudar uma costura, uma dobradiça ou uma letra, e essas mudanças escapam a um olhar rápido.

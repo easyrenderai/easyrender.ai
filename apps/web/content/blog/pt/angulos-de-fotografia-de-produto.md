@@ -77,6 +77,8 @@ As que respondem às perguntas, e nenhuma a mais. O Google Merchant Center aceit
 
 Na maioria dos móveis e artigos de casa ficamos entre cinco e sete: a principal a três quartos, a frente, o lado, as costas, um ou dois pormenores e uma de ambiente. Tira qualquer vista que repita a informação da anterior.
 
+Se for um estúdio a fazê-las, cada vista extra soma mais uma fotografia por produto à conta. [Calcula o custo da encomenda inteira](/pt/guias/preco-fotografia-de-produto) antes de fechares o número.
+
 Antes de publicar, confere a galeria no telemóvel, ao tamanho do anúncio.
 
 | O que conferir       | O que fazer                                                                  |
