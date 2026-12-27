@@ -206,7 +206,7 @@ A link on each card lets the buyer turn the piece, see the back and place it in 
 
 Give the printed code at least 20 mm. We generated one for the example address, 33 characters long, at error correction level M: 29 × 29 modules, each 0.69 mm wide at that size. A 108-character address with campaign tags needed 45 × 45, which cuts each module to 0.44 mm.
 
-[DENSO WAVE, the company behind the QR code](https://www.qrcode.com/en/howto/code.html), asks for a clear margin of four modules on every side. For our example, that is a white square of 25.5 mm.
+[DENSO WAVE, the company behind the QR code](https://www.qrcode.com/en/howto/code.html), asks for a clear margin of four modules on every side. For our example, that is a white square of 25.5 mm. Which colours and papers work, and how to test a print before the run, is in [our guide to QR codes that open AR](/learn/ar-qr-code).
 
 [How AR works for furniture](/learn/augmented-reality-furniture) explains what the buyer sees on an iPhone or an Android phone. The same models also serve [3D product pages for online stores](/ecommerce).
 

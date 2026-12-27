@@ -1,5 +1,6 @@
 import { stagingPlacementFlow } from './3d-furniture-models-home-staging';
 import { aiEditRisk, aiReviewLoop } from './ai-product-photography';
+import { qrLinkPath, qrPrintAnatomy } from './ar-qr-code';
 import { generatorFairTest } from './best-ai-3d-model-generators';
 import { blenderMcpHandoff } from './blender-mcp-product-workflow';
 import { assistant3dRoutes } from './chatgpt-3d-model';
@@ -70,4 +71,6 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'shopify-draft-vs-active': shopifyDraftVsActive,
   'assistant-3d-routes': assistant3dRoutes,
   'embed-request-order': embedRequestOrder,
+  'qr-print-anatomy': qrPrintAnatomy,
+  'qr-link-path': qrLinkPath,
 };

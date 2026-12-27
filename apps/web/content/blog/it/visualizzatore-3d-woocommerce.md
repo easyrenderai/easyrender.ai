@@ -82,6 +82,8 @@ Nel pannello di WordPress gli stati compaiono con l’etichetta in inglese, come
 
 Sullo smartphone, «View in your room» apre la pagina 3D e di realtà aumentata del modello. Da lì un iPhone o un iPad passano ad [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e un telefono Android a [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), senza installare nessuna app. Dal computer, chi compra inquadra il codice QR e porta la stessa pagina sul telefono.
 
+Per aprire la stessa pagina da un cartellino o da una scatola, crea un codice pensato per la stampa. [Come mettere su un prodotto un codice QR per l’AR](/it/guide/qr-code-realta-aumentata) spiega quale indirizzo inserire e quanto bianco lasciare intorno.
+
 Un prodotto senza un modello completato non mostra nessun pulsante, quindi un catalogo elaborato a metà non presenta mai un comando vuoto. Per mettere il pulsante altrove, per esempio in una scheda del prodotto, usa lo shortcode `[easyrender_ar id="123"]` con l’ID del prodotto WooCommerce.
 
 Se disinstalli il plugin, il pulsante sparisce dalle schede e i modelli restano nel tuo account Easy Render. Non devi ripulire a mano niente nei dati dei prodotti o nella galleria.

@@ -80,6 +80,8 @@ Os créditos gastam-se quando cada modelo começa a ser construído, nunca antes
 
 No telemóvel, View in your room abre a página de 3D e realidade aumentada do modelo. A partir daí, um iPhone ou iPad passa para o [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e um Android para o [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), sem instalar nenhuma aplicação. No computador, o comprador lê o código QR para levar a mesma página para o telemóvel.
 
+Para abrir a mesma página a partir de uma etiqueta ou de uma caixa, cria um código próprio para impressão. [Pôr um código QR com RA num produto](/pt/guias/codigo-qr-realidade-aumentada) explica que endereço vai lá dentro e quanto branco deixar à volta.
+
 Um produto sem modelo concluído não mostra botão, por isso um catálogo a meio do processo nunca exibe um controlo vazio. Para pôr o botão noutro sítio, como um separador do produto, usa o shortcode `[easyrender_ar id="123"]` com o ID do produto no WooCommerce.
 
 Se desinstalares o plugin, o botão desaparece das páginas de produto e os modelos ficam na tua conta Easy Render. Não há nada nos dados dos produtos nem na galeria para limpar à mão.

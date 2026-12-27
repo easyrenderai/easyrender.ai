@@ -208,7 +208,7 @@ Un lien sur chaque fiche permet au revendeur de faire tourner la pièce, de voir
 
 Donne au moins 20 mm au code imprimé. Nous en avons généré un pour l’adresse de l’exemple, longue de 33 caractères, au niveau de correction d’erreur M : 29 × 29 modules, de 0,69 mm chacun à cette taille. Une adresse de 108 caractères avec des paramètres de campagne a demandé 45 × 45 modules, qui tombent à 0,44 mm.
 
-[DENSO WAVE, l’entreprise à l’origine du QR code](https://www.qrcode.com/en/howto/code.html), demande une marge blanche de quatre modules de chaque côté. Pour notre exemple, cela donne un carré blanc de 25,5 mm.
+[DENSO WAVE, l’entreprise à l’origine du QR code](https://www.qrcode.com/en/howto/code.html), demande une marge blanche de quatre modules de chaque côté. Pour notre exemple, cela donne un carré blanc de 25,5 mm. Pour choisir les couleurs et le papier, puis tester un exemplaire avant le tirage, suis [le guide du QR code de réalité augmentée](/fr/guides/qr-code-realite-augmentee).
 
 [La réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles) explique ce que voit l’acheteur sur un iPhone ou un téléphone Android. Les mêmes modèles servent aussi sur [les fiches produit d’une boutique en ligne](/fr/guides/modeles-3d-e-commerce), et leur coût figure dans les [tarifs d’Easy Render](/fr/tarifs).
 

@@ -82,6 +82,8 @@ Los créditos se gastan cuando empieza a construirse cada modelo, nunca antes de
 
 En el móvil, Ver en tu habitación abre la página de 3D y RA del modelo. Desde ahí, un iPhone o un iPad pasan a [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) y un Android a [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), sin instalar ninguna app. En el ordenador, el comprador escanea el código QR para llevarse la misma página al móvil.
 
+Para llevar la misma página a una etiqueta colgante o a una caja, crea un código para imprimir. En [cómo poner un QR de realidad aumentada en un producto](/es/guias/codigo-qr-realidad-aumentada) tienes qué dirección va dentro y cuánto blanco dejar alrededor.
+
 Un producto sin modelo terminado no muestra ningún botón, así que un catálogo a medio procesar nunca enseña un control vacío. Para colocar el botón en otro sitio, como una pestaña de la ficha, usa el shortcode `[easyrender_ar id="123"]` con el ID del producto de WooCommerce.
 
 Si desinstalas el plugin, el botón desaparece de las fichas y los modelos se quedan en tu cuenta de Easy Render. No hay que limpiar a mano nada de los datos de producto ni de la galería.

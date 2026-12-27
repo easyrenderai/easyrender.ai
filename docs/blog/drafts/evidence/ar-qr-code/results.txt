@@ -1,0 +1,44 @@
+codes both readers read in the plain case: 23 of 24 missing ['long-V-081-H']
+case | total | Vision | OpenCV | misses
+colour-grey  | 23 | 23 | 23 | 0
+colour-kraftbg  | 23 | 23 | 23 | 0
+colour-pastel  | 23 | 23 | 23 | 0
+colour-yellow  | 23 | 23 | 23 | 0
+curve015  | 23 | 23 | 23 | 0
+curve030  | 23 | 23 | 23 | 0
+curve045  | 23 | 23 | 23 | 0
+curve060  | 23 | 23 | 23 | 0
+curve075  | 23 | 23 | 20 | 3
+curve090  | 23 | 19 | 8 | 15
+curve120  | 23 | 11 | 0 | 23
+inverted  | 23 | 23 | 0 | 23
+logo15  | 23 | 23 | 23 | 0
+logo25  | 23 | 23 | 23 | 0
+logo35  | 23 | 17 | 11 | 12
+margin0 black | 23 | 23 | 0 | 23
+margin0 check | 23 | 23 | 3 | 20
+margin0 kraft | 23 | 23 | 10 | 13
+margin0 white | 23 | 23 | 23 | 0
+margin1 black | 23 | 23 | 19 | 4
+margin1 check | 23 | 23 | 23 | 0
+margin1 kraft | 23 | 23 | 23 | 0
+margin1 white | 23 | 23 | 23 | 0
+margin2 black | 23 | 23 | 23 | 0
+margin2 check | 23 | 23 | 23 | 0
+margin2 kraft | 23 | 23 | 23 | 0
+margin2 white | 23 | 23 | 23 | 0
+margin3 black | 23 | 23 | 23 | 0
+margin3 check | 23 | 23 | 23 | 0
+margin3 kraft | 23 | 23 | 23 | 0
+margin3 white | 23 | 23 | 23 | 0
+margin4 black | 23 | 23 | 23 | 0
+margin4 check | 23 | 23 | 23 | 0
+margin4 kraft | 23 | 23 | 23 | 0
+margin4 white | 23 | 23 | 23 | 0
+side015  | 23 | 23 | 23 | 0
+side030  | 23 | 23 | 8 | 15
+side045  | 23 | 23 | 0 | 23
+side060  | 23 | 23 | 0 | 23
+side075  | 23 | 23 | 0 | 23
+side090  | 23 | 23 | 0 | 23
+side120  | 23 | 0 | 0 | 23

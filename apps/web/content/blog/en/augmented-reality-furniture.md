@@ -47,7 +47,7 @@ Open the model page from a computer and check that the browser model, the produc
 
 Then scan the QR code with a phone camera and read the address before you open it. It should carry the product and the variant, and it should open without a login, because neither Quick Look nor Scene Viewer can load a file that sits behind one.
 
-The same link works on paper when you sell to shops. [Adding a QR code to each piece on a line sheet](/learn/line-sheet) covers the printed size and the white margin the code needs.
+The same link works on paper when you sell to shops. [Adding a QR code to each piece on a line sheet](/learn/line-sheet) covers the printed size and the white margin the code needs. For a tag, a box or a shop window, [how to print an AR QR code](/learn/ar-qr-code) covers the size, the paper and the test to run first.
 
 ## Step 2: Open the page on a phone
 

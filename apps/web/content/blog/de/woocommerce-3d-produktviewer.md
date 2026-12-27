@@ -82,6 +82,8 @@ Der Button und die Statusmeldungen in der Spalte erscheinen auf Englisch, auch i
 
 Am Smartphone öffnet „View in your room“ die 3D- und AR-Seite des Modells. Von dort übergibt ein iPhone oder iPad an [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) und ein Android-Smartphone an [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=de), ohne dass eine App nötig ist. Am Computer scannen Kunden den QR-Code und nehmen dieselbe Seite so aufs Smartphone mit.
 
+Soll sich dieselbe Seite auch vom Anhänger oder Karton aus öffnen lassen, erstell einen Code für den Druck. Welche Adresse hineingehört und wie viel weißer Rand nötig ist, erklärt [QR-Code mit AR am Produkt](/de/ratgeber/qr-code-augmented-reality).
+
 Ein Produkt ohne fertiges Modell zeigt keinen Button. Ein halb verarbeiteter Katalog zeigt also nie ein leeres Bedienelement. Willst du den Button woanders platzieren, etwa in einem Produkt-Tab, nimm den Shortcode `[easyrender_ar id="123"]` mit der Produkt-ID aus WooCommerce.
 
 Deinstallierst du das Plugin, verschwindet der Button von deinen Produktseiten, und die Modelle bleiben in deinem Easy-Render-Konto. In deinen Produktdaten und der Galerie musst du nichts von Hand aufräumen.
