@@ -27,6 +27,7 @@ import { objLinks } from './obj-file';
 import { objFbxPackages } from './obj-vs-fbx';
 import { imageTo3dPipeline, photoVsPhotogrammetry } from './photo-to-3d';
 import { cameraHeight, lensDistance, windowLightSetup } from './photography';
+import { photoOrderCost, priceTiers } from './product-photography-cost';
 import { shoeCameraHeight, shoeCameraPositions } from './shoe-photography';
 import { shopifyDraftVsActive, shopifyMcpSteps } from './shopify-mcp';
 import { sketchRoute } from './sketch-to-3d-model';
@@ -87,4 +88,6 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'scan-photos-or-one-photo': scanPhotosOrOnePhoto,
   'obj-links': objLinks,
   'light-setup': lightSetup,
+  'photo-order-cost': photoOrderCost,
+  'price-tiers': priceTiers,
 };

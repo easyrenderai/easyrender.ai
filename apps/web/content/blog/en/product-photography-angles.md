@@ -73,6 +73,8 @@ Enough to answer the questions, and no more. Google Merchant Center accepts up t
 
 For most furniture and home products we land on five to seven: the three-quarter lead, front, side, back, one or two details and a room shot. Drop any view that repeats the information of the one before it.
 
+If a studio takes them, every extra view adds one more photo per product to the bill. [Work out the cost of the whole order](/learn/product-photography-cost) before you settle on a number.
+
 Check the gallery at listing size, on a phone, before you publish.
 
 | Check           | Action                                                                |

@@ -32,6 +32,8 @@ O resto do material custa pouco:
 - Uma folha de papel branco de impressora, para acertar o equilíbrio de brancos de cada série.
 - Fita-cola de papel, para marcar onde ficam o tripé e o produto, de modo que todos os disparos coincidam.
 
+Antes de comprares seja o que for, conta as tuas fotografias. Se só precisas de poucas, compara o equipamento e as tuas horas com [o que um estúdio cobra pelas mesmas fotografias](/pt/guias/preco-fotografia-de-produto).
+
 ## Que definições usar no telemóvel?
 
 O telemóvel decide sozinho a exposição, o foco e a cor de cada fotograma, e decide de forma diferente de cada vez. Fixa essas definições antes do primeiro disparo, por esta ordem:

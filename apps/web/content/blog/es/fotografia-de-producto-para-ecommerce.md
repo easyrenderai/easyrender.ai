@@ -34,6 +34,8 @@ El resto del equipo es barato:
 - Un folio blanco, para ajustar el balance de blancos de cada serie.
 - Cinta de carrocero, para marcar dónde van el trípode y el producto y que todas las tomas coincidan.
 
+Antes de comprar nada, cuenta tus fotos. Si solo necesitas unas pocas, compara el equipo y tus horas con [lo que cobra un estudio por esas mismas fotos](/es/guias/precio-fotografia-de-producto).
+
 ## ¿Qué ajustes de cámara usar en el móvil?
 
 El móvil decide por su cuenta la exposición, el enfoque y el color de cada foto, y cada vez decide algo distinto. Quítale esas decisiones antes de la primera toma, en este orden:

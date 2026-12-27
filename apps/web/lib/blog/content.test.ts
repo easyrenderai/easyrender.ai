@@ -123,7 +123,9 @@ describe.each(posts.map((post) => [post.slug, post] as const))('guide %s', (slug
   });
 
   it('follows the tone guide: no em dashes, exclamations or stock AI phrases', () => {
-    const text = `${post.title}\n${post.description}\n${post.body}`;
+    // Link targets are other people's page names, not our words.
+    const body = post.body.replace(/\]\([^)\s]*/g, '](');
+    const text = `${post.title}\n${post.description}\n${body}`;
     expect(text).not.toMatch(/—/);
     expect(post.body.replace(/`[^`]*`/g, '')).not.toMatch(/!(?!\[)/);
     expect(text).not.toMatch(

@@ -73,6 +73,8 @@ So viele, wie die Fragen verlangen, und nicht mehr. Das Google Merchant Center n
 
 Bei den meisten Möbeln und Wohnaccessoires landen wir bei fünf bis sieben: Dreiviertelansicht als Hauptbild, Front, Seite, Rückseite, ein oder zwei Details und ein Raumfoto. Lass jede Ansicht weg, die nur wiederholt, was die vorige schon zeigt.
 
+Fotografiert ein Studio für dich, kommt mit jeder weiteren Ansicht ein Foto pro Produkt auf die Rechnung. [Rechne die Kosten für den ganzen Auftrag aus](/de/ratgeber/produktfotografie-preise), bevor du dich auf eine Zahl festlegst.
+
 Prüf die Galerie vor dem Veröffentlichen auf dem Handy, in der Größe, in der sie im Shop erscheint.
 
 | Prüfpunkt                   | Was du tust                                                                    |

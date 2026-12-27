@@ -284,6 +284,10 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/illustrations/3d-product-rendering/white-background.webp': { width: 1800, height: 600 },
   '/blog/illustrations/3d-product-rendering/shadow-samples.webp': { width: 1800, height: 600 },
 
+  // Bellows camera modelled in Blender for this guide (docs/blog/drafts/evidence/product-photography-cost).
+  // Its worksheet is /blog/files/product-photo-cost-worksheet-{locale}.xlsx, one file per language.
+  '/blog/illustrations/product-photography-cost/hero.webp': { width: 1280, height: 720 },
+
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
   // with blog heroes. Registered here so Markdown can render them.
@@ -371,6 +375,8 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'scan-photos-or-one-photo',
   'obj-links',
   'light-setup',
+  'photo-order-cost',
+  'price-tiers',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 

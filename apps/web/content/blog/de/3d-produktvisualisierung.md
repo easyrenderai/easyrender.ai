@@ -106,6 +106,8 @@ Wenn du das Produkt in der Hand hast, wenige Bilder brauchst und sich die Farben
 
 Vier Renderings samt Modell kosten nach den Listen oben 29 bis 70 € für ein einfaches Produkt bei Lampyre und 1.060 £ bei Navir. Geh also nicht davon aus, dass eins von beiden immer günstiger ist: Lass dir beide Gesamtpreise nennen und vergleich auch Arbeitsproben.
 
+Preislisten weiterer Fotografen findest du unter [Was kostet Produktfotografie?](/de/ratgeber/produktfotografie-preise)
+
 | Deine Situation                                             | Fang an mit                                           |
 | ----------------------------------------------------------- | ----------------------------------------------------- |
 | Das Stück ist da, und du brauchst wenige Bilder             | Einem Foto                                            |

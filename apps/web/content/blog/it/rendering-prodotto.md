@@ -104,6 +104,8 @@ Quando hai il prodotto in mano, ti servono poche immagini e non ne cambierai i c
 
 Per quattro render con il loro modello, i listini qui sopra vanno dai 29-70 € di Lampyre, per un prodotto semplice, alle 1.060 £ di Navir. Quindi non dare per scontato che una delle due strade costi meno: chiedi entrambi i totali e confronta anche i lavori di esempio.
 
+Per i listini di altri fotografi, vedi [quanto costa la fotografia di prodotto](/it/guide/prezzi-fotografia-prodotti).
+
 | La tua situazione                                          | Comincia da                                   |
 | ---------------------------------------------------------- | --------------------------------------------- |
 | Hai il pezzo e ti servono poche immagini                   | Una foto                                      |

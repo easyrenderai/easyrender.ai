@@ -24,6 +24,8 @@ El editor de medios de Shopify hace un trabajo parecido dentro del panel. La [ge
 
 Otras herramientas van más allá y dibujan el propio producto: una cara que nunca fotografiaste, otro color, una modelo que lo lleva puesto. Son los retoques que piden más cuidado, porque el resultado es una predicción de cómo es el producto.
 
+Todas parten de una foto del producto real. Si vas a pagar por esa única foto, [pregunta antes por el pedido mínimo y la cuota por reservar la sesión](/es/guias/precio-fotografia-de-producto#que-deja-fuera-el-precio-por-foto), porque pueden costar más que la propia foto.
+
 ## ¿Qué retoques con IA son seguros en una ficha de producto?
 
 Ordena cada retoque según cuánto del producto vuelve a dibujar. Un retoque que conserva los píxeles del producto y solo cambia lo que lo rodea es fácil de revisar. Uno que redibuja el producto puede cambiar una costura, una bisagra o una letra, y eso no se ve a simple vista.

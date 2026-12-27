@@ -106,6 +106,8 @@ Quando tens o produto na mão, precisas de poucas imagens e não vais mudar-lhe 
 
 Quatro renders com o modelo, nas tabelas acima, vão de 29 € a 70 € para um produto simples na Lampyre até 1060 £ na Navir. Por isso, não partas do princípio de que um dos dois é mais barato: pede os dois totais e compara também amostras.
 
+Para veres tabelas de mais fotógrafos, lê [quanto custa a fotografia de produto](/pt/guias/preco-fotografia-de-produto).
+
 | A tua situação                                       | Começa por                                           |
 | ---------------------------------------------------- | ---------------------------------------------------- |
 | Tens a peça e precisas de poucas imagens             | Uma fotografia                                       |

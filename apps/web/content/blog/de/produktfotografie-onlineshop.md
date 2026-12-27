@@ -32,6 +32,8 @@ Der Rest der Ausrüstung kostet wenig:
 - Ein Blatt weißes Druckerpapier für den Weißabgleich jeder Serie.
 - Malerkrepp, um die Position von Stativ und Produkt zu markieren, damit jede Aufnahme gleich wird.
 
+Zähl deine Fotos, bevor du etwas davon kaufst. Brauchst du nur wenige, vergleich die Ausrüstung und deine Stunden mit dem, [was ein Studio für dieselben Fotos verlangt](/de/ratgeber/produktfotografie-preise).
+
 ## Welche Kameraeinstellungen nimmst du am Handy?
 
 Das Handy entscheidet bei jedem Bild selbst über Belichtung, Fokus und Farbe, und zwar jedes Mal anders. Nimm ihm diese Entscheidungen vor der ersten Aufnahme ab, in dieser Reihenfolge:

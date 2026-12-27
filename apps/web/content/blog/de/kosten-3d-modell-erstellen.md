@@ -95,7 +95,7 @@ Das Modell ist selten die letzte Zeile der Rechnung. Nach der ersten freigegeben
 1. **Eine zweite Datei für AR auf Apple-Geräten.** iPhone und iPad nutzen für AR das Format USDZ, plane also eine Umwandlung und einen Test auf einem echten Gerät ein.
 2. **Varianten.** Fünf Farben desselben Sofas sind fünf Textursets oder fünf Dateien, und jede wird einzeln geprüft.
 3. **Komprimierung.** Eine Datei über der Grenze des Shops muss verkleinert werden, wie es [GLB komprimieren](/de/ratgeber/glb-komprimieren) beschreibt.
-4. **Neue Fotos.** Ein Foto, das Beine oder Rückseite verdeckt, kostet ein neues Shooting, bevor irgendein Weg funktioniert.
+4. **Neue Fotos.** Ein Foto, das Beine oder Rückseite verdeckt, kostet ein neues Shooting, bevor irgendein Weg funktioniert. Macht ein Studio deine Fotos, klär vorher, [wer zahlt, wenn eins wiederholt werden muss](/de/ratgeber/produktfotografie-preise).
 
 Probier ein einfaches und ein schwieriges Produkt aus und notier, wohin die Korrekturzeit geht, bevor du auf den ganzen Katalog hochrechnest. Unser [Vergleich 3D-Modellierer oder KI](/de/vergleich/vergleich-3d-modellierer-oder-ki) erklärt, wann sich ein Auftrag lohnt, und [3D-Modelle für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops) zeigt, welcher Weg zu welchem Produkt passt. Um überhaupt einen Weg zu wählen, fang mit [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) an.
 

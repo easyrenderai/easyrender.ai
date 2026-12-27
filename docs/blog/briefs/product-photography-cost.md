@@ -2,9 +2,9 @@
 
 ## Intent and goals
 
-- Fecha: sin asignar (la decide Jorge)
+- Fecha: 2027-02-04 (calendario propuesto, dos por semana)
 - Topic: `photography`
-- Título EN: `Product photography cost: real price lists compared`
+- Título EN: `Product photography pricing: what nine studios charge`
 - Descripción EN: `What product photography costs per photo, per product and per day, from public price lists, plus a worksheet for your real cost per approved image.`
 
 | Idioma     | Keyword principal              | Volumen/KD     | Slug                            |
@@ -23,7 +23,7 @@ Secundarias con dato:
 - Contexto sin intención de precio: FR photographe packshot 200/0, IT still life fotografia 450/0.
 - Sin volumen encontrado: product photography rates, how much does product photography cost.
 
-**Intención.** Comercial. Quien vende muebles, decoración o producto físico tiene un presupuesto delante, o va a pedirlo, y quiere saber si es razonable y qué falta en él. La keyword principal habla de "pricing": el título usa "cost" por el slug y la guía debe decir "pricing" en la entrada y en un H2.
+**Intención.** Comercial. Quien vende muebles, decoración o producto físico tiene un presupuesto delante, o va a pedirlo, y quiere saber si es razonable y qué falta en él. La keyword principal habla de "pricing": el título y la entrada dicen "pricing", y el H2 de la tabla recoge "cost" (cambiado el 27-dic-2026).
 
 **Límite con otras guías.** `product-photography-for-ecommerce` enseña a hacer las fotos. `ai-product-photography` dice qué edición con IA es segura. `3d-modeling-cost` pone precio al modelo 3D y ya usa una tabla de 160 entre 3: no repetirla. Aquí solo se habla del coste de la **foto aprobada**.
 
@@ -262,12 +262,118 @@ FAQ:
 **Enlaces**
 
 - Enlaza a: `product-photography-for-ecommerce` (hacerlo en casa), `ai-product-photography` (qué revisar en una imagen con IA), `product-photography-angles` (decidir cuántas vistas), `3d-product-rendering` cuando se publique (precio de un render). Página de producto: `/pricing`.
-- Deben enlazarla:
+- Enlazan aquí: puestos en inglés el 27-dic-2026, ver «SEO e interlinking».
   - `product-photography-for-ecommerce`, sección "What equipment do you need for ecommerce product photography?": comparar equipo propio con encargo.
   - `ai-product-photography`, sección "What can AI product photography do today?": el coste de la foto tradicional.
   - `product-photography-angles`, sección "How many photos should a product page have?": cada vista multiplica el presupuesto.
   - `3d-modeling-cost`, sección "Which costs do teams forget?", punto "Re-shoots".
 
+## SEO e interlinking (fase 4)
+
+27-dic-2026. La herramienta de búsqueda solo da resultados de EE. UU., sin posiciones. **Las páginas de resultados de España, Alemania, Francia, Italia y Portugal siguen sin ver.**
+
+**Búsquedas y qué sale**
+
+| Búsqueda                                                      | Qué sale                                                                 | Qué parte de la guía responde                      |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------- |
+| product photography pricing                                   | Shopify, HoneyBook, Shotkit, soona, Snappr, Twine: guías de rangos       | El título, la apertura y la tabla de nueve tarifas |
+| product photography cost per photo                            | Casi las mismas páginas                                                  | La misma tabla y la primera pregunta               |
+| how much does product photography cost, day rate vs per image | Las mismas, más Squareshot                                               | "When is a day rate cheaper?"                      |
+| how to price product photography                              | Guías para fotógrafos que fijan sus tarifas (HoneyBook, Format, Jotform) | Ninguna. No perseguirla: es otro lector            |
+
+**Qué puede ganar.** Shopify y Twine dan rangos sin tarifas de estudios, y Snappr solo las suyas. Ninguna de las tres trae una hoja sin correo. Snappr es la más parecida: ejemplo de 120 fotos, lo que falta en el presupuesto y precio por día. Nos separan las nueve tarifas con nombre y fecha, la hoja y el coste por imagen aprobada.
+
+**Cambios hechos en el inglés**
+
+- Título: "Product photography pricing: what nine studios charge". La palabra clave no estaba en él.
+- H2 de la tabla: "How much does product photography cost? Nine price lists". Recoge "cost", que sale del título, y es la pregunta que se busca.
+- H2 de las vías: "Should you pay per photo, per day or do it yourself?". El anterior no se entendía solo en el índice.
+- H3: "What do product photos cost if you take them yourself?".
+
+Descripción, apertura, orden, FAQ, precios y sumas quedan igual.
+
+**Reparto entre páginas**
+
+| Página                                 | Su trabajo                                  | Roce                                                                        |
+| -------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
+| `product-photography-cost`             | Cuánto cuesta y cómo revisar un presupuesto |                                                                             |
+| `product-photography-for-ecommerce`    | Hacer las fotos en casa                     | Ninguno mientras aquí no entren lista de equipo ni ajustes                  |
+| `white-background-product-photography` | Conseguir el fondo blanco                   | "On white" solo describe la foto de las tarifas. No llevarlo a título ni H2 |
+| `3d-product-rendering`                 | Precio del render                           | Allí, un solo fotógrafo como ejemplo, con enlace aquí                       |
+
+**Slugs, títulos y descripciones.** Se confirman los seis slugs del brief.
+
+| Idioma | Slug                            | Título (H1)                                                  |
+| ------ | ------------------------------- | ------------------------------------------------------------ |
+| en     | `product-photography-cost`      | Product photography pricing: what nine studios charge        |
+| es     | `precio-fotografia-de-producto` | Tarifas de fotografía de producto: qué cobran nueve estudios |
+| de     | `produktfotografie-preise`      | Produktfotografie-Preise: neun Studios im Vergleich          |
+| fr     | `tarif-photo-produit`           | Tarif photo produit : les prix de neuf studios comparés      |
+| it     | `prezzi-fotografia-prodotti`    | Prezzi della fotografia di prodotto: nove studi a confronto  |
+| pt-PT  | `preco-fotografia-de-produto`   | Preço da fotografia de produto: nove estúdios comparados     |
+
+- en: `What 36 product photos cost in nine public price lists, what the price per photo leaves out, and a free worksheet to check your own quote in minutes.`
+- es: `Cuánto cuestan 36 fotos de producto en nueve tarifas públicas, qué deja fuera el precio por foto y una hoja de cálculo gratis para revisar tu presupuesto.`
+- de: `Was 36 Produktfotos laut neun öffentlichen Preislisten kosten, was im Preis pro Foto fehlt und eine kostenlose Tabelle, mit der du dein Angebot prüfst.`
+- fr: `Ce que coûtent 36 photos produit dans neuf grilles tarifaires publiques, ce que le prix par photo oublie et un tableur gratuit pour vérifier ton devis.`
+- it: `Quanto costano 36 foto di prodotto in nove listini pubblici, che cosa resta fuori dal prezzo per foto e un foglio di calcolo gratis per il tuo preventivo.`
+- pt-PT: `Quanto custam 36 fotografias de produto em nove tabelas públicas, o que fica fora do preço por foto e uma folha de cálculo grátis para o teu orçamento.`
+
+**Enlaces hacia esta guía**, puestos en inglés el 27-dic-2026. Los traductores ponen la misma frase en el mismo sitio. Hasta el 4 de febrero salen como texto:
+
+- `product-photography-for-ecommerce`, "What equipment do you need…?": párrafo nuevo tras la lista del equipo.
+- `ai-product-photography`, "What can AI product photography do today?": párrafo nuevo al final.
+- `product-photography-angles`, "How many photos should a product page have?": párrafo nuevo tras "five to seven".
+- `3d-modeling-cost`, "Which costs do teams forget?": segunda frase del punto "Re-shoots".
+- `3d-product-rendering`, "When is a photo the better choice?": párrafo nuevo tras la comparación con los cuatro renders ("For four renders with their model…"), para no cortarla.
+
+**Enlaces internos que salen, para traducir**
+
+| en                                            | es                                                | de                                              | fr                                           | it                                          | pt                                               |
+| --------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- | -------------------------------------------- | ------------------------------------------- | ------------------------------------------------ |
+| `/learn/product-photography-angles`           | `/es/guias/angulos-fotografia-de-producto`        | `/de/ratgeber/perspektiven-produktfotografie`   | `/fr/guides/angles-photo-produit`            | `/it/guide/angolazioni-fotografia-prodotto` | `/pt/guias/angulos-de-fotografia-de-produto`     |
+| `/learn/ai-product-photography`               | `/es/guias/fotografia-de-producto-con-ia`         | `/de/ratgeber/ki-produktfotografie`             | `/fr/guides/photo-produit-ia`                | `/it/guide/fotografia-prodotto-ia`          | `/pt/guias/fotografia-de-produto-com-ia`         |
+| `/learn/product-photography-for-ecommerce`    | `/es/guias/fotografia-de-producto-para-ecommerce` | `/de/ratgeber/produktfotografie-onlineshop`     | `/fr/guides/photographie-produit-e-commerce` | `/it/guide/fotografia-prodotto-ecommerce`   | `/pt/guias/fotografia-de-produto-para-ecommerce` |
+| `/learn/white-background-product-photography` | `/es/guias/fotografia-producto-fondo-blanco`      | `/de/ratgeber/produktfotos-weisser-hintergrund` | `/fr/guides/photos-produit-fond-blanc`       | `/it/guide/foto-prodotto-sfondo-bianco`     | `/pt/guias/fotografias-produto-fundo-branco`     |
+| `/learn/how-to-make-a-3d-model`               | `/es/guias/como-hacer-un-modelo-3d`               | `/de/ratgeber/3d-modell-erstellen`              | `/fr/guides/comment-faire-un-modele-3d`      | `/it/guide/come-creare-un-modello-3d`       | `/pt/guias/como-criar-um-modelo-3d`              |
+| `/learn/3d-product-rendering`                 | `/es/guias/render-de-producto`                    | `/de/ratgeber/3d-produktvisualisierung`         | `/fr/guides/rendu-3d-produit`                | `/it/guide/rendering-prodotto`              | `/pt/guias/renderizacao-3d-de-produto`           |
+| `/pricing`                                    | `/es/precios`                                     | `/de/preise`                                    | `/fr/tarifs`                                 | `/it/prezzi`                                | `/pt/precos`                                     |
+
+Dos llevan a una sección concreta, y el ancla cambia con el idioma:
+
+| Idioma | En la guía de ángulos                                 | En la guía de IA                                         |
+| ------ | ----------------------------------------------------- | -------------------------------------------------------- |
+| en     | `#how-many-photos-should-a-product-page-have`         | `#how-do-you-check-an-ai-image-before-you-publish-it`    |
+| es     | `#cuantas-fotos-debe-tener-una-ficha-de-producto`     | `#como-revisas-una-imagen-de-ia-antes-de-publicarla`     |
+| de     | `#wie-viele-fotos-braucht-eine-produktseite`          | `#wie-prufst-du-ein-ki-bild-bevor-du-es-veroffentlichst` |
+| fr     | `#combien-de-photos-mettre-sur-une-fiche-produit`     | `#comment-verifier-une-image-d-ia-avant-de-la-publier`   |
+| it     | `#quante-foto-deve-avere-una-pagina-prodotto`         | `#come-controlli-un-immagine-ia-prima-di-pubblicarla`    |
+| pt     | `#quantas-fotografias-deve-ter-uma-pagina-de-produto` | `#como-verificas-uma-imagem-de-ia-antes-de-a-publicar`   |
+
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+FAIL con seis puntos, todos aplicados el 27 de diciembre de 2026; con ellos cuenta como PASS.
+
+1. Alemania: €432 no era un precio para 36 fotos ("ab" de 3W FOTO es su escalón más bajo). Ahora €536.40 en la apertura y "By quote" en la tabla.
+2. Se había dejado fuera la lista más cara: Lars Miller Media, USD 90 por foto. Ya está en el texto y en la FAQ.
+3. La hoja se explica por sus pestañas y celdas (**Your order**, **Example**, **Session fee**).
+4. Qué hacer si aún no se sabe cuántas fotos se repetirán: dos cuentas, €19.28 y €24.65 en el ejemplo.
+5. Fotos con IA: la hoja ya divide entre las aprobadas; se corrigió la instrucción que dividía dos veces.
+6. El Agente necesita créditos y una foto de menos de 4 MB: dicho en los pasos.
+
+También: total de soona con fondo blanco puro, orden de los dos párrafos de escalones y dos recortes. Las sumas y los escalones se rehicieron y están bien.
+
+**Semana de publicación:** reabrir las listas de precios y actualizar la fecha "27 December 2026" en los seis idiomas, en el diagrama de escalones y en la hoja.
+
+## Native review
+
+27 dic 2026. Un revisor nativo por idioma, distinto de quien tradujo: es, de, fr, it y pt en PASS. Cambios tardíos del inglés, ya en los seis: la jornada de Martin Edwards compensa a partir de 36 fotos, y RN Fotógrafos no indica el fondo, así que la apertura y la FAQ ya no dicen "sobre fondo blanco".
+
+Las etiquetas de las hojas en es, de, fr, it y pt se cambiaron con sus propuestas. En italiano, la celda que cita la guía pasó a "Costo fisso di sessione" en los dos sitios.
+
+## Checks
+
+- Precios releídos en las webs de los estudios el 27 de diciembre de 2026.
+- Hojas: 720 resultados recalculados en Apple Numbers iguales a los de una cuenta aparte. No abiertas en Excel ni en Google Sheets.
+- Con el reloj en el 4 de febrero, las seis páginas dan 200 a 375 y 1280 px, sin desbordes, imágenes rotas ni anclas muertas.
+- Las cifras de las 45 filas de tabla coinciden con el inglés.

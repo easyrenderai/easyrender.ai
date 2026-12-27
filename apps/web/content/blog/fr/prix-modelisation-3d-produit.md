@@ -97,7 +97,7 @@ Le modèle est rarement la dernière ligne de la facture. Quatre postes apparais
 1. **Un second fichier pour la réalité augmentée d’Apple.** Sur iPhone et iPad, elle passe par l’USDZ : prévois une conversion et un test sur un vrai appareil.
 2. **Les variantes.** Cinq coloris d’un même canapé, ce sont cinq jeux de textures ou cinq fichiers, chacun revu séparément.
 3. **La compression.** Un fichier au-dessus de la limite de la boutique doit être allégé, comme l’explique le guide pour [compresser un GLB](/fr/guides/compresser-glb).
-4. **Les nouvelles prises de vue.** Une photo qui cache les pieds ou le dos impose une nouvelle séance avant que n’importe quelle voie fonctionne.
+4. **Les nouvelles prises de vue.** Une photo qui cache les pieds ou le dos impose une nouvelle séance avant que n’importe quelle voie fonctionne. Si un studio fait tes photos, demande [qui paie quand l’une d’elles est à refaire](/fr/guides/tarif-photo-produit).
 
 Essaie un produit simple et un produit difficile, et note où part le temps de révision avant d’extrapoler à tout le catalogue.
 

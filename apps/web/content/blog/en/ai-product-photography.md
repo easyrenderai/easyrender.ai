@@ -24,6 +24,8 @@ Shopify's media editor does similar work inside the admin. Its [Shopify Magic me
 
 Other tools go further and draw the product itself: a side you never photographed, a different colour, a model wearing it. Those are the edits that need the most care, because the output is a prediction of what the product looks like.
 
+Each of these starts from a photo of the real product. If you plan to pay for that one photo, [ask about minimum orders and booking fees](/learn/product-photography-cost#what-does-the-price-per-photo-leave-out) first, because they can cost more than the photo itself.
+
 ## Which AI edits are safe for a product listing?
 
 Sort every edit by how much of the product it redraws. An edit that keeps the product pixels and changes what surrounds them is easy to check. An edit that redraws the product can change a stitch, a hinge or a letter, and those changes are hard to spot at a glance.

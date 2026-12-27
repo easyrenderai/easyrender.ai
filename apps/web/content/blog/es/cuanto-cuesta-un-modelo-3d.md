@@ -95,7 +95,7 @@ El modelo casi nunca es la última línea de la factura. Hay cuatro partidas que
 1. **Un segundo archivo para la RA de Apple.** El iPhone y el iPad usan USDZ, así que presupuesta la conversión y una prueba en un dispositivo real.
 2. **Las variantes.** Cinco colores de un mismo sofá son cinco juegos de texturas o cinco archivos, y cada uno se revisa por separado.
 3. **La compresión.** Un archivo por encima del límite de la tienda hay que aligerarlo, como explica [cómo comprimir un GLB](/es/guias/comprimir-glb).
-4. **Repetir las fotos.** Una foto que esconde las patas o la trasera obliga a una nueva sesión antes de que funcione cualquier método.
+4. **Repetir las fotos.** Una foto que esconde las patas o la trasera obliga a una nueva sesión antes de que funcione cualquier método. Si te las hace un estudio, pregunta [quién paga si hay que repetir alguna foto](/es/guias/precio-fotografia-de-producto).
 
 Prueba con una pieza sencilla y otra difícil de tu catálogo, y anota dónde se va el tiempo de revisión antes de extrapolarlo al resto.
 
