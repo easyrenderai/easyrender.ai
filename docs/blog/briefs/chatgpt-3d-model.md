@@ -5,7 +5,7 @@
 - Fecha: sin asignar (la decide Jorge)
 - Tema: making
 - Título EN: `Can ChatGPT make 3D models? What works today`
-- Descripción EN: `What ChatGPT, Claude and Gemini can do for 3D today: write code, draw reference pictures or call a 3D tool, with a script we ran and measured.`
+- Descripción EN: `Yes, by three routes: code, a reference picture or a connected 3D tool. What ChatGPT, Claude and Gemini can do today, plus a prompt to paste.`
 
 | Idioma     | Keyword                         | Volumen/KD  | Slug                         |
 | ---------- | ------------------------------- | ----------- | ---------------------------- |
@@ -15,6 +15,8 @@
 | fr         | chatgpt 3d (FR)                 | 20/sin dato | `chatgpt-modele-3d`          |
 | it         | chatgpt 3d (IT)                 | 10/sin dato | `chatgpt-modelli-3d`         |
 | pt (pt-PT) | chatgpt 3d                      | sin dato    | `chatgpt-modelos-3d`         |
+
+**Slugs confirmados el 26-dic-2026.** Los seis quedan como están: ya hay enlaces entrantes que los usan. El archivo de cada traducción se llama igual que su slug.
 
 Secundarias US: chatgpt 3d model (40/0), can claude make 3d models (50/sin dato), can chatgpt create 3d models (50/sin dato), can gemini make 3d models (30/sin dato), chatgpt 3d printing (20/0).
 
@@ -28,16 +30,32 @@ Secundarias US: chatgpt 3d model (40/0), can claude make 3d models (50/sin dato)
 | Acabar con un archivo 3D, no con una imagen | El archivo se abre en un visor, gira y tiene un número de triángulos mayor que cero                 |
 | No perder una tarde corrigiendo código      | Cuenta las rondas. Si en tres no cumple la lista de comprobación, cambia de camino                  |
 
+## Cambios al redactar (26-dic-2026)
+
+Fuentes oficiales reabiertas el 26-dic-2026. Los planes y formatos de la tabla A siguen igual. Correcciones y precisiones:
+
+- **MCP propio en ChatGPT:** la página solo nombra Business y Enterprise/Edu, en la web. No menciona Plus ni Pro. En Business, solo administradores y propietarios crean y publican.
+- **Ruta en ChatGPT:** las apps se conectan en Settings > Plugins.
+- **Archivos en ChatGPT:** la página de creación de archivos (help.openai.com, artículo 20001278) nombra Word, Excel y PowerPoint. No menciona 3D.
+- **Meshy en ChatGPT:** su guía (docs.meshy.ai) lista GLB, FBX, OBJ, STL y USDZ, y dice que cada generación gasta créditos de Meshy. La ficha del plugin añade 3MF y Blender.
+- **3D Builds:** el anuncio lleva fecha del 21-dic-2026.
+- **Space:** hace falta Plus, Pro, Business o Enterprise.
+- **MCP propio en Claude:** en Team y Enterprise lo añade un propietario.
+- **Exportación en Gemini:** el blog de Google (12-feb-2026) dice que Deep Think, con AI Ultra, convierte un boceto en un archivo para imprimir en 3D. No dice el formato. Corregidas la tabla y la FAQ, que decían "no encontrado". No lo hemos probado.
+- **Taburete antiguo:** repetidas las dos ejecuciones, con los mismos números. Tras el arreglo mide 0,452 m de alto, 2 mm más de lo pedido: el arreglo sube la pieza, no la recorta. Los 1,8 mm salen del disco plano del pie (radio 11,2 mm) inclinado unos 9 grados.
+- **Prompt del lector:** ya ejecutado; ver "Prueba en limpio" en First-hand data.
+- **Sin acceso automático (403), no citados:** blender.org/download y docs.blender.org.
+
 ## Methods
 
 ### A. Qué hace cada asistente (documentación oficial, 24-dic-2026)
 
-|                                  | ChatGPT                                                                                 | Claude                                                | Gemini                                                            |
-| -------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------- |
-| Código que dibuja 3D en pantalla | Sí. Bloques de código en el chat; Space permite páginas con un modelo 3D que se explora | Sí, artefactos HTML y React                           | Sí. Modelos interactivos en el chat y apps en Canvas              |
-| Modelo 3D propio que se exporta  | No encontrado en las páginas oficiales leídas                                           | 3D Builds, en beta (Pro, Max, Ultra): STL, 3MF y STEP | No encontrado en las páginas oficiales leídas                     |
-| Imagen de referencia             | Sí, en todos los planes                                                                 | No se ha verificado                                   | Sí, con Nano Banana                                               |
-| Llamar a una herramienta 3D      | Plugins, por ejemplo Meshy 3D. MCP propio: Business y Enterprise/Edu en la web          | Conectores y MCP propio. En el plan gratis, uno       | App propia por MCP: cuenta personal, 18 años, EE. UU. y en inglés |
+|                                  | ChatGPT                                                                                 | Claude                                                | Gemini                                                                                       |
+| -------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Código que dibuja 3D en pantalla | Sí. Bloques de código en el chat; Space permite páginas con un modelo 3D que se explora | Sí, artefactos HTML y React                           | Sí. Modelos interactivos en el chat y apps en Canvas                                         |
+| Modelo 3D propio que se exporta  | No encontrado en las páginas oficiales leídas                                           | 3D Builds, en beta (Pro, Max, Ultra): STL, 3MF y STEP | Deep Think, con AI Ultra: de un boceto a un archivo para imprimir en 3D. Formato sin indicar |
+| Imagen de referencia             | Sí, en todos los planes                                                                 | No se ha verificado                                   | Sí, con Nano Banana                                                                          |
+| Llamar a una herramienta 3D      | Plugins, por ejemplo Meshy 3D. MCP propio: Business y Enterprise/Edu en la web          | Conectores y MCP propio. En el plan gratis, uno       | App propia por MCP: cuenta personal, 18 años, EE. UU. y en inglés                            |
 
 Regla de redacción: "no encontrado en las páginas leídas el 24-dic-2026" no es "no puede". Revisar esta tabla la semana de publicación.
 
@@ -100,6 +118,15 @@ Qué código pedir:
 | El asistente dice que ha creado el archivo y no hay enlace      | Describió el resultado o su entorno no pudo escribirlo                           | Pedir el archivo descargable y abrirlo. Sin archivo, no hay modelo    |
 
 ## First-hand data
+
+**Prueba en limpio de las instrucciones que publica la guía (26-dic-2026)**
+
+- Autoría: Claude Opus 5.6 en Claude Code, dos agentes nuevos que solo recibieron la instrucción de la guía, sin ejecutar ni consultar nada. Una sola toma por instrucción, sin repetir. No es una salida de ChatGPT ni de Gemini.
+- **Blender, ronda 1** (`prompt-blender-round1.py`, 265 líneas): se detiene en 0,7 s con `ERROR Array length mismatch (got 10368, expected more)` y `RuntimeError: internal error setting the array`. No crea archivo. El script leía dos veces una lista que solo se puede leer una.
+- **Blender, ronda 2** (`prompt-blender-round2.py`, 268 líneas): se le pegó el error completo y la versión, 5.2.3 LTS. Cambió una línea y añadió un comentario. Resultado en 0,8 s: 0,3200 × 0,3422 × 0,4500 m, punto más bajo 0,0000 m, 2.864 triángulos, 1 malla, 1 material, 1 textura de veta que dibuja el propio script (nadie la pidió), 105.088 bytes.
+- **Three.js** (`prompt-threejs.html`, 213 líneas): funciona a la primera en Chromium. Gira con el ratón y el botón descarga `stool.glb`: 0,320 × 0,342 × 0,450 m, punto más bajo 0,000 m, 4.128 triángulos, 4 mallas, 0 texturas, 95.560 bytes. Carga three 0.170.0 desde jsDelivr, así que necesita conexión.
+- Medidas repetidas en Blender al reabrir cada GLB con `measure_glb.py`.
+- Es la prueba principal de la guía. La de abajo queda como ejemplo del fallo de las patas.
 
 **Prueba hecha hoy: script de Blender del tipo que escribe un asistente**
 
@@ -189,6 +216,7 @@ Todas leídas el 24-dic-2026.
 - https://support.claude.com/en/articles/11175166 : MCP propio en todos los planes; en el gratis, un conector.
 - https://claude.com/marketplace/plugins/blender : conector de Blender Lab, verificado, en la lista desde abril de 2026; necesita un complemento en Blender.
 - https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/ : 9-abr-2026, la app de Gemini genera simulaciones y modelos interactivos.
+- https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-deep-think/ : 12-feb-2026 (leída el 26-dic-2026), Deep Think «generates a file to create the physical object with 3D printing»; en la app, con Google AI Ultra.
 - https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html : 24-ago-2026, llega a Workspace; ejemplo de ADN que se gira y se amplía.
 - https://support.google.com/gemini/answer/16047321 : Canvas crea documentos, apps, diapositivas y código, con vista de código editable.
 - https://support.google.com/gemini/answer/14286560 : imágenes con Nano Banana; hasta cuatro por petición, diez con Pro o Ultra.
@@ -248,8 +276,40 @@ Regla para la redacción: la frase que hable de STL o de fabricar una pieza no n
 **Enlaces**
 
 - Desde esta guía: `blender-mcp-product-workflow` (en "How do you connect a real 3D tool to the chat"), `best-ai-3d-model-generators` (en "Which route fits your object"), `how-to-make-a-3d-model` (en el camino del código). Página de producto: `/mcp`.
-- Hacia esta guía: `best-ai-3d-model-generators`, sección "What separates one AI 3D generator from another?"; `blender-mcp-product-workflow`, sección "Where does the product model come from?".
+- Hacia esta guía, puestos en los seis idiomas el 26-dic-2026: `best-ai-3d-model-generators`, sección "What separates one AI 3D generator from another?"; `blender-mcp-product-workflow`, sección "Where does the product model come from?"; `how-to-make-a-3d-model`, sección "Method 4: Generate it with AI".
+
+**Reparto de búsquedas**
+
+| Guía                                 | Se queda con                                                   |
+| ------------------------------------ | -------------------------------------------------------------- |
+| `chatgpt-3d-model`                   | can chatgpt / claude / gemini make 3d models, chatgpt 3d model |
+| `best-ai-3d-model-generators`        | ai 3d model generator y sus variantes                          |
+| `how-to-make-a-3d-model`             | how to make a 3d model                                         |
+| `how-to-make-a-3d-model-from-photos` | how to turn a photo into a 3d model                            |
+| `blender-mcp-product-workflow`       | blender mcp, y Claude dirigiendo Blender                       |
 
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+26-dic-2026, revisor independiente (Opus 5.6). Ronda 1: diez puntos bloqueantes, con la indicación de que cuenta como **PASS** si entran con su texto. Los diez están aplicados.
+
+- B1 Gemini Deep Think fechado en febrero y sin confirmar hoy. B10 celda de herramientas de Gemini con su fuente.
+- B2 condición de la prueba (de una vez, sin ejecutar ni consultar). B4 medidas "en esta ejecución".
+- B3 cuándo se aprueba cada número. B5 guardar, abrir la terminal y ejecutar, por separado. B6 ajuste previo de 3D Builds.
+- B7 pedir primero al asistente que ejecute el código. B8 qué hace `max_credits`. B9 enlace público a la foto.
+- Un cambio sobre su texto: en B3 el visor enlazado es el nuestro (`/3d-viewer`), que muestra triángulos y medidas, en vez de uno externo.
+
+Sin comprobar: Windows, 3D Builds, ChatGPT y Gemini en uso real. La guía lo dice.
+
+## Revisión nativa (fase 6b)
+
+26-dic-2026, un subagente independiente por idioma que no había escrito el texto, con Opus 5.6 (`claude-opus-5-6`).
+
+| Idioma | Slug                 | Veredicto | Sin confirmar                                                            |
+| ------ | -------------------- | --------- | ------------------------------------------------------------------------ |
+| es     | `chatgpt-modelos-3d` | PASS      | «Añadir servidor MCP personalizado»: ayuda de OpenAI traducida a máquina |
+| de     | `chatgpt-3d-modelle` | PASS      | Las etiquetas salen de la ayuda, no de la aplicación                     |
+| fr     | `chatgpt-modele-3d`  | PASS      | Nada                                                                     |
+| it     | `chatgpt-modelli-3d` | PASS      | Nada                                                                     |
+| pt     | `chatgpt-modelos-3d` | PASS      | Las etiquetas de Claude son de su ayuda en portugués de Brasil           |
+
+Después de los veredictos se añadió en los seis idiomas una frase con el límite de descargas del plan gratuito de Meshy, leído el 26-dic-2026 en https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan. Las dos instrucciones probadas quedan en inglés en todos los idiomas.

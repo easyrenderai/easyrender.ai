@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-legged stool</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e9e7e3; }
+  body { font: 14px/1.4 system-ui, sans-serif; color: #2a2724; }
+  canvas { display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #panel {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  button {
+    font: inherit; font-weight: 600; padding: 12px 20px; border: 0; border-radius: 8px;
+    background: #2a2724; color: #fff; cursor: pointer;
+  }
+  button:hover { background: #45403b; }
+  button:focus-visible { outline: 3px solid #b07a3f; outline-offset: 2px; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #status { min-height: 1.4em; margin: 0; text-align: center; }
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="panel">
+  <p id="status" role="status"></p>
+  <button id="download" type="button">Download GLB</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+// ---------- Dimensions, all in metres ----------
+const SEAT_DIAMETER  = 0.320;
+const SEAT_THICKNESS = 0.030;
+const TOTAL_HEIGHT   = 0.450;
+const EDGE_RADIUS    = 0.005;  // rounding on the seat edges
+
+const LEG_COUNT      = 3;
+const LEG_TOP_RADIUS = 0.018;  // thicker where it meets the seat
+const LEG_FOOT_RADIUS = 0.012; // thinner at the floor
+const LEG_TOP_OFFSET  = 0.095; // leg centre to stool axis, at the top
+const LEG_FOOT_OFFSET = 0.170; // leg centre to stool axis, at the floor
+const LEG_EMBED       = 0.010; // how far the leg goes up into the seat
+
+// ---------- Stool ----------
+function createSeatGeometry() {
+  const r = SEAT_DIAMETER / 2;
+  const t = SEAT_THICKNESS;
+  const e = EDGE_RADIUS;
+  const steps = 8;
+
+  // Half profile, from the centre of the underside to the centre of the top.
+  const profile = [new THREE.Vector2(0, 0)];
+  for (let i = 0; i <= steps; i++) {
+    const a = -Math.PI / 2 + (i / steps) * (Math.PI / 2);
+    profile.push(new THREE.Vector2(r - e + Math.cos(a) * e, e + Math.sin(a) * e));
+  }
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * (Math.PI / 2);
+    profile.push(new THREE.Vector2(r - e + Math.cos(a) * e, t - e + Math.sin(a) * e));
+  }
+  profile.push(new THREE.Vector2(0, t));
+
+  return new THREE.LatheGeometry(profile, 96);
+}
+
+function createLegGeometry() {
+  const height = TOTAL_HEIGHT - SEAT_THICKNESS + LEG_EMBED;
+  const geometry = new THREE.CylinderGeometry(LEG_TOP_RADIUS, LEG_FOOT_RADIUS, height, 40);
+  geometry.translate(0, height / 2, 0); // foot at y = 0
+
+  // Splay with a shear instead of a rotation: x moves in as y goes up.
+  // The foot stays flat on the floor, so its lowest point is exactly y = 0.
+  const slope = (LEG_TOP_OFFSET - LEG_FOOT_OFFSET) / height;
+  geometry.applyMatrix4(new THREE.Matrix4().set(
+    1, slope, 0, LEG_FOOT_OFFSET,
+    0, 1,     0, 0,
+    0, 0,     1, 0,
+    0, 0,     0, 1
+  ));
+  return geometry;
+}
+
+function createStool() {
+  const stool = new THREE.Group();
+  stool.name = 'Stool';
+
+  const wood = new THREE.MeshStandardMaterial({
+    name: 'Wood', color: 0xb98652, roughness: 0.6, metalness: 0
+  });
+
+  const seat = new THREE.Mesh(createSeatGeometry(), wood);
+  seat.name = 'Seat';
+  seat.position.y = TOTAL_HEIGHT - SEAT_THICKNESS;
+  stool.add(seat);
+
+  const legGeometry = createLegGeometry();
+  for (let i = 0; i < LEG_COUNT; i++) {
+    const leg = new THREE.Mesh(legGeometry, wood);
+    leg.name = `Leg_${i + 1}`;
+    leg.rotation.y = (i / LEG_COUNT) * Math.PI * 2 + Math.PI / 6;
+    stool.add(leg);
+  }
+
+  stool.traverse((o) => {
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+  });
+  return stool;
+}
+
+// ---------- Scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe9e7e3);
+
+const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 20);
+camera.position.set(0.75, 0.75, 1.05);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.21, 0);
+controls.enableDamping = true;
+controls.minDistance = 0.4;
+controls.maxDistance = 4;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8aea2, 1.8));
+
+const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+sun.position.set(0.8, 1.6, 0.9);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = sun.shadow.camera.bottom = -0.6;
+sun.shadow.camera.right = sun.shadow.camera.top = 0.6;
+sun.shadow.camera.near = 0.1;
+sun.shadow.camera.far = 4;
+sun.shadow.normalBias = 0.002;
+sun.shadow.radius = 4;
+scene.add(sun);
+
+// The floor only catches the shadow. It is not part of the exported model.
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(6, 6),
+  new THREE.ShadowMaterial({ opacity: 0.22 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const stool = createStool();
+scene.add(stool);
+
+function resize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', resize);
+resize();
+
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+});
+
+// ---------- GLB download ----------
+const button = document.getElementById('download');
+const status = document.getElementById('status');
+
+button.addEventListener('click', async () => {
+  button.disabled = true;
+  status.textContent = '';
+  try {
+    // Export the stool only: no floor, lights or camera.
+    const glb = await new GLTFExporter().parseAsync(stool, { binary: true });
+    const url = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'stool.glb';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = `stool.glb, ${(glb.byteLength / 1024).toFixed(0)} KB`;
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'The export failed. See the browser console for details.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

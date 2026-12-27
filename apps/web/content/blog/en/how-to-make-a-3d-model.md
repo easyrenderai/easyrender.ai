@@ -91,6 +91,8 @@ AI tools make a model from a photo, called image-to-3D, or from a written descri
 
 The method is the same in every tool: one sharp photo of the whole object on a plain background, then a check of the hidden sides before you keep the result. Each step is in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
 
+A chat assistant is a different case. [Can ChatGPT make 3D models?](/learn/can-chatgpt-make-3d-models) covers the three ways it can help, and why a script suits a plain shelf better than an upholstered armchair.
+
 ![A matte stoneware vase in its catalogue photo, straight on against a white background](/showcase/vase.jpg "The one photo.")
 ![The 3D model Easy Render built from that photo, a pale stoneware vase in a viewer that can be turned](/showcase/vase.glb "The model Easy Render built from it, by way of a free angle sheet, textures compressed for this page: 16,708 triangles. Turn it and check the back, which the photo never showed.")
 

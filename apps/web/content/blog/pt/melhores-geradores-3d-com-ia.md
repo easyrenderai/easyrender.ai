@@ -29,6 +29,8 @@ Seis critérios cobrem a maior parte do trabalho de produto. Confere cada um na 
 - **Revisão antes de pagar.** Se consegues ver o produto de vários ângulos antes de o modelo completo ser criado.
 - **Licença.** A quem pertence o resultado, se um plano gratuito permite uso comercial e onde é que o modelo pode ser usado legalmente.
 
+Se já usas o ChatGPT, o Claude ou o Gemini, talvez não precises de um gerador para uma forma simples. [O que o ChatGPT consegue fazer hoje em 3D](/pt/guias/chatgpt-modelos-3d) mostra quando basta um script e quando é melhor partir de uma fotografia.
+
 ## Que geradores merecem um primeiro teste?
 
 Aqui ficam cinco candidatos com pontos fortes diferentes, descritos a partir da sua própria documentação, lida a 2 de dezembro de 2026. É uma lista para testar, não uma classificação: não corremos os cinco no mesmo produto, por isso nenhuma linha é um veredicto de qualidade.

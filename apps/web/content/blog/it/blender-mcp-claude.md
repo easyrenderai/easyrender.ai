@@ -52,6 +52,8 @@ Una costruzione standard costa {{renderCredits}} crediti, e `get_credits` restit
 
 ![Chi fa che cosa: il modello del prodotto nasce da una foto e arriva come file, tu apri una copia della scena, e Claude con un connettore Blender elenca gli oggetti, posiziona, inquadra, illumina e renderizza](diagram:blender-mcp-handoff "Schema, non uno screenshot: il modello viene creato e approvato prima, poi Claude modifica solo la scena che lo circonda.")
 
+Per uno scaffale o una scatola semplice con misure note, Claude può anche scrivere lo script che costruisce il modello. [Creare modelli 3D con Claude o ChatGPT](/it/guide/chatgpt-modelli-3d) contiene un prompt da copiare e le misure che abbiamo verificato sul risultato.
+
 ## Come prepari una prima prova sicura?
 
 `execute_blender_code` esegue qualsiasi codice Python scritto da Claude dentro la tua sessione, con i permessi dei tuoi file. Il README della community dice di salvare il lavoro prima di usarlo, e avverte che il suo socket non ha autenticazione, quindi chiunque raggiunga la porta può eseguire codice in Blender. Tratta ogni connettore allo stesso modo finché non lo conosci. Menu e pannelli di Blender sono indicati con i nomi dell’interfaccia inglese.

@@ -89,6 +89,8 @@ L'IA peut partir d'une photo, en image-vers-3D, ou d'une description écrite, en
 
 Dans tous les outils, pars d'une photo nette de l'objet entier sur fond uni, puis vérifie les côtés hors champ avant de garder le résultat. Les étapes figurent dans [la modélisation 3D à partir d'une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos).
 
+Un assistant comme ChatGPT, c'est un autre cas. [ChatGPT peut-il créer un modèle 3D ?](/fr/guides/chatgpt-modele-3d) présente les trois façons dont il peut t'aider, et explique pourquoi un script convient mieux à une étagère toute simple qu'à un fauteuil rembourré.
+
 ![Un vase en grès mat photographié de face sur fond blanc pour le catalogue](/showcase/vase.jpg "La seule photo de départ.")
 ![Le modèle 3D du vase en grès clair construit à partir de cette photo, dans une visionneuse](/showcase/vase.glb "Le modèle construit par Easy Render via une planche de vues gratuite, textures compressées pour cette page : 16 708 triangles. Fais-le tourner pour vérifier le dos, absent de la photo.")
 

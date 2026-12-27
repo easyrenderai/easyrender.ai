@@ -52,6 +52,8 @@ A standard build is {{renderCredits}} credits, and `get_credits` returns the liv
 
 ![Who does what: the product model comes from a photo and arrives as a file, you open a copy of the scene, and Claude with a Blender connector lists objects, places, frames, lights and renders](diagram:blender-mcp-handoff "Diagram, not a screenshot: the model is made and approved first, then Claude edits only the scene around it.")
 
+For a plain shelf or box with known sizes, Claude can also write the script that builds the model. [Making 3D models with Claude or ChatGPT](/learn/can-chatgpt-make-3d-models) has a prompt to paste and the sizes we measured in the result.
+
 ## How do you set up a safe first test?
 
 `execute_blender_code` runs any Python Claude writes inside your session, with your file permissions. The community README tells you to save your work before using it, and notes that its socket has no authentication, so anyone who can reach the port can run code in Blender. Treat every connector the same way until you know it.

@@ -91,6 +91,8 @@ Las herramientas de IA hacen un modelo a partir de una foto, lo que se llama ima
 
 El método es el mismo en todas las herramientas: una foto nítida del objeto entero sobre un fondo liso, y una revisión de los lados ocultos antes de quedarte con el resultado. Cada paso está en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
 
+Un asistente de chat es otro caso. [¿Puede ChatGPT hacer modelos 3D?](/es/guias/chatgpt-modelos-3d) repasa las tres formas en que puede ayudarte y por qué un script va mejor con una estantería sencilla que con una butaca tapizada.
+
 ![Un jarrón de gres mate en su foto de catálogo, de frente y sobre fondo blanco](/showcase/vase.jpg "La foto de partida.")
 ![El modelo 3D que Easy Render generó a partir de esa foto, un jarrón de gres claro en un visor que se puede girar](/showcase/vase.glb "El modelo que Easy Render generó a partir de ella, pasando por una hoja de ángulos gratis, con las texturas comprimidas para esta página: 16.708 triángulos. Gíralo y mira la parte de atrás, que la foto nunca enseñó.")
 
