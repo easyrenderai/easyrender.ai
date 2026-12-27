@@ -270,7 +270,7 @@ Avec un appareil photo, le problème est différent ; il est traité dans [les
 
 Il te faut d’abord le modèle. [Comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d) compare les façons d’en obtenir un. Avec Easy Render, tu pars d’une seule photo du produit.
 
-1. **Clique sur [Importer une photo](/fr#try)** et choisis-en une bien nette. L’aperçu démarre tout seul, jusqu’à une limite quotidienne.
+1. **Clique sur [Importer une photo](/try)** et choisis-en une bien nette. L’aperçu démarre tout seul, jusqu’à une limite quotidienne.
 2. **Crée ton compte gratuit** pour voir le résultat. Aucune carte n’est demandée.
 3. **Vérifie les neuf vues.** Si quelque chose ne va pas, utilise **Corriger les vues** ou **Corriger une vue** ; le coût s’affiche d’abord.
 4. **Clique sur Créer le modèle 3D.** Il coûte {{renderCredits}} crédits, qui te sont rendus si la création échoue. Les formules sont sur la [page des tarifs](/fr/tarifs).

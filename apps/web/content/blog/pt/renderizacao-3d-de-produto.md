@@ -271,7 +271,7 @@ Com uma câmara, o problema é outro, e está explicado em [fotografias de produ
 
 Primeiro precisas do modelo. [Como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara as formas de o conseguir. Com o Easy Render, partes de uma só fotografia do produto.
 
-1. **Clica em [Carregar uma fotografia](/pt#try)** e escolhe uma nítida. A pré-visualização arranca sozinha, até um limite diário.
+1. **Clica em [Carregar uma fotografia](/try)** e escolhe uma nítida. A pré-visualização arranca sozinha, até um limite diário.
 2. **Cria a tua conta gratuita** para veres o resultado. Não é preciso cartão.
 3. **Confere as nove vistas.** Se algo não estiver certo, usa **Corrigir as vistas** ou **Corrigir uma vista**; vês o custo antes.
 4. **Clica em Criar o modelo 3D.** Custa {{renderCredits}} créditos, que te são devolvidos se a criação falhar. Os planos estão na [página de preços](/pt/precos).

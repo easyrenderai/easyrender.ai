@@ -135,7 +135,7 @@ L'esportazione da 2048 pixel qui sopra è più che sufficiente. Easy Render rifi
 
 Un giro a 360 gradi è un'altra cosa: una serie di foto scattate su una base rotante, che chi compra scorre. Un modello 3D è un solo file che chi compra gira liberamente. [Fotografia a 360 gradi o modello 3D](/it/confronti/360-o-3d) spiega come si fa ciascuno, quanto costa e quando sceglierlo.
 
-Easy Render costruisce un modello da una di quelle foto e prima ti mostra un'anteprima gratis di ogni angolazione. Funziona su pezzi singoli, come una lampada da terra o una poltrona, quindi carica la foto del pezzo da solo e non una stanza allestita. [Carica una foto](/it#try)
+Easy Render costruisce un modello da una di quelle foto e prima ti mostra un'anteprima gratis di ogni angolazione. Funziona su pezzi singoli, come una lampada da terra o una poltrona, quindi carica la foto del pezzo da solo e non una stanza allestita. [Carica una foto](/try)
 
 Quanti crediti costa un modello finito lo trovi nella pagina [prezzi di Easy Render](/it/prezzi).
 

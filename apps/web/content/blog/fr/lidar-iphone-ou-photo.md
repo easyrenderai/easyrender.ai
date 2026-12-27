@@ -149,7 +149,7 @@ Un scan est alors impossible, et c’est l’IA qui propose les côtés que l’
 Voici les étapes sur Easy Render, avec un compte gratuit et sans carte bancaire pour l’aperçu.
 
 1. **Choisis la photo.** Prends celle qui montre le meuble entier depuis un angle : on y voit la face, un côté et le dessus. Notre conseil : au moins 800 pixels sur le petit côté.
-2. **Clique sur [Importer une photo](/fr#try)** et choisis le fichier : JPEG, PNG, WebP ou AVIF. L’aperçu démarre tout seul. Le nombre d’aperçus gratuits par jour est limité, alors commence par ta meilleure photo.
+2. **Clique sur [Importer une photo](/try)** et choisis le fichier : JPEG, PNG, WebP ou AVIF. L’aperçu démarre tout seul. Le nombre d’aperçus gratuits par jour est limité, alors commence par ta meilleure photo.
 3. **Crée ton compte gratuit** pour voir le résultat.
 4. **Regarde les neuf vues :** huit autour du meuble et une du dessus. Commence par l’arrière et les côtés absents de ta photo. Compare-les avec une autre image ou la fiche produit, ou demande au fournisseur.
 5. **Compte** les pieds, les tiroirs, les poignées et les vides.

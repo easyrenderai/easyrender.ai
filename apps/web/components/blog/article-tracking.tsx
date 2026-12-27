@@ -59,7 +59,12 @@ export function ArticleTracking({
       if (event instanceof MouseEvent && event.button > 1) return;
       const link = event.target.closest('a[data-article-cta]');
       const cta = link && links.get(link);
-      if (!cta) return;
+      if (!cta) {
+        const textLink = event.target.closest('a');
+        if (textLink && isTryHref(textLink.getAttribute('href') ?? ''))
+          captureTryCta('article_text');
+        return;
+      }
       articleMetrics.click(cta);
       // The same click, counted with every other way into the try flow.
       if (isTryHref(cta.cta_destination)) captureTryCta('article');

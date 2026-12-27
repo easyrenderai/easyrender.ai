@@ -88,7 +88,7 @@ Per scegliere quali strumenti provare, [modellazione 3D con IA: i generatori da 
 ![Un vaso in gres opaco nella sua foto di catalogo, frontale su fondo bianco](/showcase/vase.jpg "L'unica foto.")
 ![Il modello 3D che Easy Render ha costruito da quella foto, un vaso in gres chiaro in un visualizzatore che si può ruotare](/showcase/vase.glb "Il modello che Easy Render ne ha ricavato, passando per una tavola delle angolazioni gratuita, con le texture compresse per questa pagina: 16.708 triangoli. Ruotalo e controlla il retro, che la foto non ha mai mostrato.")
 
-Easy Render è uno di questi strumenti. Disegna prima una tavola gratuita di nove viste, otto intorno all'oggetto a passi di 45 gradi e una dall'alto, poi costruisce il modello da quelle viste, e un modello finito costa {{renderCredits}} crediti ({{renderPrice}}). Modella oggetti singoli, come mobili, complementi d'arredo e facciate di edifici, non stanze intere. [Carica una foto](/it#try)
+Easy Render è uno di questi strumenti. Disegna prima una tavola gratuita di nove viste, otto intorno all'oggetto a passi di 45 gradi e una dall'alto, poi costruisce il modello da quelle viste, e un modello finito costa {{renderCredits}} crediti ({{renderPrice}}). Modella oggetti singoli, come mobili, complementi d'arredo e facciate di edifici, non stanze intere. [Carica una foto](/try)
 
 Anche Meshy e Tripo trasformano immagini in modelli 3D e aggiungono il text-to-3D, ognuno con i suoi prezzi. Prova la stessa foto in due strumenti prima di sceglierne uno per un catalogo, e confronta retro, numero di gambe e ante, texture a tutto schermo e peso del file. Un confronto più da vicino è in [alternativa a Meshy](/it/confronti/meshy) e [alternativa a Tripo](/it/confronti/tripo).
 

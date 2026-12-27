@@ -151,7 +151,7 @@ Entonces no se puede escanear, y es la IA la que propone los lados que la cámar
 Estos son los pasos en Easy Render, con una cuenta gratuita y sin tarjeta para la vista previa.
 
 1. **Elige la foto.** Quédate con la que enseña la pieza entera desde una esquina, para que se vean el frente, un lateral y la parte de arriba. Te aconsejamos al menos 800 píxeles en el lado corto.
-2. **Haz clic en [Subir una foto](/es#try)** y elige el archivo: JPEG, PNG, WebP o AVIF. La vista previa empieza sola. Hay un límite diario de vistas previas gratis, así que empieza por tu mejor foto.
+2. **Haz clic en [Subir una foto](/try)** y elige el archivo: JPEG, PNG, WebP o AVIF. La vista previa empieza sola. Hay un límite diario de vistas previas gratis, así que empieza por tu mejor foto.
 3. **Crea tu cuenta gratuita** para ver el resultado.
 4. **Mira las nueve vistas:** ocho alrededor de la pieza y una desde arriba. Empieza por la trasera y los lados que tu foto no enseña. Compáralos con otra foto, con la ficha del producto o con lo que te diga el proveedor.
 5. **Cuenta** patas, cajones, tiradores y huecos.

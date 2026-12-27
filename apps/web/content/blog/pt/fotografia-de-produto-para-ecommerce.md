@@ -135,7 +135,7 @@ A exportação de 2048 píxeis de que falámos chega bem. O Easy Render rejeita 
 
 Uma rotação 360 é outra coisa: um conjunto de fotografias tiradas num prato giratório, que o cliente percorre. Um modelo 3D é um único ficheiro que o cliente roda à vontade. [Fotografia 360 ou modelo 3D](/pt/comparacoes/360-vs-3d) explica como se faz cada um, quanto custa e quando escolher qual.
 
-O Easy Render constrói um modelo a partir de uma dessas fotografias e mostra primeiro uma pré-visualização grátis de todos os ângulos. Funciona com peças soltas, como um candeeiro de pé ou uma poltrona, por isso dá-lhe a peça sozinha e não uma divisão decorada. [Carregar uma fotografia](/pt#try)
+O Easy Render constrói um modelo a partir de uma dessas fotografias e mostra primeiro uma pré-visualização grátis de todos os ângulos. Funciona com peças soltas, como um candeeiro de pé ou uma poltrona, por isso dá-lhe a peça sozinha e não uma divisão decorada. [Carregar uma fotografia](/try)
 
 Quantos créditos custa um modelo terminado está na página de [preços do Easy Render](/pt/precos).
 

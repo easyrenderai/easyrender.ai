@@ -151,7 +151,7 @@ Allora non puoi scansionare, e i lati che la fotocamera non ha visto li propone 
 Ecco i passi su Easy Render, con un account gratuito e senza carta per l’anteprima.
 
 1. **Scegli la foto.** Prendi quella che mostra il pezzo intero di tre quarti, così si vedono il fronte, un fianco e il piano. Il nostro consiglio è di avere almeno 800 pixel sul lato corto.
-2. **Fai clic su [Carica una foto](/it#try)** e scegli il file: JPEG, PNG, WebP o AVIF. L’anteprima parte da sola. Le anteprime gratuite hanno un limite giornaliero, quindi comincia dalla foto migliore.
+2. **Fai clic su [Carica una foto](/try)** e scegli il file: JPEG, PNG, WebP o AVIF. L’anteprima parte da sola. Le anteprime gratuite hanno un limite giornaliero, quindi comincia dalla foto migliore.
 3. **Crea il tuo account gratuito** per vedere il risultato.
 4. **Guarda le nove viste:** otto intorno al pezzo e una dall’alto. Comincia dal retro e dai lati che la tua foto non mostra. Confrontali con un’altra immagine, con la scheda del prodotto o con il fornitore.
 5. **Conta** gambe, cassetti, maniglie e vuoti.

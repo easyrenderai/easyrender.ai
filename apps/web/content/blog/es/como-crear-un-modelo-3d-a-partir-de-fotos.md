@@ -104,7 +104,7 @@ La comprobación del número de piezas requiere una revisión humana. Cuenta pue
 
 Easy Render acepta una nota corta con cada foto para lo que la foto esconde: «cuatro puertas», «trasera abierta», «tiradores de latón». La hoja de arriba es una salida real de Easy Render a partir de la foto del paso 1. La vista previa es gratis, dos al día sin créditos, y solo gastas créditos si generas el modelo.
 
-Las vistas previas gratis llevan marca de agua; la de arriba es un ejemplo terminado. [Sube una foto](/es#try)
+Las vistas previas gratis llevan marca de agua; la de arriba es un ejemplo terminado. [Sube una foto](/try)
 
 ## Paso 4: genera el modelo y descarga los archivos
 

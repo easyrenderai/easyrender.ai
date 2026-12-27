@@ -149,7 +149,7 @@ Dann geht kein Scan, und eine KI schlägt die Seiten vor, die die Kamera nicht g
 So geht es bei Easy Render, für die Vorschau mit einem kostenlosen Konto und ohne Kreditkarte.
 
 1. **Such das Foto aus.** Nimm eines, das das ganze Stück schräg über eine Ecke zeigt, damit du Vorderseite, eine Seite und die Oberseite siehst. Wir empfehlen mindestens 800 Pixel an der kurzen Seite.
-2. **Klick auf [Foto hochladen](/de#try)** und wähl die Datei: JPEG, PNG, WebP oder AVIF. Die Vorschau startet von selbst. Kostenlose Vorschauen haben ein Tageslimit, fang also mit deinem besten Foto an.
+2. **Klick auf [Foto hochladen](/try)** und wähl die Datei: JPEG, PNG, WebP oder AVIF. Die Vorschau startet von selbst. Kostenlose Vorschauen haben ein Tageslimit, fang also mit deinem besten Foto an.
 3. **Leg dein kostenloses Konto an,** um das Ergebnis zu sehen.
 4. **Sieh dir die neun Ansichten an:** acht rund um das Stück und eine von oben. Beginn mit der Rückseite und den Seiten, die dein Foto nicht zeigt. Vergleich sie mit einem weiteren Bild oder dem Produktdatenblatt, oder frag den Lieferanten.
 5. **Zähl nach:** Beine, Schubladen, Griffe und Zwischenräume.

@@ -100,7 +100,7 @@ Quando o produto é real e já está no teu sítio, e o que precisas é de um mo
 - **Peças únicas.** Um aparador vintage vende-se uma vez. Um modelo orçamentado para uma só venda raramente se paga. [Vender móveis vintage online](/pt/guias/vender-moveis-vintage) trata do resto do anúncio.
 - **Ver antes de gastar.** A folha de ângulos permite avaliar a forma antes de gerar o modelo pago, o que nenhum briefing consegue.
 
-Se já tens a fotografia, [carrega-a e vê a pré-visualização grátis](/pt#try) antes de continuar a ler.
+Se já tens a fotografia, [carrega-a e vê a pré-visualização grátis](/try) antes de continuar a ler.
 
 ## O que faríamos nós?
 

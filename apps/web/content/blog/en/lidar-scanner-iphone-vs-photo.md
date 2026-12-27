@@ -149,7 +149,7 @@ Then a scan isn't possible, and AI proposes the sides the camera didn't see. Tha
 These are the steps on Easy Render, with a free account and no card for the preview.
 
 1. **Choose the photo.** Take the one that shows the whole piece from a corner, so you see the front, a side and the top. Our advice is at least 800 pixels on the short side.
-2. **Click [Upload a photo](/#try)** and pick the file: JPEG, PNG, WebP or AVIF. The preview starts by itself. There is a daily limit on free previews, so begin with your best photo.
+2. **Click [Upload a photo](/try)** and pick the file: JPEG, PNG, WebP or AVIF. The preview starts by itself. There is a daily limit on free previews, so begin with your best photo.
 3. **Create your free account** to see the result.
 4. **Look at the nine views:** eight around the piece and one from above. Start with the back and the sides your photo doesn't show. Compare them with another picture, the product sheet or the supplier.
 5. **Count** legs, drawers, handles and gaps.

@@ -2145,6 +2145,7 @@
       "dropCta": "Clicked a button to try it",
       "dropUploadPage": "Opened the upload page",
       "dropPhoto": "Chose a photo",
+      "dropUploadFailed": "Photo refused or upload failed",
       "dropPreview": "Started a preview",
       "dropGate": "Saw the locked preview",
       "dropGateOpened": "Opened the sign-up panel",

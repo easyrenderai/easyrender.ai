@@ -2145,6 +2145,7 @@
       "dropCta": "Pulsó un botón para probar",
       "dropUploadPage": "Abrió la página de subida",
       "dropPhoto": "Eligió una foto",
+      "dropUploadFailed": "Foto rechazada o subida fallida",
       "dropPreview": "Inició una previsualización",
       "dropGate": "Vio la previsualización bloqueada",
       "dropGateOpened": "Abrió el panel de registro",

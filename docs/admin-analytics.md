@@ -265,13 +265,16 @@ by one visitor count once.
 | Clicked a button to try it         | `try_cta_clicked`                                          | Landed on the site     |
 | Opened the upload page             | `$pageview` on `/try`                                      | Landed on the site     |
 | Chose a photo                      | `photo_selected`, `source = try`                           | Opened the upload page |
+| Photo refused or upload failed     | `photo_upload_failed`                                      | none                   |
 | Started a preview                  | `render_preview_created`, `source = try` (upload accepted) | Chose a photo          |
 | Saw the locked preview             | `gate_viewed`                                              | Started a preview      |
 | Opened the sign-up panel           | `gate_dialog_opened`                                       | Saw the locked preview |
 | Wanted a model, not enough credits | `build_blocked_insufficient_credits`                       | none                   |
 | Went to checkout                   | `checkout_started`                                         | none                   |
 
-The last two come from signed-in people, many of whom did not follow this path in the range. The
+A failed upload is a count: a file of the wrong type is refused before `photo_selected`. The reasons
+are in PostHog ([analytics](analytics.md)). The last two come from signed-in people, many of whom
+did not follow this path in the range. The
 same steps are split by device (`$device_type`) and page language (`ui_locale`, which can change
 between the marketing page and `/try`). Excluded: events whose `$host` is `localhost`, `127.0.0.1`
 or `[::1]`; landings referred by `accounts.google.com`, `checkout.stripe.com` or
@@ -304,9 +307,7 @@ and counts as lost if they never do. Clearing cookies or changing device breaks 
 uploads have had less time to pay. The team filter removes claimed previews of excluded accounts,
 not anonymous ones. Device is not stored on these rows.
 
-A photo that did not start a preview is reported by `photo_upload_failed`, which this funnel does
-not count (see [analytics](analytics.md)). Not measured by any event: leaving before the preview
-finishes, a Google sign-up started or cancelled, and leaving Stripe's page.
+Not measured by any event: leaving before the preview finishes, a Google sign-up started or cancelled, and leaving Stripe's page.
 
 Weekly signup cohorts have one row per sheet/model/purchase outcome. Week 0–8 cells are
 cumulative converted users / cohort users through the end of that local calendar cohort
