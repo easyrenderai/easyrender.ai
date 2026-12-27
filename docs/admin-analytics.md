@@ -304,7 +304,8 @@ and counts as lost if they never do. Clearing cookies or changing device breaks 
 uploads have had less time to pay. The team filter removes claimed previews of excluded accounts,
 not anonymous ones. Device is not stored on these rows.
 
-Not measured by any event: a rejected photo type, a failed upload, leaving before the preview
+A photo that did not start a preview is reported by `photo_upload_failed`, which this funnel does
+not count (see [analytics](analytics.md)). Not measured by any event: leaving before the preview
 finishes, a Google sign-up started or cancelled, and leaving Stripe's page.
 
 Weekly signup cohorts have one row per sheet/model/purchase outcome. Week 0–8 cells are
