@@ -2,7 +2,7 @@
 
 ## Intent and goals
 
-Fecha: sin asignar (la decide Jorge)
+Fecha: 2027-01-19 (martes), pendiente del visto bueno de Jorge
 
 - Topic: stores
 - Título EN propuesto: `Furniture store SEO: how to get your products found`
@@ -397,12 +397,104 @@ Intro (40-60 palabras, respuesta directa): el SEO de una tienda de muebles empie
 **Enlaces**
 
 - Enlaza a: `furniture-product-page-best-practices` (qué va dentro de la ficha), `furniture-photography` (las fotos), `compress-glb` (bajar el peso del modelo), `3d-models-for-ecommerce` (por qué piezas empezar) y la página de producto `/ecommerce`.
-- Deben enlazarla:
-  - `furniture-product-page-best-practices`, sección "How do you make the finish selector change everything?", tras el párrafo de las direcciones de variante.
-  - `3d-models-for-ecommerce`, sección "3D models for furniture stores: where to start".
-  - `furniture-photography`, sección "What should you check before publishing?", para nombres de archivo y alt.
+- Deben enlazarla: puestos el 26-dic-2026, ver "SEO e interlinking (fase 4)".
 - No repetir: la lista de medidas, el orden de la galería, los 500 × 500 píxeles de Merchant Center y los tamaños de Shopify. Ya están en `furniture-product-page-best-practices`.
+
+## SEO e interlinking (fase 4)
+
+26-dic-2026. Las búsquedas salen de una herramienta que solo da resultados de EE. UU. y sin posiciones. **Las páginas de resultados de España y Alemania siguen sin verse**: lo de abajo sobre otros idiomas es orientativo.
+
+**Búsquedas y qué sale**
+
+| Búsqueda                                 | Qué sale                                                                        | Para esta guía                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| furniture store seo                      | Guías de agencias (Embarque, LinkGraph, WebFX, SeoProfy) y páginas de servicio  | Keyword principal. Encaja y es alcanzable                    |
+| seo for furniture stores                 | Casi las mismas páginas                                                         | La misma página, con la frase en la descripción              |
+| digital marketing for furniture business | Listas de anuncios, redes, correo y SEO (WebFX, LocaliQ, Cylindo, Plytix)       | Otra intención. Solo una pregunta en la FAQ, no una sección  |
+| es, de                                   | Ranktracker, Shopify y artículos generales de SEO para tiendas online           | Pocas guías propias del sector en lo que se ve desde EE. UU. |
+| fr, it, pt                               | Artículos generales de Shopify y de herramientas; en pt, casi todo es de Brasil | Igual                                                        |
+
+Embarque (30-mar-2026), abierta entera: trata filtros y canonical por encima, y no menciona `robots.txt`, acabados, `ProductGroup`, Merchant Center ni 3D. SeoProfy devolvió un 403 y no se ha leído. Lo que ellas sí tienen y esta guía no: enlaces desde otras webs, y la búsqueda local al principio.
+
+**Propuestas para el inglés** (aplicadas, salvo lo que se indica en "Extensión")
+
+- Título y H1: `Furniture store SEO: what to fix first, and how`.
+- Descripción con "SEO for furniture stores".
+- Apertura que manda a la búsqueda local a quien vende sobre todo en su tienda física.
+- H2 con las palabras que se buscan: "canonical URLs", "local SEO", "your SEO".
+- FAQ: cambiar "Do 3D models improve Google rankings?", que repite su sección, por una sobre marketing digital.
+- Un punto sobre enlaces en la parte local, con la página de Google sobre "prominence" como fuente.
+
+**Extensión.** Se queda entera: cada sección resuelve una tarea distinta y ninguna sobra. De la tabla de errores salen dos filas que repetían lo ya dicho; se conservan la del acabado roble y la frase sobre texturas, porque dicen qué hacer.
+
+**Reparto entre páginas**
+
+| Página                                  | Su trabajo                                           | Roce                                                                                                                  |
+| --------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `furniture-store-seo`                   | que Google encuentre categorías, fichas y tienda     |                                                                                                                       |
+| `furniture-product-page-best-practices` | qué ve el comprador en la ficha                      | Las dos piden una dirección por acabado y citan la misma página de Google. Allí se prueba; aquí se elige la canonical |
+| `3d-models-for-ecommerce`               | si el 3D compensa, archivos y por qué piezas empezar | Ninguno: no habla de Google como buscador                                                                             |
+| `furniture-photography`                 | cómo hacer las fotos                                 | Solo el margen alrededor de la pieza; aquí, por el recorte cuadrado                                                   |
+| `product-photography-for-ecommerce`     | equipo, luz y requisitos de Amazon y Shopify         | El mismo consejo de dejar margen, en una frase                                                                        |
+| `shopify-3d-models`                     | subir el modelo a Shopify                            | Ninguno                                                                                                               |
+| `augmented-reality-in-retail`           | tipos de AR y ejemplos                               | Los países de `virtual_model_link` salen en las dos. El detalle es de esta guía                                       |
+
+**Slugs y H1 propuestos.** Se confirman los cinco slugs del brief.
+
+| Idioma | Slug                          | H1                                                  |
+| ------ | ----------------------------- | --------------------------------------------------- |
+| en     | `furniture-store-seo`         | Furniture store SEO: what to fix first, and how     |
+| es     | `seo-para-tiendas-de-muebles` | SEO para tiendas de muebles: por dónde empezar      |
+| de     | `seo-moebelhaus`              | SEO für Möbelhäuser und Möbelshops: so fängst du an |
+| fr     | `seo-magasin-de-meubles`      | SEO pour magasin de meubles : par où commencer      |
+| it     | `seo-negozio-di-arredamento`  | SEO per negozi di arredamento: da dove iniziare     |
+| pt-PT  | `seo-para-lojas-de-moveis`    | SEO para lojas de móveis: por onde começar          |
+
+- es y de: son las frases con demanda medida en la tabla de arriba. En alemán, "Möbelhaus" suena a tienda grande; por eso el H1 añade "Möbelshops".
+- it: "arredamento" y "mobili" se usan las dos. El slug lleva la primera, y "negozio di mobili" entra en la descripción y en un enlace.
+- fr, it y pt: sin datos de demanda. Son la forma natural, no una keyword comprobada.
+
+**Enlaces hacia esta guía**, tres por idioma, puestos el 26-dic-2026, siempre como último párrafo de la sección:
+
+- `furniture-product-page-best-practices`, "How do you make the finish selector change everything?": dirección principal y filtros.
+- `3d-models-for-ecommerce`, "3D models for furniture stores: where to start": cómo llega la gente a la ficha.
+- `furniture-photography`, "What should you check before publishing?": nombre de archivo y texto alternativo.
+
+**Enlaces que salen, para traducir**
+
+| en                                             | es                                    | de                                         | fr                                      | it                                           | pt                                              |
+| ---------------------------------------------- | ------------------------------------- | ------------------------------------------ | --------------------------------------- | -------------------------------------------- | ----------------------------------------------- |
+| `/learn/furniture-product-page-best-practices` | `/es/guias/ficha-de-producto-muebles` | `/de/ratgeber/produktseite-moebel`         | `/fr/guides/fiche-produit-meuble`       | `/it/guide/scheda-prodotto-arredamento`      | `/pt/guias/ficha-de-produto-de-moveis`          |
+| `/learn/furniture-photography`                 | `/es/guias/fotografia-de-muebles`     | `/de/ratgeber/moebelfotografie-onlineshop` | `/fr/guides/photographier-des-meubles`  | `/it/guide/fotografare-mobili-per-ecommerce` | `/pt/guias/fotografar-moveis-para-venda-online` |
+| `/learn/compress-glb`                          | `/es/guias/comprimir-glb`             | `/de/ratgeber/glb-komprimieren`            | `/fr/guides/compresser-glb`             | `/it/guide/comprimere-glb`                   | `/pt/guias/comprimir-glb`                       |
+| `/learn/how-to-make-a-3d-model`                | `/es/guias/como-hacer-un-modelo-3d`   | `/de/ratgeber/3d-modell-erstellen`         | `/fr/guides/comment-faire-un-modele-3d` | `/it/guide/come-creare-un-modello-3d`        | `/pt/guias/como-criar-um-modelo-3d`             |
+| `/learn/3d-models-for-ecommerce`               | `/es/guias/modelos-3d-para-ecommerce` | `/de/ratgeber/3d-modelle-fuer-onlineshops` | `/fr/guides/modeles-3d-e-commerce`      | `/it/guide/modelli-3d-ecommerce`             | `/pt/guias/modelos-3d-para-ecommerce`           |
+| `/ecommerce`                                   | `/es/ecommerce`                       | sin publicar                               | sin publicar                            | sin publicar                                 | sin publicar                                    |
+
+La página de tiendas solo está publicada en inglés y español (`apps/web/lib/seo/routes.ts`). En los otros cuatro idiomas, la frase del botón enlaza a la guía de Shopify, que sí explica cómo se ve el modelo en la ficha: `/de/ratgeber/3d-modelle-shopify`, `/fr/guides/modeles-3d-shopify`, `/it/guide/modelli-3d-shopify`, `/pt/guias/modelos-3d-shopify`. El texto del enlace cambia: ya no es "nuestra página para tiendas".
+
+Los enlaces internos de la página (`#...`) se rehacen con el encabezado traducido.
 
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+26-dic-2026, revisor independiente (`claude-opus-5-6`). Primer veredicto: FAIL con ocho puntos: aviso de `noindex` antes de la regla y no después; qué filtros usa cada plataforma; regla por categoría con barra final e idiomas; el JSON vale para una ficha con selector y no para una por acabado; `material`, `item_group_title` y 500 × 500 en el feed; dónde se atasca el dueño la primera tarde; la fila del acabado único, que contradecía la canonical; y etiquetas de criterio propio. Aplicados los ocho: **PASS**.
+
+Los parámetros de WooCommerce y PrestaShop se confirmaron en su código público, no en una tienda real.
+
+Sin comprobar: el ejemplo de datos en la prueba de resultados enriquecidos de Google (la guía lo dice) y ninguna tienda real de las tres plataformas.
+
+## Native review
+
+26-dic-2026. Cada idioma lo revisó un agente distinto del que lo escribió (`claude-opus-5-6`).
+
+| Idioma | Veredicto | Lo principal que cambió                                                              |
+| ------ | --------- | ------------------------------------------------------------------------------------ |
+| es     | PASS      | Encabezados como se busca en español; "primera línea `Disallow`"                     |
+| de     | PASS      | `noindex` antes de la regla, sin ambigüedad; `item_group_id` obligatorio en Alemania |
+| fr     | PASS      | "Fermer les filtres à Google"; "proéminence" explicada                               |
+| it     | PASS      | Una advertencia que se leía como instrucción ("Aggiungi un secondo gruppo")          |
+| pt-PT  | PASS      | "abuso de doorways, ou páginas de passagem"; nombres de Google en los dos idiomas    |
+
+De las revisiones salieron dos cambios para los seis idiomas: "la primera línea `Disallow`" y la remisión a la sección de filtros, con `noindex` primero, en la tabla de fallos.
+
+Sin confirmar en una cuenta real: varios nombres de los informes de Search Console en es, de, fr, it y pt-PT. El texto lo resuelve dando las dos variantes o describiendo el informe.

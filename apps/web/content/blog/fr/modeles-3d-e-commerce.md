@@ -132,6 +132,8 @@ Teste ensuite les voies avant de t’engager. Fais passer un même produit par d
 
 Pour un grand catalogue, compare les options de traitement par lots et le prix par modèle. Commence par un produit dans Easy Render. L’aperçu est gratuit dans la limite de ton quota quotidien. Lance la création du modèle 3D si le résultat te convient.
 
+Un modèle n’aide que ceux qui arrivent sur la fiche. Notre guide pour [faire trouver tes meubles sur Google](/fr/guides/seo-magasin-de-meubles) explique cette étape, et ce que Google dit des modèles 3D.
+
 ## Comment ajouter la 3D à une boutique, étape par étape ?
 
 Voici l’ordre que nous suivrions pour un premier lot :

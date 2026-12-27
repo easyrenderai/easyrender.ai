@@ -94,6 +94,8 @@ Apri la galleria su un telefono, alla dimensione della griglia, dove la maggior 
 
 I marketplace aggiungono le proprie regole. La [guida alle foto prodotto di Amazon](https://sell.amazon.com/blog/product-photos) indica lo sfondo bianco come standard del settore e impostazione predefinita su Amazon, e consiglia un prodotto che occupi almeno l'85% dell'inquadratura. La guida alle [foto prodotto su sfondo bianco](/it/guide/foto-prodotto-sfondo-bianco) spiega come arrivarci senza perdere il bordo di una sedia chiara.
 
+Prima di caricare le foto, dai a ogni file un nome che dica che cosa mostra e scrivi il testo alternativo. La guida su [come portare le foto dei mobili su Google Immagini](/it/guide/seo-negozio-di-arredamento) ha un esempio di entrambi.
+
 ## Perché una buona foto del mobile conta anche per il modello 3D?
 
 La stessa foto di tre quarti può diventare un modello 3D che i clienti ruotano sullo schermo e posizionano nella propria stanza con la realtà aumentata dal telefono. Qualsiasi strumento da immagine a 3D legge la forma dai pixel che riceve, quindi deve ricostruire i lati che la fotocamera non ha visto.

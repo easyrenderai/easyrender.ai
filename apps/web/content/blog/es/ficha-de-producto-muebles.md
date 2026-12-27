@@ -65,6 +65,8 @@ Dale también a cada acabado su propia dirección. Las [directrices de Google so
 
 **Cómo probarlo.** En el móvil, elige cada acabado y comprueba que cambian la foto principal, el precio, la línea de stock, el plazo y la barra de direcciones. Después prueba un acabado agotado y otro con un plazo de entrega más largo.
 
+Para saber cuál de esas direcciones debe tratar Google como la principal y qué hacer con los filtros, lee [la guía de SEO para tiendas de muebles](/es/guias/seo-para-tiendas-de-muebles).
+
 ## ¿Qué fotos necesita la galería y en qué orden?
 
 Cada foto de la galería tiene que tener una tarea. Una galería que repite la foto principal en tres recortes no responde a ninguna de las dudas anteriores.

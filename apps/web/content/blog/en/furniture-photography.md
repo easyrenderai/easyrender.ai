@@ -94,6 +94,8 @@ Open the gallery on a phone at grid size, where most shoppers first see it. Then
 
 Marketplaces add their own rules. Amazon's [guide to product photos](https://sell.amazon.com/blog/product-photos) calls a white background the industry standard and its own default, and suggests the product fill at least 85% of the frame. The [white background product photography](/learn/white-background-product-photography) guide covers how to get there without losing the edge of a pale chair.
 
+Before you upload, give each file a name that says what it shows, and write its alt text. [How to get furniture photos into Google Images](/learn/furniture-store-seo) has an example of both.
+
 ## Why does a good furniture photo matter for the 3D model too?
 
 The same three-quarter photo can become a 3D model that shoppers turn on screen and place in their room with AR on a phone. Any image-to-3D tool reads the shape from the pixels it gets, so it has to work out the sides your camera did not see.

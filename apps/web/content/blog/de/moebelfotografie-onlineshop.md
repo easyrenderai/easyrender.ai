@@ -94,6 +94,8 @@ Fotografiere im ersten Bild jeder Serie ein Blatt weißes Papier. Setz beim Bear
 
 Marktplätze haben eigene Regeln. Amazons [Leitfaden für Produktfotos](https://sell.amazon.com/blog/product-photos) nennt einen weißen Hintergrund den Branchenstandard und die Voreinstellung bei Amazon und rät, dass das Produkt mindestens 85 % der Fläche füllt. Der Ratgeber [Produktfotos mit weißem Hintergrund](/de/ratgeber/produktfotos-weisser-hintergrund) zeigt, wie du dorthin kommst, ohne die Kante eines hellen Stuhls zu verlieren.
 
+Gib jeder Datei vor dem Hochladen einen Namen, der sagt, was zu sehen ist, und schreib einen Alt-Text dazu, also eine kurze Bildbeschreibung. Für beides gibt es ein Beispiel unter [Möbelfotos in der Google-Bildersuche](/de/ratgeber/seo-moebelhaus).
+
 ## Warum zählt ein gutes Möbelfoto auch für das 3D-Modell?
 
 Aus demselben Dreiviertelfoto kann ein 3D-Modell werden, das Käufer am Bildschirm drehen und per AR auf dem Handy in ihr Zimmer stellen. Jedes Bild-zu-3D-Werkzeug liest die Form aus den Pixeln, die es bekommt, und muss die Seiten erschließen, die deine Kamera nicht gesehen hat.

@@ -130,6 +130,8 @@ Then test routes before you commit. Run one product through two of them, for exa
 
 For a large catalogue, compare batch options and the price per approved model, as in [how much a product 3D model costs](/learn/3d-modeling-cost). Try a free preview with one product first, within your daily limit. Generate the 3D model once you’re happy with the preview.
 
+A model only helps people who reach the page. [SEO for furniture stores](/learn/furniture-store-seo) covers how they find it on Google, and what Google says about 3D models.
+
 ## How do you add 3D to a store, step by step?
 
 This is the order we would follow for a first batch:

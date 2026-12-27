@@ -65,6 +65,8 @@ Give each finish its own address, too. Google's [product variant guidelines](htt
 
 **How to test it.** On a phone, select each finish in turn and check that the lead photo, the price, the stock line, the delivery estimate and the address bar all change. Then test one finish that is out of stock and one that ships on a longer lead time.
 
+Which of those addresses Google should treat as the main one, and what to do with your filters, is in [our guide to furniture store SEO](/learn/furniture-store-seo).
+
 ## Which pictures does the gallery need, and in what order?
 
 Every picture in the gallery should have one job. A furniture gallery that only repeats the hero shot in three crops answers none of the questions above.

@@ -132,6 +132,8 @@ Después prueba antes de comprometerte. Pasa un mismo producto por dos vías, po
 
 Para un catálogo grande, mira las opciones por lotes y el precio por modelo. Easy Render te deja subir un conjunto de fotos de catálogo a una biblioteca, revisar la vista previa gratis de cada una y generar solo las que te convenzan.
 
+Un modelo solo ayuda a quien llega a la ficha. [Cómo hacer que encuentren tus muebles en Google](/es/guias/seo-para-tiendas-de-muebles) explica ese paso previo y qué dice Google sobre los modelos 3D.
+
 ## ¿Cómo se añade el 3D a una tienda, paso a paso?
 
 Este es el orden que seguiríamos con un primer lote:

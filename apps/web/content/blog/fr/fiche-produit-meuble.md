@@ -65,6 +65,8 @@ Donne aussi une adresse à chaque finition. Les [consignes de Google sur les var
 
 **Comment le tester.** Sur un téléphone, sélectionne chaque finition l’une après l’autre et vérifie que la photo principale, le prix, la ligne de stock, le délai de livraison et la barre d’adresse changent tous. Teste ensuite une finition en rupture et une finition à délai plus long.
 
+Pour savoir quelle adresse Google doit traiter comme la principale et que faire de tes filtres, lis [le guide SEO pour magasin de meubles](/fr/guides/seo-magasin-de-meubles).
+
 ## Quelles photos dans la galerie, et dans quel ordre ?
 
 Chaque photo de la galerie doit avoir un rôle. Une galerie de meuble qui répète la photo principale en trois recadrages ne répond à aucune des questions ci-dessus.

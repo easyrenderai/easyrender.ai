@@ -100,6 +100,8 @@ Os marketplaces acrescentam regras próprias. O [guia de fotografias de produto 
 
 Como lá chegar sem perder o contorno de uma cadeira clara está em [fotografias de produto com fundo branco](/pt/guias/fotografias-produto-fundo-branco).
 
+Antes de carregares as fotografias, dá a cada ficheiro um nome que diga o que mostra e escreve o texto alternativo. [Como levar as fotografias dos teus móveis ao Google Imagens](/pt/guias/seo-para-lojas-de-moveis) tem um exemplo de cada um.
+
 ## Porque é que uma boa fotografia do móvel também conta para o modelo 3D?
 
 A mesma fotografia a três quartos pode dar origem a um modelo 3D que quem compra roda no ecrã e põe na sala com realidade aumentada (RA), pelo telemóvel. Qualquer ferramenta de imagem para 3D lê a forma a partir dos píxeis que recebe, por isso tem de deduzir os lados que a câmara não viu.

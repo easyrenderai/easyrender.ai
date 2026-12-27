@@ -9,6 +9,7 @@ import { sideboardPhotoPick, storeFiles } from './ecommerce';
 import { embedRequestOrder } from './embed-3d-model';
 import { glbAnatomy, quickLookPath, usdzAnatomy } from './formats';
 import { finishVariantSync, furniturePageLayout } from './furniture-product-page-best-practices';
+import { filterUrlCount, furnitureUrlMap } from './furniture-store-seo';
 import { glbUsdzPairing } from './glb-vs-usdz';
 import {
   componentInsertionPoint,
@@ -76,4 +77,6 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'qr-link-path': qrLinkPath,
   'retail-ar-types': retailArTypes,
   'ar-pilot-loop': arPilotLoop,
+  'furniture-url-map': furnitureUrlMap,
+  'filter-url-count': filterUrlCount,
 };
