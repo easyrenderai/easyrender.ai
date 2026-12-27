@@ -78,7 +78,7 @@ Such in den Funktionen deines Themes nach Produktmedien oder 3D-Modellen, bevor 
 
 Auf iPhone und iPad übergibt ein passendes Theme das Modell an [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), Apples Viewer für USDZ. Unter Android läuft AR über Googles Scene Viewer, wenn das Theme es anbietet.
 
-Teste den ganzen Weg, nicht nur das Öffnen. Wer AR öffnet, sollte mit der gewählten Variante auf der Produktseite landen, ohne dass die Seite neu lädt.
+Teste den ganzen Weg, nicht nur das Öffnen. Wer AR öffnet, sollte mit der gewählten Variante auf der Produktseite landen, ohne dass die Seite neu lädt. Wie andere Händler den AR-Button beschriften, zeigen diese [AR-Beispiele aus dem Handel](/de/ratgeber/augmented-reality-einzelhandel).
 
 | Gerät                   | Was funktionieren sollte                                                      |
 | ----------------------- | ----------------------------------------------------------------------------- |

@@ -59,6 +59,8 @@ Nous ne disposons pas de chiffres vérifiés sur les effets de la 3D sur les con
 
 Choisis cinq à dix produits qui recevront un modèle et un groupe comparable de produits similaires qui n’en auront pas. Ne change ni les prix, ni les photos, ni les textes des deux groupes pendant quatre à six semaines. Compare ensuite les ajouts au panier par vue de fiche entre les deux groupes, et les interactions avec les modèles.
 
+Pour tester la réalité augmentée de la même façon, [ce plan de test pour les boutiques](/fr/guides/realite-augmentee-magasin) fournit une règle de décision et un tableau hebdomadaire à copier.
+
 Sur ton propre site, [model-viewer](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/ar.ts) émet des événements que tu peux envoyer à ton outil d’analyse. Un événement `camera-change` dont la source est `user-interaction` signifie que l’acheteur a fait tourner le modèle. Un événement `ar-status` signale le lancement ou l’échec d’une session AR, et `quick-look-button-tapped` se déclenche quand un iPhone passe la main à Quick Look.
 
 ## De quels fichiers une boutique a-t-elle besoin pour la 3D ?

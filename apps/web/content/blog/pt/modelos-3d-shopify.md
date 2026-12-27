@@ -78,7 +78,7 @@ Procura «multimédia de produto» ou «modelos 3D» nas funcionalidades do tema
 
 No iPhone e no iPad, um tema compatível passa o modelo ao [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), o visualizador da Apple para USDZ. No Android, a realidade aumentada passa pelo Scene Viewer da Google, quando o tema a oferece.
 
-Testa o percurso completo, não só a abertura. Quem abre a realidade aumentada deve voltar à ficha com a variante que escolheu, sem recarregar a página.
+Testa o percurso completo, não só a abertura. Quem abre a realidade aumentada deve voltar à ficha com a variante que escolheu, sem recarregar a página. Para saberes que nome dão outras lojas ao botão de RA, vê estes [exemplos de realidade aumentada em lojas](/pt/guias/realidade-aumentada-no-retalho).
 
 | Sessão                                    | Resultado esperado                                                       |
 | ----------------------------------------- | ------------------------------------------------------------------------ |

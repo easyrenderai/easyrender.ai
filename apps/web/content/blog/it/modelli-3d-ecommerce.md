@@ -59,6 +59,8 @@ Non pubblichiamo dati di conversione o resi attribuiti al 3D perché non abbiamo
 
 Scegli da cinque a dieci prodotti a cui aggiungere un modello e un gruppo di prodotti simili da lasciare senza. Mantieni invariati prezzi, foto e testi per quattro–sei settimane, poi confronta le aggiunte al carrello in rapporto alle visualizzazioni e leggi i motivi dei resi.
 
+Per provare l'AR allo stesso modo, [questo piano di prova per negozi](/it/guide/realta-aumentata-retail) contiene una regola di decisione e una tabella settimanale da copiare.
+
 Sul tuo sito, [model-viewer](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/ar.ts) emette eventi per le statistiche. `camera-change` con origine `user-interaction` indica una rotazione manuale; `ar-status` segnala avvio o errore AR e `quick-look-button-tapped` il passaggio a Quick Look su iPhone.
 
 ## Quali file servono al negozio?

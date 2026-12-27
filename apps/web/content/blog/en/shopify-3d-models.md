@@ -78,7 +78,7 @@ Check the theme’s feature list for product media or 3D models before you blame
 
 On an iPhone or iPad, a supported theme hands the model to [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), Apple’s viewer for USDZ. On Android, AR goes through Google’s Scene Viewer where the theme offers it.
 
-Test the round trip, not only the opening. A shopper who opens AR should land back on the product page with the variant they chose, without reloading.
+Test the round trip, not only the opening. A shopper who opens AR should land back on the product page with the variant they chose, without reloading. To see how other shops label the AR button, look at these [augmented reality examples from retailers](/learn/augmented-reality-in-retail).
 
 | Session                               | Expected result                                                     |
 | ------------------------------------- | ------------------------------------------------------------------- |

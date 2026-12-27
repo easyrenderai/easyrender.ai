@@ -2,10 +2,10 @@
 
 ## Intent and goals
 
-- Fecha: sin asignar (la decide Jorge)
+- Fecha: 2027-01-14 (jueves), pendiente del visto bueno de Jorge
 - Topic: `stores`
-- Título EN: `Augmented reality in retail: examples you can check`
-- Descripción EN: `Augmented reality in retail, with examples checked at the source in December 2026, what each one needs, and which kinds a small store can copy.`
+- Título EN: `Augmented reality in retail: 10 examples you can check`
+- Descripción EN: `Ten examples of augmented reality in retail, each with its source and checked in December 2026, plus what AR costs and which kinds a small store can copy.`
 
 | Idioma     | Keyword principal              | Volumen/KD       | Slug                             |
 | ---------- | ------------------------------ | ---------------- | -------------------------------- |
@@ -216,16 +216,98 @@ FAQ:
 2. How many products should I start with?
 3. Does Amazon charge sellers for AR?
 4. Is virtual try-on the same as viewing a product in a room?
-5. How do I know if AR helps my store?
+5. How much does AR cost a small store?
 
 **Enlaces**
 
 - Enlaza a: `augmented-reality-furniture` (probar una pieza paso a paso), `3d-models-for-ecommerce` (medir y elegir archivos), `ar-qr-code` cuando se publique (imprimir el código). Página de producto: `/ecommerce`.
-- Deben enlazarla:
-  - `augmented-reality-furniture`, sección "What does furniture AR show a shopper?".
-  - `3d-models-for-ecommerce`, sección "How do you measure whether 3D is worth it?".
-  - `shopify-3d-models`, sección "How do shoppers open it in AR?".
+- Deben enlazarla: puestos el 26-dic-2026, ver "SEO e interlinking (fase 4)".
+
+## SEO e interlinking (fase 4)
+
+26-dic-2026. Búsquedas hechas con una herramienta que solo da resultados de EE. UU., sin posiciones: indica qué tipo de página sale, no el orden.
+
+**Búsquedas y qué sale**
+
+| Búsqueda                             | Qué sale                                                                      | Para esta guía                                                           |
+| ------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| augmented reality in retail          | Shopify, HP, Deloitte, Amazon, Salsify                                        | Keyword principal, pero difícil: no contar con ella a corto plazo        |
+| augmented reality examples           | Shopify, G2, Coursera, Adobe, IBM: juegos, museos, educación                  | Intención de cualquier sector. No se persigue                            |
+| augmented reality shopping           | Shopify, Amazon, Deloitte, Salesforce, BigCommerce                            | Apoyo. Manda quien vende la plataforma                                   |
+| augmented reality in retail examples | Los mismos y además webs más pequeñas: Clutch, Kivicube, VividWorks, Metavert | La más realista                                                          |
+| es, de, fr, it, pt                   | Shopify en es, fr, it y pt; universidades y prensa del sector en de           | Poca demanda medida: sirven de apoyo al grupo, no como fuente de visitas |
+
+**Qué puede ganar.** Búsquedas largas (ejemplos, coste, tienda pequeña, si hace falta una aplicación) y citas de quien necesite una lista fechada. El KD bajo de la keyword no refleja la fuerza de los dominios que salen.
+
+**El activo.** Clutch, Salsify y dos páginas de Shopify sí enlazan parte de sus ejemplos, así que "con enlace" no basta como diferencia. Ninguna de las cuatro dice qué día comprobó cada uno ni lista los que no pudo confirmar. Eso es lo citable, y solo vale mientras la fecha sea reciente.
+
+**Decisiones**
+
+- Título con el número: "10 examples". Si al publicar cae o entra un ejemplo, cambia también en la descripción, la apertura y los H1 de los otros idiomas.
+- El H2 de la tabla pasa a "What are some examples of augmented reality in retail?". Su ancla, `#what-are-some-examples-of-augmented-reality-in-retail`, no lleva número ni año para que un enlace externo no se rompa. No cambiarla tras publicar.
+- La apertura anuncia la tabla y la fecha.
+- "AR" entra en los H2 de tipos copiables, fotos, coste y piloto, para que se entiendan solos en el índice.
+- FAQ: "How do I know if AR helps my store?" repetía el piloto. La sustituye "How much does AR cost a small store?".
+- El día de publicar se vuelven a abrir las **diez** páginas (no siete) y se actualiza la fecha. Después, una revisión cada seis meses.
+
+**Reparto entre páginas**
+
+| Página                        | Su trabajo                                                                                 |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| `augmented-reality-in-retail` | qué tipos usan las tiendas, ejemplos fechados, cuál copiar y piloto de AR                  |
+| `augmented-reality-furniture` | probar una pieza en AR en cada teléfono                                                    |
+| `ar-qr-code`                  | crear e imprimir el código                                                                 |
+| `3d-models-for-ecommerce`     | archivos, presupuesto y cómo medir el 3D en cualquier plataforma                           |
+| `shopify-3d-models`           | subir el modelo a Shopify y comprobar el tema                                              |
+| `furniture-store-seo`         | que Google encuentre las fichas; el detalle de `virtual_model_link` es suyo, aquí una fila |
+
+El roce mayor es el piloto con la sección de medición de `3d-models-for-ecommerce`: las dos usan de cinco a diez productos y un grupo de comparación. Aquí se quedan la regla y la tabla semanal; allí, los eventos del visor.
+
+**Slugs y H1 propuestos**
+
+| Idioma | Slug                             | H1                                                         |
+| ------ | -------------------------------- | ---------------------------------------------------------- |
+| en     | `augmented-reality-in-retail`    | Augmented reality in retail: 10 examples you can check     |
+| es     | `realidad-aumentada-en-tiendas`  | Realidad aumentada en retail: 10 ejemplos con fuente       |
+| de     | `augmented-reality-einzelhandel` | Augmented Reality im Einzelhandel: 10 Beispiele mit Quelle |
+| fr     | `realite-augmentee-magasin`      | Réalité augmentée dans le retail : 10 exemples sourcés     |
+| it     | `realta-aumentata-retail`        | Realtà aumentata nel retail: 10 esempi con la fonte        |
+| pt-PT  | `realidade-aumentada-no-retalho` | Realidade aumentada no retalho: 10 exemplos com fonte      |
+
+En francés, "en magasin" en el H1 daría a entender AR dentro de la tienda física; por eso "dans le retail".
+
+**Enlaces hacia esta guía**, tres por idioma, puestos el 26-dic-2026:
+
+- `augmented-reality-furniture`, sección "What does furniture AR show a shopper?", párrafo nuevo al final.
+- `3d-models-for-ecommerce`, sección "How do you measure whether 3D is worth it?", tras el párrafo de los dos grupos; lleva al piloto.
+- `shopify-3d-models`, sección "How do shoppers open it in AR?", al final del párrafo de la ida y vuelta.
+
+**Fuentes.** Abiertas las 26 el 26-dic-2026; ninguna rechazó la lectura. Matices:
+
+- Baymard aconseja una foto que dé la escala, medidas fáciles de encontrar, AR dentro de la galería y texto junto al icono. No pide "varios ángulos" ni ponerla "después de las fotos", y dice que en general el icono se reconoce.
+- Dulux: la palabra "augmented reality" está en la ficha de la aplicación, no en su artículo. La guía ya enlaza las dos.
+- Target empezó en 2017 en su web móvil, no en la aplicación.
+- Maine Cottage: su página dice que nació en Yarmouth, Maine; no dice dónde está hoy.
+- Sin confirmar: el bloqueo de las fichas de Walmart que cuenta la guía no se ha repetido. Warby Parker, candidato a ejemplo de probador, devolvió un 403 y no se añade.
 
 ## Depth gate
 
-Pendiente: se rellena en la fase 3.
+26-dic-2026, revisor independiente (`claude-opus-5-6`). Primer veredicto: FAIL con ocho puntos (celdas de IKEA y Amazon, trato a Walmart, primera fila de fallos frente a Baymard, cómo contar las aperturas, regla con un hueco, efecto en ventas implícito en la tabla y el diagrama, y qué pasa si cierra la plataforma). Aplicados los ocho y ocho de los puntos menores: **PASS**.
+
+Sin comprobar: ninguna AR abierta en un teléfono (la guía lo dice) y el artículo de TechCrunch sobre Target, que rechaza las visitas automáticas del revisor.
+
+**Antes de publicar (semana del 11-ene-2027):** volver a abrir las diez páginas y actualizar la fecha de la comprobación en los seis idiomas.
+
+## Native review
+
+26-dic-2026. Cada idioma lo revisó un agente distinto del que lo escribió (`claude-opus-5-6`).
+
+| Idioma | Veredicto | Lo principal que cambió                                                                |
+| ------ | --------- | -------------------------------------------------------------------------------------- |
+| es     | PASS      | Nombre del botón solo donde existe; precio de Amazon marcado como el de Estados Unidos |
+| de     | PASS      | Título "10 Beispiele mit Quelle"; definición de "AR-Aufruf"                            |
+| fr     | PASS      | Título "10 exemples sourcés"; "test" en lugar de "plan d'essai"                        |
+| it     | PASS      | Frase de Google que se entendía al revés; "cinque-dieci"                               |
+| pt-PT  | PASS      | Apertura que parecía hablar de una entrega; "projeto-piloto"                           |
+
+Los H1 pasaron de "comprobados" a "con fuente" en los cinco idiomas: se comprobó la página de cada vendedor, no la AR en un teléfono.

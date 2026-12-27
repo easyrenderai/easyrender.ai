@@ -59,6 +59,8 @@ No publicamos cifras de conversión ni de devoluciones con 3D. Toma cualquier ci
 
 Elige entre cinco y diez productos que vayan a tener modelo y un grupo parecido que no. No toques precios, fotos ni textos en ninguno de los dos durante cuatro a seis semanas. Después compara los añadidos al carrito por visita de producto entre los dos grupos, y lee los motivos de devolución.
 
+Si lo que quieres probar es la realidad aumentada, [este plan de prueba para tiendas](/es/guias/realidad-aumentada-en-tiendas) trae una regla de decisión y una tabla semanal para copiar.
+
 En tu propia web, [model-viewer](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/ar.ts) lanza eventos que puedes mandar a tu analítica. Un evento camera-change con origen user-interaction significa que el comprador giró el modelo. Un evento ar-status indica que una sesión de RA empieza o falla, y quick-look-button-tapped salta cuando un iPhone pasa a Quick Look.
 
 ## ¿Qué archivos necesita una tienda para el 3D?
