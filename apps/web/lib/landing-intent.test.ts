@@ -5,7 +5,7 @@ it('takes format and interactive comparison readers to an inspectable model', ()
   for (const group of ['glb-file', 'usdz-file', 'compare-360-vs-3d']) {
     expect(landingIntent(group, 'es')).toMatchObject({
       action: 'inspect',
-      href: '/r/cmwceijqd000007l23vfjeftv',
+      href: '/r/demo-coffee-table',
       uploadHref: '/try',
     });
   }

@@ -122,7 +122,6 @@ run('render actions: rename, archive, delete (real database)', () => {
     await expect(read.getRender(id, { anonId: 'someone-else' })).rejects.toMatchObject({
       status: 404,
     });
-    expect(await read.listPublicRendersByIds([id])).toEqual([]);
     expect((await read.listRenders(userId)).map((r) => r.id)).not.toContain(id);
     expect((await read.listLibrary(userId)).map((r) => r.id)).not.toContain(id);
     expect((await read.listRenderPage(userId)).renders.map((r) => r.id)).not.toContain(id);

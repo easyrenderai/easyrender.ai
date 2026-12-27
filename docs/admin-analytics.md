@@ -248,6 +248,65 @@ before generating a model, so the display is a diagnostic funnel, not a path ana
 Time-to-sheet/model/purchase is the median nonnegative time from signup to the earliest
 observed qualifying record; render timestamps make generation conversion times proxies.
 
+### Drop-off from landing to payment
+
+Funnel & cohorts opens with where people leave between landing and paying
+(`packages/core/src/admin-analytics/dropoff.ts`). It is two blocks because the browser and the
+account use different identities: no percentage crosses from one block to the other. Drop-off is
+one minus this step / the step it compares with, which each row names. It is `—` when there is no
+such step, when that step is empty, and when this step counts more IDs than it.
+
+**Visitors**, from PostHog browser events. Each step counts unique `distinct_id`, so two clicks
+by one visitor count once.
+
+| Step                               | Event                                                      | Compared with          |
+| ---------------------------------- | ---------------------------------------------------------- | ---------------------- |
+| Landed on the site                 | `landing_view`                                             | none                   |
+| Clicked a button to try it         | `try_cta_clicked`                                          | Landed on the site     |
+| Opened the upload page             | `$pageview` on `/try`                                      | Landed on the site     |
+| Chose a photo                      | `photo_selected`, `source = try`                           | Opened the upload page |
+| Started a preview                  | `render_preview_created`, `source = try` (upload accepted) | Chose a photo          |
+| Saw the locked preview             | `gate_viewed`                                              | Started a preview      |
+| Opened the sign-up panel           | `gate_dialog_opened`                                       | Saw the locked preview |
+| Wanted a model, not enough credits | `build_blocked_insufficient_credits`                       | none                   |
+| Went to checkout                   | `checkout_started`                                         | none                   |
+
+The last two come from signed-in people, many of whom did not follow this path in the range. The
+same steps are split by device (`$device_type`) and page language (`ui_locale`, which can change
+between the marketing page and `/try`). Excluded: events whose `$host` is `localhost`, `127.0.0.1`
+or `[::1]`; landings referred by `accounts.google.com`, `checkout.stripe.com` or
+`billing.stripe.com`; and reports marked [`is_repeat`](analytics.md). The Visits metric and every
+other table keep their own definition, so "Landed on the site" can be lower than Visits.
+
+Limits: a cookieless ID is a hash that changes every day, and an allowed ID lives in memory until
+the next full page load, so a step counts IDs, not people, and steps are not joined per person.
+Signed-in members can upload on `/try` too and never see the locked preview, which adds to the loss
+at that step. Landings of visitors who were allowed an ID can count twice before `is_repeat`
+existed. Country is not offered because PostHog does not add location to cookieless events, and
+landing page because later events do not carry it.
+
+**Without an account**, from Postgres (and Stripe payments when usable). One person is one
+anonymous preview cookie (`anonId`) with a web upload in the range made before their account
+existed; the account created later claims that cookie's previews, so this chain is joined.
+
+| Step               | Fact, before the end of the range                              | Compared with      |
+| ------------------ | -------------------------------------------------------------- | ------------------ |
+| Uploaded a photo   | `Render` created, `source = web`                               | none               |
+| Preview finished   | `previewCompletedAt`, or a stored sheet on older rows          | Uploaded a photo   |
+| Created an account | The preview belongs to an account created after the upload     | Preview finished   |
+| Started a checkout | A `Purchase` row, or a payment, after the upload               | Created an account |
+| Paid               | A positive payment after the upload                            | Started a checkout |
+| Got a 3D model     | `completedAt` after the upload (a free model needs no payment) | Created an account |
+
+A subscription checkout that is abandoned leaves no row, so it shows as "no checkout". Someone who
+uploads signed out and later signs in to an older account is left out once they claim the preview,
+and counts as lost if they never do. Clearing cookies or changing device breaks the link. Recent
+uploads have had less time to pay. The team filter removes claimed previews of excluded accounts,
+not anonymous ones. Device is not stored on these rows.
+
+Not measured by any event: a rejected photo type, a failed upload, leaving before the preview
+finishes, a Google sign-up started or cancelled, and leaving Stripe's page.
+
 Weekly signup cohorts have one row per sheet/model/purchase outcome. Week 0–8 cells are
 cumulative converted users / cohort users through the end of that local calendar cohort
 week. Unfinished weeks are blank. Revenue is gross through the selected end, in the first
@@ -303,7 +362,7 @@ queries. Selecting a shorter range does not evade the snapshot cap. PostgreSQL o
 are reads only.
 
 Next `unstable_cache` caches each section/range/granularity/team scope for five minutes;
-Stripe and PostHog entries use ten minutes. Configuration is part of the cache identity.
+Stripe and PostHog entries, the drop-off queries included, use ten minutes. Configuration is part of the cache identity.
 The attribution check and earliest signup are cached for five minutes. Refresh invalidates
 the shared admin tag immediately after checking authorization. Private response caching
 and server data caching are distinct: the browser response remains private/no-store.

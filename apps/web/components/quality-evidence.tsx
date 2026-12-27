@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
-import { TABLE_EXAMPLE } from '@/lib/marketing-examples';
+import { MODEL_EXAMPLE } from '@/lib/marketing-examples';
 import { ROUTES } from '@/lib/seo/routes';
 import { TRY_HREF } from '@/lib/site-navigation';
 
@@ -27,7 +27,7 @@ export function QualityEvidence({
           </TryLink>
         </Button>
         <Button asChild variant="outline">
-          <Link href={`/r/${TABLE_EXAMPLE.id}`}>{copy.sample}</Link>
+          <Link href={`/r/${MODEL_EXAMPLE.id}`}>{copy.sample}</Link>
         </Button>
         {showEvals && (
           <Button asChild variant="ghost">

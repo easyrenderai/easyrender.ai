@@ -1,5 +1,5 @@
 import { AppError, getRender, isListed } from '@easyrender/core';
-import { Globe, Sparkles } from 'lucide-react';
+import { Download, Globe, Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
@@ -10,7 +10,7 @@ import { RenderScreen } from '@/components/render-screen';
 import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
 import { currentUser, resolveViewerActor } from '@/lib/actor';
-import { TABLE_EXAMPLE } from '@/lib/marketing-examples';
+import { MODEL_EXAMPLE } from '@/lib/marketing-examples';
 import { noindexMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl, SITE_NAME } from '@/lib/seo/site';
 import { findShowcase } from '@/lib/showcase';
@@ -36,10 +36,7 @@ export async function generateMetadata({ params }: PageProps<'/r/[id]'>): Promis
     // Only gallery-public, finished models have social cards. Even an owner or a
     // link-sharing recipient must not turn a private name/image into public metadata.
     if (!isListed(render)) return noindexMetadata(`${t('Render.untitled')} · ${SITE_NAME}`);
-    name =
-      id === TABLE_EXAMPLE.id
-        ? t('Showcase.items.table.title')
-        : render.name?.trim() || t('Render.untitled');
+    name = render.name?.trim() || t('Render.untitled');
     const previewKey = render.sheetKey || render.sourceKey;
     if (previewKey && !previewKey.startsWith('pending:')) {
       image = absoluteUrl(`/api/renders/${encodeURIComponent(id)}/preview`);
@@ -81,16 +78,9 @@ export default async function RenderPage({ params, searchParams }: PageProps<'/r
         badges={[t(`Showcase.categories.${demo.category}`), t('Render.example')]}
         viewer={<ModelView src={demo.model} name={demo.id} downloadUrl={null} />}
         input={demo.photo}
-        angles={
-          demo.angles ? (
-            <AngleSheet src={demo.angles} />
-          ) : (
-            <p className="flex aspect-[2/1] items-center justify-center rounded-lg border bg-muted/40 p-4 text-center text-sm text-muted-foreground">
-              {t('Render.noAngleSheet')}
-            </p>
-          )
-        }
-        anglesUrl={demo.angles ?? null}
+        angles={demo.angles && <AngleSheet src={demo.angles} />}
+        hasAngles={Boolean(demo.angles)}
+        anglesUrl={demo.angles}
         meta={[
           { label: t('Render.meta.status'), value: t('Render.status.ready') },
           { label: t('Render.meta.dimensions'), value: demo.dimensions },
@@ -110,12 +100,22 @@ export default async function RenderPage({ params, searchParams }: PageProps<'/r
           },
         ]}
         actions={
-          <Button className="w-full" asChild>
-            <TryLink href={TRY_HREF} placement="render_page">
-              <Sparkles />
-              {t('Render.makeYourOwn')}
-            </TryLink>
-          </Button>
+          <>
+            <Button className="w-full" asChild>
+              <TryLink href={TRY_HREF} placement="render_page">
+                <Sparkles />
+                {t('Render.makeYourOwn')}
+              </TryLink>
+            </Button>
+            {demo.id === MODEL_EXAMPLE.id && (
+              <Button className="w-full" variant="outline" asChild>
+                <a href={demo.model} download>
+                  <Download />
+                  {t('Render.downloadGlb')}
+                </a>
+              </Button>
+            )}
+          </>
         }
       />
     );

@@ -15,7 +15,7 @@ export interface SourceHealth {
   isTruncated: boolean;
 }
 
-const MAX_ROWS = 1000;
+export const MAX_ROWS = 1000;
 const MAX_PAGES = 10;
 const TIMEOUT_MS = 8000;
 const DIMENSIONS = {
@@ -43,14 +43,19 @@ function validateRange(range: AnalyticsRange) {
   if (Date.parse(range.start) >= Date.parse(range.end)) throw new Error('Invalid range order');
 }
 
+/** The half-open range as a HogQL condition. Only validated UTC instants enter the text. */
+export function hogqlDates(range: AnalyticsRange) {
+  validateRange(range);
+  const utc = (value: string) => value.slice(0, 19).replace('T', ' ');
+  return `timestamp >= toDateTime('${utc(range.start)}', 'UTC') AND timestamp < toDateTime('${utc(range.end)}', 'UTC')`;
+}
+
 /** Only fixed expressions, validated UTC instants and validated IANA zone names enter HogQL. */
 export function buildHogql(kind: HogqlKind, range: AnalyticsRange, timezone = 'Europe/Madrid') {
-  validateRange(range);
+  const dates = hogqlDates(range);
   if (!/^[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)*$/.test(timezone))
     throw new Error('Invalid timezone');
   new Intl.DateTimeFormat('en', { timeZone: timezone });
-  const utc = (value: string) => value.slice(0, 19).replace('T', ' ');
-  const dates = `timestamp >= toDateTime('${utc(range.start)}', 'UTC') AND timestamp < toDateTime('${utc(range.end)}', 'UTC')`;
   const web = `FROM events WHERE ${dates} AND event IN ('$pageview', 'landing_view')`;
   const counts =
     "countIf(event = 'landing_view') AS visits, countIf(event = '$pageview') AS pageviews";
@@ -105,23 +110,111 @@ const number = (value: unknown) =>
   typeof value === 'number' && Number.isFinite(value) ? value : Number(value) || 0;
 const string = (value: unknown) => (typeof value === 'string' ? value.slice(0, 500) : '');
 
+export const posthogConfig = (): PosthogConfig => ({
+  host: process.env.POSTHOG_API_HOST || 'https://eu.posthog.com',
+  projectId: process.env.POSTHOG_PROJECT_ID || '',
+  key: process.env.POSTHOG_PERSONAL_API_KEY || '',
+});
+
+/**
+ * Runs fixed queries together. The rows come back only when every query answered; otherwise the
+ * list is null and `health` says why, so a missing or failing PostHog is never read as zero.
+ */
+export async function runHogql(
+  queries: () => string[],
+  config: PosthogConfig,
+  fetcher: typeof fetch,
+): Promise<{ health: SourceHealth; rows: unknown[][][] | null }> {
+  const summary = health(
+    [!config.projectId && 'POSTHOG_PROJECT_ID', !config.key && 'POSTHOG_PERSONAL_API_KEY'].filter(
+      (v): v is string => Boolean(v),
+    ),
+  );
+  if (summary.missing.length) return { health: summary, rows: null };
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let result: unknown[][][] | null = null;
+  try {
+    const url = new URL(config.host);
+    if (
+      !['https:', 'http:'].includes(url.protocol) ||
+      url.username ||
+      url.password ||
+      !/^\d+$/.test(config.projectId)
+    )
+      throw new Error('config');
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        reject(new Error('timeout'));
+      }, TIMEOUT_MS);
+    });
+    result = await Promise.race([
+      Promise.all(
+        queries().map(async (query) => {
+          const response = await fetcher(`${url.origin}/api/projects/${config.projectId}/query/`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${config.key}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: { kind: 'HogQLQuery', query } }),
+            signal: controller.signal,
+          });
+          if (!response.ok)
+            throw new Error(
+              response.status === 401 || response.status === 403 ? 'unauthorized' : 'upstream',
+            );
+          const payload: unknown = await response.json();
+          if (
+            !payload ||
+            typeof payload !== 'object' ||
+            !('results' in payload) ||
+            !Array.isArray(payload.results)
+          )
+            throw new Error('shape');
+          summary.isTruncated ||= payload.results.length >= MAX_ROWS;
+          return payload.results
+            .slice(0, MAX_ROWS)
+            .filter((row): row is unknown[] => Array.isArray(row));
+        }),
+      ),
+      timeout,
+    ]);
+    summary.rowCount = result.reduce((sum, rows) => sum + rows.length, 0);
+  } catch (error) {
+    controller.abort();
+    const reason = error instanceof Error ? error.message : '';
+    summary.error =
+      reason === 'timeout' || controller.signal.reason?.name === 'TimeoutError'
+        ? 'PostHog request timed out.'
+        : reason === 'unauthorized'
+          ? 'PostHog authorization failed.'
+          : 'PostHog unavailable; check configuration and query permissions.';
+  } finally {
+    clearTimeout(timer);
+    summary.fetchedAt = new Date().toISOString();
+  }
+  return { health: summary, rows: result };
+}
+
 /** Cookieless visits and server-event reconciliation include team activity; DB metrics can exclude it. */
 export async function fetchPosthog(
   range: AnalyticsRange,
-  config: PosthogConfig = {
-    host: process.env.POSTHOG_API_HOST || 'https://eu.posthog.com',
-    projectId: process.env.POSTHOG_PROJECT_ID || '',
-    key: process.env.POSTHOG_PERSONAL_API_KEY || '',
-  },
+  config: PosthogConfig = posthogConfig(),
   fetcher: typeof fetch = fetch,
   timezone = 'Europe/Madrid',
 ): Promise<PosthogSummary> {
-  const missing = [
-    !config.projectId && 'POSTHOG_PROJECT_ID',
-    !config.key && 'POSTHOG_PERSONAL_API_KEY',
-  ].filter((v): v is string => Boolean(v));
+  const kinds: HogqlKind[] = [
+    'series',
+    'events',
+    'acquisition',
+    ...(Object.keys(DIMENSIONS) as PosthogDimension[]),
+  ];
+  const answer = await runHogql(
+    () => kinds.map((kind) => buildHogql(kind, range, timezone)),
+    config,
+    fetcher,
+  );
   const result: PosthogSummary = {
-    health: health(missing),
+    health: answer.health,
     series: [],
     events: [],
     acquisition: [],
@@ -137,102 +230,33 @@ export async function fetchPosthog(
     scope: 'unfiltered',
     uniqueVisitorsQuality: 'daily-hash estimate',
   };
-  if (missing.length) return result;
-  const controller = new AbortController();
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  try {
-    const url = new URL(config.host);
-    if (
-      !['https:', 'http:'].includes(url.protocol) ||
-      url.username ||
-      url.password ||
-      !/^\d+$/.test(config.projectId)
-    )
-      throw new Error('config');
-    const kinds: HogqlKind[] = [
-      'series',
-      'events',
-      'acquisition',
-      ...(Object.keys(DIMENSIONS) as PosthogDimension[]),
-    ];
-    const timeout = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => {
-        controller.abort();
-        reject(new Error('timeout'));
-      }, TIMEOUT_MS);
-    });
-    const responses = await Promise.race([
-      Promise.all(
-        kinds.map(async (kind) => {
-          const response = await fetcher(`${url.origin}/api/projects/${config.projectId}/query/`, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${config.key}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              query: { kind: 'HogQLQuery', query: buildHogql(kind, range, timezone) },
-            }),
-            signal: controller.signal,
-          });
-          if (!response.ok)
-            throw new Error(
-              response.status === 401 || response.status === 403 ? 'unauthorized' : 'upstream',
-            );
-          const payload: unknown = await response.json();
-          if (
-            !payload ||
-            typeof payload !== 'object' ||
-            !('results' in payload) ||
-            !Array.isArray(payload.results)
-          )
-            throw new Error('shape');
-          const rows = payload.results
-            .slice(0, MAX_ROWS)
-            .filter((row): row is unknown[] => Array.isArray(row));
-          return { kind, rows, isTruncated: payload.results.length >= MAX_ROWS };
-        }),
-      ),
-      timeout,
-    ]);
-    for (const { kind, rows, isTruncated } of responses) {
-      result.health.rowCount += rows.length;
-      result.health.isTruncated ||= isTruncated;
-      if (kind === 'series')
-        result.series = rows.map((row) => ({
-          date: string(row[0]),
-          visits: number(row[1]),
-          pageviews: number(row[2]),
-          uniqueVisitors: number(row[3]),
-        }));
-      else if (kind === 'events')
-        result.events = rows
-          .filter((row) => FUNNEL_EVENTS.some((event) => event === row[0]))
-          .map((row) => ({ event: string(row[0]), count: number(row[1]) }));
-      else if (kind === 'acquisition')
-        result.acquisition = rows.map((row) => ({
-          source: string(row[0]),
-          medium: string(row[1]),
-          referrer: string(row[2]),
-          visits: number(row[3]),
-          pageviews: number(row[4]),
-        }));
-      else
-        result.dimensions[kind] = rows.map((row) => ({
-          value: string(row[0]),
-          visits: number(row[1]),
-          pageviews: number(row[2]),
-        }));
-    }
-  } catch (error) {
-    controller.abort();
-    const reason = error instanceof Error ? error.message : '';
-    result.health.error =
-      reason === 'timeout' || controller.signal.reason?.name === 'TimeoutError'
-        ? 'PostHog request timed out.'
-        : reason === 'unauthorized'
-          ? 'PostHog authorization failed.'
-          : 'PostHog unavailable; check configuration and query permissions.';
-  } finally {
-    clearTimeout(timer);
-    result.health.fetchedAt = new Date().toISOString();
+  for (const [index, rows] of (answer.rows ?? []).entries()) {
+    const kind = kinds[index];
+    if (kind === 'series')
+      result.series = rows.map((row) => ({
+        date: string(row[0]),
+        visits: number(row[1]),
+        pageviews: number(row[2]),
+        uniqueVisitors: number(row[3]),
+      }));
+    else if (kind === 'events')
+      result.events = rows
+        .filter((row) => FUNNEL_EVENTS.some((event) => event === row[0]))
+        .map((row) => ({ event: string(row[0]), count: number(row[1]) }));
+    else if (kind === 'acquisition')
+      result.acquisition = rows.map((row) => ({
+        source: string(row[0]),
+        medium: string(row[1]),
+        referrer: string(row[2]),
+        visits: number(row[3]),
+        pageviews: number(row[4]),
+      }));
+    else
+      result.dimensions[kind] = rows.map((row) => ({
+        value: string(row[0]),
+        visits: number(row[1]),
+        pageviews: number(row[2]),
+      }));
   }
   return result;
 }

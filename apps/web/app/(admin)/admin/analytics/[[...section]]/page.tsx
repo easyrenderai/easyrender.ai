@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { BuyersTable } from '@/components/admin-analytics/buyers';
 import { OverviewChart } from '@/components/admin-analytics/charts';
 import { AdminControls, DashboardView } from '@/components/admin-analytics/dashboard';
+import { Dropoff } from '@/components/admin-analytics/dropoff';
 import { EmailStats } from '@/components/admin-analytics/emails';
 import { SpendImport } from '@/components/admin-analytics/spend-import';
 import { AnalyticsTable } from '@/components/admin-analytics/table';
@@ -95,6 +96,7 @@ async function Report({
           </p>
         ))}
       </div>
+      {data.dropoff && <Dropoff {...data.dropoff} labels={labels} />}
       <DashboardView view={data.view} labels={labels} />
       {section === 'health' && (
         <AnalyticsTable

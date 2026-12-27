@@ -290,21 +290,6 @@ export async function setVisibility(id: string, actor: Actor, isPublic: boolean)
   return db().render.update({ where: { id }, data: { isPublic } });
 }
 
-// The gallery is curated: it shows the renders easyrender picked, and only while their owner keeps
-// them public and finished. Being public alone never lists a render in the gallery.
-export function listPublicRendersByIds(ids: readonly string[]) {
-  if (ids.length === 0) return Promise.resolve([]);
-  return db().render.findMany({
-    where: {
-      id: { in: [...ids] },
-      isPublic: true,
-      status: 'ready',
-      glbKey: { not: null },
-      deletedAt: null,
-    },
-  });
-}
-
 // The owner's latest renders for the app's side list: archived and deleted ones stay out. The side
 // list folds failed renders into one row, so it asks for them apart (`isFailedHidden`).
 export function listRenders(

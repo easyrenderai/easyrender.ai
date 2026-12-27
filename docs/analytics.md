@@ -337,13 +337,23 @@ a paid database record. The browser deduplicates purchase transaction IDs across
 the tab session. GA receives no application user ID. Amount and currency come from the paid
 Purchase snapshot; analytics does not change checkout prices or convert the charged currency.
 
+## Repeated landing and pageview reports (`is_repeat`)
+
+The browser starts on the cookieless SDK instance and moves to the one with an in-memory ID when
+the region or a consent choice allows it. The second instance reports the same `landing_view` and
+the first `$pageview` of the page again, under another distinct ID, so one visitor looks like two.
+Those second copies carry `is_repeat: true`. Nothing else about them changes and no event is
+dropped, so existing visit and pageview counts stay as they were. A count of visitors should leave
+them out. Events sent before this property existed cannot be told apart.
+
 ## Funnel events between preview and payment (#409)
 
 Browser events sent through `captureBrowser` (`apps/web/lib/analytics/funnel.ts`), so they follow
 the same consent, cookieless and pricing-variant rules as every other browser event, and send
 nothing without PostHog permission. Properties are ids, numbers and closed vocabularies: no
-emails, names or file names. They are not in the admin funnel, which counts database facts
-(signups, sheets, models, purchases); read them in PostHog.
+emails, names or file names. The admin counts them as a step-by-step drop-off in Funnel & cohorts
+(see [admin analytics](admin-analytics.md#drop-off-from-landing-to-payment)); its funnel table
+still counts database facts only (signups, sheets, models, purchases).
 
 | Event                                | Where                                                                                                                      | Properties                               | Purpose                                                                                                   |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
