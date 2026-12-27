@@ -25,7 +25,7 @@ Dos preguntas te dicen cuál te conviene:
 - **¿Puedes describirlo con cilindros, cajas y medidas?** Pide código.
 - **¿Existe y puedes hacerle una foto?** Usa una herramienta conectada o sube tú la foto a una de imagen a 3D.
 
-Si has contestado que no a las dos, el objeto todavía es una idea. Para eso sirve la imagen.
+Si has contestado que no a las dos, el objeto todavía es una idea. Para eso sirve la imagen. Si ya lo has dibujado a mano, mira [cómo escanear el dibujo y llevarlo a 3D](/es/guias/boceto-a-modelo-3d).
 
 ![Una misma petición al asistente se divide en tres caminos: código que un programa ejecuta para crear un archivo 3D, una imagen de referencia que otra herramienta convierte en modelo y una herramienta 3D conectada que devuelve el modelo](diagram:assistant-3d-routes "Diagrama, no una captura: la misma petición y lo que tienes al final de cada camino.")
 

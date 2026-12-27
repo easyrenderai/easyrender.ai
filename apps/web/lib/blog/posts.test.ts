@@ -140,6 +140,11 @@ describe('what a post carries besides its text', () => {
     expect(body).toBe('Before.\n\nAfter.');
   });
 
+  it('leaves no editor note behind when removing one note joins two halves into another', () => {
+    const { body } = parsed({}, 'Before.\n\n<!-<!-- a -->- hidden -->\n\nAfter.');
+    expect(body).toBe('Before.\n\nAfter.');
+  });
+
   it('reads the FAQ section as plain question and answer pairs', () => {
     const faq = faqFromBody(
       [

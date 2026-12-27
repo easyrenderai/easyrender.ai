@@ -25,7 +25,7 @@ Per scegliere la strada bastano due domande:
 - **Riesci a descriverlo con cilindri, parallelepipedi e misure?** Chiedi il codice.
 - **Esiste, e puoi fotografarlo?** Usa uno strumento collegato, oppure carica tu la foto in uno strumento da immagine a 3D.
 
-Se rispondi no a entrambe, l’oggetto è ancora un’idea. È lì che serve il disegno.
+Se rispondi no a entrambe, l’oggetto è ancora un’idea. È lì che serve il disegno. Se l’hai già disegnato a mano, guarda [come scansionare il disegno e portarlo in 3D](/it/guide/da-schizzo-a-modello-3d).
 
 ![Una richiesta a un assistente si divide in tre strade: il codice che un programma esegue per creare un file 3D, un’immagine di riferimento che uno strumento da immagine a 3D trasforma in modello e uno strumento 3D collegato che restituisce il modello](diagram:assistant-3d-routes "Schema, non uno screenshot: la stessa richiesta, e che cosa ti ritrovi in mano alla fine di ogni strada.")
 

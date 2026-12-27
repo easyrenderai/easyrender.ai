@@ -22,7 +22,7 @@ A vase or a lamp is mostly one closed shape. Furniture is a set of parts with ai
 
 Furniture also has a back that buyers care about. A sofa that will stand in the middle of a room, or a dining chair seen from behind at the table, has to look finished from every side. A single photo shows at most two faces, so the rest is predicted, and that is what you review.
 
-The general method for any object is in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos). This guide covers what changes for sofas, chairs, tables and cabinets.
+The general method for any object is in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos). This guide covers what changes for sofas, chairs, tables and cabinets. If the piece is still only a drawing, see how to [turn a furniture sketch into a 3D model](/learn/sketch-to-3d-model) instead.
 
 ## What must the photo show for each type of furniture?
 

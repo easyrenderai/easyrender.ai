@@ -22,7 +22,7 @@ Un vase ou une lampe forme surtout un volume fermé. Un meuble est un assemblage
 
 Le meuble a aussi un dos qui compte pour l’acheteur. Un canapé placé au milieu d’un salon, ou une chaise vue de dos autour de la table, doit paraître fini de tous les côtés. Une seule photo montre au mieux deux faces : le reste est prédit, et c’est précisément ce que tu vérifies.
 
-La méthode générale, pour tout objet, se trouve dans [créer un modèle 3D à partir de photos](/fr/guides/creer-un-modele-3d-a-partir-de-photos). Ce guide couvre ce qui change pour les canapés, les chaises, les tables et les meubles de rangement.
+La méthode générale, pour tout objet, se trouve dans [créer un modèle 3D à partir de photos](/fr/guides/creer-un-modele-3d-a-partir-de-photos). Ce guide couvre ce qui change pour les canapés, les chaises, les tables et les meubles de rangement. Si le meuble n’est encore qu’un croquis, commence par [transformer un croquis de meuble en modèle 3D](/fr/guides/croquis-en-modele-3d).
 
 ## Que doit montrer la photo pour chaque type de meuble ?
 

@@ -18,7 +18,7 @@ Tu peux créer un modèle 3D de cinq façons : le modéliser dans Blender, utili
 
 ## Quelle méthode choisir ?
 
-Si l'objet n'existe pas encore, construis-le dans un logiciel ou fais appel à un artiste. S'il existe et se trouve devant toi, scanne-le. Si tu n'en as qu'une photo, utilise l'image-vers-3D.
+Si l'objet n'existe pas encore, construis-le dans un logiciel ou fais appel à un artiste. S'il existe et se trouve devant toi, scanne-le. Si tu n'as qu'une photo ou un dessin, utilise l'image-vers-3D.
 
 ![Arbre de décision : objet inexistant, logiciel ou artiste ; seulement une photo, IA image-vers-3D ; objet accessible, LiDAR pour les grandes formes simples ou photogrammétrie pour les détails](diagram:method-decision-tree "Les trois questions qui guident le choix dans le tableau suivant. Un artiste 3D convient aussi chaque fois que le modèle doit être exact.")
 
@@ -88,6 +88,8 @@ Avance lentement à distance régulière dans une pièce bien éclairée : la pr
 L'IA peut partir d'une photo, en image-vers-3D, ou d'une description écrite, en texte-vers-3D. La première conserve l'aspect d'un produit réel. La seconde invente un objet : utile pour un concept, inadapté pour représenter ce que tu vends.
 
 Dans tous les outils, pars d'une photo nette de l'objet entier sur fond uni, puis vérifie les côtés hors champ avant de garder le résultat. Les étapes figurent dans [la modélisation 3D à partir d'une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos).
+
+Si l'objet n'existe que sur papier, le guide pour [passer d'un croquis à un modèle 3D](/fr/guides/croquis-en-modele-3d) explique quelle vue dessiner, comment la numériser et quand il vaut mieux le décalquer toi-même que passer par l'IA.
 
 Un assistant comme ChatGPT, c'est un autre cas. [ChatGPT peut-il créer un modèle 3D ?](/fr/guides/chatgpt-modele-3d) présente les trois façons dont il peut t'aider, et explique pourquoi un script convient mieux à une étagère toute simple qu'à un fauteuil rembourré.
 

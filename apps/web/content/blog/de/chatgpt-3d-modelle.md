@@ -25,7 +25,7 @@ Zwei Fragen entscheiden über den Weg:
 - **Lässt es sich mit Zylindern, Quadern und Maßen beschreiben?** Dann lass dir Code schreiben.
 - **Gibt es das Objekt, und kannst du es fotografieren?** Dann nimm ein verbundenes Tool oder lade das Foto selbst in ein Bild-zu-3D-Tool hoch.
 
-Lautet die Antwort zweimal Nein, ist das Objekt noch eine Idee. Dafür ist die Zeichnung da.
+Lautet die Antwort zweimal Nein, ist das Objekt noch eine Idee. Dafür ist die Zeichnung da. Hast du es schon von Hand gezeichnet, lies, [wie du die Zeichnung scannst und in 3D umsetzt](/de/ratgeber/zeichnung-in-3d-umwandeln).
 
 ![Eine Anfrage an einen Assistenten teilt sich in drei Wege: Code, den ein Programm ausführt und so eine 3D-Datei erzeugt, ein Referenzbild, aus dem ein Bild-zu-3D-Tool ein Modell macht, und ein verbundenes 3D-Tool, das das Modell liefert](diagram:assistant-3d-routes "Schema, kein Screenshot: dieselbe Anfrage und was du am Ende jedes Weges in der Hand hast.")
 

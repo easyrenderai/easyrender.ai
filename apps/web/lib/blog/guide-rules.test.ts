@@ -15,7 +15,7 @@ import {
   schemaImage,
 } from './images';
 import { heroSource, Markdown, parseBlocks, sections } from './markdown';
-import { type BlogPost, readPosts, withoutCode } from './posts';
+import { type BlogPost, readPosts, removeAll, withoutCode } from './posts';
 
 // Stage 5 of the blog pipeline (docs/blog/PIPELINE.md): the rules every guide is built to, checked
 // on every push so a guide that skips one cannot be merged. They apply to every guide in every
@@ -62,11 +62,12 @@ const textOnly = (body: string) =>
     .join('\n');
 
 const decode = (html: string) =>
-  html
+  removeAll(
     // A closing block tag is a space in the reading order. Stripping it with nothing joins
     // two FAQ paragraphs into one word, so a multi-paragraph answer never matches.
-    .replace(/<\/(p|li|h[1-6]|blockquote|figcaption)>/gi, ' ')
-    .replace(/<[^>]+>/g, '')
+    html.replace(/<\/(p|li|h[1-6]|blockquote|figcaption)>/gi, ' '),
+    /<[^>]+>/g,
+  )
     .replace(/&#x27;|&#39;/g, "'")
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, '&')
