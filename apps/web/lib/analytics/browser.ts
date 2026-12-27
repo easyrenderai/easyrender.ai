@@ -34,6 +34,10 @@ let firstTouch: Attribution | null = null;
 let landingUrl = '';
 let testCountry: string | null = null;
 let hasLanding = false;
+// What this document already reported. Permission to keep an id swaps the SDK instance, and the new
+// one reports the same landing and page again under another id: those copies carry `is_repeat`.
+let hasSentLanding = false;
+let lastPageview: { path: string; hasIdentity: boolean } | null = null;
 let posthog: PostHog | null = null;
 let cookielessPosthog: PostHog | null = null;
 let consentedPosthog: PostHog | null = null;
@@ -94,6 +98,17 @@ export function beforeSend<T extends { event?: string; properties: Record<string
   if (event.properties.token === process.env.NEXT_PUBLIC_POSTHOG_KEY)
     properties.token = event.properties.token;
   return { ...event, properties };
+}
+/** Marks a page this document already reported from its other SDK instance. */
+function markRepeatPageview<T extends { event?: string; properties: Record<string, unknown> }>(
+  event: T,
+  hasIdentity: boolean,
+): T {
+  if (event.event !== '$pageview') return event;
+  const path = window.location.pathname;
+  const isRepeat = lastPageview?.path === path && lastPageview.hasIdentity !== hasIdentity;
+  lastPageview = { path, hasIdentity };
+  return isRepeat ? { ...event, properties: { ...event.properties, is_repeat: true } } : event;
 }
 export function initializeGa(id: string) {
   // The beforeInteractive bootstrap owns consent defaults, the queue and the only loader.
@@ -403,7 +418,7 @@ export async function setBrowserTools(
             !isMailingTokenLocation(window.location.href) &&
             (event.event !== '$snapshot' ||
               (hasIdentityPermission && isSessionReplayEnabled && allowsSessionReplay()))
-            ? beforeSend(event)
+            ? markRepeatPageview(beforeSend(event), hasIdentityPermission)
             : null;
         },
       },
@@ -450,7 +465,9 @@ export async function setBrowserTools(
         landing_type: landingType,
         ...Object.fromEntries(UTM_KEYS.map((key) => [key, a?.[key] ?? null])),
         referrer_host: referrerHost,
+        ...(hasSentLanding ? { is_repeat: true } : {}),
       });
+      hasSentLanding = true;
     }
   }
 }
