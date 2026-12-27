@@ -3308,6 +3308,7 @@
       "change": "Changer",
       "privacy": "Ton fichier reste sur ton appareil. Rien n'est envoyé.",
       "targetLabel": "Convertir en",
+      "missingMaterials": "Cet OBJ garde ses couleurs dans un fichier que tu n'as pas déposé : {files}. Dépose-les ensemble, ou convertis-le quand même sans ces couleurs.",
       "convert": "Convertir en {format}",
       "steps": {
         "reading": "Lecture du fichier",
