@@ -160,7 +160,7 @@ Si tu as déjà créé le [modèle 3D](/fr/guides/comment-faire-un-modele-3d) du
 
 Dans le tableur, note 1 dans **Produits**, 9 dans **Vues par produit** et 0 comme prix par image. Mets ce que te coûtent les crédits dans **Frais de séance**, et ton temps de vérification dans **Tes heures**, avec son **Coût horaire**. Dans **Images validées**, note le nombre de vues que tu publieras.
 
-**Garde une vraie photo pour Etsy.** La plateforme demande [au moins une photo non retouchée](https://help.etsy.com/hc/fr/articles/115015663347) de l’article réel dans chaque fiche, avec quelques exceptions.
+**Garde une vraie photo pour Etsy.** La plateforme demande [au moins une photo non retouchée](https://help.etsy.com/hc/fr/articles/115015663347) de l’article réel dans chaque fiche, avec quelques exceptions. Google, Amazon et Meta ont [leurs propres règles pour les images d’IA](/fr/guides/mention-image-generee-par-ia#que-demandent-google-amazon-etsy-et-meta-pour-les-images-d-ia).
 
 Si le produit existe en beaucoup de coloris, compare aussi avec le [rendu 3D de produit](/fr/guides/rendu-3d-produit) : tu paies le modèle une seule fois, et chaque coloris est une image de plus.
 

@@ -162,7 +162,7 @@ Hast du das [3D-Modell](/de/ratgeber/3d-modell-erstellen) des Produkts schon bei
 
 Im Kostenblatt trägst du 1 bei **Produkte** ein, 9 bei **Ansichten pro Produkt** und 0 als Preis pro Bild. Was dich die Credits kosten, kommt in **Grundgebühr**, deine Zeit zum Prüfen in **Deine Stunden**, mit ihren Kosten pro Stunde. Bei **Freigegebene Bilder** stehen die Ansichten, die du veröffentlichst.
 
-**Halt für Etsy ein echtes Foto bereit.** Etsy verlangt auf jeder Artikelseite [mindestens ein unbearbeitetes Foto](https://help.etsy.com/hc/de/articles/115015663347) des tatsächlichen Artikels, mit einigen Ausnahmen.
+**Halt für Etsy ein echtes Foto bereit.** Etsy verlangt auf jeder Artikelseite [mindestens ein unbearbeitetes Foto](https://help.etsy.com/hc/de/articles/115015663347) des tatsächlichen Artikels, mit einigen Ausnahmen. Google, Amazon und Meta haben [eigene Regeln für KI-Bilder](/de/ratgeber/ki-produktbilder-kennzeichnen#was-verlangen-google-amazon-etsy-und-meta-bei-ki-bildern).
 
 Gibt es das Produkt in vielen Farben, vergleich auch mit einer [3D-Produktvisualisierung](/de/ratgeber/3d-produktvisualisierung): Das Modell bezahlst du einmal, und jede Farbe ist ein weiteres Bild.
 

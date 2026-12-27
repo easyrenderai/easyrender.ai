@@ -82,6 +82,8 @@ Google Merchant Center indica que [todas las imágenes creadas con IA generativa
 
 El vocabulario de IPTC distingue los dos casos más habituales. [Sus definiciones](https://cv.iptc.org/newscodes/digitalsourcetype/) reservan «Created using Generative AI» para una imagen generada por completo y «Edited using Generative AI» para el relleno generativo sobre una foto real. Elige en tu editor la exportación que conserve esos campos.
 
+[Qué valor escribir en los metadatos de IA](/es/guias/etiquetar-imagenes-generadas-con-ia#que-metadatos-deben-llevar-las-imagenes-de-producto-generadas-con-ia) depende de cómo se hizo la imagen. Un producto real sobre un fondo generado es un caso aparte, y algunas herramientas borran el campo al cambiar el tamaño o el formato.
+
 Deja fuera de la foto principal los objetos generados, porque parecen productos que se venden con el tuyo. Una escena con un jarrón y una alfombra va más abajo en la galería, y la principal enseña solo lo que hay en la caja.
 
 ## ¿Qué falla en las imágenes de producto con IA y cómo se arregla?
@@ -122,4 +124,4 @@ Sí. Hay herramientas que dibujan ángulos, escenas y recortes nuevos a partir d
 
 ### ¿Cómo indico a los clientes que una imagen está hecha con IA?
 
-Conserva los metadatos de IA en el archivo y sigue las reglas de cada marketplace. En tu propia tienda, basta con una nota breve bajo la foto de ambiente, del tipo «escena recreada, producto fotografiado aparte». Nunca presentes una vista generada como si fuera una fotografía.
+Conserva los metadatos de IA en el archivo y sigue las reglas de cada marketplace. En tu tienda, nosotros pondríamos una nota breve junto a la imagen, como «Producto real, fondo generado con IA». [Qué imágenes necesitan ese aviso](/es/guias/etiquetar-imagenes-generadas-con-ia) depende de si la IA cambió el entorno o el propio producto. Nunca presentes una vista generada como una fotografía.

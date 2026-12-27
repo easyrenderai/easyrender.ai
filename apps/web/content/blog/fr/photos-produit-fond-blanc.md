@@ -74,6 +74,8 @@ Contrôle chaque masque sur un calque gris moyen ou sombre, à pleine taille. Un
 
 Garde une ombre de contact douce sous la base, sauf si un canal demande autre chose. Sans elle, une chaise sur blanc pur a l’air collée, et l’acheteur ne voit plus où les pieds touchent le sol.
 
+Éclaircir le fond que tu as photographié, c’est une simple retouche. Si un outil d’IA génère un nouveau fond, en revanche, [signale-le dans les métadonnées du fichier](/fr/guides/mention-image-generee-par-ia#comment-verifier-et-ecrire-les-metadonnees-d-ia-d-une-image).
+
 ## Comment exporter pour chaque canal ?
 
 Conserve l’original non retouché avec les notes de lumière et de cadrage, et exportes-en une copie par canal. Un JPEG carré de 2048 pixels de côté, en sRGB, suit la recommandation de Shopify et dépasse le seuil de zoom d’Amazon, plus de 1 000 pixels.

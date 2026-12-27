@@ -82,6 +82,8 @@ Google Merchant Center states that [all images created using generative AI must 
 
 The IPTC vocabulary separates the two cases you meet most. [Its definitions](https://cv.iptc.org/newscodes/digitalsourcetype/) describe "Created using Generative AI" for a fully generated image and "Edited using Generative AI" for inpainting or outpainting on a real photo. Pick the export settings in your editor that keep these fields.
 
+[Which AI metadata value to write](/learn/label-ai-generated-product-images#what-metadata-should-ai-generated-product-images-carry) depends on how the image was made. A real product on a generated background is a case of its own, and some tools drop the field when they resize or convert the image.
+
 Keep generated props out of the main image, because they read as products sold together with yours. A styled scene with a vase and a rug belongs further down the gallery, with a main image that shows only what is in the box.
 
 ## What goes wrong with AI product images, and how do you fix it?
@@ -122,4 +124,4 @@ Yes. Tools can draw extra angles, scenes and crops from a single photo. Sides th
 
 ### How do I label AI images for customers?
 
-Keep the AI metadata in the file and follow each marketplace's own disclosure rules. On your own store, a short note such as "styled scene, product photographed separately" under a lifestyle image is enough for most catalogues. Never label a generated view as a photograph.
+Keep the AI metadata in the file and follow each marketplace's own disclosure rules. On your own store, we'd put a short note next to the image, such as "Real product, AI-generated background". [Which images need that label](/learn/label-ai-generated-product-images) depends on whether AI changed the surroundings or the product itself. Never label a generated view as a photograph.

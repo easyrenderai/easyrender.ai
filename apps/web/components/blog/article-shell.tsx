@@ -98,7 +98,7 @@ export async function ArticleShell({
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground tabular-nums">
             {t('post.readingTime', { minutes: readingMinutes(body) })}
           </p>
-          <h1 className="mt-5 text-4xl font-semibold tracking-tighter text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-4xl font-semibold tracking-tighter text-balance wrap-break-word max-sm:[&:lang(de)]:text-3xl sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">

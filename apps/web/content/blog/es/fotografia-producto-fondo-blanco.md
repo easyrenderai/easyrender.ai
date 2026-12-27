@@ -74,6 +74,8 @@ Revisa cada máscara sobre una capa gris media u oscura a tamaño completo. Un h
 
 Conserva una sombra de contacto suave bajo la base salvo que un canal pida quitarla. Sin ella, una silla sobre blanco puro parece pegada encima y el comprador pierde la referencia de dónde tocan el suelo las patas.
 
+Aclarar el fondo que fotografiaste es un retoque normal. Si lo que haces es generar un fondo nuevo con una herramienta de IA, [indícalo en los metadatos del archivo](/es/guias/etiquetar-imagenes-generadas-con-ia#como-compruebas-y-escribes-los-metadatos-de-ia-de-una-imagen).
+
 ## Exporta para cada destino
 
 Guarda el original sin tocar con las notas de luz y encuadre, y exporta desde él una copia por canal. Un JPEG cuadrado de 2048 píxeles por lado, en sRGB, coincide con la recomendación de Shopify y supera el tamaño de zoom de Amazon, de más de 1.000 píxeles.

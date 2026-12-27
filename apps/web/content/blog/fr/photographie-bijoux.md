@@ -125,7 +125,7 @@ Merchant Center rejette aussi les bordures, les filigranes et les textes promoti
 
 Sur ta propre boutique, le poids de la page compte autant que les pixels. Le [guide de photographie produit de Shopify](https://help.shopify.com/fr/manual/products/product-media/product-photography) conseille de viser des images produit d’environ 200 Ko au maximum : exporte une copie compressée pour la page et garde l’original en pleine taille pour le zoom et les places de marché.
 
-Si tu retouches avec un outil génératif, Merchant Center exige que l’image garde ses métadonnées d’IA, alors ne supprime pas les champs IPTC à l’export. Notre guide sur la [photo produit par IA](/fr/guides/photo-produit-ia) explique quelles retouches par IA tu peux publier sans risque pour un produit comme une bague.
+Si tu retouches avec un outil génératif, Merchant Center exige que l’image garde ses métadonnées d’IA, alors ne supprime pas les champs IPTC à l’export. Une photo retouchée ainsi a [sa propre valeur dans les métadonnées](/fr/guides/mention-image-generee-par-ia#quelles-metadonnees-doit-contenir-une-image-produit-generee-par-ia), différente de celle d’une image entièrement dessinée par l’IA. Notre guide sur la [photo produit par IA](/fr/guides/photo-produit-ia) explique quelles retouches par IA tu peux publier sans risque pour un produit comme une bague.
 
 ## Une photo de bijou peut-elle devenir un modèle 3D ?
 

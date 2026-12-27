@@ -162,7 +162,7 @@ Si ya creaste con nosotros el [modelo 3D](/es/guias/como-hacer-un-modelo-3d) del
 
 En la hoja, escribe 1 en **Productos**, 9 en **Vistas por producto** y 0 como precio por imagen. Pon lo que te cuestan los créditos en **Cuota de sesión**, y el tiempo de revisión en **Tus horas**, con su coste por hora. En **Imágenes aprobadas**, apunta las vistas que vas a publicar.
 
-**Guarda una foto real para Etsy.** Etsy pide [al menos una foto sin editar](https://help.etsy.com/hc/es/articles/115015663347) del artículo real en cada anuncio, con algunas excepciones.
+**Guarda una foto real para Etsy.** Etsy pide [al menos una foto sin editar](https://help.etsy.com/hc/es/articles/115015663347) del artículo real en cada anuncio, con algunas excepciones. Google, Amazon y Meta tienen [sus propias normas para las imágenes con IA](/es/guias/etiquetar-imagenes-generadas-con-ia#que-piden-google-amazon-etsy-y-meta-a-las-imagenes-con-ia).
 
 Si el producto viene en muchos colores, compara también con un [render de producto](/es/guias/render-de-producto): el modelo se paga una vez, y cada color es una imagen más.
 

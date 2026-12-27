@@ -80,6 +80,8 @@ Cada foto de la galería tiene que tener una tarea. Una galería que repite la f
 
 En cuanto a los archivos, Shopify recomienda [2048 × 2048 píxeles para las imágenes cuadradas](https://help.shopify.com/es/manual/products/product-media/product-media-types) y admite hasta 5000 × 5000. Desde el 31 de enero de 2027, Google Merchant Center pide [al menos 500 × 500 píxeles y hasta 10 imágenes adicionales](https://support.google.com/merchants/answer/7052112?hl=es) por producto, un buen tope para la galería que envías a los anuncios de Shopping.
 
+Si la IA generó la estancia que rodea al mueble, Merchant Center pide además metadatos que lo indiquen. [Un aviso visible junto a la imagen](/es/guias/etiquetar-imagenes-generadas-con-ia#donde-va-el-aviso-de-ia-en-la-ficha-de-producto) es otra cuestión, y depende de qué cambió la IA.
+
 ![Cuatro vistas de la misma butaca giratoria tapizada en gris sobre un suelo gris: de frente, de tres cuartos, de lado y por detrás](/blog/figures/furniture-product-page-best-practices/swivel-chair-gallery.webp "El modelo de la butaca giratoria de Easy Render renderizado en Blender 5.2.3 de frente, de tres cuartos, de lado y por detrás, con una sola luz y la cámara a la misma altura: la secuencia con la que abre una galería.")
 
 Renderizamos esas cuatro vistas a partir del modelo de la butaca giratoria de nuestro escaparate, como se fotografía una galería en estudio: una luz, la cámara a la misma altura y la butaca girada entre toma y toma. La trasera se gana su sitio, porque una butaca giratoria en un salón se ve desde todos los lados.

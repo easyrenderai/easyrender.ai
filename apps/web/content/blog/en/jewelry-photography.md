@@ -119,7 +119,7 @@ Shoot large and export a copy per channel. Google Merchant Center accepts JPEG, 
 
 On your own store, page weight matters as much as pixels. [Shopify's photography guide](https://help.shopify.com/en/manual/products/product-media/product-photography) suggests aiming for product images no larger than about 200 KB, so export a compressed copy for the page and keep the full-size master for zoom and marketplaces.
 
-If you retouch with a generative tool, Merchant Center requires the image to keep its AI metadata, so do not strip the IPTC fields on export. [AI product photography](/learn/ai-product-photography) covers which AI edits are safe to publish for a product like a ring.
+If you retouch with a generative tool, Merchant Center requires the image to keep its AI metadata, so do not strip the IPTC fields on export. A photo edited that way has [its own metadata value](/learn/label-ai-generated-product-images#what-metadata-should-ai-generated-product-images-carry), different from an image AI drew whole. [AI product photography](/learn/ai-product-photography) covers which AI edits are safe to publish for a product like a ring.
 
 ## Can a jewelry photo become a 3D model?
 

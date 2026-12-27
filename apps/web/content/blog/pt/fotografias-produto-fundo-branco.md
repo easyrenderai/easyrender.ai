@@ -74,6 +74,8 @@ Revê cada máscara sobre uma camada cinzenta média ou escura, em tamanho real.
 
 Mantém uma sombra de contacto suave junto à base, a não ser que um canal peça outra coisa. Sem ela, uma cadeira sobre branco puro parece colada, e o cliente deixa de ver onde as pernas tocam no chão.
 
+Aclarar o fundo que fotografaste é simples retoque. Se, em vez disso, uma ferramenta de IA gerar um fundo novo, [indica-o nos metadados do ficheiro](/pt/guias/rotular-imagens-geradas-por-ia#como-verificas-e-escreves-os-metadados-de-ia-numa-imagem).
+
 ## Como exportar para cada canal?
 
 Guarda o original sem retoque com as notas de luz e enquadramento, e exporta a partir dele uma cópia por canal. Um JPEG quadrado de 2048 píxeis de lado, em sRGB, segue a recomendação da Shopify e ultrapassa o limite de zoom da Amazon, de mais de 1000 píxeis.

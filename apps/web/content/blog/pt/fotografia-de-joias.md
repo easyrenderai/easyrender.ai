@@ -121,7 +121,7 @@ Fotografa em tamanho grande e exporta uma cópia por canal. O Google Merchant Ce
 
 Na tua própria loja, o peso da página conta tanto como os píxeis. O [guia de fotografia da Shopify](https://help.shopify.com/en/manual/products/product-media/product-photography) sugere imagens de produto até cerca de 200 KB, por isso exporta uma cópia comprimida para a página e guarda o original em tamanho grande para o zoom e para os marketplaces.
 
-Se retocares com uma ferramenta generativa, o Merchant Center exige que a imagem mantenha os metadados de IA, por isso não apagues os campos IPTC ao exportar. A [fotografia de produto com IA](/pt/guias/fotografia-de-produto-com-ia) explica que edições com IA podes publicar sem risco num produto como um anel.
+Se retocares com uma ferramenta generativa, o Merchant Center exige que a imagem mantenha os metadados de IA, por isso não apagues os campos IPTC ao exportar. Uma fotografia editada dessa forma tem [o seu próprio valor nos metadados](/pt/guias/rotular-imagens-geradas-por-ia#que-metadados-devem-ter-as-imagens-de-produto-geradas-por-ia), diferente do de uma imagem desenhada toda por IA. A [fotografia de produto com IA](/pt/guias/fotografia-de-produto-com-ia) explica que edições com IA podes publicar sem risco num produto como um anel.
 
 ## Uma fotografia de joia pode dar um modelo 3D?
 

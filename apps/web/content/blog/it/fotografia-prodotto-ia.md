@@ -82,6 +82,8 @@ Google Merchant Center stabilisce che [tutte le immagini create con l’IA gener
 
 Il vocabolario IPTC distingue i due casi che incontri più spesso. Le [sue definizioni](https://cv.iptc.org/newscodes/digitalsourcetype/) usano "Created using Generative AI" per un’immagine generata da zero e "Edited using Generative AI" per inpainting o outpainting su una foto reale. Scegli nel tuo editor le impostazioni di esportazione che conservano questi campi.
 
+[Quale valore IA scrivere nei metadati](/it/guide/etichettare-immagini-generate-con-ia#quali-metadati-devono-avere-le-immagini-prodotto-generate-con-ia) dipende da come è stata fatta l’immagine. Un prodotto reale su sfondo generato è un caso a parte, e alcuni strumenti eliminano il campo quando ridimensionano o convertono l’immagine.
+
 Tieni gli oggetti generati fuori dall’immagine principale, perché sembrano prodotti venduti insieme al tuo. Una scena curata con un vaso e un tappeto va più in basso nella galleria, con un’immagine principale che mostra solo ciò che c’è nella scatola.
 
 ## Che cosa va storto con le immagini prodotto IA, e come lo risolvi?
@@ -124,4 +126,4 @@ Sì. Gli strumenti possono disegnare angolazioni extra, ambientazioni e ritagli 
 
 ### Come segnalo ai clienti le immagini IA?
 
-Conserva i metadati IA nel file e segui le regole di dichiarazione di ogni marketplace. Sul tuo negozio basta, per la maggior parte dei cataloghi, una breve nota come "scena ambientata, prodotto fotografato a parte" sotto un’immagine d’ambiente. Non presentare mai una vista generata come una fotografia.
+Conserva i metadati IA nel file e segui le regole di dichiarazione di ogni marketplace. Sul tuo negozio, noi metteremmo una nota accanto all’immagine, come «Prodotto reale, sfondo generato con IA». [Quali immagini hanno bisogno di quell’avviso](/it/guide/etichettare-immagini-generate-con-ia) dipende da che cosa ha cambiato l’IA: ciò che sta intorno o il prodotto. Non presentare mai una vista generata come una fotografia.

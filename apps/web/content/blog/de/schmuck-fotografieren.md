@@ -121,7 +121,7 @@ Fotografier groß und exportier pro Kanal eine Kopie. Google Merchant Center nim
 
 Im eigenen Shop zählt das Seitengewicht so viel wie die Pixel. [Shopifys Leitfaden zur Produktfotografie](https://help.shopify.com/de/manual/products/product-media/product-photography) empfiehlt Produktbilder von höchstens etwa 200 KB, also exportierst du eine komprimierte Kopie für die Seite und behältst die Datei in voller Größe für Zoom und Marktplätze.
 
-Retuschierst du mit einem generativen Werkzeug, verlangt Merchant Center, dass das Bild seine KI-Metadaten behält, also entfern beim Export nicht die IPTC-Felder. Welche KI-Bearbeitungen du bei einem Produkt wie einem Ring bedenkenlos veröffentlichen kannst, zeigt [KI-Produktfotografie](/de/ratgeber/ki-produktfotografie).
+Retuschierst du mit einem generativen Werkzeug, verlangt Merchant Center, dass das Bild seine KI-Metadaten behält, also entferne beim Export nicht die IPTC-Felder. Ein so bearbeitetes Foto hat [einen eigenen Metadatenwert](/de/ratgeber/ki-produktbilder-kennzeichnen#welche-metadaten-gehoren-in-ki-produktbilder), einen anderen als ein Bild, das KI ganz gezeichnet hat. Welche KI-Bearbeitungen du bei einem Produkt wie einem Ring bedenkenlos veröffentlichen kannst, zeigt [KI-Produktfotografie](/de/ratgeber/ki-produktfotografie).
 
 ## Kann aus einem Schmuckfoto ein 3D-Modell werden?
 

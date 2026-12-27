@@ -288,6 +288,9 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   // Its worksheet is /blog/files/product-photo-cost-worksheet-{locale}.xlsx, one file per language.
   '/blog/illustrations/product-photography-cost/hero.webp': { width: 1280, height: 720 },
 
+  // Leather luggage tag modelled in Blender for this guide (docs/blog/drafts/evidence/label-ai-product-images).
+  '/blog/illustrations/label-ai-product-images/hero.webp': { width: 1280, height: 720 },
+
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
   // with blog heroes. Registered here so Markdown can render them.
@@ -377,6 +380,9 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'light-setup',
   'photo-order-cost',
   'price-tiers',
+  'ai-label-decision',
+  'metadata-export-path',
+  'visible-label-example',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 

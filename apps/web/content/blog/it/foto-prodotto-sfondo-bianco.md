@@ -74,6 +74,8 @@ Controlla ogni maschera su un livello grigio medio o scuro, a dimensione piena. 
 
 Lascia un’ombra di contatto morbida sotto la base, a meno che un canale non chieda altro. Senza, una sedia su bianco puro sembra incollata e chi compra non capisce più dove le gambe toccano il pavimento.
 
+Schiarire il fondale che hai fotografato è un semplice ritocco. Se invece uno strumento di IA genera uno sfondo nuovo, [scrivilo nei metadati del file](/it/guide/etichettare-immagini-generate-con-ia#come-controllare-e-scrivere-i-metadati-ia-in-un-immagine).
+
 ## Come esportare per ogni canale?
 
 Conserva l’originale non ritoccato con le note su luce e inquadratura, ed esporta da lì una copia per canale. Un JPEG quadrato da 2048 pixel per lato, in sRGB, segue il consiglio di Shopify e supera la soglia di zoom di Amazon, oltre 1.000 pixel.
