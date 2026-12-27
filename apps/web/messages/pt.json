@@ -3308,6 +3308,7 @@
       "change": "Alterar",
       "privacy": "O teu ficheiro fica no teu dispositivo. Nada é enviado.",
       "targetLabel": "Converter para",
+      "missingMaterials": "Este OBJ guarda as cores num ficheiro que não largaste: {files}. Larga-os juntos ou converte-o mesmo assim, sem essas cores.",
       "convert": "Converter para {format}",
       "steps": {
         "reading": "A ler o ficheiro",

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { extensionOf, resourceName, type ViewerFormat } from './formats';
+import { extensionOf, missingMaterialFiles, resourceName, type ViewerFormat } from './formats';
+import { materialsOf } from './stats';
 
 // Parses the dropped files into a three.js object, entirely in the browser: nothing is uploaded.
 // Each loader is imported on demand, so opening a GLB never downloads the FBX parser.
@@ -21,6 +22,7 @@ export class MissingFilesError extends Error {
   }
 }
 
+const NEUTRAL = 0xb9b8b4;
 const DECODERS = '/studio/decoders';
 // A file that is referred to but was not dropped resolves to an empty body instead of a request
 // to our own server for "texture.png".
@@ -28,7 +30,7 @@ const EMPTY = 'data:application/octet-stream;base64,';
 
 function plainMaterial(geometry: THREE.BufferGeometry) {
   return new THREE.MeshStandardMaterial({
-    color: 0xb9b8b4,
+    color: NEUTRAL,
     roughness: 0.62,
     metalness: 0,
     vertexColors: geometry.hasAttribute('color'),
@@ -42,11 +44,27 @@ function fromGeometry(geometry: THREE.BufferGeometry, isPointCloud = false): THR
   if (isPointCloud) {
     return new THREE.Points(
       geometry,
-      new THREE.PointsMaterial({ color: 0xb9b8b4, vertexColors: geometry.hasAttribute('color') }),
+      new THREE.PointsMaterial({ color: NEUTRAL, vertexColors: geometry.hasAttribute('color') }),
     );
   }
   if (!geometry.hasAttribute('normal')) geometry.computeVertexNormals();
   return new THREE.Mesh(geometry, plainMaterial(geometry));
+}
+
+// A picture that was not dropped leaves an empty texture, which draws the surface black and still
+// counts as a texture. Take it off, and show the surface in the neutral colour.
+function dropEmptyTextures(object: THREE.Object3D) {
+  for (const material of materialsOf(object)) {
+    for (const [key, value] of Object.entries(material)) {
+      if (!(value instanceof THREE.Texture) || value.image) continue;
+      value.dispose();
+      Object.assign(material, { [key]: null });
+      if (key === 'map' && 'color' in material && material.color instanceof THREE.Color) {
+        material.color.set(NEUTRAL);
+      }
+      material.needsUpdate = true;
+    }
+  }
 }
 
 const text = (file: File) => file.text();
@@ -129,7 +147,9 @@ export async function loadModel(
         materials.preload();
         loader.setMaterials(materials);
       }
-      object = loader.parse(await text(main));
+      const source = await text(main);
+      object = loader.parse(source);
+      for (const name of missingMaterialFiles(source, files)) missing.add(name);
       if (!mtl) {
         object.traverse((node) => {
           const mesh = node as THREE.Mesh;
@@ -170,6 +190,7 @@ export async function loadModel(
         setTimeout(resolve, 15_000);
       });
     }
+    if (!isPending && missing.size > 0) dropEmptyTextures(object);
     return { object, animations, missing: [...missing].sort(), release };
   } catch (error) {
     release();
