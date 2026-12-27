@@ -19,6 +19,8 @@ key and a local Replicate mock (`apps/web/e2e/paid-flow/replicate-mock.ts`, enab
 - `waitForURL` matches at once if the page already has that URL: wait for the redirected response
   instead.
 - Playwright args go after `playwright test`, not after `bun run e2e`.
+- CI splits the specs over three jobs with Playwright's `--shard`, whole files at a time, each with
+  its own database. `Paid flow (e2e)` gathers them. A spec must not count on another file having run.
 
 **Why:** these cost several CI rounds when the job was added.
 **How to apply:** read this before touching `apps/web/e2e` or the e2e job. See

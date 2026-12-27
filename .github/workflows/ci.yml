@@ -178,10 +178,16 @@ jobs:
   # The paid journey in a real browser: upload, preview, sign up, buy, build, download. Replicate is
   # a local mock and checkout is the dev checkout, so nothing is charged. Not in the CI Gate yet:
   # it is a new, slow job. Move it into the Gate `needs` once it has been green for a week.
-  e2e:
-    name: Paid flow (e2e)
+  # Three machines, each with its own database and app, run a third of the browser tests each. On
+  # one machine they took 14 to 24 minutes depending on the runner, too close to the time limit.
+  e2e-shard:
+    name: Paid flow (e2e) ${{ matrix.shard }}/3
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     services:
       postgres:
         image: postgres:17
@@ -211,14 +217,29 @@ jobs:
         working-directory: apps/web
         run: bunx playwright install --with-deps chromium
       - name: Paid flow and browser specs
-        run: bun run --cwd apps/web e2e
+        working-directory: apps/web
+        run: |
+          bunx playwright test -c e2e/playwright.config.ts --shard=${{ matrix.shard }}/3
+          node e2e/assert-no-skips.mjs
       - name: Keep screenshots and the report of a failed run
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-report
+          name: e2e-report-${{ matrix.shard }}
           path: .data/e2e
           retention-days: 7
+
+  # One result for the three parts, under the name the check has always had.
+  e2e:
+    name: Paid flow (e2e)
+    if: ${{ always() }}
+    needs: e2e-shard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every part to pass
+        run: |
+          echo "parts: ${{ needs.e2e-shard.result }}"
+          [ "${{ needs.e2e-shard.result }}" = "success" ]
 
   gate:
     name: CI Gate
