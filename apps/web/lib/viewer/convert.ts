@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { type ExportedFile, exportModel } from './export';
-import { type ExportFormat, isZUpFormat, type ViewerFormat } from './formats';
+import { type ExportFormat, extensionOf, isZUpFormat, type ViewerFormat } from './formats';
 import { loadModel, MissingFilesError } from './load';
 import { materialsOf, texturesOf } from './stats';
 
@@ -32,8 +32,10 @@ export async function convertFile(
     const loaded = await loadModel(files, main, from, renderer);
     try {
       // Textures are part of what GLB, GLTF, USDZ and OBJ carry over: without them the result
-      // would silently lose its colours, so stop and name the files instead.
-      if (loaded.missing.length > 0) throw new MissingFilesError(loaded.missing);
+      // would silently lose its colours, so stop and name the files instead. An OBJ without its .mtl
+      // is still a valid model, and the converter has already said that the colours will be lost.
+      const missing = loaded.missing.filter((name) => extensionOf(name) !== 'mtl');
+      if (missing.length > 0) throw new MissingFilesError(missing);
       onStage('converting');
       // Stand a Z-up source upright, then lay the result back down for a Z-up target.
       const pivot = new THREE.Group();

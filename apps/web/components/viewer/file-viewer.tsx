@@ -417,6 +417,14 @@ export function FileViewer({ intro }: { intro: ReactNode }) {
               </div>
             </div>
             <div className="absolute inset-x-3 bottom-3 flex flex-col items-center gap-2 sm:bottom-5">
+              {state.info.missing.length > 0 && (
+                <p
+                  role="status"
+                  className="max-h-24 max-w-md overflow-y-auto rounded-md border bg-popover px-2.5 py-1.5 text-center text-xs text-popover-foreground"
+                >
+                  {t('missing', { files: state.info.missing.join(', ') })}
+                </p>
+              )}
               <div
                 role="toolbar"
                 aria-label={t('toolbar.label')}
@@ -535,11 +543,6 @@ export function FileViewer({ intro }: { intro: ReactNode }) {
 
       {isReady && (
         <div className="mx-auto max-w-5xl space-y-4 px-4 pt-6 sm:px-6">
-          {state.info.missing.length > 0 && (
-            <p role="status" className="text-sm text-muted-foreground">
-              {t('missing', { files: state.info.missing.join(', ') })}
-            </p>
-          )}
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-3">
             {stats.map(([label, value]) => (
               <div key={label} className="space-y-1 bg-card p-3">
