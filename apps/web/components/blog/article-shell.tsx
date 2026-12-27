@@ -1,11 +1,11 @@
 import '@/components/blog/editorial.css';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { ArticlePromo } from '@/components/blog/article-promo';
 import { ArticleTracking } from '@/components/blog/article-tracking';
 import { ResourceLinks } from '@/components/resource-links';
+import { SiteLink } from '@/components/site-link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { Markdown, type TocEntry, tocOf } from '@/lib/blog/markdown';
@@ -147,16 +147,16 @@ export async function ArticleShell({
               <p className="mt-3 leading-relaxed text-muted-foreground text-pretty">{ctaBody}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Button asChild size="lg">
-                  <Link href={intent.href} data-article-cta="closing">
+                  <SiteLink href={intent.href} data-article-cta="closing">
                     {nextT(intent.action)}
                     <ArrowRight />
-                  </Link>
+                  </SiteLink>
                 </Button>
                 {isInspection && (
                   <Button asChild variant="outline" size="lg">
-                    <Link href={intent.uploadHref} data-article-cta="closing">
+                    <SiteLink href={intent.uploadHref} data-article-cta="closing">
                       {nextT('upload')}
-                    </Link>
+                    </SiteLink>
                   </Button>
                 )}
               </div>
@@ -175,7 +175,7 @@ export async function ArticleShell({
                   </p>
                   <TocList entries={toc} />
                 </nav>
-                <ArticlePromo locale={locale} href={intent.href} copy={promoCopy} />
+                <ArticlePromo href={intent.href} copy={promoCopy} />
               </div>
             </aside>
           )}

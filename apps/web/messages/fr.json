@@ -337,9 +337,10 @@
     "downloadPhoto": "Télécharger la photo",
     "downloadAngles": "Télécharger la planche d’angles",
     "gate": {
-      "locked": "Aperçu prêt",
+      "locked": "Compte gratuit, sans carte",
+      "see": "Voir les neuf vues",
       "save": "Enregistrer ton aperçu",
-      "panelDescription": "Continue avec Google ou ton e-mail.",
+      "panelDescription": "Compte gratuit, sans carte bancaire. Ton aperçu y est enregistré.",
       "signIn": "Se connecter"
     },
     "prompt": "Description",
@@ -609,6 +610,8 @@
       "draftingBody": "Nous travaillons à partir de ta photo. Tu pourras ensuite vérifier la forme avant de dépenser des crédits.",
       "preview_readyTitle": "Tes vues sont prêtes",
       "preview_readyBody": "Compare la forme et les détails avec ta photo. Crée le modèle quand il te convient.",
+      "lockedTitle": "Tes neuf vues sont prêtes",
+      "lockedBody": "Crée un compte gratuit, sans carte bancaire, pour voir ton produit sous tous les angles et garder l’aperçu.",
       "renderingTitle": "Création du modèle 3D",
       "renderingBody": "Les vues deviennent géométrie et textures. Cette page se met à jour une fois le résultat prêt.",
       "readyTitle": "Ton modèle 3D est prêt",

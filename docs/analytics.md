@@ -348,18 +348,35 @@ emails, names or file names. They are not in the admin funnel, which counts data
 | Event                                | Where                                                                                                                      | Properties                               | Purpose                                                                                                   |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `try_cta_clicked`                    | A link into the try flow (`components/try-link.tsx`, header links, article CTAs)                                           | `placement`                              | Which entry point starts the free preview                                                                 |
+| `photo_upload_failed`                | Try page, a photo that did not start a preview (`apps/web/lib/upload-failure.ts`)                                          | `source`, `photo_origin`, `reason`       | Why uploads are lost between choosing a photo and the preview                                             |
 | `gate_viewed`                        | Render page, an anonymous owner's locked preview (`observeGate` in `browser.ts`)                                           | `render_id`                              | Visitors who reached the sign-up gate; once per render per tab, sent late if consent comes after the page |
 | `gate_dialog_opened`                 | Render page, the sign-up panel opened from the gate                                                                        | `render_id`, `trigger` (`save`, `build`) | Gate views that turn into a sign-up attempt, and which button                                             |
 | `build_blocked_insufficient_credits` | Render page "Add credits to build" (or the Credits link when packs are unavailable), library tile "Buy credits"            | `render_id`, `owed`, `balance`           | Signed-in owners who want a model and are short of credits                                                |
 | `ar_opened`                          | AR page "View in your room" and the viewer's own AR button (`ar_page`); the render page viewer's AR button (`render_page`) | `source`                                 | AR actually launched                                                                                      |
 | `ar_unavailable`                     | AR page, the button pressed where the browser cannot open AR                                                               | `device` (`ios`, `android`, `other`)     | Phones that miss AR                                                                                       |
 
-`placement` values: `hero` and `header` open `/try`; `header_nav` and `header_mobile` are the
-"Try" nav item on desktop and in the phone menu (also `/try`). `intro`, `closing`, `pricing`
-(pricing page and home pricing section), `ecommerce`, `article` and `render_page` (a public model,
-"Make your own") go to the home upload anchor (`#try`), whose hero button then opens `/try`, so one
-visitor can send two clicks: count users, not clicks, when chaining them. The page is in
-`$current_url`. The footer, hub, gallery and viewer tool links are not tracked.
+`placement` values: every one opens `/try` directly. `hero`, `header`, `header_nav` and
+`header_mobile` (the "Try" nav item on desktop and in the phone menu), `intro`, `how_it_works` and
+`closing` on the home, `pricing` (pricing page and home pricing section), `ecommerce`, `article`,
+`render_page` (a public model or example, "Make your own"), `hub`, `explore`, `tools` (3D viewer and
+converter), `models` (`/models` and `/evals`) and `footer`. The page is in `$current_url`.
+
+Until this change `intro`, `closing`, `pricing`, `ecommerce`, `article` and `render_page` went to the
+home upload anchor (`#try`), whose hero button then opened `/try`, so one visitor could send two
+clicks. **Total `try_cta_clicked` drops from that release on, most of all for `hero`, and that is
+not a loss of interest**: compare unique visitors, or `photo_selected` per visitor, across the
+release date. `how_it_works`, `hub`, `explore`, `tools`, `models` and `footer` were not reported
+before, except as the `hero` click that followed. Links inside the text of the guides still go to
+the home anchor and are not reported.
+
+`photo_upload_failed` has `source: 'try'`, `photo_origin` (`file`, `url`) and one `reason` from a
+closed list: `file_type`, `unreadable`, `too_large`, `too_small`, `shape`, `blank`, `address` (a
+photo handed over by address that could not be fetched), `daily_limit`, `busy` (too many at once),
+`rate_limit`, `bot_check`, `not_accepted` (refused by the photo screen or blocked), `network` (no
+answer arrived) and `server` (anything else). It never carries the file name, the address, the
+server's message or the prompt. A wrong file type is refused before `photo_selected`, so
+`file_type` with `photo_origin: 'file'` can come without that event; every other reason follows
+one. A preview that fails after it started is the server event `preview_failed`, not this one.
 
 ## Export (read only)
 

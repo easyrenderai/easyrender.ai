@@ -6,19 +6,19 @@ it('takes format and interactive comparison readers to an inspectable model', ()
     expect(landingIntent(group, 'es')).toMatchObject({
       action: 'inspect',
       href: '/r/cmwceijqd000007l23vfjeftv',
-      uploadHref: '/es#try',
+      uploadHref: '/try',
     });
   }
 });
-it('keeps creation actions localized and safely falls back for new editorial groups', () => {
+it('takes creation actions straight to the try page and safely falls back for new editorial groups', () => {
   expect(landingIntent('sell-vintage-furniture-online', 'es')).toEqual({
     key: 'commerce',
-    href: '/es#try',
+    href: '/try',
     action: 'upload',
   });
   expect(landingIntent('new-guide', 'en')).toEqual({
     key: 'photo',
-    href: '/#try',
+    href: '/try',
     action: 'upload',
   });
   expect(landingIntent('constructor', 'es').key).toBe('photo');

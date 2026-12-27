@@ -1,21 +1,20 @@
 import { AppError, getRender, isListed } from '@easyrender/core';
 import { Globe, Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
 import { AngleSheet } from '@/components/angle-sheet';
 import { ModelView } from '@/components/model-view';
 import { DATE_FORMAT, RenderDetail } from '@/components/render-detail';
 import { RenderScreen } from '@/components/render-screen';
+import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
-import type { Locale } from '@/i18n/config';
 import { currentUser, resolveViewerActor } from '@/lib/actor';
 import { TABLE_EXAMPLE } from '@/lib/marketing-examples';
 import { noindexMetadata } from '@/lib/seo/metadata';
-import { ROUTES } from '@/lib/seo/routes';
 import { absoluteUrl, SITE_NAME } from '@/lib/seo/site';
 import { findShowcase } from '@/lib/showcase';
+import { TRY_HREF } from '@/lib/site-navigation';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,11 +68,10 @@ export default async function RenderPage({ params, searchParams }: PageProps<'/r
   const { id } = await params;
   const demo = findShowcase(id);
   if (demo) {
-    const [t, format, user, locale] = await Promise.all([
+    const [t, format, user] = await Promise.all([
       getTranslations(),
       getFormatter(),
       currentUser().catch(() => null),
-      getLocale(),
     ]);
     return (
       <RenderDetail
@@ -113,10 +111,10 @@ export default async function RenderPage({ params, searchParams }: PageProps<'/r
         ]}
         actions={
           <Button className="w-full" asChild>
-            <Link href={`${ROUTES.home.paths[locale as Locale]}#try`}>
+            <TryLink href={TRY_HREF} placement="render_page">
               <Sparkles />
               {t('Render.makeYourOwn')}
-            </Link>
+            </TryLink>
           </Button>
         }
       />

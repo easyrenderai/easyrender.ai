@@ -11,6 +11,7 @@ import type { Locale } from '@/i18n/config';
 import { FAQ_KEYS } from '@/lib/faq';
 import { formatMoney } from '@/lib/price-format';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
+import { TRY_HREF } from '@/lib/site-navigation';
 import { cn } from '@/lib/utils';
 
 // A home page section in the studio layout: a two-tone statement (title, then description in
@@ -69,7 +70,7 @@ export async function Pricing() {
       <PricingExposure variant={pricing.variant} currency={pricing.currency} />
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <Button asChild>
-          <TryLink href={`${ROUTES.home.paths[locale as Locale]}#try`} placement="pricing">
+          <TryLink href={TRY_HREF} placement="pricing">
             {t('tryFree')}
           </TryLink>
         </Button>

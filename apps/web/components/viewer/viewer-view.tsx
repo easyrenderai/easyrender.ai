@@ -5,6 +5,7 @@ import { ToolIntro, ToolPage } from '@/components/viewer/tool-page';
 import type { Locale } from '@/i18n/config';
 import { postsOnTopics } from '@/lib/blog/posts';
 import { ROUTES } from '@/lib/seo/routes';
+import { TRY_HREF } from '@/lib/site-navigation';
 import { VIEWER_FORMATS } from '@/lib/viewer/formats';
 
 const FAQ_KEYS = ['formats', 'privacy', 'textures', 'glb', 'free'] as const;
@@ -73,7 +74,7 @@ export async function ViewerView({ locale }: { locale: Locale }) {
           title: t('cta.title'),
           body: t('cta.body'),
           action: t('cta.action'),
-          href: `${ROUTES.home.paths[locale]}#try`,
+          href: TRY_HREF,
         },
         faq: { title: t('faq.title'), items: faq },
       }}

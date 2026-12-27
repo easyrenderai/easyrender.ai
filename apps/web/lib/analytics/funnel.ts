@@ -15,9 +15,15 @@ export type TryCtaPlacement =
   | 'closing'
   | 'ecommerce'
   | 'article'
-  | 'render_page';
+  | 'render_page'
+  | 'how_it_works'
+  | 'hub'
+  | 'explore'
+  | 'tools'
+  | 'models'
+  | 'footer';
 
-/** The try page itself, or the home's upload anchor that leads to it. */
+/** The try page itself, or the home's upload anchor that older links still use. */
 export function isTryHref(href: string) {
   const [path, hash] = href.split('#');
   return path.split('?')[0] === '/try' || hash === 'try';

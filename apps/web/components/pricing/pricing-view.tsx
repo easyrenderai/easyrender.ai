@@ -24,6 +24,7 @@ import { postsOnTopics } from '@/lib/blog/posts';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
+import { TRY_HREF } from '@/lib/site-navigation';
 import { FAQ_ITEM_KEYS } from './faq-keys';
 
 /** Money in the visitor's language and currency: whole units without cents, the rest with two. */
@@ -120,7 +121,7 @@ export async function PricingView({ locale }: { locale: Locale }) {
           {t('description', { credits: RENDER_CREDITS })}
         </p>
         <Button size="lg" asChild>
-          <TryLink href={`${ROUTES.home.paths[locale]}#try`} placement="pricing">
+          <TryLink href={TRY_HREF} placement="pricing">
             {tPlans('tryFree')}
           </TryLink>
         </Button>

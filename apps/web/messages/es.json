@@ -337,9 +337,10 @@
     "downloadPhoto": "Descargar foto",
     "downloadAngles": "Descargar hoja de ángulos",
     "gate": {
-      "locked": "Vista previa lista",
+      "locked": "Cuenta gratis, sin tarjeta",
+      "see": "Ver las nueve vistas",
       "save": "Guardar tu vista previa",
-      "panelDescription": "Continúa con Google o con tu correo.",
+      "panelDescription": "Cuenta gratis, sin tarjeta. Tu vista previa se guarda en ella.",
       "signIn": "Iniciar sesión"
     },
     "prompt": "Prompt",
@@ -609,6 +610,8 @@
       "draftingBody": "Estamos preparando las vistas a partir de tu foto. Podrás revisarlas antes de crear el modelo 3D.",
       "preview_readyTitle": "Tus ángulos están listos para revisar",
       "preview_readyBody": "Compara la forma y los detalles con tu foto. Crea el modelo 3D cuando estés conforme con ellos.",
+      "lockedTitle": "Tus nueve vistas están listas",
+      "lockedBody": "Crea una cuenta gratis, sin tarjeta, para ver tu producto desde todos los ángulos y guardar la vista previa.",
       "renderingTitle": "Creando tu modelo 3D",
       "renderingBody": "Esta página se actualizará cuando el modelo esté listo.",
       "readyTitle": "Tu modelo 3D está listo",

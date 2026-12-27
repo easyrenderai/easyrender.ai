@@ -1,6 +1,7 @@
 import type { RenderView } from '@easyrender/core';
 import { Check, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import { useElapsed } from '@/lib/elapsed';
 import { cn } from '@/lib/utils';
 
@@ -14,20 +15,26 @@ export function RenderJourneyStatus({
   isCorrecting = false,
   isPaidSheet = false,
   isPhotoOnly = false,
+  isLocked = false,
   hasConnectionError = false,
   stageStartedAt,
   failureText,
+  action,
 }: {
   status: RenderView['status'];
   hasPreview: boolean;
   isCorrecting?: boolean;
   isPaidSheet?: boolean;
   isPhotoOnly?: boolean;
+  // The views are drawn, and the visitor needs an account to see them.
+  isLocked?: boolean;
   hasConnectionError?: boolean;
   // When the running step started (RenderView.stageStartedAt).
   stageStartedAt?: string;
   // Why a failed render failed, and whether credits came back. It takes the place of the body.
   failureText?: string;
+  // The one thing to do now. It sits right under the message, so it shows without scrolling.
+  action?: ReactNode;
 }) {
   const t = useTranslations('Render.journey');
   const isRunning = status === 'drafting' || status === 'rendering';
@@ -39,7 +46,9 @@ export function RenderJourneyStatus({
         ? 'paidSheet'
         : status === 'preview_ready' && isPhotoOnly
           ? 'photoOnly'
-          : status;
+          : status === 'preview_ready' && isLocked
+            ? 'locked'
+            : status;
   const body = stage === 'failed' ? failureText : t(`${stage}Body`);
   const current = status === 'ready' || status === 'rendering' ? 2 : 1;
   return (
@@ -48,7 +57,7 @@ export function RenderJourneyStatus({
         {(['photo', 'angles', 'model'] as const).map((key, index) => {
           const isDone =
             index === 0 ||
-            (index === 1 && hasPreview && status !== 'drafting') ||
+            (index === 1 && hasPreview && status !== 'drafting' && !isLocked) ||
             (index === 2 && status === 'ready');
           return (
             <li
@@ -102,6 +111,7 @@ export function RenderJourneyStatus({
           )}
         </div>
       </div>
+      {action}
     </section>
   );
 }

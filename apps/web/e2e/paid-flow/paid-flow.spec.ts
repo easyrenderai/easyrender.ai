@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { displayPricing } from '@easyrender/harness/pricing';
 import { expect, type Page, test } from '@playwright/test';
+import { LOCALES } from '../../i18n/config';
 import { APP_ORIGIN, MOCK_ORIGIN } from './endpoints';
 import { productPhoto } from './png';
 import type { MockRequest } from './replicate-mock';
@@ -49,10 +50,23 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
   expect(seen.filter((request) => request.method === 'POST')).toHaveLength(1);
   await page.screenshot({ path: testInfo.outputPath('1-preview.png') });
 
-  // 3. Saving the preview needs an account: one panel opens over the same page, no sign-up route.
-  await page.getByRole('button', { name: 'Save your preview' }).click();
+  // 3. Seeing the views needs an account. On a phone the button shows without scrolling, and one panel
+  // opens over the same page, no sign-up route.
+  const seeViews = page.getByRole('button', { name: 'See all nine views' });
+  const desktop = page.viewportSize() as { width: number; height: number };
+  for (const phone of [
+    { width: 375, height: 812 },
+    { width: 360, height: 640 },
+  ]) {
+    await page.setViewportSize(phone);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(seeViews).toBeInViewport({ ratio: 1 });
+  }
+  await page.setViewportSize(desktop);
+  await seeViews.click();
   const panel = page.getByRole('dialog');
   await expect(panel).toBeVisible();
+  await expect(panel).toContainText('Free account, no card');
   await page.screenshot({ path: testInfo.outputPath('1b-save-panel.png'), animations: 'disabled' });
   await panel.getByLabel('Email').fill(`paid-flow-${crypto.randomUUID()}@example.invalid`);
   await panel.getByLabel('Password').fill('paid-flow-password-123');
@@ -65,6 +79,34 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
     renders: { id: string }[];
   };
   expect(owned.renders.map((render) => render.id)).toContain(renderId);
+
+  // On a phone every pack fits inside its own button, in the six languages.
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const locale of LOCALES) {
+    await page.goto(`${app}/r/${renderId}?locale=${locale}`);
+    const prices = page.locator('[id^="payg-price-"]');
+    // `next dev` paints the button before it is interactive: press it until the packs open.
+    await expect(async () => {
+      if ((await prices.count()) === 0)
+        await page.locator('button[aria-controls="build-packs"]').click();
+      await expect(prices).toHaveCount(4, { timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+    const spilling = await prices.evaluateAll((all) =>
+      all
+        .map((price) => price.parentElement as HTMLElement)
+        .filter((button) => {
+          const box = button.getBoundingClientRect();
+          return [...button.children].some((child) => {
+            const { left, right } = child.getBoundingClientRect();
+            return left < box.left || right > box.right;
+          });
+        })
+        .map((button) => button.textContent),
+    );
+    expect(spilling, locale).toEqual([]);
+  }
+  await page.setViewportSize(desktop);
+  await page.goto(`${app}/r/${renderId}?locale=en`);
 
   // 4. No credits yet: the build button offers the packs in place, above it. No pricing page detour.
   await page.getByRole('button', { name: 'Add credits to build' }).click();

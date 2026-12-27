@@ -19,12 +19,15 @@ import {
  * only has to refresh to show the signed-in state.
  */
 export function SavePreviewDialog({
+  title,
   isOpen,
   onOpenChange,
   next,
   project,
   signInHref,
 }: {
+  /** The words of the button that opens it. */
+  title: string;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
   /** Where Google brings the visitor back to: the render page. */
@@ -38,8 +41,8 @@ export function SavePreviewDialog({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>{t('save')}</DialogTitle>
-          <DialogDescription className="sr-only">{t('panelDescription')}</DialogDescription>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{t('panelDescription')}</DialogDescription>
         </DialogHeader>
         <AuthFields
           mode="sign-up"

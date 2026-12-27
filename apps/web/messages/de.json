@@ -337,9 +337,10 @@
     "downloadPhoto": "Foto herunterladen",
     "downloadAngles": "Winkelblatt herunterladen",
     "gate": {
-      "locked": "Vorschau bereit",
+      "locked": "Kostenloses Konto, keine Karte",
+      "see": "Alle neun Ansichten ansehen",
       "save": "Vorschau speichern",
-      "panelDescription": "Weiter mit Google oder E-Mail.",
+      "panelDescription": "Kostenloses Konto, keine Karte nötig. Deine Vorschau wird darin gespeichert.",
       "signIn": "Anmelden"
     },
     "prompt": "Beschreibung",
@@ -609,6 +610,8 @@
       "draftingBody": "Wir arbeiten mit deinem Foto. Danach prüfst du die Form, bevor du Credits ausgibst.",
       "preview_readyTitle": "Deine Ansichten sind bereit",
       "preview_readyBody": "Vergleiche Form und Details mit deinem Foto. Erstelle das Modell, wenn du zufrieden bist.",
+      "lockedTitle": "Deine neun Ansichten sind fertig",
+      "lockedBody": "Erstell ein kostenloses Konto, ohne Karte. Dann siehst du dein Produkt von allen Seiten und behältst die Vorschau.",
       "renderingTitle": "Dein 3D-Modell wird erstellt",
       "renderingBody": "Die Ansichten werden zu Geometrie und Texturen. Diese Seite aktualisiert sich, sobald alles bereit ist.",
       "readyTitle": "Dein 3D-Modell ist fertig",

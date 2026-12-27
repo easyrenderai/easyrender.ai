@@ -4,6 +4,7 @@ import { SiteLink as Link } from '@/components/site-link';
 import { TryLink } from '@/components/try-link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { TRY_HREF } from '@/lib/site-navigation';
 
 /**
  * The opening copy of the home, server rendered so it is in the HTML a crawler reads: what the
@@ -24,7 +25,7 @@ export async function HomeIntro() {
         <p className="leading-relaxed text-muted-foreground text-pretty">{t('scope')}</p>
         <div className="flex flex-wrap gap-3 pt-1">
           <Button size="lg" asChild>
-            <TryLink href="#try" placement="intro">
+            <TryLink href={TRY_HREF} placement="intro">
               {t('primaryCta')}
               <ArrowRight />
             </TryLink>

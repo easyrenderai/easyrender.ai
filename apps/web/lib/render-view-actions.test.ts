@@ -37,8 +37,8 @@ vi.mock('@tanstack/react-query', async (importOriginal) => ({
 vi.mock('@/components/purchase-conversion', () => ({ PurchaseConversion: () => null }));
 vi.mock('@/components/render-detail', () => ({
   DATE_FORMAT: {},
-  RenderDetail: ({ actions }: { actions?: React.ReactNode }) =>
-    createElement('div', { 'data-actions': true }, actions),
+  RenderDetail: ({ activity, actions }: Record<'activity' | 'actions', React.ReactNode>) =>
+    createElement('div', { 'data-actions': true }, activity, actions),
 }));
 
 import { RenderView } from '@/components/render-view';
@@ -93,16 +93,16 @@ function markup(isSignedIn: boolean, balance = 0, options: { hasPacks?: boolean 
   );
 }
 
-it('offers saving a finished anonymous preview, with building behind the same panel', () => {
+it('offers the views of a finished anonymous preview, with building behind the same panel', () => {
   const html = markup(false);
-  expect(html).toContain('gate.save');
+  expect(html).toContain('gate.see');
   expect(html).toContain('render3d');
   // Neither action leaves the page for a sign-up route: both open the panel.
   expect(html).not.toContain('/sign-up');
 });
 
 it('does not ask a signed-in owner to save their own preview', () => {
-  expect(markup(true)).not.toContain('gate.save');
+  expect(markup(true)).not.toContain('gate.see');
 });
 
 it('opens the credit packs in place when the balance is short for the build', () => {

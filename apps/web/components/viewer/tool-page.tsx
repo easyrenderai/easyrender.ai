@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronDownIcon } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { TryLink } from '@/components/try-link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -100,10 +101,10 @@ export function ToolPage({
             <p className="max-w-xl text-sm text-muted-foreground">{copy.cta.body}</p>
           </div>
           <Button asChild>
-            <Link href={copy.cta.href}>
+            <TryLink href={copy.cta.href} placement="tools">
               {copy.cta.action}
               <ArrowRight />
-            </Link>
+            </TryLink>
           </Button>
         </section>
 

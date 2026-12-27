@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/config';
 import { TABLE_EXAMPLE } from '@/lib/marketing-examples';
-import { ROUTES } from '@/lib/seo/routes';
+import { TRY_HREF } from '@/lib/site-navigation';
 
 const GROUPS = {
   '3d-models-for-ecommerce': 'commerce',
@@ -16,10 +16,13 @@ const GROUPS = {
   'compare-photogrammetry-software': 'scan',
 } as const;
 
-/** Stable editorial group IDs work across translations; unknown guides keep the photo path. */
-export function landingIntent(group: string, locale: Locale) {
+/**
+ * Stable editorial group IDs work across translations; unknown guides keep the photo path. The try
+ * page has one address for every language, so the language does not change the result.
+ */
+export function landingIntent(group: string, _locale: Locale) {
   const key = Object.hasOwn(GROUPS, group) ? GROUPS[group as keyof typeof GROUPS] : 'photo';
-  const uploadHref = `${ROUTES.home.paths[locale]}#try`;
+  const uploadHref = TRY_HREF;
   if (key === 'format' || key === 'usdz' || key === 'interactive') {
     return { key, href: `/r/${TABLE_EXAMPLE.id}`, action: 'inspect', uploadHref } as const;
   }

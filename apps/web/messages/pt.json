@@ -337,9 +337,10 @@
     "downloadPhoto": "Descarregar foto",
     "downloadAngles": "Descarregar folha de ângulos",
     "gate": {
-      "locked": "Pré-visualização pronta",
+      "locked": "Conta grátis, sem cartão",
+      "see": "Ver as nove vistas",
       "save": "Guardar a tua pré-visualização",
-      "panelDescription": "Continua com o Google ou com o e-mail.",
+      "panelDescription": "Conta grátis, sem cartão. A tua pré-visualização fica guardada nela.",
       "signIn": "Iniciar sessão"
     },
     "prompt": "Descrição",
@@ -609,6 +610,8 @@
       "draftingBody": "Estamos a trabalhar com a tua foto. Depois podes rever a forma antes de gastares créditos.",
       "preview_readyTitle": "Os ângulos estão prontos",
       "preview_readyBody": "Compara a forma e os detalhes com a foto. Cria o modelo quando estiveres satisfeito.",
+      "lockedTitle": "As tuas nove vistas estão prontas",
+      "lockedBody": "Cria uma conta grátis, sem cartão, para veres o teu produto de todos os ângulos e guardares a pré-visualização.",
       "renderingTitle": "A criar o modelo 3D",
       "renderingBody": "As vistas estão a transformar-se em geometria e texturas. A página atualiza quando estiver pronto.",
       "readyTitle": "O teu modelo 3D está pronto",

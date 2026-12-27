@@ -1,10 +1,9 @@
 import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
 import { PromoVideo } from '@/components/blog/promo-video';
+import { SiteLink } from '@/components/site-link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import type { Locale } from '@/i18n/config';
-import { ROUTES } from '@/lib/seo/routes';
+import { TRY_HREF } from '@/lib/site-navigation';
 
 export type PromoCopy = {
   title: string;
@@ -18,12 +17,10 @@ export type PromoCopy = {
 
 /** Photo limitation → a model revealed in a room → one action. Copy stays readable in every frame and locale. */
 export function ArticlePromo({
-  locale,
   copy,
   href,
   position = 'sidebar',
 }: {
-  locale: Locale;
   copy: PromoCopy;
   href?: string;
   position?: 'mobile' | 'sidebar';
@@ -41,14 +38,10 @@ export function ArticlePromo({
           variant="outline"
           className="h-auto min-h-9 w-full whitespace-normal text-center"
         >
-          <Link
-            href={href ?? `${ROUTES.home.paths[locale]}#try`}
-            data-cta="article-sidebar"
-            data-article-cta={position}
-          >
+          <SiteLink href={href ?? TRY_HREF} data-cta="article-sidebar" data-article-cta={position}>
             {copy.button}
             <ArrowRight className="shrink-0" aria-hidden />
-          </Link>
+          </SiteLink>
         </Button>
         <p className="text-xs leading-relaxed text-muted-foreground">{copy.disclosure}</p>
       </div>

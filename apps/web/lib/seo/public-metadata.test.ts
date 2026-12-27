@@ -42,8 +42,8 @@ describe('public pricing copy', () => {
   it('takes the shared pricing CTA to the real uploader from MCP and API landings', async () => {
     state.locale = 'es';
     const html = renderToStaticMarkup(await Pricing());
-    expect(html).toContain('href="/es#try"');
-    expect(html).not.toContain('href="#try"');
+    expect(html).toContain('href="/try"');
+    expect(html).not.toContain('#try"');
     state.locale = 'en';
   });
   it('shows one cost reference for pay as you go, the €0.01 credit rate, on the shared card', async () => {

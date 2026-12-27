@@ -67,7 +67,7 @@ export function PaygPicker({
             aria-pressed={credits === preset}
             onClick={() => setCredits(preset)}
             className={cn(
-              'rounded-md border px-2 py-1.5 text-sm tabular-nums transition-colors hover:bg-muted',
+              'h-auto flex-col gap-0.5 rounded-md border px-2 py-1.5 text-sm tabular-nums transition-colors hover:bg-muted',
               credits === preset && 'border-primary bg-muted font-medium',
             )}
           >
