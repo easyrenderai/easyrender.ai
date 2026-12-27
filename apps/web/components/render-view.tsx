@@ -59,7 +59,6 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { UpscaleAction } from '@/components/upscale/upscale-action';
 import { latestUpscale, useUpscales } from '@/components/upscale/use-upscales';
-import { isLocale } from '@/i18n/config';
 import { useActivationError } from '@/lib/activation-errors';
 import {
   attribution,
@@ -73,7 +72,6 @@ import { localizedAuthPath } from '@/lib/app-locale';
 import { newRenderHref } from '@/lib/new-render-href';
 import { startRenderPolling } from '@/lib/render-polling';
 import { renderTitle } from '@/lib/render-title';
-import { ROUTES } from '@/lib/seo/routes';
 import { correctionNote, SHEET_ISSUES, type SheetIssue } from '@/lib/sheet-correction';
 
 const RUNNING = new Set(['drafting', 'rendering']);
@@ -146,9 +144,8 @@ export function RenderView({
     note,
   );
   const isCorrectionValid = correction.length > 0 && correction.length <= NOTE_MAX_LENGTH;
-  // Signed-in people start a new render in the app (the dashboard composer), not on the marketing home.
-  const home = ROUTES.home.paths[isLocale(locale) ? locale : 'en'];
-  const newHref = signedIn ? newRenderHref(true) : `${home}#try`;
+  // Signed-in people start a new render in the app, visitors on the try page.
+  const newHref = newRenderHref(signedIn);
   const isCorrecting = render.status === 'drafting' && render.hasSheet;
   // Tiles of the sheet being drawn again keep the page polling, like a render in flight.
   const isDrawingTiles = render.sheetTilesDrawing.length > 0;
@@ -716,27 +713,28 @@ export function RenderView({
     </>
   );
 
-  // A finished preview that nobody has claimed: saving it is the primary action, and building
-  // opens the same panel, since an account is needed either way.
+  // A finished preview that nobody has claimed: seeing it is the primary action, at the top of the
+  // page with the status. Building opens the same panel, since an account is needed either way.
+  const gateLabel = t(render.hasSheet ? 'gate.see' : 'gate.save');
+  const saveAction = (
+    <Button
+      size="lg"
+      className="h-auto min-h-11 w-full whitespace-normal sm:w-auto"
+      onClick={() => openSavePanel('save')}
+    >
+      {!render.hasSheet && <Save />}
+      {gateLabel}
+    </Button>
+  );
   const gate = (
-    <div className="space-y-3">
-      <Button
-        size="lg"
-        className="h-auto min-h-11 w-full whitespace-normal"
-        onClick={() => openSavePanel('save')}
-      >
-        <Save />
-        {t('gate.save')}
-      </Button>
-      <Button
-        variant="outline"
-        className="h-auto min-h-11 w-full whitespace-normal"
-        onClick={() => openSavePanel('build')}
-      >
-        <Box />
-        {t('render3d', { credits: format.number(owed) })}
-      </Button>
-    </div>
+    <Button
+      variant="outline"
+      className="h-auto min-h-11 w-full whitespace-normal"
+      onClick={() => openSavePanel('build')}
+    >
+      <Box />
+      {t('render3d', { credits: format.number(owed) })}
+    </Button>
   );
 
   const galleryToggle =
@@ -923,6 +921,8 @@ export function RenderView({
               isCorrecting={isCorrecting}
               isPaidSheet={isPaidSheet}
               isPhotoOnly={render.status === 'preview_ready' && !render.hasSheet}
+              isLocked={isGated}
+              action={isGated ? saveAction : undefined}
               hasConnectionError={hasConnectionError}
               stageStartedAt={render.stageStartedAt}
               failureText={failureText}
@@ -975,6 +975,7 @@ export function RenderView({
       />
       {!signedIn && (
         <SavePreviewDialog
+          title={gateLabel}
           isOpen={isSavePanelOpen}
           onOpenChange={setIsSavePanelOpen}
           next={returnPath}

@@ -333,9 +333,10 @@
     "downloadPhoto": "Scarica la foto",
     "downloadAngles": "Scarica la tavola degli angoli",
     "gate": {
-      "locked": "Anteprima pronta",
+      "locked": "Account gratuito, senza carta",
+      "see": "Vedi le nove viste",
       "save": "Salva la tua anteprima",
-      "panelDescription": "Continua con Google o con l'e-mail.",
+      "panelDescription": "Account gratuito, senza carta. La tua anteprima viene salvata lì.",
       "signIn": "Accedi"
     },
     "prompt": "Descrizione",
@@ -605,6 +606,8 @@
       "draftingBody": "Stiamo lavorando sulla tua foto. Potrai poi controllare la forma prima di spendere crediti.",
       "preview_readyTitle": "Le viste sono pronte",
       "preview_readyBody": "Confronta forma e dettagli con la foto. Crea il modello quando sei soddisfatto.",
+      "lockedTitle": "Le tue nove viste sono pronte",
+      "lockedBody": "Crea un account gratuito, senza carta, per vedere il tuo prodotto da ogni angolazione e conservare l’anteprima.",
       "renderingTitle": "Creazione del modello 3D",
       "renderingBody": "Le viste diventano geometria e texture. La pagina si aggiorna quando il risultato è pronto.",
       "readyTitle": "Il tuo modello 3D è pronto",

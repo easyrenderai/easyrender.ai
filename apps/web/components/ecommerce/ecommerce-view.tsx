@@ -44,6 +44,7 @@ import { MODEL_EXAMPLE as sample } from '@/lib/marketing-examples';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
 import { SITE_URL } from '@/lib/seo/site';
+import { TRY_HREF } from '@/lib/site-navigation';
 
 const PLATFORMS = ['shopify', 'woocommerce', 'prestashop', 'tiendanube', 'other'] as const;
 type Platform = (typeof PLATFORMS)[number];
@@ -92,7 +93,7 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
   // The page is cached for everyone: the visitor's sign-up link is in the HTML, and a member's
   // connectors link replaces it in the browser (see the secondary button below).
   const connectorHref = `${localizedAuthPath(locale, '/sign-up')}?next=%2Fconnectors`;
-  const previewHref = `${ROUTES.home.paths[locale]}#try`;
+  const previewHref = TRY_HREF;
   const apiLocale = isPublished('api', locale) ? locale : 'en';
   const money = (value: number) => formatMoney(locale, value, pricing.currency);
   const modelPrice = RENDER_CREDITS * pricing.creditPrice;

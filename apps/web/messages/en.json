@@ -333,9 +333,10 @@
     "downloadPhoto": "Download photo",
     "downloadAngles": "Download angle sheet",
     "gate": {
-      "locked": "Preview ready",
+      "locked": "Free account, no card",
+      "see": "See all nine views",
       "save": "Save your preview",
-      "panelDescription": "Continue with Google or email.",
+      "panelDescription": "Free account, no card. Your preview is saved in it.",
       "signIn": "Sign in"
     },
     "prompt": "Prompt",
@@ -605,6 +606,8 @@
       "draftingBody": "We’re preparing the angle views from your photo. The 3D model comes after you review them.",
       "preview_readyTitle": "Your angles are ready to review",
       "preview_readyBody": "Compare the shape and details with your photo. Build the 3D model only when you are happy with them.",
+      "lockedTitle": "Your nine views are ready",
+      "lockedBody": "Create a free account, no card, to see your product from every angle and keep the preview.",
       "renderingTitle": "Building your 3D model",
       "renderingBody": "We’ll update this page when the model is ready.",
       "readyTitle": "Your 3D model is ready",

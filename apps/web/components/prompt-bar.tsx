@@ -18,6 +18,7 @@ import {
 } from '@/lib/analytics/browser';
 import { TRY_EXAMPLES } from '@/lib/marketing-examples';
 import { prepare } from '@/lib/prepare-image';
+import { captureUploadFailed, uploadFailureReason } from '@/lib/upload-failure';
 
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 
@@ -55,6 +56,7 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
       const init = await request();
       if (!init) {
         setError(t('errors.unreadable'));
+        captureUploadFailed(origin, 'unreadable');
       } else {
         const response = await fetch('/api/renders', {
           method: 'POST',
@@ -68,6 +70,7 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
         const data = await response.json().catch(() => ({}));
         if (!response.ok || typeof data.id !== 'string') {
           setError(localizedError(data, t(origin === 'url' ? 'errors.remote' : 'errors.upload')));
+          captureUploadFailed(origin, uploadFailureReason(data));
         } else {
           observeRender(data);
           captureBrowser('render_preview_created', {
@@ -83,6 +86,7 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
       }
     } catch {
       setError(t(origin === 'url' ? 'errors.remote' : 'errors.upload'));
+      captureUploadFailed(origin, 'network');
     }
     if (input.current) input.current.value = '';
     if (isLeaving) return;
@@ -94,6 +98,7 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
     if (!file || isSubmitting.current) return;
     if (!TYPES.includes(file.type)) {
       setError(t('errors.type'));
+      captureUploadFailed('file', 'file_type');
       return;
     }
     return submit('file', async () => {

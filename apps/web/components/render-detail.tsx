@@ -225,7 +225,10 @@ export function RenderDetail({
           {isViewerFirst && viewer}
           <div className="grid items-start gap-4 sm:grid-cols-[1fr_2fr]">
             {inputCard}
-            {anglesCard}
+            {/* On a phone the finished views come before the photo they were drawn from. */}
+            <div className={cn('min-w-0', isReviewingAngles && 'max-sm:order-first')}>
+              {anglesCard}
+            </div>
           </div>
           {!isViewerFirst && !isReviewingAngles && viewer}
         </div>

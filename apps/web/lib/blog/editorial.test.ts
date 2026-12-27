@@ -1,19 +1,22 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ArticlePromo } from '@/components/blog/article-promo';
 import { ComparisonChoices } from '@/components/compare/comparison-choices';
 import { LOCALES } from '@/i18n/config';
 import { readComparePages } from '@/lib/compare/pages';
 import { parseBlocks } from './markdown';
 
+vi.mock('next/navigation', () => ({ usePathname: () => '/blog/guide' }));
+vi.mock('next-intl', () => ({ useLocale: () => 'en' }));
+
 describe.each(LOCALES)('editorial decisions in %s', (locale) => {
   it('offers a localized generic photo-to-3D CTA with a lightweight video and static fallback', async () => {
     const messages = (await import(`../../messages/${locale}.json`)).default;
     const html = renderToStaticMarkup(
-      createElement(ArticlePromo, { locale, copy: messages.Blog.post.promo }),
+      createElement(ArticlePromo, { copy: messages.Blog.post.promo }),
     );
-    expect(html).toContain(locale === 'en' ? 'href="/#try"' : `href="/${locale}#try"`);
+    expect(html).toContain('href="/try"');
     expect(html).toContain('room-reveal.jpg');
     expect(html).toContain(messages.Blog.post.promo.title);
     expect(html).toContain(messages.Blog.post.promo.solution);

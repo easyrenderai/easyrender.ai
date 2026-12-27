@@ -3,11 +3,10 @@
 import { Code2, Download, Search, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SiteLink } from '@/components/site-link';
+import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
-import type { Locale } from '@/i18n/config';
 import { MODEL_DESTINATIONS } from '@/lib/model-destinations';
-import { ROUTES } from '@/lib/seo/routes';
+import { TRY_HREF } from '@/lib/site-navigation';
 import {
   CATALOG,
   CATEGORIES,
@@ -289,7 +288,6 @@ function HubSheet({ id, fmt, onClose }: { id: string | null; fmt: Format; onClos
   const t = useTranslations('Hub.sheet');
   const nextT = useTranslations('Hub.usage');
   const stepsT = useTranslations('Render.nextSteps');
-  const locale = useLocale() as Locale;
   const catalog = useTranslations('Catalog');
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -439,7 +437,9 @@ function HubSheet({ id, fmt, onClose }: { id: string | null; fmt: Format; onClos
                 </ul>
               </details>
               <Button asChild variant="outline" className="mb-4 w-full whitespace-normal">
-                <SiteLink href={`${ROUTES.home.paths[locale]}#try`}>{nextT('create')}</SiteLink>
+                <TryLink href={TRY_HREF} placement="hub">
+                  {nextT('create')}
+                </TryLink>
               </Button>
               <dl className="spec">
                 <div>

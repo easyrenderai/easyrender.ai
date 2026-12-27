@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { isValidElement, type ReactElement } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
@@ -112,6 +114,16 @@ it('a try link reports its placement when it is followed, and keeps its own clic
     ['try_cta_clicked', expect.objectContaining({ placement: 'header_mobile' })],
   ]);
   expect(onClick).toHaveBeenCalledTimes(1);
+});
+
+it('leaves no link in the site that stops at the home before the try page', () => {
+  const files = ['app', 'components', 'lib'].flatMap((folder) =>
+    readdirSync(folder, { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.tsx?$/.test(file) && !file.includes('.test.'))
+      .map((file) => join(folder, file)),
+  );
+  expect(files.length).toBeGreaterThan(100);
+  expect(files.filter((file) => readFileSync(file, 'utf8').includes('#try'))).toEqual([]);
 });
 
 it('recognises the try page and the home upload anchor as the try flow', async () => {

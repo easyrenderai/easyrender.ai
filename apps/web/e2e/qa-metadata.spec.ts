@@ -81,8 +81,8 @@ test('Spanish store setup separates assisted install, manual install and free pr
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('tab', { name: 'Otra plataforma' }).click();
   await panel.getByRole('link', { name: 'Probar la vista previa gratis' }).click();
-  await page.waitForURL(`${base}/es#try`);
-  await expect(page.locator('#try')).toBeVisible();
+  await page.waitForURL(`${base}/try`);
+  await expect(page.getByRole('button', { name: 'Subir una foto', exact: true })).toBeVisible();
 });
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`Spanish legal pages remain readable at 375px with ${colorScheme} preference`, async ({

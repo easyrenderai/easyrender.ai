@@ -1,8 +1,9 @@
 'use client';
 
 import { ArrowRight, Box, Plus } from 'lucide-react';
-import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import { TryLink } from '@/components/try-link';
+import { TRY_HREF } from '@/lib/site-navigation';
 import { createFormat } from '@/lib/studio/format';
 import { DemoCursor } from './icons';
 import { useCatalogText } from './use-catalog-text';
@@ -65,9 +66,9 @@ export function StudioPipeline() {
           <Box className="note__icon" />
           <h2 className="note__title">{t('noteTitle')}</h2>
           <p>{t('noteBody')}</p>
-          <Link className="link" href="#try">
+          <TryLink className="link" href={TRY_HREF} placement="how_it_works">
             {t('noteLink')} <ArrowRight />
-          </Link>
+          </TryLink>
         </aside>
       </div>
     </section>

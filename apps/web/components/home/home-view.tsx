@@ -13,6 +13,7 @@ import { StudioShell } from '@/components/studio/shell';
 import { StudioTools } from '@/components/studio/tools';
 import type { Locale } from '@/i18n/config';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
+import { TRY_HREF } from '@/lib/site-navigation';
 
 // The home, shared by every language: / is English, /es and the other prefixes render the same
 // sections from their own messages. One component means the two homes cannot drift apart in
@@ -44,7 +45,7 @@ export async function HomeView() {
       <StudioClosing
         title={cta('title')}
         label={t('intro.primaryCta')}
-        href="#try"
+        href={TRY_HREF}
         placement="closing"
       />
       <StudioShelf />

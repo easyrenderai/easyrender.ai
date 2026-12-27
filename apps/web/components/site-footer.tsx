@@ -1,10 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 import { BrandMark } from '@/components/brand-mark';
 import { SiteLink as Link } from '@/components/site-link';
+import { TryLink } from '@/components/try-link';
 import { Separator } from '@/components/ui/separator';
 import type { Locale } from '@/i18n/config';
 import { localizedAuthPath } from '@/lib/app-locale';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
+import { TRY_HREF } from '@/lib/site-navigation';
 
 // Links stay inside the visitor's language. The only way across is the language picker, which
 // links to the equivalent page, which is what hreflang declares (arch doc, section 6).
@@ -13,7 +15,7 @@ const COLUMNS = [
     title: 'product',
     links: [
       { hash: '#how-it-works', key: 'howItWorks' },
-      { hash: '#try', key: 'try' },
+      { href: TRY_HREF, key: 'try' },
       { route: 'blog', key: 'guides' },
       { route: 'compare', key: 'comparisons' },
       { route: 'author', key: 'editorial' },
@@ -87,11 +89,19 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               {column.links.map((link) => {
                 const href = hrefFor(link, locale as Locale, home);
                 if (!href) return null;
+                const className = 'transition-colors hover:text-foreground';
+                const label = t(`links.${link.key}`);
                 return (
                   <li key={link.key}>
-                    <Link href={href} className="transition-colors hover:text-foreground">
-                      {t(`links.${link.key}`)}
-                    </Link>
+                    {href === TRY_HREF ? (
+                      <TryLink href={href} placement="footer" className={className}>
+                        {label}
+                      </TryLink>
+                    ) : (
+                      <Link href={href} className={className}>
+                        {label}
+                      </Link>
+                    )}
                   </li>
                 );
               })}

@@ -65,9 +65,14 @@ for (const locale of LOCALES) {
       copy.Landing.pricing.enterprise.name,
     ]);
     const cta = page.getByRole('link', { name: copy.Landing.pricing.tryFree, exact: true });
-    await expect(cta).toHaveAttribute('href', `${ROUTES.home.paths[locale]}#try`);
+    await expect(cta).toHaveAttribute('href', '/try');
     await cta.click();
-    await expect(page.locator('#try')).toBeVisible();
+    await page.waitForURL(`${base}/try`);
+    await expect(page.locator('html')).toHaveAttribute('lang', HTML_LANG[locale]);
+    await expect(
+      page.getByRole('button', { name: copy.PromptBar.startPreview, exact: true }),
+    ).toBeVisible();
+    await page.goto(`${base}${ROUTES.home.paths[locale]}`);
     await expect(page.locator('#spec')).toContainText(copy.Studio.tools.lead);
     await expect(page.locator('#spec')).toContainText(copy.Studio.tools.body);
     await expect(page.locator('#spec a')).toHaveText(copy.Studio.tools.link);

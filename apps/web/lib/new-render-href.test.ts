@@ -6,7 +6,7 @@ describe('newRenderHref', () => {
     expect(newRenderHref(true)).toBe('/library');
   });
 
-  it('sends a visitor to the upload box on the home page', () => {
-    expect(newRenderHref(false)).toBe('/#try');
+  it('sends a visitor to the try page, where the upload is', () => {
+    expect(newRenderHref(false)).toBe('/try');
   });
 });
