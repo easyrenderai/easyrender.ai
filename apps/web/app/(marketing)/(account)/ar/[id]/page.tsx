@@ -1,11 +1,13 @@
-import { AppError, getRender, isListed } from '@easyrender/core';
+import { AppError, getRender } from '@easyrender/core';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import QRCode from 'qrcode';
 import { ArView } from '@/components/ar-view';
 import { resolveViewerActor } from '@/lib/actor';
-import { TABLE_EXAMPLE } from '@/lib/marketing-examples';
 import { noindexMetadata } from '@/lib/seo/metadata';
+import { absoluteUrl } from '@/lib/seo/site';
+import { findShowcase } from '@/lib/showcase';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,18 +17,26 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // The phone page behind a product's QR code. Opens for a store's link-shared models, for the
-// gallery's public ones and for their owner.
+// gallery's public ones, for their owner and for the site's own examples, which are files and not
+// renders.
 export default async function ArPage({ params }: PageProps<'/ar/[id]'>) {
   const { id } = await params;
+  const demo = findShowcase(id);
+  if (demo) {
+    const [t, showcase, qrUrl] = await Promise.all([
+      getTranslations('Ar'),
+      getTranslations('Showcase'),
+      QRCode.toDataURL(absoluteUrl(`/ar/${demo.id}`), { margin: 1, errorCorrectionLevel: 'M' }),
+    ]);
+    const name = showcase(`items.${demo.slug}.title`);
+    return <ArScreen title={t('title', { name })} src={demo.model} name={name} qrUrl={qrUrl} />;
+  }
   const [t, actor] = await Promise.all([getTranslations('Ar'), resolveViewerActor()]);
   const render = await getRender(id, actor).catch((error) => {
     if (error instanceof AppError && error.status === 404) notFound();
     throw error;
   });
-  const isTableExample = id === TABLE_EXAMPLE.id && isListed(render);
-  const name = isTableExample
-    ? (await getTranslations('Showcase'))('items.table.title')
-    : render.name?.trim() || t('metaTitle');
+  const name = render.name?.trim() || t('metaTitle');
   const isReady = render.status === 'ready' && Boolean(render.glbKey);
   if (!isReady) {
     return (
@@ -37,15 +47,32 @@ export default async function ArPage({ params }: PageProps<'/ar/[id]'>) {
     );
   }
   return (
+    <ArScreen
+      title={t('title', { name })}
+      src={`/api/renders/${render.id}/model?view=1&v=${render.updatedAt.getTime()}`}
+      name={name}
+      qrUrl={`/api/renders/${render.id}/qr`}
+    />
+  );
+}
+
+function ArScreen({
+  title,
+  src,
+  name,
+  qrUrl,
+}: {
+  title: string;
+  src: string;
+  name: string;
+  qrUrl: string;
+}) {
+  return (
     <>
       <h1 className="mx-auto max-w-5xl px-4 pt-6 text-xl font-semibold sm:px-6 md:pt-10">
-        {t('title', { name })}
+        {title}
       </h1>
-      <ArView
-        src={`/api/renders/${render.id}/model?view=1&v=${render.updatedAt.getTime()}`}
-        name={name}
-        qrUrl={`/api/renders/${render.id}/qr`}
-      />
+      <ArView src={src} name={name} qrUrl={qrUrl} />
     </>
   );
 }

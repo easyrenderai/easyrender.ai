@@ -12,7 +12,6 @@ export {
   listEdits,
   listFailedRenderIds,
   listLibrary,
-  listPublicRendersByIds,
   listRenderPage,
   listRenders,
   type RenderPageInput,

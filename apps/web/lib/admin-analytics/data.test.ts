@@ -155,3 +155,21 @@ it('serves DB metrics and accurate purchase reconciliation with PostHog and Stri
   });
   expect(fetcher).not.toHaveBeenCalled();
 });
+
+it('serves the drop-off for the funnel only: PostHog missing is unavailable, the database block stays', async () => {
+  for (const key of [
+    'POSTHOG_API_HOST',
+    'POSTHOG_PROJECT_ID',
+    'POSTHOG_PERSONAL_API_KEY',
+    'STRIPE_ANALYTICS_KEY',
+    'STRIPE_SECRET_KEY',
+  ])
+    vi.stubEnv(key, '');
+  const range = periodRange({ period: '30d' }, new Date('2026-11-12T00:00:00Z'));
+  const funnel = await dashboardData('funnel', range);
+  expect(funnel.dropoff?.browser).toMatchObject({ all: null, health: { configured: false } });
+  expect(funnel.dropoff?.upload?.[0]).toMatchObject({ step: 'dropUploaded', count: 0 });
+  // The existing funnel table is still there, unchanged by the new view.
+  expect(funnel.view.tables.map((table) => table.key)).toContain('funnel');
+  expect((await dashboardData('overview', range)).dropoff).toBeUndefined();
+});

@@ -321,10 +321,6 @@
       "bedside-table": {
         "title": "Nachttisch",
         "prompt": "Nachttisch aus Massivholz mit Schublade"
-      },
-      "table": {
-        "title": "Holztisch",
-        "prompt": "Rechteckiger Holztisch"
       }
     }
   },
@@ -2215,7 +2211,35 @@
       "paidSignupFunnelScope": "Neue Konten aus bezahlter Suche im gewählten Zeitraum, gruppiert nach Kampagne des Erstkontakts. Zählt eindeutige Konten bis zum Ende des Zeitraums. Eine übernommene Vorschau kann der Registrierung vorausgehen. Checkout bedeutet eine Credit-Kaufsitzung, die nach Registrierung und Vorschau erstellt wurde; sie beweist nicht, dass Stripe geöffnet wurde. Starts von Abo-Checkouts werden hier nicht gespeichert. Spätere Zahlung ist jede positive Zahlung nach diesem Credit-Checkout, nicht zwingend für diese Sitzung. Eine Konversionsrate anonymer Besucher wird nicht abgeleitet.",
       "renderGallery": "Render-Galerie",
       "customers": "Kunden",
-      "definition": "Was das bedeutet"
+      "definition": "Was das bedeutet",
+      "dropBrowser": "Besucher: vom Einstieg bis zum Registrierungsfenster",
+      "dropUpload": "Ohne Konto: vom Foto bis zur Zahlung",
+      "dropDevice": "Besucher nach Gerät",
+      "dropLanguage": "Besucher nach Seitensprache",
+      "dropBrowserScope": "Eindeutige anonyme IDs pro Schritt, keine einzeln verfolgten Personen. Eine ID gilt höchstens einen Tag.",
+      "dropSplitScope": "Unter jeder Anzahl steht der verlorene Anteil.",
+      "dropUploadScope": "Personen vom ersten Web-Upload bis zum Ende des Zeitraums. Wer sich später in einem älteren Konto anmeldet, zählt nicht.",
+      "dropVersus": "ggü.",
+      "dropNoBase": "Nicht vergleichbar: enthält andere Wege",
+      "dropNotComparable": "Nicht vergleichbar",
+      "dropLanding": "Auf der Website gelandet",
+      "dropCta": "Auf einen Button zum Testen geklickt",
+      "dropUploadPage": "Upload-Seite geöffnet",
+      "dropPhoto": "Foto ausgewählt",
+      "dropPreview": "Vorschau gestartet",
+      "dropGate": "Gesperrte Vorschau gesehen",
+      "dropGateOpened": "Registrierungsfenster geöffnet",
+      "dropBlocked": "Wollte ein Modell, zu wenig Credits",
+      "dropCheckoutOpened": "Zum Checkout gegangen",
+      "dropUploaded": "Foto hochgeladen",
+      "dropPreviewReady": "Vorschau fertig",
+      "dropAccount": "Konto erstellt",
+      "dropCheckout": "Checkout begonnen",
+      "dropPaid": "Bezahlt",
+      "dropModel": "3D-Modell erhalten",
+      "dropPhone": "Smartphone",
+      "dropDesktop": "Computer",
+      "dropTablet": "Tablet"
     }
   },
   "McpLanding": {
@@ -2717,7 +2741,7 @@
     },
     "format": {
       "title": "Ein echtes GLB-Beispiel ansehen",
-      "body": "Vergleiche Originalfoto, erzeugte Ansichten und interaktives Modell. Auf der Modellseite kannst du die GLB-Datei herunterladen."
+      "body": "Vergleiche Originalfoto und interaktives Modell. Auf der Modellseite kannst du die GLB-Datei herunterladen."
     },
     "tools": {
       "title": "Vergleiche dasselbe Produkt, nicht nur Funktionen",
