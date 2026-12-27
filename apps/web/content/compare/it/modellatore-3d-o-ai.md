@@ -4,6 +4,7 @@ group: compare-3d-modeler-vs-ai
 title: "Modellatore 3D o IA? Costi, tempi e limiti a confronto"
 description: "Modellatore 3D o IA da una foto? Quanto costa ciascuno, cosa consegni, quanto ci vuole, gli errori tipici e quando scegliere l'uno o l'altra."
 date: 2026-11-15
+updated: 2026-12-27
 keyword: modellatore 3d
 author: Jorge Rodríguez
 authorType: person
@@ -46,16 +47,18 @@ I prezzi dei freelance si fissano pezzo per pezzo, quindi la risposta onesta è 
 | Strada                            | Cosa fornisci                   | Come paghi                                                              | Un prezzo pubblicato                                                                                                  | Revisioni                                     |
 | --------------------------------- | ------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Freelance su un marketplace       | Brief, foto, eventuali disegni  | A ore o a prezzo fisso per pezzo, più una commissione della piattaforma | Profili da 10 a 30 dollari l'ora sulla pagina di modellazione 3D di Freelancer.com; commissione del 3% per chi assume | Quelle che concordi nel contratto             |
-| Studio o servizio di modellazione | Foto o il prodotto, riferimenti | A modello, su preventivo                                                | Modelli su misura di Modelry (CGTrader) da 60 dollari l'uno                                                           | Stabilite dallo studio; Omi include due cicli |
+| Studio o servizio di modellazione | Foto o il prodotto, riferimenti | A modello, su preventivo                                                | Pixready: di solito da 100 dollari (base) e da 350 (complesso)                                                        | Stabilite dallo studio; Omi include due cicli |
 | IA da una foto (Easy Render)      | Una foto                        | Crediti, quando decidi di costruire il modello                          | {{renderPrice}} a modello; l'anteprima è gratis                                                                       | Provi un'altra foto prima di pagare           |
 
-Le tariffe di Freelancer.com sono quelle dei primi profili della sua [pagina dei modellatori 3D](https://www.freelancer.com/hire/3d-modelling) l'11 novembre 2026, non un listino. La sua [pagina delle commissioni](https://www.freelancer.com/feesandcharges) addebita a chi assume il 3% o un minimo di 3 dollari, sui progetti a prezzo fisso. Le [FAQ sui prezzi di Modelry](https://www.modelry.ai/faq-category/plans-pricing) dicono che i 60 dollari includono consulenza e controlli di qualità.
+Le tariffe di Freelancer.com sono quelle dei primi profili della sua [pagina dei modellatori 3D](https://www.freelancer.com/hire/3d-modelling) l'11 novembre 2026, non un listino. La sua [pagina delle commissioni](https://www.freelancer.com/feesandcharges) addebita a chi assume il 3% o un minimo di 3 dollari, sui progetti a prezzo fisso. La [pagina del servizio di Pixready](https://www.pixready.com/services/3d-product-modeling-services) indicava questi prezzi di partenza il 27 dicembre 2026.
 
 Per capire come la complessità sposta un preventivo, [Sketchfab ha pubblicato stime nell'ottobre 2020](https://sketchfab.com/blogs/enterprise/create-3d-models-cost) del suo partner inVRsion: da 40 a 200 dollari per un modello semplice, da 200 a 1.000 per uno complesso.
 
 Un divano di design stava tra 300 e 350 dollari, per circa 16 ore. Sono prezzi del 2020, quindi usali per capire l'ordine di grandezza, non come un preventivo attuale.
 
 Qualunque sia la strada, conta il costo intero per articolo: il preventivo, la commissione della piattaforma e le tue ore su brief e revisioni. Su Easy Render i crediti costano {{creditPrice}} l'uno a partire da {{paygMinCredits}}, oppure {{proCredits}} al mese con il piano Pro a {{proPrice}}, e non scadono. La [pagina dei prezzi](/it/prezzi) elenca tutte le opzioni.
+
+I prezzi e le ore pubblicati per sette prodotti, dalla lampada alla sneaker, sono in [quanto costa un modello 3D](/it/guide/costo-modello-3d-prodotto).
 
 ## Quanto tempo ci vuole?
 
@@ -122,7 +125,7 @@ Quasi tutti i problemi, su entrambe le strade, risalgono a qualcosa lasciato fuo
 
 ### Quanto costa incaricare un modellatore 3D?
 
-Dipende dal pezzo e dalla persona. A novembre 2026 i primi profili di modellazione 3D su Freelancer.com indicavano da 10 a 30 dollari l'ora, e Modelry elenca modelli su misura da 60 dollari l'uno. I mobili complessi costano di più. Aggiungi le commissioni della piattaforma e il tuo tempo su brief e revisioni per avere il vero costo per articolo.
+Dipende dal pezzo e dalla persona. A novembre 2026 i primi profili di modellazione 3D su Freelancer.com indicavano da 10 a 30 dollari l'ora, e lo studio Pixready parte di solito da 100 dollari a modello. I mobili complessi costano di più. Aggiungi le commissioni della piattaforma e il tuo tempo su brief e revisioni per avere il vero costo per articolo.
 
 ### Quanto ci mette un modellatore 3D per un prodotto?
 

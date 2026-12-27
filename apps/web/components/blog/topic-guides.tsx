@@ -3,7 +3,7 @@ import type { BlogPost } from '@/lib/blog/posts';
 
 /**
  * The guides on a product page's subject, so the page links to them and a reader has somewhere to
- * go next. The page picks the guides (`postsOnTopics`) and the title; renders nothing without guides.
+ * go next. The page picks the guides (`postsByGroups`) and the title; renders nothing without guides.
  */
 export function TopicGuides({
   posts,

@@ -2,19 +2,37 @@
 
 group: "3d-modeling-cost"
 topic: making
-title: "Prix d’un modèle 3D de produit : le vrai calcul"
-description: "Calcule le vrai prix de la modélisation 3D par produit validé : photos, modeleur ou IA, révisions, temps de revue et fichiers dont ta boutique a besoin."
+title: "Prix d’une modélisation 3D de produit : tarifs et heures"
+description: "Prix d’une modélisation 3D : tarifs et heures publiés pour une lampe, un canapé ou une chaussure, coût par modèle validé et demande de devis à copier."
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
 keyword: "prix modélisation 3D"
 cta: "Commence par la photo d’un seul produit et examine l’aperçu gratuit des angles avant de valider une construction 3D."
 ---
 
-Un modèle 3D de produit coûte tout ce qu’il faut pour livrer un fichier publiable : préparation des photos, modélisation ou génération, revue, révisions et export. Divise ce total par le nombre de modèles qui passent tes contrôles, pas par le nombre commandé. Tu obtiens le coût par produit validé, le bon chiffre pour déployer la 3D sur un catalogue.
+Le modèle 3D d’un produit simple coûte en général de 40 à 200 dollars américains, et un modèle détaillé peut dépasser 1 000 dollars, selon le [guide de Shopify](https://www.shopify.com/blog/3d-model-products) mis à jour en décembre 2026. Ton coût réel est plus élevé : ajoute les photos, la revue et les corrections, puis divise le total par le nombre de modèles qui passent tes contrôles.
 
 ![Illustration d’une radio rétro, la moitié gauche en plastique beige, la moitié droite en argile grise sous un maillage filaire blanc, sur fond sombre](/blog/illustrations/3d-modeling-cost/hero.webp "Illustration, pas un résultat Easy Render : une petite radio dessinée moitié avec sa coque finie, moitié avec le maillage qu’un modeleur ou un générateur doit produire.")
+
+## Combien facture un modeleur 3D par produit ?
+
+Peu de studios publient leurs prix avec les heures correspondantes. Sketchfab l’a fait, avec son partenaire inVRsion, pour sept produits réels en [octobre 2020](https://sketchfab.com/blogs/enterprise/create-3d-models-cost). Les prix sont anciens : regarde d’abord les heures.
+
+| Produit                     | Heures de travail | Prix en 2020, en dollars américains |
+| --------------------------- | ----------------- | ----------------------------------- |
+| Article en boîte ou emballé | 2,5 à 3,5         | 40 à 75                             |
+| Lampe de bureau             | 8                 | 180 à 220                           |
+| Canapé                      | 16                | 300 à 350                           |
+| Robot de cuisine            | 20                | 300 à 380                           |
+| Chaussure                   | 38                | 550 à 650                           |
+| Sac à main                  | 60                | 850 à 1 150                         |
+| Basket                      | 80                | 950 à 1 250                         |
+
+La taille ne fait pas le prix. La basket a demandé cinq fois plus d’heures que le canapé, car il faut construire les surpiqûres, les coutures et les pièces superposées. Compte-les sur ton produit avant d’estimer son prix.
+
+Pour un chiffre actuel, [Pixready](https://www.pixready.com/services/3d-product-modeling-services) indiquait le 27 décembre 2026 que ses prix commencent en général à 100 dollars pour un modèle simple et à 350 pour un modèle complexe. Demande un devis pour ton propre produit avant de prévoir un catalogue avec l’un de ces chiffres.
 
 ## Que paies-tu exactement ?
 
@@ -48,6 +66,17 @@ Les tarifs des indépendants varient beaucoup selon le pays et l’expérience 
 | Variantes de couleur ou de tissu          | Chaque variante est un jeu de textures, ou un nouveau fichier              |
 | Budget de fichier serré                   | Du temps en plus pour réduire les triangles et la taille des textures      |
 | Références manquantes                     | Le dos et le dessous sont devinés, puis corrigés                           |
+
+## Que faut-il envoyer pour recevoir des devis comparables ?
+
+Envoie la même demande à tous les modeleurs. Copie cette liste et complète-la :
+
+1. **Produit :** son nom, sa largeur, sa profondeur et sa hauteur en millimètres, et des photos de tous les côtés.
+2. **Variantes :** les couleurs et les matières qu’il te faut, et si chacune fait l’objet d’un fichier séparé.
+3. **Fichiers :** un GLB d’environ 4 Mo, un USDZ, et le fichier source modifiable si tu veux le garder.
+4. **Révisions :** le nombre d’allers-retours compris, et le prix d’un de plus.
+5. **Droits :** l’autorisation écrite d’utiliser le modèle dans ta boutique, tes publicités et les places de marché.
+6. **Prix et date :** le prix d’un modèle, le prix pour dix, et la date de livraison.
 
 ## Comment comparer le vrai coût par modèle validé ?
 

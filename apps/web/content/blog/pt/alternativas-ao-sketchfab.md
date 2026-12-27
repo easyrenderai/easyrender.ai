@@ -2,10 +2,10 @@
 
 group: "sketchfab"
 topic: stores
-title: "Alternativas ao Sketchfab para publicar modelos 3D"
-description: "Compara o Sketchfab com o p3d.in, o Vectary e uma página tua com o model-viewer: acesso, incorporação, RA e limites, e testa todos com o mesmo ficheiro."
+title: "Alternativas ao Sketchfab: 4 formas de publicar modelos 3D"
+description: "Quatro alternativas ao Sketchfab para a tua loja: p3d.in, Vectary, Shopify e a tua página com o model-viewer, com limites, RA e um teste para as comparar."
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
 keyword: "alternativa ao sketchfab"
@@ -21,6 +21,8 @@ A melhor alternativa ao Sketchfab depende de onde o modelo vai ficar: para uma p
 O Sketchfab continua a ser o sítio mais conhecido para publicar um modelo 3D, e o plano Basic gratuito é generoso para um portefólio. A [página de planos do Sketchfab](https://sketchfab.com/plans) indica 10 carregamentos por mês e 100 MB por modelo no Basic, e reserva a partilha privada e protegida por palavra-passe para os planos pagos.
 
 Para uma loja, há outras três linhas dessa página que pesam mais. Retirar o cabeçalho, as ligações externas e o logótipo do Sketchfab de uma incorporação são três funcionalidades de incorporação, listadas em separado.
+
+Estas opções não existem em todos os planos. A 27 de dezembro de 2026, a página indicava o Pro a 15 dólares por mês e o Premium a 79 por utilizador por mês, ambos com pagamento anual. As perguntas frequentes reservam as opções avançadas de incorporação para o Premium e o Enterprise.
 
 A mesma página explica que cada página de modelo sugere outros modelos para explorar, a não ser que um membro pago mostre só os seus. Um comprador que clica na cadeira de outra pessoa é um comprador que perdeste.
 
@@ -57,6 +59,12 @@ Há dois pormenores que apanham muita gente. A opção **Private link, restrict 
 ### O próprio Sketchfab
 
 Se ficares, a [Sketchfab Viewer API](https://sketchfab.com/developers/viewer) deixa a tua página controlar o visualizador incorporado em JavaScript: mover a câmara, iniciá-lo e pará-lo, tirar capturas de ecrã. Corre dentro de um iframe, e um site que isola os iframes com sandbox tem de permitir scripts, same-origin, popups e forms para funcionar.
+
+### E se a plataforma fechar?
+
+Acontece. A [Modelry fechou em dezembro de 2026](https://www.cgtrader.com/blog/modelry-has-closed): o site e a aplicação desapareceram, e os visualizadores 3D e a RA que as lojas tinham incorporado deixam de funcionar. O aviso pede aos clientes que descarreguem os ficheiros GLB ou USDZ e os acrescentem com as ferramentas da própria plataforma de venda.
+
+Por isso, faz uma pergunta a cada serviço antes de carregares um catálogo: como tiro de lá todos os meus ficheiros, e em que formato? Guarda essa cópia num sítio que controles.
 
 ## Como publicas um GLB na tua própria página?
 

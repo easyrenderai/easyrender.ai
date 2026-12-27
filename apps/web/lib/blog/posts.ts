@@ -41,9 +41,9 @@ export type BlogAuthor = {
 
 export type FaqItem = { question: string; answer: string };
 
-/** What a guide helps with. Related guides and the product pages' guide lists read it. */
+/** What a guide helps with. "Keep reading" reads it. */
 export const TOPICS = ['photography', 'making', 'formats', 'stores', 'automation'] as const;
-export type Topic = (typeof TOPICS)[number];
+type Topic = (typeof TOPICS)[number];
 const isTopic = (value: unknown): value is Topic => TOPICS.includes(value as Topic);
 
 export type BlogPost = {
@@ -338,30 +338,34 @@ export function getPost(locale: Locale, slug: string, now: Date = new Date()): B
 
 /**
  * Other guides of the same language to read next, never the post itself: the guides on the same
- * topic first, then the ones this guide links to, then the newest. Newest first within each.
+ * topic first, and among those the ones the text does not link yet, so the list adds links instead
+ * of repeating them. Each guide starts from the one published just before it and goes round, so
+ * the links spread over the older guides and do not all land on the newest.
  */
 export function relatedPosts(post: BlogPost, limit = 3, now: Date = new Date()): BlogPost[] {
+  const posts = listPosts(post.locale, now);
+  const position = posts.findIndex((other) => other.slug === post.slug);
   const rank = (other: BlogPost) =>
     (post.topic && other.topic === post.topic ? 0 : 2) +
-    (post.body.includes(`](${other.path})`) ? 0 : 1);
-  return listPosts(post.locale, now)
-    .filter((other) => other.slug !== post.slug)
+    (post.body.includes(`](${other.path})`) ? 1 : 0);
+  return [...posts.slice(position + 1), ...posts.slice(0, Math.max(position, 0))]
     .map((other, index) => ({ other, index }))
     .sort((a, b) => rank(a.other) - rank(b.other) || a.index - b.index)
     .slice(0, limit)
     .map(({ other }) => other);
 }
 
-/** Published guides of one language on the given topics, newest first: for the product pages. */
-export function postsOnTopics(
+/**
+ * The published guides of one language with the given groups, in the order given: for the product
+ * pages, which each name the guides that answer their buyer's next question.
+ */
+export function postsByGroups(
   locale: Locale,
-  topics: readonly Topic[],
-  limit = 3,
+  groups: readonly string[],
   now: Date = new Date(),
 ): BlogPost[] {
-  return listPosts(locale, now)
-    .filter((post) => post.topic && topics.includes(post.topic))
-    .slice(0, limit);
+  const posts = listPosts(locale, now);
+  return groups.flatMap((group) => posts.find((post) => post.group === group) ?? []);
 }
 
 // A hub with one or two guides is a thin page, so it stays out of the index until it has

@@ -2,19 +2,37 @@
 
 group: "3d-modeling-cost"
 topic: making
-title: "How much does a product 3D model cost?"
-description: "Work out the real 3D modeling cost per approved product: photos, modeller or AI builds, revisions, review time and the files your store needs."
+title: "How much does 3D modeling cost? Prices and hours"
+description: "What 3D modeling costs per product: published prices and hours for a lamp, a sofa or a shoe, the cost per approved model, and a quote request to copy."
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
-keyword: "how much does a 3d model cost"
+keyword: "how much does 3d modeling cost"
 cta: "Start with one product photo and review the free angle preview before approving a 3D build."
 ---
 
-A product 3D model costs whatever it takes to deliver a file you can publish. Add photo preparation, modelling or generation, review, revisions and export. Divide that total by the models that pass your checks, not by the ones you ordered, to get the cost per approved product in a catalogue rollout.
+A simple product 3D model typically costs 40 to 200 US dollars, and a detailed one can pass 1,000, according to [Shopify's guide](https://www.shopify.com/blog/3d-model-products), updated in December 2026. Your real cost is higher: add photos, review and corrections, then divide the total by the models that pass your checks.
 
 ![Illustration of a retro radio, the left half in beige plastic and the right half in grey clay under a white wireframe mesh, on a dark background](/blog/illustrations/3d-modeling-cost/hero.webp "Illustration, not an Easy Render result: a small radio drawn half as its finished shell and half as the mesh a modeller or a generator has to produce.")
+
+## How much do 3D modellers charge per product?
+
+Few studios publish prices with the hours behind them. Sketchfab did, with its partner inVRsion, for seven real products in [October 2020](https://sketchfab.com/blogs/enterprise/create-3d-models-cost). The prices are old, so read the hours first.
+
+| Product                | Hours of work | Price in 2020, US dollars |
+| ---------------------- | ------------- | ------------------------- |
+| Boxed or packaged item | 2.5 to 3.5    | 40 to 75                  |
+| Desk lamp              | 8             | 180 to 220                |
+| Sofa                   | 16            | 300 to 350                |
+| Food processor         | 20            | 300 to 380                |
+| Shoe                   | 38            | 550 to 650                |
+| Handbag                | 60            | 850 to 1,150              |
+| Sneaker                | 80            | 950 to 1,250              |
+
+Size does not set the price. The sneaker took five times as long as the sofa, because stitching, seams and layered parts all have to be built. Count those on your own product before you guess its price.
+
+For a current figure, [Pixready](https://www.pixready.com/services/3d-product-modeling-services) said on 27 December 2026 that its prices typically start at 100 US dollars for a basic model and 350 for a complex one. Get a quote for your own product before you plan a catalogue around either number.
 
 ## What are you paying for?
 
@@ -46,6 +64,17 @@ Freelance rates vary widely by country and experience, so treat that figure as a
 | Colour or fabric variants            | Each variant is a texture set, or a new file                |
 | Tight file budget                    | Extra time to reduce triangles and texture size             |
 | Missing references                   | The back and underside are guessed, then corrected          |
+
+## What should you send to get quotes you can compare?
+
+Send the same request to every modeller. Copy this list and fill it in:
+
+1. **Product:** its name, width, depth and height in millimetres, and photos from every side.
+2. **Variants:** the colours and materials you need, and whether each one is a separate file.
+3. **Files:** a GLB of about 4 MB, a USDZ, and the editable source if you want to keep it.
+4. **Revisions:** how many rounds are included, and the price of one more.
+5. **Rights:** written permission to use the model in your store, your ads and marketplaces.
+6. **Price and date:** the price for one model, the price for ten, and the delivery date.
 
 ## How do you compare the real cost per approved model?
 

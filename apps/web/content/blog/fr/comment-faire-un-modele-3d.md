@@ -124,6 +124,8 @@ Un brief précis réduit les échanges. Prévois :
 
 Fiverr et Upwork proposent des prestataires en modélisation produit. Demande un modèle d'exemple, idéalement de la même catégorie, avant de commander tout un catalogue. Coût, délais et choix de méthode sont détaillés dans [modeleur 3D ou IA](/fr/comparatifs/modeleur-3d-ou-ia).
 
+Pour les prix publiés et les heures de travail correspondantes, lis [combien coûte une modélisation 3D](/fr/guides/prix-modelisation-3d-produit).
+
 ## Combien coûte un modèle 3D ?
 
 Un logiciel gratuit demande du temps. Un artiste facture au modèle selon la complexité. Applications de scan et outils IA facturent au modèle ou par abonnement, souvent après une formule ou une prévisualisation gratuite.

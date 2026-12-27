@@ -124,6 +124,8 @@ Un buen encargo ahorra casi todas las idas y venidas. Incluye esto:
 
 En Fiverr y Upwork hay modeladores de producto. Pide un modelo de muestra, o uno anterior de la misma categoría, antes de encargar un catálogo entero. Coste, plazos y cuándo conviene un artista frente a partir de una foto están en [¿modelador 3D o IA?](/es/comparativas/modelador-3d-o-ia).
 
+Los precios publicados, con las horas que hay detrás, están en [cuánto cuesta un modelo 3D](/es/guias/cuanto-cuesta-un-modelo-3d).
+
 ## ¿Cuánto cuesta un modelo 3D?
 
 El software gratis cuesta tiempo. Un artista presupuesta por modelo, según la complejidad. Las aplicaciones de escaneo y las herramientas de IA cobran por modelo o por suscripción, a menudo después de un nivel gratis o de una vista previa gratis.

@@ -100,6 +100,8 @@ Faz um bom briefing: fotografias de todos os lados, dimensões, planos de pormen
 
 Marketplaces de freelancers como o Fiverr e o Upwork têm modeladores de produto, e vale a pena pedir uma amostra antes de encomendar um catálogo inteiro.
 
+Os preços publicados, com as horas de trabalho, estão em [quanto custa um modelo 3D](/pt/guias/custo-modelo-3d-de-produto).
+
 ## Quanto custa um modelo 3D?
 
 O software gratuito custa tempo. Um artista orçamenta por modelo, segundo a complexidade.

@@ -20,7 +20,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { Locale } from '@/i18n/config';
-import { postsOnTopics } from '@/lib/blog/posts';
+import { postsByGroups } from '@/lib/blog/posts';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
@@ -203,7 +203,11 @@ export async function PricingView({ locale }: { locale: Locale }) {
       </section>
 
       <TopicGuides
-        posts={postsOnTopics(locale, ['making'])}
+        posts={postsByGroups(locale, [
+          '3d-modeling-cost',
+          'best-ai-3d-model-generators',
+          'how-to-make-a-3d-model-from-photos',
+        ])}
         title={blog('topicGuides.title')}
         headingId="pricing-guides"
       />

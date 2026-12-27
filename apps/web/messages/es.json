@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Easy Render | De foto a 3D",
+    "title": "Easy Render | De foto o imagen a modelo 3D",
     "description": "Convierte una foto de producto en un modelo 3D para tu tienda, tus renders o tu juego. Vista previa gratis, sin tarjeta. Descarga en GLB y USDZ."
   },
   "LocaleSwitcher": {
@@ -93,7 +93,7 @@
       "description": "Sube una foto de producto y consigue una vista previa gratis desde varios ángulos. Solo necesitas una cuenta gratuita, sin tarjeta."
     },
     "meta": {
-      "title": "Easy Render | De foto a 3D",
+      "title": "Easy Render | De foto o imagen a modelo 3D",
       "description": "Convierte una foto de producto en un modelo 3D para tu tienda, tus renders o tu juego. Vista previa gratis, sin tarjeta. Descarga en GLB y USDZ."
     },
     "intro": {
@@ -1546,8 +1546,8 @@
   },
   "Blog": {
     "index": {
-      "metaTitle": "Guías: pasar una foto a un modelo 3D · Easy Render",
-      "metaDescription": "Cómo pasar una foto a un modelo 3D, qué archivos te llevas y qué puede y qué no puede modelar Easy Render. Escrito por quien lo construye.",
+      "metaTitle": "Guías: modelos 3D, fotos de producto y RA · Easy Render",
+      "metaDescription": "Guías para tiendas online: cómo conseguir modelos 3D, hacer fotos de producto, usar archivos GLB y USDZ y añadir 3D y RA a Shopify o WooCommerce.",
       "title": "Guías",
       "headline": "Guías para crear y usar modelos 3D a partir de fotos",
       "description": "Cómo pasar una foto a un modelo 3D, qué archivos te llevas y qué puede y qué no puede modelar Easy Render.",

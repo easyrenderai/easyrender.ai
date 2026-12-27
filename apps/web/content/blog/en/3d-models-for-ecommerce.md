@@ -2,41 +2,21 @@
 
 group: 3d-models-for-ecommerce
 topic: stores
-title: "3D for ecommerce: how stores get 3D models"
-description: "3D for ecommerce: what a 3D product model adds, which files a store needs (GLB and USDZ), four ways to get one, and the limits to know first."
+title: "3D models for ecommerce: 4 ways to get them"
+description: "Four ways to get 3D models for ecommerce, from a 3D artist to AI from one photo: what each needs, which files Shopify takes and where else they work."
 date: 2026-11-13
-updated: 2026-12-02
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
-keyword: 3d for ecommerce
+keyword: "3d models for ecommerce"
 cta: Pick one piece with depth, a sideboard or a swivel chair, and check every angle before you decide whether 3D is worth it for your store.
 ---
 
-3D for ecommerce means giving a product a 3D model, usually a GLB or USDZ file, that shoppers can spin on screen and, on a phone, place in their room with AR. Stores get these models in four ways: from a 3D artist, from the manufacturer's CAD files, by scanning the product, or with AI from a single photo.
+A 3D model for ecommerce is a file, usually GLB or USDZ, that shoppers can spin on screen and, on a phone, place in their room with AR. Stores get these models in four ways: from a 3D artist, from the manufacturer's CAD files, by scanning the product, or with AI from a single photo.
 
 ![Illustration of a brown leather loafer beside its shoe box, the front of the loafer in real leather and the heel in matte grey clay with a white wireframe mesh, on a dark background](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Illustration, not an Easy Render result: a loafer drawn half as leather, half as a clay-and-wireframe mesh, next to its box.")
 
 > **Validate one product before scaling the catalog.** Check the model in your storefront on mobile and desktop. Budget by accepted models, including rejected attempts and corrections.
-
-## From one furniture photo to Shopify product media
-
-Use this repeatable workflow for one product before starting a batch. The Shopify steps follow [Shopify's product-media documentation](https://help.shopify.com/en/manual/products/product-media/add-media).
-
-1. Choose a sharp three-quarter photo showing the whole piece, including its feet. Keep the product's width, depth and height to hand for step 3.
-2. Upload it to Easy Render and inspect the available preview. Check the back, leg count and open spaces before building the full model.
-3. Add those dimensions in the Size tab, then download the GLB. Rotate the finished file and compare visible details with your source photo; reject an incorrect model even if generation succeeded.
-4. In Shopify, open Products, select the product, then add the GLB in Media using Upload new. Wait for processing.
-5. Check that your theme supports 3D media. Open the actual storefront on mobile and desktop, and verify texture, rotation and loading. Test AR separately on a compatible phone.
-
-You can turn the swivel chair model further down this page before generating your own. It contains 24,268 triangles and occupies 680,936 bytes, measured from that file on 2 December 2026. Use it as a reference file, and still run every model of your own through the same checks.
-
-## Budget by usable model, not by successful job
-
-Record each attempt, credits charged, refunds and whether the output passed your product check. Divide the net credits consumed by the number of models you accepted. A technically successful model with the wrong back or legs belongs in the cost, but not in the accepted-model count.
-
-The standard complete generation is {{renderCredits}} credits; use the [current pricing](/pricing) for your currency and plan. Editing and additional operations can have separate quotes. If no model passes, report the spend and zero accepted models rather than claiming a cost per usable model.
-
-For automation, the [REST API guide](/image-to-3d-api) includes executable Python and TypeScript examples with status polling. The [MCP integration](/mcp) exposes the same workflow to agents. Start with one reviewed product, then batch the inputs that pass your acceptance check.
 
 ## What does a 3D model add to a product page?
 
@@ -57,7 +37,7 @@ We do not publish conversion or return figures for 3D. Treat any figure you read
 
 Pick five to ten products that get a model and a matched group of similar products that do not. Keep prices, photos and text unchanged on both for four to six weeks. Then compare add-to-cart per product view between the two groups, and read the return reasons.
 
-To test AR the same way, [a small pilot plan for stores](/learn/augmented-reality-in-retail) has a decision rule and a weekly table you can copy.
+To test AR the same way, [a small pilot plan for stores](/learn/augmented-reality-in-retail) has a decision rule and a weekly table you can copy. What to check on the phone itself is in [augmented reality for furniture](/learn/augmented-reality-furniture).
 
 On your own site, [model-viewer](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/ar.ts) fires events you can send to your analytics. A `camera-change` event whose source is `user-interaction` means the shopper turned the model. An `ar-status` event reports an AR session starting or failing, and `quick-look-button-tapped` fires when an iPhone hands over to Quick Look.
 
@@ -65,15 +45,19 @@ On your own site, [model-viewer](https://github.com/google/model-viewer/blob/mas
 
 GLB for the web and Android, USDZ for AR on Apple devices. Most platforms that support 3D take one or both.
 
+What each device opens, and how to make one from the other, is in [GLB vs USDZ](/learn/glb-vs-usdz). For OBJ, FBX and the rest, see [3D file formats](/learn/3d-file-formats).
+
 ![One product model split into two files: the GLB opens on a product page in any browser and in AR on Android through Scene Viewer, the USDZ opens in AR Quick Look on iPhone and iPad](diagram:store-files "One model, two files, three places a shopper meets it. A site you build yourself can serve both through model-viewer.")
 
-### Shopify 3D models
+### Does Shopify support 3D models?
 
 [Shopify accepts 3D models as product media](https://help.shopify.com/en/manual/products/product-media/product-media-types), in GLB or USDZ, up to 500 MB, in the same place you add photos. A file over 15 MB has its geometry and textures optimised on upload. Shopify converts every model so that both a GLB and a USDZ version exist.
 
+Every step, from the upload to the theme, is in [how to add 3D models to Shopify products](/learn/shopify-3d-models).
+
 ### WooCommerce and custom sites
 
-WooCommerce stores add 3D through extensions, such as [Arty 3D Viewer](https://woocommerce.com/products/arty-3d-viewer/) in the WooCommerce marketplace. On a site you build yourself, Google's open-source [model-viewer](https://modelviewer.dev/) component shows a GLB, and `ar-modes="webxr scene-viewer quick-look"` hands each phone its own AR viewer.
+WooCommerce stores add 3D through extensions, such as [Arty 3D Viewer](https://woocommerce.com/products/arty-3d-viewer/) in the WooCommerce marketplace. On a site you build yourself, Google's open-source [model-viewer](https://modelviewer.dev/) component shows a GLB, and `ar-modes="webxr scene-viewer quick-look"` hands each phone its own AR viewer. The full setup is in [how to add a 3D product viewer to WooCommerce](/learn/woocommerce-3d-models).
 
 ### What file budget should a product model have?
 
@@ -87,6 +71,20 @@ Shopify takes big files, but a shopper's phone does not want them. Scene Viewer 
 | File size | 10 MB; bigger models may give a poor experience | 308,468 to 1,302,804 bytes          |
 
 Scene Viewer also lists the glTF extensions it supports. A file that relies on one outside that list, such as WebP textures, may not open, so a GLB meant for Android AR is safest with PNG or JPEG textures. Open it on a real Android phone before you link it from a product page.
+
+## Where else can you use the same 3D model?
+
+One GLB can work outside your product page too. These channels say what they accept, as read on 27 December 2026.
+
+| Channel                                | What it takes                                                                               | Check first                                                                  |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Amazon product page                    | Your model, uploaded through Image manager in Seller Central. Amazon charges nothing for it | That your country and category offer it                                      |
+| Google Search, through Merchant Center | A GLB or glTF link in the product feed, 10 MB recommended and 15 MB at most                 | Home goods and shoes only, sold in the US, Canada, Australia, Japan or India |
+| An email or a chat                     | A link to the public page of your Easy Render model, with its viewer and AR button          | That you made the render public                                              |
+
+The sources are [Amazon's page on 3D and AR](https://sell.amazon.com/tools/3d-ar), written for US sellers, and Google's help on [where 3D models show](https://support.google.com/merchants/answer/13675100) and [the file it accepts](https://support.google.com/merchants/answer/13674896).
+
+Keep your own copy of every file you pay for. [Modelry closed in December 2026](https://www.cgtrader.com/blog/modelry-has-closed), and the 3D viewers that stores had embedded from it stop working. Our guide to [Sketchfab alternatives](/learn/sketchfab) compares a hosted viewer with serving the file yourself.
 
 ## Ways to create 3D product models
 
@@ -118,7 +116,27 @@ Image-to-3D tools such as Meshy, Tripo and Easy Render start from a single pictu
 
 Verdict: the route for a catalogue built from supplier photos. Each route, with what it needs and where it fails, is in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
-Hiring someone versus starting from a photo is in [hire a 3D modeler or use AI](/compare/3d-modeler-vs-ai). A closer look at two of the tools is in [Meshy](/compare/meshy) and [Tripo](/compare/tripo).
+Hiring someone versus starting from a photo is in [hire a 3D modeler or use AI](/compare/3d-modeler-vs-ai). A closer look at two of the tools is in [Meshy](/compare/meshy) and [Tripo](/compare/tripo). For the wider field, see [which AI 3D model generators to try](/learn/best-ai-3d-model-generators).
+
+## From one furniture photo to Shopify product media
+
+Use this repeatable workflow for one product before starting a batch. The Shopify steps follow [Shopify's product-media documentation](https://help.shopify.com/en/manual/products/product-media/add-media).
+
+1. Choose a sharp three-quarter photo showing the whole piece, including its feet. Keep the product's width, depth and height to hand for step 3.
+2. Upload it to Easy Render and inspect the available preview. Check the back, leg count and open spaces before building the full model.
+3. Add those dimensions in the Size tab, then download the GLB. Rotate the finished file and compare visible details with your source photo; reject an incorrect model even if generation succeeded.
+4. In Shopify, open Products, select the product, then add the GLB in Media using Upload new. Wait for processing.
+5. Check that your theme supports 3D media. Open the actual storefront on mobile and desktop, and verify texture, rotation and loading. Test AR separately on a compatible phone.
+
+You can turn the swivel chair model further up this page before generating your own. It contains 24,268 triangles and occupies 680,936 bytes, measured from that file on 2 December 2026. Use it as a reference file, and still run every model of your own through the same checks.
+
+## Budget by usable model, not by successful job
+
+Record each attempt, credits charged, refunds and whether the output passed your product check. Divide the net credits consumed by the number of models you accepted. A technically successful model with the wrong back or legs belongs in the cost, but not in the accepted-model count.
+
+The standard complete generation is {{renderCredits}} credits; use the [current pricing](/pricing) for your currency and plan. Editing and additional operations can have separate quotes. If no model passes, report the spend and zero accepted models rather than claiming a cost per usable model.
+
+For automation, the [REST API guide](/image-to-3d-api) includes executable Python and TypeScript examples with status polling. The [MCP integration](/mcp) exposes the same workflow to agents. Start with one reviewed product, then batch the inputs that pass your acceptance check.
 
 ## 3D models for furniture stores: where to start
 
@@ -171,7 +189,7 @@ Most problems show up only on a real phone, which is why step 6 exists. These ar
 
 Transparent and reflective products, like a glass vase or a chrome lamp, are hard for every method.
 
-3D does not replace photos. Platforms still use still images for search results, ads and category grids, so the [product photography for ecommerce](/learn/product-photography-for-ecommerce) basics still apply.
+3D does not replace photos. Platforms still use still images for search results, ads and category grids, so the [product photography for ecommerce](/learn/product-photography-for-ecommerce) basics still apply. If you make some of those images with AI, [what to generate and check](/learn/ai-product-photography) covers it.
 
 ## FAQ
 

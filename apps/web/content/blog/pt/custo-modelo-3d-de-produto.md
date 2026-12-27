@@ -2,19 +2,37 @@
 
 group: "3d-modeling-cost"
 topic: making
-title: "Quanto custa um modelo 3D de produto?"
-description: "Calcula o custo real de cada modelo 3D aprovado: fotografias, modelador ou IA, revisões, tempo de verificação e os ficheiros de que a loja precisa."
+title: "Quanto custa um modelo 3D de produto: preços e horas"
+description: "Quanto custa um modelo 3D: preços e horas publicados para candeeiro, sofá ou sapato, custo por modelo aprovado e um pedido de orçamento para copiares."
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
 keyword: "quanto custa um modelo 3d"
 cta: "Começa com a fotografia de um produto e revê a pré-visualização gratuita dos ângulos antes de aprovares uma construção 3D."
 ---
 
-Um modelo 3D de produto custa o que for preciso para chegares a um ficheiro que possas publicar. Soma a preparação das fotografias, a modelação ou a geração, a revisão, as correções e a exportação. Divide esse total pelos modelos que passam nas tuas verificações, e não pelos que encomendaste, para obteres o custo por produto aprovado num catálogo.
+O modelo 3D de um produto simples custa em geral entre 40 e 200 dólares, e um detalhado pode passar dos 1000, segundo o [guia da Shopify](https://www.shopify.com/blog/3d-model-products) atualizado em dezembro de 2026. O teu custo real é maior: soma as fotografias, a revisão e as correções, e divide o total pelos modelos que passam nas tuas verificações.
 
 ![Ilustração de um rádio retro, a metade esquerda em plástico bege e a direita em argila cinzenta sob uma malha branca, sobre fundo escuro](/blog/illustrations/3d-modeling-cost/hero.webp "Ilustração, não um resultado do Easy Render: um pequeno rádio desenhado metade com a caixa acabada e metade como a malha que um modelador ou um gerador tem de produzir.")
+
+## Quanto cobra um modelador 3D por produto?
+
+Poucos estúdios publicam os preços com as horas que lhes correspondem. O Sketchfab fê-lo, com o parceiro inVRsion, para sete produtos reais em [outubro de 2020](https://sketchfab.com/blogs/enterprise/create-3d-models-cost). Os preços são antigos, por isso olha primeiro para as horas.
+
+| Produto                      | Horas de trabalho | Preço em 2020, em dólares |
+| ---------------------------- | ----------------- | ------------------------- |
+| Artigo em caixa ou embalagem | 2,5 a 3,5         | 40 a 75                   |
+| Candeeiro de secretária      | 8                 | 180 a 220                 |
+| Sofá                         | 16                | 300 a 350                 |
+| Processador de alimentos     | 20                | 300 a 380                 |
+| Sapato                       | 38                | 550 a 650                 |
+| Mala de mão                  | 60                | 850 a 1150                |
+| Sapatilha                    | 80                | 950 a 1250                |
+
+O tamanho não dita o preço. A sapatilha levou cinco vezes mais horas do que o sofá, porque é preciso construir costuras, uniões e peças sobrepostas. Conta-as no teu produto antes de estimares quanto vai custar.
+
+Quanto a preços atuais, a [Pixready](https://www.pixready.com/services/3d-product-modeling-services) indicava a 27 de dezembro de 2026 que os seus preços começam em geral nos 100 dólares para um modelo básico e nos 350 para um complexo. Pede um orçamento para o teu próprio produto antes de planeares um catálogo com base num destes números.
 
 ## O que estás realmente a pagar?
 
@@ -46,6 +64,17 @@ As tarifas de freelancers variam muito de país para país e com a experiência,
 | Variantes de cor ou de tecido                     | Cada variante é um conjunto de texturas, ou um ficheiro novo               |
 | Orçamento de ficheiro apertado                    | Tempo extra para reduzir triângulos e o tamanho das texturas               |
 | Referências em falta                              | As costas e a base são adivinhadas e depois corrigidas                     |
+
+## O que envias para receberes orçamentos comparáveis?
+
+Envia o mesmo pedido a todos os modeladores. Copia esta lista e preenche-a:
+
+1. **Produto:** nome, largura, profundidade e altura em milímetros, e fotografias de todos os lados.
+2. **Variantes:** as cores e os materiais de que precisas, e se cada um é um ficheiro à parte.
+3. **Ficheiros:** um GLB de cerca de 4 MB, um USDZ e o ficheiro editável, se o quiseres guardar.
+4. **Revisões:** quantas rondas estão incluídas e quanto custa mais uma.
+5. **Direitos:** autorização por escrito para usares o modelo na loja, nos anúncios e nos marketplaces.
+6. **Preço e data:** o preço de um modelo, o preço de dez e a data de entrega.
 
 ## Como comparas o custo real por modelo aprovado?
 

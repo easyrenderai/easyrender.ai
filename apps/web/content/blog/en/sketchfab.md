@@ -2,10 +2,10 @@
 
 group: "sketchfab"
 topic: stores
-title: "Sketchfab alternatives for publishing 3D models"
-description: "Compare Sketchfab with p3d.in, Vectary and a self-hosted model-viewer page on access, embedding, AR and limits, then test all of them with one file."
+title: "Sketchfab alternatives: 4 ways to publish a 3D model"
+description: "Four Sketchfab alternatives for your store: p3d.in, Vectary, Shopify media and your own page with model-viewer, with plan limits, AR and how to test them."
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
 keyword: "sketchfab alternative"
@@ -21,6 +21,8 @@ The best Sketchfab alternative depends on where the model has to live. For a sha
 Sketchfab is still the best-known place to publish a 3D model, and its free Basic plan is generous for a portfolio. The [Sketchfab plans page](https://sketchfab.com/plans) lists 10 uploads a month and 100 MB per model on Basic, with private and password-protected sharing reserved for paid plans.
 
 For a shop, three other rows of that page matter more. Removing the header, the outside links and the Sketchfab logo from an embed are listed as separate embed features.
+
+Those options are not on every plan. On 27 December 2026 the page listed Pro at 15 US dollars a month and Premium at 79 per seat a month, both billed yearly. Its FAQ keeps the advanced embed options for Premium and Enterprise.
 
 The same page notes that every model page suggests more models to explore unless a paid member shows only their own. A shopper who clicks away to someone else's chair is a shopper you lost.
 
@@ -57,6 +59,12 @@ Two details trip people up. The **Private link, restrict access** setting keeps 
 ### Sketchfab itself
 
 If you stay, the [Sketchfab Viewer API](https://sketchfab.com/developers/viewer) lets your page drive the embedded viewer in JavaScript: move the camera, start and stop it, take screenshots. It runs inside an iframe, and a site that sandboxes iframes has to allow scripts, same-origin, popups and forms for it to work.
+
+### What if the platform closes?
+
+It happens. [Modelry closed in December 2026](https://www.cgtrader.com/blog/modelry-has-closed): its site and its app are gone, and the 3D viewers and AR that stores had embedded from it stop working. The notice tells customers to download their GLB or USDZ files and add them with their store platform's own tools.
+
+So ask every host one question before you upload a catalogue: how do I get all my files out, and in which format? Keep that copy somewhere you control.
 
 ## How do you publish a GLB on your own page?
 
