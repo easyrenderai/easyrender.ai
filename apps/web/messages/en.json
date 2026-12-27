@@ -3680,6 +3680,7 @@
       "change": "Change",
       "privacy": "Your file stays on your device. Nothing is uploaded.",
       "targetLabel": "Convert to",
+      "missingMaterials": "This OBJ keeps its colours in a file you did not drop: {files}. Drop them together, or convert it anyway without those colours.",
       "convert": "Convert to {format}",
       "steps": {
         "reading": "Reading the file",
