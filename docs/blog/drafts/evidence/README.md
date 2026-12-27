@@ -15,3 +15,14 @@ Las cifras describen los archivos de la prueba. No son presupuestos universales 
 Importé el [flujo de ejemplo](n8n-local-draft-workflow.json) y lo ejecuté con la CLI local de n8n 2.48.5. Dos registros acabaron como borrador de prueba, con el GLB descargado y validado. Un tercero quedó pendiente al tener un modelo de otra revisión. [Salida comprobada](n8n-local-draft-result.json).
 
 La única operación externa del ejemplo es descargar dos GLB públicos. La generación y el envío a una tienda tienen que probarse aparte.
+
+## Pruebas de los briefs del 24 de diciembre de 2026
+
+Cada carpeta lleva el nombre de su brief, que explica el método, las cifras y los límites:
+
+- `3d-product-rendering/`: una butaca con dos luces, el fondo blanco con tres transformaciones de color y el ruido de la sombra.
+- `chatgpt-3d-model/`: taburete hecho con un script de Blender, antes y después de corregir las patas.
+- `embed-3d-model/`: servidor local y páginas para probar CORS, tipos MIME y carga diferida.
+- `lidar-vs-photo/`: densidad de puntos a 25 y 250 cm. Es una simulación, no un escaneo.
+- `obj-file/`: el mismo OBJ completo, sin MTL y sin textura.
+- `sketch-to-3d-model/`: láminas a línea hechas en Blender. No son dibujos a mano.

@@ -26,6 +26,8 @@ Eine gerade Frontansicht ist besser, wenn die Vorderseite den Artikel am schnell
 
 Was du auch wählst: Nimm für alle Produkte einer Kollektion dieselbe Hauptperspektive. Shopify rät in seinem [Leitfaden zu Produktmedien](https://help.shopify.com/de/manual/products/product-media/product-media-types) zu einem einheitlichen Seitenverhältnis für alle Hauptbilder, und für den Winkel gilt dieselbe Logik: Ein Raster aus gemischten Ansichten wirkt unruhig.
 
+Das gilt auch auf Papier. In [einem Großhandelskatalog mit Preisen](/de/ratgeber/line-sheet-grosshandel) teilen sich vier bis sechs Produkte eine Seite, und ein abweichender Winkel fällt sofort auf.
+
 ## Welche Ansichten gehören zu einem vollständigen Satz?
 
 Händler und Marken, die Katalogbilder austauschen, folgen oft der [GS1-Spezifikation für Produktbilder](https://ref.gs1.org/standards/product-image-specification/4.4.0/). Sie benennt Standardansichten wie Front, Rückseite, links, rechts, oben und unten. Verwendest du dieselben Namen in deiner Bildliste, meinen Lieferant, Fotograf und Marktplatz dasselbe Bild.

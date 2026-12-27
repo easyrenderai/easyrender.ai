@@ -42,7 +42,7 @@ Os testes de usabilidade da Baymard sobre [imagens de medidas](https://baymard.c
 4. **Junta as medidas que decidem a compra.** Altura e profundidade do assento em cadeiras e sofás, altura livre por baixo do tampo numa secretária, profundidade com portas ou gavetas abertas num aparador, medida do colchão numa cama.
 5. **Separa a peça das caixas.** Indica cada volume quando a peça segue em vários, porque uma escada limita a caixa, não a peça montada.
 
-Escreve o texto alternativo da imagem de medidas com as próprias medidas, para que um leitor de ecrã receba os mesmos dados. Confere cada número com a ficha do fornecedor ou com uma fita métrica; uma profundidade errada custa uma devolução.
+Escreve o texto alternativo da imagem de medidas com as próprias medidas, para que um leitor de ecrã receba os mesmos dados. Confere cada número com a ficha ou o [catálogo por grosso do fornecedor](/pt/guias/catalogo-por-grosso), ou com uma fita métrica; uma profundidade errada custa uma devolução.
 
 | Tipo de móvel  | Medidas a juntar à largura, profundidade e altura                | Porque é que o cliente precisa delas             |
 | -------------- | ---------------------------------------------------------------- | ------------------------------------------------ |

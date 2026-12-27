@@ -49,6 +49,8 @@ Ouvre la page du modèle sur un ordinateur et vérifie que le modèle, le nom du
 
 Scanne ensuite le QR code avec l’appareil photo d’un téléphone et lis l’adresse avant de l’ouvrir. Elle doit contenir le produit et la variante, et s’ouvrir sans connexion, car ni Quick Look ni Scene Viewer ne peuvent charger un fichier protégé par un identifiant.
 
+Le même lien fonctionne sur papier si tu vends à des boutiques. La taille d’impression et la marge blanche du code sont expliquées dans [le guide de la line sheet avec QR code](/fr/guides/line-sheet).
+
 ## Étape 2 : ouvre la page sur un téléphone
 
 Sur le téléphone, la page affiche d’abord le modèle dans le navigateur, avec un bouton qui ouvre la caméra. Sur les pages publiques de modèles d’Easy Render, c’est le bouton « Voir chez toi » (« View in your room » sur la capture en anglais), et la même page répond au QR code de l’ordinateur.

@@ -45,6 +45,8 @@ Keep the product identity apart from the automation state. A new photo of the sa
 
 Keep the service status in a separate column from your own `state`. A render can be `preview_ready` on the service while your row says `rejected`, and both are true.
 
+If you also sell to shops, the same SKUs can key [the spreadsheet behind a wholesale line sheet](/learn/line-sheet), with sizes, prices and a 3D link for each piece.
+
 ## How do you stop two runs from taking the same product?
 
 A spreadsheet cell is not a lock. Two scheduled executions can both read "empty" and both create work. Store the queue in an n8n [Data table](https://docs.n8n.io/data/data-tables/) or your own database, where an update can check the old state in the same step.

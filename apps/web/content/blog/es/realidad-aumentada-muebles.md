@@ -47,6 +47,8 @@ Abre la página del modelo en un ordenador y comprueba que el visor, el nombre d
 
 Después escanea el QR con la cámara del móvil y lee la dirección antes de abrirla. Debe llevar el producto y la variante, y abrirse sin iniciar sesión, porque ni Quick Look ni Scene Viewer pueden cargar un archivo que esté detrás de un acceso.
 
+El mismo enlace funciona en papel si vendes a tiendas. El tamaño de impresión y el margen blanco del código están en [cómo poner un QR por pieza en tu catálogo mayorista](/es/guias/line-sheet-catalogo-mayorista).
+
 ## Paso 2: abre la página en el móvil
 
 En el móvil, la página enseña primero el modelo en el navegador y un botón para abrir la cámara. Las páginas públicas de modelo de Easy Render funcionan así, con un botón Verlo en tu casa bajo el modelo, y la misma página responde al QR del escritorio.

@@ -12,6 +12,7 @@ import {
 } from './import-furniture-models-into-sketchup';
 import { jewelryFocusStack, jewelryLightSetup } from './jewelry-photography';
 import type { Diagram } from './kit';
+import { deliveryTermsHandover, lineSheetAnatomy } from './line-sheet';
 import { geometryOrTexture, silhouetteSegments } from './low-poly-vs-high-poly';
 import { blockoutSideTable, methodDecisionTree, photogrammetryRings } from './methods';
 import { catalogRowStates } from './n8n-batch-3d-catalog';
@@ -60,4 +61,6 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'geometry-or-texture': geometryOrTexture,
   'silhouette-segments': silhouetteSegments,
   'generator-fair-test': generatorFairTest,
+  'line-sheet-anatomy': lineSheetAnatomy,
+  'delivery-terms-handover': deliveryTermsHandover,
 };

@@ -26,6 +26,8 @@ Usa antes a frente a direito quando é a face que identifica o artigo mais depre
 
 Escolhas o que escolheres, usa o mesmo ângulo principal em todos os produtos de uma coleção. A Shopify aconselha uma só proporção em todas as imagens principais no seu [guia de multimédia de produto](https://help.shopify.com/en/manual/products/product-media/product-media-types). A mesma lógica vale para o ângulo: uma grelha de vistas misturadas parece desarrumada.
 
+A regra também vale em papel. Num [catálogo por grosso](/pt/guias/catalogo-por-grosso) cabem quatro a seis produtos por página, e um ângulo diferente salta logo à vista.
+
 ## Que vistas formam um conjunto completo?
 
 Os retalhistas e as marcas que trocam imagens de catálogo seguem muitas vezes a [especificação de imagens de produto da GS1](https://ref.gs1.org/standards/product-image-specification/4.4.0/). Essa norma dá nomes a vistas padrão como frente, costas, esquerda, direita, cima e baixo.

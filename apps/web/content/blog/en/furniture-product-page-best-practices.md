@@ -42,7 +42,7 @@ Baymard's usability testing on [dimensions images](https://baymard.com/blog/dime
 4. **Add the measurements that decide the purchase.** Seat height and seat depth for chairs and sofas, height under the top for a desk, depth with doors or drawers open for a sideboard, mattress size for a bed frame.
 5. **Separate the piece from its boxes.** List each carton when it ships in several, because a staircase limits the box, not the assembled piece.
 
-Write the alt text of the dimensions image as the measurements themselves, so a screen reader gets the same facts. Check every figure against the supplier sheet or a tape measure; a wrong depth costs a return.
+Write the alt text of the dimensions image as the measurements themselves, so a screen reader gets the same facts. Check every figure against the supplier's [wholesale line sheet](/learn/line-sheet) or a tape measure; a wrong depth costs a return.
 
 | Furniture type | Measurements to add to width, depth and height       | Why the shopper needs it                     |
 | -------------- | ---------------------------------------------------- | -------------------------------------------- |

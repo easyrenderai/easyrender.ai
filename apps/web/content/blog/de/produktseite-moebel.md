@@ -42,7 +42,7 @@ Baymards Usability-Tests zu [Maßbildern](https://baymard.com/blog/dimensions-me
 4. **Ergänz die Maße, die über den Kauf entscheiden.** Sitzhöhe und Sitztiefe bei Stühlen und Sofas, lichte Höhe unter der Platte bei einem Schreibtisch, Tiefe mit offenen Türen oder Schubladen bei einem Sideboard, Matratzengröße bei einem Bettgestell.
 5. **Trenn das Möbel von seinen Paketen.** Führ jeden Karton einzeln auf, wenn das Stück in mehreren kommt, denn im Treppenhaus zählt der Karton, nicht das aufgebaute Möbel.
 
-Schreib als Alt-Text des Maßbilds die Maße selbst, damit ein Screenreader dieselben Fakten bekommt. Prüf jede Zahl am Datenblatt des Lieferanten oder mit dem Maßband; eine falsche Tiefe kostet eine Retoure.
+Schreib als Alt-Text des Maßbilds die Maße selbst, damit ein Screenreader dieselben Fakten bekommt. Prüf jede Zahl am Datenblatt, am [Line Sheet des Lieferanten](/de/ratgeber/line-sheet-grosshandel) oder mit dem Maßband; eine falsche Tiefe kostet eine Retoure.
 
 | Möbelart    | Maße zusätzlich zu Breite, Tiefe und Höhe              | Wozu der Käufer sie braucht                        |
 | ----------- | ------------------------------------------------------ | -------------------------------------------------- |

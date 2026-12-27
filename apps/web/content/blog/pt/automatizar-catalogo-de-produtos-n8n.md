@@ -45,6 +45,8 @@ Mantém a identidade do produto separada do estado da automação. Uma nova foto
 
 Guarda o estado do serviço numa coluna separada do teu `state`. Um render pode estar `preview_ready` no serviço enquanto a tua linha diz `rejected`, e as duas coisas são verdade.
 
+Se também vendes a lojas, os mesmos SKU servem para [a folha de cálculo do teu catálogo por grosso](/pt/guias/catalogo-por-grosso), com medidas, preços e um link 3D por peça.
+
 ## Como impedes que duas execuções apanhem o mesmo produto?
 
 Uma célula de uma folha de cálculo não é um bloqueio. Duas execuções agendadas podem ler "vazio" ao mesmo tempo e criar trabalho as duas. Guarda a fila numa [Data table](https://docs.n8n.io/data/data-tables/) do n8n ou na tua base de dados, onde uma atualização pode conferir o estado anterior no mesmo passo.
