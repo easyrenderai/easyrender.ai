@@ -138,7 +138,7 @@ The 2048-pixel export above is plenty. Easy Render rejects photos under 400 pixe
 
 A 360 spin is a different thing: a set of photos taken on a turntable, which the shopper scrubs through. A 3D model is one file the shopper can turn freely and, on a phone, place in the room. [360 product photography or a 3D model](/compare/360-vs-3d) sets out how each is made, what it costs and when to pick one.
 
-Easy Render builds a model from one of those photos and shows a free preview of every angle first. It works on single pieces like a floor lamp or an armchair, so give it the piece alone rather than a styled room. [Upload a photo](/#try)
+Easy Render builds a model from one of those photos and shows a free preview of every angle first. It works on single pieces like a floor lamp or an armchair, so give it the piece alone rather than a styled room. [Upload a photo](/try)
 
 When the model is finished, the [3D models for ecommerce](/ecommerce) page shows how to add it to Shopify, WooCommerce or PrestaShop.
 

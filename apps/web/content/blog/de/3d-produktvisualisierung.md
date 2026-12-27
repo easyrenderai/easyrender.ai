@@ -273,7 +273,7 @@ Mit der Kamera ist das Problem ein anderes, darum geht es bei [Produktfotos mit 
 
 Dann brauchst du zuerst das Modell. [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht die Wege dorthin. Mit Easy Render fängst du mit einem einzigen Produktfoto an.
 
-1. **Klick auf [Foto hochladen](/de#try)** und nimm ein klares Bild. Die Vorschau startet von selbst, bis zu einem Tageslimit.
+1. **Klick auf [Foto hochladen](/try)** und nimm ein klares Bild. Die Vorschau startet von selbst, bis zu einem Tageslimit.
 2. **Erstell dein kostenloses Konto**, um das Ergebnis zu sehen. Eine Kreditkarte brauchst du nicht.
 3. **Prüf die neun Ansichten.** Stimmt etwas nicht, nimm **Ansichten korrigieren** oder **Eine Ansicht korrigieren**; die Kosten siehst du vorher.
 4. **Klick auf „3D-Modell erstellen“.** Das kostet {{renderCredits}} Credits, und du bekommst sie zurück, wenn die Erstellung fehlschlägt. Die Tarife stehen bei den [Easy-Render-Preisen](/de/preise).

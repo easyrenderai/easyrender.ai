@@ -264,7 +264,7 @@ With a camera, the problem is a different one, covered in [white background prod
 
 You need the model first. [How to make a 3D model](/learn/how-to-make-a-3d-model) compares the ways to get one. With Easy Render you start from a single product photo.
 
-1. **Click [Upload a photo](/#try)** and pick a clear one. The preview starts by itself, up to a daily limit.
+1. **Click [Upload a photo](/try)** and pick a clear one. The preview starts by itself, up to a daily limit.
 2. **Create your free account** to see the result. No card is needed.
 3. **Check the nine views.** If something is wrong, use **Correct the views** or **Fix one view**; you see the cost first.
 4. **Click Create 3D model.** It costs {{renderCredits}} credits, and they come back if the build fails. The plans are on the [pricing page](/pricing).

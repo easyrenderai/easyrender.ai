@@ -117,9 +117,9 @@ it('a try link reports its placement when it is followed, and keeps its own clic
 });
 
 it('leaves no link in the site that stops at the home before the try page', () => {
-  const files = ['app', 'components', 'lib'].flatMap((folder) =>
+  const files = ['app', 'components', 'content', 'lib'].flatMap((folder) =>
     readdirSync(folder, { recursive: true, encoding: 'utf8' })
-      .filter((file) => /\.tsx?$/.test(file) && !file.includes('.test.'))
+      .filter((file) => /\.(tsx?|md)$/.test(file) && !file.includes('.test.'))
       .map((file) => join(folder, file)),
   );
   expect(files.length).toBeGreaterThan(100);

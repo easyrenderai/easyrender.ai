@@ -2229,6 +2229,7 @@
       "dropCta": "Auf einen Button zum Testen geklickt",
       "dropUploadPage": "Upload-Seite geöffnet",
       "dropPhoto": "Foto ausgewählt",
+      "dropUploadFailed": "Foto abgelehnt oder Upload fehlgeschlagen",
       "dropPreview": "Vorschau gestartet",
       "dropGate": "Gesperrte Vorschau gesehen",
       "dropGateOpened": "Registrierungsfenster geöffnet",

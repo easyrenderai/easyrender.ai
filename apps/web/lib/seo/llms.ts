@@ -10,6 +10,7 @@ import { type BlogPost, isLiveBlogLink, listPosts } from '@/lib/blog/posts';
 import { COMPARE_INDEX, listComparePages } from '@/lib/compare/pages';
 import { FAQ_KEYS } from '@/lib/faq';
 import { formatUsd } from '@/lib/price-format';
+import { TRY_HREF } from '@/lib/site-navigation';
 import de from '@/messages/de.json';
 import en from '@/messages/en.json';
 import es from '@/messages/es.json';
@@ -313,7 +314,12 @@ export function llmsFullTxt(now: Date = new Date()): string {
             caption ? `[Diagram: ${alt}] ${caption}` : `[Diagram: ${alt}]`,
         )
         .replace(/(?<!!)\[([^\]]+)\]\((\/[^)\s]*)\)/g, (match, label: string, href: string) =>
-          isLive(href) ? match : label,
+          // The try page stays out of the index and of this file: its links go to the home.
+          href === TRY_HREF
+            ? `[${label}](${ROUTES.home.paths[locale]})`
+            : isLive(href)
+              ? match
+              : label,
         )
         .replace(/\]\(\//g, `](${absoluteUrl('/')}/`);
       lines.push(`## ${post.title}`, '', `Source: ${absoluteUrl(post.path)}`, '', body, '');

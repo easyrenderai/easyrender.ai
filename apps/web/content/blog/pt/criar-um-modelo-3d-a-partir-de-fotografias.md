@@ -110,7 +110,7 @@ A contagem dos elementos precisa de uma verificação humana. Conta as portas, a
 
 O Easy Render aceita uma nota curta com cada fotografia, para o que a imagem esconde: «quatro portas», «costas abertas», «puxadores em latão». A folha acima é um resultado real do Easy Render a partir da fotografia do passo 1. A pré-visualização é grátis, duas por dia sem créditos, e só gastas créditos se gerares o modelo.
 
-A imagem acima é um exemplo final. A pré-visualização gratuita tem uma marca de água. [Carregar uma fotografia](/pt#try)
+A imagem acima é um exemplo final. A pré-visualização gratuita tem uma marca de água. [Carregar uma fotografia](/try)
 
 ## Passo 4: gera o modelo e descarrega os ficheiros
 

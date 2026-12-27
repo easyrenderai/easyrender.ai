@@ -69,6 +69,8 @@ const BROWSER_STEPS = [
     base: 'dropUploadPage',
     when: "event = 'photo_selected' AND properties.source = 'try'",
   },
+  // A file of the wrong type fails before `photo_selected`, so this is a count and not a share.
+  { step: 'dropUploadFailed', base: null, when: "event = 'photo_upload_failed'" },
   {
     step: 'dropPreview',
     base: 'dropPhoto',
@@ -84,6 +86,7 @@ const EVENTS = [
   '$pageview',
   'try_cta_clicked',
   'photo_selected',
+  'photo_upload_failed',
   'render_preview_created',
   'gate_viewed',
   'gate_dialog_opened',

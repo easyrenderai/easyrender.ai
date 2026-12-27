@@ -2229,6 +2229,7 @@
       "dropCta": "Clicou num botão para experimentar",
       "dropUploadPage": "Abriu a página de envio",
       "dropPhoto": "Escolheu uma foto",
+      "dropUploadFailed": "Foto recusada ou envio falhado",
       "dropPreview": "Iniciou uma pré-visualização",
       "dropGate": "Viu a pré-visualização bloqueada",
       "dropGateOpened": "Abriu o painel de registo",

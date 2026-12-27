@@ -151,7 +151,7 @@ Então não dá para digitalizar, e é a IA que propõe os lados que a câmara n
 Estes são os passos no Easy Render, com uma conta gratuita e sem cartão para a pré-visualização.
 
 1. **Escolhe a fotografia.** Usa a que mostra a peça inteira a três quartos, para veres a frente, um lado e o topo. Aconselhamos pelo menos 800 píxeis no lado mais curto.
-2. **Clica em [Carregar uma foto](/pt#try)** e escolhe o ficheiro: JPEG, PNG, WebP ou AVIF. A pré-visualização arranca sozinha. As pré-visualizações grátis têm um limite diário, por isso começa pela tua melhor fotografia.
+2. **Clica em [Carregar uma foto](/try)** e escolhe o ficheiro: JPEG, PNG, WebP ou AVIF. A pré-visualização arranca sozinha. As pré-visualizações grátis têm um limite diário, por isso começa pela tua melhor fotografia.
 3. **Cria a tua conta gratuita** para veres o resultado.
 4. **Olha para as nove vistas:** oito à volta da peça e uma de cima. Começa pelas costas e pelos lados que a tua fotografia não mostra. Compara-os com outra imagem, com a ficha do produto ou com o que o fornecedor te disser.
 5. **Conta** pernas, gavetas, puxadores e vãos.

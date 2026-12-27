@@ -139,7 +139,7 @@ Un giro 360 es otra cosa: una serie de fotos hechas sobre una base giratoria, qu
 
 Un modelo 3D es un solo archivo que el comprador gira libremente y, en el móvil, puede ver en su casa con realidad aumentada. [Fotografía de producto 360 o 3D](/es/comparativas/360-vs-3d) explica cómo se hace cada uno, cuánto cuesta y cuándo elegirlo.
 
-Easy Render construye un modelo a partir de una de esas fotos y antes te enseña gratis todos los ángulos. Funciona con piezas sueltas, como una lámpara de pie o un sillón, así que dale la pieza sola y no un salón decorado. [Sube una foto](/es#try)
+Easy Render construye un modelo a partir de una de esas fotos y antes te enseña gratis todos los ángulos. Funciona con piezas sueltas, como una lámpara de pie o un sillón, así que dale la pieza sola y no un salón decorado. [Sube una foto](/try)
 
 Cuando el modelo esté terminado, la página de [modelos 3D para tu tienda online](/es/ecommerce) explica cómo añadirlo a Shopify, WooCommerce o PrestaShop.
 

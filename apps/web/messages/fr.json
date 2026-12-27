@@ -2229,6 +2229,7 @@
       "dropCta": "Clic sur un bouton d’essai",
       "dropUploadPage": "Page d’envoi ouverte",
       "dropPhoto": "Photo choisie",
+      "dropUploadFailed": "Photo refusée ou envoi échoué",
       "dropPreview": "Aperçu lancé",
       "dropGate": "Aperçu verrouillé vu",
       "dropGateOpened": "Panneau d’inscription ouvert",

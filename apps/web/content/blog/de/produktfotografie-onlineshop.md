@@ -136,7 +136,7 @@ Der Export mit 2048 Pixeln von oben reicht dafür aus. Easy Render lehnt Fotos u
 
 Ein 360-Grad-Spin ist etwas anderes: eine Fotoserie vom Drehteller, durch die der Käufer klickt oder wischt. Ein 3D-Modell ist eine einzige Datei, die der Käufer frei drehen und am Handy in den Raum stellen kann. [360-Grad-Produktfotografie oder 3D-Modell](/de/vergleich/vergleich-360-vs-3d) zeigt, wie beides entsteht, was es kostet und wann sich was lohnt.
 
-Easy Render baut aus einem dieser Fotos ein Modell und zeigt dir vorher kostenlos eine Vorschau aller Ansichten. Das funktioniert mit einzelnen Stücken wie einer Stehlampe oder einem Sessel. Gib ihm also das Stück allein, keinen gestylten Raum. [Foto hochladen](/de#try)
+Easy Render baut aus einem dieser Fotos ein Modell und zeigt dir vorher kostenlos eine Vorschau aller Ansichten. Das funktioniert mit einzelnen Stücken wie einer Stehlampe oder einem Sessel. Gib ihm also das Stück allein, keinen gestylten Raum. [Foto hochladen](/try)
 
 Was ein fertiges Modell in Credits kostet, steht auf der Seite [Easy-Render-Preise](/de/preise).
 

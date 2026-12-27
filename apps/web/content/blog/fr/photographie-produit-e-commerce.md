@@ -136,7 +136,7 @@ L’export en 2 048 pixels ci-dessus suffit largement. Easy Render refuse les
 
 Une photo 360 est autre chose : une série de photos prises sur un plateau tournant, que l’acheteur fait défiler. Un modèle 3D est un seul fichier que l’acheteur fait tourner librement et qu’il peut, sur un téléphone, placer dans sa pièce. [Photo 360 ou modèle 3D](/fr/comparatifs/360-ou-3d) explique comment chacun se fabrique, ce qu’il coûte et quand le choisir.
 
-Easy Render construit un modèle à partir d’une de ces photos et montre d’abord un aperçu gratuit de tous les angles. Il travaille sur des pièces isolées, comme un lampadaire ou un fauteuil : donne-lui le meuble seul, pas une pièce mise en scène. [Envoyer une photo](/fr#try)
+Easy Render construit un modèle à partir d’une de ces photos et montre d’abord un aperçu gratuit de tous les angles. Il travaille sur des pièces isolées, comme un lampadaire ou un fauteuil : donne-lui le meuble seul, pas une pièce mise en scène. [Envoyer une photo](/try)
 
 Le coût d’un modèle terminé, en crédits, figure sur la page [tarifs d’Easy Render](/fr/tarifs).
 

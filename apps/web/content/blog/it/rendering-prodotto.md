@@ -269,7 +269,7 @@ Con una fotocamera il problema è un altro, e lo trovi in [come fare foto di pro
 
 Prima ti serve il modello. [Come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta le strade per averne uno. Con Easy Render parti da una sola foto del prodotto.
 
-1. **Fai clic su [Carica una foto](/it#try)** e scegline una nitida. L’anteprima parte da sola, entro un limite giornaliero.
+1. **Fai clic su [Carica una foto](/try)** e scegline una nitida. L’anteprima parte da sola, entro un limite giornaliero.
 2. **Crea il tuo account gratuito** per vedere il risultato. Non serve la carta.
 3. **Controlla le nove viste.** Se qualcosa non va, usa **Correggi le viste** o **Correggi una vista**; prima vedi quanto costa.
 4. **Fai clic su Crea il modello 3D.** Costa {{renderCredits}} crediti, che ti vengono restituiti se la creazione non riesce. I piani sono nella [pagina dei prezzi](/it/prezzi).

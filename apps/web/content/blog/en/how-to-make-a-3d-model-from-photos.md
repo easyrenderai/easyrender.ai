@@ -104,7 +104,7 @@ Counting is the check that needs a person. Count the doors, drawers and legs in 
 
 Easy Render takes a short note with each photo, for facts the photo hides: "four doors", "open back", "brass handles". The sheet above is real Easy Render output from the photo in step 1, the preview is free, two a day without credits, and you only spend credits if you build the model.
 
-The sheet above is a finished example. Free previews have a watermark. [Upload a photo](/#try)
+The sheet above is a finished example. Free previews have a watermark. [Upload a photo](/try)
 
 ## Step 4: Build the model and download the files
 

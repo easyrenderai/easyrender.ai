@@ -11,7 +11,7 @@ author: Jorge Rodríguez
 authorType: person
 ---
 
-Looking for Tripo alternatives to turn your product photos into 3D? With Easy Render, start with one photo of furniture or decor, review generated product views, then decide whether to generate the model with paid credits. The preview is free; the 3D file is not. [Try your product photo](/#try) or compare downloads, costs and limitations below.
+Looking for Tripo alternatives to turn your product photos into 3D? With Easy Render, start with one photo of furniture or decor, review generated product views, then decide whether to generate the model with paid credits. The preview is free; the 3D file is not. [Try your product photo](/try) or compare downloads, costs and limitations below.
 
 ## Choose by the problem you need to solve
 
@@ -66,7 +66,7 @@ In the direct Meshy Workspace and Tripo Studio trials, those accounts requested 
 
 **A fit for furniture or decor sellers starting from one photo.** Review the nine-view angle sheet, count parts and build only when it looks right. A model costs {{renderCredits}} credits ({{renderPrice}}), with GLB and USDZ output. The preview is free; the 3D file is paid.
 
-If you have several real photos or need rigging and animation, consider the other options. With any tool, compare the back of the model with the real product before you publish it. [Try your photo](/#try) or see [pricing](/pricing).
+If you have several real photos or need rigging and animation, consider the other options. With any tool, compare the back of the model with the real product before you publish it. [Try your photo](/try) or see [pricing](/pricing).
 
 ### Meshy: text, photos and animation in one workflow
 

@@ -367,7 +367,8 @@ still counts database facts only (signups, sheets, models, purchases).
 
 `placement` values: every one opens `/try` directly. `hero`, `header`, `header_nav` and
 `header_mobile` (the "Try" nav item on desktop and in the phone menu), `intro`, `how_it_works` and
-`closing` on the home, `pricing` (pricing page and home pricing section), `ecommerce`, `article`,
+`closing` on the home, `pricing` (pricing page and home pricing section), `ecommerce`, `article`
+(the guide's buttons), `article_text` (links inside the text of a guide),
 `render_page` (a public model or example, "Make your own"), `hub`, `explore`, `tools` (3D viewer and
 converter), `models` (`/models` and `/evals`) and `footer`. The page is in `$current_url`.
 
@@ -375,9 +376,8 @@ Until this change `intro`, `closing`, `pricing`, `ecommerce`, `article` and `ren
 home upload anchor (`#try`), whose hero button then opened `/try`, so one visitor could send two
 clicks. **Total `try_cta_clicked` drops from that release on, most of all for `hero`, and that is
 not a loss of interest**: compare unique visitors, or `photo_selected` per visitor, across the
-release date. `how_it_works`, `hub`, `explore`, `tools`, `models` and `footer` were not reported
-before, except as the `hero` click that followed. Links inside the text of the guides still go to
-the home anchor and are not reported.
+release date. `how_it_works`, `hub`, `explore`, `tools`, `models`, `footer` and `article_text`
+were not reported before, except as the `hero` click that followed.
 
 `photo_upload_failed` has `source: 'try'`, `photo_origin` (`file`, `url`) and one `reason` from a
 closed list: `file_type`, `unreadable`, `too_large`, `too_small`, `shape`, `blank`, `address` (a

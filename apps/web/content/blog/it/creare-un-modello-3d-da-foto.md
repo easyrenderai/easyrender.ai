@@ -102,7 +102,7 @@ Il numero delle parti va verificato da una persona. Conta ante, cassetti e gambe
 
 Easy Render accetta una breve nota con ogni foto, per ciò che la foto nasconde: «quattro ante», «schienale aperto», «maniglie in ottone». La tavola qui sopra è un risultato reale di Easy Render dalla foto del passo 1. L'anteprima è gratis, due al giorno senza crediti, e spendi crediti solo se costruisci il modello.
 
-La tavola qui sopra è un esempio finale. L’anteprima gratuita ha una filigrana. [Carica una foto](/it#try)
+La tavola qui sopra è un esempio finale. L’anteprima gratuita ha una filigrana. [Carica una foto](/try)
 
 ## Passo 4: costruisci il modello e scarica i file
 

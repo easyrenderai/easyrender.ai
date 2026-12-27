@@ -15,6 +15,7 @@ export type TryCtaPlacement =
   | 'closing'
   | 'ecommerce'
   | 'article'
+  | 'article_text'
   | 'render_page'
   | 'how_it_works'
   | 'hub'

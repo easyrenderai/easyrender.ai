@@ -11,7 +11,7 @@ authorType: person
 cta: Parte de la foto de producto que ya tienes y revisa gratis la hoja de ángulos antes de gastar un crédito.
 ---
 
-¿Buscas alternativas a Tripo para convertir fotos de tus productos en 3D? En Easy Render partes de una foto de un mueble o un objeto de decoración, revisas las vistas generadas del producto y decides si generar el modelo con créditos de pago. La vista previa es gratis; el archivo 3D no. [Prueba tu foto de producto](/es#try) o compara abajo las descargas, el coste y los límites de cada opción.
+¿Buscas alternativas a Tripo para convertir fotos de tus productos en 3D? En Easy Render partes de una foto de un mueble o un objeto de decoración, revisas las vistas generadas del producto y decides si generar el modelo con créditos de pago. La vista previa es gratis; el archivo 3D no. [Prueba tu foto de producto](/try) o compara abajo las descargas, el coste y los límites de cada opción.
 
 ## Qué elegir según lo que te está frenando
 
@@ -66,7 +66,7 @@ En las pruebas directas de Meshy Workspace y Tripo Studio, esas cuentas pidieron
 
 **Encaja si vendes muebles o decoración y partes de una foto.** Revisa la hoja de nueve ángulos, cuenta las piezas y genera solo cuando te convenza. El modelo cuesta {{renderCredits}} créditos ({{renderPrice}}), con salida GLB y USDZ. La vista previa es gratis; el archivo 3D no lo es.
 
-Si tienes varias fotos reales o necesitas rigging y animación, revisa las otras opciones. Con cualquier herramienta, compara la parte trasera del modelo con el producto real antes de publicarlo. [Prueba tu foto](/es#try) o consulta los [precios](/es/precios).
+Si tienes varias fotos reales o necesitas rigging y animación, revisa las otras opciones. Con cualquier herramienta, compara la parte trasera del modelo con el producto real antes de publicarlo. [Prueba tu foto](/try) o consulta los [precios](/es/precios).
 
 ### Meshy: texto, fotos y animación en el mismo flujo
 

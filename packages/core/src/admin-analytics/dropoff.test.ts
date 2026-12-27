@@ -51,12 +51,12 @@ describe('browser drop-off', () => {
       range,
       config,
       posthog({
-        all: [['all', 200, 80, 100, 40, 30, 30, 15, 4, 6]],
+        all: [['all', 200, 80, 100, 40, 8, 30, 30, 15, 4, 6]],
         device: [
-          ['dropPhone', 150, 60, 70, 20, 15, 15, 5, 1, 1],
-          ['dropDesktop', 50, 20, 30, 20, 15, 15, 10, 3, 5],
+          ['dropPhone', 150, 60, 70, 20, 6, 15, 15, 5, 1, 1],
+          ['dropDesktop', 50, 20, 30, 20, 2, 15, 15, 10, 3, 5],
         ],
-        language: [['es', 200, 80, 100, 40, 30, 30, 15, 4, 6]],
+        language: [['es', 200, 80, 100, 40, 8, 30, 30, 15, 4, 6]],
       }),
     );
     expect(result.health.error).toBeNull();
@@ -66,6 +66,8 @@ describe('browser drop-off', () => {
       // Compared with the landing: a visitor can open the upload page without that click.
       ['dropUploadPage', 100, 0.5],
       ['dropPhoto', 40, 0.6],
+      // Some failures come before a chosen photo is counted: a count, never a percentage.
+      ['dropUploadFailed', 8, null],
       ['dropPreview', 30, 0.25],
       ['dropGate', 30, 0],
       ['dropGateOpened', 15, 0.5],
@@ -81,7 +83,7 @@ describe('browser drop-off', () => {
     const result = await fetchDropoff(
       range,
       config,
-      posthog({ all: [['all', 0, 0, 5, 9, 9, 0, 0, 0, 0]] }),
+      posthog({ all: [['all', 0, 0, 5, 9, 0, 9, 0, 0, 0, 0]] }),
     );
     const lost = lossOf(result.all);
     expect(lost.dropCta).toBeNull(); // nobody landed
