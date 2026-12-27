@@ -96,6 +96,8 @@ Juste avant la construction, rafraîchis `get_render` et `get_credits`. Lie la v
 
 Pour une première version, interroge l’état avec des nœuds n8n classiques, hors d’une conversation d’agent laissée libre. Enregistre l’identifiant du rendu, utilise une attente bornée et arrête-toi quand le modèle est prêt ou que la tentative échoue. Ainsi, la reprise ne dépend pas de la façon dont le modèle de langage formule sa réponse.
 
+Pour quelques produits, tu peux te passer de workflow. [Connecter Claude à Shopify avec MCP](/fr/guides/shopify-mcp) reprend dans un chat le même aperçu, la même validation et le même plafond de crédits, et précise qui importe le GLB terminé.
+
 ## Que doit renvoyer l’agent au demandeur ?
 
 Renvoie la référence source, l’identifiant du rendu enregistré, l’état actuel et l’action suivante. Indique qu’un lien de visionneuse privé demande l’accès du propriétaire. Si le destinataire a besoin d’un fichier, passe par une étape de téléchargement authentifiée.

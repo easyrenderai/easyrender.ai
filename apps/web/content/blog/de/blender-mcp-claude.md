@@ -33,6 +33,8 @@ Zwei Connectors solltest du im Dezember 2026 kennen. Blender Lab veröffentlicht
 
 Die Werkzeugnamen von Blender Lab stammen aus der [veröffentlichten Werkzeugliste](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), die auch Hintergrundwerkzeuge enthält, die eine `.blend`-Datei ohne Oberfläche öffnen. Für die Inszenierung eines Produkts reicht der offizielle Connector: Du bringst das Modell mit, und Claude muss nur lesen, Python ausführen und hinschauen.
 
+Bei Shopify ist es ähnlich: Mehrere Server teilen sich einen Namen. Soll das Modell am Ende in deinem Shop stehen, zeigt dir der [Vergleich der MCP-Server von Shopify](/de/ratgeber/shopify-mcp), welchen du brauchst und wie die GLB ans Produkt kommt.
+
 ## Woher kommt das Produktmodell?
 
 Der Szenen-Connector arrangiert ein Modell, er entscheidet nicht, wie dein Produkt aussieht. Erstell dieses Modell zuerst aus dem Produktfoto und gib es frei, bevor Blender ins Spiel kommt. Hältst du die beiden Aufgaben getrennt, kann eine Anweisung zur Szene das Produkt nie unbemerkt verändern.

@@ -94,6 +94,8 @@ Antes de generar el modelo, consulta `get_render` y `get_credits`. Vincula la ap
 
 En la primera versión, consulta los estados con nodos normales fuera de una conversación abierta del agente. Guarda el ID, espera con un plazo máximo y termina cuando el modelo esté listo o el intento falle. Así puedes recuperar el proceso sin depender de cómo redacte su respuesta el modelo de lenguaje.
 
+Si son pocos productos, quizá no necesites un flujo. [Cómo conectar Claude a Shopify con MCP](/es/guias/shopify-mcp) explica cómo hacerlo desde un chat, con la misma vista previa, la misma aprobación y el mismo límite de créditos, y quién sube el GLB terminado.
+
 ## ¿Qué debería devolver el agente a quien hizo la petición?
 
 Devuelve SKU, ID guardado, estado actual y siguiente acción. Si incluyes un visor privado, indica que requiere acceso del propietario. Si la persona necesita el archivo, utiliza una descarga autenticada. Una URL por sí sola no da acceso al modelo privado.

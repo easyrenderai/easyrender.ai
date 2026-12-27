@@ -49,13 +49,15 @@ O tamanho decide quanto tempo o cliente espera. A Shopify otimiza tudo o que pas
 
 ## Como adicionar o modelo no painel da Shopify?
 
-1. No painel de administração da Shopify, abre **Produtos** e escolhe um produto. Para o primeiro teste, muda o estado para **Rascunho**, para que os clientes ainda não o vejam.
+1. No painel de administração da Shopify, abre **Produtos** e escolhe um produto. Para o primeiro teste, duplica-o e põe a cópia em **Rascunho**, porque um produto em rascunho deixa de estar à venda.
 2. Na secção de multimédia, carrega o ficheiro GLB ou USDZ com o botão de carregamento ou arrasta-o para a secção. Na aplicação móvel da Shopify, o ícone + da mesma secção adiciona multimédia.
 3. Espera que o processamento termine e guarda o produto.
 4. Arrasta uma fotografia nítida para a primeira posição. Esse elemento em destaque aparece nas coleções, no carrinho e no checkout, onde um modelo que roda não ajuda.
 5. Abre a pré-visualização do produto, seleciona o modelo na galeria e roda-o até às costas e à base.
 
 Se a Shopify recusar o carregamento, compara primeiro o formato e o tamanho com a tabela acima. Depois volta a abrir o ficheiro no visualizador, porque um GLB que não abre aí também não será processado pela Shopify.
+
+Se não sabes que produtos ainda não têm modelo, um assistente de IA pode dar-te a lista. [Que servidor MCP da Shopify ligar](/pt/guias/shopify-mcp) explica como fazê-lo só com acesso de leitura. Quem carrega o GLB continuas a ser tu, com os passos acima.
 
 ## O teu tema mostra modelos 3D?
 

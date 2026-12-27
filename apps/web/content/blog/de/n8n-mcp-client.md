@@ -94,6 +94,8 @@ Ruf direkt vor dem Build `get_render` und `get_credits` neu ab. Binde die Freiga
 
 Für die erste Umsetzung fragst du den Status mit normalen n8n-Nodes ab, außerhalb eines frei laufenden Agentengesprächs. Speichere die Render-ID, nutz eine begrenzte Wartezeit und hör auf, sobald das Modell fertig ist oder der Versuch scheitert. So hängt die Wiederaufnahme nicht davon ab, wie das Sprachmodell seine Antwort formuliert.
 
+Für eine Handvoll Produkte brauchst du vielleicht gar keinen Workflow. [Shopify per MCP mit Claude verbinden](/de/ratgeber/shopify-mcp) zeigt dieselbe Vorschau, Freigabe und Credit-Obergrenze im Chat und klärt, wer die fertige GLB hochlädt.
+
 ## Was meldet der Agent an die anfragende Person zurück?
 
 Er meldet Artikelnummer, gespeicherte Render-ID, aktuellen Status und nächste Aktion. Einen privaten Viewer-Link kennzeichnet er als nur für den Eigentümer zugänglich. Braucht der Empfänger eine Datei, läuft das über einen Download mit Anmeldung.

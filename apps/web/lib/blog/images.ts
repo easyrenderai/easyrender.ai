@@ -229,6 +229,8 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
   '/blog/illustrations/best-ai-3d-model-generators/hero.webp': { width: 1280, height: 720 },
   // A basket modelled and rendered in Blender 5.2.3 LTS, every rod a mesh.
   '/blog/illustrations/line-sheet/hero.webp': { width: 1920, height: 1080 },
+  // A counter bell modelled and rendered in Blender 5.2.3 LTS, every part a lathe mesh.
+  '/blog/illustrations/shopify-mcp/hero.webp': { width: 1920, height: 1080 },
 
   // Style A2 heroes for the compare review pages. Same 16:9 1280x720 WebP convention
   // as the guides; they live under /compare/illustrations so they are not mixed
@@ -303,6 +305,8 @@ export const BLOG_DIAGRAMS: readonly string[] = [
   'generator-fair-test',
   'line-sheet-anatomy',
   'delivery-terms-handover',
+  'shopify-mcp-steps',
+  'shopify-draft-vs-active',
 ];
 const DIAGRAM_SIZE: BlogImage = { width: 720, height: 405 };
 

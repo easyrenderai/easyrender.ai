@@ -20,6 +20,7 @@ import { objFbxPackages } from './obj-vs-fbx';
 import { imageTo3dPipeline, photoVsPhotogrammetry } from './photo-to-3d';
 import { cameraHeight, lensDistance, windowLightSetup } from './photography';
 import { shoeCameraHeight, shoeCameraPositions } from './shoe-photography';
+import { shopifyDraftVsActive, shopifyMcpSteps } from './shopify-mcp';
 import { hostedVsSelfHosted } from './sketchfab';
 import { listingTitle, vintageShotList } from './vintage';
 
@@ -63,4 +64,6 @@ export const DIAGRAMS: Record<string, Diagram> = {
   'generator-fair-test': generatorFairTest,
   'line-sheet-anatomy': lineSheetAnatomy,
   'delivery-terms-handover': deliveryTermsHandover,
+  'shopify-mcp-steps': shopifyMcpSteps,
+  'shopify-draft-vs-active': shopifyDraftVsActive,
 };

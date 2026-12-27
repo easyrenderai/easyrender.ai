@@ -94,6 +94,8 @@ Immediately before the build, refresh `get_render` and `get_credits`. Bind the a
 
 For the initial implementation, run status polling with normal n8n nodes outside a free-running agent conversation. Persist the render ID, use a bounded wait and stop when the model is ready or the attempt fails. This makes recovery independent of how the model phrases its answer.
 
+For a handful of products you may not need a workflow at all. [How to connect Claude to Shopify with MCP](/learn/shopify-mcp) takes the same preview, approval and credit limit into a chat, and shows who uploads the finished GLB.
+
 ## What should the agent return to the requester?
 
 Return the source SKU, saved render ID, current status and next action. Label a private viewer link as requiring owner access. If the recipient needs a file, use an authenticated download step.

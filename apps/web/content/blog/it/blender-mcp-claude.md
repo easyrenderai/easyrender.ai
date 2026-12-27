@@ -33,6 +33,8 @@ A dicembre 2026 conviene conoscere due connettori. Blender Lab ne pubblica uno n
 
 I nomi degli strumenti di Blender Lab vengono dal suo [elenco pubblicato](https://projects.blender.org/lab/blender_mcp/raw/branch/main/readme_tools.rst), che comprende anche strumenti in background che aprono un file `.blend` senza interfaccia. Per ambientare un prodotto basta il connettore ufficiale: il modello lo porti tu, e a Claude serve solo leggere, eseguire Python e guardare.
 
+Con Shopify succede qualcosa di simile: più server condividono lo stesso nome. Se il modello deve finire nel tuo negozio, il [confronto tra i server MCP di Shopify](/it/guide/shopify-mcp) ti dice quale scegliere e come aggiungere il GLB al prodotto.
+
 ## Da dove arriva il modello del prodotto?
 
 Il connettore di scena sistema un modello; non decide che aspetto ha il tuo prodotto. Crea prima quel modello dalla foto del prodotto e approvalo prima di coinvolgere Blender. Tenere separati i due lavori vuol dire che una richiesta sulla scena non può mai cambiare il prodotto di nascosto.

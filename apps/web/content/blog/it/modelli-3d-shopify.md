@@ -12,7 +12,7 @@ keyword: "modelli 3D Shopify"
 cta: "Carica la foto di un prodotto, controlla gratis l’anteprima delle angolazioni e poi aggiungi il GLB a un prodotto Shopify in bozza."
 ---
 
-Per aggiungere un modello 3D a un prodotto Shopify, carica un file GLB o USDZ nella sezione dei contenuti multimediali del prodotto, dal pannello di amministrazione. Shopify accetta file fino a 500 MB e ottimizza in automatico ogni modello oltre i 15 MB. Il tuo tema deve supportare i contenuti 3D, e una foto chiara deve restare la prima della galleria.
+Per aggiungere un modello 3D a un prodotto Shopify, carica un file GLB o USDZ nella sezione dei contenuti multimediali del prodotto, dal pannello di controllo. Shopify accetta file fino a 500 MB e ottimizza in automatico ogni modello oltre i 15 MB. Il tuo tema deve supportare i contenuti 3D, e una foto chiara deve restare la prima della galleria.
 
 ![Una scatola da spedizione aperta disegnata per metà in cartone verde e per metà in argilla grigia opaca con un reticolo bianco, su fondo scuro](/blog/illustrations/shopify-3d-models/hero.webp "Illustrazione, non un risultato di Easy Render: una scatola da spedizione aperta, disegnata in cartone verde da un lato e come superficie in argilla con reticolo dall'altro.")
 
@@ -49,13 +49,15 @@ Il peso decide quanto aspetta il cliente. Shopify ottimizza tutto ciò che super
 
 ## Come aggiungi il modello dal pannello di Shopify?
 
-1. Nel pannello di amministrazione di Shopify apri **Prodotti** e scegli un prodotto. Per la prima prova imposta lo stato su **Bozza**, così i clienti non lo vedono ancora.
+1. Nel pannello di controllo Shopify apri **Prodotti** e scegli un prodotto. Per la prima prova duplicalo e imposta la copia su **Bozza**: se mettessi in bozza l’originale, i clienti non potrebbero più acquistarlo.
 2. Nella sezione dei contenuti multimediali carica il file GLB o USDZ con il pulsante di caricamento oppure trascinalo sulla sezione. Nell’app mobile di Shopify, l’icona + della stessa sezione aggiunge contenuti.
 3. Aspetta che l’elaborazione finisca e salva il prodotto.
 4. Trascina una foto chiara in prima posizione. Quel contenuto principale compare nelle collezioni, nel carrello e al checkout, dove un modello che gira non aiuta.
 5. Apri l’anteprima del prodotto, seleziona il modello nella galleria e giralo fino al retro e alla base.
 
 Se Shopify rifiuta il caricamento, confronta prima formato e peso con la tabella qui sopra. Poi riapri il file nel tuo visualizzatore, perché un GLB che lì non si apre non verrà elaborato nemmeno da Shopify.
+
+Se non sai quali prodotti sono ancora senza modello, un assistente IA può farti l’elenco. [Quale server MCP di Shopify collegare](/it/guide/shopify-mcp) spiega come farlo in sola lettura; il GLB lo carichi comunque tu, con i passaggi qui sopra.
 
 ## Il tuo tema mostra i modelli 3D?
 

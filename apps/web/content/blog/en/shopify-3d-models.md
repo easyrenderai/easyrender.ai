@@ -49,13 +49,15 @@ Weight decides how long a shopper waits. Shopify optimizes anything over 15 MB, 
 
 ## How do you add the model in Shopify admin?
 
-1. In Shopify admin, open **Products** and choose a product. For the first test, set its status to **Draft** so shoppers do not see it yet.
+1. In Shopify admin, open **Products** and choose a product. For the first test, duplicate it and set the copy to **Draft**, because a product in Draft stops being on sale.
 2. In the **Media** section, click **Upload new** and select the GLB or USDZ file, or drag it onto the section. In the Shopify mobile app, the plus icon in the same section adds media.
 3. Wait for processing to finish, then save the product.
 4. Drag a clear photo to the first position. That featured item appears in collections, the cart and checkout, where a rotating model does not help.
 5. Open the product preview, select the model in the gallery and turn it to the back and the underside.
 
 If the upload is rejected, check the format and the size against the table above before anything else. Then reopen the file in your viewer, because a GLB that fails to open there will not process in Shopify either.
+
+If you don't know which products still lack a model, an AI assistant can list them for you. [Which Shopify MCP server to connect](/learn/shopify-mcp) explains how to do that with read-only access; the GLB itself still goes in by hand, with the steps above.
 
 ## Does your theme show 3D models?
 
