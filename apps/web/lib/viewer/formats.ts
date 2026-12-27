@@ -76,3 +76,21 @@ export function resourceName(uri: string): string {
     return name.toLowerCase();
   }
 }
+
+/**
+ * The .mtl files an OBJ names in its `mtllib` lines that were not dropped with it, lower-cased. An
+ * .mtl dropped under another name counts as the one it names: people rename files.
+ */
+export function missingMaterialFiles(source: string, files: readonly { name: string }[]): string[] {
+  const dropped = files
+    .map((file) => file.name.toLowerCase())
+    .filter((name) => extensionOf(name) === 'mtl');
+  const named = new Set<string>();
+  for (const [, value] of source.matchAll(/^[ \t]*mtllib[ \t]+(.+?)[ \t\r]*$/gm)) {
+    // One line can name several files, and a file name can hold spaces.
+    for (const uri of value.match(/\S.*?\.mtl(?=\s|$)/gi) ?? [value]) named.add(resourceName(uri));
+  }
+  const missing = [...named].filter((name) => !dropped.includes(name));
+  const isRenamed = dropped.length > 0 && missing.length === named.size;
+  return isRenamed ? [] : missing.sort();
+}
