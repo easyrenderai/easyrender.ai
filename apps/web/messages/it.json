@@ -3303,6 +3303,7 @@
       "change": "Cambia",
       "privacy": "Il tuo file resta sul tuo dispositivo. Non viene caricato nulla.",
       "targetLabel": "Converti in",
+      "missingMaterials": "Questo OBJ tiene i colori in un file che non hai rilasciato: {files}. Rilasciali insieme oppure convertilo comunque senza quei colori.",
       "convert": "Converti in {format}",
       "steps": {
         "reading": "Lettura del file",
