@@ -97,6 +97,7 @@ const SPELLED_THE_SAME = new Set([
   'AdminAnalytics.labels.mcp',
   'AdminAnalytics.labels.web',
   'AdminAnalytics.labels.impressions',
+  'AdminAnalytics.labels.dropTablet',
   'AdminGift.eyebrow',
   'AdminGift.date',
   'AdminGift.movement',

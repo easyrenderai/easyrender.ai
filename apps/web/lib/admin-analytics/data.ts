@@ -1,11 +1,14 @@
 import 'server-only';
 import {
   attributionColumns,
+  type BrowserDropoff,
   buildOverviewSeries,
   buildReport,
   channel,
+  type DropoffStep,
   databaseFinance,
   exclusionsFromEnv,
+  fetchDropoff,
   fetchPosthog,
   fetchStripe,
   loadDatabase,
@@ -18,6 +21,7 @@ import {
   sheetCompletedAt,
   shopifyPayments,
   type Traffic,
+  uploadDropoff,
   type View,
 } from '@easyrender/core/admin-analytics';
 import { db } from '@easyrender/db';
@@ -56,6 +60,11 @@ const trafficCached = unstable_cache(
   ['admin-posthog'],
   { revalidate: 600, tags: [ANALYTICS_TAG] },
 );
+const dropoffCached = unstable_cache(
+  async (range: Range, _key: string) => fetchDropoff(range),
+  ['admin-dropoff'],
+  { revalidate: 600, tags: [ANALYTICS_TAG] },
+);
 const stripeCached = unstable_cache(
   async (range: Range, _key: string) =>
     fetchStripe({ start: '1970-01-01T00:00:00.000Z', end: range.end }),
@@ -74,12 +83,14 @@ export async function trafficData(range: Range) {
 export type DashboardData = {
   view: View;
   overview?: OverviewSeries;
+  /** Funnel section only. `upload` is null when Postgres did not answer. */
+  dropoff?: { browser: BrowserDropoff; upload: DropoffStep[] | null };
   health: Array<SourceHealth & { source: string }>;
   range: Range;
 };
 const reportCached = unstable_cache(
   async (section: Section, range: Range, _key: string): Promise<DashboardData> => {
-    const [postgresResult, stripe, posthog, previousPosthog] = await Promise.all([
+    const [postgresResult, stripe, posthog, previousPosthog, browser] = await Promise.all([
       columnsCached(_key)
         .then((columns) => loadDatabase(range.includeTeam, exclusionsFromEnv(), columns))
         .catch((error: unknown) => ({
@@ -91,6 +102,7 @@ const reportCached = unstable_cache(
       stripeCached(range, _key),
       trafficCached(range, _key),
       trafficCached({ ...range, start: range.previousStart, end: range.previousEnd }, _key),
+      section === 'funnel' ? dropoffCached(range, _key) : null,
     ]);
     const postgres = 'error' in postgresResult ? null : postgresResult;
     const postgresError = 'error' in postgresResult ? postgresResult.error : null;
@@ -126,6 +138,7 @@ const reportCached = unstable_cache(
         },
         health,
         range,
+        dropoff: browser ? { browser, upload: null } : undefined,
       };
     const s = postgres;
     let finance = databaseFinance(s);
@@ -276,9 +289,12 @@ const reportCached = unstable_cache(
             exclusions: exclusionsFromEnv(),
           })
         : undefined;
-    return { view, health, range, overview };
+    const dropoff = browser
+      ? { browser, upload: uploadDropoff(s, finance.payments, range) }
+      : undefined;
+    return { view, health, range, overview, dropoff };
   },
-  ['admin-report-v2'],
+  ['admin-report-v3'],
   { revalidate: 300, tags: [ANALYTICS_TAG] },
 );
 export async function dashboardData(section: Section, range: Range) {
