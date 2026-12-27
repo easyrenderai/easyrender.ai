@@ -87,6 +87,8 @@ Dale a Claude una operación por mensaje y pídele que diga qué ha cambiado. Es
 
 Después de cada paso, mira antes de seguir. Pide una captura del visor o revisa tú el Outliner, y compara la lista de objetos con lo que esperabas. Un paso que añade tres objetos cuando pediste uno es motivo para deshacer, no para continuar.
 
+La luz y las 96 muestras son un punto de partida. Si prefieres elegirlas tú, [haz el render del producto a mano en Blender](/es/guias/render-de-producto) con una sola luz y revisa la sombra a tamaño completo.
+
 ## ¿Qué no debe tocar Claude nunca?
 
 El archivo del producto es el resultado aprobado, así que el trabajo de escena no lo toca. Pon la regla en el primer mensaje y compruébala al final con las cifras que apuntaste al importar.

@@ -32,6 +32,8 @@ La page de Shopify sur le [travail avec un expert en modélisation 3D](https://h
 
 La même page fixe le livrable pour une boutique Shopify : un GLB d’environ 4 Mo, jamais plus de 15 Mo. Mets ces chiffres dans le brief, car réduire un fichier trop lourd après coup, c’est aussi du travail payé.
 
+Le modèle est un travail, et chaque image qu’on en tire en est un autre. S’il te faut aussi des images fixes, demande une ligne à part dans le devis et compare [le prix par image d’un rendu 3D de produit](/fr/guides/rendu-3d-produit).
+
 ## Combien coûte le temps d’un modeleur 3D ?
 
 La plupart des modeleurs donnent un prix par modèle, mais ce prix se construit à partir d’heures. Une référence datée aide à juger un devis. Le [Bureau of Labor Statistics américain](https://www.bls.gov/ooh/arts-and-design/multimedia-artists-and-animators.htm) donne un salaire médian de 102 030 dollars par an, soit 49,06 dollars de l’heure, pour les artistes d’effets spéciaux et les animateurs aux États-Unis, en mai 2025.

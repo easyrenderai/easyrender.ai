@@ -76,6 +76,8 @@ La misma foto puede convertirse en un modelo 3D, y una herramienta de imagen a 3
 
 Dos fallos de luz salen caros. Un reflejo duro en un cuenco brillante puede leerse como un dibujo de la superficie, y un brillo quemado en una pantalla de lámpara color crema no deja textura que leer en esa zona. Corrige los dos en la sesión con una fuente más grande y menos exposición.
 
+Cuando ya tienes el modelo, la luz sigue contando. Al [iluminar un render de producto](/es/guias/render-de-producto), una luz más grande también da una sombra más suave, y puedes moverla sin repetir la sesión.
+
 Easy Render revisa cada foto antes de gastar ningún crédito y rechaza una imagen plana de un solo color, así que una toma mal iluminada nunca te cuesta un modelo. La vista previa gratis te enseña después si la forma se ha mantenido.
 
 La guía [cómo crear un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos) explica los pasos, y [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara las demás vías. La página de [modelos de Easy Render](/es/modelos) explica qué modelos convierten la foto en la hoja de vistas y en el archivo 3D.

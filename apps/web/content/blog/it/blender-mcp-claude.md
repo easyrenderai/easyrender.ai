@@ -87,6 +87,8 @@ Dai a Claude un’operazione per messaggio e chiedigli di riferire che cosa ha c
 
 Dopo ogni passaggio guarda prima di continuare. Chiedi uno screenshot della viewport, o leggi tu l’Outliner, e confronta l’elenco degli oggetti con ciò che ti aspettavi. Un passaggio che aggiunge tre oggetti quando ne hai chiesto uno è un motivo per annullare, non per andare avanti.
 
+La luce e i 96 campioni sono un punto di partenza. Per sceglierli tu, [fai il rendering del prodotto a mano in Blender](/it/guide/rendering-prodotto) con una sola luce e controlla l’ombra al 100%.
+
 ## Che cosa Claude non deve mai cambiare?
 
 Il file del prodotto è il risultato approvato, quindi il lavoro sulla scena non deve toccarlo. Metti la regola nel primo messaggio e verificala alla fine con i valori che hai annotato all’importazione.

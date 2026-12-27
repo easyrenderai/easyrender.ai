@@ -30,6 +30,8 @@ Vergleich Preise immer für eine konkrete Lieferung: das Produkt, seine Variante
 
 Dieselbe Seite legt die Lieferung für einen Shopify-Shop fest: eine GLB von etwa 4 MB, nie mehr als 15 MB. Schreib diese Zahlen ins Briefing, denn eine schwere Datei nachträglich zu verkleinern ist ebenfalls bezahlte Arbeit.
 
+Das Modell ist ein Auftrag, jedes Bild daraus ein weiterer. Brauchst du auch Standbilder, lass sie getrennt aufführen und vergleich, [was eine 3D-Produktvisualisierung pro Bild kostet](/de/ratgeber/3d-produktvisualisierung).
+
 ## Was kostet die Zeit eines 3D-Artists?
 
 Die meisten 3D-Artists rechnen pro Modell ab, aber das Angebot beruht auf Stunden. Ein datierter Richtwert hilft beim Plausibilitätscheck. Das [US Bureau of Labor Statistics](https://www.bls.gov/ooh/arts-and-design/multimedia-artists-and-animators.htm) nennt für Special-Effects-Artists und Animatoren im Mai 2025 einen Median von 102.030 US-Dollar im Jahr, also 49,06 US-Dollar pro Stunde.

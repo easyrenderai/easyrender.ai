@@ -78,6 +78,8 @@ La stessa foto può diventare un modello 3D, e uno strumento che passa da immagi
 
 Due difetti di luce costano più degli altri. Un riflesso duro su una ciotola lucida può essere letto come un disegno sulla superficie, e una zona bruciata su un paralume color crema non lascia nessuna texture da leggere in quel punto. Correggili entrambi al momento dello scatto, con una sorgente più grande e un’esposizione più bassa.
 
+Quando hai il modello, la luce conta ancora. Se [illumini un rendering di prodotto](/it/guide/rendering-prodotto), anche lì una luce più grande dà un’ombra più morbida, e puoi spostarla senza rifare le foto.
+
 Easy Render controlla ogni foto prima che tu spenda un solo credito e rifiuta un’immagine piatta di un unico colore, quindi uno scatto illuminato male non ti costa mai un modello. Poi l’anteprima gratuita delle angolazioni ti mostra se la forma ha retto.
 
 [Come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto) spiega i passaggi, e [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) mette a confronto tutte le altre strade. Quanto costa un modello completato e quali piani ci sono lo trovi nei [prezzi di Easy Render](/it/prezzi).

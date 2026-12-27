@@ -30,6 +30,8 @@ Confronta i compensi su una consegna precisa: il prodotto, le sue varianti, il v
 
 La stessa pagina fissa la consegna per un negozio Shopify: un GLB di circa 4 MB, e mai oltre i 15 MB. Metti questi numeri nel brief, perché alleggerire un file pesante a cose fatte è a sua volta lavoro da pagare.
 
+Il modello è un lavoro, e ogni immagine che se ne ricava è un altro. Se ti servono anche immagini fisse, chiedi che siano una voce a parte del preventivo e confronta [quanto costa ogni immagine di un rendering di prodotto](/it/guide/rendering-prodotto).
+
 ## Quanto costa il tempo di un modellatore 3D?
 
 Quasi tutti i modellatori fanno un preventivo a modello, ma il preventivo nasce dalle ore. Un riferimento datato ti aiuta a capire se è sensato. Lo [US Bureau of Labor Statistics](https://www.bls.gov/ooh/arts-and-design/multimedia-artists-and-animators.htm) indica una retribuzione mediana di 102.030 dollari statunitensi l’anno, cioè 49,06 dollari l’ora, per artisti di effetti speciali e animatori a maggio 2025.

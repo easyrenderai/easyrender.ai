@@ -87,6 +87,8 @@ Gib Claude pro Nachricht eine Operation und lass dir berichten, was es geändert
 
 Schau nach jedem Schritt hin, bevor du weitermachst. Bitte um einen Screenshot des Viewports oder lies selbst den Outliner, und vergleich die Objektliste mit dem, was du erwartet hast. Ein Schritt, der drei Objekte hinzufügt, obwohl du um eines gebeten hast, ist ein Grund zum Rückgängigmachen, nicht zum Weitermachen.
 
+Das Licht und die 96 Samples sind ein Ausgangspunkt. Willst du beides selbst wählen, [render das Produkt von Hand in Blender](/de/ratgeber/3d-produktvisualisierung), mit nur einem Licht, und prüf den Schatten in voller Größe.
+
 ## Was sollte Claude nie ändern?
 
 Die Produktdatei ist das freigegebene Ergebnis, also muss die Arbeit an der Szene sie in Ruhe lassen. Schreib die Regel in die erste Nachricht und prüf sie am Ende gegen die Zahlen, die du beim Import notiert hast.
