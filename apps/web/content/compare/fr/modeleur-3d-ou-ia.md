@@ -5,7 +5,7 @@ title: "Modeleur 3D ou IA : coût, délais et limites"
 description: "Faire appel à un modeleur 3D ou à l’IA à partir d’une photo ? Le coût, ce que tu fournis, les délais, les erreurs fréquentes et quand choisir chacun."
 keyword: modeleur 3d
 date: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
 cta: "Avant de rédiger le brief, passe une photo nette du meuble dans l’aperçu gratuit et regarde toi-même tous les angles."
@@ -47,14 +47,16 @@ Les tarifs des freelances se fixent pièce par pièce : la réponse honnête es
 | Voie                                  | Ce que tu fournis                   | Mode de paiement                                                | Un prix publié                                                                                           | Retouches                                       |
 | ------------------------------------- | ----------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | Freelance sur une plateforme          | Brief, photos, plans le cas échéant | À l’heure ou au forfait par pièce, plus des frais de plateforme | Profils de 10 à 30 $ de l’heure sur la page modélisation 3D de Freelancer.com ; 3 % de frais côté client | Ce que tu fixes dans le contrat                 |
-| Studio ou service de modélisation     | Photos ou produit, références       | Au modèle, sur devis                                            | Modelry (CGTrader) : modèles sur mesure à partir de 60 $ pièce                                           | Fixées par le studio ; Omi en inclut deux tours |
+| Studio ou service de modélisation     | Photos ou produit, références       | Au modèle, sur devis                                            | Pixready : en général dès 100 $ (simple) et 350 $ (complexe)                                             | Fixées par le studio ; Omi en inclut deux tours |
 | IA à partir d’une photo (Easy Render) | Une photo                           | En crédits, seulement pour un modèle que tu gardes              | {{renderPrice}} par modèle ; l’aperçu est gratuit                                                        | Essaye une autre photo avant de payer           |
 
-Les tarifs Freelancer.com sont ceux des premiers profils de sa [page des modeleurs 3D](https://www.freelancer.com/hire/3d-modelling) au 11 novembre 2026, pas une grille. D’après sa [page des frais](https://www.freelancer.com/feesandcharges) les frais client sur les forfaits sont de 3 % ou de 3 $, selon le montant le plus élevé. [La FAQ tarifs de Modelry](https://www.modelry.ai/faq-category/plans-pricing) précise que ses 60 $ incluent consultation et contrôles qualité.
+Les tarifs Freelancer.com sont ceux des premiers profils de sa [page des modeleurs 3D](https://www.freelancer.com/hire/3d-modelling) au 11 novembre 2026, pas une grille. D’après sa [page des frais](https://www.freelancer.com/feesandcharges) les frais client sur les forfaits sont de 3 % ou de 3 $, selon le montant le plus élevé. La [page de service de Pixready](https://www.pixready.com/services/3d-product-modeling-services) affichait ces prix de départ le 27 décembre 2026.
 
 Pour voir l’effet de la complexité sur un devis, [Sketchfab a publié en 2020 des estimations](https://sketchfab.com/blogs/enterprise/create-3d-models-cost) de son partenaire inVRsion : 40 à 200 $ pour un modèle simple, 200 à 1 000 $ pour un complexe, et 300 à 350 $ pour un canapé design d’environ 16 heures. Prix de 2020, à lire comme des ordres de grandeur.
 
 Quelle que soit la voie, compte le coût complet par référence : le devis, les frais de plateforme et tes propres heures de brief et de relecture. Sur Easy Render, le crédit coûte {{creditPrice}} pour un achat d’au moins {{paygMinCredits}} crédits. Pro comprend {{proCredits}} crédits par mois pour {{proPrice}}. Les crédits n’expirent jamais. La [page des tarifs](/fr/tarifs) liste toutes les options.
+
+Pour les prix et les heures publiés pour sept produits, de la lampe à la basket, lis [combien coûte une modélisation 3D](/fr/guides/prix-modelisation-3d-produit).
 
 ## Combien de temps prend chacun ?
 
@@ -121,7 +123,7 @@ La plupart des problèmes, d’un côté comme de l’autre, viennent de quelque
 
 ### Combien coûte un modeleur 3D ?
 
-Cela dépend de la pièce et de la personne. En novembre 2026, les premiers profils de modélisation 3D sur Freelancer.com affichaient 10 à 30 $ de l’heure, et Modelry annonce des modèles sur mesure dès 60 $ pièce. Un meuble complexe coûte plus. Ajoute les frais de plateforme et ton temps de brief et de relecture.
+Cela dépend de la pièce et de la personne. En novembre 2026, les premiers profils de modélisation 3D sur Freelancer.com affichaient 10 à 30 $ de l’heure, et le studio Pixready facture en général à partir de 100 $ par modèle. Un meuble complexe coûte plus. Ajoute les frais de plateforme et ton temps de brief et de relecture.
 
 ### Combien de temps met un modeleur 3D pour un produit ?
 

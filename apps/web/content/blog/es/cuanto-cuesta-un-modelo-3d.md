@@ -2,19 +2,37 @@
 
 group: "3d-modeling-cost"
 topic: making
-title: "Cuánto cuesta crear un modelo 3D de producto"
-description: "Calcula cuánto cuesta un modelo 3D por producto aprobado: fotos, modelador o generación con IA, revisiones, tiempo de tu equipo y archivos para la tienda."
+title: "Cuánto cuesta un modelo 3D de producto: precios y horas"
+description: "Cuánto cuesta un modelo 3D: precios y horas de una lámpara, un sofá o un zapato, coste por modelo aprobado y petición de presupuesto para copiar."
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
 keyword: "cuánto cuesta un modelo 3d"
 cta: "Prueba gratis la vista previa de ángulos con una foto antes de autorizar el modelo."
 ---
 
-El coste de un modelo 3D de producto es todo lo que gastas hasta tener un archivo que puedas publicar. Suma las fotos, el modelado o la generación, las revisiones y la exportación final. Divide el total entre los modelos que superan tus comprobaciones, no entre los que encargaste, y tendrás el coste real por producto aprobado.
+Un modelo 3D de un producto sencillo suele costar entre 40 y 200 dólares, y uno detallado puede pasar de 1.000, según la [guía de Shopify](https://www.shopify.com/blog/3d-model-products) actualizada en diciembre de 2026. Tu coste real es mayor: suma las fotos, la revisión y las correcciones, y divide el total entre los modelos que superan tus comprobaciones.
 
 ![Ilustración de una radio antigua, con la mitad izquierda en plástico beis y la derecha en arcilla gris bajo una malla blanca, sobre fondo oscuro](/blog/illustrations/3d-modeling-cost/hero.webp "Ilustración, no un resultado de Easy Render: una radio pequeña dibujada mitad con su carcasa acabada y mitad como la malla que tiene que producir un modelador o un generador.")
+
+## ¿Cuánto cobra un modelador 3D por producto?
+
+Pocos estudios publican sus precios junto con las horas que hay detrás. Sketchfab lo hizo, con su socio inVRsion, para siete productos reales en [octubre de 2020](https://sketchfab.com/blogs/enterprise/create-3d-models-cost). Los precios son antiguos, así que fíjate primero en las horas.
+
+| Producto                  | Horas de trabajo | Precio en 2020, en dólares |
+| ------------------------- | ---------------- | -------------------------- |
+| Artículo en caja o envase | 2,5 a 3,5        | 40 a 75                    |
+| Lámpara de escritorio     | 8                | 180 a 220                  |
+| Sofá                      | 16               | 300 a 350                  |
+| Procesador de alimentos   | 20               | 300 a 380                  |
+| Zapato                    | 38               | 550 a 650                  |
+| Bolso                     | 60               | 850 a 1.150                |
+| Zapatilla deportiva       | 80               | 950 a 1.250                |
+
+El tamaño no marca el precio. La zapatilla llevó cinco veces más horas que el sofá, porque hay que construir costuras, uniones y piezas superpuestas. Cuéntalas en tu producto antes de calcular a ojo lo que te va a costar.
+
+Como dato actual, [Pixready](https://www.pixready.com/services/3d-product-modeling-services) indicaba el 27 de diciembre de 2026 que sus precios suelen empezar en 100 dólares para un modelo básico y en 350 para uno complejo. Pide presupuesto de tu propio producto antes de planificar un catálogo con cualquiera de las dos cifras.
 
 ## ¿Qué pagas según el método?
 
@@ -46,6 +64,17 @@ Las tarifas de autónomos cambian mucho según el país y la experiencia, así q
 | Variantes de color o de tela              | Cada variante es un juego de texturas o un archivo nuevo   |
 | Un límite de peso estricto                | Hay que dedicar tiempo a reducir triángulos y texturas     |
 | Faltan referencias                        | La trasera y la base se suponen y luego se corrigen        |
+
+## ¿Qué envías para recibir presupuestos comparables?
+
+Manda la misma petición a todos los modeladores. Copia esta lista y rellénala:
+
+1. **Producto:** nombre, ancho, fondo y alto en milímetros, y fotos de todos los lados.
+2. **Variantes:** los colores y materiales que necesitas, y si cada uno va en un archivo aparte.
+3. **Archivos:** un GLB de unos 4 MB, un USDZ y el proyecto editable si quieres conservarlo.
+4. **Revisiones:** cuántas rondas incluye y cuánto cuesta una más.
+5. **Derechos:** permiso por escrito para usar el modelo en tu tienda, tus anuncios y los marketplaces.
+6. **Precio y fecha:** el precio de un modelo, el de diez y la fecha de entrega.
 
 ## ¿Cómo calculas el coste por modelo aprobado?
 

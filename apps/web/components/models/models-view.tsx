@@ -16,7 +16,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { Locale } from '@/i18n/config';
-import { postsOnTopics } from '@/lib/blog/posts';
+import { postsByGroups } from '@/lib/blog/posts';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
@@ -123,7 +123,11 @@ export async function ModelsView({ locale }: { locale: Locale }) {
       </section>
 
       <TopicGuides
-        posts={postsOnTopics(locale, ['making', 'formats'])}
+        posts={postsByGroups(locale, [
+          'best-ai-3d-model-generators',
+          'how-to-make-a-3d-model-from-photos',
+          'low-poly-vs-high-poly',
+        ])}
         title={blog('topicGuides.title')}
         headingId="models-guides"
         className="mt-12 space-y-6"

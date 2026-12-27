@@ -2,19 +2,37 @@
 
 group: "3d-modeling-cost"
 topic: making
-title: "Was kostet ein 3D-Modell für ein Produkt?"
-description: "So rechnest du die echten Kosten pro freigegebenem 3D-Modell: Fotos, 3D-Artist oder KI, Korrekturrunden, Prüfzeit und die Dateien, die dein Shop braucht."
+title: "Was kostet ein 3D-Modell? Preise und Stunden je Produkt"
+description: "Was ein 3D-Modell kostet: veröffentlichte Preise und Stunden für Lampe, Sofa oder Schuh, die Kosten pro freigegebenem Modell und eine Anfrage zum Kopieren."
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-27
 author: Jorge Rodríguez
 authorType: person
 keyword: "was kostet ein 3d modell"
 cta: "Fang mit einem Produktfoto an und prüf die kostenlose Vorschau der Blickwinkel, bevor du den Bau eines 3D-Modells freigibst."
 ---
 
-Ein 3D-Modell für ein Produkt kostet so viel, wie es braucht, bis du eine Datei veröffentlichen kannst. Zähl Fotovorbereitung, Modellierung oder Generierung, Prüfung, Korrekturen und Export zusammen. Teil die Summe durch die Modelle, die deine Prüfung bestehen, nicht durch die bestellten, dann hast du die Kosten pro freigegebenem Produkt.
+Das 3D-Modell eines einfachen Produkts kostet meist 40 bis 200 US-Dollar, ein detailliertes kann mehr als 1.000 kosten. Diese Zahlen nennt der [Shopify-Leitfaden](https://www.shopify.com/blog/3d-model-products), aktualisiert im Dezember 2026. Deine echten Kosten sind höher: Rechne Fotos, Prüfung und Korrekturen dazu und teil die Summe durch die Modelle, die deine Prüfung bestehen.
 
 ![Illustration eines Retro-Radios, die linke Hälfte aus beigem Kunststoff, die rechte aus grauem Ton unter einem weißen Drahtgitter, vor dunklem Hintergrund](/blog/illustrations/3d-modeling-cost/hero.webp "Illustration, kein Ergebnis von Easy Render: ein kleines Radio, zur Hälfte als fertiges Gehäuse, zur Hälfte als das Netz, das ein 3D-Artist oder ein Generator liefern muss.")
+
+## Was verlangen 3D-Artists pro Produkt?
+
+Nur wenige Studios veröffentlichen Preise samt den Stunden dahinter. Sketchfab hat das mit seinem Partner inVRsion im [Oktober 2020](https://sketchfab.com/blogs/enterprise/create-3d-models-cost) für sieben echte Produkte getan. Die Preise sind alt, schau also zuerst auf die Stunden.
+
+| Produkt                           | Arbeitsstunden | Preis 2020 in US-Dollar |
+| --------------------------------- | -------------- | ----------------------- |
+| Artikel in Karton oder Verpackung | 2,5 bis 3,5    | 40 bis 75               |
+| Schreibtischlampe                 | 8              | 180 bis 220             |
+| Sofa                              | 16             | 300 bis 350             |
+| Küchenmaschine                    | 20             | 300 bis 380             |
+| Schuh                             | 38             | 550 bis 650             |
+| Handtasche                        | 60             | 850 bis 1.150           |
+| Sneaker                           | 80             | 950 bis 1.250           |
+
+Die Größe bestimmt den Preis nicht. Der Sneaker hat fünfmal so lange gedauert wie das Sofa, weil Steppungen, Nähte und übereinanderliegende Teile alle einzeln modelliert werden. Zähl sie an deinem Produkt, bevor du den Preis schätzt.
+
+Ein aktueller Wert: [Pixready](https://www.pixready.com/services/3d-product-modeling-services) nannte am 27. Dezember 2026 Preise, die üblicherweise bei 100 US-Dollar für ein einfaches und bei 350 für ein komplexes Modell beginnen. Hol dir ein Angebot für dein eigenes Produkt, bevor du mit einer der Zahlen einen Katalog planst.
 
 ## Wofür bezahlst du eigentlich?
 
@@ -46,6 +64,17 @@ Freiberufliche Sätze schwanken je nach Land und Erfahrung stark, nimm die Zahl 
 | Farb- oder Stoffvarianten                      | Jede Variante ist ein Texturset oder eine neue Datei                     |
 | Knappes Dateibudget                            | Zusätzliche Zeit, um Dreiecke und Texturgröße zu reduzieren              |
 | Fehlende Referenzen                            | Rückseite und Unterseite werden geraten und danach korrigiert            |
+
+## Was gehört in die Anfrage, damit Angebote vergleichbar sind?
+
+Schick allen 3D-Artists dieselbe Anfrage. Kopier diese Liste und füll sie aus:
+
+1. **Produkt:** Name, Breite, Tiefe und Höhe in Millimetern sowie Fotos von allen Seiten.
+2. **Varianten:** welche Farben und Materialien du brauchst und ob jede eine eigene Datei wird.
+3. **Dateien:** eine GLB von etwa 4 MB, eine USDZ und die bearbeitbare Quelldatei, falls du sie behalten willst.
+4. **Korrekturen:** wie viele Runden enthalten sind und was eine weitere kostet.
+5. **Rechte:** die schriftliche Erlaubnis, das Modell in deinem Shop, in Anzeigen und auf Marktplätzen zu nutzen.
+6. **Preis und Termin:** der Preis für ein Modell, der Preis für zehn und das Lieferdatum.
 
 ## Wie vergleichst du die echten Kosten pro freigegebenem Modell?
 

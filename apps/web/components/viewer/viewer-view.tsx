@@ -3,7 +3,7 @@ import { TopicGuides } from '@/components/blog/topic-guides';
 import { FileViewer } from '@/components/viewer/file-viewer';
 import { ToolIntro, ToolPage } from '@/components/viewer/tool-page';
 import type { Locale } from '@/i18n/config';
-import { postsOnTopics } from '@/lib/blog/posts';
+import { postsByGroups } from '@/lib/blog/posts';
 import { ROUTES } from '@/lib/seo/routes';
 import { VIEWER_FORMATS } from '@/lib/viewer/formats';
 
@@ -43,7 +43,7 @@ export async function ViewerView({ locale }: { locale: Locale }) {
     <ToolPage
       guides={
         <TopicGuides
-          posts={postsOnTopics(locale, ['formats'])}
+          posts={postsByGroups(locale, ['glb-file', 'sketchfab', 'compress-glb'])}
           title={blog('topicGuides.title')}
           headingId="viewer-guides"
         />

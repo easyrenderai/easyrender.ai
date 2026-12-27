@@ -39,7 +39,7 @@ import { TryLink } from '@/components/try-link';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/config';
 import { localizedAuthPath } from '@/lib/app-locale';
-import { postsOnTopics } from '@/lib/blog/posts';
+import { postsByGroups } from '@/lib/blog/posts';
 import { MODEL_EXAMPLE as sample } from '@/lib/marketing-examples';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
@@ -360,7 +360,11 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
 
       <Section id="guides" title={t('guides.title')}>
         <TopicGuides
-          posts={postsOnTopics(locale, ['stores'])}
+          posts={postsByGroups(locale, [
+            '3d-models-for-ecommerce',
+            'shopify-3d-models',
+            'woocommerce-3d-models',
+          ])}
           title={t('guides.title')}
           headingId="ecommerce-guides"
           className="space-y-6 [&>h2]:sr-only"

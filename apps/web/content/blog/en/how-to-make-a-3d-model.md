@@ -124,6 +124,8 @@ A good brief removes most of the back and forth. Put these in it:
 
 Freelance marketplaces such as Fiverr and Upwork list product modellers. Ask for a sample model, or a past one in the same category, before you commission a whole catalogue. Cost, time and when to hire versus start from a photo are in [hire a 3D modeler or use AI](/compare/3d-modeler-vs-ai).
 
+Published prices, and the hours behind them, are in [how much 3D modeling costs](/learn/3d-modeling-cost).
+
 ## How much does a 3D model cost?
 
 Free software costs time. An artist quotes per model, by complexity. Scanning apps and AI tools charge per model or by subscription, often after a free tier or a free preview.

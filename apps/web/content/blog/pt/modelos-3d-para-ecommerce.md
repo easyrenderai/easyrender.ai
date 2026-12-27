@@ -2,11 +2,11 @@
 
 group: 3d-models-for-ecommerce
 topic: stores
-title: "Modelos 3D para ecommerce: como as lojas os obtêm"
-description: "Modelos 3D para ecommerce: o que acrescentam à ficha, de que ficheiros a loja precisa (GLB e USDZ), quatro formas de os obter e os limites a conhecer."
+title: "Modelos 3D para ecommerce: 4 formas de os obter"
+description: "Quatro formas de obter modelos 3D para ecommerce, do artista à IA com uma fotografia: o que pedem, os ficheiros que a Shopify aceita e outros usos."
 date: 2026-11-13
-updated: 2026-12-02
-keyword: modelos 3d para ecommerce
+updated: 2026-12-27
+keyword: "modelos 3d para ecommerce"
 author: Jorge Rodríguez
 authorType: person
 cta: Experimenta com uma peça com profundidade, um aparador ou uma poltrona giratória, e revê todos os ângulos antes de decidires se o 3D compensa na tua loja.
@@ -17,28 +17,6 @@ Um modelo 3D para ecommerce é um ficheiro, em geral GLB ou USDZ, que o cliente 
 ![Ilustração de um mocassim de pele castanha ao lado da caixa, com a biqueira em pele verdadeira e o calcanhar em argila cinzenta mate com uma malha branca, sobre fundo escuro](/blog/illustrations/3d-models-for-ecommerce/hero.webp "Ilustração, não um resultado do Easy Render: um mocassim desenhado metade em pele e metade como modelo de argila com a respetiva malha, ao lado da caixa.")
 
 > **Valida um produto antes de alargar o catálogo.** Verifica o modelo na tua loja, no telemóvel e no computador. Faz as contas por modelo aceite, incluindo tentativas rejeitadas e correções.
-
-## De uma fotografia de móvel à multimédia de produto na Shopify
-
-Segue este processo repetível com um só produto antes de começares um lote. Os passos na Shopify seguem a [documentação da Shopify sobre multimédia de produto](https://help.shopify.com/en/manual/products/product-media/add-media).
-
-1. Escolhe uma fotografia nítida a três quartos que mostre a peça inteira, pés incluídos. Guarda à parte as medidas reais do produto.
-2. Carrega-a no Easy Render e vê a pré-visualização. Confere as costas, o número de pernas e os espaços vazios antes de criares o modelo completo.
-3. Descarrega o GLB. Roda o ficheiro pronto e compara os detalhes visíveis com a fotografia de partida; rejeita um modelo errado, mesmo que a geração tenha corrido bem.
-4. Na Shopify, abre Produtos, escolhe o produto e acrescenta o GLB na secção de multimédia, carregando um ficheiro novo. Espera que o processamento termine.
-5. Confirma que o teu tema suporta multimédia 3D. Abre a loja verdadeira no telemóvel e no computador e verifica a textura, a rotação e o carregamento. Testa a RA à parte num telemóvel compatível.
-
-Podes rodar o modelo da poltrona giratória mais abaixo nesta página antes de gerares o teu. Tem 24.268 triângulos e ocupa 680.936 bytes, medidos nesse ficheiro a 2 de dezembro de 2026. Usa-o como ficheiro de referência e passa na mesma cada modelo teu pelas mesmas verificações.
-
-## Faz as contas por modelo utilizável, não por tarefa concluída
-
-Regista cada tentativa, os créditos cobrados, os reembolsos e se o resultado passou na tua verificação do produto. Divide os créditos líquidos gastos pelo número de modelos aceites. Um modelo tecnicamente bem-sucedido mas com as costas ou as pernas erradas entra no custo, não na contagem de modelos aceites.
-
-A geração completa normal custa {{renderCredits}} créditos; consulta os [preços atuais](/pt/precos) para a tua moeda e o teu plano. As edições e as operações adicionais podem ter orçamentos próprios. Se nenhum modelo passar, indica a despesa e zero modelos aceites, em vez de calcular um custo por modelo utilizável.
-
-Para comparar esse número com um modelador ou com outra ferramenta, [quanto custa um modelo 3D de produto](/pt/guias/custo-modelo-3d-de-produto) soma as fotografias, as revisões e o tempo de verificação de cada modelo aprovado.
-
-Para automatizar, o guia da API REST do Easy Render (em inglês e espanhol) inclui exemplos executáveis em Python e TypeScript, com consulta do estado. A integração MCP abre o mesmo processo aos agentes. Começa por um produto revisto e depois processa em lote as entradas que passam na tua verificação.
 
 ## O que acrescenta um modelo 3D a uma ficha de produto?
 
@@ -59,7 +37,7 @@ Não publicamos resultados de conversão nem de devoluções associados ao 3D. T
 
 Escolhe cinco a dez produtos que vão ter modelo e um grupo equivalente de produtos parecidos que não vão ter. Mantém preços, fotografias e textos iguais nos dois grupos durante quatro a seis semanas. Depois compara as adições ao carrinho por visualização de produto entre os dois grupos e analisa a interação com o visualizador.
 
-Para testares a RA da mesma forma, usa [este plano de teste para lojas](/pt/guias/realidade-aumentada-no-retalho): traz uma regra de decisão e uma tabela semanal que podes copiar.
+Para testares a RA da mesma forma, usa [este plano de teste para lojas](/pt/guias/realidade-aumentada-no-retalho): traz uma regra de decisão e uma tabela semanal que podes copiar. O que verificar no próprio telemóvel está em [realidade aumentada para móveis](/pt/guias/realidade-aumentada-moveis).
 
 No teu próprio sítio, o [model-viewer](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/ar.ts) dispara eventos que podes enviar para a tua ferramenta de análise. Um evento `camera-change` com origem `user-interaction` quer dizer que o cliente rodou o modelo. O evento `ar-status` indica uma sessão de RA a começar ou a falhar, e `quick-look-button-tapped` dispara quando um iPhone passa para o Quick Look.
 
@@ -67,9 +45,11 @@ No teu próprio sítio, o [model-viewer](https://github.com/google/model-viewer/
 
 GLB para a web e para Android, USDZ para realidade aumentada nos aparelhos Apple. Quase todas as plataformas com suporte para 3D aceitam um dos dois, ou ambos.
 
+O que cada aparelho abre, e como passar de um ficheiro para o outro, está em [GLB para USDZ](/pt/guias/glb-vs-usdz). Para OBJ, FBX e os restantes, vê [formatos de ficheiros 3D](/pt/guias/formatos-de-ficheiros-3d).
+
 ![Um modelo de produto dividido em dois ficheiros: o GLB abre-se numa página de produto em qualquer navegador e em RA no Android através do Scene Viewer; o USDZ abre-se no AR Quick Look no iPhone e no iPad](diagram:store-files "Um modelo, dois ficheiros, três sítios onde o cliente o encontra. Num sítio feito por ti, o model-viewer serve os dois.")
 
-### Modelos 3D na Shopify
+### A Shopify aceita modelos 3D?
 
 A [Shopify aceita modelos 3D como multimédia do produto](https://help.shopify.com/en/manual/products/product-media/product-media-types), em GLB ou USDZ, até 500 MB, no mesmo sítio onde se acrescentam as fotografias. Um ficheiro com mais de 15 MB tem a geometria e as texturas otimizadas no carregamento. A Shopify converte cada modelo para que existam sempre uma versão GLB e uma USDZ. Cada passo, do carregamento à RA no tema, está em [como adicionar modelos 3D a produtos na Shopify](/pt/guias/modelos-3d-shopify).
 
@@ -91,6 +71,20 @@ A Shopify aceita ficheiros grandes, mas ficheiros pesados podem dificultar a nav
 | Tamanho do ficheiro | 10 MB; modelos maiores podem dar má experiência | 308.468 a 1.302.804 bytes              |
 
 O Scene Viewer também lista as extensões glTF que suporta. Um ficheiro que dependa de uma fora dessa lista, como texturas WebP, pode não abrir, por isso um GLB para RA no Android fica mais seguro com texturas PNG ou JPEG. Abre-o num telemóvel Android real antes de o ligar a uma ficha de produto.
+
+## Onde mais podes usar o mesmo modelo 3D?
+
+O mesmo GLB também serve fora da tua ficha de produto. Isto é o que cada canal aceita, consultado a 27 de dezembro de 2026.
+
+| Canal                                       | O que aceita                                                                                   | Verifica primeiro                                                                                           |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Ficha de produto na Amazon                  | O teu modelo, carregado com o Image manager no Seller Central. A Amazon não cobra por isso     | Se a opção existe no teu país e na tua categoria                                                            |
+| Pesquisa Google, através do Merchant Center | Uma ligação para um GLB ou glTF no feed de produtos, com 10 MB recomendados e 15 MB no máximo  | Só artigos para a casa e calçado vendidos nos Estados Unidos, no Canadá, na Austrália, no Japão ou na Índia |
+| Um email ou um chat                         | Uma ligação para a página pública do teu modelo no Easy Render, com visualizador e botão de RA | Se tornaste o modelo público                                                                                |
+
+As fontes são a [página da Amazon sobre 3D e RA](https://sell.amazon.com/tools/3d-ar), escrita para vendedores dos Estados Unidos, e a ajuda da Google sobre [onde aparecem os modelos 3D](https://support.google.com/merchants/answer/13675100) e [que ficheiro aceita](https://support.google.com/merchants/answer/13674896).
+
+Guarda uma cópia tua de cada ficheiro que pagas. A [Modelry fechou em dezembro de 2026](https://www.cgtrader.com/blog/modelry-has-closed), e os visualizadores 3D da Modelry que as lojas tinham incorporado deixam de funcionar. Em [alternativas ao Sketchfab](/pt/guias/alternativas-ao-sketchfab) comparamos usar um visualizador alojado com servir o ficheiro a partir do teu próprio sítio.
 
 ## Formas de criar modelos 3D de produto
 
@@ -122,7 +116,29 @@ Ferramentas de image-to-3D como o Meshy, o Tripo e o Easy Render partem de uma �
 
 Veredicto: o caminho para um catálogo feito de fotografias de fornecedores. Cada caminho, com o que pede e onde falha, está em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 
-Contratar alguém ou partir de uma fotografia compara-se em [contratar um modelador 3D ou usar IA](/pt/comparacoes/modelador-3d-ou-ia). Duas das ferramentas são analisadas em [Meshy](/pt/comparacoes/meshy) e [Tripo](/pt/comparacoes/tripo).
+Contratar alguém ou partir de uma fotografia compara-se em [contratar um modelador 3D ou usar IA](/pt/comparacoes/modelador-3d-ou-ia). Duas das ferramentas são analisadas em [Meshy](/pt/comparacoes/meshy) e [Tripo](/pt/comparacoes/tripo). Para as outras ferramentas, vê [que gerador de modelos 3D com IA experimentar](/pt/guias/melhores-geradores-3d-com-ia).
+
+## De uma fotografia de móvel à multimédia de produto na Shopify
+
+Segue este processo repetível com um só produto antes de começares um lote. Os passos na Shopify seguem a [documentação da Shopify sobre multimédia de produto](https://help.shopify.com/en/manual/products/product-media/add-media).
+
+1. Escolhe uma fotografia nítida a três quartos que mostre a peça inteira, pés incluídos. Guarda à parte as medidas reais do produto.
+2. Carrega-a no Easy Render e vê a pré-visualização. Confere as costas, o número de pernas e os espaços vazios antes de criares o modelo completo.
+3. Descarrega o GLB. Roda o ficheiro pronto e compara os detalhes visíveis com a fotografia de partida; rejeita um modelo errado, mesmo que a geração tenha corrido bem.
+4. Na Shopify, abre Produtos, escolhe o produto e acrescenta o GLB na secção de multimédia, carregando um ficheiro novo. Espera que o processamento termine.
+5. Confirma que o teu tema suporta multimédia 3D. Abre a loja verdadeira no telemóvel e no computador e verifica a textura, a rotação e o carregamento. Testa a RA à parte num telemóvel compatível.
+
+Podes rodar o modelo da poltrona giratória mais acima nesta página antes de gerares o teu. Tem 24.268 triângulos e ocupa 680.936 bytes, medidos nesse ficheiro a 2 de dezembro de 2026. Usa-o como ficheiro de referência e passa na mesma cada modelo teu pelas mesmas verificações.
+
+## Faz as contas por modelo utilizável, não por tarefa concluída
+
+Regista cada tentativa, os créditos cobrados, os reembolsos e se o resultado passou na tua verificação do produto. Divide os créditos líquidos gastos pelo número de modelos aceites. Um modelo tecnicamente bem-sucedido mas com as costas ou as pernas erradas entra no custo, não na contagem de modelos aceites.
+
+A geração completa normal custa {{renderCredits}} créditos; consulta os [preços atuais](/pt/precos) para a tua moeda e o teu plano. As edições e as operações adicionais podem ter orçamentos próprios. Se nenhum modelo passar, indica a despesa e zero modelos aceites, em vez de calcular um custo por modelo utilizável.
+
+Para comparar esse número com um modelador ou com outra ferramenta, [quanto custa um modelo 3D de produto](/pt/guias/custo-modelo-3d-de-produto) soma as fotografias, as revisões e o tempo de verificação de cada modelo aprovado.
+
+Para automatizar, o guia da API REST do Easy Render (em inglês e espanhol) inclui exemplos executáveis em Python e TypeScript, com consulta do estado. A integração MCP abre o mesmo processo aos agentes. Começa por um produto revisto e depois processa em lote as entradas que passam na tua verificação.
 
 ## Modelos 3D para lojas de mobiliário: por onde começar
 
@@ -175,7 +191,7 @@ A maior parte dos problemas só aparece num telemóvel real, e é para isso que 
 
 Os produtos transparentes e refletores, como um jarro de vidro ou um candeeiro cromado, são difíceis para todos os métodos.
 
-O 3D não substitui as fotografias. As plataformas continuam a usar imagens fixas nos resultados de pesquisa, nos anúncios e nas grelhas de categoria, por isso as bases da [fotografia de produto para ecommerce](/pt/guias/fotografia-de-produto-para-ecommerce) continuam a valer.
+O 3D não substitui as fotografias. As plataformas continuam a usar imagens fixas nos resultados de pesquisa, nos anúncios e nas grelhas de categoria, por isso as bases da [fotografia de produto para ecommerce](/pt/guias/fotografia-de-produto-para-ecommerce) continuam a valer. Se crias parte dessas imagens com IA, lê [o que gerar e verificar](/pt/guias/fotografia-de-produto-com-ia).
 
 ## Perguntas frequentes
 

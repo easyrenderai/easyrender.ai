@@ -1542,8 +1542,8 @@
   },
   "Blog": {
     "index": {
-      "metaTitle": "Guides: turning photos into 3D models · Easy Render",
-      "metaDescription": "How to turn a photo into a 3D model, which files you get, and what Easy Render can and cannot model. Written by the people building it.",
+      "metaTitle": "Guides: 3D models, product photos and AR · Easy Render",
+      "metaDescription": "Guides for online stores: how to get 3D product models, take product photos, work with GLB and USDZ files, and add 3D and AR to Shopify or WooCommerce.",
       "title": "Guides",
       "headline": "Guides to creating and using 3D models from photos",
       "description": "How to turn a photo into a 3D model, which files you get, and what Easy Render can and cannot model.",

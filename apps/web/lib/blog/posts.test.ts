@@ -1,8 +1,9 @@
-import { mkdirSync, mkdtempSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CREDIT_USD, PRO_PLAN, RENDER_CREDITS } from '@easyrender/harness';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LOCALES } from '@/i18n/config';
 import { parseFrontMatter } from './frontmatter';
 import {
   faqFromBody,
@@ -14,6 +15,7 @@ import {
   parsePost,
   postLivePaths,
   postPath,
+  postsByGroups,
   readingMinutes,
   readPosts,
   relatedPosts,
@@ -278,6 +280,70 @@ describe('relatedPosts', () => {
       new Date('2026-11-11T12:00:00Z'),
     );
     expect(related).toEqual([]);
+  });
+
+  it('adds guides the text does not link yet, before the ones it already links', () => {
+    const now = new Date('2026-12-27T12:00:00Z');
+    const post = getPost('en', '3d-modeling-cost', now) as NonNullable<ReturnType<typeof getPost>>;
+    const related = relatedPosts(post, 3, now);
+    expect(related).toHaveLength(3);
+    expect(related.filter((other) => post.body.includes(`](${other.path})`))).toEqual([]);
+  });
+
+  // Before the rotation, some guides were linked from two other guides only.
+  it.each(['2026-12-27T12:00:00Z', '2027-02-10T12:00:00Z'])(
+    'leaves every guide linked from at least three others on %s',
+    (date) => {
+      const now = new Date(date);
+      for (const locale of LOCALES) {
+        const posts = listPosts(locale, now);
+        const linkedFrom = (target: (typeof posts)[number]) =>
+          posts.filter(
+            (post) =>
+              post.slug !== target.slug &&
+              (post.body.includes(`](${target.path})`) ||
+                relatedPosts(post, 3, now).some((other) => other.slug === target.slug)),
+          ).length;
+        const weak = posts.filter((post) => linkedFrom(post) < 3).map((post) => post.path);
+        expect(weak).toEqual([]);
+      }
+    },
+  );
+});
+
+describe('postsByGroups', () => {
+  it('returns the named guides in the order given, in the language asked for', () => {
+    const now = new Date('2026-12-27T12:00:00Z');
+    const groups = ['shopify-3d-models', '3d-models-for-ecommerce'];
+    expect(postsByGroups('es', groups, now).map((post) => post.path)).toEqual([
+      '/es/guias/modelos-3d-shopify',
+      '/es/guias/modelos-3d-para-ecommerce',
+    ]);
+  });
+
+  it('leaves out a guide that is not published yet and a group that does not exist', () => {
+    const now = new Date('2026-11-13T12:00:00Z');
+    const groups = ['shopify-3d-models', 'no-such-guide', '3d-models-for-ecommerce'];
+    expect(postsByGroups('en', groups, now).map((post) => post.slug)).toEqual([
+      '3d-models-for-ecommerce',
+    ]);
+  });
+
+  // A typo in a group would drop a guide from a product page without any other sign.
+  it.each([
+    'ecommerce/ecommerce-view.tsx',
+    'models/models-view.tsx',
+    'pricing/pricing-view.tsx',
+    'viewer/converter-view.tsx',
+    'viewer/viewer-view.tsx',
+  ])('finds every guide named by %s in every language', (file) => {
+    const source = readFileSync(join(__dirname, '../../components', file), 'utf8');
+    const list = /postsByGroups\(locale, \[([^\]]+)\]\)/.exec(source)?.[1] ?? '';
+    const groups = [...list.matchAll(/'([^']+)'/g)].map((match) => match[1] as string);
+    expect(groups).toHaveLength(3);
+    for (const locale of LOCALES) {
+      expect(postsByGroups(locale, groups, new Date('2026-12-27T12:00:00Z'))).toHaveLength(3);
+    }
   });
 });
 

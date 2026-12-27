@@ -98,6 +98,8 @@ Un artista modella l'oggetto a partire dalle tue foto e dai riferimenti che gli 
 
 Prepara un buon brief: foto da ogni lato, primi piani di ogni materiale, formato e limite di peso richiesti dalla piattaforma di destinazione. Per una scheda prodotto, chiedi sia il GLB sia lo USDZ. Su Fiverr e Upwork trovi modellatori di prodotto, e conviene chiedere una prova prima di affidare un catalogo intero.
 
+I prezzi pubblicati, con le ore di lavoro, sono in [quanto costa un modello 3D](/it/guide/costo-modello-3d-prodotto).
+
 ## Quanto costa un modello 3D?
 
 Anche con un software gratuito devi mettere in conto il tempo di lavoro. Un artista fa un preventivo a modello, in base alla complessità. App di scansione e strumenti di IA fanno pagare a modello o in abbonamento, spesso dopo un piano gratuito o un'anteprima gratis.

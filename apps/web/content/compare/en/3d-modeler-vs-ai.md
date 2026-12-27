@@ -5,7 +5,7 @@ title: "Hire a 3D modeler or use AI? Cost, time and limits"
 description: "Hire a 3D modeler or use AI from a photo? What each one costs, what you hand over, how long it takes, the usual mistakes, and when each is the right call."
 keyword: hire 3d modeler
 date: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-27
 cta: Before you write the brief, put one sharp photo of the piece through the free preview and see every angle for yourself.
 ---
 
@@ -45,14 +45,16 @@ Freelance prices are set piece by piece, so the honest answer is a range, and th
 | Route                         | What you provide                  | How you pay                                    | A published price point                                                                | Revisions                                  |
 | ----------------------------- | --------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------ |
 | Freelancer on a marketplace   | Brief, photos, drawings if any    | Hourly or fixed per piece, plus a platform fee | Profiles at $10 to $30 an hour on Freelancer.com's 3D modeling page; a 3% employer fee | Whatever you agree in the contract         |
-| Studio or modeling service    | Photos or the product, references | Per model, quoted                              | Modelry (CGTrader) custom models from $60 each                                         | Set by the studio; Omi includes two rounds |
+| Studio or modeling service    | Photos or the product, references | Per model, quoted                              | Pixready typically starts at $100 basic, $350 complex                                  | Set by the studio; Omi includes two rounds |
 | AI from a photo (Easy Render) | One photo                         | Credits, only for a model you keep             | {{renderPrice}} per model; the preview is free                                         | Try another photo before you pay           |
 
-The Freelancer.com rates are the first profiles listed on its [3D modellers page](https://www.freelancer.com/hire/3d-modelling) on 11 November 2026, not a rate guide. Its [fee page](https://www.freelancer.com/feesandcharges) charges employers 3% or $3, whichever is greater, on fixed-price projects. [Modelry's pricing FAQ](https://www.modelry.ai/faq-category/plans-pricing) says its from-$60 price includes consultation and quality checks.
+The Freelancer.com rates are the first profiles listed on its [3D modellers page](https://www.freelancer.com/hire/3d-modelling) on 11 November 2026, not a rate guide. Its [fee page](https://www.freelancer.com/feesandcharges) charges employers 3% or $3, whichever is greater, on fixed-price projects. [Pixready's service page](https://www.pixready.com/services/3d-product-modeling-services) listed its starting prices on 27 December 2026.
 
 For a sense of how complexity moves a quote, [Sketchfab published estimates in October 2020](https://sketchfab.com/blogs/enterprise/create-3d-models-cost) from its partner inVRsion: $40 to $200 for a simple model, $200 to $1,000 for a complex one. A designer sofa came in at $300 to $350 and about 16 hours. Those are 2020 prices, so treat them as proportions, not a quote.
 
 Whatever the route, count the whole cost per SKU: the quote, the platform fee, and your own hours on the brief and the reviews. On Easy Render, credits are {{creditPrice}} each from {{paygMinCredits}}, or {{proCredits}} a month on Pro for {{proPrice}}, and they never expire. The [credits page](/credits) lists every option.
+
+Published prices and hours for seven products, from a desk lamp to a sneaker, are in [how much 3D modeling costs](/learn/3d-modeling-cost).
 
 ## How long does each one take?
 
@@ -119,7 +121,7 @@ Most problems on either route trace back to something left out at the start.
 
 ### How much does it cost to hire a 3D modeler?
 
-It depends on the piece and the person. As of November 2026, the first 3D modeling profiles on Freelancer.com listed $10 to $30 an hour, and Modelry lists custom models from $60 each. Complex furniture costs more. Add platform fees and your own time on the brief and reviews to get the real cost per SKU.
+It depends on the piece and the person. As of November 2026, the first 3D modeling profiles on Freelancer.com listed $10 to $30 an hour, and the studio Pixready typically starts at $100 a model. Complex furniture costs more. Add platform fees and your own time on the brief and reviews to get the real cost per SKU.
 
 ### How long does a 3D modeler take for one product?
 

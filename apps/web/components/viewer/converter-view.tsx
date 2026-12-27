@@ -3,7 +3,7 @@ import { TopicGuides } from '@/components/blog/topic-guides';
 import { FileConverter } from '@/components/viewer/file-converter';
 import { ToolIntro, ToolPage } from '@/components/viewer/tool-page';
 import type { Locale } from '@/i18n/config';
-import { postsOnTopics } from '@/lib/blog/posts';
+import { postsByGroups } from '@/lib/blog/posts';
 import { ROUTES } from '@/lib/seo/routes';
 import { EXPORT_FORMATS } from '@/lib/viewer/formats';
 
@@ -30,7 +30,7 @@ export async function ConverterView({ locale }: { locale: Locale }) {
     <ToolPage
       guides={
         <TopicGuides
-          posts={postsOnTopics(locale, ['formats'])}
+          posts={postsByGroups(locale, ['3d-file-formats', 'obj-vs-fbx', 'glb-vs-usdz'])}
           title={blog('topicGuides.title')}
           headingId="converter-guides"
         />
