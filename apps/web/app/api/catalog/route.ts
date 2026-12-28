@@ -5,6 +5,7 @@ import {
   listCatalog,
   normalizeStore,
   parseCatalogItems,
+  releaseDeletedModels,
   removeCatalog,
   submitCatalog,
 } from '@easyrender/core';
@@ -24,10 +25,12 @@ async function scopeOf(request: Request, source: URLSearchParams | Record<string
 }
 
 // A store's products and where each one is: queued, drafting, building, ready, needs_credits,
-// needs_info or failed. Calling it also moves the queue forward, so a plugin polls this.
+// needs_info or failed. Calling it also moves the queue forward, so a plugin polls this. A product
+// whose model was deleted comes back as failed with no render, so the plugin drops its buttons.
 export const GET = (request: Request) =>
   apiHandle(request, async () => {
     const { scope } = await scopeOf(request, new URL(request.url).searchParams);
+    await releaseDeletedModels(scope);
     return NextResponse.json(await listCatalog(scope), {
       headers: { 'cache-control': 'no-store' },
     });

@@ -233,6 +233,8 @@ export async function submitCatalog(
   };
 }
 
+const REMOVED = 'The render was removed';
+
 const IN_FLIGHT_STATES = ['drafting', 'building', 'needs_credits'];
 
 async function setState(item: CatalogItem, state: CatalogState, error: string | null = null) {
@@ -247,7 +249,7 @@ async function advanceItem(item: CatalogItem, canPay: boolean) {
   if (item.state === 'needs_credits' && !canPay) return;
   try {
     let render = await advance(item.renderId);
-    if (!render) return await setState(item, 'failed', 'The render was removed');
+    if (!render) return await setState(item, 'failed', REMOVED);
     if (render.status === 'preview_ready') {
       render = await startBuild(render.id, await actorForApiKey(item.userId, item.apiKeyId));
     }
@@ -356,6 +358,20 @@ export async function tickForRender(renderId: string): Promise<void> {
   const item = await db().catalogItem.findFirst({ where: { renderId } });
   if (!item || !isCatalogPlatform(item.platform)) return;
   await tickCatalog({ userId: item.userId, platform: item.platform, store: item.store });
+}
+
+// Lets go of finished products whose model no longer exists: their owner deleted it. Otherwise the
+// store keeps showing buttons that open nothing, and the product can never have a model again.
+// One statement, so a product that is being queued meanwhile keeps its new state.
+export async function releaseDeletedModels(scope: CatalogScope): Promise<void> {
+  await db().$executeRaw`UPDATE "CatalogItem" AS item
+    SET "state" = 'failed', "error" = ${REMOVED}, "renderId" = NULL, "updatedAt" = ${new Date()}
+    WHERE item."userId" = ${scope.userId} AND item."platform" = ${scope.platform}
+      AND item."store" = ${scope.store} AND item."state" = 'ready'
+      AND NOT EXISTS (
+        SELECT 1 FROM "Render" AS render
+        WHERE render."id" = item."renderId" AND render."deletedAt" IS NULL
+      )`;
 }
 
 export async function listCatalog(
