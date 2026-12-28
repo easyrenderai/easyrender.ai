@@ -452,6 +452,34 @@ const SET_METAFIELDS = `mutation Set($metafields: [MetafieldsSetInput!]!) {
   }
 }`;
 
+const DELETE_METAFIELDS = `mutation Clear($metafields: [MetafieldIdentifierInput!]!) {
+  metafieldsDelete(metafields: $metafields) {
+    userErrors { field message }
+  }
+}`;
+
+// Takes the model's id off products whose model was deleted, so the theme block stops showing
+// buttons that open nothing.
+export async function clearRenderMetafields(
+  shop: string,
+  accessToken: string,
+  gids: string[],
+  fetchImpl: Fetch = fetch,
+): Promise<void> {
+  for (let start = 0; start < gids.length; start += 25) {
+    const metafields = gids.slice(start, start + 25).map((ownerId) => ({
+      ownerId,
+      namespace: SHOPIFY_METAFIELD.namespace,
+      key: SHOPIFY_METAFIELD.key,
+    }));
+    const data = await shopifyGraphql<{
+      metafieldsDelete: { userErrors: { message: string }[] };
+    }>(shop, accessToken, DELETE_METAFIELDS, { metafields }, fetchImpl);
+    const error = data.metafieldsDelete.userErrors[0];
+    if (error) throw new AppError(`Shopify error: ${error.message}`, 502, 'shopify_graphql');
+  }
+}
+
 // Puts each finished model's id on its product, where the theme block reads it. Shopify takes 25
 // metafields per call.
 export async function writeRenderMetafields(

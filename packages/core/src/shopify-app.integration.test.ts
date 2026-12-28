@@ -56,6 +56,8 @@ function fakeShopify(products: { id: number; title: string; image: string | null
   const metafields = new Map<string, string>();
   // Admin API tokens Shopify still accepts: expire them with clear().
   const live = new Set<string>();
+  // Set `deletes` to have Shopify refuse to take a metafield off a product.
+  const refuse = { deletes: false };
   const impl = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const target = String(input);
     const body = JSON.parse(String(init?.body ?? '{}'));
@@ -83,6 +85,15 @@ function fakeShopify(products: { id: number; title: string; image: string | null
       }
       return Response.json({ data: { metafieldsSet: { userErrors: [] } } });
     }
+    if (String(body.query).includes('metafieldsDelete')) {
+      if (refuse.deletes) {
+        return Response.json({
+          data: { metafieldsDelete: { userErrors: [{ message: 'Try again later' }] } },
+        });
+      }
+      for (const field of body.variables.metafields) metafields.delete(field.ownerId);
+      return Response.json({ data: { metafieldsDelete: { userErrors: [] } } });
+    }
     return Response.json({
       data: {
         products: {
@@ -99,7 +110,7 @@ function fakeShopify(products: { id: number; title: string; image: string | null
       },
     });
   }) as typeof fetch;
-  return { impl, written, exchanges, metafields, live };
+  return { impl, written, exchanges, metafields, live, refuse };
 }
 
 run('shopify app (real database)', () => {
@@ -484,6 +495,8 @@ run('shopify app (real database)', () => {
     // Neither the metafield still on the product nor the queue's "ready" keeps it stuck.
     expect(shopify.metafields.get('gid://shopify/Product/1')).toBe(render.id);
     expect(await row()).toMatchObject({ status: 'missing', modelUrl: null, isSelectable: true });
+    // The theme block shows its buttons while the id is there, and they would open nothing.
+    expect(shopify.metafields.has('gid://shopify/Product/1')).toBe(false);
 
     const generate = () =>
       shopifyGenerate(
@@ -504,6 +517,17 @@ run('shopify app (real database)', () => {
     });
     await shopifyOverview(SHOP, sessionToken(), shopify.impl);
     expect(shopify.metafields.get('gid://shopify/Product/1')).toBe(item.renderId);
+  });
+
+  it('still opens the app when Shopify refuses to take a deleted model off its product', async () => {
+    const { shopify, render, row } = await readyModel();
+    await row();
+    await db().render.update({ where: { id: render.id }, data: { deletedAt: new Date() } });
+    shopify.refuse.deletes = true;
+    expect(await row()).toMatchObject({ status: 'missing', isSelectable: true });
+    shopify.refuse.deletes = false;
+    await row();
+    expect(shopify.metafields.has('gid://shopify/Product/1')).toBe(false);
   });
 
   it('never offers or charges for a finished model while the database cannot be read', async () => {
@@ -529,6 +553,7 @@ run('shopify app (real database)', () => {
       outage.mockRestore();
     }
     expect(await db().catalogItem.count({ where: { userId } })).toBe(0);
+    expect(shopify.metafields.has('gid://shopify/Product/1')).toBe(true);
     expect(await row()).toMatchObject({ status: 'ready', isSelectable: false });
   });
 
