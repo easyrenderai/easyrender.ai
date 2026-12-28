@@ -297,12 +297,16 @@ describe('relatedPosts', () => {
       const now = new Date(date);
       for (const locale of LOCALES) {
         const posts = listPosts(locale, now);
+        // Each guide's links once: working them out per pair took over 20 seconds in CI.
+        const links = posts.map((post) => {
+          const related = new Set(relatedPosts(post, 3, now).map((other) => other.slug));
+          return { slug: post.slug, body: post.body, related };
+        });
         const linkedFrom = (target: (typeof posts)[number]) =>
-          posts.filter(
-            (post) =>
-              post.slug !== target.slug &&
-              (post.body.includes(`](${target.path})`) ||
-                relatedPosts(post, 3, now).some((other) => other.slug === target.slug)),
+          links.filter(
+            (from) =>
+              from.slug !== target.slug &&
+              (from.body.includes(`](${target.path})`) || from.related.has(target.slug)),
           ).length;
         const weak = posts.filter((post) => linkedFrom(post) < 3).map((post) => post.path);
         expect(weak).toEqual([]);
