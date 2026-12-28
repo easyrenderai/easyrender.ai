@@ -81,7 +81,7 @@ function render(state: typeof query.current, ticked: string[] = [], locale: Loca
 // Every button and link drawn as one, with what it says and whether it stands out or can be used.
 const controls = (html: string) =>
   [...html.matchAll(/<(button|a)\b([^>]*data-slot="button"[^>]*)>(.*?)<\/\1>/g)].map((match) => ({
-    text: match[3].replace(/<[^>]+>/g, ''),
+    text: match[3].split(/<[^>]+>/).join(''),
     isPrimary: /class="[^"]*\bbg-primary\b/.test(match[2]),
     isDisabled: /\bdisabled=""/.test(match[2]),
     href: match[2].match(/href="([^"]*)"/)?.[1],
