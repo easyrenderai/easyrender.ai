@@ -39,6 +39,7 @@ function wp_enqueue_script() {}
 require dirname( __DIR__ ) . '/includes/class-easyrender-client.php';
 require dirname( __DIR__ ) . '/includes/class-easyrender-catalog.php';
 require dirname( __DIR__ ) . '/includes/class-easyrender-frontend.php';
+require dirname( __DIR__ ) . '/includes/class-easyrender-connect.php';
 
 $failures = 0;
 function check( string $name, bool $ok, $detail = '' ) {
@@ -81,6 +82,36 @@ try {
 } catch ( Easyrender_Error $e ) {
 	check( 'no key is refused before any request', 401 === $e->getCode() );
 }
+
+// --- connect ----------------------------------------------------------------------------------
+$sent    = array();
+$oauth   = new Easyrender_Client(
+	'https://easyrender.test',
+	'',
+	function ( $method, $url, $args ) use ( &$sent ) {
+		$sent[] = array( $method, $url, $args );
+		return array( 'status' => 200, 'body' => false !== strpos( $url, 'register' ) ? '{"client_id":"cid"}' : '{"access_token":"er_new"}' );
+	}
+);
+$return  = 'https://shop.example.com/wp-admin/admin-post.php?action=easyrender_connected';
+$begin   = Easyrender_Connect::begin( $oauth, 'Oak & Co', $return );
+$pending = $begin['pending'];
+parse_str( (string) parse_url( $begin['url'], PHP_URL_QUERY ), $query );
+check( 'connect registers the shop with its return address and without a key', array( 'client_name' => 'Oak & Co', 'redirect_uris' => array( $return ) ) === json_decode( $sent[0][2]['body'], true ) && ! isset( $sent[0][2]['headers']['Authorization'] ), $sent[0] );
+check( 'connect sends the owner to the consent page', 0 === strpos( $begin['url'], 'https://easyrender.test/oauth/authorize?' ) && 'cid' === $query['client_id'] && $return === $query['redirect_uri'] && 'code' === $query['response_type'], $begin['url'] );
+check( 'the challenge is the S256 of the verifier, which stays in the shop', rtrim( strtr( base64_encode( hash( 'sha256', $pending['verifier'], true ) ), '+/', '-_' ), '=' ) === $query['code_challenge'] && 'S256' === $query['code_challenge_method'] && 43 === strlen( $pending['verifier'] ) && false === strpos( $begin['url'], $pending['verifier'] ) );
+foreach ( array( 'a wrong state' => array( $pending, 'other' ), 'an empty state' => array( $pending, '' ), 'no connection started' => array( false, $pending['state'] ) ) as $case => $try ) {
+	try {
+		Easyrender_Connect::complete( $oauth, $try[0], $try[1], 'code1' );
+		check( "$case is refused", false );
+	} catch ( Easyrender_Error $e ) {
+		check( "$case is refused before any request", 1 === count( $sent ) );
+	}
+}
+check( 'the right state swaps the code for the key', 'er_new' === Easyrender_Connect::complete( $oauth, $pending, $pending['state'], 'code1' ) );
+parse_str( $sent[1][2]['body'], $form );
+check( 'the swap sends the code, the verifier and the same return address', 'code1' === $form['code'] && $pending['verifier'] === $form['code_verifier'] && $return === $form['redirect_uri'] && 'authorization_code' === $form['grant_type'], $form );
+check( 'connect needs https, except on the owner’s computer', Easyrender_Connect::is_available( $return ) && Easyrender_Connect::is_available( 'http://localhost:8080/wp-admin/admin-post.php' ) && ! Easyrender_Connect::is_available( 'http://shop.example.com/wp-admin/admin-post.php' ) );
 
 // --- catalogue mapping ------------------------------------------------------------------------
 check( 'store is the lowercase host', 'shop.example.com' === Easyrender_Catalog::store(), Easyrender_Catalog::store() );

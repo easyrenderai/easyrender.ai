@@ -72,17 +72,50 @@ class Easyrender3dClient
         $this->request('DELETE', '/api/catalog?platform=prestashop&store=' . rawurlencode($store));
     }
 
+    /** Introduces this shop to easyrender so its owner can approve it. Returns the id to use in the next steps. */
+    public function register($name, $returnUrl)
+    {
+        $client = $this->send('POST', '/api/oauth/register', array('Content-Type: application/json'), json_encode(array(
+            'client_name' => $name,
+            'redirect_uris' => array($returnUrl),
+        )));
+        if (empty($client['client_id'])) {
+            throw new Easyrender3dError('easyrender returned an error.');
+        }
+
+        return (string) $client['client_id'];
+    }
+
+    /** Swaps the one-time code the merchant came back with for an API key. */
+    public function exchange($clientId, $returnUrl, $code, $verifier)
+    {
+        $token = $this->send('POST', '/api/oauth/token', array('Content-Type: application/x-www-form-urlencoded'), http_build_query(array(
+            'grant_type' => 'authorization_code',
+            'client_id' => $clientId,
+            'redirect_uri' => $returnUrl,
+            'code' => $code,
+            'code_verifier' => $verifier,
+        ), '', '&'));
+        if (empty($token['access_token'])) {
+            throw new Easyrender3dError('easyrender returned an error.');
+        }
+
+        return (string) $token['access_token'];
+    }
+
     private function request($method, $path, $body = null)
     {
         if (!$this->hasKey()) {
             throw new Easyrender3dError('Add your easyrender API key first.', 401, 'unauthorized');
         }
-        $headers = array(
-            'Authorization: Bearer ' . $this->key,
-            'Accept: application/json',
-            'Content-Type: application/json',
-        );
-        $payload = $body === null ? null : json_encode($body);
+        $headers = array('Authorization: Bearer ' . $this->key, 'Content-Type: application/json');
+
+        return $this->send($method, $path, $headers, $body === null ? null : json_encode($body));
+    }
+
+    private function send($method, $path, array $headers, $payload)
+    {
+        $headers[] = 'Accept: application/json';
         $url = $this->base . $path;
         $response = $this->http
             ? call_user_func($this->http, $method, $url, $headers, $payload)

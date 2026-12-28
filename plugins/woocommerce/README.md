@@ -8,7 +8,7 @@ in easyrender through the catalogue API (`/api/catalog`, `/api/catalog/quote`).
 
 ## How it works
 
-1. **WooCommerce > 3D & AR**: paste an API key from https://easyrender.ai/connectors.
+1. **WooCommerce > 3D & AR**: press **Connect with Easy Render** and approve the shop. A shop without https pastes an API key from https://easyrender.ai/connectors instead.
 2. The page counts published products that have an https photo and no model yet, asks the API what
    that costs, and shows it on the button: "Generate 3D for 120 products (7,680 credits)". The price
    comes from the API, never from the plugin. The owner can also choose some products, on this page or in

@@ -45,7 +45,7 @@ $C cp ./prestashop/Link.php prestashop:/var/www/html/override/classes/Link.php
 $C exec -T prestashop sh -c 'chown www-data:www-data /var/www/html/override/classes/Link.php && rm -rf /var/www/html/var/cache/*'
 $PS php bin/console prestashop:module install easyrender3d
 
-# The API address (the key is typed into the module page by the test).
+# The API address (the test connects the shop from the module page).
 $SQL -e "INSERT INTO ps_configuration (name, value, date_add, date_upd) VALUES ('EASYRENDER3D_API_URL', 'http://api.test:4010', NOW(), NOW())"
 $PS php bin/console cache:clear --no-warmup || true
 

@@ -5,6 +5,7 @@
 // plugins can be driven without Replicate, storage or a database. It does not generate models.
 // The shapes come from packages/core/src/catalog.ts; change both together.
 
+import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import QRCode from 'qrcode';
@@ -32,18 +33,78 @@ function fail(res, status, error, code) {
   json(res, status, { error, code });
 }
 
-function readBody(req) {
-  return new Promise((resolve) => {
-    const chunks = [];
-    req.on('data', (chunk) => chunks.push(chunk));
-    req.on('end', () => {
-      try {
-        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
-      } catch {
-        resolve(null);
-      }
-    });
-  });
+async function readText(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+async function readBody(req) {
+  try {
+    return JSON.parse(await readText(req));
+  } catch {
+    return null;
+  }
+}
+
+/** One-time codes and the challenge each one was approved with, as in packages/core/src/oauth.ts. */
+const codes = new Map();
+
+/** The browser fills in the shop from the address, so the server never writes a visitor's text into the page. */
+const consentPage = (code) => `<!doctype html><title>Connect</title><h1></h1>
+<a data-name="code" data-value="${code}">Yes, connect my shop</a>
+<a data-name="error" data-value="access_denied">Cancel</a>
+<script>
+  const query = new URLSearchParams(location.search);
+  const shop = new URL(query.get('redirect_uri'));
+  document.querySelector('h1').textContent = 'Is ' + shop.host + ' your shop?';
+  for (const link of document.querySelectorAll('a')) {
+    const back = new URL(shop);
+    back.searchParams.set(link.dataset.name, link.dataset.value);
+    back.searchParams.set('state', query.get('state'));
+    if (/^https?:$/.test(back.protocol)) link.href = back.href;
+  }
+</script>`;
+
+/** The connect flow: register, the consent page, and the swap of the code for the owner's key. */
+async function oauth(req, res, url) {
+  if (url.pathname === '/api/oauth/register' && req.method === 'POST') {
+    const body = await readBody(req);
+    const uri = body?.redirect_uris?.[0];
+    if (!uri) return fail(res, 400, 'Send redirect_uris', 'invalid_redirect_uri');
+    return json(res, 201, { client_id: `client.${encodeURIComponent(uri)}` });
+  }
+  if (url.pathname === '/oauth/authorize') {
+    const query = url.searchParams;
+    const redirect = query.get('redirect_uri') ?? '';
+    if (
+      query.get('client_id') !== `client.${encodeURIComponent(redirect)}` ||
+      query.get('code_challenge_method') !== 'S256'
+    ) {
+      return fail(res, 400, 'Unknown client', 'invalid_client');
+    }
+    const code = randomUUID();
+    codes.set(code, { redirect, challenge: query.get('code_challenge') });
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end(consentPage(code));
+  }
+  if (url.pathname === '/api/oauth/token' && req.method === 'POST') {
+    const form = new URLSearchParams(await readText(req));
+    const known = codes.get(form.get('code'));
+    codes.delete(form.get('code'));
+    const challenge = createHash('sha256')
+      .update(form.get('code_verifier') ?? '')
+      .digest('base64url');
+    if (
+      form.get('grant_type') !== 'authorization_code' ||
+      known?.redirect !== form.get('redirect_uri') ||
+      known?.challenge !== challenge
+    ) {
+      return fail(res, 400, 'Invalid code', 'invalid_grant');
+    }
+    return json(res, 200, { access_token: KEY, token_type: 'Bearer' });
+  }
+  return fail(res, 404, 'Not found', 'not_found');
 }
 
 function stateOf(item, now) {
@@ -92,6 +153,8 @@ const server = createServer(async (req, res) => {
   const now = Date.now();
 
   if (path === '/healthz') return json(res, 200, { ok: true });
+
+  if (path === '/oauth/authorize' || path.startsWith('/api/oauth/')) return oauth(req, res, url);
 
   // Test helpers, not part of the real API.
   if (path === '/__requests') return json(res, 200, requests);

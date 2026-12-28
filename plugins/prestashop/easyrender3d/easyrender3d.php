@@ -16,7 +16,7 @@ class Easyrender3d extends Module
     {
         $this->name = 'easyrender3d';
         $this->tab = 'front_office_features';
-        $this->version = '0.3.0';
+        $this->version = '0.4.0';
         $this->author = 'easyrender.ai';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -41,6 +41,7 @@ class Easyrender3d extends Module
     {
         Configuration::deleteByName('EASYRENDER3D_API_KEY');
         Configuration::deleteByName('EASYRENDER3D_API_URL');
+        Configuration::deleteByName('EASYRENDER3D_CONNECT');
         $this->uninstallTab();
         Db::getInstance()->execute('DROP TABLE IF EXISTS `' . _DB_PREFIX_ . 'easyrender3d_product`');
 
@@ -86,6 +87,20 @@ class Easyrender3d extends Module
     public function getContent()
     {
         $output = '';
+        // Ask for https even when the shop only uses it at checkout; without a certificate this stays http.
+        $returnUrl = $this->context->link->getModuleLink($this->name, 'connect', array(), true);
+        if (Tools::isSubmit('submitEasyrender3dConnect') && Easyrender3dConnect::isAvailable($returnUrl)) {
+            try {
+                $begin = Easyrender3dConnect::begin(Easyrender3dFactory::client(), (string) Configuration::get('PS_SHOP_NAME'), $returnUrl);
+                // With several shops, the key goes to the ones selected here, not to the one that answers.
+                $scope = array('id_shop' => (int) Shop::getContextShopID(true), 'id_shop_group' => (int) Shop::getContextShopGroupID(true));
+                Configuration::updateGlobalValue('EASYRENDER3D_CONNECT', json_encode($begin['pending'] + $scope));
+                header('Location: ' . $begin['url']);
+                exit;
+            } catch (Easyrender3dError $e) {
+                $output .= $this->displayError($this->l('Easy Render could not be reached. Try again.'));
+            }
+        }
         if (Tools::isSubmit('submitEasyrender3dKey')) {
             $key = trim((string) Tools::getValue('EASYRENDER3D_API_KEY'));
             // The field shows dots when a key is saved; leaving it alone keeps the key.
@@ -102,9 +117,11 @@ class Easyrender3d extends Module
         $this->context->smarty->assign(array(
             'er_action' => $action,
             'er_has_key' => $client->hasKey(),
+            'er_can_connect' => Easyrender3dConnect::isAvailable($returnUrl),
             'er_connectors_url' => $client->baseUrl() . '/connectors',
             'er_cron_url' => $client->hasKey() ? $this->context->link->getModuleLink($this->name, 'cron', array('token' => Easyrender3dFactory::cronToken())) : '',
         ));
+        $this->context->controller->addJS($this->_path . 'views/js/connect.js');
         if ($client->hasKey()) {
             $this->context->controller->addJS($this->_path . 'views/js/admin.js');
             Media::addJsDef(array('easyrenderAdmin' => array(

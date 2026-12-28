@@ -4,6 +4,7 @@ global $_MODULE;
 $_MODULE = array();
 $_MODULE['<{easyrender3d}prestashop>easyrender3d_4418eae46f2df3c6751884001b3fbd4f'] = '3D- und AR-Produktmodelle';
 $_MODULE['<{easyrender3d}prestashop>easyrender3d_10911a7d252fc5265df442eeb5ee837c'] = 'Verwandle deinen Katalog mit einem Klick in 3D-Modelle. Deine Kundschaft sieht jedes Produkt im eigenen Raum, über einen Button oder einen QR-Code.';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_3d5c901da877f0566e824446ad241d61'] = 'Easy Render war nicht erreichbar. Versuch es noch einmal.';
 $_MODULE['<{easyrender3d}prestashop>easyrender3d_d4bc5bcb04fe6de4ed6a06ccc31d21b7'] = 'API-Schlüssel gespeichert.';
 $_MODULE['<{easyrender3d}prestashop>easyrender3d_8f7927e55b185cdf8191692509e3657d'] = 'Dein Katalog wird geprüft…';
 $_MODULE['<{easyrender3d}prestashop>easyrender3d_01084cd41ebf8dd03831ef1bf534a642'] = '3D für %1$s Produkte erstellen (%2$s Credits)';
@@ -24,6 +25,10 @@ $_MODULE['<{easyrender3d}prestashop>easyrender3d_8c5f04e3dbd89c9a71521733406e247
 $_MODULE['<{easyrender3d}prestashop>easyrender3d_b6f8678015009dc901adbaf927c3bd74'] = 'Etwas ist schiefgelaufen:';
 $_MODULE['<{easyrender3d}prestashop>config_4418eae46f2df3c6751884001b3fbd4f'] = '3D- und AR-Produktmodelle';
 $_MODULE['<{easyrender3d}prestashop>config_fc989304adabb8ad6411da95d3673359'] = 'Verwandle deinen Katalog in 3D-Modelle. Deine Kundschaft sieht jedes Produkt im eigenen Raum, über einen Button oder einen QR-Code auf der Produktseite.';
+$_MODULE['<{easyrender3d}prestashop>config_d8efb43b286b53feafc930f21ebd29bd'] = 'Mit Easy Render verbinden';
+$_MODULE['<{easyrender3d}prestashop>config_c2cc7082a89c1ad6631a2f66af5f00c0'] = 'Verbindung';
+$_MODULE['<{easyrender3d}prestashop>config_509213ffc5ee97a6bf76d7bab3adace0'] = 'Stattdessen einen API-Schlüssel verwenden';
+$_MODULE['<{easyrender3d}prestashop>config_cf0b674d4474a3a5ee3c74b39f1b8dd9'] = 'Erneut verbinden';
 $_MODULE['<{easyrender3d}prestashop>config_656a6828d7ef1bb791e42087c4b5ee6e'] = 'API-Schlüssel';
 $_MODULE['<{easyrender3d}prestashop>config_2a5e8d6e9cb8f9bee4474091e1e7be06'] = 'Erstelle einen Schlüssel unter';
 $_MODULE['<{easyrender3d}prestashop>config_c9cc8cce247e49bae79f15173ce97354'] = 'Speichern';
@@ -36,3 +41,6 @@ $_MODULE['<{easyrender3d}prestashop>product_3560753dcec558fa94faf48aa746aef5'] =
 $_MODULE['<{easyrender3d}prestashop>product_d9aea2d8876d92f11a2d85059e498756'] = 'In deinem Raum ansehen';
 $_MODULE['<{easyrender3d}prestashop>product_852cb59aa7961b491a8f16952fbb100e'] = 'QR-Code: Scanne ihn mit dem Handy, um dieses Stück in deinem Raum zu sehen';
 $_MODULE['<{easyrender3d}prestashop>product_076e3cf5977ebf14a9ac82cf83c5d94f'] = 'Scanne mit dem Handy, um es in deinem Raum zu sehen';
+$_MODULE['<{easyrender3d}prestashop>connect_e9843f3a215628254ce1b2243f4e0515'] = 'Dein Shop ist verbunden.';
+$_MODULE['<{easyrender3d}prestashop>connect_651443132c5418b25389330b7e6b7191'] = 'Der Shop wurde nicht verbunden.';
+$_MODULE['<{easyrender3d}prestashop>connect_fc6e39c3b7b725f14457e4e6af1a58dd'] = 'Schließ diesen Tab und geh zurück zum Modul.';
