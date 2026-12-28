@@ -71,10 +71,12 @@ test('Spanish store setup separates assisted install, manual install and free pr
     panel.getByRole('link', { name: /Reservar una llamada sobre la app/ }),
   ).toHaveAttribute('href', /^https:\/\/calendar\.app\.google\//);
   await page.getByRole('tab', { name: 'WooCommerce' }).click();
-  await expect(panel.getByRole('link', { name: /Ver cómo instalar el plugin/ })).toHaveAttribute(
-    'href',
-    /\/plugins\/woocommerce#install-until-it-is-listed$/,
-  );
+  const [plugin] = await Promise.all([
+    page.waitForEvent('download'),
+    panel.getByRole('link', { name: 'Descargar el plugin de WooCommerce' }).click(),
+  ]);
+  expect(plugin.suggestedFilename()).toBe('easyrender-3d.zip');
+  expect(await plugin.failure()).toBeNull();
   await expect(
     panel.getByRole('link', { name: /Crear cuenta para obtener una clave/ }),
   ).toHaveAttribute('href', '/es/sign-up?next=%2Fconnectors');
