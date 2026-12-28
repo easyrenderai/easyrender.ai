@@ -80,6 +80,8 @@ Voici ce que veut dire chaque état de la colonne 3D.
 
 ## Que voit le client ?
 
+« Voir en 3D » ouvre le modèle dans la fiche produit, où le client le fait tourner et zoome. Il ne se charge qu’au clic, donc la page n’est pas ralentie.
+
 Sur un téléphone, « Voir chez toi » ouvre la page 3D et réalité augmentée du modèle. De là, un iPhone ou un iPad passe la main à [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) et un téléphone Android à [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=fr), sans application à installer. Sur un ordinateur, le client scanne le QR code pour ouvrir la même page sur son téléphone.
 
 Pour ouvrir la même page depuis une étiquette ou un carton, crée un code destiné à l’impression. [Mettre un QR code de réalité augmentée sur un produit](/fr/guides/qr-code-realite-augmentee) explique quelle adresse y placer et combien de blanc laisser autour.

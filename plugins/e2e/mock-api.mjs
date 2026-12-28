@@ -1,7 +1,7 @@
 // A stand-in for easyrender's catalogue API, for the plugin end-to-end checks.
 //
-// It speaks the same contract as apps/web (`/api/catalog`, `/api/catalog/quote`, the AR page and the
-// QR image) and moves each product queued -> drafting -> building -> ready by the clock, so the real
+// It speaks the same contract as apps/web (`/api/catalog`, `/api/catalog/quote`, the AR page, the framed 3D
+// viewer and the QR image) and moves each product queued -> drafting -> building -> ready by the clock, so the real
 // plugins can be driven without Replicate, storage or a database. It does not generate models.
 // The shapes come from packages/core/src/catalog.ts; change both together.
 
@@ -13,6 +13,7 @@ const KEY = process.env.E2E_API_KEY ?? 'er_e2e_key';
 const PUBLIC_URL = (process.env.E2E_PUBLIC_URL ?? 'http://api.test:4010').replace(/\/$/, '');
 const PER_MODEL = 64;
 const MAX_BATCH = 100;
+const LANGUAGES = ['en', 'es', 'de', 'fr', 'it', 'pt'];
 const STATES = ['queued', 'drafting', 'building', 'ready', 'needs_credits', 'needs_info', 'failed'];
 
 /** `${platform}|${store}` -> Map(externalId -> item) */
@@ -123,6 +124,14 @@ const server = createServer(async (req, res) => {
     return res.end(
       `<!doctype html><title>AR ${ar[1]}</title><h1>View in your room</h1><p>${ar[1]}</p>`,
     );
+  }
+
+  const embed = path.match(/^\/embed\/([A-Za-z0-9_-]+)$/);
+  if (embed) {
+    // Only a language the site has goes into the page, never the text of the address.
+    const lang = LANGUAGES.find((code) => code === url.searchParams.get('lang'));
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end(`<!doctype html><title>3D ${embed[1]}</title><h1>3D ${lang}</h1>`);
   }
 
   // The API proper: every call needs the owner's key.

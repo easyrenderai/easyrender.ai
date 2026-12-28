@@ -8,6 +8,7 @@
 //  - /lp/* are ad landings. They are noindex but deliberately crawlable, because AdsBot has to
 //    fetch them, which is why none of this is done with a Disallow.
 //  - /sign-in, /sign-up and /oauth are auth.
+//  - /embed/* is the 3D viewer a store frames inside its product page.
 //  - /ar/* is the phone page behind a store's QR code, /shopify/* the Shopify app's own pages.
 
 export const NOINDEX_PREFIXES = [
@@ -21,6 +22,7 @@ export const NOINDEX_PREFIXES = [
   '/sign-up',
   '/oauth',
   '/ar/',
+  '/embed/',
   '/shopify',
 ] as const;
 
@@ -32,6 +34,7 @@ export const NOINDEX_HEADER_PATHS = [
   '/try',
   '/lp/:path*',
   '/ar/:id',
+  '/embed/:path*',
   '/shopify/:path*',
 ];
 

@@ -1,15 +1,27 @@
 {%- comment -%}
-  "View in your room": a button and a QR code for products with a finished easyrender model.
+  "View in 3D" and "View in your room" buttons and a QR code for products with a finished easyrender model.
   The app writes the model's id to the product metafield easyrender.render_id.
-  The button opens easyrender's AR page, which hands over to the phone's own AR (Android Scene
+  "View in 3D" opens the model inside the page; nothing of it loads before the click.
+  "View in your room" opens easyrender's AR page, which hands over to the phone's own AR (Android Scene
   Viewer, iPhone Quick Look). On a computer the QR code carries the page to a phone.
 {%- endcomment -%}
 {%- assign render_id = product.metafields.easyrender.render_id.value -%}
 {%- if render_id != blank -%}
   {{ 'easyrender-ar.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'easyrender-ar.js' | asset_url }}" defer></script>
   <div class="easyrender-ar" {{ block.shopify_attributes }}>
+    {%- if block.settings.show_viewer -%}
+      <button
+        type="button"
+        class="easyrender-ar__button easyrender-ar__open"
+        aria-expanded="false"
+        data-easyrender-embed="https://easyrender.ai/embed/{{ render_id | url_encode }}?lang={{ request.locale.iso_code | slice: 0, 2 }}"
+      >
+        {{ block.settings.viewer_label | escape }}
+      </button>
+    {%- endif -%}
     <a
-      class="easyrender-ar__button"
+      class="easyrender-ar__button easyrender-ar__room"
       href="https://easyrender.ai/ar/{{ render_id | url_encode }}"
       target="_blank"
       rel="noopener"
@@ -37,7 +49,9 @@
   "target": "section",
   "templates": ["product"],
   "settings": [
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "View in your room" },
+    { "type": "checkbox", "id": "show_viewer", "label": "Show the 3D model on the page", "default": true },
+    { "type": "text", "id": "viewer_label", "label": "3D button label", "default": "View in 3D" },
+    { "type": "text", "id": "button_label", "label": "Room button label", "default": "View in your room" },
     { "type": "checkbox", "id": "show_qr", "label": "Show a QR code on computers", "default": true },
     { "type": "text", "id": "qr_caption", "label": "QR code caption", "default": "Scan with your phone to see it in your room" }
   ]

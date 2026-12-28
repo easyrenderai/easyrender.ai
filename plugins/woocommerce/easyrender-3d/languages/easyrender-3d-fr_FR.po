@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: easyrender 3D & AR 0.2.0\n"
+"Project-Id-Version: easyrender 3D & AR 0.3.0\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -102,6 +102,9 @@ msgstr "Le prix a changé. Recharge la page et vérifie-le à nouveau."
 
 msgid "Turn your catalogue into 3D models. Shoppers see each piece in their own room from a button or a QR code on the product page."
 msgstr "Transforme ton catalogue en modèles 3D. Tes clients voient chaque pièce chez eux, depuis un bouton ou un code QR sur la fiche produit."
+
+msgid "View in 3D"
+msgstr "Voir en 3D"
 
 msgid "View in your room"
 msgstr "Voir chez toi"

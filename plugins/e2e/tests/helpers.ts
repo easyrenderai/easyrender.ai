@@ -1,5 +1,5 @@
 import { mkdirSync } from 'node:fs';
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 export const API_KEY = 'er_e2e_key';
 export const API = 'http://127.0.0.1:4010';
@@ -38,6 +38,25 @@ export async function isImageLoaded(page: Page, selector: string): Promise<boole
     const image = img as HTMLImageElement;
     return image.complete && image.naturalWidth > 0;
   });
+}
+
+/** "View in 3D" opens the model inside the product page on the click, not before, and closes it. */
+export async function checkModelOpensInPage(page: Page, name: string): Promise<void> {
+  const button = page.locator('.easyrender-ar__open');
+  const frame = page.locator('iframe.easyrender-ar__viewer');
+  await expect(button).toHaveText('View in 3D');
+  await expect(frame).toHaveCount(0);
+  await button.click();
+  await expect(frame).toHaveAttribute('src', /\/embed\/r_[0-9a-f]+\?lang=en$/);
+  await expect(page.frameLocator('iframe.easyrender-ar__viewer').locator('h1')).toHaveText('3D en');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  const box = await frame.boundingBox();
+  expect(box?.width ?? 0).toBeGreaterThan(200);
+  expect(Math.abs((box?.width ?? 0) - (box?.height ?? 0))).toBeLessThan(3);
+  await shot(page, name);
+  await button.click();
+  await expect(frame).toHaveCount(0);
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
 }
 
 /** What the page shows, for the CI log when a step fails (the screenshots are only in the artifact). */

@@ -78,6 +78,8 @@ Os créditos gastam-se quando cada modelo começa a ser construído, nunca antes
 
 ## O que vê o comprador?
 
+Ver em 3D abre o modelo dentro da página de produto, onde o comprador o roda e aproxima. Só carrega depois do clique, por isso a página não fica mais lenta.
+
 No telemóvel, Ver na tua casa abre a página de 3D e realidade aumentada do modelo. A partir daí, um iPhone ou iPad passa para o [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e um Android para o [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), sem instalar nenhuma aplicação. No computador, o comprador lê o código QR para levar a mesma página para o telemóvel.
 
 Para abrir a mesma página a partir de uma etiqueta ou de uma caixa, cria um código próprio para impressão. [Pôr um código QR com RA num produto](/pt/guias/codigo-qr-realidade-aumentada) explica que endereço vai lá dentro e quanto branco deixar à volta.

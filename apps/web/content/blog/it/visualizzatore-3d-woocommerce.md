@@ -80,6 +80,8 @@ La tabella riporta l’etichetta che vedi e che cosa vuol dire.
 
 ## Che cosa vede chi compra?
 
+«Guarda in 3D» apre il modello dentro la scheda prodotto, dove il cliente lo ruota e lo ingrandisce. Si carica solo dopo il clic, quindi la pagina non rallenta.
+
 Sullo smartphone, «Guardalo a casa tua» apre la pagina 3D e di realtà aumentata del modello. Da lì un iPhone o un iPad passano ad [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e un telefono Android a [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), senza installare nessuna app. Dal computer, chi compra inquadra il codice QR e porta la stessa pagina sul telefono.
 
 Per aprire la stessa pagina da un cartellino o da una scatola, crea un codice pensato per la stampa. [Come mettere su un prodotto un codice QR per l’AR](/it/guide/qr-code-realta-aumentata) spiega quale indirizzo inserire e quanto bianco lasciare intorno.

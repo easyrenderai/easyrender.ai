@@ -182,8 +182,9 @@ class Easyrender_Catalog {
 		}
 		$base = rtrim( $base, '/' );
 		return array(
-			'ar' => $base . '/ar/' . rawurlencode( $render ),
-			'qr' => $base . '/api/renders/' . rawurlencode( $render ) . '/qr',
+			'ar'    => $base . '/ar/' . rawurlencode( $render ),
+			'qr'    => $base . '/api/renders/' . rawurlencode( $render ) . '/qr',
+			'embed' => $base . '/embed/' . rawurlencode( $render ) . '?lang=' . rawurlencode( substr( get_locale(), 0, 2 ) ),
 		);
 	}
 }
