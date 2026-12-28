@@ -119,7 +119,7 @@ describe.skipIf(!databaseUrl)('refusing feedback emails when the account is crea
     await db().$disconnect();
   });
 
-  it('saves the ticked box with an email sign-up and leaves everyone else open to them', async () => {
+  it('writes only to email sign-ups that saw the box and left it unticked', async () => {
     const [ticked, unticked, absent, odd] = [newEmail(), newEmail(), newEmail(), newEmail()];
     const response = await signUp(ticked, { feedbackOptOut: true });
     expect(response.status).toBe(200);
@@ -127,21 +127,24 @@ describe.skipIf(!databaseUrl)('refusing feedback emails when the account is crea
     await signUp(unticked, { feedbackOptOut: false });
     await signUp(absent);
     await signUp(odd, { feedbackOptOut: 'true' });
-    expect(await refusedAt(ticked)).toBeInstanceOf(Date);
-    for (const email of [unticked, absent, odd]) expect(await refusedAt(email)).toBeNull();
+    // The mobile app has no box: nobody asked, so nobody is written to.
+    for (const email of [ticked, absent, odd]) expect(await refusedAt(email)).toBeInstanceOf(Date);
+    expect(await refusedAt(unticked)).toBeNull();
   });
 
   it('saves it with a Google sign-up', async () => {
-    const [ticked, unticked] = [newEmail(), newEmail()];
+    const [ticked, unticked, fromSignIn] = [newEmail(), newEmail(), newEmail()];
     await google(ticked, { feedbackOptOut: true });
     await google(unticked, { feedbackOptOut: false });
-    expect(await refusedAt(ticked)).toBeInstanceOf(Date);
+    // The sign-in page also creates the account of someone new to us, and shows no box.
+    await google(fromSignIn, {});
+    for (const email of [ticked, fromSignIn]) expect(await refusedAt(email)).toBeInstanceOf(Date);
     expect(await refusedAt(unticked)).toBeNull();
   }, 15_000);
 
   it('never changes an account that already exists', async () => {
     const email = newEmail();
-    await google(email, {});
+    await google(email, { feedbackOptOut: false });
     await google(email, { feedbackOptOut: true });
     await signUp(email, { feedbackOptOut: true });
     expect(await refusedAt(email)).toBeNull();
@@ -150,10 +153,10 @@ describe.skipIf(!databaseUrl)('refusing feedback emails when the account is crea
   it('does not let a request write the date itself', async () => {
     const [direct, owner] = [newEmail(), newEmail()];
     const date = '2020-01-01T00:00:00.000Z';
-    await signUp(direct, { feedbackOptOutAt: date });
+    await signUp(direct, { feedbackOptOutAt: date, feedbackOptOut: false });
     const created = await db().user.findUnique({ where: { email: direct } });
     expect(created?.feedbackOptOutAt ?? null).toBeNull();
-    const session = cookies(await signUp(owner));
+    const session = cookies(await signUp(owner, { feedbackOptOut: false }));
     await post('update-user', { feedbackOptOutAt: date, feedbackOptOut: true }, session);
     expect(await refusedAt(owner)).toBeNull();
   });

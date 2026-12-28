@@ -148,7 +148,7 @@ function createAuth() {
           ),
           anonId: h.get('cookie')?.match(/(?:^|;\s*)er_anon=([^;]+)/)?.[1] ?? null,
           referralCode: cookieValue(h, REFERRAL_COOKIE),
-          feedbackOptOut: ctx.body?.additionalData?.feedbackOptOut === true,
+          feedbackOptOut: ctx.body?.additionalData?.feedbackOptOut !== false,
         });
         // Only the normalized server context enters state; never persist raw client extras.
         ctx.body.additionalData = {};
@@ -158,11 +158,14 @@ function createAuth() {
       user: {
         create: {
           // The sign-up checkbox, saved with the account itself. This only runs for a new account.
+          // Only a box that was shown and left unticked allows the emails: the sign-in page and the
+          // mobile app also create accounts, without one, and nobody there was offered the choice.
           before: async (_user, ctx) => {
             const state = await getOAuthState();
-            const isRefused =
-              state?.serverContext?.feedbackOptOut === true || ctx?.body?.feedbackOptOut === true;
-            return isRefused ? { data: { feedbackOptOutAt: new Date() } } : undefined;
+            const isRefused = state?.serverContext
+              ? state.serverContext.feedbackOptOut
+              : ctx?.body?.feedbackOptOut;
+            return isRefused === false ? undefined : { data: { feedbackOptOutAt: new Date() } };
           },
           after: async (user, ctx) => {
             const state = await getOAuthState();

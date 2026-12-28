@@ -95,7 +95,11 @@ export function AuthFields({
     const target = await callbackURL();
     const result = await authClient.signIn.social({
       provider: 'google',
-      additionalData: { attribution: attribution(), feedbackOptOut: isFeedbackRefused },
+      additionalData: {
+        attribution: attribution(),
+        // Sign-in shows no checkbox, so it says nothing about the choice.
+        ...(mode === 'sign-up' ? { feedbackOptOut: isFeedbackRefused } : {}),
+      },
       fetchOptions: {
         headers: {
           ...attributionHeaders(),

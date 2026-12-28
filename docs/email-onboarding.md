@@ -112,7 +112,9 @@ Checked again right before sending, for all four:
 
 **Refusing them.** The sign-up form has an optional, unticked checkbox (LSSI art. 21.2) that covers both
 email and Google sign-up. It is saved with the new account and no request can set it on an existing
-one. Every feedback email has a signed link to `/email/feedback`, where a button does it without
+one. An account created where that box is not shown (Google from the sign-in page, the mobile app) is
+saved as refused, because the law asks to offer the choice when the address is collected; the admin
+counts its cancelled emails as unsubscribed. Every feedback email has a signed link to `/email/feedback`, where a button does it without
 signing in, and one-click headers (RFC 8058) that post to `/api/email/feedback`. Opening the link
 changes nothing. The token is signed with a key derived from `SERVICE_EMAIL_ENCRYPTION_SECRET`, never
 expires and is not interchangeable with the educational tokens; rotating that secret breaks the links
