@@ -13,7 +13,7 @@ back, and shows the AR links. Credits are the only unit and are charged by easyr
 1. Download https://easyrender.ai/downloads/easyrender3d.zip (built from this folder on every release by
    `apps/web/lib/plugin-zip.ts`).
 2. Back office, Modules, Module Manager, Upload a module.
-3. Open the module's Configure page, paste an API key made at https://easyrender.ai/connectors and save.
+3. Open the module's Configure page, press **Connect with Easy Render** and approve the shop. A shop without https pastes an API key made at https://easyrender.ai/connectors instead.
 4. The button reads "Generate 3D for N products (C credits)". The price is shown before anything is charged.
    Keep the whole catalogue or choose some products first; the page shows the balance, how many models
    it covers and a link to add credits. Click it. Products are sent in batches of 100 and the page follows their progress.

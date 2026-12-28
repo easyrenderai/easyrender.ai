@@ -19,6 +19,7 @@ const {
   parseAuthorizeRequest,
   readClient,
   redirectTrust,
+  redirectWith,
   registerClient,
 } = await import('./oauth');
 
@@ -107,6 +108,58 @@ describe('authorize request', () => {
     expect(() => authorize(client_id, { code_challenge_method: 'plain' })).toThrow();
     expect(() => authorize(client_id, { response_type: 'token' })).toThrow();
     expect(() => authorize('garbage')).toThrow();
+  });
+});
+
+describe('a shop that connects', () => {
+  const request = (redirect: string) =>
+    parseAuthorizeRequest(
+      new URLSearchParams({
+        client_id: registerClient({ client_name: 'Oak & Co', redirect_uris: [redirect] }).client_id,
+        redirect_uri: redirect,
+        response_type: 'code',
+        code_challenge: challenge,
+        code_challenge_method: 'S256',
+      }),
+    );
+
+  it.each([
+    'https://shop.example/wp-admin/admin-post.php?action=easyrender_connected',
+    'https://shop.example/blog/wp-admin/admin-post.php?action=easyrender_connected',
+    'https://shop.example/en/module/easyrender3d/connect',
+    'https://shop.example/index.php?fc=module&module=easyrender3d&controller=connect&id_lang=1',
+  ])('is recognised by its return address, and still counts as unverified: %s', (redirect) => {
+    expect(request(redirect)).toMatchObject({ isStore: true, trust: 'unverified' });
+  });
+
+  it('is not any other app, and the answer keeps the shop’s own query', () => {
+    expect(request('https://app.example/callback').isStore).toBe(false);
+    expect(request('https://shop.example/wp-admin/admin-post.php?action=other').isStore).toBe(
+      false,
+    );
+    expect(
+      redirectWith('https://shop.example/wp-admin/admin-post.php?action=easyrender_connected', {
+        code: 'c',
+        state: 's',
+      }),
+    ).toBe(
+      'https://shop.example/wp-admin/admin-post.php?action=easyrender_connected&code=c&state=s',
+    );
+  });
+
+  it('swaps its code for a key at the same address, query included', async () => {
+    const auth = request(
+      'https://shop.example/wp-admin/admin-post.php?action=easyrender_connected&lang=es',
+    );
+    const swap = (redirectUri: string) =>
+      exchangeCode({
+        code: issueCode(auth, 'owner'),
+        clientId: auth.client.id,
+        redirectUri,
+        codeVerifier: verifier,
+      });
+    await expect(swap(auth.redirectUri.replace('&lang=es', ''))).rejects.toThrow(/redirect_uri/);
+    expect((await swap(auth.redirectUri)).access_token).toMatch(/^er_/);
   });
 });
 

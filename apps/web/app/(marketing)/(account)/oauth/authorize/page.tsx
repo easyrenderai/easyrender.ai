@@ -2,7 +2,7 @@ import { AppError, parseAuthorizeRequest } from '@easyrender/core';
 import { BadgeCheck, Laptop, Plug, ShieldAlert, ShieldCheck, TriangleAlert } from 'lucide-react';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { currentUser } from '@/lib/actor';
+import { localizedSignInPath } from '@/lib/app-locale';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Connect · Easy Render', robots: { index: false } };
@@ -36,10 +37,11 @@ export default async function AuthorizePage({ searchParams }: PageProps<'/oauth/
 
   const host = request ? new URL(request.redirectUri).host : '';
   const isUnverified = request?.trust === 'unverified';
+  const trust = isUnverified && request?.isStore ? 'store' : request?.trust;
 
   if (request) {
     const user = await currentUser();
-    if (!user) redirect(`/sign-in?next=${encodeURIComponent(`/oauth/authorize?${params}`)}`);
+    if (!user) redirect(localizedSignInPath(await getLocale(), `/oauth/authorize?${params}`));
   }
 
   return (
@@ -71,9 +73,9 @@ export default async function AuthorizePage({ searchParams }: PageProps<'/oauth/
                 ) : (
                   <ShieldAlert />
                 )}
-                <AlertTitle>{t(`trust.${request.trust}`)}</AlertTitle>
+                <AlertTitle>{t(`trust.${trust ?? 'unverified'}`, { host })}</AlertTitle>
                 <AlertDescription>
-                  {t(`trust.${request.trust}Body`, { client: request.client.name, host })}
+                  {t(`trust.${trust ?? 'unverified'}Body`, { client: request.client.name, host })}
                 </AlertDescription>
               </Alert>
               <p className="mb-4 text-sm text-muted-foreground">
@@ -98,7 +100,13 @@ export default async function AuthorizePage({ searchParams }: PageProps<'/oauth/
                 variant={isUnverified ? 'outline' : 'default'}
                 className="flex-1"
               >
-                {t(isUnverified ? 'trust.approveAnyway' : 'approve')}
+                {t(
+                  trust === 'store'
+                    ? 'trust.approveStore'
+                    : isUnverified
+                      ? 'trust.approveAnyway'
+                      : 'approve',
+                )}
               </Button>
               <Button
                 type="submit"

@@ -1234,6 +1234,9 @@
       "verifiedBody": "{client} connects from {host}, a known app.",
       "local": "App on this computer",
       "localBody": "{client} is running on your own computer. Only continue if you just started this connection from a tool on this machine.",
+      "store": "Is {host} your shop?",
+      "storeBody": "Allowing it sends a key to {host} that can use your account and credits. Only continue if you pressed Connect in your own shop’s admin and this is its address.",
+      "approveStore": "Yes, connect my shop",
       "unverified": "Unverified app",
       "unverifiedBody": "Anyone can register an app with any name, so “{client}” could be pretending to be someone else. Allowing it sends a key to {host} that can use your account and credits. Only continue if you started this connection yourself and trust {host}.",
       "returnsTo": "You will be sent to",
@@ -3298,13 +3301,13 @@
         "title": "Easy Render for WooCommerce",
         "steps": {
           "one": "Download the plugin and upload it",
-          "two": "Paste your API key",
+          "two": "Connect your store with one button",
           "three": "Create 3D models from product photos",
           "four": "The button appears when a model is ready"
         },
         "path": "WooCommerce › 3D & AR",
         "cta": "Download the WooCommerce plugin",
-        "secondary": "Create an account for an API key",
+        "secondary": "Create a free account",
         "note": "Upload the ZIP in WordPress under Plugins › Add New › Upload Plugin. Start with one product or the whole catalogue. Requires WooCommerce, WordPress 6.0 or later, PHP 7.4 or later and product photos served over HTTPS."
       },
       "prestashop": {
@@ -3312,13 +3315,13 @@
         "title": "Easy Render for PrestaShop",
         "steps": {
           "one": "Download the module and upload it",
-          "two": "Paste your API key",
+          "two": "Connect your store with one button",
           "three": "Create 3D models from product photos",
           "four": "The button appears when a model is ready"
         },
         "path": "Modules › Module Manager › Easy Render 3D & AR › Configure",
         "cta": "Download the PrestaShop module",
-        "secondary": "Create an account for an API key",
+        "secondary": "Create a free account",
         "note": "Upload the ZIP in PrestaShop under Modules › Module Manager › Upload a module. Start with one product or the whole catalogue. Requires PrestaShop 1.7.7 or later (including 8.x) and product photos served over HTTPS."
       },
       "tiendanube": {

@@ -30,18 +30,50 @@ test.describe(`PrestaShop module on a real shop (${VERSION})`, () => {
     await page.goto(`${adminBase}/index.php?controller=AdminModules&configure=easyrender3d`);
     const risks = page.getByRole('link', { name: /understand the risks/i });
     if (await risks.isVisible().catch(() => false)) await risks.click();
+    const connect = page.getByRole('button', { name: 'Connect with Easy Render' });
     try {
-      await expect(page.locator('#EASYRENDER3D_API_KEY')).toBeVisible({ timeout: 15_000 });
+      await expect(connect).toBeVisible({ timeout: 15_000 });
     } catch (error) {
-      console.log(`Configure page did not show the key field:\n${await describePage(page)}`);
+      console.log(`Configure page did not show the connect button:\n${await describePage(page)}`);
       throw error;
     }
     await shot(page, `prestashop-${VERSION}-1-settings`);
 
-    await page.fill('#EASYRENDER3D_API_KEY', API_KEY);
-    await page.locator('button[name="submitEasyrender3dKey"]').click();
+    // Easy Render opens in a tab of its own. Cancelling there saves no key.
+    const connectAnd = async (answer: string, result: string) => {
+      const opened = page.waitForEvent('popup');
+      await connect.click();
+      const tab = await opened;
+      await expect(
+        tab.getByRole('heading', { name: 'Is localhost:8080 your shop?' }),
+      ).toBeVisible();
+      await tab.getByRole('link', { name: answer }).click();
+      await expect(tab.getByRole('heading', { name: result })).toBeVisible();
+      await shot(
+        tab,
+        `prestashop-${VERSION}-1b-${answer === 'Cancel' ? 'cancelled' : 'connected'}`,
+      );
+      await tab.close();
+    };
+    const run = page.locator('#easyrender-run');
+    await connectAnd('Cancel', 'The shop was not connected.');
+    // The page may be loading itself again at this moment, which would interrupt a single reload.
+    await expect(async () => {
+      await page.reload();
+    }).toPass();
+    await expect(connect).toBeVisible();
+    await expect(run).toHaveCount(0);
 
-    // Saved: the button states the count and the price before anything is charged.
+    // Back on the module page after approving, it loads again and shows the connected shop. The test
+    // sends the focus event because a headless browser does not always do it when a tab closes.
+    await connectAnd('Yes, connect my shop', 'Your shop is connected.');
+    await expect(async () => {
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+      await expect(run).toBeVisible({ timeout: 5_000 });
+    }).toPass();
+    await expect(connect).toHaveCount(0);
+
+    // Connected: the button states the count and the price before anything is charged.
     const generate = page.locator('#easyrender-generate');
     try {
       await expect(generate).toHaveText(/Generate 3D for \d+ products \(\d+ credits\)/);
@@ -76,7 +108,18 @@ test.describe(`PrestaShop module on a real shop (${VERSION})`, () => {
     await shot(page, `prestashop-${VERSION}-2-price-before-click`);
 
     // Saving the form again without touching the key must keep the key.
-    await page.locator('button[name="submitEasyrender3dKey"]').click();
+    const saveKey = async (key?: string) => {
+      await page.locator('#easyrender-key summary').click();
+      if (key !== undefined) await page.fill('#EASYRENDER3D_API_KEY', key);
+      await page.locator('button[name="submitEasyrender3dKey"]').click();
+    };
+    await saveKey();
+    await expect(generate).toHaveText(/Generate 3D for \d+ products/);
+
+    // Emptying the field disconnects the shop, and a pasted key connects it like the button does.
+    await saveKey('');
+    await expect(connect).toBeVisible();
+    await saveKey(API_KEY);
     await expect(generate).toHaveText(/Generate 3D for \d+ products/);
 
     // A short balance says how far it goes and where to top it up.

@@ -69,21 +69,68 @@ class Easyrender_Client {
 		$this->request( 'DELETE', '/api/catalog?platform=woocommerce&store=' . rawurlencode( $store ) );
 	}
 
+	/** Introduces this shop to easyrender so its owner can approve it. Returns the id to use in the next steps. */
+	public function register( string $name, string $return_url ): string {
+		$client = $this->send(
+			'POST',
+			'/api/oauth/register',
+			array( 'Content-Type' => 'application/json' ),
+			wp_json_encode(
+				array(
+					'client_name'   => $name,
+					'redirect_uris' => array( $return_url ),
+				)
+			)
+		);
+		if ( empty( $client['client_id'] ) ) {
+			throw new Easyrender_Error( 'easyrender returned an error.' );
+		}
+		return (string) $client['client_id'];
+	}
+
+	/** Swaps the one-time code the owner came back with for an API key. */
+	public function exchange( string $client_id, string $return_url, string $code, string $verifier ): string {
+		$token = $this->send(
+			'POST',
+			'/api/oauth/token',
+			array( 'Content-Type' => 'application/x-www-form-urlencoded' ),
+			http_build_query(
+				array(
+					'grant_type'    => 'authorization_code',
+					'client_id'     => $client_id,
+					'redirect_uri'  => $return_url,
+					'code'          => $code,
+					'code_verifier' => $verifier,
+				),
+				'',
+				'&'
+			)
+		);
+		if ( empty( $token['access_token'] ) ) {
+			throw new Easyrender_Error( 'easyrender returned an error.' );
+		}
+		return (string) $token['access_token'];
+	}
+
 	private function request( string $method, string $path, ?array $body = null ): array {
 		if ( ! $this->has_key() ) {
 			throw new Easyrender_Error( 'Add your easyrender API key first.', 401, 'unauthorized' );
 		}
+		$headers = array(
+			'Authorization' => 'Bearer ' . $this->key,
+			'Content-Type'  => 'application/json',
+		);
+		return $this->send( $method, $path, $headers, null === $body ? null : wp_json_encode( $body ) );
+	}
+
+	private function send( string $method, string $path, array $headers, ?string $body ): array {
 		$args = array(
 			'method'  => $method,
 			'timeout' => 60,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . $this->key,
-				'Accept'        => 'application/json',
-				'Content-Type'  => 'application/json',
-			),
+			'headers' => $headers + array( 'Accept' => 'application/json' ),
 		);
 		if ( null !== $body ) {
-			$args['body'] = wp_json_encode( $body );
+			$args['body'] = $body;
 		}
 		$response = $this->http
 			? call_user_func( $this->http, $method, $this->base . $path, $args )

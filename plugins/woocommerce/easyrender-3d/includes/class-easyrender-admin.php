@@ -133,12 +133,23 @@ class Easyrender_Admin {
 		if ( ! current_user_can( self::CAP ) ) {
 			return;
 		}
-		$client  = Easyrender_Client::from_settings();
-		$summary = (array) get_option( 'easyrender_summary', array() );
+		$client      = Easyrender_Client::from_settings();
+		$summary     = (array) get_option( 'easyrender_summary', array() );
+		$can_connect = Easyrender_Connect::is_available( Easyrender_Connect::return_url() );
 		echo '<div class="wrap"><h1>' . esc_html__( '3D & AR', 'easyrender-3d' ) . '</h1>';
+		// phpcs:ignore WordPress.Security.NonceVerification -- only picks which notice to show.
+		Easyrender_Connect::notice( isset( $_GET['connect'] ) ? sanitize_key( wp_unslash( $_GET['connect'] ) ) : '' );
 		echo '<p>' . esc_html__( 'Turn your catalogue into 3D models. Shoppers see each piece in their own room from a button or a QR code on the product page.', 'easyrender-3d' ) . '</p>';
 
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		if ( $can_connect && ! $client->has_key() ) {
+			Easyrender_Connect::button( false );
+		}
+		// The key field stays for shops without https and for owners who already have a key.
+		echo '<details id="easyrender-key" style="margin:1em 0"' . ( $can_connect ? '' : ' open' ) . '><summary>' . esc_html( $client->has_key() ? __( 'Connection', 'easyrender-3d' ) : __( 'Use an API key instead', 'easyrender-3d' ) ) . '</summary>';
+		if ( $can_connect && $client->has_key() ) {
+			Easyrender_Connect::button( true );
+		}
+		echo '<form method="post" id="easyrender-key-form" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'easyrender_save_key' );
 		echo '<input type="hidden" name="action" value="easyrender_save_key" />';
 		echo '<table class="form-table"><tr><th scope="row"><label for="easyrender_api_key">' . esc_html__( 'API key', 'easyrender-3d' ) . '</label></th><td>';
@@ -148,7 +159,7 @@ class Easyrender_Admin {
 			/* translators: %s: link to the easyrender connectors page */
 			esc_html__( 'Create a key at %s and paste it here.', 'easyrender-3d' ),
 			'<a href="' . esc_url( $client->base_url() . '/connectors' ) . '" target="_blank" rel="noopener">' . esc_html( $client->base_url() . '/connectors' ) . '</a>'
-		) . '</p></td></tr></table></form>';
+		) . '</p></td></tr></table></form></details>';
 
 		if ( $client->has_key() ) {
 			echo '<div id="easyrender-run" data-summary="' . esc_attr( wp_json_encode( $summary ) ) . '">';

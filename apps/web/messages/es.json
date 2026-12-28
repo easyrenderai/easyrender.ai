@@ -1234,6 +1234,9 @@
       "verifiedBody": "{client} se conecta desde {host}, una app conocida.",
       "local": "App en este ordenador",
       "localBody": "{client} se está ejecutando en tu propio ordenador. Continúa solo si acabas de iniciar esta conexión desde una herramienta de este equipo.",
+      "store": "¿Es {host} tu tienda?",
+      "storeBody": "Si lo permites, {host} recibe una clave que puede usar tu cuenta y tus créditos. Sigue solo si has pulsado Conectar en el panel de tu propia tienda y esta es su dirección.",
+      "approveStore": "Sí, conectar mi tienda",
       "unverified": "App no verificada",
       "unverifiedBody": "Cualquiera puede registrar una app con cualquier nombre, así que “{client}” podría estar haciéndose pasar por otra. Si la permites, se envía a {host} una clave que puede usar tu cuenta y tus créditos. Continúa solo si iniciaste esta conexión tú y confías en {host}.",
       "returnsTo": "Volverás a",
@@ -3298,13 +3301,13 @@
         "title": "Easy Render para WooCommerce",
         "steps": {
           "one": "Descarga el plugin y súbelo",
-          "two": "Pega tu clave de API",
+          "two": "Conecta tu tienda con un botón",
           "three": "Crea modelos 3D con tus fotos de producto",
           "four": "El botón aparece cuando el modelo está listo"
         },
         "path": "WooCommerce › 3D y RA",
         "cta": "Descargar el plugin de WooCommerce",
-        "secondary": "Crear cuenta para obtener una clave de API",
+        "secondary": "Crear una cuenta gratis",
         "note": "Sube el ZIP en WordPress, en Plugins › Añadir nuevo › Subir plugin. Empieza con un producto o con todo el catálogo. Requiere WooCommerce, WordPress 6.0 o posterior, PHP 7.4 o posterior y fotos de producto accesibles por HTTPS."
       },
       "prestashop": {
@@ -3312,13 +3315,13 @@
         "title": "Easy Render para PrestaShop",
         "steps": {
           "one": "Descarga el módulo y súbelo",
-          "two": "Pega tu clave de API",
+          "two": "Conecta tu tienda con un botón",
           "three": "Crea modelos 3D con tus fotos de producto",
           "four": "El botón aparece cuando el modelo está listo"
         },
         "path": "Módulos › Gestor de módulos › Easy Render 3D & AR › Configurar",
         "cta": "Descargar el módulo de PrestaShop",
-        "secondary": "Crear cuenta para obtener una clave de API",
+        "secondary": "Crear una cuenta gratis",
         "note": "Sube el ZIP en PrestaShop, en Módulos › Gestor de módulos › Subir un módulo. Empieza con un producto o con todo el catálogo. Requiere PrestaShop 1.7.7 o posterior (incluida la rama 8.x) y fotos de producto accesibles por HTTPS."
       },
       "tiendanube": {

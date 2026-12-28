@@ -87,6 +87,23 @@ export function redirectTrust(uri: string): ClientTrust {
   return 'unverified';
 }
 
+// The addresses our WooCommerce plugin and PrestaShop module return to. It only picks the words of the consent
+// screen (a merchant is asked whether this is their shop). Any site can use the same path, so a shop stays unverified.
+export function isStoreRedirect(uri: string): boolean {
+  try {
+    const { pathname, searchParams } = new URL(uri);
+    return (
+      (pathname.endsWith('/admin-post.php') &&
+        searchParams.get('action') === 'easyrender_connected') ||
+      pathname.endsWith('/module/easyrender3d/connect') ||
+      (searchParams.get('module') === 'easyrender3d' &&
+        searchParams.get('controller') === 'connect')
+    );
+  } catch {
+    return false;
+  }
+}
+
 // The name is attacker-chosen text shown on the consent screen: drop control and format
 // characters (newlines, bidi overrides) and collapse whitespace.
 function cleanName(value: unknown): string {
@@ -139,6 +156,7 @@ export type AuthorizeRequest = {
   client: OAuthClient;
   redirectUri: string;
   trust: ClientTrust;
+  isStore: boolean;
   state: string | null;
   codeChallenge: string;
   isRedirectRequired: boolean;
@@ -183,6 +201,7 @@ export function parseAuthorizeRequest(params: URLSearchParams): AuthorizeRequest
     client,
     redirectUri,
     trust: redirectTrust(redirectUri),
+    isStore: isStoreRedirect(redirectUri),
     state: params.get('state'),
     codeChallenge,
     isRedirectRequired: params.has('redirect_uri'),

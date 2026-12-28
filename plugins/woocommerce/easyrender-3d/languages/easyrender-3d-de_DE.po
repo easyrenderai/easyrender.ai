@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: easyrender 3D & AR 0.3.0\n"
+"Project-Id-Version: easyrender 3D & AR 0.4.0\n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -48,6 +48,15 @@ msgstr "Wähle mindestens ein Produkt aus"
 
 msgid "Choose products"
 msgstr "Produkte auswählen"
+
+msgid "Connect again"
+msgstr "Erneut verbinden"
+
+msgid "Connect with Easy Render"
+msgstr "Mit Easy Render verbinden"
+
+msgid "Connection"
+msgstr "Verbindung"
 
 msgid "Create a key at %s and paste it here."
 msgstr "Erstelle einen Schlüssel unter %s und füge ihn hier ein."
@@ -97,11 +106,20 @@ msgstr "Etwas ist schiefgelaufen:"
 msgid "Starting… %s products queued"
 msgstr "Start… %s Produkte in der Warteschlange"
 
+msgid "The connection did not finish. Try again."
+msgstr "Die Verbindung wurde nicht abgeschlossen. Versuch es noch einmal."
+
+msgid "The connection was cancelled. Nothing changed."
+msgstr "Die Verbindung wurde abgebrochen. Es hat sich nichts geändert."
+
 msgid "The price changed. Reload the page and check it again."
 msgstr "Der Preis hat sich geändert. Lade die Seite neu und prüfe ihn erneut."
 
 msgid "Turn your catalogue into 3D models. Shoppers see each piece in their own room from a button or a QR code on the product page."
 msgstr "Verwandle deinen Katalog in 3D-Modelle. Deine Kundschaft sieht jedes Stück im eigenen Raum, über einen Button oder einen QR-Code auf der Produktseite."
+
+msgid "Use an API key instead"
+msgstr "Stattdessen einen API-Schlüssel verwenden"
 
 msgid "View in 3D"
 msgstr "In 3D ansehen"
@@ -120,3 +138,6 @@ msgstr "Dazu hast du keine Berechtigung."
 
 msgid "Your balance covers %1$s of %2$s models. The rest start when you add credits."
 msgstr "Dein Guthaben reicht für %1$s von %2$s Modellen. Die übrigen starten, sobald du Credits hinzufügst."
+
+msgid "Your shop is connected."
+msgstr "Dein Shop ist verbunden."

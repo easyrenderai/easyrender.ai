@@ -77,9 +77,10 @@ test('Spanish store setup separates assisted install, manual install and free pr
   ]);
   expect(plugin.suggestedFilename()).toBe('easyrender-3d.zip');
   expect(await plugin.failure()).toBeNull();
-  await expect(
-    panel.getByRole('link', { name: /Crear cuenta para obtener una clave/ }),
-  ).toHaveAttribute('href', '/es/sign-up?next=%2Fconnectors');
+  await expect(panel.getByRole('link', { name: 'Crear una cuenta gratis' })).toHaveAttribute(
+    'href',
+    '/es/sign-up?next=%2Flibrary',
+  );
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('tab', { name: 'Otra plataforma' }).click();
   await panel.getByRole('link', { name: 'Probar la vista previa gratis' }).click();

@@ -22,21 +22,45 @@ test.describe(`WooCommerce plugin on a real shop (${THEME} theme)`, () => {
     await page.click('#wp-submit');
     await expect(page.locator('#wpadminbar')).toBeVisible();
 
-    // The module page asks for a key first.
+    // The plugin page asks to connect first. The key form is there, folded.
     await page.goto('/wp-admin/admin.php?page=easyrender-3d');
     await expect(page.getByRole('heading', { name: '3D & AR' })).toBeVisible();
+    const connect = page.getByRole('button', { name: 'Connect with Easy Render' });
+    await expect(connect).toBeVisible();
+    await expect(page.locator('#easyrender_api_key')).toBeHidden();
     await shot(page, `woocommerce-${THEME}-1-settings`);
-    await page.fill('#easyrender_api_key', API_KEY);
-    await page.locator('form[action$="admin-post.php"] #submit').click();
 
-    // Saved: the button states the count and the price before anything is charged.
+    // Cancelling on easyrender comes back with a message and saves no key.
+    await connect.click();
+    await expect(page.getByRole('heading', { name: 'Is localhost:8080 your shop?' })).toBeVisible();
+    await page.getByRole('link', { name: 'Cancel' }).click();
+    await expect(page.locator('.notice-warning')).toContainText('The connection was cancelled.');
+    await expect(page.locator('#easyrender-run')).toHaveCount(0);
+
+    await connect.click();
+    await page.getByRole('link', { name: 'Yes, connect my shop' }).click();
+    await expect(page.locator('.notice-success')).toContainText('Your shop is connected.');
+    await expect(connect).toHaveCount(0);
+
+    // Connected: the button states the count and the price before anything is charged.
     const generate = page.locator('#easyrender-generate');
     await expect(generate).toHaveText(/Generate 3D for 3 products \(192 credits\)/);
     await expect(page.locator('#easyrender-detail')).toContainText('1 have no https photo');
     await shot(page, `woocommerce-${THEME}-2-price-before-click`);
 
     // Saving the form again without touching the key must keep the key.
-    await page.locator('form[action$="admin-post.php"] #submit').click();
+    const saveKey = async (key?: string) => {
+      await page.locator('#easyrender-key summary').click();
+      if (key !== undefined) await page.fill('#easyrender_api_key', key);
+      await page.locator('#easyrender-key-form #submit').click();
+    };
+    await saveKey();
+    await expect(generate).toHaveText(/Generate 3D for 3 products \(192 credits\)/);
+
+    // Emptying the field disconnects the shop, and a pasted key connects it like the button does.
+    await saveKey('');
+    await expect(connect).toBeVisible();
+    await saveKey(API_KEY);
     await expect(generate).toHaveText(/Generate 3D for 3 products \(192 credits\)/);
 
     // A short balance says how far it goes and where to top it up.

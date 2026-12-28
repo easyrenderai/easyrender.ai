@@ -4,7 +4,7 @@ Tags: 3d, augmented reality, ar, 3d viewer, product
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ The plugin is free. Each 3D model spends credits from your easyrender account. I
 
 This plugin connects to easyrender (https://easyrender.ai), the service that makes the 3D models. It does not work without it.
 
+* When you press "Connect with Easy Render", it sends your shop's name and the address of its admin, and opens easyrender.ai so you can approve the shop.
 * When you open WooCommerce > 3D & AR, and every few minutes while models are being made, it sends your API key and your shop's domain to read the price, your balance and the state of your products.
 * When you press the generate button, it sends the ID, name, main photo address and dimensions of the products you chose.
 * On the page of a product with a finished model, the shopper's browser loads the QR code image from easyrender.ai. "View in 3D" loads the model from easyrender.ai inside the page, only after the click, and "View in your room" opens a page on easyrender.ai.
@@ -43,9 +44,8 @@ Privacy: https://easyrender.ai/privacy
 == Installation ==
 
 1. Install and activate the plugin. WooCommerce has to be active.
-2. Create an API key at https://easyrender.ai/connectors.
-3. Open WooCommerce > 3D & AR, paste the key and save.
-4. Choose products, or keep the whole catalogue, and press the button.
+2. Open WooCommerce > 3D & AR and press "Connect with Easy Render". Sign in or create a free account, and approve your shop.
+3. Choose products, or keep the whole catalogue, and press the button.
 
 == Frequently Asked Questions ==
 
@@ -57,11 +57,18 @@ The main photo of each published product. It has to be served over https. Produc
 
 Yes. Choose "Generate 3D" under the product's name in the Products list, or tick it in WooCommerce > 3D & AR.
 
+= My shop has no https. Can I connect it? =
+
+Create an API key at https://easyrender.ai/connectors and paste it under "Use an API key instead".
+
 = What happens if I run out of credits? =
 
 The products you sent wait, and go on when you add credits.
 
 == Changelog ==
+
+= 0.4.0 =
+* Connect your shop with a button. No API key to copy.
 
 = 0.3.0 =
 * "View in 3D" opens the model inside the product page.

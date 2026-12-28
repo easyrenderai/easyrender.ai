@@ -10,6 +10,7 @@ define('_PS_VERSION_', '8.1.0');
 
 require dirname(__DIR__) . '/classes/Easyrender3dClient.php';
 require dirname(__DIR__) . '/classes/Easyrender3dRunner.php';
+require dirname(__DIR__) . '/classes/Easyrender3dConnect.php';
 
 $failures = 0;
 function check($name, $ok, $detail = '')
@@ -245,6 +246,28 @@ foreach (array('es', 'de', 'fr', 'it', 'pt') as $iso) {
     }
     check($iso . ' translates every text', $missing === array(), $missing);
 }
+
+// --- connect ---
+$sent = array();
+$oauth = new Easyrender3dClient('https://easyrender.test', '', function ($method, $url, $headers, $body) use (&$sent) {
+    $sent[] = array($method, $url, $headers, $body);
+
+    return array('status' => 200, 'body' => strpos($url, 'register') !== false ? '{"client_id":"cid"}' : '{"access_token":"er_new"}');
+});
+$return = 'https://shop.example.com/module/easyrender3d/connect';
+$begin = Easyrender3dConnect::begin($oauth, 'Oak & Co', $return);
+$pending = $begin['pending'];
+parse_str((string) parse_url($begin['url'], PHP_URL_QUERY), $query);
+check('connect registers the shop with its return address', json_decode($sent[0][3], true) === array('client_name' => 'Oak & Co', 'redirect_uris' => array($return)), $sent[0]);
+check('connect sends the merchant to the consent page', strpos($begin['url'], 'https://easyrender.test/oauth/authorize?') === 0 && $query['client_id'] === 'cid' && $query['redirect_uri'] === $return, $begin['url']);
+check('the challenge is the S256 of the verifier, which stays in the shop', rtrim(strtr(base64_encode(hash('sha256', $pending['verifier'], true)), '+/', '-_'), '=') === $query['code_challenge'] && strlen($pending['verifier']) === 43 && strpos($begin['url'], $pending['verifier']) === false);
+check('only the state of a live connection is expected', Easyrender3dConnect::isExpected($pending, $pending['state'])
+    && !Easyrender3dConnect::isExpected($pending, 'other') && !Easyrender3dConnect::isExpected($pending, false) && !Easyrender3dConnect::isExpected(null, $pending['state'])
+    && !Easyrender3dConnect::isExpected(array('expires' => time() - 1) + $pending, $pending['state']));
+check('the swap returns the key', Easyrender3dConnect::complete($oauth, $pending, 'code1') === 'er_new');
+parse_str($sent[1][3], $form);
+check('the swap sends the code, the verifier and the same return address', $form['code'] === 'code1' && $form['code_verifier'] === $pending['verifier'] && $form['redirect_uri'] === $return, $form);
+check('connect needs https, except on the merchant’s computer', Easyrender3dConnect::isAvailable($return) && Easyrender3dConnect::isAvailable('http://localhost:8080/x') && !Easyrender3dConnect::isAvailable('http://shop.example.com/x'));
 
 echo $failures ? "\n$failures failed\n" : "\nall passed\n";
 exit($failures ? 1 : 0);

@@ -10,7 +10,6 @@ import {
   Download,
   EyeOff,
   ImageUp,
-  KeyRound,
   LayoutTemplate,
   Link2,
   type LucideIcon,
@@ -55,8 +54,8 @@ const STEPS = ['one', 'two', 'three', 'four'] as const;
 // One icon per setup step, in the order of STEPS.
 const STEP_ICONS: Record<Platform, readonly LucideIcon[]> = {
   shopify: [Download, Link2, Sparkles, LayoutTemplate],
-  woocommerce: [Upload, KeyRound, Sparkles, Box],
-  prestashop: [Upload, KeyRound, Sparkles, Box],
+  woocommerce: [Upload, Link2, Sparkles, Box],
+  prestashop: [Upload, Link2, Sparkles, Box],
   tiendanube: [UserPlus, ImageUp, Copy, ClipboardPaste],
   other: [UserPlus, ImageUp, Copy, Code2],
 };
@@ -92,7 +91,7 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
   ]);
   // The page is cached for everyone: the visitor's sign-up link is in the HTML, and a member's
   // connectors link replaces it in the browser (see the secondary button below).
-  const connectorHref = `${localizedAuthPath(locale, '/sign-up')}?next=%2Fconnectors`;
+  const signUpHref = `${localizedAuthPath(locale, '/sign-up')}?next=%2Flibrary`;
   const previewHref = TRY_HREF;
   const apiLocale = isPublished('api', locale) ? locale : 'en';
   const money = (value: number) => formatMoney(locale, value, pricing.currency);
@@ -100,8 +99,8 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
 
   const actions: Record<Platform, { primary: string; secondary: string }> = {
     shopify: { primary: ENTERPRISE_BOOKING_URL, secondary: previewHref },
-    woocommerce: { primary: pluginZipPath('easyrender-3d.zip'), secondary: connectorHref },
-    prestashop: { primary: pluginZipPath('easyrender3d.zip'), secondary: connectorHref },
+    woocommerce: { primary: pluginZipPath('easyrender-3d.zip'), secondary: signUpHref },
+    prestashop: { primary: pluginZipPath('easyrender3d.zip'), secondary: signUpHref },
     tiendanube: { primary: previewHref, secondary: ENTERPRISE_BOOKING_URL },
     other: { primary: previewHref, secondary: ROUTES.api.paths[apiLocale] },
   };

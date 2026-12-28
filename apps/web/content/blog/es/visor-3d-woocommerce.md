@@ -57,7 +57,7 @@ Si aún no tienes modelo, [cómo hacer un modelo 3D](/es/guias/como-hacer-un-mod
 El [conector de Easy Render para WooCommerce](/es/ecommerce) convierte las fotos de tus productos en modelos 3D. Cada producto con un modelo terminado recibe en su ficha un botón Ver en tu habitación y un código QR. Necesita WordPress 6.0 o posterior, PHP 7.4 o posterior, WooCommerce y fotos de producto servidas por HTTPS.
 
 1. [Descarga el ZIP del plugin](/downloads/easyrender-3d.zip). Súbelo en **Plugins → Añadir nuevo → Subir plugin**, como explica la [documentación de plugins de WordPress](https://wordpress.org/documentation/article/manage-plugins/), y actívalo.
-2. Crea una clave de API en tu cuenta de Easy Render y pégala en **WooCommerce → 3D y RA**.
+2. Abre **WooCommerce → 3D y RA** y pulsa **Conectar con Easy Render**. Inicia sesión o crea una cuenta gratis y confirma que es tu tienda.
 3. Lee el botón antes de pulsarlo. La página cuenta los productos publicados que tienen una foto HTTPS y todavía no tienen modelo, pide el precio a Easy Render y muestra en el botón el número de productos y el total de créditos. Para empezar poco a poco, marca **Elegir productos** y escoge uno: el botón muestra entonces el precio de ese.
 4. Púlsalo. Los productos salen en lotes de 100, y el clic lleva el total que has visto, así que una tanda que costara más se rechaza en lugar de cobrarse.
 5. Sigue la nueva columna 3D de la lista de productos, donde cada producto muestra su estado.

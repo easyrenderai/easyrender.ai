@@ -4,6 +4,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 require_once dirname(__FILE__) . '/Easyrender3dClient.php';
+require_once dirname(__FILE__) . '/Easyrender3dConnect.php';
 require_once dirname(__FILE__) . '/Easyrender3dRunner.php';
 
 /** Reads the shop's active products and their cover photo with one query. */

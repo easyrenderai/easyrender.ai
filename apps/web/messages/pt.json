@@ -1234,6 +1234,9 @@
       "verifiedBody": "{client} liga-se a partir de {host}, uma app conhecida.",
       "local": "App neste computador",
       "localBody": "{client} está a ser executada no teu próprio computador. Continua apenas se acabaste de iniciar esta ligação a partir de uma ferramenta deste equipamento.",
+      "store": "{host} é a tua loja?",
+      "storeBody": "Se permitires, {host} recebe uma chave que pode usar a tua conta e os teus créditos. Continua só se carregaste em Ligar na administração da tua própria loja e este é o endereço dela.",
+      "approveStore": "Sim, ligar a minha loja",
       "unverified": "App não verificada",
       "unverifiedBody": "Qualquer pessoa pode registar uma app com qualquer nome, por isso “{client}” pode estar a fazer-se passar por outra. Se a permitires, é enviada para {host} uma chave que pode usar a tua conta e os teus créditos. Continua apenas se iniciaste esta ligação e confias em {host}.",
       "returnsTo": "Serás redirecionado para",
@@ -2812,28 +2815,28 @@
         "name": "WooCommerce",
         "title": "Easy Render for WooCommerce",
         "steps": {
-          "one": "Download the plugin and upload it",
-          "two": "Paste your API key",
-          "three": "Generate the catalogue",
-          "four": "The button appears by itself"
+          "one": "Descarrega o plugin e carrega-o",
+          "two": "Liga a tua loja com um botão",
+          "three": "Cria modelos 3D a partir das fotos dos teus produtos",
+          "four": "O botão aparece quando um modelo está pronto"
         },
         "path": "WooCommerce › 3D & AR",
         "cta": "Download the WooCommerce plugin",
-        "secondary": "Create your API key",
+        "secondary": "Criar uma conta grátis",
         "note": "Upload the ZIP in WordPress under Plugins › Add New › Upload Plugin. Start with one product or the whole catalogue. Requires WooCommerce, WordPress 6.0 or later, PHP 7.4 or later and product photos served over HTTPS."
       },
       "prestashop": {
         "name": "PrestaShop",
         "title": "Easy Render for PrestaShop",
         "steps": {
-          "one": "Download the module and upload it",
-          "two": "Paste your API key",
-          "three": "Generate the catalogue",
-          "four": "The button appears by itself"
+          "one": "Descarrega o módulo e carrega-o",
+          "two": "Liga a tua loja com um botão",
+          "three": "Cria modelos 3D a partir das fotos dos teus produtos",
+          "four": "O botão aparece quando um modelo está pronto"
         },
         "path": "Modules › Module Manager › Easy Render 3D & AR › Configure",
         "cta": "Download the PrestaShop module",
-        "secondary": "Create your API key",
+        "secondary": "Criar uma conta grátis",
         "note": "Upload the ZIP in PrestaShop under Modules › Module Manager › Upload a module. Start with one product or the whole catalogue. Requires PrestaShop 1.7.7 or later (including 8.x) and product photos served over HTTPS."
       },
       "tiendanube": {
