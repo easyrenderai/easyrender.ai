@@ -245,8 +245,9 @@ Catalog platforms: `shopify`, `woocommerce`, `prestashop`, `other`. Images must 
 `maxCredits` is the approved total for that submission; insufficient approval is rejected. Model
 links are shared for product embeds, so catalog submission explicitly requires `share`. Poll states
 include `queued`, `drafting`, `building`, `ready`, `needs_credits`, `needs_info`, `failed`. Stop and
-resolve actionable states rather than repeatedly submitting. Catalog is a REST store-integration
-workflow, not a general MCP batch tool.
+resolve actionable states rather than repeatedly submitting. A product whose finished model was
+deleted reads `failed` with a null `renderId`: remove its links. Submitting it again builds a new
+model and spends credits. Catalog is a REST store-integration workflow, not a general MCP batch tool.
 
 ## Errors, throttling and retries
 
