@@ -32,11 +32,6 @@ on:
         default: false
         type: boolean
 
-# A run still waiting for approval is replaced by the next night's, never cancelled while shipping.
-concurrency:
-  group: release-daily
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
@@ -45,6 +40,9 @@ jobs:
     name: Anything new to ship?
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      actions: write # cancels last night's run when it still waits for approval
+      contents: read
     outputs:
       should_ship: ${{ steps.plan.outputs.should_ship }}
       tag: ${{ steps.plan.outputs.tag }}
@@ -106,6 +104,19 @@ jobs:
             git log "${last}..HEAD" --format='- %s' | grep -v '^- chore(release): bump version' || true
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # One request at a time, for what is on main now. A concurrency group cannot do this: the run
+      # that waits holds the group, and every later night is dropped without asking.
+      - name: Replace a run that is still waiting for approval
+        if: ${{ steps.plan.outputs.should_ship == 'true' && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          runs="repos/${GITHUB_REPOSITORY}/actions/workflows/release-daily.yml/runs?status=waiting"
+          for run in $(gh api "${runs}" --jq '.workflow_runs[].id'); do
+            [ "${run}" = "${GITHUB_RUN_ID}" ] || gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${run}/cancel"
+          done
+
   approve:
     name: Approve the release
     needs: check
@@ -120,6 +131,10 @@ jobs:
   ship:
     name: Bump, merge and release
     needs: [check, approve]
+    # Never two at once, and never cancelled halfway.
+    concurrency:
+      group: release-daily-ship
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
