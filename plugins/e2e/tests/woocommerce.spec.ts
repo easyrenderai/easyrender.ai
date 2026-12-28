@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { API_KEY, apiRequests, isImageLoaded, resetApi, shot } from './helpers';
+import { API_KEY, apiRequests, isImageLoaded, resetApi, setBalance, shot } from './helpers';
 
 const THEME = process.env.THEME ?? 'storefront';
 
@@ -31,35 +31,73 @@ test.describe(`WooCommerce plugin on a real shop (${THEME} theme)`, () => {
     await page.locator('form[action$="admin-post.php"] #submit').click();
     await expect(generate).toHaveText(/Generate 3D for 3 products \(192 credits\)/);
 
-    // One click.
+    // A short balance says how far it goes and where to top it up.
+    await setBalance(64);
+    await page.reload();
+    const balance = page.locator('#easyrender-balance');
+    await expect(balance).toContainText('Balance: 64 credits. Your balance covers 1 of 3 models.');
+    await expect(balance.getByRole('link', { name: 'Add credits' })).toHaveAttribute(
+      'href',
+      /\/credits$/,
+    );
+    await shot(page, `woocommerce-${THEME}-2b-short-balance`);
+
+    // Start with one product: nothing picked cannot be sent, one picked costs one model.
+    await page.getByLabel('Choose products').check();
+    await expect(generate).toBeDisabled();
+    await expect(generate).toHaveText('Choose at least one product');
+    await page.locator('#easyrender-search').fill('oak');
+    await expect(page.locator('#easyrender-list label')).toHaveCount(1);
+    await page.getByLabel('Oak chair').check();
+    await expect(generate).toHaveText('Generate 3D for 1 product (64 credits)');
+    await expect(balance.getByRole('link')).toHaveCount(0);
+    await shot(page, `woocommerce-${THEME}-2c-one-product`);
+    await generate.click();
+    await expect(page.locator('#easyrender-status')).toContainText(/1 ready/, { timeout: 90_000 });
+
+    // The rest from the Products list: one by its row link, two by the bulk action.
+    await setBalance(1_000_000);
+    await page.goto('/wp-admin/edit.php?post_type=product');
+    const row = (name: string) => page.locator('#the-list tr', { hasText: name });
+    await expect(row('Oak chair').locator('.easyrender_3d a')).toHaveAttribute('href', /\/ar\/r_/);
+    await expect(row('Oak chair').locator('.row-actions .easyrender_3d')).toHaveCount(0);
+    await expect(row('Walnut table').locator('.row-actions .easyrender_3d a')).toHaveAttribute(
+      'href',
+      /page=easyrender-3d&products=\d+$/,
+    );
+    await row('Walnut table').locator('input[type="checkbox"]').check();
+    await row('Linen sofa').locator('input[type="checkbox"]').check();
+    await page.selectOption('#bulk-action-selector-top', { label: 'Generate 3D' });
+    await page.click('#doaction');
+    await expect(page.getByLabel('Walnut table')).toBeChecked();
+    await expect(generate).toHaveText('Generate 3D for 2 products (128 credits)');
+    await shot(page, `woocommerce-${THEME}-2d-picked-in-products-list`);
     await generate.click();
     await expect(page.locator('#easyrender-status')).toContainText(/3 ready/, { timeout: 90_000 });
     await shot(page, `woocommerce-${THEME}-3-after-generate`);
 
     // What the API received.
     const posts = (await apiRequests()).filter((request) => request.method === 'POST');
-    expect(posts).toHaveLength(1);
-    const [post] = posts;
-    expect(post.platform).toBe('woocommerce');
-    expect(post.store).toBe('localhost');
-    expect(post.maxCredits).toBe(192);
-    const items = post.items as Array<{ externalId: string; title: string; imageUrl: string }>;
-    expect(items.map((item) => item.title).sort()).toEqual([
-      'Linen sofa',
-      'Oak chair',
-      'Walnut table',
+    for (const post of posts) {
+      expect(post.platform).toBe('woocommerce');
+      expect(post.store).toBe('localhost');
+    }
+    const sent = posts.map(
+      (post) => post.items as Array<{ externalId: string; title: string; imageUrl: string }>,
+    );
+    expect(sent.map((run) => run.map((item) => item.title).sort())).toEqual([
+      ['Oak chair'],
+      ['Linen sofa', 'Walnut table'],
     ]);
+    expect(posts.map((post) => post.maxCredits)).toEqual([64, 128]);
+    const items = sent.flat();
     for (const item of items)
       expect(item.imageUrl).toMatch(/^https:\/\/localhost:8080\/wp-content\/uploads\/.+chair/);
 
     // The Products list shows each state.
     await page.goto('/wp-admin/edit.php?post_type=product');
-    await expect(
-      page.locator('tr', { hasText: 'Oak chair' }).locator('td.easyrender_3d'),
-    ).toHaveText('3D ready');
-    await expect(
-      page.locator('tr', { hasText: 'Bare shelf' }).locator('td.easyrender_3d'),
-    ).toHaveText('–');
+    await expect(row('Oak chair').locator('td.easyrender_3d')).toHaveText('3D ready');
+    await expect(row('Bare shelf').locator('td.easyrender_3d')).toHaveText('–');
     await shot(page, `woocommerce-${THEME}-4-products-list`);
   });
 

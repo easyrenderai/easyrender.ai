@@ -2812,29 +2812,29 @@
         "name": "WooCommerce",
         "title": "Easy Render for WooCommerce",
         "steps": {
-          "one": "Upload the plugin",
+          "one": "Download the plugin and upload it",
           "two": "Paste your API key",
           "three": "Generate the catalogue",
           "four": "The button appears by itself"
         },
         "path": "WooCommerce › 3D & AR",
-        "cta": "Get the WooCommerce plugin",
+        "cta": "Download the WooCommerce plugin",
         "secondary": "Create your API key",
-        "note": "A zip you upload; not in the WordPress.org directory yet. WordPress 6.0+, PHP 7.4+, photos over https."
+        "note": "Upload the ZIP in WordPress under Plugins › Add New › Upload Plugin. Start with one product or the whole catalogue. Requires WooCommerce, WordPress 6.0 or later, PHP 7.4 or later and product photos served over HTTPS."
       },
       "prestashop": {
         "name": "PrestaShop",
         "title": "Easy Render for PrestaShop",
         "steps": {
-          "one": "Upload the module",
+          "one": "Download the module and upload it",
           "two": "Paste your API key",
           "three": "Generate the catalogue",
           "four": "The button appears by itself"
         },
         "path": "Modules › Module Manager › Easy Render 3D & AR › Configure",
-        "cta": "Get the PrestaShop module",
+        "cta": "Download the PrestaShop module",
         "secondary": "Create your API key",
-        "note": "A zip you upload; not in PrestaShop Addons yet. PrestaShop 1.7.7+ or 8.x, photos over https."
+        "note": "Upload the ZIP in PrestaShop under Modules › Module Manager › Upload a module. Start with one product or the whole catalogue. Requires PrestaShop 1.7.7 or later (including 8.x) and product photos served over HTTPS."
       },
       "tiendanube": {
         "name": "Tiendanube",

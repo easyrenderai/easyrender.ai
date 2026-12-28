@@ -3297,29 +3297,29 @@
         "name": "WooCommerce",
         "title": "Easy Render for WooCommerce",
         "steps": {
-          "one": "Package and upload the plugin",
+          "one": "Download the plugin and upload it",
           "two": "Paste your API key",
           "three": "Create 3D models from product photos",
           "four": "The button appears when a model is ready"
         },
         "path": "WooCommerce › 3D & AR",
-        "cta": "View WooCommerce setup instructions",
+        "cta": "Download the WooCommerce plugin",
         "secondary": "Create an account for an API key",
-        "note": "Build the ZIP from the GitHub source and upload it in WordPress. Requires WooCommerce, WordPress 6.0 or later, PHP 7.4 or later and product photos served over HTTPS."
+        "note": "Upload the ZIP in WordPress under Plugins › Add New › Upload Plugin. Start with one product or the whole catalogue. Requires WooCommerce, WordPress 6.0 or later, PHP 7.4 or later and product photos served over HTTPS."
       },
       "prestashop": {
         "name": "PrestaShop",
         "title": "Easy Render for PrestaShop",
         "steps": {
-          "one": "Package and upload the module",
+          "one": "Download the module and upload it",
           "two": "Paste your API key",
           "three": "Create 3D models from product photos",
           "four": "The button appears when a model is ready"
         },
         "path": "Modules › Module Manager › Easy Render 3D & AR › Configure",
-        "cta": "View PrestaShop setup instructions",
+        "cta": "Download the PrestaShop module",
         "secondary": "Create an account for an API key",
-        "note": "Build the ZIP from the GitHub source and upload it in PrestaShop. Requires PrestaShop 1.7.7 or later (including 8.x) and product photos served over HTTPS."
+        "note": "Upload the ZIP in PrestaShop under Modules › Module Manager › Upload a module. Start with one product or the whole catalogue. Requires PrestaShop 1.7.7 or later (including 8.x) and product photos served over HTTPS."
       },
       "tiendanube": {
         "name": "Tiendanube",

@@ -19,6 +19,8 @@ const STATES = ['queued', 'drafting', 'building', 'ready', 'needs_credits', 'nee
 const stores = new Map();
 /** Every request the plugins made, so the tests can check what was sent. */
 const requests = [];
+const FULL_BALANCE = 1_000_000;
+let balance = FULL_BALANCE;
 
 function json(res, status, body) {
   res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' });
@@ -74,7 +76,13 @@ function scopeOf(url) {
 
 function quote(items) {
   const totalCredits = items * PER_MODEL;
-  return { items, creditsPerModel: PER_MODEL, totalCredits, balance: 1_000_000, missingCredits: 0 };
+  return {
+    items,
+    creditsPerModel: PER_MODEL,
+    totalCredits,
+    balance,
+    missingCredits: Math.max(0, totalCredits - balance),
+  };
 }
 
 const server = createServer(async (req, res) => {
@@ -89,6 +97,12 @@ const server = createServer(async (req, res) => {
   if (path === '/__reset') {
     stores.clear();
     requests.length = 0;
+    balance = FULL_BALANCE;
+    return json(res, 200, { ok: true });
+  }
+
+  if (path === '/__balance') {
+    balance = Number(url.searchParams.get('credits'));
     return json(res, 200, { ok: true });
   }
 
@@ -213,7 +227,7 @@ const server = createServer(async (req, res) => {
         const summary = Object.fromEntries(STATES.map((state) => [state, 0]));
         summary.total = items.length;
         for (const item of items) summary[item.state] += 1;
-        return json(res, 200, { items, summary, balance: 1_000_000 });
+        return json(res, 200, { items, summary, balance });
       }
 
       if (req.method === 'DELETE') {

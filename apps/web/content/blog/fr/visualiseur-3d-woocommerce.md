@@ -5,7 +5,7 @@ topic: stores
 title: "Ajouter un visualiseur 3D à tes produits WooCommerce"
 description: "Ajoute un visualiseur 3D à WooCommerce depuis un GLB, ou crée les modèles à partir de tes photos produit avec un bouton de réalité augmentée et un QR code."
 date: 2026-11-29
-updated: 2026-12-02
+updated: 2026-12-28
 author: Jorge Rodríguez
 authorType: person
 keyword: "visualiseur 3D WooCommerce"
@@ -52,11 +52,11 @@ Si tu n’as pas encore de modèle, [comment faire un modèle 3D](/fr/guides/com
 
 ## Comment fonctionne le connecteur Easy Render ?
 
-Le connecteur WooCommerce d’Easy Render transforme tes photos produit en modèles 3D. Chaque produit qui a un modèle terminé reçoit sur sa fiche un bouton « View in your room » et un QR code. Il demande WordPress 6.0 ou plus récent, PHP 7.4 ou plus récent, WooCommerce et des photos produit servies en HTTPS.
+Le connecteur WooCommerce d’Easy Render transforme tes photos produit en modèles 3D. Chaque produit qui a un modèle terminé reçoit sur sa fiche un bouton « Voir chez toi » et un QR code. Il demande WordPress 6.0 ou plus récent, PHP 7.4 ou plus récent, WooCommerce et des photos produit servies en HTTPS.
 
-1. Génère le ZIP de l’extension à partir du code source indiqué sur la page e-commerce d’Easy Render, en anglais. Importe-le dans **Extensions → Ajouter une extension → Téléverser une extension**, comme le décrit la [documentation WordPress sur les extensions](https://wordpress.org/documentation/article/manage-plugins/), puis active-le.
-2. Crée une clé API dans ton compte Easy Render et colle-la dans **WooCommerce → 3D & AR**.
-3. Lis le bouton avant de cliquer. La page compte les produits publiés qui ont une photo en HTTPS et pas encore de modèle, demande le prix à Easy Render et affiche sur le bouton le nombre de produits et le total de crédits.
+1. [Télécharge le ZIP de l’extension](/downloads/easyrender-3d.zip). Importe-le dans **Extensions → Ajouter une extension → Téléverser une extension**, comme le décrit la [documentation WordPress sur les extensions](https://wordpress.org/documentation/article/manage-plugins/), puis active-le.
+2. Crée une clé API dans ton compte Easy Render et colle-la dans **WooCommerce → 3D & RA**.
+3. Lis le bouton avant de cliquer. La page compte les produits publiés qui ont une photo en HTTPS et pas encore de modèle, demande le prix à Easy Render et affiche sur le bouton le nombre de produits et le total de crédits. Pour commencer petit, coche **Choisir des produits** et prends-en un seul : le bouton affiche alors le prix de celui-là.
 4. Clique. Les produits partent par lots de 100, et le clic transmet le total que tu as vu : un traitement qui coûterait plus cher est refusé au lieu d’être facturé.
 5. Suis la nouvelle colonne 3D de la liste des produits, où chaque produit affiche son état.
 
@@ -66,21 +66,21 @@ Il envoie aussi les dimensions du produit, saisies dans l’onglet Expédition d
 
 Les crédits sont dépensés au moment où chaque modèle commence à se construire, jamais avant ton clic. Un modèle terminé coûte {{renderCredits}} crédits, comme l’indiquent les [tarifs d’Easy Render](/fr/tarifs). Pendant le traitement, une tâche de fond vérifie toutes les cinq minutes et copie l’état de chaque produit dans WooCommerce : tu peux fermer la page.
 
-L’interface du connecteur est en anglais. Voici ce que veut dire chaque état de la colonne 3D.
+Voici ce que veut dire chaque état de la colonne 3D.
 
-| État dans la colonne 3D | Ce que ça veut dire                                             | Que faire                                                            |
-| ----------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 3D ready                | Le modèle est terminé et le bouton s’affiche sur le produit     | Ouvre la fiche produit et vérifie le bouton et le QR code            |
-| In progress             | Le produit est en file d’attente, en ébauche ou en construction | Rien, la colonne se met à jour toute seule                           |
-| Waiting for credits     | Le compte a manqué de crédits pendant le traitement             | Ajoute des crédits, puis clique de nouveau sur le bouton             |
-| Needs a usable photo    | La photo principale n’a pas permis de construire un modèle      | Remplace-la par une photo nette du produit entier, devant un mur uni |
-| Failed, will retry      | La construction a échoué et ses crédits ont été remboursés      | Clique de nouveau sur le bouton pour renvoyer le produit             |
+| État dans la colonne 3D          | Ce que ça veut dire                                             | Que faire                                                            |
+| -------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 3D prête                         | Le modèle est terminé et le bouton s’affiche sur le produit     | Ouvre la fiche produit et vérifie le bouton et le QR code            |
+| En cours                         | Le produit est en file d’attente, en ébauche ou en construction | Rien, la colonne se met à jour toute seule                           |
+| En attente de crédits            | Le compte a manqué de crédits pendant le traitement             | Ajoute des crédits depuis le lien de la page et le produit reprend   |
+| Besoin d’une photo utilisable    | La photo principale n’a pas permis de construire un modèle      | Remplace-la par une photo nette du produit entier, devant un mur uni |
+| Échec, nouvelle tentative prévue | La construction a échoué et ses crédits ont été remboursés      | Clique de nouveau sur le bouton pour renvoyer le produit             |
 
 ![Fiche produit WooCommerce sur le thème Storefront avec la photo du produit, le prix, le bouton d’ajout au panier, un bouton View in your room et un QR code](/blog/figures/woocommerce-3d-models/storefront-test.webp "Capture recadrée d’une fiche produit WooCommerce sur le thème Storefront, connecteur actif : la galerie et le panier restent à leur place, le bouton et le QR code se placent sous le bloc d’ajout au panier.")
 
 ## Que voit le client ?
 
-Sur un téléphone, « View in your room » ouvre la page 3D et réalité augmentée du modèle. De là, un iPhone ou un iPad passe la main à [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) et un téléphone Android à [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=fr), sans application à installer. Sur un ordinateur, le client scanne le QR code pour ouvrir la même page sur son téléphone.
+Sur un téléphone, « Voir chez toi » ouvre la page 3D et réalité augmentée du modèle. De là, un iPhone ou un iPad passe la main à [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) et un téléphone Android à [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=fr), sans application à installer. Sur un ordinateur, le client scanne le QR code pour ouvrir la même page sur son téléphone.
 
 Pour ouvrir la même page depuis une étiquette ou un carton, crée un code destiné à l’impression. [Mettre un QR code de réalité augmentée sur un produit](/fr/guides/qr-code-realite-augmentee) explique quelle adresse y placer et combien de blanc laisser autour.
 
@@ -113,7 +113,7 @@ Un GLB fonctionne dans une visionneuse de navigateur et alimente Scene Viewer su
 
 ### Le connecteur Easy Render modifie-t-il ma galerie produit ?
 
-Non, il laisse la galerie, le prix et le panier tels quels et ajoute un bouton « View in your room » et un QR code sous le bloc d’ajout au panier. Les produits sans modèle terminé n’affichent rien de nouveau. Tu peux aussi placer le bouton ailleurs avec un shortcode et l’identifiant du produit.
+Non, il laisse la galerie, le prix et le panier tels quels et ajoute un bouton « Voir chez toi » et un QR code sous le bloc d’ajout au panier. Les produits sans modèle terminé n’affichent rien de nouveau. Tu peux aussi placer le bouton ailleurs avec un shortcode et l’identifiant du produit.
 
 ### Que vérifier avant de traiter plus de produits ?
 

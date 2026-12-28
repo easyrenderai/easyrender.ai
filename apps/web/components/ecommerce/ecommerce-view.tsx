@@ -30,6 +30,7 @@ import { ByViewer } from '@/components/by-viewer';
 import { CodeSnippet } from '@/components/code-snippet';
 import { PrestaShopMark, ShopifyMark, WooMark } from '@/components/ecommerce/platform-logos';
 import { PlatformPicker } from '@/components/ecommerce/platform-picker';
+import { PluginDownloadLink } from '@/components/ecommerce/plugin-download-link';
 import { FaqSection } from '@/components/faq-section';
 import { Section } from '@/components/landing';
 import { SiteLink as Link } from '@/components/site-link';
@@ -41,6 +42,7 @@ import type { Locale } from '@/i18n/config';
 import { localizedAuthPath } from '@/lib/app-locale';
 import { postsByGroups } from '@/lib/blog/posts';
 import { MODEL_EXAMPLE as sample } from '@/lib/marketing-examples';
+import { pluginZipPath } from '@/lib/plugin-downloads';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { isPublished, ROUTES } from '@/lib/seo/routes';
 import { SITE_URL } from '@/lib/seo/site';
@@ -65,8 +67,6 @@ const SHOPPER = [
 ] as const;
 const FAQ_KEYS = ['photos', 'cost', 'theme', 'devices', 'accuracy', 'remove'] as const;
 
-// The plugins are distributed from the public repository until each store lists them.
-const SOURCE = 'https://github.com/easyrenderai/easyrender.ai/tree/main/plugins';
 // The size of the store in the admin example; the credits beside it come from the harness.
 const EXAMPLE_PRODUCTS = 120;
 const CATALOGUE = 100;
@@ -100,11 +100,8 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
 
   const actions: Record<Platform, { primary: string; secondary: string }> = {
     shopify: { primary: ENTERPRISE_BOOKING_URL, secondary: previewHref },
-    woocommerce: {
-      primary: `${SOURCE}/woocommerce#install-until-it-is-listed`,
-      secondary: connectorHref,
-    },
-    prestashop: { primary: `${SOURCE}/prestashop#install`, secondary: connectorHref },
+    woocommerce: { primary: pluginZipPath('easyrender-3d.zip'), secondary: connectorHref },
+    prestashop: { primary: pluginZipPath('easyrender3d.zip'), secondary: connectorHref },
     tiendanube: { primary: previewHref, secondary: ENTERPRISE_BOOKING_URL },
     other: { primary: previewHref, secondary: ROUTES.api.paths[apiLocale] },
   };
@@ -246,7 +243,20 @@ export async function EcommerceView({ locale }: { locale: Locale }) {
           {t(`platforms.${platform}.title`)}
         </h2>
         <div className="flex flex-wrap gap-3">
-          {cta(actions[platform].primary, t(`platforms.${platform}.cta`), true)}
+          {platform === 'woocommerce' || platform === 'prestashop' ? (
+            <Button
+              asChild
+              size="lg"
+              className="h-auto min-h-10 max-w-full py-2 text-center whitespace-normal"
+            >
+              <PluginDownloadLink href={actions[platform].primary} platform={platform}>
+                {t(`platforms.${platform}.cta`)}
+                <Download aria-hidden="true" />
+              </PluginDownloadLink>
+            </Button>
+          ) : (
+            cta(actions[platform].primary, t(`platforms.${platform}.cta`), true)
+          )}
           {platform === 'woocommerce' || platform === 'prestashop' ? (
             <ByViewer
               visitor={cta(

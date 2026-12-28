@@ -58,10 +58,11 @@ function fakeHttp(&$calls, $perModel = 64)
         if (strpos($url, '/api/catalog/quote') !== false) {
             preg_match('/items=(\d+)/', $url, $m);
 
-            return array('status' => 200, 'body' => json_encode(array('creditsPerModel' => $perModel, 'totalCredits' => $perModel * (int) $m[1])));
+            return array('status' => 200, 'body' => json_encode(array('creditsPerModel' => $perModel, 'totalCredits' => $perModel * (int) $m[1], 'balance' => 100)));
         }
         if ($method === 'GET') {
             return array('status' => 200, 'body' => json_encode(array(
+                'balance' => 100,
                 'summary' => array('total' => 2, 'ready' => 1, 'building' => 1),
                 'items' => array(
                     array('externalId' => '1', 'state' => 'ready', 'renderId' => 'r_abc'),
@@ -142,8 +143,28 @@ $calls = array();
 list($runner, $state) = makeRunner($calls, $products, $state);
 $prepared = $runner->prepare();
 check('prepare shows the count and the total price of the run', $prepared['count'] === 2 && $prepared['quote']['totalCredits'] === 128, $prepared);
-check('prepare uses the lower-cased shop name for the status call', strpos($calls[count($calls) - 1][1], 'store=shop.example.com') !== false, $calls);
+check('prepare uses the lower-cased shop name for the status call', strpos($calls[0][1], 'store=shop.example.com') !== false, $calls);
 check('prepare copies the server states onto the products', $state->state(1) === 'ready' && $state->renderId(1) === 'r_abc' && $state->state(2) === 'building');
+
+check('prepare lists the products to pick from', $prepared['products'] === array(array('id' => '3', 'title' => 'New'), array('id' => '4', 'title' => 'Failed before')), $prepared['products']);
+check('prepare and refresh report the balance', $prepared['quote']['balance'] === 100 && $runner->refresh()['balance'] === 100);
+
+// Picking: only the ticked products go out, at their own price.
+$picks = function ($only) use ($products) {
+    $calls = array();
+    list($runner, $state) = makeRunner($calls, $products);
+    $result = $runner->submit(true, 64, $only);
+    $posts = array_values(array_filter($calls, function ($c) {
+        return $c[0] === 'POST';
+    }));
+
+    return array($result, $posts ? json_decode($posts[0][3], true) : null);
+};
+list($result, $post) = $picks(array(3));
+check('only the picked product is sent, at its own price', $result['sent'] === 1 && $result['remaining'] === 0 && $post['maxCredits'] === 64 && $post['items'][0]['externalId'] === '3', $post);
+list($result, $post) = $picks(array());
+check('picking nothing sends nothing, not the whole catalogue', $result['sent'] === 0 && $post === null, $result);
+check('ids from the page are cleaned', Easyrender3dRunner::parseIds('3,12,abc,-4,,3') === array(3, 12) && Easyrender3dRunner::parseIds('') === array());
 
 // Batching: 250 products go out as 100 + 100 + 50, each with the credits for its own batch.
 $many = array();
@@ -197,6 +218,32 @@ $links = Easyrender3dRunner::links('ready', 'r_abc', 'https://easyrender.test/')
 check('a ready product links to the AR page and the QR image', $links['ar'] === 'https://easyrender.test/ar/r_abc' && $links['qr'] === 'https://easyrender.test/api/renders/r_abc/qr', $links);
 check('a product still building shows no links', Easyrender3dRunner::links('building', 'r_abc', 'https://easyrender.test') === null);
 check('a ready product without a render id shows no links', Easyrender3dRunner::links('ready', null, 'https://easyrender.test') === null);
+
+// --- translations -------------------------------------------------------------------------------
+$root = dirname(__DIR__);
+$keys = array();
+preg_match_all("/\\\$this->l\\('(.*?)'\\)/", file_get_contents($root . '/easyrender3d.php'), $found);
+foreach ($found[1] as $text) {
+    $keys['easyrender3d_' . md5($text)] = $text;
+}
+foreach (array('config', 'product') as $template) {
+    preg_match_all("/\\{l s='(.*?)' mod='easyrender3d'\\}/", file_get_contents($root . '/views/templates/hook/' . $template . '.tpl'), $found);
+    foreach ($found[1] as $text) {
+        $keys[$template . '_' . md5($text)] = $text;
+    }
+}
+check('the module has texts to translate', count($keys) > 25, count($keys));
+foreach (array('es', 'de', 'fr', 'it', 'pt') as $iso) {
+    $_MODULE = array();
+    include $root . '/translations/' . $iso . '.php';
+    $missing = array();
+    foreach ($keys as $key => $text) {
+        if (empty($_MODULE['<{easyrender3d}prestashop>' . $key])) {
+            $missing[] = $text;
+        }
+    }
+    check($iso . ' translates every text', $missing === array(), $missing);
+}
 
 echo $failures ? "\n$failures failed\n" : "\nall passed\n";
 exit($failures ? 1 : 0);

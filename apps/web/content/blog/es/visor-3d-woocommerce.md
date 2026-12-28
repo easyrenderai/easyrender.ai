@@ -5,7 +5,7 @@ topic: stores
 title: "Cómo añadir un visor 3D a WooCommerce"
 description: "Añade un visor 3D a WooCommerce con un GLB propio, o crea los modelos desde las fotos y pon en cada ficha un botón Ver en tu habitación con código QR."
 date: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-28
 author: Jorge Rodríguez
 authorType: person
 keyword: "visor 3d woocommerce"
@@ -56,9 +56,9 @@ Si aún no tienes modelo, [cómo hacer un modelo 3D](/es/guias/como-hacer-un-mod
 
 El [conector de Easy Render para WooCommerce](/es/ecommerce) convierte las fotos de tus productos en modelos 3D. Cada producto con un modelo terminado recibe en su ficha un botón Ver en tu habitación y un código QR. Necesita WordPress 6.0 o posterior, PHP 7.4 o posterior, WooCommerce y fotos de producto servidas por HTTPS.
 
-1. Prepara el ZIP del plugin a partir del código enlazado en la página para tiendas. Súbelo en **Plugins → Añadir nuevo → Subir plugin**, como explica la [documentación de plugins de WordPress](https://wordpress.org/documentation/article/manage-plugins/), y actívalo.
+1. [Descarga el ZIP del plugin](/downloads/easyrender-3d.zip). Súbelo en **Plugins → Añadir nuevo → Subir plugin**, como explica la [documentación de plugins de WordPress](https://wordpress.org/documentation/article/manage-plugins/), y actívalo.
 2. Crea una clave de API en tu cuenta de Easy Render y pégala en **WooCommerce → 3D y RA**.
-3. Lee el botón antes de pulsarlo. La página cuenta los productos publicados que tienen una foto HTTPS y todavía no tienen modelo, pide el precio a Easy Render y muestra en el botón el número de productos y el total de créditos.
+3. Lee el botón antes de pulsarlo. La página cuenta los productos publicados que tienen una foto HTTPS y todavía no tienen modelo, pide el precio a Easy Render y muestra en el botón el número de productos y el total de créditos. Para empezar poco a poco, marca **Elegir productos** y escoge uno: el botón muestra entonces el precio de ese.
 4. Púlsalo. Los productos salen en lotes de 100, y el clic lleva el total que has visto, así que una tanda que costara más se rechaza en lugar de cobrarse.
 5. Sigue la nueva columna 3D de la lista de productos, donde cada producto muestra su estado.
 
@@ -72,7 +72,7 @@ Los créditos se gastan cuando empieza a construirse cada modelo, nunca antes de
 | ------------------------ | ------------------------------------------------------- | ---------------------------------------------------------------- |
 | 3D listo                 | El modelo está terminado y el botón aparece en la ficha | Abre la ficha y comprueba el botón y el código QR                |
 | En curso                 | El producto está en cola, en borrador o en construcción | Nada; la columna se actualiza sola                               |
-| Esperando créditos       | La cuenta se quedó sin créditos durante la tanda        | Añade créditos y vuelve a pulsar el botón                        |
+| Esperando créditos       | La cuenta se quedó sin créditos durante la tanda        | Añade créditos desde el enlace de la página y el producto sigue  |
 | Necesita una foto válida | La foto principal no sirvió para construir un modelo    | Cámbiala por una foto nítida del producto entero, con fondo liso |
 | Falló, se reintentará    | La construcción falló y sus créditos se devolvieron     | Vuelve a pulsar el botón para enviar el producto otra vez        |
 

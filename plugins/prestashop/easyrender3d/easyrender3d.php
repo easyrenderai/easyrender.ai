@@ -16,7 +16,7 @@ class Easyrender3d extends Module
     {
         $this->name = 'easyrender3d';
         $this->tab = 'front_office_features';
-        $this->version = '0.1.0';
+        $this->version = '0.2.0';
         $this->author = 'easyrender.ai';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -109,9 +109,17 @@ class Easyrender3d extends Module
             $this->context->controller->addJS($this->_path . 'views/js/admin.js');
             Media::addJsDef(array('easyrenderAdmin' => array(
                 'ajaxUrl' => $this->context->link->getAdminLink('AdminEasyrender3dAjax'),
+                'creditsUrl' => $client->baseUrl() . '/credits',
                 'i18n' => array(
                     'checking' => $this->l('Checking your catalogue...'),
                     'generate' => $this->l('Generate 3D for %1$s products (%2$s credits)'),
+                    'generateOne' => $this->l('Generate 3D for 1 product (%s credits)'),
+                    'pickOne' => $this->l('Choose at least one product'),
+                    'showing' => $this->l('Showing %1$s of %2$s. Search to find the rest.'),
+                    'noMatch' => $this->l('No products found'),
+                    'balance' => $this->l('Balance: %s credits'),
+                    'covers' => $this->l('Your balance covers %1$s of %2$s models. The rest start when you add credits.'),
+                    'addCredits' => $this->l('Add credits'),
                     'nothing' => $this->l('Every product with a photo already has a 3D model or is on its way.'),
                     'starting' => $this->l('Starting... %s products queued'),
                     'progress' => $this->l('%1$s ready, %2$s in progress, %3$s waiting'),

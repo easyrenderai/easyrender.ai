@@ -23,10 +23,12 @@ class AdminEasyrender3dAjaxController extends ModuleAdminController
                     $data = $runner->prepare();
                     break;
                 case 'submit':
-                    $data = $runner->submit((bool) Tools::getValue('first'), max(0, (int) Tools::getValue('approved')));
+                    // Sent only when the merchant picked products. Missing means the whole catalogue.
+                    $only = Tools::getIsset('products') ? Easyrender3dRunner::parseIds(Tools::getValue('products')) : null;
+                    $data = $runner->submit((bool) Tools::getValue('first'), max(0, (int) Tools::getValue('approved')), $only);
                     break;
                 default:
-                    $data = array('summary' => $runner->sync());
+                    $data = $runner->refresh();
             }
             $this->respond(true, $data);
         } catch (Easyrender3dError $e) {

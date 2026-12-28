@@ -3297,29 +3297,29 @@
         "name": "WooCommerce",
         "title": "Easy Render para WooCommerce",
         "steps": {
-          "one": "Prepara y sube el plugin",
+          "one": "Descarga el plugin y súbelo",
           "two": "Pega tu clave de API",
           "three": "Crea modelos 3D con tus fotos de producto",
           "four": "El botón aparece cuando el modelo está listo"
         },
         "path": "WooCommerce › 3D y RA",
-        "cta": "Ver cómo instalar el plugin de WooCommerce (en inglés)",
+        "cta": "Descargar el plugin de WooCommerce",
         "secondary": "Crear cuenta para obtener una clave de API",
-        "note": "Crea el ZIP con el código de GitHub y súbelo desde WordPress. Requiere WooCommerce, WordPress 6.0 o posterior, PHP 7.4 o posterior y fotos de producto accesibles por HTTPS."
+        "note": "Sube el ZIP en WordPress, en Plugins › Añadir nuevo › Subir plugin. Empieza con un producto o con todo el catálogo. Requiere WooCommerce, WordPress 6.0 o posterior, PHP 7.4 o posterior y fotos de producto accesibles por HTTPS."
       },
       "prestashop": {
         "name": "PrestaShop",
         "title": "Easy Render para PrestaShop",
         "steps": {
-          "one": "Prepara y sube el módulo",
+          "one": "Descarga el módulo y súbelo",
           "two": "Pega tu clave de API",
           "three": "Crea modelos 3D con tus fotos de producto",
           "four": "El botón aparece cuando el modelo está listo"
         },
         "path": "Módulos › Gestor de módulos › Easy Render 3D & AR › Configurar",
-        "cta": "Ver cómo instalar el módulo de PrestaShop (en inglés)",
+        "cta": "Descargar el módulo de PrestaShop",
         "secondary": "Crear cuenta para obtener una clave de API",
-        "note": "Crea el ZIP con el código de GitHub y súbelo desde PrestaShop. Requiere PrestaShop 1.7.7 o posterior (incluida la rama 8.x) y fotos de producto accesibles por HTTPS."
+        "note": "Sube el ZIP en PrestaShop, en Módulos › Gestor de módulos › Subir un módulo. Empieza con un producto o con todo el catálogo. Requiere PrestaShop 1.7.7 o posterior (incluida la rama 8.x) y fotos de producto accesibles por HTTPS."
       },
       "tiendanube": {
         "name": "Tiendanube",

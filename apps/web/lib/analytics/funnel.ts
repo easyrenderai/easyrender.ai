@@ -48,6 +48,11 @@ export function captureBuildBlocked(renderId: string, owed: number, balance: num
   });
 }
 
+/** A shop owner downloaded the plugin zip from the stores page. */
+export function capturePluginDownload(platform: 'woocommerce' | 'prestashop') {
+  return captureBrowser('plugin_downloaded', { platform });
+}
+
 export type ArSource = 'ar_page' | 'render_page';
 
 export function captureArOpened(source: ArSource) {

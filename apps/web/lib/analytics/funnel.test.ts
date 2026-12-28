@@ -60,6 +60,14 @@ it('reports a build blocked by the balance with the quote and the balance as num
   expect(typeof properties.balance).toBe('number');
 });
 
+it('reports a plugin download with the shop platform', async () => {
+  const { funnel } = await allowed();
+  funnel.capturePluginDownload('prestashop');
+  expect(sent()).toEqual([
+    ['plugin_downloaded', expect.objectContaining({ platform: 'prestashop' })],
+  ]);
+});
+
 it('reports AR opened from each surface, and AR unavailable with the phone system only', async () => {
   const { funnel } = await allowed();
   funnel.captureArOpened('ar_page');

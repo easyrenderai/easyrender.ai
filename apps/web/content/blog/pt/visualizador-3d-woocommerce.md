@@ -5,14 +5,14 @@ topic: stores
 title: "Como adicionar um visualizador 3D ao WooCommerce"
 description: "Junta um visualizador 3D de produto ao WooCommerce a partir de um GLB, ou cria os modelos com as fotografias e acrescenta um botão com código QR."
 date: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-28
 author: Jorge Rodríguez
 authorType: person
 keyword: "visualizador 3D WooCommerce"
 cta: "Carrega a fotografia de um produto da tua loja WooCommerce e confirma a pré-visualização gratuita dos ângulos antes de ligares o catálogo inteiro."
 ---
 
-Há duas formas de pôr um visualizador 3D de produto no WooCommerce. Se já tens um GLB, carrega-o com uma extensão de visualizador ou com um elemento model-viewer no modelo da página de produto. Se só tens fotografias, o conector do Easy Render cria os modelos e acrescenta um botão View in your room e um código QR.
+Há duas formas de pôr um visualizador 3D de produto no WooCommerce. Se já tens um GLB, carrega-o com uma extensão de visualizador ou com um elemento model-viewer no modelo da página de produto. Se só tens fotografias, o conector do Easy Render cria os modelos e acrescenta um botão Ver na tua casa e um código QR.
 
 ![Um moinho de café redondo desenhado metade no acabamento creme e cinzento e metade em argila cinzenta mate com uma malha branca, sobre fundo escuro](/blog/illustrations/woocommerce-3d-models/hero.webp "Ilustração, não um resultado do Easy Render: um moinho de café desenhado no acabamento real de um lado e como malha de argila do outro.")
 
@@ -52,11 +52,11 @@ Se ainda não tens modelo, [como criar um modelo 3D](/pt/guias/como-criar-um-mod
 
 ## Como funciona o conector do Easy Render?
 
-O conector WooCommerce do Easy Render transforma as fotografias dos produtos em modelos 3D. Cada produto com um modelo concluído ganha na sua página um botão View in your room e um código QR. Precisa de WordPress 6.0 ou posterior, PHP 7.4 ou posterior, WooCommerce e fotografias de produto servidas por HTTPS. O plugin ainda não está traduzido para português, por isso os botões e os estados aparecem em inglês, tal como neste guia.
+O conector WooCommerce do Easy Render transforma as fotografias dos produtos em modelos 3D. Cada produto com um modelo concluído ganha na sua página um botão Ver na tua casa e um código QR. Precisa de WordPress 6.0 ou posterior, PHP 7.4 ou posterior, WooCommerce e fotografias de produto servidas por HTTPS. O plugin ainda não está traduzido para português, por isso os botões e os estados aparecem em inglês, tal como neste guia.
 
-1. Gera o ZIP do plugin a partir do código-fonte indicado na página do conector do Easy Render, em inglês. Carrega-o em **Plugins → Adicionar plugin → Carregar plugin**, como descreve a [documentação de plugins do WordPress](https://wordpress.org/documentation/article/manage-plugins/), e ativa-o.
-2. Cria uma chave de API na tua conta Easy Render e cola-a em **WooCommerce → 3D & AR**.
-3. Lê o botão antes de clicares. A página conta os produtos publicados que têm uma fotografia HTTPS e ainda não têm modelo, pede o preço ao Easy Render e mostra no botão o número de produtos e o total de créditos.
+1. [Descarrega o ZIP do plugin](/downloads/easyrender-3d.zip). Carrega-o em **Plugins → Adicionar plugin → Carregar plugin**, como descreve a [documentação de plugins do WordPress](https://wordpress.org/documentation/article/manage-plugins/), e ativa-o.
+2. Cria uma chave de API na tua conta Easy Render e cola-a em **WooCommerce → 3D e RA**.
+3. Lê o botão antes de clicares. A página conta os produtos publicados que têm uma fotografia HTTPS e ainda não têm modelo, pede o preço ao Easy Render e mostra no botão o número de produtos e o total de créditos. Para começares devagar, marca **Escolher produtos** e escolhe um: o botão mostra então o preço desse.
 4. Clica. Os produtos seguem em lotes de 100, e o clique leva o total que viste, por isso uma execução que custasse mais é recusada em vez de cobrada.
 5. Acompanha a nova coluna 3D na lista de produtos, onde cada produto mostra o seu estado.
 
@@ -66,19 +66,19 @@ O conector também envia as medidas do produto, o comprimento, a largura e a alt
 
 Os créditos gastam-se quando cada modelo começa a ser construído, nunca antes do teu clique. Um modelo concluído custa {{renderCredits}} créditos, como indicam os [preços do Easy Render](/pt/precos). Enquanto houver trabalho pendente, uma tarefa em segundo plano verifica de cinco em cinco minutos e copia o estado de cada produto para o WooCommerce, por isso podes fechar a página.
 
-| Estado na coluna 3D  | O que significa                                                 | O que fazer                                                                     |
-| -------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 3D ready             | O modelo está concluído e o botão aparece no produto            | Abre a página de produto e verifica o botão e o código QR                       |
-| In progress          | O produto está em fila, em rascunho ou em construção            | Nada; a coluna atualiza-se sozinha                                              |
-| Waiting for credits  | A conta ficou sem créditos durante a execução                   | Junta créditos e volta a clicar no botão                                        |
-| Needs a usable photo | Não foi possível construir um modelo com a fotografia principal | Substitui-a por uma fotografia nítida do produto inteiro contra uma parede lisa |
-| Failed, will retry   | A construção falhou e os créditos foram devolvidos              | Volta a clicar no botão para enviar o produto outra vez                         |
+| Estado na coluna 3D                  | O que significa                                                 | O que fazer                                                                     |
+| ------------------------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 3D pronto                            | O modelo está concluído e o botão aparece no produto            | Abre a página de produto e verifica o botão e o código QR                       |
+| Em curso                             | O produto está em fila, em rascunho ou em construção            | Nada; a coluna atualiza-se sozinha                                              |
+| À espera de créditos                 | A conta ficou sem créditos durante a execução                   | Junta créditos a partir da ligação na página e o produto continua               |
+| Precisa de uma fotografia utilizável | Não foi possível construir um modelo com a fotografia principal | Substitui-a por uma fotografia nítida do produto inteiro contra uma parede lisa |
+| Falhou, vai ser repetido             | A construção falhou e os créditos foram devolvidos              | Volta a clicar no botão para enviar o produto outra vez                         |
 
 ![Página de produto WooCommerce no tema Storefront com a fotografia, o preço, o botão de juntar ao carrinho, um botão View in your room e um código QR](/blog/figures/woocommerce-3d-models/storefront-test.webp "Recorte de uma página de produto WooCommerce no tema Storefront com o conector ativo: a galeria e o carrinho ficam onde estavam, e o botão e o código QR aparecem por baixo do bloco de compra.")
 
 ## O que vê o comprador?
 
-No telemóvel, View in your room abre a página de 3D e realidade aumentada do modelo. A partir daí, um iPhone ou iPad passa para o [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e um Android para o [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), sem instalar nenhuma aplicação. No computador, o comprador lê o código QR para levar a mesma página para o telemóvel.
+No telemóvel, Ver na tua casa abre a página de 3D e realidade aumentada do modelo. A partir daí, um iPhone ou iPad passa para o [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) e um Android para o [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), sem instalar nenhuma aplicação. No computador, o comprador lê o código QR para levar a mesma página para o telemóvel.
 
 Para abrir a mesma página a partir de uma etiqueta ou de uma caixa, cria um código próprio para impressão. [Pôr um código QR com RA num produto](/pt/guias/codigo-qr-realidade-aumentada) explica que endereço vai lá dentro e quanto branco deixar à volta.
 
@@ -113,7 +113,7 @@ Um GLB funciona num visualizador de navegador e alimenta o Scene Viewer do Andro
 
 ### O conector do Easy Render altera a galeria do produto?
 
-Não, deixa a galeria, o preço e o carrinho como estão e acrescenta um botão View in your room e um código QR por baixo do bloco de compra. Os produtos sem modelo concluído não mostram nada de novo. Também podes pôr o botão noutro sítio com um shortcode e o ID do produto.
+Não, deixa a galeria, o preço e o carrinho como estão e acrescenta um botão Ver na tua casa e um código QR por baixo do bloco de compra. Os produtos sem modelo concluído não mostram nada de novo. Também podes pôr o botão noutro sítio com um shortcode e o ID do produto.
 
 ### O que devo verificar antes de processar mais produtos?
 
