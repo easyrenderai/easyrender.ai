@@ -1220,7 +1220,7 @@
       "applied": "Invitación aplicada",
       "hint": "No tienes que escribir nada. Recibes {credits} créditos al verificar tu correo."
     },
-    "feedbackOptOut": "No me escribas para pedirme mi opinión"
+    "feedbackOptOut": "No me escribas correos personales"
   },
   "OAuth": {
     "title": "¿Conectar {client} con Easy Render?",
@@ -2624,7 +2624,7 @@
         },
         "purposes": {
           "title": "2. Finalidades y bases jurídicas",
-          "body": "Las bases de ejecución de un contrato, obligación legal, intereses legítimos y consentimiento descritas a continuación se aplican conforme al RGPD de la UE y a la Ley Orgánica española 3/2018 (LOPDGDD), así como al RGPD del Reino Unido cuando corresponda. Utilizamos los datos de cuenta, archivos subidos y transacciones para prestar el servicio que solicitas, generar y entregar archivos, gestionar créditos y suscripciones y responder a solicitudes de servicio (ejecución de un contrato o medidas solicitadas antes de celebrarlo). Conservamos los registros de facturación exigidos y atendemos requerimientos legales válidos para cumplir obligaciones legales. Aplicamos medidas proporcionadas de seguridad, prevención de abusos, diagnóstico y medición del producto sin cookies por nuestros intereses legítimos en proteger y mejorar el servicio; puedes oponerte al tratamiento basado en esos intereses. También podemos escribir por correo electrónico a los titulares de una cuenta para preguntarles por su experiencia con el servicio, por nuestro interés legítimo en mejorarlo; puedes negarte al crear la cuenta y en cada uno de esos correos. La analítica opcional se basa en el consentimiento cuando es obligatorio, incluido el EEE. Cuando la legislación local permite la analítica sin consentimiento previo, nos basamos en intereses legítimos y ofrecemos un control para rechazarla. No utilizamos tus datos para tomar decisiones con efectos jurídicos o de importancia similar basadas exclusivamente en tratamientos automatizados."
+          "body": "Las bases de ejecución de un contrato, obligación legal, intereses legítimos y consentimiento descritas a continuación se aplican conforme al RGPD de la UE y a la Ley Orgánica española 3/2018 (LOPDGDD), así como al RGPD del Reino Unido cuando corresponda. Utilizamos los datos de cuenta, archivos subidos y transacciones para prestar el servicio que solicitas, generar y entregar archivos, gestionar créditos y suscripciones y responder a solicitudes de servicio (ejecución de un contrato o medidas solicitadas antes de celebrarlo). Conservamos los registros de facturación exigidos y atendemos requerimientos legales válidos para cumplir obligaciones legales. Aplicamos medidas proporcionadas de seguridad, prevención de abusos, diagnóstico y medición del producto sin cookies por nuestros intereses legítimos en proteger y mejorar el servicio; puedes oponerte al tratamiento basado en esos intereses. También podemos escribir por correo electrónico a los titulares de una cuenta para preguntarles por su experiencia con el servicio o ayudarles a usarlo, por nuestro interés legítimo en mejorarlo y en atender a quienes lo usan; puedes negarte al crear la cuenta y en cada uno de esos correos. La analítica opcional se basa en el consentimiento cuando es obligatorio, incluido el EEE. Cuando la legislación local permite la analítica sin consentimiento previo, nos basamos en intereses legítimos y ofrecemos un control para rechazarla. No utilizamos tus datos para tomar decisiones con efectos jurídicos o de importancia similar basadas exclusivamente en tratamientos automatizados."
         },
         "public": {
           "title": "3. Archivos subidos, tratamiento con IA y modelos públicos",
@@ -3239,17 +3239,37 @@
       "body": "Hola, soy Jorge, de Easy Render.\n\nHoy solo una pregunta:\n\nDel 0 al 10, ¿le recomendarías Easy Render a un amigo?\n\nContéstame con el número y ya está.\n\nSi tienes medio minuto más, dime qué le falta para ser un 10. Una sola cosa: la que más te molestó o la que echaste de menos.\n\nUn 10 me alegra el día. Un 4 con un motivo me sirve para toda la semana.\n\nJorge",
       "lang": "es"
     },
+    "preview_second": {
+      "subject": "Mándame la foto",
+      "preheader": "Hoy no pregunto. Hoy me ofrezco.",
+      "body": "Hola, soy Jorge otra vez.\n\nTe pregunté qué no te convenció y no me contestaste. Normal.\n\nHoy no pregunto. Hoy me ofrezco.\n\nResponde con la foto y dime qué esperabas ver. La miro yo y te digo qué haría.\n\nJorge",
+      "lang": "es"
+    },
+    "checkout_second": {
+      "subject": "Por si era una de estas",
+      "preheader": "Tres dudas y tres respuestas cortas.",
+      "body": "Hola, soy Jorge otra vez.\n\nTe pregunté qué te hizo parar. Por si era una de estas tres:\n\n¿Hay que suscribirse? No. Puedes comprar créditos una vez y ya está.\n¿Caducan? No.\n¿Y si el modelo no llega a generarse? Te devolvemos los créditos.\n\nSi era otra cosa, esa es la que me interesa. Cuéntamela.\n\nJorge",
+      "lang": "es"
+    },
+    "first_model_second": {
+      "subject": "Ponlo en el suelo",
+      "preheader": "Tu modelo, en tu casa. Se tarda un minuto.",
+      "body": "Hola, soy Jorge otra vez.\n\nHoy no te pregunto a qué te dedicas. Te propongo una cosa.\n\nAbre tu modelo en el móvil, dale al botón de AR y ponlo en el suelo de tu casa. Da una vuelta alrededor.\n\nY luego dime una sola cosa: ¿se parece al de verdad?\n\nJorge",
+      "ps": "P. D. Tu modelo está aquí:",
+      "action": "abrir mi modelo",
+      "lang": "es"
+    },
     "footer": {
       "reason": "Te escribo porque tienes una cuenta en Easy Render.",
-      "unsubscribe": "No quiero más preguntas"
+      "unsubscribe": "No quiero más correos como este"
     }
   },
   "FeedbackOptOut": {
-    "title": "Dejar de recibir preguntas",
-    "description": "No te escribiremos más para pedirte tu opinión. Los correos sobre tu cuenta y tus modelos te seguirán llegando.",
-    "button": "No recibir más preguntas",
+    "title": "Dejar de recibir estos correos",
+    "description": "No te enviaremos más correos personales. Los correos sobre tu cuenta y tus modelos te seguirán llegando.",
+    "button": "No recibir más correos personales",
     "busy": "Un momento…",
-    "done": "Hecho. No te enviaremos más preguntas.",
+    "done": "Hecho. No te enviaremos más correos personales.",
     "invalidLink": "Este enlace no es válido. Responde al correo y lo arreglamos.",
     "tokenFailed": "No ha funcionado. Prueba otra vez en un momento.",
     "account": "Ir a mi cuenta"
@@ -3950,7 +3970,10 @@
     "preview_followup": "Seguimiento de vista previa",
     "checkout_question": "Pregunta tras un pago sin terminar",
     "first_model_question": "Pregunta tras el primer modelo",
-    "recommend_question": "Pregunta de recomendación"
+    "recommend_question": "Pregunta de recomendación",
+    "preview_second": "Segundo correo tras la vista previa",
+    "checkout_second": "Segundo correo tras un pago sin terminar",
+    "first_model_second": "Segundo correo tras el primer modelo"
   },
   "ModelFeedback": {
     "title": "¿Qué te ha parecido tu modelo 3D?",

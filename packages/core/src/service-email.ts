@@ -11,6 +11,7 @@ import {
   feedbackPurposes,
   feedbackWait,
   isFeedbackPurpose,
+  queueSecondEmail,
 } from './feedback-email';
 import { renderEmailPreview } from './mailing/result-preview';
 import { isSuppressed, lockUser, normalizedEmail, serviceConfig } from './mailing/service-config';
@@ -463,25 +464,30 @@ async function dispatch(entry: ServiceEmailDelivery, fetcher: typeof fetch): Pro
     return;
   }
   const result = await sendResendMail(payload, `service/${entry.id}`, config, fetcher);
-  await db().$transaction(async (tx) => {
+  const now = new Date();
+  const isAccepted = result.status === 'accepted';
+  const isRecorded = await db().$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "ServiceEmailDelivery" WHERE id = ${entry.id} FOR UPDATE`;
     const current = await tx.serviceEmailDelivery.findUnique({ where: { id: entry.id } });
-    if (!current || current.leaseToken !== entry.leaseToken) return;
+    if (!current || current.leaseToken !== entry.leaseToken) return false;
     await tx.serviceEmailDelivery.update({
       where: { id: entry.id },
       data: {
         status: result.status,
         providerId: result.providerId,
-        acceptedAt: result.status === 'accepted' ? new Date() : undefined,
-        nextAttemptAt: new Date(Date.now() + Math.min(60, 2 ** entry.attempts) * 60000),
+        acceptedAt: isAccepted ? now : undefined,
+        nextAttemptAt: new Date(+now + Math.min(60, 2 ** entry.attempts) * 60000),
         leaseToken: null,
         leaseUntil: null,
         payloadEncrypted: result.status === 'retry' ? undefined : null,
-        lastError: result.status === 'accepted' ? null : 'provider_request',
+        lastError: isAccepted ? null : 'provider_request',
       },
     });
     await reconcile(tx, entry.id);
+    return true;
   });
+  // Outside the transaction: it locks the user, which a claim takes before the delivery.
+  if (isAccepted && isRecorded) await queueSecondEmail(entry, now);
 }
 export async function runServiceEmails(
   texts: ServiceEmailTexts,

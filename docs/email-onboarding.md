@@ -81,7 +81,8 @@ Token-bearing pages and endpoints are noindex/no-referrer/no-store and excluded 
 
 ## Feedback emails
 
-Four personal emails signed by Jorge. Each asks something and wants one thing: a reply.
+Seven personal emails signed by Jorge. Each wants one thing: a reply. Four ask a question; three are the
+one second email that may follow three of them.
 
 | Purpose                | Sent                                                   | Does not apply when, at send time                                                               |
 | ---------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
@@ -89,26 +90,40 @@ Four personal emails signed by Jorge. Each asks something and wants one thing: a
 | `checkout_question`    | 24 h after the account opens a checkout (pack or plan) | they paid since then, or have an active subscription                                            |
 | `first_model_question` | 48 h after the account's first finished 3D model       |                                                                                                 |
 | `recommend_question`   | 9 days after that same model                           |                                                                                                 |
+| `preview_second`       | 5 days after Resend accepted `preview_followup`        | they built a model, paid or subscribed; or they ever had a `checkout_question`                  |
+| `checkout_second`      | 5 days after Resend accepted `checkout_question`       | they paid since the checkout behind the first question, or have an active subscription          |
+| `first_model_second`   | 5 days after Resend accepted `first_model_question`    | they deleted that model                                                                         |
 
 An account gets each one once for ever: the dedupe key is the purpose and the user id, and a
 cancelled one is not planned again. "First model" means no other model of the account finished
 before it, deleted ones included, so accounts that already had models are not written to. An email
 more than 48 h late is dropped.
 
-`FEEDBACK_EMAILS_ENABLED=true` turns on the last three, on top of `SERVICE_EMAIL_ENABLED`. While it is
-off nothing is planned, and anything already planned is cancelled when it comes due, so turning it
-back on never releases old questions. `preview_followup` depends only on `SERVICE_EMAIL_ENABLED`.
+**The second email.** It is planned when Resend accepts the first one, not at the trigger, and only when
+that first email carries the current `copyVersion`. `recommend_question` has none. An account gets one
+second email for ever, of whichever pair comes first: when another one comes due after that, it is
+cancelled. If planning it fails, the error is reported and the first email stays recorded as sent.
 
-Checked again right before sending, for all four:
+**Replies are not detected.** An answer goes to the reply address and nothing in the app reads it, so
+the second email still leaves, and the one after a preview says they did not answer. When someone
+replies, mark that customer as contacted in the admin: that is what stops every email in this table,
+the second one included.
+
+`FEEDBACK_EMAILS_ENABLED=true` turns on all but the first, on top of `SERVICE_EMAIL_ENABLED`. While it is
+off nothing is planned, and anything already planned is cancelled when it comes due, so turning it
+back on never releases old ones. `preview_followup` depends only on `SERVICE_EMAIL_ENABLED`, but one
+accepted while the switch is off gets no second email.
+
+Checked again right before sending, for all seven:
 
 - The address is current, verified, allowed and not suppressed, and is not a shop's internal account.
 - The person has not refused (`User.feedbackOptOutAt`) nor left the educational series.
 - Nobody is already dealing with them: a `CustomerContact` marked `contacted` or `snoozed` stops it.
-- At most one of the four per account every 3 days. A second one waits, with its deadline moved by the
+- At most one of the seven per account every 3 days. The next one waits, with its deadline moved by the
   same time. A lock on the user row makes this hold across concurrent workers.
 - The follow-up sent before these rules promised no more emails like it. Deliveries built with the
   current texts carry a `copyVersion`; a sent `preview_followup` without one still binds us, and that
-  account gets none of the other three.
+  account gets none of the others.
 
 **Refusing them.** The sign-up form has an optional, unticked checkbox (LSSI art. 21.2) that covers both
 email and Google sign-up. It is saved with the new account and no request can set it on an existing

@@ -64,6 +64,9 @@ const feedback: FeedbackEmailTexts = {
   checkout_question: letter,
   first_model_question: { ...letter, made: 'Made', madePiece: 'Made {piece}' },
   recommend_question: letter,
+  preview_second: letter,
+  checkout_second: letter,
+  first_model_second: letter,
   footer: { reason: 'You have an account.', unsubscribe: 'Stop' },
 };
 const texts: ServiceEmailTexts = {

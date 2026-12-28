@@ -1220,7 +1220,7 @@
       "applied": "Parrainage appliqué",
       "hint": "Rien à saisir. Tu reçois {credits} crédits dès que tu vérifies ton e-mail."
     },
-    "feedbackOptOut": "Ne m’écris pas pour me demander mon avis"
+    "feedbackOptOut": "Pas d’e-mails personnels, merci"
   },
   "OAuth": {
     "title": "Connecter {client} à Easy Render ?",
@@ -2624,7 +2624,7 @@
         },
         "purposes": {
           "title": "2. Purposes and legal bases",
-          "body": "The contract, legal obligation, legitimate interests and consent bases described below apply under the EU GDPR and Spanish Organic Law 3/2018 (LOPDGDD), and under the UK GDPR where it applies. We use account, upload and transaction data to provide the service you request, generate and deliver files, manage credits and subscriptions, and answer service requests (performance of a contract or steps requested before entering one). We retain required billing records and respond to valid legal demands to meet legal obligations. We use proportionate security, abuse prevention, diagnostics and cookieless product measurement for our legitimate interests in protecting and improving the service; you may object to processing based on those interests. We may also email account holders to ask about their experience with the service, for our legitimate interest in improving it; you can refuse when you create your account and in every one of those emails. Optional analytics use consent where required, including in the EEA. Where local law permits analytics without prior consent, we rely on legitimate interests and offer a rejection control. We do not use your data for decisions that produce legal or similarly significant effects solely through automated processing."
+          "body": "The contract, legal obligation, legitimate interests and consent bases described below apply under the EU GDPR and Spanish Organic Law 3/2018 (LOPDGDD), and under the UK GDPR where it applies. We use account, upload and transaction data to provide the service you request, generate and deliver files, manage credits and subscriptions, and answer service requests (performance of a contract or steps requested before entering one). We retain required billing records and respond to valid legal demands to meet legal obligations. We use proportionate security, abuse prevention, diagnostics and cookieless product measurement for our legitimate interests in protecting and improving the service; you may object to processing based on those interests. We may also email account holders to ask about their experience with the service or help them use it, for our legitimate interest in improving it and supporting the people who use it; you can refuse when you create your account and in every one of those emails. Optional analytics use consent where required, including in the EEA. Where local law permits analytics without prior consent, we rely on legitimate interests and offer a rejection control. We do not use your data for decisions that produce legal or similarly significant effects solely through automated processing."
         },
         "public": {
           "title": "3. Uploads, AI processing and public models",
@@ -3133,17 +3133,37 @@
       "body": "Bonjour, moi c’est Jorge, d’Easy Render.\n\nAujourd’hui, une seule question :\n\nDe 0 à 10, tu recommanderais Easy Render à un ami ?\n\nRéponds-moi avec ta note, et c’est tout.\n\nSi tu as encore trente secondes, dis-moi ce qu’il manque pour arriver à 10. Une seule chose : ce que tu as trouvé le plus agaçant, ou ce qui t’a manqué.\n\nUn 10 me met de bonne humeur pour la journée. Un 4 avec une raison me sert toute la semaine.\n\nJorge",
       "lang": "fr"
     },
+    "preview_second": {
+      "subject": "Envoie-moi la photo",
+      "preheader": "Aujourd’hui, pas de question. Un coup de main.",
+      "body": "Bonjour, c’est encore Jorge.\n\nJe t’ai demandé ce qui avait coincé et tu ne m’as pas répondu. Normal.\n\nAujourd’hui, pas de question. Un coup de main.\n\nRéponds avec la photo et dis-moi ce que tu espérais voir. Je la regarde moi-même et je te dis ce que je ferais.\n\nJorge",
+      "lang": "fr"
+    },
+    "checkout_second": {
+      "subject": "Au cas où ce serait ça",
+      "preheader": "Trois questions, trois réponses courtes.",
+      "body": "Bonjour, c’est encore Jorge.\n\nJe t’ai demandé ce qui s’était passé. Au cas où ce serait l’une de ces trois questions :\n\nIl faut s’abonner ? Non. Tu peux acheter des crédits une fois, et c’est tout.\nIls expirent ? Non.\nEt si le modèle n’arrive pas à être créé ? On te rend les crédits.\n\nSi c’était autre chose, c’est justement ça qui m’intéresse. Raconte-moi.\n\nJorge",
+      "lang": "fr"
+    },
+    "first_model_second": {
+      "subject": "Pose-le par terre",
+      "preheader": "Ton modèle, chez toi. Ça prend une minute.",
+      "body": "Bonjour, c’est encore Jorge.\n\nAujourd’hui, je ne te demande pas ce que tu fais dans la vie. Je te propose un truc.\n\nOuvre ton modèle sur ton téléphone, touche le bouton de réalité augmentée et pose-le par terre, chez toi. Fais-en le tour.\n\nEt ensuite, dis-moi une seule chose : est-ce qu’il ressemble au vrai ?\n\nJorge",
+      "ps": "P.-S. Ton modèle est ici :",
+      "action": "ouvrir mon modèle",
+      "lang": "fr"
+    },
     "footer": {
       "reason": "Je t’écris parce que tu as un compte Easy Render.",
-      "unsubscribe": "Je ne veux plus recevoir de questions"
+      "unsubscribe": "Je ne veux plus recevoir ce genre d’e-mails"
     }
   },
   "FeedbackOptOut": {
-    "title": "Ne plus recevoir de questions",
-    "description": "Nous ne t’écrirons plus pour te demander ton avis. Les e-mails sur ton compte et tes modèles continueront d’arriver.",
-    "button": "Ne plus recevoir de questions",
+    "title": "Ne plus recevoir ces e-mails",
+    "description": "Nous ne t’enverrons plus d’e-mails personnels. Tu recevras toujours ceux qui concernent ton compte et tes modèles.",
+    "button": "Ne plus recevoir d’e-mails personnels",
     "busy": "Un instant…",
-    "done": "C’est fait. Nous ne t’enverrons plus de questions.",
+    "done": "C’est fait. Nous ne t’enverrons plus d’e-mails personnels.",
     "invalidLink": "Ce lien n’est pas valide. Réponds à l’e-mail et nous nous en occupons.",
     "tokenFailed": "Ça n’a pas marché. Réessaie dans un instant.",
     "account": "Aller à mon compte"
@@ -3573,7 +3593,10 @@
     "preview_followup": "Relance après aperçu",
     "checkout_question": "Question après un paiement inachevé",
     "first_model_question": "Question après le premier modèle",
-    "recommend_question": "Question de recommandation"
+    "recommend_question": "Question de recommandation",
+    "preview_second": "Deuxième e-mail après l’aperçu",
+    "checkout_second": "Deuxième e-mail après un paiement inachevé",
+    "first_model_second": "Deuxième e-mail après le premier modèle"
   },
   "ModelFeedback": {
     "title": "Que penses-tu de ton modèle 3D ?",

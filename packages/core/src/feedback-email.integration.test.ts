@@ -86,6 +86,15 @@ const feedback: FeedbackEmailTexts = {
     madePiece: 'You made the model {piece}.',
   },
   recommend_question: { ...copy, subject: 'Recommend', body: 'From 0 to 10?' },
+  preview_second: { ...copy, subject: 'Preview again', body: 'Send me the photo.' },
+  checkout_second: { ...copy, subject: 'Checkout again', body: 'Was it one of these?' },
+  first_model_second: {
+    ...copy,
+    subject: 'First model again',
+    body: 'Put it on the floor.',
+    ps: 'P.S. Your model:',
+    action: 'open my model',
+  },
   footer: { reason: 'You have an account.', unsubscribe: 'No more questions' },
 };
 const language = { render_ready: service, render_failed: service, ...feedback };
@@ -105,6 +114,12 @@ const ids: string[] = [];
 const at = (ms: number) => vi.setSystemTime(new Date(+now + ms));
 const run = async () => {
   for (const userId of ids) await runServiceEmails(texts, provider, { userId });
+};
+const runDaily = async (from: number, to: number) => {
+  for (let day = from; day <= to; day++) {
+    at(day * DAY);
+    await run();
+  }
 };
 const subjects = () => sent.map((mail) => mail.subject);
 
@@ -248,7 +263,7 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
       expect(await statuses(refunded.id)).toEqual({ checkout_question: 'cancelled' });
       expect(await statuses(subscribed.id)).toEqual({ checkout_question: 'cancelled' });
       // A purchase from before this checkout does not answer why this one was left.
-      expect(await statuses(earlier.id)).toEqual({ checkout_question: 'accepted' });
+      expect(await statuses(earlier.id)).toMatchObject({ checkout_question: 'accepted' });
     });
 
     it('never costs a checkout when the email cannot be planned', async () => {
@@ -368,6 +383,8 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
         'accepted',
         'queued',
         'queued',
+        // The second email of the pair, planned for five days later.
+        'queued',
       ]);
     });
 
@@ -380,7 +397,7 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
       expect(await statuses(user.id)).toEqual({ checkout_question: 'retry' });
       at(DAY + HOUR);
       await run();
-      expect(await statuses(user.id)).toEqual({ checkout_question: 'accepted' });
+      expect(await statuses(user.id)).toMatchObject({ checkout_question: 'accepted' });
     });
 
     it('asks about the checkout instead of the preview', async () => {
@@ -407,6 +424,269 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
       at(DAY);
       await run();
       expect(subjects()).toEqual(['Preview']);
+    });
+  });
+
+  describe('the one second email', () => {
+    /** Sends the first email of a pair and returns when Resend took it. */
+    async function askFirst(purpose: 'preview' | 'checkout' | 'first_model', userId: string) {
+      const start = Date.now();
+      const model =
+        purpose === 'checkout'
+          ? null
+          : await render(userId, purpose === 'preview' ? 'preview_ready' : 'ready');
+      if (purpose === 'preview') await queuePreviewFollowup(model?.id ?? '');
+      else if (purpose === 'first_model') await queueFirstModelQuestions(model?.id ?? '');
+      else await queueCheckoutQuestion(userId);
+      vi.setSystemTime(start + (purpose === 'first_model' ? 2 : 1) * DAY + 5 * HOUR);
+      await run();
+      return { sentAt: Date.now(), renderId: model?.id ?? null };
+    }
+
+    it.each([
+      ['preview', 'preview_followup', 'Preview'],
+      ['checkout', 'checkout_question', 'Checkout'],
+      ['first_model', 'first_model_question', 'First model'],
+    ] as const)(
+      'leaves five days after the first one was accepted, in its language: %s',
+      async (pair, first, subject) => {
+        const user = await account();
+        await db().user.update({ where: { id: user.id }, data: { landing_path: '/es/precios' } });
+        const { sentAt, renderId } = await askFirst(pair, user.id);
+        expect(await statuses(user.id)).toMatchObject({ [first]: 'accepted' });
+        expect(await delivery(user.id, `${pair}_second`)).toMatchObject({
+          status: 'queued',
+          locale: 'es',
+          renderId,
+          nextAttemptAt: new Date(sentAt + 5 * DAY),
+          expiresAt: new Date(sentAt + 7 * DAY),
+        });
+        vi.setSystemTime(sentAt + 5 * DAY - 1000);
+        await run();
+        expect(subjects()).toEqual([subject]);
+        vi.setSystemTime(sentAt + 5 * DAY);
+        await run();
+        expect(subjects()).toEqual([subject, `${subject} again`]);
+        // One link to the model in the email about it; in the others, only the way out.
+        const links = [...sent[1].html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+        expect(links).toHaveLength(pair === 'first_model' ? 2 : 1);
+        expect(links.at(-1)).toContain('/email/feedback?token=');
+        if (pair === 'first_model')
+          expect(sent[1].text).toContain(
+            `P.S. Your model:\nhttps://example.com/account?next=${encodeURIComponent(`/r/${renderId}`)}&locale=es`,
+          );
+        vi.setSystemTime(sentAt + 60 * DAY);
+        await run();
+        expect(sent).toHaveLength(2);
+      },
+    );
+
+    it('does not follow the recommendation question', async () => {
+      const user = await account();
+      await queueFirstModelQuestions((await render(user.id, 'ready')).id);
+      await db().serviceEmailDelivery.update({
+        where: { dedupeKey: `first_model_question:${user.id}` },
+        data: { status: 'cancelled' },
+      });
+      at(9 * DAY);
+      await run();
+      expect(await statuses(user.id)).toEqual({
+        first_model_question: 'cancelled',
+        recommend_question: 'accepted',
+      });
+    });
+
+    it('is planned only once the first one is accepted, and only if it had these texts', async () => {
+      const user = await account();
+      await queueCheckoutQuestion(user.id);
+      provider.mockResolvedValueOnce(new Response(null, { status: 503 }));
+      at(DAY);
+      await run();
+      expect(await statuses(user.id)).toEqual({ checkout_question: 'retry' });
+      // Written before these rules, sent after them.
+      await db().serviceEmailDelivery.update({
+        where: { dedupeKey: `checkout_question:${user.id}` },
+        data: { copyVersion: null },
+      });
+      at(DAY + HOUR);
+      await run();
+      expect(await statuses(user.id)).toEqual({ checkout_question: 'accepted' });
+    });
+
+    it('is off with the switch, the one after a preview included', async () => {
+      const [before, after] = [await account(), await account()];
+      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', '');
+      await askFirst('preview', before.id);
+      expect(await statuses(before.id)).toEqual({ preview_followup: 'accepted' });
+      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', 'true');
+      const { sentAt } = await askFirst('preview', after.id);
+      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', '');
+      vi.setSystemTime(sentAt + 5 * DAY);
+      await run();
+      expect(await statuses(after.id)).toEqual({
+        preview_followup: 'accepted',
+        preview_second: 'cancelled',
+      });
+    });
+
+    it.each([
+      ['preview', 'built', (id: string) => render(id, 'ready')],
+      ['preview', 'paid', (id: string) => pay(id)],
+      ['preview', 'reached a checkout', (id: string) => queueCheckoutQuestion(id)],
+      ['checkout', 'paid', (id: string) => pay(id, 'refunded')],
+      [
+        'checkout',
+        'subscribed',
+        (id: string) =>
+          db().user.update({ where: { id }, data: { subscriptionStatus: 'trialing' } }),
+      ],
+      [
+        'first_model',
+        'deleted it',
+        (userId: string) =>
+          db().render.updateMany({ where: { userId }, data: { deletedAt: new Date() } }),
+      ],
+      ['first_model', 'got a reply', (id: string) => contact(id, 'contacted')],
+      ['checkout', 'refused', (id: string) => optOutOfFeedback(makeFeedbackToken(id, secret))],
+    ] as const)('is cancelled when they no longer need it: %s, %s', async (pair, _why, change) => {
+      const user = await account();
+      const { sentAt } = await askFirst(pair, user.id);
+      vi.setSystemTime(sentAt + 4.5 * DAY);
+      await change(user.id);
+      vi.setSystemTime(sentAt + 5 * DAY);
+      await run();
+      expect(await statuses(user.id)).toMatchObject({ [`${pair}_second`]: 'cancelled' });
+      expect(sent).toHaveLength(1);
+    });
+
+    it('counts a payment made between the checkout and the first question', async () => {
+      const user = await account();
+      await queueCheckoutQuestion(user.id);
+      at(DAY);
+      await run();
+      // Recorded late: the money moved before the question left.
+      const purchase = await pay(user.id);
+      await db().purchase.update({
+        where: { id: purchase.id },
+        data: { paidAt: new Date(+now + HOUR) },
+      });
+      at(6 * DAY);
+      await run();
+      expect(await statuses(user.id)).toMatchObject({ checkout_second: 'cancelled' });
+    });
+
+    it('still goes to a buyer who left a later checkout', async () => {
+      const user = await account();
+      await pay(user.id);
+      at(HOUR);
+      const { sentAt } = await askFirst('checkout', user.id);
+      vi.setSystemTime(sentAt + 5 * DAY);
+      await run();
+      expect(subjects()).toEqual(['Checkout', 'Checkout again']);
+    });
+
+    it('is dropped when it is more than two days late', async () => {
+      const user = await account();
+      const { sentAt } = await askFirst('checkout', user.id);
+      vi.setSystemTime(sentAt + 7 * DAY + 1000);
+      await run();
+      expect(await statuses(user.id)).toMatchObject({ checkout_second: 'cancelled' });
+      expect(sent).toHaveLength(1);
+    });
+
+    it('happens once per account for ever: the first to leave cancels the others', async () => {
+      const user = await account();
+      await queueFirstModelQuestions((await render(user.id, 'ready')).id);
+      await runDaily(1, 4);
+      await queueCheckoutQuestion(user.id);
+      await runDaily(5, 20);
+      expect(subjects()).toEqual(['First model', 'Checkout', 'First model again', 'Recommend']);
+      expect(await statuses(user.id)).toMatchObject({
+        first_model_second: 'accepted',
+        checkout_second: 'cancelled',
+      });
+    });
+
+    it('leaves room for another one when the first planned is cancelled', async () => {
+      const user = await account();
+      const model = await render(user.id, 'ready');
+      await queueFirstModelQuestions(model.id);
+      at(2 * DAY);
+      await run();
+      await queueCheckoutQuestion(user.id);
+      await db().render.update({ where: { id: model.id }, data: { deletedAt: new Date() } });
+      await runDaily(3, 20);
+      expect(await statuses(user.id)).toMatchObject({
+        first_model_second: 'cancelled',
+        checkout_second: 'accepted',
+      });
+    });
+
+    it('sends one of two due together from concurrent runs, and cancels the other', async () => {
+      const users = [await account(), await account(), await account()];
+      for (const user of users) await queueFirstModelQuestions((await render(user.id, 'ready')).id);
+      at(2 * DAY);
+      await run();
+      for (const user of users) await queueCheckoutQuestion(user.id);
+      await runDaily(3, 5);
+      at(8.5 * DAY);
+      await db().serviceEmailDelivery.updateMany({
+        where: { userId: { in: ids }, purpose: { in: ['first_model_second', 'checkout_second'] } },
+        data: { nextAttemptAt: new Date(), expiresAt: new Date(Date.now() + DAY) },
+      });
+      sent.length = 0;
+      await Promise.all([run(), run(), run(), run()]);
+      expect(sent).toHaveLength(users.length);
+      for (const user of users) {
+        const { first_model_second, checkout_second } = await statuses(user.id);
+        expect([first_model_second, checkout_second].sort()).toEqual(['accepted', 'cancelled']);
+      }
+    });
+
+    it('waits for another worker that is claiming one for the same account', async () => {
+      const user = await account();
+      await queueFirstModelQuestions((await render(user.id, 'ready')).id);
+      at(2 * DAY);
+      await run();
+      await queueCheckoutQuestion(user.id);
+      await runDaily(3, 5);
+      at(8.5 * DAY);
+      await db().serviceEmailDelivery.update({
+        where: { dedupeKey: `first_model_second:${user.id}` },
+        data: { nextAttemptAt: new Date(), expiresAt: new Date(Date.now() + DAY) },
+      });
+      sent.length = 0;
+      let running: Promise<void> | undefined;
+      await db().$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "user" WHERE id = ${user.id} FOR UPDATE`;
+        running = run();
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        await tx.serviceEmailDelivery.update({
+          where: { dedupeKey: `checkout_second:${user.id}` },
+          data: {
+            status: 'sending',
+            firstAttemptAt: new Date(),
+            leaseUntil: new Date(Date.now() + HOUR),
+          },
+        });
+      });
+      await running;
+      expect(sent).toHaveLength(0);
+      expect(await statuses(user.id)).toMatchObject({ first_model_second: 'cancelled' });
+    });
+
+    it('never undoes the first email when the second cannot be planned', async () => {
+      const user = await account();
+      await queueCheckoutQuestion(user.id);
+      vi.spyOn(db().serviceEmailDelivery, 'createMany').mockRejectedValue(new Error('Down'));
+      at(DAY);
+      await run();
+      expect(await statuses(user.id)).toEqual({ checkout_question: 'accepted' });
+      expect(mocks.report).toHaveBeenCalledOnce();
+      expect(JSON.stringify(mocks.report.mock.calls)).not.toContain(user.email);
+      at(2 * DAY);
+      await run();
+      expect(sent).toHaveLength(1);
     });
   });
 
@@ -554,6 +834,7 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
       expect(refusedAt).toEqual(new Date());
       expect(await statuses(user.id)).toEqual({
         first_model_question: 'accepted',
+        first_model_second: 'cancelled',
         recommend_question: 'cancelled',
       });
 

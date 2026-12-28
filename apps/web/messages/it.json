@@ -1220,7 +1220,7 @@
       "applied": "Invito applicato",
       "hint": "Non devi inserire nulla. Ricevi {credits} crediti quando verifichi la tua email."
     },
-    "feedbackOptOut": "Non scrivermi per chiedere la mia opinione"
+    "feedbackOptOut": "Non mandarmi email personali"
   },
   "OAuth": {
     "title": "Collegare {client} a Easy Render?",
@@ -2624,7 +2624,7 @@
         },
         "purposes": {
           "title": "2. Purposes and legal bases",
-          "body": "The contract, legal obligation, legitimate interests and consent bases described below apply under the EU GDPR and Spanish Organic Law 3/2018 (LOPDGDD), and under the UK GDPR where it applies. We use account, upload and transaction data to provide the service you request, generate and deliver files, manage credits and subscriptions, and answer service requests (performance of a contract or steps requested before entering one). We retain required billing records and respond to valid legal demands to meet legal obligations. We use proportionate security, abuse prevention, diagnostics and cookieless product measurement for our legitimate interests in protecting and improving the service; you may object to processing based on those interests. We may also email account holders to ask about their experience with the service, for our legitimate interest in improving it; you can refuse when you create your account and in every one of those emails. Optional analytics use consent where required, including in the EEA. Where local law permits analytics without prior consent, we rely on legitimate interests and offer a rejection control. We do not use your data for decisions that produce legal or similarly significant effects solely through automated processing."
+          "body": "The contract, legal obligation, legitimate interests and consent bases described below apply under the EU GDPR and Spanish Organic Law 3/2018 (LOPDGDD), and under the UK GDPR where it applies. We use account, upload and transaction data to provide the service you request, generate and deliver files, manage credits and subscriptions, and answer service requests (performance of a contract or steps requested before entering one). We retain required billing records and respond to valid legal demands to meet legal obligations. We use proportionate security, abuse prevention, diagnostics and cookieless product measurement for our legitimate interests in protecting and improving the service; you may object to processing based on those interests. We may also email account holders to ask about their experience with the service or help them use it, for our legitimate interest in improving it and supporting the people who use it; you can refuse when you create your account and in every one of those emails. Optional analytics use consent where required, including in the EEA. Where local law permits analytics without prior consent, we rely on legitimate interests and offer a rejection control. We do not use your data for decisions that produce legal or similarly significant effects solely through automated processing."
         },
         "public": {
           "title": "3. Uploads, AI processing and public models",
@@ -3133,17 +3133,37 @@
       "body": "Ciao, sono Jorge di Easy Render.\n\nOggi solo una domanda:\n\nDa 0 a 10, quanto consiglieresti Easy Render a un amico?\n\nRispondimi con il numero e siamo a posto.\n\nSe hai ancora mezzo minuto, dimmi cosa manca per arrivare a 10. Una cosa sola: quella che ti ha dato più fastidio o quella che ti è mancata.\n\nUn 10 mi mette di buonumore per tutto il giorno. Un 4 con un motivo mi è utile per tutta la settimana.\n\nJorge",
       "lang": "it"
     },
+    "preview_second": {
+      "subject": "Mandami la foto",
+      "preheader": "Oggi niente domande. Oggi ti do una mano.",
+      "body": "Ciao, sono di nuovo Jorge.\n\nTi ho chiesto cosa non ti ha convinto e non mi hai risposto. Ci sta.\n\nOggi niente domande. Oggi ti do una mano.\n\nRispondi con la foto e dimmi cosa ti aspettavi di vedere. La guardo io e ti dico cosa farei.\n\nJorge",
+      "lang": "it"
+    },
+    "checkout_second": {
+      "subject": "Nel caso fosse una di queste",
+      "preheader": "Tre dubbi, tre risposte brevi.",
+      "body": "Ciao, sono di nuovo Jorge.\n\nTi ho chiesto cosa ti ha fermato. Nel caso fosse una di queste tre cose:\n\nBisogna abbonarsi? No. Puoi comprare crediti una volta e basta.\nScadono? No.\nE se il modello non viene generato? Ti restituiamo i crediti.\n\nSe era altro, è proprio quello che mi interessa. Raccontamelo.\n\nJorge",
+      "lang": "it"
+    },
+    "first_model_second": {
+      "subject": "Mettilo sul pavimento",
+      "preheader": "Il tuo modello, a casa tua. Ci vuole un minuto.",
+      "body": "Ciao, sono di nuovo Jorge.\n\nOggi non ti chiedo di cosa ti occupi. Ti propongo una cosa.\n\nApri il tuo modello sul telefono, tocca il pulsante della realtà aumentata e mettilo sul pavimento di casa. Giraci intorno.\n\nPoi dimmi una cosa sola: somiglia a quello vero?\n\nJorge",
+      "ps": "P.S. Il tuo modello è qui:",
+      "action": "apri il mio modello",
+      "lang": "it"
+    },
     "footer": {
       "reason": "Ti scrivo perché hai un account Easy Render.",
-      "unsubscribe": "Basta domande, grazie"
+      "unsubscribe": "Basta email come questa, grazie"
     }
   },
   "FeedbackOptOut": {
-    "title": "Non ricevere più domande",
-    "description": "Non ti scriveremo più per chiederti la tua opinione. Le email sul tuo account e sui tuoi modelli continueranno ad arrivare.",
-    "button": "Non ricevere più domande",
+    "title": "Non ricevere più queste email",
+    "description": "Non ti invieremo più email personali. Continuerai a ricevere quelle sul tuo account e sui tuoi modelli.",
+    "button": "Non ricevere più email personali",
     "busy": "Un momento…",
-    "done": "Fatto. Non ti invieremo altre domande.",
+    "done": "Fatto. Non ti invieremo più email personali.",
     "invalidLink": "Questo link non è valido. Rispondi all’email e ci pensiamo noi.",
     "tokenFailed": "Non ha funzionato. Riprova tra un momento.",
     "account": "Vai al mio account"
@@ -3573,7 +3593,10 @@
     "preview_followup": "Follow-up dell’anteprima",
     "checkout_question": "Domanda dopo un pagamento non completato",
     "first_model_question": "Domanda dopo il primo modello",
-    "recommend_question": "Domanda di raccomandazione"
+    "recommend_question": "Domanda di raccomandazione",
+    "preview_second": "Seconda email dopo l’anteprima",
+    "checkout_second": "Seconda email dopo un pagamento non completato",
+    "first_model_second": "Seconda email dopo il primo modello"
   },
   "ModelFeedback": {
     "title": "Come è venuto il tuo modello 3D?",

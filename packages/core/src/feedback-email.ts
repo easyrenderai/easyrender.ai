@@ -8,19 +8,23 @@ import { labelPiece } from './mailing/piece-label';
 import { makeFeedbackToken, readFeedbackToken } from './mailing/security';
 import { lockUser, type ServiceMailConfig, serviceConfig } from './mailing/service-config';
 import { type MailPayload, outreachSender, resendRecipientAllowed } from './mailing/transport';
+import { reportError } from './report';
 import { accountLocale, type ServiceEmailLocale } from './service-email-locale';
 
 /**
- * Personal emails signed by Jorge that ask one question and want one reply. An account gets each of
- * them once at most, never two within `SPACING`, and can refuse them all at sign-up or from any of
- * them. They travel in the service email queue (`service-email.ts`), which decides again at send
- * time whether they still apply.
+ * Personal emails signed by Jorge that want one reply. An account gets each of them once at most,
+ * one `_second` of any kind at most, never two within `SPACING`, and can refuse them all at sign-up
+ * or from any of them. They travel in the service email queue (`service-email.ts`), which decides
+ * again at send time whether they still apply.
  */
 const FEEDBACK_PURPOSES = [
   'preview_followup',
   'checkout_question',
   'first_model_question',
   'recommend_question',
+  'preview_second',
+  'checkout_second',
+  'first_model_second',
 ] as const;
 export type FeedbackPurpose = (typeof FEEDBACK_PURPOSES)[number];
 export const feedbackPurposes: string[] = [...FEEDBACK_PURPOSES];
@@ -33,6 +37,9 @@ export type FeedbackEmailTexts = {
   checkout_question: FeedbackMailCopy;
   first_model_question: FeedbackMailCopy & { made: string; madePiece: string };
   recommend_question: FeedbackMailCopy;
+  preview_second: FeedbackMailCopy;
+  checkout_second: FeedbackMailCopy;
+  first_model_second: FeedbackMailCopy;
   footer: FeedbackFooterCopy;
 };
 
@@ -43,7 +50,18 @@ const DELAY: Record<FeedbackPurpose, number> = {
   checkout_question: DAY,
   first_model_question: 2 * DAY,
   recommend_question: 9 * DAY,
+  // Counted from the moment Resend accepted the first email of the pair.
+  preview_second: 5 * DAY,
+  checkout_second: 5 * DAY,
+  first_model_second: 5 * DAY,
 };
+/** The email that may come after another one nobody answered. */
+const SECOND = new Map<string, FeedbackPurpose>([
+  ['preview_followup', 'preview_second'],
+  ['checkout_question', 'checkout_second'],
+  ['first_model_question', 'first_model_second'],
+]);
+const SECONDS: string[] = [...SECOND.values()];
 // How late an email may still leave: after this its "the other day" is no longer true.
 const LATEST = 2 * DAY;
 
@@ -53,7 +71,7 @@ const LATEST = 2 * DAY;
  */
 export const FEEDBACK_COPY_VERSION = 'feedback-v1';
 
-/** The three newer questions. Off unless set: nothing is queued and nothing queued is sent. */
+/** All but the preview follow-up. Off unless set: nothing is queued and nothing queued is sent. */
 const areQuestionsEnabled = () => process.env.FEEDBACK_EMAILS_ENABLED === 'true';
 
 type Account = { id: string; email: string; landing_path: string | null };
@@ -140,9 +158,44 @@ export async function queueFirstModelQuestions(renderId: string): Promise<void> 
   ]);
 }
 
+/**
+ * After Resend accepts the first email of a pair, five days later. Not for an email written before
+ * the current texts, which promised to be the last one. A failure here is only reported: the first
+ * email has left, and its delivery must say so.
+ */
+export async function queueSecondEmail(
+  first: Pick<ServiceEmailDelivery, 'userId' | 'purpose' | 'renderId' | 'locale' | 'copyVersion'>,
+  acceptedAt: Date,
+): Promise<void> {
+  const purpose = SECOND.get(first.purpose);
+  if (!purpose || first.copyVersion !== FEEDBACK_COPY_VERSION || !areQuestionsEnabled()) return;
+  try {
+    const user = await db().user.findUnique({ where: { id: first.userId } });
+    if (!user) return;
+    await plan(user, [
+      {
+        purpose,
+        from: acceptedAt,
+        locale: accountLocale(first.locale, user),
+        renderId: first.renderId ?? undefined,
+      },
+    ]);
+  } catch {
+    reportError(new Error('Unable to plan the second feedback email'), { component: 'email' });
+  }
+}
+
 const SUBSCRIBED = ['active', 'trialing', 'past_due'];
 // An attempt that was cancelled never left; any other attempt may have reached the reader.
 const ATTEMPTED = { firstAttemptAt: { not: null }, status: { not: 'cancelled' } };
+
+const hasBuiltModel = async (tx: Prisma.TransactionClient, userId: string) =>
+  Boolean(
+    await tx.render.findFirst({
+      where: { userId, status: { in: ['rendering', 'ready'] } },
+      select: { id: true },
+    }),
+  );
 
 /** Since a moment, a payment counts even when it was refunded later. */
 async function hasPaid(tx: Prisma.TransactionClient, userId: string, since?: Date) {
@@ -198,12 +251,7 @@ export async function feedbackApplies(
       where: { id: entry.renderId ?? '', userId, status: 'preview_ready', deletedAt: null },
       select: { id: true },
     });
-    if (!preview) return false;
-    const model = await tx.render.findFirst({
-      where: { userId, status: { in: ['rendering', 'ready'] } },
-      select: { id: true },
-    });
-    if (model) return false;
+    if (!preview || (await hasBuiltModel(tx, userId))) return false;
     // Someone who reached the payment page is asked about that instead.
     const checkout = await tx.serviceEmailDelivery.findFirst({
       where: {
@@ -227,7 +275,31 @@ export async function feedbackApplies(
   if (promised) return false;
   if (purpose === 'checkout_question')
     return !isSubscribed && !(await hasPaid(tx, userId, entry.createdAt));
-  return true;
+  if (!SECONDS.includes(purpose)) return true;
+
+  // One second email per account for ever. The caller holds the user lock when it claims one, so
+  // of two that come due together the later claim sees the earlier attempt.
+  const another = await tx.serviceEmailDelivery.findFirst({
+    where: { userId, purpose: { in: SECONDS, not: purpose }, ...ATTEMPTED },
+    select: { id: true },
+  });
+  if (another) return false;
+  if (purpose === 'first_model_second')
+    return Boolean(
+      await tx.render.findFirst({
+        where: { id: entry.renderId ?? '', userId, deletedAt: null },
+        select: { id: true },
+      }),
+    );
+  const checkout = await tx.serviceEmailDelivery.findFirst({
+    where: { userId, purpose: 'checkout_question' },
+    select: { createdAt: true },
+  });
+  if (purpose === 'checkout_second')
+    return Boolean(checkout) && !isSubscribed && !(await hasPaid(tx, userId, checkout?.createdAt));
+  return (
+    !checkout && !isSubscribed && !(await hasPaid(tx, userId)) && !(await hasBuiltModel(tx, userId))
+  );
 }
 
 /**
@@ -312,7 +384,7 @@ export function buildFeedbackEmail(
       copy: feedbackCopy(entry.purpose, texts, piece),
       footer: texts.footer,
       actionUrl:
-        entry.purpose === 'preview_followup'
+        entry.purpose === 'preview_followup' || entry.purpose === 'first_model_second'
           ? link('/account', { next: `/r/${entry.renderId}`, locale })
           : link('/credits', { locale }),
       unsubscribeUrl: link('/email/feedback', { token, locale }),

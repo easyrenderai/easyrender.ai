@@ -102,6 +102,9 @@ describe('personal email', () => {
       'checkout_question',
       'first_model_question',
       'recommend_question',
+      'preview_second',
+      'checkout_second',
+      'first_model_second',
     ]) {
       const built = buildFeedbackMailPayload(
         { ...mail, copy: texts[purpose], footer: texts.footer },

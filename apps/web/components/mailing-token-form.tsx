@@ -61,7 +61,11 @@ export function MailingTokenForm({
             <p role="status">{copy.done}</p>
           ) : token ? (
             <form onSubmit={submit}>
-              <Button type="submit" disabled={isBusy}>
+              <Button
+                type="submit"
+                disabled={isBusy}
+                className="h-auto min-h-9 max-w-full whitespace-normal"
+              >
                 {isBusy ? copy.busy : copy.button}
               </Button>
             </form>
