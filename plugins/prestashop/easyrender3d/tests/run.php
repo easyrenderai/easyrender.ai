@@ -216,6 +216,7 @@ check('pending states are detected', Easyrender3dRunner::hasPending(array('build
 // --- links ------------------------------------------------------------------------------------
 $links = Easyrender3dRunner::links('ready', 'r_abc', 'https://easyrender.test/');
 check('a ready product links to the AR page and the QR image', $links['ar'] === 'https://easyrender.test/ar/r_abc' && $links['qr'] === 'https://easyrender.test/api/renders/r_abc/qr', $links);
+check('a ready product links to the 3D viewer in the shop language', Easyrender3dRunner::links('ready', 'r_abc', 'https://easyrender.test', 'es')['embed'] === 'https://easyrender.test/embed/r_abc?lang=es');
 check('a product still building shows no links', Easyrender3dRunner::links('building', 'r_abc', 'https://easyrender.test') === null);
 check('a ready product without a render id shows no links', Easyrender3dRunner::links('ready', null, 'https://easyrender.test') === null);
 

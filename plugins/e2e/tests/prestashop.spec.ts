@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   API_KEY,
   apiRequests,
+  checkModelOpensInPage,
   describePage,
   isImageLoaded,
   resetApi,
@@ -138,7 +139,7 @@ test.describe(`PrestaShop module on a real shop (${VERSION})`, () => {
 
   test('the product page shows "View in your room" and a working QR code', async ({ page }) => {
     await page.goto('/index.php?id_product=1&controller=product');
-    const button = page.locator('.easyrender-ar__button');
+    const button = page.locator('.easyrender-ar__room');
     await expect(button).toBeVisible();
     await expect(button).toHaveText('View in your room');
     await expect(button).toHaveAttribute('href', /^http:\/\/api\.test:4010\/ar\/r_[0-9a-f]+$/);
@@ -156,6 +157,8 @@ test.describe(`PrestaShop module on a real shop (${VERSION})`, () => {
     await page
       .locator('.easyrender-ar')
       .screenshot({ path: `screenshots/prestashop-${VERSION}-5-button-and-qr.png` });
+
+    await checkModelOpensInPage(page, `prestashop-${VERSION}-6-model-in-page`);
 
     // The button opens the AR page.
     const href = (await button.getAttribute('href')) as string;

@@ -4,22 +4,23 @@ Tags: 3d, augmented reality, ar, 3d viewer, product
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Turn your product photos into 3D models. Shoppers see each piece in their own room from a button or a QR code.
+Turn your product photos into 3D models. Shoppers turn each piece in 3D on its page and see it in their own room.
 
 == Description ==
 
-easyrender makes a 3D model from the main photo of each product and adds a "View in your room" button and a QR code to its page.
+easyrender makes a 3D model from the main photo of each product and adds "View in 3D" and "View in your room" buttons and a QR code to its page.
 
 * Pick one product, a few, or the whole catalogue.
 * The button states the number of products and the credits before anything is spent.
+* "View in 3D" opens the model inside the product page. It loads only when the shopper asks for it, so your page stays as fast as before.
 * A shopper on a phone taps the button and sees the piece in their room. A shopper on a computer scans the QR code.
 * The size you typed in WooCommerce is the starting size of the model.
 * A "3D" column in the Products list shows the state of each product.
-* Use the shortcode `[easyrender_ar id="123"]` to show the button anywhere.
+* Use the shortcode `[easyrender_ar id="123"]` to show the buttons anywhere.
 
 In English, Spanish, German, French, Italian and Portuguese.
 
@@ -33,7 +34,7 @@ This plugin connects to easyrender (https://easyrender.ai), the service that mak
 
 * When you open WooCommerce > 3D & AR, and every few minutes while models are being made, it sends your API key and your shop's domain to read the price, your balance and the state of your products.
 * When you press the generate button, it sends the ID, name, main photo address and dimensions of the products you chose.
-* On the page of a product with a finished model, the shopper's browser loads the QR code image from easyrender.ai. The button opens a page on easyrender.ai.
+* On the page of a product with a finished model, the shopper's browser loads the QR code image from easyrender.ai. "View in 3D" loads the model from easyrender.ai inside the page, only after the click, and "View in your room" opens a page on easyrender.ai.
 * When you delete the plugin, it asks the service to forget your shop's product list.
 
 Terms: https://easyrender.ai/terms
@@ -61,6 +62,10 @@ Yes. Choose "Generate 3D" under the product's name in the Products list, or tick
 The products you sent wait, and go on when you add credits.
 
 == Changelog ==
+
+= 0.3.0 =
+* "View in 3D" opens the model inside the product page.
+* The shortcode brings its own styles, so it looks right on any page.
 
 = 0.2.0 =
 * Pick products from the plugin page, from the Products list, or with a bulk action.

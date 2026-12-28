@@ -78,6 +78,8 @@ Credits are spent as each model starts building, never before your click. A fini
 
 ## What does the shopper see?
 
+View in 3D opens the model inside the product page, where the shopper turns it and zooms in. It loads only after the click, so the page doesn’t get slower.
+
 On a phone, View in your room opens the model’s 3D and AR page. From there an iPhone or iPad hands over to [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) and an Android phone to [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), with no app to install. On a computer, the shopper scans the QR code to carry the same page to a phone.
 
 To put the same page on a hang tag or a box, make a code for print. [Putting an AR QR code on a product](/learn/ar-qr-code) explains which address goes inside and how much white to leave around it.

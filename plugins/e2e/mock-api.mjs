@@ -1,7 +1,7 @@
 // A stand-in for easyrender's catalogue API, for the plugin end-to-end checks.
 //
-// It speaks the same contract as apps/web (`/api/catalog`, `/api/catalog/quote`, the AR page and the
-// QR image) and moves each product queued -> drafting -> building -> ready by the clock, so the real
+// It speaks the same contract as apps/web (`/api/catalog`, `/api/catalog/quote`, the AR page, the framed 3D
+// viewer and the QR image) and moves each product queued -> drafting -> building -> ready by the clock, so the real
 // plugins can be driven without Replicate, storage or a database. It does not generate models.
 // The shapes come from packages/core/src/catalog.ts; change both together.
 
@@ -122,6 +122,14 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     return res.end(
       `<!doctype html><title>AR ${ar[1]}</title><h1>View in your room</h1><p>${ar[1]}</p>`,
+    );
+  }
+
+  const embed = path.match(/^\/embed\/([A-Za-z0-9_-]+)$/);
+  if (embed) {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end(
+      `<!doctype html><title>3D ${embed[1]}</title><h1>3D ${url.searchParams.get('lang')}</h1>`,
     );
   }
 

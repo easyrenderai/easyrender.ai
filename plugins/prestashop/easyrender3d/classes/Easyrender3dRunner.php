@@ -208,7 +208,7 @@ class Easyrender3dRunner
     }
 
     /** The AR page and QR URLs of a product with a finished model, else null. */
-    public static function links($state, $renderId, $base)
+    public static function links($state, $renderId, $base, $lang = 'en')
     {
         if ($state !== 'ready' || $renderId === null || $renderId === '') {
             return null;
@@ -217,6 +217,7 @@ class Easyrender3dRunner
 
         return array(
             'ar' => $base . '/ar/' . rawurlencode($renderId),
+            'embed' => $base . '/embed/' . rawurlencode($renderId) . '?lang=' . rawurlencode($lang),
             'qr' => $base . '/api/renders/' . rawurlencode($renderId) . '/qr',
         );
     }

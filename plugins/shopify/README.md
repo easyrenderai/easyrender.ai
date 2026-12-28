@@ -2,8 +2,9 @@
 
 A merchant installs the app, buys credits through Shopify, and clicks one button to generate a 3D model
 of every product in the catalogue. No easyrender sign-up is needed; an existing easyrender customer may
-connect their account and use the credits on it. Finished models show a "View in your room" button and a QR
-code on the product page; scanning the code or tapping the button opens the model in AR on the
+connect their account and use the credits on it. Finished models show "View in 3D" and "View in your room"
+buttons and a QR code on the product page. "View in 3D" opens the model inside the page (a frame of
+`easyrender.ai/embed/{id}`); scanning the code or tapping the button opens the model in AR on the
 shopper's phone.
 
 ## How it is built
@@ -98,6 +99,8 @@ reports no errors. Its one finding is a `RemoteAsset` warning for the QR image s
   or Android Chrome.
 - The `app/uninstalled` cleanup against a real uninstall (it is tested in `packages/core` with
   Shopify's API faked; a real uninstall would also remove the link to the easyrender account).
+- "View in 3D" in the theme block: the same script runs on real WooCommerce and PrestaShop shops, not yet
+  on a Shopify store.
 - A live storefront: the dev-store products were not published to the Online Store.
 
 ## Not in this version

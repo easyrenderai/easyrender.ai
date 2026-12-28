@@ -1,7 +1,7 @@
 # easyrender 3D & AR for PrestaShop
 
-Turns a PrestaShop catalogue into 3D models in one click, and puts a "View in your room" button and
-a QR code on each product page. A shopper on a phone taps the button and sees the product in their
+Turns a PrestaShop catalogue into 3D models in one click, and puts "View in 3D" and "View in your room"
+buttons and a QR code on each product page. "View in 3D" opens the model inside the page. A shopper on a phone taps the button and sees the product in their
 own room (Android Scene Viewer, iPhone Quick Look). A shopper on a computer scans the QR code.
 
 The module holds no generation logic. It sends products to the shared easyrender catalogue API
@@ -17,7 +17,7 @@ back, and shows the AR links. Credits are the only unit and are charged by easyr
 4. The button reads "Generate 3D for N products (C credits)". The price is shown before anything is charged.
    Keep the whole catalogue or choose some products first; the page shows the balance, how many models
    it covers and a link to add credits. Click it. Products are sent in batches of 100 and the page follows their progress.
-5. A product page shows the button and QR code once its model is ready.
+5. A product page shows the buttons and QR code once its model is ready.
 
 Optional: the Configure page shows a background-sync URL. Call it from a cron job (every 5 to 10
 minutes) so finished models appear on product pages even when nobody has the Configure page open.
@@ -35,7 +35,7 @@ Portuguese strings are in `translations/`.
   `easyrender3d_product` table, and the cron token.
 - `controllers/admin/AdminEasyrender3dAjaxController.php`: answers the Configure page (PrestaShop
   checks the admin token). `controllers/front/cron.php`: the token-protected sync URL.
-- `hookDisplayProductAdditionalInfo`: the button and QR code, only for products with a ready model.
+- `hookDisplayProductAdditionalInfo`: the buttons and QR code, only for products with a ready model.
 
 ## Tests
 

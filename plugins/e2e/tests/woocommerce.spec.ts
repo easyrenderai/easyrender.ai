@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { API_KEY, apiRequests, isImageLoaded, resetApi, setBalance, shot } from './helpers';
+import {
+  API_KEY,
+  apiRequests,
+  checkModelOpensInPage,
+  isImageLoaded,
+  resetApi,
+  setBalance,
+  shot,
+} from './helpers';
 
 const THEME = process.env.THEME ?? 'storefront';
 
@@ -105,7 +113,7 @@ test.describe(`WooCommerce plugin on a real shop (${THEME} theme)`, () => {
     await page.goto('/?product=oak-chair');
     // One block, not one per placement.
     await expect(page.locator('.easyrender-ar')).toHaveCount(1);
-    const button = page.locator('.easyrender-ar__button');
+    const button = page.locator('.easyrender-ar__room');
     await expect(button).toBeVisible();
     await expect(button).toHaveText('View in your room');
     await expect(button).toHaveAttribute('href', /^http:\/\/api\.test:4010\/ar\/r_[0-9a-f]+$/);
@@ -123,6 +131,8 @@ test.describe(`WooCommerce plugin on a real shop (${THEME} theme)`, () => {
     await page
       .locator('.easyrender-ar')
       .screenshot({ path: `screenshots/woocommerce-${THEME}-6-button-and-qr.png` });
+
+    await checkModelOpensInPage(page, `woocommerce-${THEME}-7-model-in-page`);
 
     // The button opens the AR page.
     const href = (await button.getAttribute('href')) as string;
@@ -142,6 +152,6 @@ test.describe(`WooCommerce plugin on a real shop (${THEME} theme)`, () => {
   test('the shortcode shows the block anywhere', async ({ page }) => {
     // Added by setup-woocommerce.sh: a page that holds [easyrender_ar id=...].
     await page.goto('/?pagename=ar-shortcode');
-    await expect(page.locator('.easyrender-ar__button')).toBeVisible();
+    await expect(page.locator('.easyrender-ar__room')).toBeVisible();
   });
 });

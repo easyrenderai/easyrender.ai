@@ -1,7 +1,7 @@
 <?php
 /**
- * easyrender 3D & AR for PrestaShop: your catalogue as 3D models, with a "View in your room" button
- * and a QR code on each product page. The module holds no generation logic; it sends products to
+ * easyrender 3D & AR for PrestaShop: your catalogue as 3D models, with "View in 3D" and "View in your
+ * room" buttons and a QR code on each product page. The module holds no generation logic; it sends products to
  * the easyrender API, copies the states back and shows the AR links.
  */
 if (!defined('_PS_VERSION_')) {
@@ -16,7 +16,7 @@ class Easyrender3d extends Module
     {
         $this->name = 'easyrender3d';
         $this->tab = 'front_office_features';
-        $this->version = '0.2.0';
+        $this->version = '0.3.0';
         $this->author = 'easyrender.ai';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -139,6 +139,7 @@ class Easyrender3d extends Module
     {
         if (isset($this->context->controller->php_self) && $this->context->controller->php_self === 'product') {
             $this->context->controller->registerStylesheet('easyrender3d-front', 'modules/' . $this->name . '/views/css/front.css', array('media' => 'all', 'priority' => 200));
+            $this->context->controller->registerJavascript('easyrender3d-front', 'modules/' . $this->name . '/views/js/front.js', array('position' => 'bottom', 'priority' => 200));
         }
     }
 
@@ -146,7 +147,7 @@ class Easyrender3d extends Module
     {
         $idProduct = (int) (isset($params['product']['id_product']) ? $params['product']['id_product'] : Tools::getValue('id_product'));
         $state = new Easyrender3dDbState();
-        $links = Easyrender3dRunner::links($state->state($idProduct), $state->renderId($idProduct), Easyrender3dFactory::client()->baseUrl());
+        $links = Easyrender3dRunner::links($state->state($idProduct), $state->renderId($idProduct), Easyrender3dFactory::client()->baseUrl(), $this->context->language->iso_code);
         if (!$links) {
             return '';
         }

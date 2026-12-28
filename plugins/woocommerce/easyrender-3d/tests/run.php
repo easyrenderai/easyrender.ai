@@ -32,6 +32,9 @@ function add_action() {}
 function __( $s ) { return $s; }
 function add_shortcode() {}
 function add_filter() {}
+function get_locale() { return 'en_US'; }
+function wp_enqueue_style() {}
+function wp_enqueue_script() {}
 
 require dirname( __DIR__ ) . '/includes/class-easyrender-client.php';
 require dirname( __DIR__ ) . '/includes/class-easyrender-catalog.php';
@@ -112,6 +115,7 @@ $links = Easyrender_Catalog::links( 12, 'https://easyrender.test/' );
 check( 'a ready product links to its AR page and QR code', 'https://easyrender.test/ar/rnd1' === $links['ar'] && 'https://easyrender.test/api/renders/rnd1/qr' === $links['qr'], $links );
 check( 'a product still building has no links', null === Easyrender_Catalog::links( 13, 'https://easyrender.test' ) );
 $html = Easyrender_Frontend::html( 12 );
+check( 'the block opens the 3D model in the page, in the shop language', false !== strpos( $html, 'data-easyrender-embed="https://easyrender.ai/embed/rnd1?lang=en"' ) && false !== strpos( $html, 'View in 3D' ), $html );
 check( 'the block shows the button and the QR code', false !== strpos( $html, '/ar/rnd1' ) && false !== strpos( $html, '/qr' ) && false !== strpos( $html, 'View in your room' ), $html );
 check( 'the block is empty until the model is ready', '' === Easyrender_Frontend::html( 13 ) );
 update_post_meta( 12, '_easyrender_render_id', 'x"><script>' );

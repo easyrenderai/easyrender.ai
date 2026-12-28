@@ -80,6 +80,8 @@ Los créditos se gastan cuando empieza a construirse cada modelo, nunca antes de
 
 ## ¿Qué ve el comprador?
 
+Ver en 3D abre el modelo dentro de la ficha, y el comprador lo gira y lo acerca. Solo se carga al pulsar, así que la página no va más lenta.
+
 En el móvil, Ver en tu habitación abre la página de 3D y RA del modelo. Desde ahí, un iPhone o un iPad pasan a [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) y un Android a [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer), sin instalar ninguna app. En el ordenador, el comprador escanea el código QR para llevarse la misma página al móvil.
 
 Para llevar la misma página a una etiqueta colgante o a una caja, crea un código para imprimir. En [cómo poner un QR de realidad aumentada en un producto](/es/guias/codigo-qr-realidad-aumentada) tienes qué dirección va dentro y cuánto blanco dejar alrededor.

@@ -1,7 +1,7 @@
 # easyrender 3D & AR for WooCommerce
 
-Turns a store's whole catalogue into 3D models in one click, and puts a "View in your room" button
-and a QR code on every product page that has a model.
+Turns a store's whole catalogue into 3D models in one click, and puts "View in 3D" and "View in your room"
+buttons and a QR code on every product page that has a model.
 
 The plugin only sends products and shows results. All generation, credit spending and refunds happen
 in easyrender through the catalogue API (`/api/catalog`, `/api/catalog/quote`).
@@ -20,8 +20,9 @@ in easyrender through the catalogue API (`/api/catalog`, `/api/catalog/quote`).
 4. easyrender drafts each product, then builds the 3D model and spends credits as each one starts. The
    page and a background job (WP-Cron, every 5 minutes while work is pending) copy the state onto each
    product (`_easyrender_state`, `_easyrender_render_id`).
-5. A product with a finished model shows the button and QR on its page (after the add-to-cart block), or
-   anywhere with `[easyrender_ar id="123"]`. The button opens `https://easyrender.ai/ar/<id>`; on a phone
+5. A product with a finished model shows the buttons and QR on its page. "View in 3D" opens the model
+   inside the page (`assets/frontend.js` adds a frame of `/embed/{id}` on the click, not before). They
+   sit after the add-to-cart block, or anywhere with `[easyrender_ar id="123"]`. "View in your room" opens `https://easyrender.ai/ar/<id>`; on a phone
    that hands over to Android Scene Viewer or iPhone Quick Look. The QR code carries the same page from
    a computer to a phone.
 
@@ -54,4 +55,4 @@ A new version changes the header and the constant in `easyrender-3d.php` and the
 
 ## Not in this version
 
-OAuth connect instead of a pasted key, variation images, a 3D viewer inside the product gallery.
+OAuth connect instead of a pasted key, variation images.

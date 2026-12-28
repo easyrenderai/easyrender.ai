@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       easyrender 3D & AR
  * Description:       Turn your whole WooCommerce catalogue into 3D models in one click. Shoppers scan a QR code or tap a button to see the piece in their own room with AR.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EASYRENDER_3D_VERSION', '0.2.0' );
+define( 'EASYRENDER_3D_VERSION', '0.3.0' );
 define( 'EASYRENDER_3D_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-easyrender-client.php';

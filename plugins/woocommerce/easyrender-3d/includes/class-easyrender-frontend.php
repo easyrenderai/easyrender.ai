@@ -2,8 +2,9 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The shopper side: a "View in your room" button and a QR code on the product page.
- * The button opens easyrender's AR page, which hands over to the phone's own AR (Android Scene
+ * The shopper side: "View in 3D" and "View in your room" buttons and a QR code on the product page.
+ * "View in 3D" opens the model inside the page. Nothing of it loads before the click.
+ * "View in your room" opens easyrender's AR page, which hands over to the phone's own AR (Android Scene
  * Viewer, iPhone Quick Look). On a computer the QR code carries the page to a phone.
  */
 class Easyrender_Frontend {
@@ -17,8 +18,14 @@ class Easyrender_Frontend {
 
 	public static function assets(): void {
 		if ( function_exists( 'is_product' ) && is_product() ) {
-			wp_enqueue_style( 'easyrender-ar', plugins_url( 'assets/frontend.css', EASYRENDER_3D_FILE ), array(), EASYRENDER_3D_VERSION );
+			self::enqueue();
 		}
+	}
+
+	/** Also called by the block itself, so the shortcode works on any page. */
+	private static function enqueue(): void {
+		wp_enqueue_style( 'easyrender-ar', plugins_url( 'assets/frontend.css', EASYRENDER_3D_FILE ), array(), EASYRENDER_3D_VERSION );
+		wp_enqueue_script( 'easyrender-ar', plugins_url( 'assets/frontend.js', EASYRENDER_3D_FILE ), array(), EASYRENDER_3D_VERSION, true );
 	}
 
 	public static function output(): void {
@@ -62,8 +69,10 @@ class Easyrender_Frontend {
 		if ( ! $links ) {
 			return '';
 		}
+		self::enqueue();
 		$html  = '<div class="easyrender-ar">';
-		$html .= '<a class="button easyrender-ar__button" href="' . esc_url( $links['ar'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'View in your room', 'easyrender-3d' ) . '</a>';
+		$html .= '<button type="button" class="button easyrender-ar__button easyrender-ar__open" aria-expanded="false" data-easyrender-embed="' . esc_url( $links['embed'] ) . '">' . esc_html__( 'View in 3D', 'easyrender-3d' ) . '</button>';
+		$html .= '<a class="button easyrender-ar__button easyrender-ar__room" href="' . esc_url( $links['ar'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'View in your room', 'easyrender-3d' ) . '</a>';
 		$html .= '<figure class="easyrender-ar__qr">';
 		$html .= '<img src="' . esc_url( $links['qr'] ) . '" alt="' . esc_attr__( 'QR code: scan with your phone to see this piece in your room', 'easyrender-3d' ) . '" width="140" height="140" loading="lazy" />';
 		$html .= '<figcaption>' . esc_html__( 'Scan with your phone to see it in your room', 'easyrender-3d' ) . '</figcaption>';

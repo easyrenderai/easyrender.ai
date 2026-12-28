@@ -15,6 +15,16 @@
   border: 1px solid currentColor;
   font: inherit;
   text-align: center;
+  cursor: pointer;
+}
+/* The model gets a full row above the buttons. */
+.easyrender-ar__viewer {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
 }
 .easyrender-ar__qr {
   margin: 0;

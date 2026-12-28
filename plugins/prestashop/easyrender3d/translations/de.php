@@ -32,6 +32,7 @@ $_MODULE['<{easyrender3d}prestashop>config_7a14e04db0749425d7efb18a516ec8a4'] = 
 $_MODULE['<{easyrender3d}prestashop>config_437ac95a91364eb49587af5e146b1745'] = 'Produkte suchen';
 $_MODULE['<{easyrender3d}prestashop>config_8f7927e55b185cdf8191692509e3657d'] = 'Dein Katalog wird geprüft…';
 $_MODULE['<{easyrender3d}prestashop>config_47c6fff1b4bc9422c484ad594e3cf3a7'] = 'Optional: Rufe diese Adresse über einen Cronjob auf, damit fertige Modelle erscheinen, ohne dass du diese Seite öffnest.';
+$_MODULE['<{easyrender3d}prestashop>product_3560753dcec558fa94faf48aa746aef5'] = 'In 3D ansehen';
 $_MODULE['<{easyrender3d}prestashop>product_d9aea2d8876d92f11a2d85059e498756'] = 'In deinem Raum ansehen';
 $_MODULE['<{easyrender3d}prestashop>product_852cb59aa7961b491a8f16952fbb100e'] = 'QR-Code: Scanne ihn mit dem Handy, um dieses Stück in deinem Raum zu sehen';
 $_MODULE['<{easyrender3d}prestashop>product_076e3cf5977ebf14a9ac82cf83c5d94f'] = 'Scanne mit dem Handy, um es in deinem Raum zu sehen';

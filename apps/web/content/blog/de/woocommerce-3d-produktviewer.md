@@ -78,6 +78,8 @@ Credits werden erst abgebucht, wenn der Bau eines Modells startet, nie vor deine
 
 ## Was sehen deine Kunden?
 
+„In 3D ansehen“ öffnet das Modell direkt auf der Produktseite, wo deine Kunden es drehen und heranzoomen. Es lädt erst nach dem Klick, die Seite wird also nicht langsamer.
+
 Am Smartphone öffnet „In deinem Raum ansehen“ die 3D- und AR-Seite des Modells. Von dort übergibt ein iPhone oder iPad an [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) und ein Android-Smartphone an [Scene Viewer](https://developers.google.com/ar/develop/scene-viewer?hl=de), ohne dass eine App nötig ist. Am Computer scannen Kunden den QR-Code und nehmen dieselbe Seite so aufs Smartphone mit.
 
 Soll sich dieselbe Seite auch vom Anhänger oder Karton aus öffnen lassen, erstell einen Code für den Druck. Welche Adresse hineingehört und wie viel weißer Rand nötig ist, erklärt [QR-Code mit AR am Produkt](/de/ratgeber/qr-code-augmented-reality).
