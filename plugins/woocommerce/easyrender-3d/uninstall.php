@@ -6,9 +6,8 @@ require_once __DIR__ . '/includes/class-easyrender-catalog.php';
 
 // Tell the API to forget this store's product list. The key and options go either way.
 try {
-	$client = Easyrender_Client::from_settings();
-	if ( $client->has_key() ) {
-		$client->forget( Easyrender_Catalog::store() );
+	if ( Easyrender_Client::from_settings()->has_key() ) {
+		Easyrender_Client::from_settings()->forget( Easyrender_Catalog::store() );
 	}
 } catch ( Exception $e ) {
 	// Uninstalling must never fail because the API is unreachable.

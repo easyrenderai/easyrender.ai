@@ -140,7 +140,7 @@ class Easyrender_Client {
 		if ( $response['status'] >= 400 ) {
 			$message = is_array( $data ) && isset( $data['error'] ) ? (string) $data['error'] : 'easyrender returned an error.';
 			$code    = is_array( $data ) && isset( $data['code'] ) ? (string) $data['code'] : '';
-			throw new Easyrender_Error( $message, (int) $response['status'], $code );
+			throw new Easyrender_Error( wp_kses( $message, array() ), (int) $response['status'], sanitize_key( $code ) );
 		}
 		return is_array( $data ) ? $data : array();
 	}
@@ -148,7 +148,7 @@ class Easyrender_Client {
 	private static function wp_http( string $method, string $url, array $args ): array {
 		$result = wp_remote_request( $url, $args );
 		if ( is_wp_error( $result ) ) {
-			throw new Easyrender_Error( 'Could not reach easyrender: ' . $result->get_error_message() );
+			throw new Easyrender_Error( 'Could not reach easyrender: ' . wp_kses( $result->get_error_message(), array() ) );
 		}
 		return array(
 			'status' => (int) wp_remote_retrieve_response_code( $result ),

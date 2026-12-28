@@ -130,6 +130,9 @@ test.describe(`WooCommerce plugin on a real shop (${THEME} theme)`, () => {
     await page.goto('/wp-admin/edit.php?post_type=product');
     await expect(row('Oak chair').locator('td.easyrender_3d')).toHaveText('3D ready');
     await expect(row('Bare shelf').locator('td.easyrender_3d')).toHaveText('–');
+    // The table has fixed columns: without a width of its own the column collapsed to nothing.
+    const column = await row('Oak chair').locator('td.easyrender_3d').boundingBox();
+    expect(column?.width).toBeGreaterThan(40);
     await shot(page, `woocommerce-${THEME}-4-products-list`);
   });
 

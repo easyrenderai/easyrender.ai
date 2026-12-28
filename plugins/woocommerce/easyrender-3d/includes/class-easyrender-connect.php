@@ -88,8 +88,15 @@ class Easyrender_Connect {
 			self::back( 'failed' );
 		}
 		set_transient( self::PENDING . get_current_user_id(), $begin['pending'], self::TTL );
-		// Not wp_safe_redirect: it refuses other sites, and this one is easyrender.ai by design.
-		wp_redirect( $begin['url'] ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
+		// wp_safe_redirect only goes to this site unless the other host is allowed, and here it is easyrender.ai.
+		add_filter(
+			'allowed_redirect_hosts',
+			static function ( array $hosts ) use ( $begin ): array {
+				$hosts[] = (string) wp_parse_url( $begin['url'], PHP_URL_HOST );
+				return $hosts;
+			}
+		);
+		wp_safe_redirect( $begin['url'] );
 		exit;
 	}
 

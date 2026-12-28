@@ -55,4 +55,4 @@ A new version changes the header and the constant in `easyrender-3d.php` and the
 
 ## Not in this version
 
-OAuth connect instead of a pasted key, variation images.
+Variation images.

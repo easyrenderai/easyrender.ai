@@ -29,7 +29,7 @@ class Easyrender_Frontend {
 	}
 
 	public static function output(): void {
-		echo self::once( (int) get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput -- html() escapes.
+		echo wp_kses_post( self::once( (int) get_the_ID() ) );
 	}
 
 	/**
