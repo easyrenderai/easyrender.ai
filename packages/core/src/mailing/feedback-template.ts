@@ -63,7 +63,7 @@ export function buildFeedbackMailPayload(
     text: [
       copy.body,
       link && `${link.ps}\n${link.url}`,
-      `${footer.reason}\n${footer.unsubscribe}: ${mail.unsubscribeUrl}\n${config.identity}`,
+      `${footer.reason}\n${footer.unsubscribe}\n${mail.unsubscribeUrl}\n${config.identity}`,
     ]
       .filter(Boolean)
       .join('\n\n'),

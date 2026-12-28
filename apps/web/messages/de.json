@@ -1220,7 +1220,7 @@
       "applied": "Einladung angewendet",
       "hint": "Du musst nichts eingeben. Du erhältst {credits} Credits, sobald du deine E-Mail-Adresse bestätigst."
     },
-    "feedbackOptOut": "Bitte keine persönlichen E-Mails"
+    "feedbackOptOut": "Bitte keine persönlichen E-Mails vom Team"
   },
   "OAuth": {
     "title": "{client} mit Easy Render verbinden?",
@@ -3104,25 +3104,25 @@
     "preview_followup": {
       "subject": "Was hat dich nicht überzeugt?",
       "preheader": "Ich habe drei Vermutungen. Sag mir, welche stimmt.",
-      "body": "Hallo, ich bin Jorge von Easy Render.\n\n{seen}\n\nIrgendetwas hat dich nicht überzeugt. Bevor ich mir etwas zusammenreime, frage ich lieber dich.\n\nDrei Vermutungen habe ich:\n\n1. Die Ansichten sahen nicht so aus wie das, was du hochgeladen hast.\n2. Es war dir zu teuer.\n3. Dir war nicht klar, was du mit dem Modell anfangen sollst.\n\nWelche stimmt? Antworte einfach mit der Nummer.\n\nUnd wenn es keine der drei ist, umso besser. Genau den Grund kenne ich nämlich noch nicht.\n\nIch lese das selbst, und ich antworte dir auch selbst.\n\nJorge",
-      "seen": "Du hast ein Foto hochgeladen, dir die Ansichten angesehen und es dabei belassen.",
-      "seenPiece": "Du hast ein Foto {piece} hochgeladen, dir die Ansichten angesehen und es dabei belassen.",
-      "ps": "P.S. Deine Ansichten sind noch gespeichert, falls dir nur die Zeit gefehlt hat:",
+      "body": "Hallo, ich bin Jorge von Easy Render.\n\n{seen}\n\nIrgendetwas hat dich nicht überzeugt. Bevor ich mir etwas zusammenreime, frage ich lieber dich.\n\nDrei Vermutungen habe ich:\n\n1. Die Ansichten sahen nicht so aus wie das, was du hochgeladen hast.\n2. Es war dir zu teuer.\n3. Dir war nicht klar, was du mit dem Modell anfangen sollst.\n\nWelche stimmt? Antworte einfach mit der Nummer.\n\nUnd wenn es keine von den dreien ist, umso besser. Dann erfahre ich etwas, worauf ich selbst nicht gekommen wäre.\n\nIch lese das selbst, und ich antworte dir auch selbst.\n\nJorge",
+      "seen": "Du hast ein Foto hochgeladen, die Ansichten dazu bekommen und es dabei belassen.",
+      "seenPiece": "Du hast ein Foto {piece} hochgeladen, die Ansichten dazu bekommen und es dabei belassen.",
+      "ps": "PS: Deine Ansichten sind noch gespeichert, falls dir nur die Zeit gefehlt hat:",
       "action": "zurück zu meinen Ansichten",
       "lang": "de"
     },
     "checkout_question": {
-      "subject": "Es fehlte nur noch ein Schritt",
+      "subject": "Du warst schon fast fertig",
       "preheader": "Was hat dich aufgehalten?",
       "body": "Hallo, ich bin Jorge von Easy Render.\n\nNeulich warst du schon auf der Bezahlseite. Dann warst du weg.\n\nVielleicht hat der Paketbote geklingelt. Vielleicht steckte die Karte in der anderen Jacke.\n\nOder irgendetwas hat für dich nicht gepasst. Genau das möchte ich wissen.\n\nWas hat dich aufgehalten?\n\nDer Preis, eine offene Frage, ein Fehler auf der Seite, zu wenig Vertrauen. Egal was. Ein Satz reicht, und nett muss er nicht sein.\n\nWenn es eine Frage war, beantworte ich sie. Wenn es an uns lag, will ich das heute wissen und nicht in einem halben Jahr.\n\nJorge",
-      "ps": "P.S. Falls es wirklich die Jacke war, hier geht es weiter:",
+      "ps": "PS: Falls es wirklich die Jacke war, hier geht es weiter:",
       "action": "zurück zu Easy Render",
       "lang": "de"
     },
     "first_model_question": {
       "subject": "Was machst du beruflich?",
-      "preheader": "Ich weiß, was du gemacht hast. Aber nicht, wofür.",
-      "body": "Hallo, ich bin Jorge von Easy Render.\n\n{made}\n\nSo viel weiß ich. Was ich nicht weiß: wofür du es haben wolltest.\n\nMit einem 3D-Modell kannst du dir eine Lampe in deinem Wohnzimmer ansehen, bevor du dich entscheidest. Du kannst es in Blender öffnen. Es einem Kunden zeigen. Es auf eine Website stellen. Das hat alles nichts miteinander zu tun, und ich kann nicht für alle dasselbe verbessern.\n\nDeshalb zwei Fragen:\n\nWas machst du beruflich?\nWofür wolltest du das Modell?\n\nUnd eine dritte, die mich am meisten interessiert: Ist es so geworden, wie du es erwartet hast? Wenn nicht, schreib mir, was schiefgegangen ist. Ungeschönt.\n\nAntworte einfach auf diese Mail, so wie du jemandem schreibst, den du kennst. Ich lese das selbst.\n\nJorge",
+      "preheader": "Und wofür brauchst du das 3D-Modell?",
+      "body": "Hallo, ich bin Jorge von Easy Render.\n\n{made}\n\nSo viel weiß ich. Was ich nicht weiß: wofür du es haben wolltest.\n\nMit einem 3D-Modell kannst du ausprobieren, wie sich eine Lampe in deinem Wohnzimmer macht, bevor du dich entscheidest. Du kannst es in Blender öffnen, einem Kunden zeigen oder auf eine Website stellen. Das sind ganz verschiedene Dinge, und je nachdem muss ich etwas anderes verbessern.\n\nDeshalb zwei Fragen:\n\nWas machst du beruflich?\nWofür wolltest du das Modell?\n\nUnd eine dritte, die mich am meisten interessiert: Ist es so geworden, wie du es erwartet hast? Wenn nicht, schreib mir, was schiefgegangen ist. Ungeschönt.\n\nAntworte einfach auf diese Mail, ganz formlos. Ich lese das selbst.\n\nJorge",
       "made": "Vor ein paar Tagen hast du dein erstes 3D-Modell erstellt.",
       "madePiece": "Vor ein paar Tagen hast du das 3D-Modell {piece} erstellt.",
       "lang": "de"
@@ -3130,37 +3130,37 @@
     "recommend_question": {
       "subject": "Von 0 bis 10",
       "preheader": "Eine Zahl genügt.",
-      "body": "Hallo, ich bin Jorge von Easy Render.\n\nHeute nur eine Frage:\n\nVon 0 bis 10: Würdest du Easy Render Freunden empfehlen?\n\nAntworte mit der Zahl, das war’s schon.\n\nFalls du noch eine halbe Minute hast, schreib mir, was zur 10 fehlt. Nur eine Sache: was dich am meisten gestört hat oder was du vermisst hast.\n\nÜber eine 10 freue ich mich den ganzen Tag. Eine 4 mit Begründung hilft mir die ganze Woche.\n\nJorge",
+      "body": "Hallo, ich bin Jorge von Easy Render.\n\nHeute nur eine Frage:\n\nAuf einer Skala von 0 bis 10: Wie gern würdest du Easy Render weiterempfehlen?\n\nAntworte mit der Zahl, das war’s schon.\n\nFalls du noch eine halbe Minute hast, schreib mir, was zur 10 fehlt. Nur eine Sache: was dich am meisten gestört hat oder was du vermisst hast.\n\nÜber eine 10 freue ich mich den ganzen Tag. Eine 4 mit Begründung hilft mir die ganze Woche.\n\nJorge",
       "lang": "de"
     },
     "preview_second": {
-      "subject": "Schick mir das Foto",
-      "preheader": "Heute frage ich nicht. Heute helfe ich.",
-      "body": "Hallo, hier ist noch mal Jorge.\n\nIch habe dich gefragt, was dich nicht überzeugt hat, und du hast nicht geantwortet. Verständlich.\n\nHeute frage ich nicht. Heute helfe ich.\n\nAntworte mit dem Foto und schreib mir, was du erwartet hast. Ich sehe es mir selbst an und sage dir, was ich machen würde.\n\nJorge",
+      "subject": "Soll ich mir dein Foto mal ansehen?",
+      "preheader": "Schreib mir, was du erwartet hattest, und ich sage dir, was ich machen würde.",
+      "body": "Hallo, hier ist noch mal Jorge von Easy Render.\n\nNeulich habe ich dich gefragt, was dich an den Ansichten nicht überzeugt hat. Manchmal ist Zeigen einfacher als Erklären.\n\nAlso zeig es mir: Häng das Foto, das du hochgeladen hast, an deine Antwort und schreib mir dazu, was du erwartet hattest. Ich sehe es mir selbst an und sage dir, was ich machen würde.\n\nJorge",
       "lang": "de"
     },
     "checkout_second": {
-      "subject": "Falls es eines davon war",
+      "subject": "Falls es nur eine Frage war",
       "preheader": "Drei Fragen, drei kurze Antworten.",
-      "body": "Hallo, hier ist noch mal Jorge.\n\nIch habe dich gefragt, was dich aufgehalten hat. Falls es eines von diesen drei Dingen war:\n\nMuss man ein Abo abschließen? Nein. Du kannst einmalig Credits kaufen, und das war’s.\n\nVerfallen sie? Nein.\n\nUnd wenn das Modell gar nicht erstellt wird? Dann bekommst du die Credits zurück.\n\nWenn es etwas anderes war, interessiert mich genau das. Schreib es mir.\n\nJorge",
+      "body": "Hallo, hier ist noch mal Jorge von Easy Render.\n\nNeulich habe ich dich gefragt, was dich auf der Bezahlseite aufgehalten hat. Vielleicht war es ja eine dieser drei Fragen:\n\nMuss man ein Abo abschließen? Nein. Du kannst einmalig Credits kaufen, und das war’s.\n\nVerfallen sie? Nein.\n\nUnd wenn das Modell nicht erstellt werden kann? Dann bekommst du die Credits zurück.\n\nWenn es etwas anderes war, interessiert mich genau das. Schreib es mir.\n\nJorge",
       "lang": "de"
     },
     "first_model_second": {
       "subject": "Stell es auf den Boden",
       "preheader": "Dein Modell, bei dir zu Hause. Dauert eine Minute.",
-      "body": "Hallo, hier ist noch mal Jorge.\n\nHeute frage ich nicht, was du beruflich machst. Heute habe ich einen Vorschlag.\n\nÖffne dein Modell auf dem Handy, tippe auf den Button mit dem Würfel und stell es bei dir zu Hause auf den Boden. Geh einmal drum herum.\n\nUnd dann sag mir nur eins: Sieht es aus wie das Original?\n\nJorge",
-      "ps": "P.S. Dein Modell ist hier:",
+      "body": "Hallo, hier ist noch mal Jorge von Easy Render.\n\nHeute habe ich einen Vorschlag.\n\nÖffne dein Modell auf dem Handy, tippe auf den Button mit dem Würfel und stell es bei dir zu Hause auf den Boden, oder auf den Tisch, wenn es klein ist. Geh einmal drum herum.\n\nUnd dann sag mir nur eins: Sieht es aus wie das Original?\n\nJorge",
+      "ps": "PS: Dein Modell findest du hier:",
       "action": "mein Modell öffnen",
       "lang": "de"
     },
     "footer": {
       "reason": "Ich schreibe dir, weil du ein Konto bei Easy Render hast.",
-      "unsubscribe": "Bitte keine solchen E-Mails mehr"
+      "unsubscribe": "Diese E-Mails abbestellen"
     }
   },
   "FeedbackOptOut": {
     "title": "Diese E-Mails abbestellen",
-    "description": "Wir schicken dir keine persönlichen E-Mails mehr. E-Mails zu deinem Konto und deinen Modellen bekommst du weiterhin.",
+    "description": "Klick auf den Button, dann schicken wir dir keine persönlichen E-Mails mehr. E-Mails zu deinem Konto und deinen Modellen bekommst du weiterhin.",
     "button": "Keine persönlichen E-Mails mehr erhalten",
     "busy": "Einen Moment…",
     "done": "Erledigt. Wir schicken dir keine persönlichen E-Mails mehr.",

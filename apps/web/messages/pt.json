@@ -1220,7 +1220,7 @@
       "applied": "Convite aplicado",
       "hint": "Não tens de escrever nada. Recebes {credits} créditos quando verificares o teu e-mail."
     },
-    "feedbackOptOut": "Não me envies e-mails pessoais"
+    "feedbackOptOut": "Não quero receber e-mails pessoais da equipa"
   },
   "OAuth": {
     "title": "Ligar {client} ao Easy Render?",
@@ -3104,9 +3104,9 @@
     "preview_followup": {
       "subject": "O que não te convenceu?",
       "preheader": "Tenho três suspeitas. Diz-me qual é.",
-      "body": "Olá, sou o Jorge, da Easy Render.\n\n{seen}\n\nHouve alguma coisa que não te convenceu. E prefiro perguntar-te a imaginar.\n\nTenho três suspeitas:\n\n1. As vistas não se pareciam com o que carregaste.\n2. Achaste caro.\n3. Não viste bem para que é que te ia servir.\n\nQual foi? Responde-me só com o número.\n\nE se não for nenhuma das três, melhor ainda. É precisamente essa que me falta.\n\nSou eu que leio e sou eu que te respondo.\n\nJorge",
-      "seen": "Carregaste uma foto, espreitaste as vistas e a coisa ficou por aí.",
-      "seenPiece": "Carregaste uma foto {piece}, espreitaste as vistas e a coisa ficou por aí.",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\n{seen}\n\nHouve alguma coisa que não te convenceu. E, em vez de adivinhar, prefiro perguntar-te.\n\nTenho três suspeitas:\n\n1. As vistas não se pareciam com o que carregaste.\n2. Achaste caro.\n3. Não ficou claro para que é que te ia servir.\n\nQual foi? Responde-me só com o número.\n\nE se não for nenhuma das três, melhor ainda. É precisamente essa que me falta.\n\nSou eu que leio e sou eu que te respondo.\n\nJorge",
+      "seen": "Carregaste uma foto, preparámos-te as vistas e a coisa ficou por aí.",
+      "seenPiece": "Carregaste uma foto {piece}, preparámos-te as vistas e a coisa ficou por aí.",
       "ps": "P.S. As tuas vistas continuam guardadas, caso só te tenha faltado tempo:",
       "action": "voltar às minhas vistas",
       "lang": "pt-PT"
@@ -3114,15 +3114,15 @@
     "checkout_question": {
       "subject": "Ficaste a um passo",
       "preheader": "O que te fez parar?",
-      "body": "Olá, sou o Jorge, da Easy Render.\n\nNo outro dia chegaste à página de pagamento. E foste-te embora.\n\nSe calhar tocou o telefone. Se calhar o cartão estava no outro casaco.\n\nOu se calhar houve alguma coisa que não te soou bem. É isso que eu quero saber.\n\nO que te fez parar?\n\nO preço, uma dúvida, um erro na página, falta de confiança em nós. O que for. Basta-me uma frase, e não precisa de ser simpática.\n\nSe foi uma dúvida, eu esclareço. Se a culpa foi nossa, quero saber hoje e não daqui a seis meses.\n\nJorge",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\nNo outro dia chegaste à página de pagamento. E foste-te embora.\n\nSe calhar tocou o telefone. Se calhar o cartão estava no outro casaco.\n\nOu se calhar houve alguma coisa que não te soou bem. É isso que eu quero saber.\n\nO que te fez parar?\n\nO preço, uma dúvida, um erro na página, falta de confiança em nós. Seja o que for. Basta-me uma frase, e não precisa de ser simpática.\n\nSe foi uma dúvida, eu esclareço. Se a culpa foi nossa, quero saber hoje e não daqui a seis meses.\n\nJorge",
       "ps": "P.S. Se foi mesmo o casaco, podes continuar por aqui:",
       "action": "voltar à Easy Render",
       "lang": "pt-PT"
     },
     "first_model_question": {
       "subject": "O que fazes na vida?",
-      "preheader": "Sei o que fizeste. Não sei para quê.",
-      "body": "Olá, sou o Jorge, da Easy Render.\n\n{made}\n\nIsso eu sei. O que não sei é para que o querias.\n\nUm modelo 3D serve para ver um candeeiro na tua sala antes de te decidires. Para abrir no Blender. Para mostrar a um cliente. Para pôr num site. São coisas que não têm nada a ver umas com as outras, e não posso melhorar o mesmo para todos.\n\nPor isso, duas perguntas:\n\nO que fazes na vida?\nPara que querias o modelo?\n\nE uma terceira, que é a que mais me interessa: saiu como esperavas? Se não, conta-me o que falhou, sem paninhos quentes.\n\nResponde a este e-mail como se escrevesses a alguém que conheces. Sou eu que leio.\n\nJorge",
+      "preheader": "Fizeste um modelo 3D. Só me falta saber para quê.",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\n{made}\n\nIsso eu sei. O que não sei é para que o querias.\n\nUm modelo 3D serve para ver um candeeiro na tua sala antes de te decidires. Para abrir no Blender. Para mostrar a um cliente. Para pôr num site. São usos que não têm nada a ver uns com os outros, e o que é preciso melhorar muda de um para o outro.\n\nPor isso, duas perguntas:\n\nO que fazes na vida?\nPara que querias o modelo?\n\nE uma terceira, que é a que mais me interessa: saiu como esperavas? Se não, conta-me o que falhou, sem paninhos quentes.\n\nResponde a este e-mail como se escrevesses a alguém que conheces. Sou eu que leio.\n\nJorge",
       "made": "Há uns dias fizeste o teu primeiro modelo 3D.",
       "madePiece": "Há uns dias fizeste o modelo 3D {piece}.",
       "lang": "pt-PT"
@@ -3134,21 +3134,21 @@
       "lang": "pt-PT"
     },
     "preview_second": {
-      "subject": "Manda-me a foto",
-      "preheader": "Hoje não pergunto. Hoje dou uma mãozinha.",
-      "body": "Olá, sou o Jorge outra vez.\n\nPerguntei-te o que não te convenceu e não me respondeste. É normal.\n\nHoje não pergunto. Hoje dou uma mãozinha.\n\nResponde com a foto e diz-me o que esperavas ver. Sou eu que a vejo, e digo-te o que faria.\n\nJorge",
+      "subject": "Dou uma vista de olhos à tua foto?",
+      "preheader": "Diz-me o que esperavas ver e digo-te o que faria.",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHá uns dias perguntei-te o que não te tinha convencido nas vistas. Às vezes é mais fácil mostrar do que explicar.\n\nPor isso, hoje dou-te uma ajuda. Responde com a foto que carregaste e diz-me o que esperavas ver. Sou eu que a vejo, e digo-te o que faria.\n\nJorge",
       "lang": "pt-PT"
     },
     "checkout_second": {
-      "subject": "Se por acaso foi uma destas",
+      "subject": "Terá sido uma destas?",
       "preheader": "Três dúvidas, três respostas curtas.",
-      "body": "Olá, sou o Jorge outra vez.\n\nPerguntei-te o que te fez parar. Se por acaso foi uma destas três:\n\nÉ preciso fazer uma subscrição? Não. Podes comprar créditos uma vez e já está.\n\nCaducam? Não.\n\nE se o modelo não chegar a ser gerado? Devolvemos-te os créditos.\n\nSe foi outra coisa, é essa que me interessa. Conta-me.\n\nJorge",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHá uns dias perguntei-te o que te fez parar na página de pagamento. Terá sido uma destas três?\n\nÉ preciso fazer uma subscrição? Não. Podes comprar créditos uma vez e já está.\n\nCaducam? Não.\n\nE se o modelo não chegar a ser gerado? Devolvemos-te os créditos.\n\nSe foi outra coisa, é essa que me interessa. Conta-me.\n\nJorge",
       "lang": "pt-PT"
     },
     "first_model_second": {
       "subject": "Pousa-o no chão",
       "preheader": "O teu modelo, em tua casa. Demora um minuto.",
-      "body": "Olá, sou o Jorge outra vez.\n\nHoje não te pergunto o que fazes na vida. Proponho-te uma coisa.\n\nAbre o teu modelo no telemóvel, toca no botão do cubo e pousa-o no chão da tua casa. Anda à volta dele.\n\nE depois diz-me só isto: é parecido com o verdadeiro?\n\nJorge",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHoje proponho-te uma coisa.\n\nAbre o teu modelo no telemóvel, toca no botão do cubo e pousa o modelo no chão da tua casa, ou em cima da mesa se for pequeno. Anda à volta dele.\n\nE depois diz-me só isto: é parecido com o verdadeiro?\n\nJorge",
       "ps": "P.S. O teu modelo está aqui:",
       "action": "abrir o meu modelo",
       "lang": "pt-PT"
@@ -3160,7 +3160,7 @@
   },
   "FeedbackOptOut": {
     "title": "Deixar de receber estes e-mails",
-    "description": "Não te enviaremos mais e-mails pessoais. Vais continuar a receber os que são sobre a tua conta e os teus modelos.",
+    "description": "Carrega no botão e não te enviaremos mais e-mails pessoais. Vais continuar a receber os e-mails sobre a tua conta e os teus modelos.",
     "button": "Não receber mais e-mails pessoais",
     "busy": "Um momento…",
     "done": "Feito. Não te enviaremos mais e-mails pessoais.",

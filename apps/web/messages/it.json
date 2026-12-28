@@ -1220,7 +1220,7 @@
       "applied": "Invito applicato",
       "hint": "Non devi inserire nulla. Ricevi {credits} crediti quando verifichi la tua email."
     },
-    "feedbackOptOut": "Non mandarmi email personali"
+    "feedbackOptOut": "Non voglio email personali dal team"
   },
   "OAuth": {
     "title": "Collegare {client} a Easy Render?",
@@ -3104,27 +3104,27 @@
     "preview_followup": {
       "subject": "Cosa non ti ha convinto?",
       "preheader": "Ho tre sospetti. Dimmi qual è quello giusto.",
-      "body": "Ciao, sono Jorge di Easy Render.\n\n{seen}\n\nQualcosa non ti ha convinto. E preferisco chiedertelo che immaginarmelo.\n\nHo tre sospetti:\n\n1. Le viste non somigliavano a quello che avevi caricato.\n2. Ti è sembrato caro.\n3. Non ti era chiaro a cosa ti sarebbe servito.\n\nQual è? Rispondimi solo con il numero.\n\nE se non è nessuno dei tre, meglio ancora. È proprio quello che mi manca.\n\nLeggo io e ti rispondo io.\n\nJorge",
-      "seen": "Hai caricato una foto, hai guardato le viste e la cosa è finita lì.",
-      "seenPiece": "Hai caricato una foto {piece}, hai guardato le viste e la cosa è finita lì.",
-      "ps": "P.S. Le tue viste sono ancora salvate, se ti è mancato solo il tempo:",
+      "body": "Ciao, sono Jorge di Easy Render.\n\n{seen}\n\nQualcosa non ti ha convinto. E preferisco chiedertelo piuttosto che tirare a indovinare.\n\nHo tre sospetti:\n\n1. Le viste non somigliavano a quello che avevi caricato.\n2. Ti è sembrato caro.\n3. Non ti era chiaro a cosa ti sarebbe servito.\n\nQual è? Rispondimi solo con il numero.\n\nE se non è nessuno dei tre, meglio ancora. È proprio quello che mi manca.\n\nLeggo io e ti rispondo io.\n\nJorge",
+      "seen": "Hai caricato una foto, ti abbiamo preparato le viste e la cosa è finita lì.",
+      "seenPiece": "Hai caricato una foto {piece}, ti abbiamo preparato le viste e la cosa è finita lì.",
+      "ps": "P.S. Se ti è mancato solo il tempo, le tue viste sono ancora lì:",
       "action": "torna alle tue viste",
       "lang": "it"
     },
     "checkout_question": {
       "subject": "Mancava solo un passo",
       "preheader": "Cosa ti ha fermato?",
-      "body": "Ciao, sono Jorge di Easy Render.\n\nL’altro giorno eri sulla pagina di pagamento. Poi più niente.\n\nMagari ha suonato il citofono. Magari la carta era nell’altra giacca.\n\nO magari c’era qualcosa che non ti tornava. È questo che voglio sapere.\n\nCosa ti ha fermato?\n\nIl prezzo, un dubbio, un errore nella pagina, il fatto che non ti fidavi. Qualsiasi cosa. Mi basta una frase, e non serve che sia gentile.\n\nSe era un dubbio, te lo chiarisco. Se è stata colpa nostra, voglio saperlo oggi e non tra sei mesi.\n\nJorge",
+      "body": "Ciao, sono Jorge di Easy Render.\n\nL’altro giorno hai aperto la pagina di pagamento. Poi più niente.\n\nMagari ha suonato il citofono. Magari la carta era nell’altra giacca.\n\nO magari c’era qualcosa che non ti tornava. È questo che voglio sapere.\n\nCosa ti ha fermato?\n\nIl prezzo, un dubbio, un errore della pagina, poca fiducia. Qualsiasi cosa. Mi basta una frase, e non serve che sia gentile.\n\nSe era un dubbio, te lo chiarisco. Se è stata colpa nostra, voglio saperlo oggi e non tra sei mesi.\n\nJorge",
       "ps": "P.S. Se era davvero la giacca, puoi riprendere da qui:",
       "action": "torna a Easy Render",
       "lang": "it"
     },
     "first_model_question": {
       "subject": "Di cosa ti occupi?",
-      "preheader": "So cosa hai fatto. Non so a cosa ti serviva.",
-      "body": "Ciao, sono Jorge di Easy Render.\n\n{made}\n\nQuesto lo so. Quello che non so è a cosa ti serviva.\n\nCon un modello 3D puoi vedere una lampada nel tuo salotto prima di decidere. Puoi aprirlo in Blender. Farlo vedere a un cliente. Metterlo su un sito. Sono cose che non c’entrano niente l’una con l’altra, e non posso migliorare la stessa cosa per tutti.\n\nQuindi, due domande:\n\nDi cosa ti occupi?\nA cosa ti serviva il modello?\n\nE una terza, quella che mi interessa di più: è venuto come te lo aspettavi? Se no, dimmi cosa è andato storto, senza indorare la pillola.\n\nRispondi a questa email come se scrivessi a qualcuno che conosci. Leggo io.\n\nJorge",
-      "made": "Un paio di giorni fa hai creato il tuo primo modello 3D.",
-      "madePiece": "Un paio di giorni fa hai creato il modello 3D {piece}.",
+      "preheader": "So che hai creato un modello 3D. Non so a cosa ti serviva.",
+      "body": "Ciao, sono Jorge di Easy Render.\n\n{made}\n\nQuesto lo so. Quello che non so è a cosa ti serviva.\n\nCon un modello 3D puoi vedere una lampada nel tuo salotto prima di decidere. Puoi aprirlo in Blender. Farlo vedere a un cliente. Metterlo su un sito. Sono cose che non c’entrano niente l’una con l’altra, e per ognuna devo migliorare qualcosa di diverso.\n\nQuindi, due domande:\n\nDi cosa ti occupi?\nA cosa ti serviva il modello?\n\nE una terza, quella che mi interessa di più: è venuto come te lo aspettavi? Se no, dimmi cosa è andato storto, senza indorare la pillola.\n\nRispondi a questa email come se scrivessi a qualcuno che conosci. Leggo io.\n\nJorge",
+      "made": "Qualche giorno fa hai creato il tuo primo modello 3D.",
+      "madePiece": "Qualche giorno fa hai creato il modello 3D {piece}.",
       "lang": "it"
     },
     "recommend_question": {
@@ -3134,23 +3134,23 @@
       "lang": "it"
     },
     "preview_second": {
-      "subject": "Mandami la foto",
-      "preheader": "Oggi niente domande. Oggi ti do una mano.",
-      "body": "Ciao, sono di nuovo Jorge.\n\nTi ho chiesto cosa non ti ha convinto e non mi hai risposto. Ci sta.\n\nOggi niente domande. Oggi ti do una mano.\n\nRispondi con la foto e dimmi cosa ti aspettavi di vedere. La guardo io e ti dico cosa farei.\n\nJorge",
+      "subject": "Vuoi che dia un’occhiata alla tua foto?",
+      "preheader": "Dimmi cosa ti aspettavi e ti dico cosa farei.",
+      "body": "Ciao, sono di nuovo Jorge di Easy Render.\n\nQualche giorno fa ti ho chiesto cosa non ti ha convinto delle viste. A volte è più facile farlo vedere che spiegarlo.\n\nQuindi oggi ti do una mano. Rispondi con la foto che avevi caricato e dimmi cosa ti aspettavi di vedere. La guardo io e ti dico cosa farei.\n\nJorge",
       "lang": "it"
     },
     "checkout_second": {
-      "subject": "Nel caso fosse una di queste",
+      "subject": "Magari era una di queste",
       "preheader": "Tre dubbi, tre risposte brevi.",
-      "body": "Ciao, sono di nuovo Jorge.\n\nTi ho chiesto cosa ti ha fermato. Nel caso fosse una di queste tre cose:\n\nBisogna abbonarsi? No. Puoi comprare crediti una volta e basta.\n\nScadono? No.\n\nE se il modello non viene generato? Ti restituiamo i crediti.\n\nSe era altro, è proprio quello che mi interessa. Raccontamelo.\n\nJorge",
+      "body": "Ciao, sono di nuovo Jorge di Easy Render.\n\nQualche giorno fa ti ho chiesto cosa ti ha fermato prima di pagare. Magari era una di queste tre cose:\n\nBisogna abbonarsi? No. Puoi comprare crediti una volta e basta.\n\nScadono? No.\n\nE se il modello non viene generato? Ti restituiamo i crediti.\n\nSe era altro, è proprio quello che mi interessa. Raccontamelo.\n\nJorge",
       "lang": "it"
     },
     "first_model_second": {
       "subject": "Mettilo sul pavimento",
       "preheader": "Il tuo modello, a casa tua. Ci vuole un minuto.",
-      "body": "Ciao, sono di nuovo Jorge.\n\nOggi non ti chiedo di cosa ti occupi. Ti propongo una cosa.\n\nApri il tuo modello sul telefono, tocca il pulsante con il cubo e mettilo sul pavimento di casa. Giraci intorno.\n\nPoi dimmi una cosa sola: somiglia a quello vero?\n\nJorge",
+      "body": "Ciao, sono di nuovo Jorge di Easy Render.\n\nOggi ti propongo una cosa.\n\nApri il tuo modello sul telefono, tocca il pulsante con il cubo e mettilo sul pavimento di casa, o sul tavolo se è piccolo. Giraci intorno.\n\nPoi dimmi una cosa sola: somiglia a quello vero?\n\nJorge",
       "ps": "P.S. Il tuo modello è qui:",
-      "action": "apri il mio modello",
+      "action": "apri il modello",
       "lang": "it"
     },
     "footer": {
@@ -3160,7 +3160,7 @@
   },
   "FeedbackOptOut": {
     "title": "Non ricevere più queste email",
-    "description": "Non ti invieremo più email personali. Continuerai a ricevere quelle sul tuo account e sui tuoi modelli.",
+    "description": "Premi il pulsante e non ti invieremo più email personali. Continuerai a ricevere quelle sul tuo account e sui tuoi modelli.",
     "button": "Non ricevere più email personali",
     "busy": "Un momento…",
     "done": "Fatto. Non ti invieremo più email personali.",

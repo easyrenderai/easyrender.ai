@@ -1220,7 +1220,7 @@
       "applied": "Parrainage appliqué",
       "hint": "Rien à saisir. Tu reçois {credits} crédits dès que tu vérifies ton e-mail."
     },
-    "feedbackOptOut": "Pas d’e-mails personnels, merci"
+    "feedbackOptOut": "Pas d’e-mails personnels de l’équipe, merci"
   },
   "OAuth": {
     "title": "Connecter {client} à Easy Render ?",
@@ -3104,9 +3104,9 @@
     "preview_followup": {
       "subject": "Qu’est-ce qui a coincé ?",
       "preheader": "J’ai trois hypothèses. Dis-moi laquelle est la bonne.",
-      "body": "Bonjour, moi c’est Jorge, d’Easy Render.\n\n{seen}\n\nQuelque chose a coincé. Et je préfère te demander quoi plutôt que de l’imaginer.\n\nJ’ai trois hypothèses :\n\n1. Les vues ne ressemblaient pas à ce qu’il y avait sur ta photo.\n2. Tu as trouvé ça cher.\n3. Tu ne voyais pas bien à quoi ça allait te servir.\n\nC’est laquelle ? Réponds-moi juste avec le numéro.\n\nEt si ce n’est aucune des trois, encore mieux. C’est justement celle-là qui me manque.\n\nC’est moi qui lis, et c’est moi qui te réponds.\n\nJorge",
-      "seen": "Tu as importé une photo, regardé les vues, et ça s’est arrêté là.",
-      "seenPiece": "Tu as importé une photo {piece}, regardé les vues, et ça s’est arrêté là.",
+      "body": "Bonjour, c’est Jorge, d’Easy Render.\n\n{seen}\n\nQuelque chose a coincé. Et je préfère te demander quoi plutôt que de l’imaginer.\n\nJ’ai trois hypothèses :\n\n1. Les vues ne ressemblaient pas à ce qu’il y avait sur ta photo.\n2. Tu as trouvé ça cher.\n3. Tu ne voyais pas bien à quoi ça allait te servir.\n\nC’est laquelle ? Réponds-moi juste avec le numéro.\n\nEt si ce n’est aucune des trois, encore mieux. C’est justement ce que je n’ai pas deviné.\n\nC’est moi qui lis, et c’est moi qui te réponds.\n\nJorge",
+      "seen": "Tu as importé une photo, on t’a préparé les vues, et ça s’est arrêté là.",
+      "seenPiece": "Tu as importé une photo {piece}, on t’a préparé les vues, et ça s’est arrêté là.",
       "ps": "P.-S. Tes vues sont toujours enregistrées, si c’est juste le temps qui t’a manqué :",
       "action": "revenir à mes vues",
       "lang": "fr"
@@ -3114,15 +3114,15 @@
     "checkout_question": {
       "subject": "Il ne restait qu’une étape",
       "preheader": "Qu’est-ce qui s’est passé ?",
-      "body": "Bonjour, moi c’est Jorge, d’Easy Render.\n\nL’autre jour, tu étais sur la page de paiement. Et puis plus rien.\n\nPeut-être que le téléphone a sonné. Peut-être que ta carte était restée dans l’autre manteau.\n\nOu alors quelque chose te gênait. Et c’est ça que je veux savoir.\n\nQu’est-ce qui s’est passé ?\n\nLe prix, une question, une erreur sur la page, un doute sur nous. Tout m’intéresse. Une phrase me suffit, et elle n’a pas besoin d’être aimable.\n\nSi c’était une question, j’y réponds. Si c’était notre faute, je veux le savoir aujourd’hui, pas dans six mois.\n\nJorge",
-      "ps": "P.-S. Si c’était vraiment le manteau, tu peux reprendre ici :",
+      "body": "Bonjour, c’est Jorge, d’Easy Render.\n\nL’autre jour, tu as ouvert la page de paiement. Et puis plus rien.\n\nPeut-être que le téléphone a sonné. Peut-être que ta carte était dans ton autre veste.\n\nOu alors quelque chose te gênait. Et c’est ça que je veux savoir.\n\nQu’est-ce qui s’est passé ?\n\nLe prix, une question, une erreur sur la page, un doute sur nous. Tout m’intéresse. Une phrase me suffit, et elle n’a pas besoin d’être aimable.\n\nSi c’était une question, j’y réponds. Si c’était notre faute, je veux le savoir aujourd’hui, pas dans six mois.\n\nJorge",
+      "ps": "P.-S. Si c’était vraiment la veste, tu peux reprendre ici :",
       "action": "revenir sur Easy Render",
       "lang": "fr"
     },
     "first_model_question": {
       "subject": "Tu fais quoi dans la vie ?",
-      "preheader": "Je sais ce que tu as créé. Pas ce que tu voulais en faire.",
-      "body": "Bonjour, moi c’est Jorge, d’Easy Render.\n\n{made}\n\nÇa, je le sais. Ce que je ne sais pas, c’est ce que tu voulais en faire.\n\nUn modèle 3D, ça permet de voir une lampe dans ton salon avant de te décider. Ça s’ouvre dans Blender. Ça se montre à un client. Ça se met sur un site. Ces usages n’ont rien à voir entre eux, et je ne peux pas améliorer la même chose pour tout le monde.\n\nDonc, deux questions :\n\nTu fais quoi dans la vie ?\nTu voulais ce modèle pour quoi faire ?\n\nEt une troisième, celle qui m’intéresse le plus : est-ce que le résultat est celui que tu attendais ? Sinon, dis-moi ce qui n’a pas marché, sans prendre de gants.\n\nRéponds à cet e-mail comme tu écrirais à quelqu’un que tu connais. C’est moi qui lis.\n\nJorge",
+      "preheader": "Tu as créé un modèle 3D. Reste à savoir pour quoi faire.",
+      "body": "Bonjour, c’est Jorge, d’Easy Render.\n\n{made}\n\nÇa, je le sais. Ce que je ne sais pas, c’est ce que tu voulais en faire.\n\nUn modèle 3D, ça permet de voir une lampe dans ton salon avant de te décider. Ça s’ouvre dans Blender. Ça se montre à un client. Ça se met sur un site. Ces usages n’ont rien à voir les uns avec les autres. Et selon le tien, ce n’est pas la même chose que je dois améliorer.\n\nDonc, deux questions :\n\nTu fais quoi dans la vie ?\nTu voulais ce modèle pour quoi faire ?\n\nEt une troisième, celle qui m’intéresse le plus : est-ce que le résultat est celui que tu attendais ? Sinon, dis-moi ce qui n’a pas marché, sans prendre de gants.\n\nRéponds à cet e-mail comme tu écrirais à quelqu’un que tu connais. C’est moi qui lis.\n\nJorge",
       "made": "Il y a quelques jours, tu as créé ton premier modèle 3D.",
       "madePiece": "Il y a quelques jours, tu as créé le modèle 3D {piece}.",
       "lang": "fr"
@@ -3130,25 +3130,25 @@
     "recommend_question": {
       "subject": "De 0 à 10",
       "preheader": "Une note me suffit.",
-      "body": "Bonjour, moi c’est Jorge, d’Easy Render.\n\nAujourd’hui, une seule question :\n\nDe 0 à 10, tu recommanderais Easy Render à un ami ?\n\nRéponds-moi avec ta note, et c’est tout.\n\nSi tu as encore trente secondes, dis-moi ce qu’il manque pour arriver à 10. Une seule chose : ce que tu as trouvé le plus agaçant, ou ce qui t’a manqué.\n\nUn 10 me met de bonne humeur pour la journée. Un 4 avec une raison me sert toute la semaine.\n\nJorge",
+      "body": "Bonjour, c’est Jorge, d’Easy Render.\n\nAujourd’hui, une seule question :\n\nDe 0 à 10, tu recommanderais Easy Render à un ami ?\n\nRéponds-moi avec ta note, et c’est tout.\n\nSi tu as encore trente secondes, dis-moi ce qu’il manque pour arriver à 10. Une seule chose : ce que tu as trouvé le plus agaçant, ou ce qui t’a manqué.\n\nUn 10 me met de bonne humeur pour la journée. Un 4 avec une explication me sert pour toute la semaine.\n\nJorge",
       "lang": "fr"
     },
     "preview_second": {
-      "subject": "Envoie-moi la photo",
-      "preheader": "Aujourd’hui, pas de question. Un coup de main.",
-      "body": "Bonjour, c’est encore Jorge.\n\nJe t’ai demandé ce qui avait coincé et tu ne m’as pas répondu. Normal.\n\nAujourd’hui, pas de question. Un coup de main.\n\nRéponds avec la photo et dis-moi ce que tu espérais voir. Je la regarde moi-même et je te dis ce que je ferais.\n\nJorge",
+      "subject": "Je jette un œil à ta photo ?",
+      "preheader": "Dis-moi ce que tu espérais voir, je te dis ce que je ferais.",
+      "body": "Bonjour, c’est encore Jorge, d’Easy Render.\n\nIl y a quelques jours, je t’ai demandé ce qui avait coincé avec les vues. Parfois, c’est plus facile à montrer qu’à expliquer.\n\nAlors aujourd’hui, je te donne un coup de main. Réponds avec la photo que tu avais importée et dis-moi ce que tu espérais voir. Je la regarde moi-même et je te dis ce que je ferais.\n\nJorge",
       "lang": "fr"
     },
     "checkout_second": {
       "subject": "Au cas où ce serait ça",
       "preheader": "Trois questions, trois réponses courtes.",
-      "body": "Bonjour, c’est encore Jorge.\n\nJe t’ai demandé ce qui s’était passé. Au cas où ce serait l’une de ces trois questions :\n\nIl faut s’abonner ? Non. Tu peux acheter des crédits une fois, et c’est tout.\n\nIls expirent ? Non.\n\nEt si le modèle n’est finalement pas créé ? On te rend les crédits.\n\nSi c’était autre chose, c’est justement ça qui m’intéresse. Raconte-moi.\n\nJorge",
+      "body": "Bonjour, c’est encore Jorge, d’Easy Render.\n\nL’autre jour, je t’ai demandé ce qui s’était passé sur la page de paiement. Au cas où ce serait l’une de ces trois questions :\n\nIl faut s’abonner ? Non. Tu peux acheter des crédits sans t’abonner, et c’est tout.\n\nIls expirent ? Non.\n\nEt si la création du modèle échoue ? On te rend tes crédits.\n\nSi c’était autre chose, c’est justement ça qui m’intéresse. Raconte-moi.\n\nJorge",
       "lang": "fr"
     },
     "first_model_second": {
       "subject": "Pose-le par terre",
       "preheader": "Ton modèle, chez toi. Ça prend une minute.",
-      "body": "Bonjour, c’est encore Jorge.\n\nAujourd’hui, je ne te demande pas ce que tu fais dans la vie. Je te propose un truc.\n\nOuvre ton modèle sur ton téléphone, touche le bouton avec le cube et pose-le par terre, chez toi. Fais-en le tour.\n\nEt ensuite, dis-moi une seule chose : est-ce qu’il ressemble au vrai ?\n\nJorge",
+      "body": "Bonjour, c’est encore Jorge, d’Easy Render.\n\nAujourd’hui, je te propose un truc.\n\nOuvre ton modèle sur ton téléphone, touche le bouton avec le cube et pose-le par terre, chez toi, ou sur la table s’il est petit. Fais-en le tour.\n\nEt ensuite, dis-moi une seule chose : est-ce qu’il ressemble au vrai ?\n\nJorge",
       "ps": "P.-S. Ton modèle est ici :",
       "action": "ouvrir mon modèle",
       "lang": "fr"
@@ -3160,7 +3160,7 @@
   },
   "FeedbackOptOut": {
     "title": "Ne plus recevoir ces e-mails",
-    "description": "Nous ne t’enverrons plus d’e-mails personnels. Tu recevras toujours ceux qui concernent ton compte et tes modèles.",
+    "description": "Appuie sur le bouton et nous ne t’enverrons plus d’e-mails personnels. Tu recevras toujours ceux qui concernent ton compte et tes modèles.",
     "button": "Ne plus recevoir d’e-mails personnels",
     "busy": "Un instant…",
     "done": "C’est fait. Nous ne t’enverrons plus d’e-mails personnels.",

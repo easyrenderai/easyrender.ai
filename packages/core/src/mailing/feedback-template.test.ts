@@ -47,7 +47,7 @@ describe('personal email', () => {
     expect(built.html).not.toMatch(/<(?:img|table|button)\b/);
     expect(built.html).toContain('Example &amp; Co, postal address');
     expect(built.text).toBe(
-      'Hi.\n\nFirst line\nsecond line\n\nP.S. Here:\nhttps://example.com/credits?locale=es\n\nYou have an account.\nNo more questions: https://example.com/email/feedback?token=t&locale=es\nExample & Co, postal address',
+      'Hi.\n\nFirst line\nsecond line\n\nP.S. Here:\nhttps://example.com/credits?locale=es\n\nYou have an account.\nNo more questions\nhttps://example.com/email/feedback?token=t&locale=es\nExample & Co, postal address',
     );
   });
 

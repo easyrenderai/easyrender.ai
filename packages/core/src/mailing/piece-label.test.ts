@@ -50,14 +50,31 @@ describe('naming the piece in a photo', () => {
       'x',
       'of your very very very very very very very long beautiful handmade oak dining chair',
     ])
-      expect(parsePieceLabel(JSON.stringify({ photo_of: phrase }))).toBeNull();
-    expect(parsePieceLabel('{"photo_of": "dell’anello d’oro"}')).toBe('dell’anello d’oro');
+      expect(parsePieceLabel(JSON.stringify({ photo_of: phrase }), 'en')).toBeNull();
+    expect(parsePieceLabel('{"photo_of": "del tuo anello d’oro"}', 'it')).toBe(
+      'del tuo anello d’oro',
+    );
+  });
+
+  it('drops a phrase that would not fit in the sentence of its language', () => {
+    const label = (phrase: string, locale: Parameters<typeof parsePieceLabel>[1]) =>
+      parsePieceLabel(JSON.stringify({ photo_of: phrase }), locale);
+    expect(label('your oak chair', 'en')).toBeNull();
+    expect(label('silla de roble', 'es')).toBeNull();
+    expect(label('von deinem eichenstuhl', 'de')).toBeNull();
+    expect(label('de votre chaise', 'fr')).toBeNull();
+    expect(label('la tua sedia', 'it')).toBeNull();
+    expect(label('de sua cadeira', 'pt')).toBeNull();
+    expect(label('de tus pendientes de plata', 'es')).toBe('de tus pendientes de plata');
+    expect(label('von deinen Ohrringen', 'de')).toBe('von deinen Ohrringen');
+    expect(label("de ta table d'appoint", 'fr')).toBe('de ta table d’appoint');
+    expect(label('das tuas botas', 'pt')).toBe('das tuas botas');
   });
 
   it('reads the JSON inside a longer answer', () => {
-    expect(parsePieceLabel('Sure: {"photo_of": "of your lamp"}')).toBe('of your lamp');
-    expect(parsePieceLabel('I cannot tell.')).toBeNull();
-    expect(parsePieceLabel('{"photo_of": ')).toBeNull();
+    expect(parsePieceLabel('Sure: {"photo_of": "of your lamp"}', 'en')).toBe('of your lamp');
+    expect(parsePieceLabel('I cannot tell.', 'en')).toBeNull();
+    expect(parsePieceLabel('{"photo_of": ', 'en')).toBeNull();
   });
 
   it('returns nothing on a refusal, a cut-off answer or a failed call', async () => {

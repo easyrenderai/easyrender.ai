@@ -1220,7 +1220,7 @@
       "applied": "Referral applied",
       "hint": "Nothing to enter. You get {credits} credits when you verify your email."
     },
-    "feedbackOptOut": "Don’t send me personal emails"
+    "feedbackOptOut": "Don’t send me personal emails from the team"
   },
   "OAuth": {
     "title": "Connect {client} to Easy Render?",
@@ -3210,51 +3210,51 @@
     "preview_followup": {
       "subject": "What put you off?",
       "preheader": "I have three guesses. Tell me which one.",
-      "body": "Hi, I'm Jorge from Easy Render.\n\n{seen}\n\nSomething put you off. I'd rather ask you than make something up.\n\nI have three guesses:\n\n1. The views didn't look like what you uploaded.\n2. It felt expensive.\n3. You couldn't see what you'd use it for.\n\nWhich one was it? Just reply with the number.\n\nAnd if it's none of them, even better. That's the one I don't know about.\n\nI read every reply, and I'm the one who answers.\n\nJorge",
-      "seen": "You uploaded a photo, looked at the views and stopped there.",
-      "seenPiece": "You uploaded a photo {piece}, looked at the views and stopped there.",
-      "ps": "P.S. Your views are still saved, in case you just ran out of time:",
-      "action": "back to my views",
+      "body": "Hi, I'm Jorge from Easy Render.\n\n{seen}\n\nSomething put you off, and I'd rather ask than assume.\n\nI have three guesses:\n\n1. The preview didn't look like what you uploaded.\n2. It seemed too expensive.\n3. You couldn't see what you'd use it for.\n\nWhich one was it? Just reply with the number.\n\nAnd if it's none of them, even better. That's the one I don't know about.\n\nI read every reply, and I'm the one who answers.\n\nJorge",
+      "seen": "You uploaded a photo, got your preview and stopped there.",
+      "seenPiece": "You uploaded a photo {piece}, got your preview and stopped there.",
+      "ps": "P.S. Your preview is still saved, in case you just ran out of time:",
+      "action": "back to my preview",
       "lang": "en"
     },
     "checkout_question": {
-      "subject": "You were one step away",
-      "preheader": "What made you stop?",
+      "subject": "What made you stop?",
+      "preheader": "One sentence is plenty.",
       "body": "Hi, I'm Jorge from Easy Render.\n\nThe other day you got as far as the payment page. Then you left.\n\nMaybe the phone rang. Maybe your card was in your other jacket.\n\nOr maybe something didn't feel right. That's the part I want to know about.\n\nWhat made you stop?\n\nThe price, something you weren't sure about, an error on the page, not knowing if you could trust us. Anything. One sentence is plenty, and it doesn't have to be polite.\n\nIf you weren't sure about something, I'll clear it up. If it was our fault, I'd like to know today, not in six months.\n\nJorge",
-      "ps": "P.S. If it really was the jacket, you can pick up here:",
+      "ps": "P.S. If it really was the jacket, you can pick up where you left off:",
       "action": "back to Easy Render",
       "lang": "en"
     },
     "first_model_question": {
       "subject": "What do you do?",
-      "preheader": "I know what you made. I don't know why.",
-      "body": "Hi, I'm Jorge from Easy Render.\n\n{made}\n\nThat much I know. What I don't know is what you wanted it for.\n\nWith a 3D model you can see a lamp in your living room before you decide. Open it in Blender. Show it to a client. Put it on a website. Those are very different jobs, and what helps one does nothing for the others.\n\nSo, two questions:\n\nWhat do you do for a living?\nWhat did you want the model for?\n\nAnd a third, the one I care about most: did it come out the way you expected? If not, tell me what went wrong. Don't soften it.\n\nJust hit reply and write the way you'd text someone you know. I read these myself.\n\nJorge",
-      "made": "A couple of days ago you made your first 3D model.",
-      "madePiece": "A couple of days ago you made a 3D model {piece}.",
+      "preheader": "You made a 3D model. What was it for?",
+      "body": "Hi, I'm Jorge from Easy Render.\n\n{made}\n\nThat much I know. What I don't know is what you wanted it for.\n\nWith a 3D model you can see a lamp in your living room before you buy it. Or open the model in Blender. Or show it to a client. Or put it on a website. Those are very different jobs, and what helps with one does nothing for the others.\n\nSo, two questions:\n\nWhat do you do for a living?\nWhat did you want the model for?\n\nAnd a third, the one I care about most: did it come out the way you expected? If not, tell me what went wrong. Don't sugarcoat it.\n\nJust hit reply and write the way you'd text someone you know. I read these myself.\n\nJorge",
+      "made": "A few days ago you made your first 3D model.",
+      "madePiece": "A few days ago you made a 3D model {piece}.",
       "lang": "en"
     },
     "recommend_question": {
-      "subject": "From 0 to 10",
-      "preheader": "A number is all I need.",
-      "body": "Hi, I'm Jorge from Easy Render.\n\nJust one question today:\n\nFrom 0 to 10, would you recommend Easy Render to a friend?\n\nReply with the number and you're done.\n\nIf you have another thirty seconds, tell me what it would take to make it a 10. Just one thing: whatever annoyed you most, or whatever you wish it had.\n\nA 10 makes my day. A 4 with a reason is useful all week.\n\nJorge",
+      "subject": "A number from 0 to 10",
+      "preheader": "That's all I need today.",
+      "body": "Hi, I'm Jorge from Easy Render.\n\nJust one question today:\n\nFrom 0 to 10, how likely are you to recommend Easy Render to a friend?\n\nReply with the number and you're done.\n\nIf you have another thirty seconds, tell me what it would take to make it a 10. Just one thing: whatever annoyed you most, or whatever you wish it had.\n\nA 10 makes my day. A 4 with a reason makes my week.\n\nJorge",
       "lang": "en"
     },
     "preview_second": {
-      "subject": "Send me the photo",
-      "preheader": "No questions today. Just an offer.",
-      "body": "Hi, it's Jorge again.\n\nI asked what put you off and you didn't reply. Fair enough.\n\nNo questions today. Just an offer.\n\nReply with the photo and tell me what you were hoping to see. I'll look at it myself and tell you what I'd do.\n\nJorge",
+      "subject": "Want me to look at your photo?",
+      "preheader": "Tell me what you expected and I'll tell you what I'd do.",
+      "body": "Hi, it's Jorge again, from Easy Render.\n\nA few days ago I asked what put you off making the 3D model. Sometimes it's easier to show than to explain.\n\nSo today I'd like to help. Reply with the photo you uploaded and tell me what you were hoping to see. I'll look at it myself and tell you what I'd do.\n\nJorge",
       "lang": "en"
     },
     "checkout_second": {
-      "subject": "In case it was one of these",
+      "subject": "Was it one of these?",
       "preheader": "Three questions, three short answers.",
-      "body": "Hi, it's Jorge again.\n\nI asked what made you stop. In case it was one of these three:\n\nDo you have to subscribe? No. You can buy credits once and that's it.\n\nDo they expire? No.\n\nWhat if the model never gets built? You get your credits back.\n\nIf it was something else, that's the one I want to hear about. Tell me.\n\nJorge",
+      "body": "Hi, it's Jorge again, from Easy Render.\n\nThe other day I asked what made you stop at the payment page. In case it was one of these, here are the answers:\n\nDo you have to subscribe? No. You can buy credits once and that's it.\n\nDo they expire? No.\n\nWhat if the model never gets built? You get your credits back.\n\nIf it was something else, that's the one I want to hear about. Tell me.\n\nJorge",
       "lang": "en"
     },
     "first_model_second": {
-      "subject": "Put it on the floor",
+      "subject": "Walk around it",
       "preheader": "Your model, in your home. It takes a minute.",
-      "body": "Hi, it's Jorge again.\n\nToday I won't ask what you do. I have something for you to try.\n\nOpen your model on your phone, tap the cube button and put it on the floor at home. Walk around it.\n\nThen tell me just one thing: does it look like the real one?\n\nJorge",
+      "body": "Hi, it's Jorge again, from Easy Render.\n\nNo big questions today. Just something to try.\n\nOpen your model on your phone, tap the cube button and place the model on your floor, or on a table if it's small. Walk around it.\n\nThen tell me just one thing: does it look like the real one?\n\nJorge",
       "ps": "P.S. Your model is here:",
       "action": "open my model",
       "lang": "en"
@@ -3266,7 +3266,7 @@
   },
   "FeedbackOptOut": {
     "title": "Stop these emails",
-    "description": "We’ll stop sending you personal emails. Emails about your account and your models will still arrive.",
+    "description": "Press the button and we’ll stop sending you personal emails. You’ll still get emails about your account and your models.",
     "button": "Stop these emails",
     "busy": "One moment…",
     "done": "Done. We won’t send you any more personal emails.",
