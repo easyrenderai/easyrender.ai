@@ -4,18 +4,24 @@ import Link from 'next/link';
 import { type FormEvent, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import type en from '@/messages/en.json';
+import type { Locale } from '@/i18n/config';
 
+type TokenFormCopy = Record<
+  'title' | 'description' | 'button' | 'busy' | 'done' | 'invalidLink' | 'tokenFailed' | 'account',
+  string
+>;
+
+/** The page behind a link in an email: nothing happens until its button is pressed. */
 export function MailingTokenForm({
   intent,
   token,
   copy,
   uiLocale,
 }: {
-  intent: 'confirm' | 'unsubscribe';
+  intent: 'confirm' | 'unsubscribe' | 'feedback';
   token: string;
-  uiLocale: 'es' | 'en';
-  copy: typeof en.MailingUI;
+  uiLocale: Locale;
+  copy: TokenFormCopy;
 }) {
   const [isBusy, setIsBusy] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
@@ -47,22 +53,16 @@ export function MailingTokenForm({
     <main lang={uiLocale} className="mx-auto w-full max-w-xl px-4 py-16">
       <Card>
         <CardHeader>
-          <CardTitle>{intent === 'confirm' ? copy.confirmTitle : copy.unsubscribeTitle}</CardTitle>
-          <CardDescription>
-            {intent === 'confirm' ? copy.confirmDescription : copy.unsubscribeDescription}
-          </CardDescription>
+          <CardTitle>{copy.title}</CardTitle>
+          <CardDescription>{copy.description}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           {isComplete ? (
-            <p role="status">{intent === 'confirm' ? copy.confirmed : copy.removed}</p>
+            <p role="status">{copy.done}</p>
           ) : token ? (
             <form onSubmit={submit}>
               <Button type="submit" disabled={isBusy}>
-                {isBusy
-                  ? copy.busy
-                  : intent === 'confirm'
-                    ? copy.confirmButton
-                    : copy.unsubscribeButton}
+                {isBusy ? copy.busy : copy.button}
               </Button>
             </form>
           ) : (

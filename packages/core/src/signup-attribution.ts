@@ -2,10 +2,10 @@ import { db } from '@easyrender/db';
 import { PRICING_FLAG } from '@easyrender/harness';
 import { captureServer } from './analytics';
 import { ATTRIBUTION_KEYS, type Attribution, hasFirstTouch, pickAttribution } from './attribution';
+import { queuePreviewFollowup } from './feedback-email';
 import { bindFirstModelEnrollment } from './first-model-experiment';
 import { assignedPricing, pricingSubject } from './pricing-experiment';
 import { reportError } from './report';
-import { queuePreviewFollowup } from './service-email';
 
 /** The existing anonymous ownership proof authorizes the preview, never stores attribution. */
 export async function signupAttribution(input: {

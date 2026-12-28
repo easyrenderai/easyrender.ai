@@ -1,9 +1,27 @@
+import { createTranslator } from 'next-intl';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import ConfirmPage from '@/app/email/confirm/page';
+import FeedbackPage from '@/app/email/feedback/page';
 import { MailingPreferencesForm } from '@/components/mailing-preferences-form';
-import { MailingTokenForm } from '@/components/mailing-token-form';
+import de from '@/messages/de.json';
 import en from '@/messages/en.json';
+import es from '@/messages/es.json';
+import fr from '@/messages/fr.json';
+import italian from '@/messages/it.json';
+import pt from '@/messages/pt.json';
+
+const messages = { en, es, de, fr, it: italian, pt };
+vi.mock('next-intl/server', () => ({
+  getTranslations: async ({
+    locale,
+    namespace,
+  }: {
+    locale: keyof typeof messages;
+    namespace: 'FeedbackOptOut';
+  }) => createTranslator({ locale, messages: messages[locale], namespace }),
+}));
 
 function preferences(
   status: string,
@@ -51,18 +69,38 @@ describe('mailing consent UI', () => {
     expect(preferences('none', false)).not.toContain('role="switch"');
     expect(preferences('active', false)).toContain(en.MailingUI.stop);
   });
-  it('renders confirmation as a voluntary action and does not put tokens in links or visible copy', () => {
+  it('renders confirmation as a voluntary action and does not put tokens in links or visible copy', async () => {
     const html = renderToStaticMarkup(
-      createElement(MailingTokenForm, {
-        intent: 'confirm',
-        token: 'private-token',
-        copy: en.MailingUI,
-        uiLocale: 'es',
+      await ConfirmPage({
+        searchParams: Promise.resolve({ token: 'private-token', locale: 'en' }),
       }),
     );
-    expect(html).toContain('lang="es"');
+    expect(html).toContain('lang="en"');
     expect(html).toContain(en.MailingUI.confirmButton);
     expect(html).not.toContain('private-token');
     expect(html).not.toContain(en.MailingUI.confirmed);
+  });
+});
+
+describe('feedback opt-out page', () => {
+  const page = async (searchParams: { token?: string; locale?: string }) =>
+    renderToStaticMarkup(await FeedbackPage({ searchParams: Promise.resolve(searchParams) }));
+
+  it.each(Object.entries(messages))(
+    'asks for one click in %s',
+    async (locale, { FeedbackOptOut }) => {
+      const html = await page({ token: 'private-token', locale });
+      expect(html).toContain(`lang="${locale}"`);
+      expect(html).toContain(FeedbackOptOut.button);
+      expect(html).toContain('type="submit"');
+      expect(html).not.toContain('private-token');
+      expect(html).not.toContain(FeedbackOptOut.done);
+    },
+  );
+  it('explains a link without its token and falls back to English', async () => {
+    const html = await page({ locale: 'xx' });
+    expect(html).toContain('lang="en"');
+    expect(html).toContain(en.FeedbackOptOut.invalidLink);
+    expect(html).not.toContain('type="submit"');
   });
 });

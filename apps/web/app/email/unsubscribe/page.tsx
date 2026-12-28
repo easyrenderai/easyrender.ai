@@ -16,12 +16,22 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 export default async function Page({ searchParams }: Props) {
   const { token, locale } = await searchParams;
+  const copy = (locale === 'es' ? es : en).MailingUI;
   return (
     <MailingTokenForm
       intent="unsubscribe"
       token={typeof token === 'string' && token.length <= 4096 ? token : ''}
       uiLocale={locale === 'es' ? 'es' : 'en'}
-      copy={(locale === 'es' ? es : en).MailingUI}
+      copy={{
+        title: copy.unsubscribeTitle,
+        description: copy.unsubscribeDescription,
+        button: copy.unsubscribeButton,
+        busy: copy.busy,
+        done: copy.removed,
+        invalidLink: copy.invalidLink,
+        tokenFailed: copy.tokenFailed,
+        account: copy.account,
+      }}
     />
   );
 }

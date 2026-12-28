@@ -37,3 +37,15 @@ it('keeps English disclosure for an untranslated locale', async () => {
   expect(html).toContain('lang="en"');
   expect(html).toContain(en.Legal.languageNotice);
 });
+
+it.each(['en', 'es'] as const)(
+  'names the email provider and the right to refuse in %s',
+  async (locale) => {
+    const html = renderToStaticMarkup(await LegalPage({ kind: 'privacy', locale }));
+    const { updated, sections } = (locale === 'es' ? es : en).Legal.privacy;
+    expect(html).toContain(updated);
+    expect(sections.providers.body).toContain('Resend');
+    // The terms did not change, so they keep their own date.
+    expect(renderToStaticMarkup(await LegalPage({ kind: 'terms', locale }))).not.toContain(updated);
+  },
+);

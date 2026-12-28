@@ -63,6 +63,25 @@ export async function mailingJson(request: Request): Promise<Record<string, unkn
   return body as Record<string, unknown>;
 }
 
+/**
+ * The signed token of an unsubscribe request: from the page's button (same-origin JSON), or from a
+ * mailbox provider's one-click POST (RFC 8058), which has no session and no Origin and carries the
+ * token in the link itself.
+ */
+export async function unsubscribeToken(request: Request): Promise<string> {
+  const isOneClick =
+    request.headers.get('content-type')?.split(';')[0].trim() ===
+    'application/x-www-form-urlencoded';
+  if (!isOneClick) {
+    requireMailingOrigin(request);
+    return mailingToken((await mailingJson(request)).token);
+  }
+  const body = new URLSearchParams(await mailingBody(request));
+  if (body.get('List-Unsubscribe') !== 'One-Click')
+    throw new AppError('Invalid unsubscribe request', 400, 'bad_body');
+  return mailingToken(new URL(request.url).searchParams.get('token'));
+}
+
 export function mailingToken(value: unknown): string {
   if (typeof value !== 'string' || value.length < 1 || value.length > 4096)
     throw new AppError('Invalid link', 400, 'invalid_token');

@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   stop: vi.fn(),
   confirm: vi.fn(),
   unsubscribe: vi.fn(),
+  optOut: vi.fn(),
   webhook: vi.fn(),
   run: vi.fn(),
   serviceWebhook: vi.fn(),
@@ -46,6 +47,7 @@ vi.mock('@easyrender/core', () => ({
   stopMailing: mocks.stop,
   confirmMailing: mocks.confirm,
   unsubscribeMailing: mocks.unsubscribe,
+  optOutOfFeedback: mocks.optOut,
   handleMailingWebhook: mocks.webhook,
   runMailing: mocks.run,
   runServiceEmails: mocks.serviceRun,
@@ -54,6 +56,7 @@ vi.mock('@easyrender/core', () => ({
 
 import { GET as cron } from '@/app/api/cron/email/route';
 import { POST as confirm } from '@/app/api/email/confirm/route';
+import * as feedback from '@/app/api/email/feedback/route';
 import { GET as getPreferences, POST as preferences } from '@/app/api/email/preferences/route';
 import { POST as unsubscribe } from '@/app/api/email/unsubscribe/route';
 import { POST as webhook } from '@/app/api/webhooks/email/route';
@@ -76,6 +79,7 @@ beforeEach(() => {
   });
   mocks.confirm.mockResolvedValue(true);
   mocks.unsubscribe.mockResolvedValue(true);
+  mocks.optOut.mockResolvedValue(true);
 });
 describe('mailing preferences transport', () => {
   it('requires a browser session and same-origin JSON for consent', async () => {
@@ -169,6 +173,30 @@ describe('mailing token routes and delivery', () => {
         )
       ).status,
     ).toBe(403);
+  });
+  it('stops feedback emails from the page button or a one-click POST, and from nothing else', async () => {
+    const path = '/api/email/feedback';
+    const oneClick = { origin: '', 'content-type': 'application/x-www-form-urlencoded' };
+    // A scanner that opens the link sends a GET: the route has no handler for it.
+    expect(Object.keys(feedback)).toEqual(['POST']);
+    expect((await feedback.POST(request(path, '{"token":"from-page"}'))).status).toBe(200);
+    expect(
+      (
+        await feedback.POST(
+          request(`${path}?token=from-header`, 'List-Unsubscribe=One-Click', oneClick),
+        )
+      ).status,
+    ).toBe(200);
+    expect(mocks.optOut.mock.calls).toEqual([['from-page'], ['from-header']]);
+    for (const [refused, status] of [
+      [request(`${path}?token=t`, 'other=value', oneClick), 400],
+      [request(path, 'List-Unsubscribe=One-Click', oneClick), 400],
+      [request(path, '{"token":"t"}', { origin: 'https://other.test' }), 403],
+    ] as const)
+      expect((await feedback.POST(refused)).status).toBe(status);
+    expect(mocks.optOut).toHaveBeenCalledTimes(2);
+    mocks.optOut.mockResolvedValue(false);
+    expect((await feedback.POST(request(path, '{"token":"forged"}'))).status).toBe(400);
   });
   it('keeps webhook bytes unchanged and cron closed without its configured secret', async () => {
     const raw = '{ "type": "email.delivered" }\n';

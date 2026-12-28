@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';
 import { cookiesPath } from '@/components/analytics';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
@@ -43,6 +44,7 @@ export function AuthFields({
   const legalLocale = isLocale(locale) ? locale : 'en';
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isFeedbackRefused, setIsFeedbackRefused] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,7 +60,7 @@ export function AuthFields({
             password,
             name: email.split('@')[0],
             fetchOptions: {
-              body: { attribution: attribution() },
+              body: { attribution: attribution(), feedbackOptOut: isFeedbackRefused },
               headers: {
                 ...attributionHeaders(),
                 'x-easyrender-email-locale': locale,
@@ -93,7 +95,7 @@ export function AuthFields({
     const target = await callbackURL();
     const result = await authClient.signIn.social({
       provider: 'google',
-      additionalData: { attribution: attribution() },
+      additionalData: { attribution: attribution(), feedbackOptOut: isFeedbackRefused },
       fetchOptions: {
         headers: {
           ...attributionHeaders(),
@@ -127,6 +129,22 @@ export function AuthFields({
           ),
         })}
       </p>
+      {/* Above both ways to sign up, so the choice covers Google too. */}
+      {mode === 'sign-up' && (
+        <div className="flex items-center justify-center gap-2">
+          <Checkbox
+            id="sign-up-feedback-opt-out"
+            checked={isFeedbackRefused}
+            onCheckedChange={(checked) => setIsFeedbackRefused(checked === true)}
+          />
+          <Label
+            htmlFor="sign-up-feedback-opt-out"
+            className="text-xs font-normal text-muted-foreground"
+          >
+            {t('feedbackOptOut')}
+          </Label>
+        </div>
+      )}
       <Button type="button" variant="outline" className="w-full" disabled={busy} onClick={google}>
         <GoogleIcon />
         {t('google')}

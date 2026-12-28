@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { db } from '@easyrender/db';
 import {
   type MailPayload,
+  outreachSender,
   resendConfig,
   resendRecipientAllowed,
   sendResendMail,
@@ -18,19 +19,6 @@ export type OutreachResult =
   | 'suppressed'
   | 'blocked'
   | 'failed';
-
-/**
- * Who a personal email to a customer comes from. Resend only sends from its verified domain, so
- * the address can differ from the reply mailbox, which also gets a blind copy of every email.
- */
-export function outreachSender(
-  env: Record<string, string | undefined> = process.env,
-): { from: string; replyTo: string } | null {
-  const from = env.OUTREACH_EMAIL_FROM?.trim() ?? '';
-  const replyTo = env.OUTREACH_EMAIL_REPLY_TO?.trim() ?? '';
-  if (!from.includes('@') || !replyTo.includes('@') || /[\r\n]/.test(from + replyTo)) return null;
-  return { from, replyTo };
-}
 
 /** The sender shown in the admin, or null where nothing can be sent (previews, local, unset). */
 export function outreachAvailable(): { from: string } | null {

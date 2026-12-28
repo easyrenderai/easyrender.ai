@@ -66,21 +66,67 @@ The REST payload uses `from`, `to`, `reply_to`, `subject`, `text`, `html` and cu
 
 ## Service messages and account flows
 
-`ServiceEmails` and `AuthService` in both English and Spanish contain service content and UI. The messages are verification, password recovery, model ready, and model failed. They use a separate `ServiceEmailDelivery` outbox and flag, without educational consent, quiet hours or promotional frequency caps. Marketing unsubscribe never blocks these requested/account-service messages; provider bounce/complaint/suppression blocks both streams by normalized address through `ServiceEmailSuppression` and subscription checks.
+`ServiceEmails` and `AuthService` contain service content and UI in all six languages. The messages are verification, password recovery, model ready, and model failed. They use a separate `ServiceEmailDelivery` outbox and flag, without educational consent, quiet hours or promotional frequency caps. Marketing unsubscribe never blocks these four; provider bounce/complaint/suppression blocks both streams by normalized address through `ServiceEmailSuppression` and subscription checks.
 
 - Email/password signup queues verification when service mail is configured. Existing login and Google sign-in remain usable: email verification is not made mandatory. Google verification state is respected. A queue failure reports a generic error without exposing tokens or preventing an already-created account from signing in.
 - Manual verification resend requires a signed-in user and that same account's address. Password recovery responds generically for known/unknown accounts; disabled service returns the same unavailable response before address lookup. Auth endpoints have explicit rate limits. A durable recipient/purpose limit admits at most three new verification or recovery deliveries per rolling hour across instances; duplicate requests do not consume another slot and rejecting an excess request preserves the last valid queued link. Recovery revokes existing sessions on success.
 - Verification and recovery tokens last one hour. Links open `/verify-email` or `/reset-password`; opening them does not mutate state. A deliberate POST applies verification or a new password. Better Auth stores reset-token identifiers as hashes, preserving existing OAuth state storage. Account verification and educational confirmation remain separate actions.
 - Auth email snapshots are AES-GCM encrypted at rest, with per-delivery associated data and a stable encryption secret; plaintext links are not retained in the outbox. Keep that secret stable: rotating it makes pending encrypted payloads unreadable and held for review. Ciphertext is cleared after provider acceptance or terminal cancellation/failure; provider reconciliation metadata remains.
+- The same outbox carries the personal feedback emails, which have their own rules: see the next section.
 - Render notices are inserted atomically with a new terminal render transition, only for the current verified owner. No historical scan or backfill occurs. Ready notices require a GLB; failures describe the status without inventing a refund. Private `/r/{id}` links still require account access. Render language follows the recorded Spanish landing path; otherwise it is English. There is no independent persisted account-language preference yet.
-- Auth dispatch is attempted after the response; cron recovers interrupted work and processes render notices. Auth has priority within each service batch. Service claims use 90-second leases with ownership tokens, immutable payloads/provider keys, six attempts and a 23-hour upper retry limit; auth expiry is shorter and always wins. Provider acceptance is not delivery. In-flight requests cannot be recalled.
+- Auth dispatch is attempted after the response; cron recovers interrupted work and processes render notices. Within each service batch auth goes first, then render notices, then feedback emails. Service claims use 90-second leases with ownership tokens, immutable payloads/provider keys, six attempts and a 23-hour upper retry limit; auth expiry is shorter and always wins. Provider acceptance is not delivery. In-flight requests cannot be recalled.
 - `EMAIL_ALLOWED_RECIPIENTS` applies to both streams during controlled production testing. Sender, reply mailbox, legal identity, domain, API key and webhook secret are shared; education additionally uses `EMAIL_TOKEN_SECRET`. Disabling education does not disable service, and vice versa.
 
 Token-bearing pages and endpoints are noindex/no-referrer/no-store and excluded from analytics/error-token telemetry. Automated integration tests use scratch PostgreSQL and fake provider transports. They verify real auth-to-encrypted-outbox-to-verification/recovery behavior, OAuth compatibility, render rollback/atomicity, webhook races and cross-stream suppression; they do not prove inbox rendering or production DNS/provider configuration. Production activation still requires the controlled inbox test above.
 
+## Feedback emails
+
+Four personal emails signed by Jorge. Each asks something and wants one thing: a reply.
+
+| Purpose                | Sent                                                   | Does not apply when, at send time                                                               |
+| ---------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `preview_followup`     | 24 h after the account's first angle views             | they built a model, paid, subscribed or deleted the preview; or they have a `checkout_question` |
+| `checkout_question`    | 24 h after the account opens a checkout (pack or plan) | they paid since then, or have an active subscription                                            |
+| `first_model_question` | 48 h after the account's first finished 3D model       |                                                                                                 |
+| `recommend_question`   | 9 days after that same model                           |                                                                                                 |
+
+An account gets each one once for ever: the dedupe key is the purpose and the user id, and a
+cancelled one is not planned again. "First model" means no other model of the account finished
+before it, deleted ones included, so accounts that already had models are not written to. An email
+more than 48 h late is dropped.
+
+`FEEDBACK_EMAILS_ENABLED=true` turns on the last three, on top of `SERVICE_EMAIL_ENABLED`. While it is
+off nothing is planned, and anything already planned is cancelled when it comes due, so turning it
+back on never releases old questions. `preview_followup` depends only on `SERVICE_EMAIL_ENABLED`.
+
+Checked again right before sending, for all four:
+
+- The address is current, verified, allowed and not suppressed, and is not a shop's internal account.
+- The person has not refused (`User.feedbackOptOutAt`) nor left the educational series.
+- Nobody is already dealing with them: a `CustomerContact` marked `contacted` or `snoozed` stops it.
+- At most one of the four per account every 3 days. A second one waits, with its deadline moved by the
+  same time. A lock on the user row makes this hold across concurrent workers.
+- The follow-up sent before these rules promised no more emails like it. Deliveries built with the
+  current texts carry a `copyVersion`; a sent `preview_followup` without one still binds us, and that
+  account gets none of the other three.
+
+**Refusing them.** The sign-up form has an optional, unticked checkbox (LSSI art. 21.2) that covers both
+email and Google sign-up. It is saved with the new account and no request can set it on an existing
+one. Every feedback email has a signed link to `/email/feedback`, where a button does it without
+signing in, and one-click headers (RFC 8058) that post to `/api/email/feedback`. Opening the link
+changes nothing. The token is signed with a key derived from `SERVICE_EMAIL_ENCRYPTION_SECRET`, never
+expires and is not interchangeable with the educational tokens; rotating that secret breaks the links
+already sent. Refusing cancels what is planned. Account, security and model emails keep working.
+
+**Look and sender.** `packages/core/src/mailing/feedback-template.ts` writes a plain letter: no logo, card,
+button or image, the optional P.S. link, and a small footer with the reason, the refusal link and
+the legal identity. They leave from `OUTREACH_EMAIL_FROM` with replies to `OUTREACH_EMAIL_REPLY_TO` when
+both are valid, otherwise from the service sender. The piece is named from its photo when a model
+can read it, and never stored.
+
 ## Email presentation
 
-Service and educational emails share `packages/core/src/mailing/template.ts`: a static PNG
+Service and educational emails (not the feedback emails) share `packages/core/src/mailing/template.ts`: a static PNG
 of the existing brand mark, a readable easyrender wordmark, a short heading, an inline-styled
 primary action and a restrained footer. The palette resolves the product tokens from
 `DESIGN.md` because email clients cannot load the app stylesheet. Layout tables are presentational;

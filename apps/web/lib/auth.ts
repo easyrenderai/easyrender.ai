@@ -34,6 +34,10 @@ function createAuth() {
     // Existing Better Auth state cookie carries only its CSRF nonce; attribution stays in DB state.
     account: { storeStateStrategy: 'database' },
     user: {
+      // Written by the hook below for a new account, never from a request nor shown in a session.
+      additionalFields: {
+        feedbackOptOutAt: { type: 'date', required: false, input: false, returned: false },
+      },
       validateUserInfo: async ({ user, source }, ctx) => {
         if (source.oauth?.providerId !== 'google') return;
         const state = await getOAuthState();
@@ -144,6 +148,7 @@ function createAuth() {
           ),
           anonId: h.get('cookie')?.match(/(?:^|;\s*)er_anon=([^;]+)/)?.[1] ?? null,
           referralCode: cookieValue(h, REFERRAL_COOKIE),
+          feedbackOptOut: ctx.body?.additionalData?.feedbackOptOut === true,
         });
         // Only the normalized server context enters state; never persist raw client extras.
         ctx.body.additionalData = {};
@@ -152,6 +157,13 @@ function createAuth() {
     databaseHooks: {
       user: {
         create: {
+          // The sign-up checkbox, saved with the account itself. This only runs for a new account.
+          before: async (_user, ctx) => {
+            const state = await getOAuthState();
+            const isRefused =
+              state?.serverContext?.feedbackOptOut === true || ctx?.body?.feedbackOptOut === true;
+            return isRefused ? { data: { feedbackOptOutAt: new Date() } } : undefined;
+          },
           after: async (user, ctx) => {
             const state = await getOAuthState();
             const h = ctx?.headers ?? new Headers();
