@@ -28,7 +28,13 @@ const steps: Array<[string, string[]]> = [
 if (Bun.which('node')) {
   steps.push([
     'release promotion and smoke contracts',
-    ['node', '--test', 'scripts/promote-vercel.test.mjs', 'scripts/prod-smoke.test.mjs'],
+    [
+      'node',
+      '--test',
+      'scripts/promote-vercel.test.mjs',
+      'scripts/prod-smoke.test.mjs',
+      'scripts/release-daily.test.mjs',
+    ],
   ]);
 } else {
   console.warn(

@@ -1,7 +1,7 @@
 name: Release (daily)
 run-name: Release (daily${{ inputs.dry_run && ', dry run' || '' }})
 
-# Ships what is on main every night at 03:00 Paris time, once a person taps Approve.
+# Ships what is on main every night, from 03:23 Paris time, once a person taps Approve.
 #
 #   check    is there anything new since the last release? If not, the run ends here.
 #   approve  waits on the `release-approval` environment (required reviewer). Nothing is
@@ -18,10 +18,12 @@ run-name: Release (daily${{ inputs.dry_run && ', dry run' || '' }})
 #   - Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests"
 on:
   schedule:
-    # 03:00 in Paris all year. GitHub schedules are UTC, so both candidate hours are listed and the
-    # check step lets through only the one that is 03:xx in Paris (01:00 UTC in summer, 02:00 in winter).
-    - cron: "0 1 * * *"
-    - cron: "0 2 * * *"
+    # 03:23 in Paris all year. GitHub schedules are UTC, so there is one entry for summer time and one
+    # for winter time, and the check step lets through the one that fits the season. GitHub often
+    # starts a schedule hours late, so the step looks at which entry fired, never at the clock. Not on
+    # the hour, when GitHub is busiest.
+    - cron: "23 1 * * *"
+    - cron: "23 2 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -59,6 +61,7 @@ jobs:
         id: plan
         env:
           EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
           DAILY_RELEASE: ${{ vars.DAILY_RELEASE }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -67,7 +70,10 @@ jobs:
 
           if [ "${EVENT}" = "schedule" ]; then
             [ "${DAILY_RELEASE}" = "on" ] || skip "DAILY_RELEASE is not 'on'; the schedule is off."
-            [ "$(TZ=Europe/Paris date +%H)" = "03" ] || skip "Not 03:xx in Paris; the other cron entry handles this night."
+            case "$(TZ=Europe/Paris date +%z) ${SCHEDULE}" in
+              "+0200 23 1 "* | "+0100 23 2 "*) ;;
+              *) skip "This entry is for the other season; the other cron entry handles this night." ;;
+            esac
           fi
 
           last="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)"
