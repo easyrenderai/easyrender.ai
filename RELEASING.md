@@ -47,7 +47,8 @@ production deployment, so they switch with the promote.
 
 ## Daily release
 
-`release-daily.yml` ships `main` every night at 03:00 Paris time, after a person approves. It never
+`release-daily.yml` ships `main` every night, after a person approves. It is set for 03:23 Paris time, but
+GitHub often starts schedules hours late, so the request to approve can arrive in the morning. It never
 runs a minor or major bump: those stay a normal PR.
 
 1. **Check**: if `main` has nothing new since the last tag (version bumps do not count), the run
