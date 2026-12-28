@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { API_KEY, apiRequests, describePage, isImageLoaded, resetApi, shot } from './helpers';
+import {
+  API_KEY,
+  apiRequests,
+  describePage,
+  isImageLoaded,
+  resetApi,
+  setBalance,
+  shot,
+} from './helpers';
 
 const VERSION = process.env.PS_TAG ?? '8.1';
 
@@ -70,7 +78,32 @@ test.describe(`PrestaShop module on a real shop (${VERSION})`, () => {
     await page.locator('button[name="submitEasyrender3dKey"]').click();
     await expect(generate).toHaveText(/Generate 3D for \d+ products/);
 
-    // One click.
+    // A short balance says how far it goes and where to top it up.
+    await setBalance(64);
+    await page.reload();
+    const balance = page.locator('#easyrender-balance');
+    await expect(balance).toContainText(`Your balance covers 1 of ${products} models.`);
+    await expect(balance.getByRole('link', { name: 'Add credits' })).toHaveAttribute(
+      'href',
+      /\/credits$/,
+    );
+
+    // Start with one product: nothing picked cannot be sent, one picked costs one model.
+    await page.getByLabel('Choose products').check();
+    await expect(generate).toBeDisabled();
+    await expect(generate).toHaveText('Choose at least one product');
+    await page.locator('#easyrender-list input').first().check();
+    await expect(generate).toHaveText('Generate 3D for 1 product (64 credits)');
+    await shot(page, `prestashop-${VERSION}-2b-one-product`);
+    await generate.click();
+    await expect(page.locator('#easyrender-status')).toContainText(/^1 ready, 0 in progress/, {
+      timeout: 60_000,
+    });
+    await setBalance(1_000_000);
+
+    // Then the rest of the catalogue in one click.
+    await page.reload();
+    await expect(generate).toHaveText(new RegExp(`Generate 3D for ${products - 1} products`));
     await generate.click();
     await expect(page.locator('#easyrender-status')).toContainText(
       `${products} ready, 0 in progress, 0 waiting`,
@@ -82,7 +115,8 @@ test.describe(`PrestaShop module on a real shop (${VERSION})`, () => {
 
     // What the API received.
     const posts = (await apiRequests()).filter((request) => request.method === 'POST');
-    expect(posts).toHaveLength(Math.ceil(products / 100));
+    expect(posts).toHaveLength(1 + Math.ceil((products - 1) / 100));
+    expect(posts[0].items).toHaveLength(1);
     expect(posts[0].platform).toBe('prestashop');
     expect(posts[0].store).toContain('localhost');
     const sent = posts.flatMap(

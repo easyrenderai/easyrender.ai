@@ -14,7 +14,17 @@
   {if $er_has_key}
     <hr>
     <p id="easyrender-status" aria-live="polite"></p>
+    <fieldset id="easyrender-scope" hidden>
+      <label><input type="radio" name="easyrender_scope" value="all" checked> {l s='Whole catalogue' mod='easyrender3d'}</label><br>
+      <label><input type="radio" name="easyrender_scope" value="some"> {l s='Choose products' mod='easyrender3d'}</label>
+    </fieldset>
+    <div id="easyrender-picker" hidden>
+      <p><input type="search" id="easyrender-search" class="form-control" placeholder="{l s='Search products' mod='easyrender3d'}" aria-label="{l s='Search products' mod='easyrender3d'}"></p>
+      <div id="easyrender-list" style="max-height:280px;overflow:auto"></div>
+      <p id="easyrender-showing" class="help-block"></p>
+    </div>
     <p><button type="button" class="btn btn-primary" id="easyrender-generate" disabled>{l s='Checking your catalogue...' mod='easyrender3d'}</button></p>
+    <p id="easyrender-balance"></p>
     <p id="easyrender-detail" class="help-block"></p>
     <p class="help-block">{l s='Optional: call this address from a cron job so finished models appear without opening this page.' mod='easyrender3d'} <code>{$er_cron_url|escape:'html':'UTF-8'}</code></p>
   {/if}

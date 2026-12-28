@@ -80,12 +80,27 @@ class Easyrender3dRunner
         return (float) $value * (isset($factors[$unit]) ? $factors[$unit] : 1);
     }
 
-    /** Products that still need a model, as API items, and how many were skipped for lack of a photo. */
-    public function collect()
+    /** Product ids from the comma-separated list the picker sends. */
+    public static function parseIds($list)
+    {
+        return array_values(array_unique(array_filter(array_map('intval', explode(',', (string) $list)), function ($id) {
+            return $id > 0;
+        })));
+    }
+
+    /**
+     * Products that still need a model, as API items, and how many were skipped for lack of a photo.
+     *
+     * @param int[]|null $only the products the merchant picked, or null for the whole catalogue
+     */
+    public function collect($only = null)
     {
         $items = array();
         $noPhoto = 0;
         foreach ($this->source->products() as $product) {
+            if ($only !== null && !in_array((int) $product['id'], $only, true)) {
+                continue;
+            }
             if (in_array($this->store->state($product['id']), self::$settled, true)) {
                 continue;
             }
@@ -130,24 +145,32 @@ class Easyrender3dRunner
     /** The button's label: how many products need a model, what that costs, and the balance. */
     public function prepare()
     {
+        // The server's states first, so a product that finished meanwhile is not offered again.
+        $summary = $this->apply($this->client->status($this->storeName));
         $collected = $this->collect();
         $count = count($collected['items']);
 
         return array(
             'count' => $count,
+            'products' => array_map(function ($item) {
+                return array('id' => $item['externalId'], 'title' => $item['title']);
+            }, $collected['items']),
             'noPhoto' => $collected['no_photo'],
-            'quote' => $count > 0 ? $this->client->quote($count) : null,
-            'summary' => $this->apply($this->client->status($this->storeName)),
+            // Asked even when nothing is left: the page shows the balance either way.
+            'quote' => $this->client->quote($count),
+            'summary' => $summary,
         );
     }
 
     /**
      * Sends the next batch. The browser calls this until `remaining` is 0, passing the credits the
      * merchant saw on the button, so a price that rose in the meantime stops the run.
+     *
+     * @param int[]|null $only the products the merchant picked, or null for the whole catalogue
      */
-    public function submit($isFirst, $approvedCredits)
+    public function submit($isFirst, $approvedCredits, $only = null)
     {
-        $items = $this->collect()['items'];
+        $items = $this->collect($only)['items'];
         $perModel = 1;
         if (count($items) > 0) {
             $quote = $this->client->quote(count($items));
@@ -170,7 +193,18 @@ class Easyrender3dRunner
 
     public function sync()
     {
-        return $this->apply($this->client->status($this->storeName));
+        return $this->refresh()['summary'];
+    }
+
+    /** The states again, with the balance they left. The open page polls this. */
+    public function refresh()
+    {
+        $status = $this->client->status($this->storeName);
+
+        return array(
+            'summary' => $this->apply($status),
+            'balance' => (int) (isset($status['balance']) ? $status['balance'] : 0),
+        );
     }
 
     /** The AR page and QR URLs of a product with a finished model, else null. */

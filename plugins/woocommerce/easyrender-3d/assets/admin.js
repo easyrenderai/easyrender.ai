@@ -5,9 +5,25 @@
   if (!cfg || !button) {
     return;
   }
+  // Rows drawn at once. A big catalogue is found by searching, not by scrolling.
+  var MAX_ROWS = 100;
   var statusEl = document.getElementById('easyrender-status');
   var detailEl = document.getElementById('easyrender-detail');
+  var balanceEl = document.getElementById('easyrender-balance');
+  var scopeEl = document.getElementById('easyrender-scope');
+  var pickerEl = document.getElementById('easyrender-picker');
+  var searchEl = document.getElementById('easyrender-search');
+  var listEl = document.getElementById('easyrender-list');
+  var showingEl = document.getElementById('easyrender-showing');
+  var products = [];
+  var picked = new Set(cfg.picked);
+  var perModel = 0;
+  var balance = 0;
   var approved = 0;
+  // Models already sent that the balance still has to pay for.
+  var owed = 0;
+  var isShort = false;
+  var isSending = false;
   var timer = null;
 
   function fmt(template, ...args) {
@@ -30,6 +46,75 @@
       });
   }
 
+  function isPicking() {
+    return scopeEl.querySelector('input:checked').value === 'some';
+  }
+
+  /** The balance, and a way to top it up when it does not cover what was sent plus what is picked. */
+  function showBalance() {
+    var wanted = owed + (isPicking() ? picked.size : products.length);
+    var covered = perModel ? Math.min(wanted, Math.floor(balance / perModel)) : wanted;
+    var lines = [fmt(cfg.i18n.balance, balance)];
+    isShort = covered < wanted;
+    if (isShort) {
+      lines.push(fmt(cfg.i18n.covers, covered, wanted));
+    }
+    balanceEl.textContent = `${lines.join('. ')} `;
+    if (!isShort) {
+      return;
+    }
+    var link = document.createElement('a');
+    link.href = cfg.creditsUrl;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.className = 'button';
+    link.textContent = cfg.i18n.addCredits;
+    balanceEl.append(link);
+  }
+
+  /** The button always states what the click sends and what it costs. */
+  function price() {
+    var count = isPicking() ? picked.size : products.length;
+    pickerEl.hidden = !isPicking();
+    approved = count * perModel;
+    button.disabled = isSending || count === 0;
+    if (products.length === 0) {
+      button.textContent = cfg.i18n.nothing;
+    } else if (count === 0) {
+      button.textContent = cfg.i18n.pickOne;
+    } else if (count === 1) {
+      button.textContent = fmt(cfg.i18n.generateOne, approved);
+    } else {
+      button.textContent = fmt(cfg.i18n.generate, count, approved);
+    }
+    showBalance();
+  }
+
+  function draw() {
+    var words = searchEl.value.trim().toLowerCase();
+    var found = products.filter((product) => product.title.toLowerCase().includes(words));
+    // Picked products first, so a selection made in the products list is visible at once.
+    found.sort((a, b) => Number(picked.has(b.id)) - Number(picked.has(a.id)));
+    var rows = found.slice(0, MAX_ROWS).map((product) => {
+      var label = document.createElement('label');
+      var box = document.createElement('input');
+      box.type = 'checkbox';
+      box.value = product.id;
+      box.checked = picked.has(product.id);
+      label.style.display = 'block';
+      label.style.padding = '4px 0';
+      label.append(box, ` ${product.title}`);
+      return label;
+    });
+    listEl.replaceChildren(...rows);
+    if (found.length === 0) {
+      showingEl.textContent = cfg.i18n.noMatch;
+    } else {
+      showingEl.textContent =
+        found.length > rows.length ? fmt(cfg.i18n.showing, rows.length, found.length) : '';
+    }
+  }
+
   function show(summary) {
     var lines = [];
     var ready = summary.ready || 0;
@@ -47,6 +132,7 @@
       lines.push(fmt(cfg.i18n.failed, summary.failed));
     }
     statusEl.textContent = lines.join(' · ');
+    owed = (summary.queued || 0) + (summary.drafting || 0) + (summary.needs_credits || 0);
     return (summary.queued || 0) + running > 0;
   }
 
@@ -54,33 +140,40 @@
     clearTimeout(timer);
     call('easyrender_sync')
       .then((data) => {
-        if (show(data.summary)) {
+        var isRunning = show(data.summary);
+        balance = data.balance;
+        showBalance();
+        if (isRunning) {
           timer = setTimeout(poll, 10000);
         } else {
           prepare();
         }
       })
       .catch((error) => {
-        detailEl.textContent = cfg.i18n.error + ' ' + error.message;
+        detailEl.textContent = `${cfg.i18n.error} ${error.message}`;
         timer = setTimeout(poll, 30000);
       });
   }
 
-  function prepare() {
+  function prepare(problem) {
+    clearTimeout(timer);
     call('easyrender_prepare')
       .then((data) => {
-        var inProgress = show(data.summary);
-        detailEl.textContent = data.noPhoto ? fmt(cfg.i18n.noPhoto, data.noPhoto) : '';
-        if (data.count > 0 && data.quote) {
-          approved = data.quote.totalCredits;
-          button.disabled = false;
-          button.textContent = fmt(cfg.i18n.generate, data.count, data.quote.totalCredits);
-          button.dataset.count = String(data.count);
-        } else {
-          button.disabled = true;
-          button.textContent = cfg.i18n.nothing;
-        }
-        if (inProgress) {
+        var isRunning = show(data.summary);
+        detailEl.textContent = [problem, data.noPhoto ? fmt(cfg.i18n.noPhoto, data.noPhoto) : '']
+          .filter(Boolean)
+          .join(' · ');
+        products = data.products;
+        perModel = data.quote.creditsPerModel;
+        balance = data.quote.balance;
+        // Drop products that got a model or lost their photo since they were picked.
+        var known = new Set(products.map((product) => product.id));
+        picked = new Set([...picked].filter((id) => known.has(id)));
+        isSending = false;
+        scopeEl.hidden = products.length === 0;
+        draw();
+        price();
+        if (isRunning) {
           timer = setTimeout(poll, 10000);
         }
       })
@@ -90,22 +183,48 @@
       });
   }
 
-  function submit(first, sentSoFar) {
-    return call('easyrender_submit', { first: first ? 1 : 0, approved: approved }).then((data) => {
+  function submit(run, isFirst, sentSoFar) {
+    var body = { first: isFirst ? 1 : 0, approved: run.approved };
+    if (run.ids) {
+      body.products = run.ids.join(',');
+    }
+    return call('easyrender_submit', body).then((data) => {
       var sent = sentSoFar + data.sent;
       statusEl.textContent = fmt(cfg.i18n.starting, sent);
-      return data.remaining > 0 && data.sent > 0 ? submit(false, sent) : sent;
+      return data.remaining > 0 && data.sent > 0 ? submit(run, false, sent) : sent;
     });
   }
 
+  if (picked.size > 0) {
+    scopeEl.querySelector('input[value="some"]').checked = true;
+  }
+  scopeEl.addEventListener('change', price);
+  searchEl.addEventListener('input', draw);
+  listEl.addEventListener('change', (event) => {
+    if (event.target.checked) {
+      picked.add(event.target.value);
+    } else {
+      picked.delete(event.target.value);
+    }
+    price();
+  });
+
   button.addEventListener('click', () => {
+    // What the owner saw when they clicked, whatever they tick while it is being sent.
+    var run = { approved: approved, ids: isPicking() ? [...picked] : null };
+    clearTimeout(timer);
+    isSending = true;
     button.disabled = true;
-    submit(true, 0)
-      .then(poll)
-      .catch((error) => {
-        detailEl.textContent = cfg.i18n.error + ' ' + error.message;
-        prepare();
-      });
+    submit(run, true, 0)
+      .then(() => prepare())
+      .catch((error) => prepare(`${cfg.i18n.error} ${error.message}`));
+  });
+
+  // Back from buying credits in the other tab: read the new balance and let the waiting models go on.
+  window.addEventListener('focus', () => {
+    if (isShort && !isSending) {
+      prepare();
+    }
   });
 
   prepare();

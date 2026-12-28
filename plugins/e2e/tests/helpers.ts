@@ -22,6 +22,11 @@ export async function resetApi(): Promise<void> {
   await fetch(`${API}/__reset`);
 }
 
+/** What the account has left. `resetApi` puts it back to more than any run costs. */
+export async function setBalance(credits: number): Promise<void> {
+  await fetch(`${API}/__balance?credits=${credits}`);
+}
+
 export async function shot(page: Page, name: string): Promise<void> {
   mkdirSync('screenshots', { recursive: true });
   await page.screenshot({ path: `screenshots/${name}.png`, fullPage: true });

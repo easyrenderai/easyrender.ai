@@ -11,7 +11,10 @@ in easyrender through the catalogue API (`/api/catalog`, `/api/catalog/quote`).
 1. **WooCommerce > 3D & AR**: paste an API key from https://easyrender.ai/connectors.
 2. The page counts published products that have an https photo and no model yet, asks the API what
    that costs, and shows it on the button: "Generate 3D for 120 products (7,680 credits)". The price
-   comes from the API, never from the plugin.
+   comes from the API, never from the plugin. The owner can also choose some products, on this page or in
+   the Products list (the "Generate 3D" link under a product, or the bulk action). Both lists open this
+   page with the products picked, so the price is always on the button before the click. The page shows the
+   balance, how many models it covers and a link to add credits.
 3. One click sends the products in batches of 100. The click carries the credits the owner saw, and the
    API refuses a run that would cost more.
 4. easyrender drafts each product, then builds the 3D model and spends credits as each one starts. The
@@ -31,12 +34,8 @@ Products without an https photo are skipped and counted. Products with an unusab
 
 ## Install (until it is listed)
 
-```bash
-cd plugins/woocommerce
-zip -r easyrender-3d.zip easyrender-3d -x 'easyrender-3d/tests/*'
-```
-
-Upload the zip under Plugins > Add New > Upload. Requires WordPress 6.0+, PHP 7.4+, WooCommerce.
+Download https://easyrender.ai/downloads/easyrender-3d.zip (built from this folder on every release by
+`apps/web/lib/plugin-zip.ts`) and upload it under Plugins > Add New > Upload. Requires WordPress 6.0+, PHP 7.4+, WooCommerce.
 Set `define( 'EASYRENDER_API_URL', 'https://...' );` in `wp-config.php` to point at another easyrender.
 
 ## Tests
@@ -45,11 +44,14 @@ Set `define( 'EASYRENDER_API_URL', 'https://...' );` in `wp-config.php` to point
 php plugins/woocommerce/easyrender-3d/tests/run.php
 ```
 
-These run the client, the product mapping and the shopper block with the WordPress functions stubbed.
-They do not load WordPress or WooCommerce. Not yet verified: the admin page, AJAX handlers, WP-Cron and
-the product-page hook on a real WooCommerce site, and AR on a real phone.
+These run the client, the product mapping and the shopper block with the WordPress functions stubbed, and
+check that every text is translated and that the version numbers match. `plugins/e2e` drives the admin page,
+the Products list and the product page in a real WordPress with WooCommerce, against a mock of the API. Not
+yet verified: WP-Cron over time and AR on a real phone.
+
+A new version changes the header and the constant in `easyrender-3d.php` and the stable tag and changelog in
+`readme.txt` (the WordPress.org listing text).
 
 ## Not in this version
 
-Per-product generate button, bulk action on the products list, OAuth connect instead of a pasted key,
-Spanish and other translations (strings use the `easyrender-3d` text domain), variation images.
+OAuth connect instead of a pasted key, variation images, a 3D viewer inside the product gallery.

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: easyrender 3D & AR 0.1.0\n"
+"Project-Id-Version: easyrender 3D & AR 0.2.0\n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -34,8 +34,20 @@ msgstr "3D fertig"
 msgid "API key"
 msgstr "API-Schlüssel"
 
+msgid "Add credits"
+msgstr "Credits hinzufügen"
+
+msgid "Balance: %s credits"
+msgstr "Guthaben: %s Credits"
+
 msgid "Checking your catalogue…"
 msgstr "Dein Katalog wird geprüft…"
+
+msgid "Choose at least one product"
+msgstr "Wähle mindestens ein Produkt aus"
+
+msgid "Choose products"
+msgstr "Produkte auswählen"
 
 msgid "Create a key at %s and paste it here."
 msgstr "Erstelle einen Schlüssel unter %s und füge ihn hier ein."
@@ -46,14 +58,23 @@ msgstr "Jedes Produkt mit Foto hat schon ein 3D-Modell oder ist unterwegs."
 msgid "Failed, will retry"
 msgstr "Fehlgeschlagen, wird erneut versucht"
 
+msgid "Generate 3D"
+msgstr "3D erstellen"
+
 msgid "Generate 3D for %1$s products (%2$s credits)"
 msgstr "3D für %1$s Produkte erstellen (%2$s Credits)"
+
+msgid "Generate 3D for 1 product (%s credits)"
+msgstr "3D für 1 Produkt erstellen (%s Credits)"
 
 msgid "In progress"
 msgstr "In Arbeit"
 
 msgid "Needs a usable photo"
 msgstr "Braucht ein brauchbares Foto"
+
+msgid "No products found"
+msgstr "Keine Produkte gefunden"
 
 msgid "QR code: scan with your phone to see this piece in your room"
 msgstr "QR-Code: Scanne ihn mit dem Handy, um dieses Stück in deinem Raum zu sehen"
@@ -63,6 +84,12 @@ msgstr "Speichern"
 
 msgid "Scan with your phone to see it in your room"
 msgstr "Scanne mit dem Handy, um es in deinem Raum zu sehen"
+
+msgid "Search products"
+msgstr "Produkte suchen"
+
+msgid "Showing %1$s of %2$s. Search to find the rest."
+msgstr "%1$s von %2$s angezeigt. Die übrigen findest du über die Suche."
 
 msgid "Something went wrong:"
 msgstr "Etwas ist schiefgelaufen:"
@@ -82,5 +109,11 @@ msgstr "In deinem Raum ansehen"
 msgid "Waiting for credits"
 msgstr "Wartet auf Credits"
 
+msgid "Whole catalogue"
+msgstr "Gesamter Katalog"
+
 msgid "You are not allowed to do this."
 msgstr "Dazu hast du keine Berechtigung."
+
+msgid "Your balance covers %1$s of %2$s models. The rest start when you add credits."
+msgstr "Dein Guthaben reicht für %1$s von %2$s Modellen. Die übrigen starten, sobald du Credits hinzufügst."

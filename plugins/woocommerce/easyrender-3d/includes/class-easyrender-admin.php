@@ -19,6 +19,9 @@ class Easyrender_Admin {
 		add_action( self::CRON, array( __CLASS__, 'cron_sync' ) );
 		add_filter( 'manage_edit-product_columns', array( __CLASS__, 'product_column' ) );
 		add_action( 'manage_product_posts_custom_column', array( __CLASS__, 'product_column_value' ), 10, 2 );
+		add_filter( 'post_row_actions', array( __CLASS__, 'row_action' ), 10, 2 );
+		add_filter( 'bulk_actions-edit-product', array( __CLASS__, 'bulk_action' ) );
+		add_filter( 'handle_bulk_actions-edit-product', array( __CLASS__, 'handle_bulk_action' ), 10, 3 );
 	}
 
 	/** A "3D" column in the Products list, so the owner sees which products have a model. */
@@ -32,7 +35,44 @@ class Easyrender_Admin {
 			return;
 		}
 		$label = Easyrender_Catalog::state_label( (string) get_post_meta( $post_id, Easyrender_Catalog::META_STATE, true ) );
+		$links = Easyrender_Catalog::links( $post_id, Easyrender_Client::from_settings()->base_url() );
+		if ( $links ) {
+			echo '<a href="' . esc_url( $links['ar'] ) . '" target="_blank" rel="noopener">' . esc_html( $label ) . '</a>';
+			return;
+		}
 		echo '' === $label ? '&ndash;' : esc_html( $label );
+	}
+
+	/** The plugin page with these products already picked. It shows their price before anything is spent. */
+	private static function picked_url( array $ids ): string {
+		return add_query_arg(
+			array(
+				'page'     => self::PAGE,
+				'products' => implode( ',', array_map( 'intval', $ids ) ),
+			),
+			admin_url( 'admin.php' )
+		);
+	}
+
+	/** "Generate 3D" under a product's name, while it still needs a model. */
+	public static function row_action( array $actions, $post ): array {
+		if ( 'product' === $post->post_type && 'publish' === $post->post_status && current_user_can( self::CAP )
+			&& Easyrender_Catalog::needs_model( (string) get_post_meta( $post->ID, Easyrender_Catalog::META_STATE, true ) ) ) {
+			$actions['easyrender_3d'] = '<a href="' . esc_url( self::picked_url( array( $post->ID ) ) ) . '">' . esc_html__( 'Generate 3D', 'easyrender-3d' ) . '</a>';
+		}
+		return $actions;
+	}
+
+	public static function bulk_action( array $actions ): array {
+		if ( current_user_can( self::CAP ) ) {
+			$actions['easyrender_3d'] = __( 'Generate 3D', 'easyrender-3d' );
+		}
+		return $actions;
+	}
+
+	/** Spends nothing: it opens the plugin page, where the button states the price of the picked products. */
+	public static function handle_bulk_action( $redirect, string $action, array $ids ) {
+		return 'easyrender_3d' === $action && $ids ? self::picked_url( $ids ) : $redirect;
 	}
 
 	public static function menu(): void {
@@ -50,8 +90,18 @@ class Easyrender_Admin {
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'easyrender' ),
+				// phpcs:ignore WordPress.Security.NonceVerification -- only preselects products on the page.
+				'picked'  => array_map( 'strval', Easyrender_Catalog::parse_ids( isset( $_GET['products'] ) ? sanitize_text_field( wp_unslash( $_GET['products'] ) ) : '' ) ),
+				'creditsUrl' => Easyrender_Client::from_settings()->base_url() . '/credits',
 				'i18n'    => array(
 					'generate'   => __( 'Generate 3D for %1$s products (%2$s credits)', 'easyrender-3d' ),
+					'generateOne' => __( 'Generate 3D for 1 product (%s credits)', 'easyrender-3d' ),
+					'pickOne'    => __( 'Choose at least one product', 'easyrender-3d' ),
+					'showing'    => __( 'Showing %1$s of %2$s. Search to find the rest.', 'easyrender-3d' ),
+					'noMatch'    => __( 'No products found', 'easyrender-3d' ),
+					'balance'    => __( 'Balance: %s credits', 'easyrender-3d' ),
+					'covers'     => __( 'Your balance covers %1$s of %2$s models. The rest start when you add credits.', 'easyrender-3d' ),
+					'addCredits' => __( 'Add credits', 'easyrender-3d' ),
 					'nothing'    => __( 'Every product with a photo already has a 3D model or is on its way.', 'easyrender-3d' ),
 					'starting'   => __( 'Starting… %s products queued', 'easyrender-3d' ),
 					'progress'   => __( '%1$s ready, %2$s in progress, %3$s waiting', 'easyrender-3d' ),
@@ -103,7 +153,16 @@ class Easyrender_Admin {
 		if ( $client->has_key() ) {
 			echo '<div id="easyrender-run" data-summary="' . esc_attr( wp_json_encode( $summary ) ) . '">';
 			echo '<p id="easyrender-status" aria-live="polite"></p>';
+			echo '<fieldset id="easyrender-scope" hidden>';
+			echo '<label><input type="radio" name="easyrender_scope" value="all" checked /> ' . esc_html__( 'Whole catalogue', 'easyrender-3d' ) . '</label><br />';
+			echo '<label><input type="radio" name="easyrender_scope" value="some" /> ' . esc_html__( 'Choose products', 'easyrender-3d' ) . '</label>';
+			echo '</fieldset>';
+			echo '<div id="easyrender-picker" hidden>';
+			echo '<p><input type="search" id="easyrender-search" class="regular-text" placeholder="' . esc_attr__( 'Search products', 'easyrender-3d' ) . '" aria-label="' . esc_attr__( 'Search products', 'easyrender-3d' ) . '" /></p>';
+			echo '<div id="easyrender-list" style="max-height:280px;overflow:auto"></div>';
+			echo '<p id="easyrender-showing" class="description"></p></div>';
 			echo '<p><button type="button" class="button button-primary" id="easyrender-generate" disabled>' . esc_html__( 'Checking your catalogue…', 'easyrender-3d' ) . '</button></p>';
+			echo '<p id="easyrender-balance"></p>';
 			echo '<p id="easyrender-detail" class="description"></p>';
 			echo '</div>';
 		}
@@ -122,14 +181,22 @@ class Easyrender_Admin {
 	public static function ajax_prepare(): void {
 		$client = self::guard();
 		try {
+			// The server's states first, so a product that finished meanwhile is not offered again.
+			$summary   = Easyrender_Catalog::apply( $client->status( Easyrender_Catalog::store() ) );
 			$collected = Easyrender_Catalog::collect();
 			$count     = count( $collected['items'] );
-			$quote     = $count > 0 ? $client->quote( $count ) : null;
-			$status    = $client->status( Easyrender_Catalog::store() );
-			$summary   = Easyrender_Catalog::apply( $status );
+			// Asked even when nothing is left: the page shows the balance either way.
+			$quote     = $client->quote( $count );
 			wp_send_json_success(
 				array(
 					'count'   => $count,
+					'products' => array_map(
+						static fn( $item ) => array(
+							'id'    => $item['externalId'],
+							'title' => $item['title'],
+						),
+						$collected['items']
+					),
 					'noPhoto' => $collected['no_photo'],
 					'quote'   => $quote,
 					'summary' => $summary,
@@ -150,7 +217,9 @@ class Easyrender_Admin {
 		$is_first = ! empty( $_POST['first'] );
 		$approved = isset( $_POST['approved'] ) ? max( 0, (int) $_POST['approved'] ) : 0;
 		try {
-			$items = Easyrender_Catalog::collect()['items'];
+			// Sent only when the owner picked products. Missing means the whole catalogue.
+			$only  = isset( $_POST['products'] ) ? Easyrender_Catalog::parse_ids( sanitize_text_field( wp_unslash( $_POST['products'] ) ) ) : null;
+			$items = Easyrender_Catalog::collect( $only )['items'];
 			if ( $is_first && count( $items ) > 0 ) {
 				$quote = $client->quote( count( $items ) );
 				if ( (int) $quote['totalCredits'] > $approved ) {
@@ -182,11 +251,17 @@ class Easyrender_Admin {
 	public static function ajax_sync(): void {
 		$client = self::guard();
 		try {
-			$summary = Easyrender_Catalog::apply( $client->status( Easyrender_Catalog::store() ) );
+			$status  = $client->status( Easyrender_Catalog::store() );
+			$summary = Easyrender_Catalog::apply( $status );
 			if ( Easyrender_Catalog::has_pending( $summary ) ) {
 				self::schedule_sync();
 			}
-			wp_send_json_success( array( 'summary' => $summary ) );
+			wp_send_json_success(
+				array(
+					'summary' => $summary,
+					'balance' => (int) ( $status['balance'] ?? 0 ),
+				)
+			);
 		} catch ( Easyrender_Error $e ) {
 			wp_send_json_error( array( 'message' => $e->getMessage() ), $e->getCode() >= 400 ? $e->getCode() : 502 );
 		}

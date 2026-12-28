@@ -5,7 +5,7 @@ topic: stores
 title: "How to add a 3D product viewer to WooCommerce"
 description: "Add a 3D product viewer to WooCommerce from a GLB you have, or build models from product photos and add a View in your room button with a QR code."
 date: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-28
 author: Jorge Rodríguez
 authorType: person
 keyword: "woocommerce 3d product viewer"
@@ -54,9 +54,9 @@ If you have no model yet, [how to make a 3D model](/learn/how-to-make-a-3d-model
 
 The [Easy Render WooCommerce connector](/ecommerce) turns your product photos into 3D models. Each product with a finished model gets a View in your room button and a QR code on its page. It needs WordPress 6.0 or later, PHP 7.4 or later, WooCommerce and product photos served over HTTPS.
 
-1. Build the plugin ZIP from the source linked on the store page. Upload it under **Plugins → Add New → Upload Plugin**, as the [WordPress plugin documentation](https://wordpress.org/documentation/article/manage-plugins/) describes, and activate it.
+1. [Download the plugin ZIP](/downloads/easyrender-3d.zip). Upload it under **Plugins → Add New → Upload Plugin**, as the [WordPress plugin documentation](https://wordpress.org/documentation/article/manage-plugins/) describes, and activate it.
 2. Create an API key in your Easy Render account and paste it under **WooCommerce → 3D & AR**.
-3. Read the button before you click it. The page counts the published products that have an HTTPS photo and no model yet, asks Easy Render for the price, and shows the product count and the credit total on the button.
+3. Read the button before you click it. The page counts the published products that have an HTTPS photo and no model yet, asks Easy Render for the price, and shows the product count and the credit total on the button. To start small, tick **Choose products** and pick one: the button then shows the price of that one.
 4. Click it. Products go out in batches of 100, and the click carries the total you saw, so a run that would cost more is refused instead of charged.
 5. Follow the new 3D column in the Products list, where each product shows its state.
 
@@ -70,7 +70,7 @@ Credits are spent as each model starts building, never before your click. A fini
 | ---------------------- | --------------------------------------------------------- | ------------------------------------------------------------------ |
 | 3D ready               | The model is finished and the button shows on the product | Open the product page and check the button and the QR code         |
 | In progress            | The product is queued, drafting or building               | Nothing; the column updates by itself                              |
-| Waiting for credits    | The account ran out of credits during the run             | Add credits, then click the button again                           |
+| Waiting for credits    | The account ran out of credits during the run             | Add credits and the product goes on; the page links to them        |
 | Needs a usable photo   | The main photo could not be used to build a model         | Replace it with a sharp photo of the whole product on a plain wall |
 | Failed, will retry     | The build failed and its credits were refunded            | Click the button again to send the product once more               |
 

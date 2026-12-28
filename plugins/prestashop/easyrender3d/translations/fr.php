@@ -1,0 +1,37 @@
+<?php
+
+global $_MODULE;
+$_MODULE = array();
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_4418eae46f2df3c6751884001b3fbd4f'] = 'Modèles 3D et RA de produits';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_10911a7d252fc5265df442eeb5ee837c'] = 'Transforme ton catalogue en modèles 3D en un clic. Tes clients voient chaque produit chez eux, depuis un bouton ou un code QR.';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_d4bc5bcb04fe6de4ed6a06ccc31d21b7'] = 'Clé d’API enregistrée.';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_8f7927e55b185cdf8191692509e3657d'] = 'Vérification de ton catalogue…';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_01084cd41ebf8dd03831ef1bf534a642'] = 'Générer la 3D de %1$s produits (%2$s crédits)';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_750783434a4ba053598474aab1df2d59'] = 'Générer la 3D de 1 produit (%s crédits)';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_2c1cb4e0c8d01f5284611476f313bfc8'] = 'Choisis au moins un produit';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_9314e440c6210cbcb27f64aded09c4f7'] = '%1$s sur %2$s affichés. Utilise la recherche pour trouver les autres.';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_b9af8635591dc44009ccd8e5389722ec'] = 'Aucun produit trouvé';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_d2489ca6438fc6e482b8a3d3036c24b6'] = 'Solde : %s crédits';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_056de2b979453d7a9f3c7cbf4b55ca3b'] = 'Ton solde couvre %1$s modèles sur %2$s. Les autres démarrent dès que tu ajoutes des crédits.';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_6b2950e0bf462701bf197189c6283ce9'] = 'Ajouter des crédits';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_4393c496d5df99f7de7476de2ef3ead4'] = 'Tous les produits avec une photo ont déjà un modèle 3D ou sont en route.';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_54dd3f014e05cf2877c1ed04edae5551'] = 'Démarrage… %s produits en file d’attente';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_f2f1283fdb8dac96845122b68bc10282'] = '%1$s prêts, %2$s en cours, %3$s en attente';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_618ffa464d2e84ab61749aeaac3831f2'] = '%s ont besoin d’une photo utilisable';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_9f0d8857ada0ca90cebc80d60208297b'] = '%s attendent des crédits';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_f9324afd7545bb5a62952a29e01b1489'] = '%s ont échoué et peuvent être relancés';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_8c5f04e3dbd89c9a71521733406e2475'] = '%s n’ont pas de photo https et sont ignorés';
+$_MODULE['<{easyrender3d}prestashop>easyrender3d_b6f8678015009dc901adbaf927c3bd74'] = 'Une erreur s’est produite :';
+$_MODULE['<{easyrender3d}prestashop>config_4418eae46f2df3c6751884001b3fbd4f'] = 'Modèles 3D et RA de produits';
+$_MODULE['<{easyrender3d}prestashop>config_fc989304adabb8ad6411da95d3673359'] = 'Transforme ton catalogue en modèles 3D. Tes clients voient chaque produit chez eux, depuis un bouton ou un code QR sur la fiche produit.';
+$_MODULE['<{easyrender3d}prestashop>config_656a6828d7ef1bb791e42087c4b5ee6e'] = 'Clé d’API';
+$_MODULE['<{easyrender3d}prestashop>config_2a5e8d6e9cb8f9bee4474091e1e7be06'] = 'Crée une clé sur';
+$_MODULE['<{easyrender3d}prestashop>config_c9cc8cce247e49bae79f15173ce97354'] = 'Enregistrer';
+$_MODULE['<{easyrender3d}prestashop>config_c772300ff576b15a9cfb9aeefff97ead'] = 'Tout le catalogue';
+$_MODULE['<{easyrender3d}prestashop>config_7a14e04db0749425d7efb18a516ec8a4'] = 'Choisir des produits';
+$_MODULE['<{easyrender3d}prestashop>config_437ac95a91364eb49587af5e146b1745'] = 'Rechercher des produits';
+$_MODULE['<{easyrender3d}prestashop>config_8f7927e55b185cdf8191692509e3657d'] = 'Vérification de ton catalogue…';
+$_MODULE['<{easyrender3d}prestashop>config_47c6fff1b4bc9422c484ad594e3cf3a7'] = 'Facultatif : appelle cette adresse depuis une tâche cron pour que les modèles terminés apparaissent sans ouvrir cette page.';
+$_MODULE['<{easyrender3d}prestashop>product_d9aea2d8876d92f11a2d85059e498756'] = 'Voir chez toi';
+$_MODULE['<{easyrender3d}prestashop>product_852cb59aa7961b491a8f16952fbb100e'] = 'Code QR : scanne-le avec ton téléphone pour voir cette pièce dans ta pièce';
+$_MODULE['<{easyrender3d}prestashop>product_076e3cf5977ebf14a9ac82cf83c5d94f'] = 'Scanne avec ton téléphone pour la voir chez toi';

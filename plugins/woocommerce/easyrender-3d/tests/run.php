@@ -127,5 +127,54 @@ check( 'a product never sent has no label', '' === Easyrender_Catalog::state_lab
 check( 'the block shows once when two placements fire for the same product', false !== strpos( Easyrender_Frontend::once( 12 ), 'easyrender-ar' ) && '' === Easyrender_Frontend::once( 12 ) );
 check( 'a product with no model never marks itself as shown', '' === Easyrender_Frontend::once( 13 ) && '' === Easyrender_Frontend::once( 13 ) );
 
+// --- picking products ---------------------------------------------------------------------------
+$GLOBALS['wc_query'] = null;
+function wc_get_products( $query ) {
+	$GLOBALS['wc_query'] = $query;
+	$ids = array( 21, 22, 23, 24 );
+	return isset( $query['include'] ) ? array_values( array_intersect( $ids, $query['include'] ) ) : $ids;
+}
+function wc_get_product( $id ) {
+	return new class( $id ) {
+		private $id;
+		public function __construct( $id ) { $this->id = $id; }
+		public function get_image_id() { return 24 === $this->id ? 0 : 1; }
+		public function get_name() { return 'P' . $this->id; }
+		public function get_width() { return ''; }
+		public function get_length() { return ''; }
+		public function get_height() { return ''; }
+	};
+}
+function wc_get_dimension( $v ) { return $v; }
+function wp_get_attachment_image_url() { return 'https://x/a.jpg'; }
+function apply_filters( $hook, $value ) { return $value; }
+$picked = static fn( $only ) => array_column( Easyrender_Catalog::collect( $only )['items'], 'externalId' );
+update_post_meta( 23, '_easyrender_state', 'ready' );
+check( 'the whole catalogue leaves out finished products', array( '21', '22' ) === $picked( null ), $picked( null ) );
+check( 'only the picked products are sent', array( '22' ) === $picked( array( 22 ) ) );
+check( 'a picked product that already has a model is not sent again', array() === $picked( array( 23 ) ) );
+check( 'picking nothing sends nothing, not the whole catalogue', array() === $picked( array() ) );
+check( 'picked products without a photo are counted', 1 === Easyrender_Catalog::collect( array( 24 ) )['no_photo'] );
+check( 'ids from the page are cleaned', array( 3, 12 ) === Easyrender_Catalog::parse_ids( '3,12,abc,-4,,3' ), Easyrender_Catalog::parse_ids( '3,12,abc,-4,,3' ) );
+check( 'an empty list has no ids', array() === Easyrender_Catalog::parse_ids( '' ) );
+
+// --- release files ------------------------------------------------------------------------------
+$root   = dirname( __DIR__ );
+$source = '';
+foreach ( glob( $root . '/includes/*.php' ) as $file ) {
+	$source .= file_get_contents( $file );
+}
+preg_match_all( "/(?:__|esc_html__|esc_attr__)\( '((?:[^'\\\\]|\\\\.)*)', 'easyrender-3d' \)/", $source, $found );
+check( 'the plugin has texts to translate', count( $found[1] ) > 20 );
+foreach ( glob( $root . '/languages/*.po' ) as $po ) {
+	$text    = file_get_contents( $po );
+	$missing = array_filter( array_unique( $found[1] ), static fn( $s ) => false === strpos( $text, 'msgid "' . $s . '"' ) );
+	check( basename( $po ) . ' translates every text', array() === $missing, $missing );
+}
+$main = file_get_contents( $root . '/easyrender-3d.php' );
+preg_match( '/Version:\s+([\d.]+)/', $main, $header );
+preg_match( '/Stable tag:\s+([\d.]+)/', file_get_contents( $root . '/readme.txt' ), $stable );
+check( 'the header, the constant and readme.txt name one version', false !== strpos( $main, "'EASYRENDER_3D_VERSION', '" . $header[1] . "'" ) && $header[1] === $stable[1], array( $header, $stable ) );
+
 echo $failures ? "\n$failures failed\n" : "\nall passed\n";
 exit( $failures ? 1 : 0 );

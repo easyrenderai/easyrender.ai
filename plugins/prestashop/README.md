@@ -10,18 +10,21 @@ back, and shows the AR links. Credits are the only unit and are charged by easyr
 
 ## Install
 
-1. Zip the `easyrender3d` folder (`cd plugins/prestashop && zip -r easyrender3d.zip easyrender3d -x 'easyrender3d/tests/*'`).
+1. Download https://easyrender.ai/downloads/easyrender3d.zip (built from this folder on every release by
+   `apps/web/lib/plugin-zip.ts`).
 2. Back office, Modules, Module Manager, Upload a module.
 3. Open the module's Configure page, paste an API key made at https://easyrender.ai/connectors and save.
 4. The button reads "Generate 3D for N products (C credits)". The price is shown before anything is charged.
-   Click it. Products are sent in batches of 100 and the page follows their progress.
+   Keep the whole catalogue or choose some products first; the page shows the balance, how many models
+   it covers and a link to add credits. Click it. Products are sent in batches of 100 and the page follows their progress.
 5. A product page shows the button and QR code once its model is ready.
 
 Optional: the Configure page shows a background-sync URL. Call it from a cron job (every 5 to 10
 minutes) so finished models appear on product pages even when nobody has the Configure page open.
 
 Needs PrestaShop 1.7.7 or later (including 8.x) and photos served over https. Products without an
-https cover photo are skipped and counted on the page. Spanish strings are in `translations/es.php`.
+https cover photo are skipped and counted on the page. Spanish, German, French, Italian and
+Portuguese strings are in `translations/`.
 
 ## How it works
 
@@ -37,9 +40,9 @@ https cover photo are skipped and counted on the page. Spanish strings are in `t
 ## Tests
 
 `php plugins/prestashop/easyrender3d/tests/run.php` covers the client and the runner (batching,
-price guard, state mapping, links) with PrestaShop left out. CI runs it with `php -l` on every file.
+picking, price guard, state mapping, links, translations) with PrestaShop left out. CI runs it with `php -l` on every file.
 
-**Not verified:** installing on a real PrestaShop, the product query on a real database, the hook
-placement in a real theme, the back-office AJAX token flow, and AR on a real phone. Composer and
-PrestaShop's own validator are not reachable from the build sandbox. Check these on a test shop
-before telling merchants about it.
+`plugins/e2e` installs the module on real PrestaShop shops (1.7.8 and 8.1) and drives the Configure
+page, the cron URL and the product page, against a mock of the API.
+
+**Not verified:** PrestaShop's own validator, and AR on a real phone.

@@ -47,23 +47,42 @@ class Easyrender_Catalog {
 	}
 
 	/**
+	 * Product ids from a comma-separated list, as the products list and the picker send them.
+	 *
+	 * @return int[]
+	 */
+	public static function parse_ids( string $list ): array {
+		return array_values( array_unique( array_filter( array_map( 'intval', explode( ',', $list ) ), static fn( $id ) => $id > 0 ) ) );
+	}
+
+	/**
 	 * Published products that still need a model, as API items, plus the ones skipped for lack of photo.
 	 *
+	 * @param int[]|null $only The products the owner picked, or null for the whole catalogue.
 	 * @return array{items: array<int,array>, no_photo: int}
 	 */
-	public static function collect(): array {
-		$ids      = wc_get_products(
-			array(
-				'status' => 'publish',
-				'limit'  => -1,
-				'return' => 'ids',
-			)
+	public static function collect( ?array $only = null ): array {
+		$query = array(
+			'status' => 'publish',
+			'limit'  => -1,
+			'return' => 'ids',
 		);
+		if ( null !== $only ) {
+			// WooCommerce reads an empty "include" as "every product". Nothing picked means nothing.
+			if ( ! $only ) {
+				return array(
+					'items'    => array(),
+					'no_photo' => 0,
+				);
+			}
+			$query['include'] = $only;
+		}
+		$ids      = wc_get_products( $query );
 		$items    = array();
 		$no_photo = 0;
 		foreach ( $ids as $id ) {
 			$state = get_post_meta( $id, self::META_STATE, true );
-			if ( in_array( $state, array( 'ready', 'queued', 'drafting', 'building', 'needs_credits' ), true ) ) {
+			if ( ! self::needs_model( (string) $state ) ) {
 				continue;
 			}
 			$product   = wc_get_product( $id );
@@ -115,6 +134,11 @@ class Easyrender_Catalog {
 		$summary = (array) ( $response['summary'] ?? array() );
 		update_option( 'easyrender_summary', $summary, false );
 		return $summary;
+	}
+
+	/** False while a product has a model or one is on its way, so it is not sent (or offered) again. */
+	public static function needs_model( string $state ): bool {
+		return ! in_array( $state, array( 'ready', 'queued', 'drafting', 'building', 'needs_credits' ), true );
 	}
 
 	/** True while the server still has work to do for this store. */
