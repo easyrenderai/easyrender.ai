@@ -20,6 +20,7 @@ import { postsByGroups } from '@/lib/blog/posts';
 import { formatCount, formatMoney } from '@/lib/price-format';
 import { currentPricing } from '@/lib/pricing';
 import { ROUTES } from '@/lib/seo/routes';
+import { cn } from '@/lib/utils';
 
 // Steps are named by what they do, never by engine or vendor (Vincent, 2026-12-02): the models
 // change as better ones ship. The build settings still come from the harness.
@@ -104,7 +105,7 @@ export async function ModelsView({ locale }: { locale: Locale }) {
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row.key}>
-                <TableCell className={'isTotal' in row ? 'font-medium' : undefined}>
+                <TableCell className={cn('whitespace-normal', 'isTotal' in row && 'font-medium')}>
                   {t(`pricing.${row.key}`)}
                 </TableCell>
                 <TableCell className="text-right tabular-nums">

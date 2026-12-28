@@ -1623,12 +1623,12 @@
   },
   "Models": {
     "metaTitle": "Modelos: con qué trabaja Easy Render · Easy Render",
-    "metaDescription": "Los tres modelos detrás de cada render de Easy Render, con qué ajustes funcionan y cuánto cuesta cada paso en créditos. Si un paso falla, se reembolsa.",
+    "metaDescription": "Los modelos detrás de cada render de Easy Render, con qué ajustes funcionan y cuánto cuesta cada paso en créditos. Si un paso falla, se reembolsa.",
     "breadcrumb": "Modelos",
     "home": "Inicio",
     "eyebrow": "Modelos",
     "title": "Cómo se genera un modelo 3D a partir de tu foto",
-    "description": "Primero generamos una vista previa gratuita desde varios ángulos. Si decides crear el modelo, volvemos a generar las vistas con mayor resolución y las usamos para crear el archivo 3D con texturas.",
+    "description": "Primero generamos una vista previa gratuita desde varios ángulos. Si decides crear el modelo, usamos esas mismas vistas para crear el archivo 3D con texturas.",
     "provider": "Usamos los mejores modelos de imagen y 3D disponibles y los cambiamos cuando salen otros mejores.",
     "stepLabel": "Paso {number}",
     "settingsTitle": "Ajustes",
@@ -2369,7 +2369,7 @@
       "copyError": "No se ha podido copiar. Selecciona y copia el comando manualmente.",
       "requirement": "El instalador requiere Node.js y npm. Tu cliente debe admitir Agent Skills. También puedes copiar la carpeta de la skill desde GitHub. Conecta tu cuenta de Easy Render por separado.",
       "exampleLabel": "Pruébalo con tu foto",
-      "example": "Usa la skill Easy Render-image-to-3d para convertir esta foto de producto en un GLB. Muéstrame la vista previa y el coste antes de gastar créditos.",
+      "example": "Usa la skill easyrender-image-to-3d para convertir esta foto de producto en un GLB. Muéstrame la vista previa y el coste antes de gastar créditos.",
       "cost": "La skill es de código abierto con licencia MIT. Consulta el coste actual con tu agente antes de aprobar una generación; tu cliente de IA puede cobrar aparte. Las instrucciones están en inglés y el agente puede responder en tu idioma."
     }
   },
@@ -3323,7 +3323,7 @@
           "three": "Crea modelos 3D con tus fotos de producto",
           "four": "El botón aparece cuando el modelo está listo"
         },
-        "path": "Módulos › Gestor de módulos › Easy Render 3D & AR › Configurar",
+        "path": "Módulos › Gestor de módulos › Modelos 3D y RA de productos › Configurar",
         "cta": "Descargar el módulo de PrestaShop",
         "secondary": "Crear una cuenta gratis",
         "note": "Sube el ZIP en PrestaShop, en Módulos › Gestor de módulos › Subir un módulo. Empieza con un producto o con todo el catálogo. Requiere PrestaShop 1.7.7 o posterior (incluida la rama 8.x) y fotos de producto accesibles por HTTPS."
