@@ -20,10 +20,13 @@ export type OutreachResult =
   | 'blocked'
   | 'failed';
 
-/** The sender shown in the admin, or null where nothing can be sent (previews, local, unset). */
+/**
+ * The sender shown in the admin, or null where nothing can be sent (previews, local, unset). The
+ * personal one when it is set, else the one every other email leaves from.
+ */
 export function outreachAvailable(): { from: string } | null {
-  const sender = outreachSender();
-  return sender && resendConfig() ? { from: sender.from } : null;
+  const config = resendConfig();
+  return config ? { from: (outreachSender() ?? config).from } : null;
 }
 
 const escapeHtml = (text: string) =>
@@ -66,9 +69,9 @@ export async function sendOutreachEmail(
   input: { userId: string; adminId: string; subject: string; body: string },
   fetcher: typeof fetch = fetch,
 ): Promise<OutreachResult> {
-  const sender = outreachSender();
   const config = resendConfig();
-  if (!sender || !config) return 'unconfigured';
+  if (!config) return 'unconfigured';
+  const sender = outreachSender() ?? config;
   const subject = input.subject.trim();
   const body = input.body.trim();
   if (
