@@ -65,6 +65,11 @@ test('the next patch version is what would ship', () => {
   assert.match(plan({ utcOffset: '+0100', schedule }), /tag=v0\.5\.2\nneeds_bump=true/);
 });
 
+test('only the hour of the entry counts, so its minute can change', () => {
+  assert.equal(ships({ utcOffset: '+0100', schedule: '0 2 * * *' }), true);
+  assert.equal(ships({ utcOffset: '+0100', schedule: '0 1 * * *' }), false);
+});
+
 test('the switch turns the schedule off, and a run by hand needs no schedule', () => {
   assert.equal(
     CRONS.some((schedule) => ships({ utcOffset: '+0100', schedule, isOn: 'off' })),

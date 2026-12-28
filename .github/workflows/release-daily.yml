@@ -69,7 +69,7 @@ jobs:
           if [ "${EVENT}" = "schedule" ]; then
             [ "${DAILY_RELEASE}" = "on" ] || skip "DAILY_RELEASE is not 'on'; the schedule is off."
             case "$(TZ=Europe/Paris date +%z) ${SCHEDULE}" in
-              "+0200 23 1 "* | "+0100 23 2 "*) ;;
+              "+0200 "*" 1 * * *" | "+0100 "*" 2 * * *") ;;
               *) skip "This entry is for the other season; the other cron entry handles this night." ;;
             esac
           fi
