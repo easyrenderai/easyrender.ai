@@ -1,6 +1,6 @@
 === easyrender 3D & AR ===
 Contributors: easyrender
-Tags: 3d, augmented reality, ar, 3d viewer, product
+Tags: woocommerce, 3d viewer, augmented reality, ar, 3d
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -32,10 +32,10 @@ The plugin is free. Each 3D model spends credits from your easyrender account. I
 
 This plugin connects to easyrender (https://easyrender.ai), the service that makes the 3D models. It does not work without it.
 
-* When you press "Connect with Easy Render", it sends your shop's name and the address of its admin, and opens easyrender.ai so you can approve the shop.
+* When you press "Connect with Easy Render", it sends your shop's name and the address of its admin, and opens easyrender.ai so you can sign in and approve the shop. After you approve, your server exchanges a one-time code for an API key and saves the key in your WordPress options. Nothing is sent before you connect.
 * When you open WooCommerce > 3D & AR, and every few minutes while models are being made, it sends your API key and your shop's domain to read the price, your balance and the state of your products.
-* When you press the generate button, it sends the ID, name, main photo address and dimensions of the products you chose.
-* On the page of a product with a finished model, the shopper's browser loads the QR code image from easyrender.ai. "View in 3D" loads the model from easyrender.ai inside the page, only after the click, and "View in your room" opens a page on easyrender.ai.
+* When you press the generate button, it sends the ID, name, main photo address and dimensions of the products you chose, with your shop's domain and the number of credits you approved. easyrender downloads those photos to make the models.
+* On the page of a product with a finished model, the shopper's browser loads the QR code image from easyrender.ai, so easyrender receives the shopper's IP address and browser details, as with any image from another site. "View in 3D" loads the model from easyrender.ai inside the page, only after the click, and "View in your room" opens a page on easyrender.ai.
 * When you delete the plugin, it asks the service to forget your shop's product list.
 
 Terms: https://easyrender.ai/terms
@@ -64,6 +64,14 @@ Create an API key at https://easyrender.ai/connectors and paste it under "Use an
 = What happens if I run out of credits? =
 
 The products you sent wait, and go on when you add credits.
+
+== Screenshots ==
+
+1. A shopper presses "View in 3D" and turns the model inside the product page.
+2. The buttons and the QR code on a product page.
+3. Choose which products get a 3D model.
+4. The "3D" column in the Products list shows the state of each product.
+5. Connect your shop with one button.
 
 == Changelog ==
 

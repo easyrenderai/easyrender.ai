@@ -22,6 +22,7 @@ function sanitize_key( $s ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolo
 function sanitize_text_field( $s ) { return trim( strip_tags( $s ) ); }
 function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); }
 function home_url() { return 'https://Shop.Example.com/store'; }
+function wp_kses( $s ) { return strip_tags( $s ); }
 function esc_url( $u ) { return htmlspecialchars( $u, ENT_QUOTES ); }
 function esc_html__( $s ) { return htmlspecialchars( $s, ENT_QUOTES ); }
 function esc_attr__( $s ) { return htmlspecialchars( $s, ENT_QUOTES ); }

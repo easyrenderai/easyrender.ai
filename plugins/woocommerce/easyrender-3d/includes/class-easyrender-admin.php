@@ -80,6 +80,11 @@ class Easyrender_Admin {
 	}
 
 	public static function assets( string $hook ): void {
+		if ( 'edit.php' === $hook && 'product' === get_current_screen()->post_type ) {
+			// The table has fixed columns that already fill it, so one with no width collapses to nothing.
+			wp_add_inline_style( 'common', '.fixed .column-easyrender_3d{width:8%}' );
+			return;
+		}
 		if ( false === strpos( $hook, self::PAGE ) ) {
 			return;
 		}
@@ -94,20 +99,31 @@ class Easyrender_Admin {
 				'picked'  => array_map( 'strval', Easyrender_Catalog::parse_ids( isset( $_GET['products'] ) ? sanitize_text_field( wp_unslash( $_GET['products'] ) ) : '' ) ),
 				'creditsUrl' => Easyrender_Client::from_settings()->base_url() . '/credits',
 				'i18n'    => array(
+					/* translators: %1$s: number of products, %2$s: total credits */
 					'generate'   => __( 'Generate 3D for %1$s products (%2$s credits)', 'easyrender-3d' ),
+					/* translators: %s: number of credits */
 					'generateOne' => __( 'Generate 3D for 1 product (%s credits)', 'easyrender-3d' ),
 					'pickOne'    => __( 'Choose at least one product', 'easyrender-3d' ),
+					/* translators: %1$s: products shown, %2$s: products found */
 					'showing'    => __( 'Showing %1$s of %2$s. Search to find the rest.', 'easyrender-3d' ),
 					'noMatch'    => __( 'No products found', 'easyrender-3d' ),
+					/* translators: %s: number of credits */
 					'balance'    => __( 'Balance: %s credits', 'easyrender-3d' ),
+					/* translators: %1$s: models the balance covers, %2$s: models wanted */
 					'covers'     => __( 'Your balance covers %1$s of %2$s models. The rest start when you add credits.', 'easyrender-3d' ),
 					'addCredits' => __( 'Add credits', 'easyrender-3d' ),
 					'nothing'    => __( 'Every product with a photo already has a 3D model or is on its way.', 'easyrender-3d' ),
+					/* translators: %s: number of products */
 					'starting'   => __( 'Starting… %s products queued', 'easyrender-3d' ),
+					/* translators: %1$s: finished models, %2$s: models being made, %3$s: products waiting */
 					'progress'   => __( '%1$s ready, %2$s in progress, %3$s waiting', 'easyrender-3d' ),
+					/* translators: %s: number of products */
 					'needsInfo'  => __( '%s need a usable photo', 'easyrender-3d' ),
+					/* translators: %s: number of products */
 					'needsCredit' => __( '%s are waiting for credits', 'easyrender-3d' ),
+					/* translators: %s: number of products */
 					'failed'     => __( '%s failed and can be retried', 'easyrender-3d' ),
+					/* translators: %s: number of products */
 					'noPhoto'    => __( '%s have no https photo and are skipped', 'easyrender-3d' ),
 					'error'      => __( 'Something went wrong:', 'easyrender-3d' ),
 				),
@@ -224,6 +240,7 @@ class Easyrender_Admin {
 	 * meantime stops the run before anything is queued.
 	 */
 	public static function ajax_submit(): void {
+		check_ajax_referer( 'easyrender' );
 		$client   = self::guard();
 		$is_first = ! empty( $_POST['first'] );
 		$approved = isset( $_POST['approved'] ) ? max( 0, (int) $_POST['approved'] ) : 0;
