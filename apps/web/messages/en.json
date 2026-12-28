@@ -3247,14 +3247,14 @@
     },
     "checkout_second": {
       "subject": "In case it was one of these",
-      "preheader": "Three doubts, three short answers.",
-      "body": "Hi, it's Jorge again.\n\nI asked what made you stop. In case it was one of these three:\n\nDo you have to subscribe? No. You can buy credits once and that's it.\nDo they expire? No.\nWhat if the model never gets built? You get your credits back.\n\nIf it was something else, that's the one I want to hear about. Tell me.\n\nJorge",
+      "preheader": "Three questions, three short answers.",
+      "body": "Hi, it's Jorge again.\n\nI asked what made you stop. In case it was one of these three:\n\nDo you have to subscribe? No. You can buy credits once and that's it.\n\nDo they expire? No.\n\nWhat if the model never gets built? You get your credits back.\n\nIf it was something else, that's the one I want to hear about. Tell me.\n\nJorge",
       "lang": "en"
     },
     "first_model_second": {
       "subject": "Put it on the floor",
       "preheader": "Your model, in your home. It takes a minute.",
-      "body": "Hi, it's Jorge again.\n\nToday I won't ask what you do. I have something for you to try.\n\nOpen your model on your phone, tap the AR button and put it on the floor at home. Walk around it.\n\nThen tell me just one thing: does it look like the real one?\n\nJorge",
+      "body": "Hi, it's Jorge again.\n\nToday I won't ask what you do. I have something for you to try.\n\nOpen your model on your phone, tap the cube button and put it on the floor at home. Walk around it.\n\nThen tell me just one thing: does it look like the real one?\n\nJorge",
       "ps": "P.S. Your model is here:",
       "action": "open my model",
       "lang": "en"

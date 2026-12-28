@@ -3142,13 +3142,13 @@
     "checkout_second": {
       "subject": "Au cas où ce serait ça",
       "preheader": "Trois questions, trois réponses courtes.",
-      "body": "Bonjour, c’est encore Jorge.\n\nJe t’ai demandé ce qui s’était passé. Au cas où ce serait l’une de ces trois questions :\n\nIl faut s’abonner ? Non. Tu peux acheter des crédits une fois, et c’est tout.\nIls expirent ? Non.\nEt si le modèle n’arrive pas à être créé ? On te rend les crédits.\n\nSi c’était autre chose, c’est justement ça qui m’intéresse. Raconte-moi.\n\nJorge",
+      "body": "Bonjour, c’est encore Jorge.\n\nJe t’ai demandé ce qui s’était passé. Au cas où ce serait l’une de ces trois questions :\n\nIl faut s’abonner ? Non. Tu peux acheter des crédits une fois, et c’est tout.\n\nIls expirent ? Non.\n\nEt si le modèle n’est finalement pas créé ? On te rend les crédits.\n\nSi c’était autre chose, c’est justement ça qui m’intéresse. Raconte-moi.\n\nJorge",
       "lang": "fr"
     },
     "first_model_second": {
       "subject": "Pose-le par terre",
       "preheader": "Ton modèle, chez toi. Ça prend une minute.",
-      "body": "Bonjour, c’est encore Jorge.\n\nAujourd’hui, je ne te demande pas ce que tu fais dans la vie. Je te propose un truc.\n\nOuvre ton modèle sur ton téléphone, touche le bouton de réalité augmentée et pose-le par terre, chez toi. Fais-en le tour.\n\nEt ensuite, dis-moi une seule chose : est-ce qu’il ressemble au vrai ?\n\nJorge",
+      "body": "Bonjour, c’est encore Jorge.\n\nAujourd’hui, je ne te demande pas ce que tu fais dans la vie. Je te propose un truc.\n\nOuvre ton modèle sur ton téléphone, touche le bouton avec le cube et pose-le par terre, chez toi. Fais-en le tour.\n\nEt ensuite, dis-moi une seule chose : est-ce qu’il ressemble au vrai ?\n\nJorge",
       "ps": "P.-S. Ton modèle est ici :",
       "action": "ouvrir mon modèle",
       "lang": "fr"

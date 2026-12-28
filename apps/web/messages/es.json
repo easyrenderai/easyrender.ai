@@ -3248,13 +3248,13 @@
     "checkout_second": {
       "subject": "Por si era una de estas",
       "preheader": "Tres dudas y tres respuestas cortas.",
-      "body": "Hola, soy Jorge otra vez.\n\nTe pregunté qué te hizo parar. Por si era una de estas tres:\n\n¿Hay que suscribirse? No. Puedes comprar créditos una vez y ya está.\n¿Caducan? No.\n¿Y si el modelo no llega a generarse? Te devolvemos los créditos.\n\nSi era otra cosa, esa es la que me interesa. Cuéntamela.\n\nJorge",
+      "body": "Hola, soy Jorge otra vez.\n\nTe pregunté qué te hizo parar. Por si era una de estas tres:\n\n¿Hay que suscribirse? No. Puedes comprar créditos una vez y ya está.\n\n¿Caducan? No.\n\n¿Y si el modelo no llega a generarse? Te devolvemos los créditos.\n\nSi era otra cosa, esa es la que me interesa. Cuéntamela.\n\nJorge",
       "lang": "es"
     },
     "first_model_second": {
       "subject": "Ponlo en el suelo",
       "preheader": "Tu modelo, en tu casa. Se tarda un minuto.",
-      "body": "Hola, soy Jorge otra vez.\n\nHoy no te pregunto a qué te dedicas. Te propongo una cosa.\n\nAbre tu modelo en el móvil, dale al botón de AR y ponlo en el suelo de tu casa. Da una vuelta alrededor.\n\nY luego dime una sola cosa: ¿se parece al de verdad?\n\nJorge",
+      "body": "Hola, soy Jorge otra vez.\n\nHoy no te pregunto a qué te dedicas. Te propongo una cosa.\n\nAbre tu modelo en el móvil, dale al botón del cubo y ponlo en el suelo de tu casa. Da una vuelta alrededor.\n\nY luego dime una sola cosa: ¿se parece al de verdad?\n\nJorge",
       "ps": "P. D. Tu modelo está aquí:",
       "action": "abrir mi modelo",
       "lang": "es"

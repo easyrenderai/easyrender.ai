@@ -3142,13 +3142,13 @@
     "checkout_second": {
       "subject": "Se por acaso foi uma destas",
       "preheader": "Três dúvidas, três respostas curtas.",
-      "body": "Olá, sou o Jorge outra vez.\n\nPerguntei-te o que te fez parar. Se por acaso foi uma destas três:\n\nÉ preciso fazer uma subscrição? Não. Podes comprar créditos uma vez e já está.\nCaducam? Não.\nE se o modelo não chegar a ser gerado? Devolvemos-te os créditos.\n\nSe foi outra coisa, é essa que me interessa. Conta-me.\n\nJorge",
+      "body": "Olá, sou o Jorge outra vez.\n\nPerguntei-te o que te fez parar. Se por acaso foi uma destas três:\n\nÉ preciso fazer uma subscrição? Não. Podes comprar créditos uma vez e já está.\n\nCaducam? Não.\n\nE se o modelo não chegar a ser gerado? Devolvemos-te os créditos.\n\nSe foi outra coisa, é essa que me interessa. Conta-me.\n\nJorge",
       "lang": "pt-PT"
     },
     "first_model_second": {
       "subject": "Pousa-o no chão",
       "preheader": "O teu modelo, em tua casa. Demora um minuto.",
-      "body": "Olá, sou o Jorge outra vez.\n\nHoje não te pergunto o que fazes na vida. Proponho-te uma coisa.\n\nAbre o teu modelo no telemóvel, toca no botão de realidade aumentada e pousa-o no chão da tua casa. Anda à volta dele.\n\nE depois diz-me só isto: é parecido com o verdadeiro?\n\nJorge",
+      "body": "Olá, sou o Jorge outra vez.\n\nHoje não te pergunto o que fazes na vida. Proponho-te uma coisa.\n\nAbre o teu modelo no telemóvel, toca no botão do cubo e pousa-o no chão da tua casa. Anda à volta dele.\n\nE depois diz-me só isto: é parecido com o verdadeiro?\n\nJorge",
       "ps": "P.S. O teu modelo está aqui:",
       "action": "abrir o meu modelo",
       "lang": "pt-PT"

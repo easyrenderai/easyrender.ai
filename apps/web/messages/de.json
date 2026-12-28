@@ -3142,13 +3142,13 @@
     "checkout_second": {
       "subject": "Falls es eines davon war",
       "preheader": "Drei Fragen, drei kurze Antworten.",
-      "body": "Hallo, hier ist noch mal Jorge.\n\nIch habe dich gefragt, was dich aufgehalten hat. Falls es eines von diesen drei Dingen war:\n\nMuss man ein Abo abschließen? Nein. Du kannst einmalig Credits kaufen, und das war’s.\nVerfallen sie? Nein.\nUnd wenn das Modell gar nicht erstellt wird? Dann bekommst du die Credits zurück.\n\nWenn es etwas anderes war, interessiert mich genau das. Schreib es mir.\n\nJorge",
+      "body": "Hallo, hier ist noch mal Jorge.\n\nIch habe dich gefragt, was dich aufgehalten hat. Falls es eines von diesen drei Dingen war:\n\nMuss man ein Abo abschließen? Nein. Du kannst einmalig Credits kaufen, und das war’s.\n\nVerfallen sie? Nein.\n\nUnd wenn das Modell gar nicht erstellt wird? Dann bekommst du die Credits zurück.\n\nWenn es etwas anderes war, interessiert mich genau das. Schreib es mir.\n\nJorge",
       "lang": "de"
     },
     "first_model_second": {
       "subject": "Stell es auf den Boden",
       "preheader": "Dein Modell, bei dir zu Hause. Dauert eine Minute.",
-      "body": "Hallo, hier ist noch mal Jorge.\n\nHeute frage ich nicht, was du beruflich machst. Heute habe ich einen Vorschlag.\n\nÖffne dein Modell auf dem Handy, tippe auf den AR-Button und stell es bei dir zu Hause auf den Boden. Geh einmal drum herum.\n\nUnd dann sag mir nur eins: Sieht es aus wie das Original?\n\nJorge",
+      "body": "Hallo, hier ist noch mal Jorge.\n\nHeute frage ich nicht, was du beruflich machst. Heute habe ich einen Vorschlag.\n\nÖffne dein Modell auf dem Handy, tippe auf den Button mit dem Würfel und stell es bei dir zu Hause auf den Boden. Geh einmal drum herum.\n\nUnd dann sag mir nur eins: Sieht es aus wie das Original?\n\nJorge",
       "ps": "P.S. Dein Modell ist hier:",
       "action": "mein Modell öffnen",
       "lang": "de"

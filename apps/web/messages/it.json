@@ -3142,13 +3142,13 @@
     "checkout_second": {
       "subject": "Nel caso fosse una di queste",
       "preheader": "Tre dubbi, tre risposte brevi.",
-      "body": "Ciao, sono di nuovo Jorge.\n\nTi ho chiesto cosa ti ha fermato. Nel caso fosse una di queste tre cose:\n\nBisogna abbonarsi? No. Puoi comprare crediti una volta e basta.\nScadono? No.\nE se il modello non viene generato? Ti restituiamo i crediti.\n\nSe era altro, è proprio quello che mi interessa. Raccontamelo.\n\nJorge",
+      "body": "Ciao, sono di nuovo Jorge.\n\nTi ho chiesto cosa ti ha fermato. Nel caso fosse una di queste tre cose:\n\nBisogna abbonarsi? No. Puoi comprare crediti una volta e basta.\n\nScadono? No.\n\nE se il modello non viene generato? Ti restituiamo i crediti.\n\nSe era altro, è proprio quello che mi interessa. Raccontamelo.\n\nJorge",
       "lang": "it"
     },
     "first_model_second": {
       "subject": "Mettilo sul pavimento",
       "preheader": "Il tuo modello, a casa tua. Ci vuole un minuto.",
-      "body": "Ciao, sono di nuovo Jorge.\n\nOggi non ti chiedo di cosa ti occupi. Ti propongo una cosa.\n\nApri il tuo modello sul telefono, tocca il pulsante della realtà aumentata e mettilo sul pavimento di casa. Giraci intorno.\n\nPoi dimmi una cosa sola: somiglia a quello vero?\n\nJorge",
+      "body": "Ciao, sono di nuovo Jorge.\n\nOggi non ti chiedo di cosa ti occupi. Ti propongo una cosa.\n\nApri il tuo modello sul telefono, tocca il pulsante con il cubo e mettilo sul pavimento di casa. Giraci intorno.\n\nPoi dimmi una cosa sola: somiglia a quello vero?\n\nJorge",
       "ps": "P.S. Il tuo modello è qui:",
       "action": "apri il mio modello",
       "lang": "it"
