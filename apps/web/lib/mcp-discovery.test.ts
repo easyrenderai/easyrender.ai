@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   principal: vi.fn(),
@@ -37,6 +37,10 @@ const rpc = (method: string, params = {}, id: number | string = 1) => ({
   id,
   method,
   params,
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 beforeEach(() => {
@@ -205,6 +209,8 @@ it.each(['resources/read', 'prompts/get', 'future/private-method'])(
 );
 
 it('rate limits anonymous requests with retry information, without the database', async () => {
+  // The limit counts per clock minute: on the real clock this fails when the minute turns mid-loop.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-01-01T00:00:00Z') });
   const ip = '198.51.100.7';
   for (let call = 0; call < 120; call += 1) {
     expect((await POST(request(rpc('ping'), undefined, ip))).status).toBe(200);
