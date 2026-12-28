@@ -12,12 +12,14 @@ import {
 import { config } from './config';
 import { AppError } from './errors';
 import { storedQuality } from './render-quality';
+import { isListed, isShared } from './renders-shared';
 import {
   decryptToken,
   ensureShop,
   isShopAccount,
   listShopProducts,
   type ShopifyProduct,
+  shopifyEnv,
   signLinkState,
   writeRenderMetafields,
 } from './shopify';
@@ -52,6 +54,8 @@ export type ShopifyProductRow = {
   status: ShopifyProductStatus;
   stage: ShopifyProductStage | null;
   error: string | null;
+  // The public 3D and AR page of a finished model. Null while it cannot be opened by a visitor.
+  modelUrl: string | null;
   // True when "generate" would build this product: missing, or failed and worth another try.
   isSelectable: boolean;
 };
@@ -71,6 +75,8 @@ export type ShopifyOverview = {
   // The credit packs sold through Shopify billing, and whether one is waiting for Shopify.
   packs: ShopifyPack[];
   hasPendingPurchase: boolean;
+  // Opens the theme editor on the product template with the "View in your room" block to add.
+  themeEditorUrl: string;
   // One row per active product: the master grid.
   products: ShopifyProductRow[];
 };
@@ -84,21 +90,49 @@ async function open(shop: string, sessionToken: string, fetchImpl: Fetch) {
   return { row, userId: row.userId, accessToken: decryptToken(row.accessToken) };
 }
 
-async function plan(
-  scope: CatalogScope,
+type FinishedItem = { externalId: string; renderId: string | null; state: string };
+
+// Takes the models that no longer exist off the products and the catalogue, so a product whose model
+// was deleted is missing one again and can be rebuilt, instead of staying "ready" for ever.
+// A model only counts as gone when the database answered and it is not there, or its owner deleted
+// it. A failed read throws, so an outage never offers to charge for a model that exists; one that
+// exists but is busy or no longer shared is still a model. The ids come from the products, whoever
+// paid for them, so the lookup is not scoped to one account and only tells whether a model exists
+// and, for a public one, its address.
+async function dropDeletedModels<T extends FinishedItem>(products: ShopifyProduct[], items: T[]) {
+  const finished = items.filter((item) => item.state === 'ready');
+  const ids = [...products, ...finished].flatMap((row) => (row.renderId ? [row.renderId] : []));
+  const renders = await db().render.findMany({
+    where: { id: { in: [...new Set(ids)] }, deletedAt: null },
+    select: {
+      id: true,
+      status: true,
+      glbKey: true,
+      isPublic: true,
+      isLinkShared: true,
+      deletedAt: true,
+    },
+  });
+  const held = new Set(renders.map((render) => render.id));
+  const isGone = (renderId: string | null) => renderId !== null && !held.has(renderId);
+  return {
+    products: products.map((product) =>
+      isGone(product.renderId) ? { ...product, renderId: null } : product,
+    ),
+    items: items.filter((item) => item.state !== 'ready' || !isGone(item.renderId)),
+    goneItems: finished.filter((item) => isGone(item.renderId)),
+    viewable: new Set(
+      renders.filter((render) => isShared(render) || isListed(render)).map((render) => render.id),
+    ),
+  };
+}
+
+function plan(
   products: ShopifyProduct[],
+  catalogItems: readonly { externalId: string; state: string }[],
   only?: ReadonlySet<string>,
-  knownItems?: readonly { externalId: string; state: string }[],
 ) {
-  const states = new Map(
-    (
-      knownItems ??
-      (await db().catalogItem.findMany({
-        where: scope,
-        select: { externalId: true, state: true },
-      }))
-    ).map((item) => [item.externalId, item.state]),
-  );
+  const states = new Map(catalogItems.map((item) => [item.externalId, item.state]));
   const items: CatalogInput[] = [];
   let noPhoto = 0;
   for (const product of products) {
@@ -151,6 +185,7 @@ export function buildProductRows(
   items: { externalId: string; renderId: string | null; state: string; error: string | null }[],
   selectable: ReadonlySet<string>,
   stages: ReadonlyMap<string, ShopifyProductStage>,
+  viewable: ReadonlySet<string> = new Set(),
 ): ShopifyProductRow[] {
   const byId = new Map(items.map((item) => [item.externalId, item]));
   return products.map((product) => {
@@ -171,6 +206,7 @@ export function buildProductRows(
         : status === 'building'
           ? (stages.get(product.id) ?? 'sheet')
           : null;
+    const modelId = item?.state === 'ready' ? item.renderId : product.renderId;
     return {
       id: product.id,
       title: product.title,
@@ -178,9 +214,25 @@ export function buildProductRows(
       status,
       stage,
       error: status === 'ready' ? null : (item?.error ?? null),
+      modelUrl:
+        status === 'ready' && modelId && viewable.has(modelId)
+          ? `${config.appUrl()}/ar/${modelId}`
+          : null,
       isSelectable: selectable.has(product.id),
     };
   });
+}
+
+// Shopify's app block deep link: {api key}/{the block's Liquid file name}, added to the main section
+// of the product template. The merchant still saves it there. Shopify adds it to the template
+// instead when the theme's main section takes no app blocks.
+export function themeEditorUrl(shop: string): string {
+  const query = [
+    'template=product',
+    `addAppBlockId=${encodeURIComponent(shopifyEnv.apiKey())}/view-in-room`,
+    'target=mainSection',
+  ].join('&');
+  return `https://${shop}/admin/themes/current/editor?${query}`;
 }
 
 export async function shopifyOverview(
@@ -195,15 +247,20 @@ export async function shopifyOverview(
     isShopAccount(shop, userId),
     settlePendingPurchases(shop, fetchImpl),
   ]);
-  const [products, catalog] = await Promise.all([
+  const [listed, catalog] = await Promise.all([
     listShopProducts(shop, accessToken, fetchImpl),
     // Reading the catalogue also moves its queue forward.
     listCatalog(scope),
   ]);
+  const {
+    products,
+    items: catalogItems,
+    viewable,
+  } = await dropDeletedModels(listed, catalog.items);
 
   // Finished models go onto their product, where the theme block reads them.
   const byId = new Map(products.map((product) => [product.id, product]));
-  const finished = catalog.items.flatMap((item) => {
+  const finished = catalogItems.flatMap((item) => {
     const product = byId.get(item.externalId);
     return product && item.renderId && item.state === 'ready' && product.renderId !== item.renderId
       ? [{ gid: product.gid, renderId: item.renderId }]
@@ -211,11 +268,10 @@ export async function shopifyOverview(
   });
   if (finished.length > 0) await writeRenderMetafields(shop, accessToken, finished, fetchImpl);
 
-  // Reuse the catalog items already fetched by listCatalog instead of querying catalogItem twice.
-  const { items, noPhoto } = await plan(scope, products, undefined, catalog.items);
+  const { items, noPhoto } = plan(products, catalogItems);
   const [quote, stages] = await Promise.all([
     quoteCatalog(userId, items.length),
-    stagesOf(catalog.items),
+    stagesOf(catalogItems),
   ]);
   return {
     account: isOwn ? 'shop' : 'linked',
@@ -229,11 +285,13 @@ export async function shopifyOverview(
     balance: catalog.balance,
     packs: shopifyPacks(),
     hasPendingPurchase: waitingPurchases > 0,
+    themeEditorUrl: themeEditorUrl(shop),
     products: buildProductRows(
       products,
-      catalog.items,
+      catalogItems,
       new Set(items.map((item) => item.externalId)),
       stages,
+      viewable,
     ),
   };
 }
@@ -250,9 +308,17 @@ export async function shopifyGenerate(
 ): Promise<{ sent: number; remaining: number }> {
   const { userId, accessToken } = await open(shop, sessionToken, fetchImpl);
   const scope: CatalogScope = { userId, platform: 'shopify', store: shop };
-  const { items } = await plan(
-    scope,
-    await listShopProducts(shop, accessToken, fetchImpl),
+  const [listed, stored] = await Promise.all([
+    listShopProducts(shop, accessToken, fetchImpl),
+    db().catalogItem.findMany({
+      where: scope,
+      select: { id: true, externalId: true, renderId: true, state: true },
+    }),
+  ]);
+  const current = await dropDeletedModels(listed, stored);
+  const { items } = plan(
+    current.products,
+    current.items,
     input.externalIds ? new Set(input.externalIds) : undefined,
   );
   if (items.length === 0) return { sent: 0, remaining: 0 };
@@ -266,6 +332,16 @@ export async function shopifyGenerate(
     );
   }
   const batch = items.slice(0, MAX_CATALOG_BATCH);
+  // The queue leaves a finished product alone, so one whose model was deleted is reopened first.
+  // Matching the state and the model makes it a no-op when another click got there before.
+  const inBatch = new Set(batch.map((item) => item.externalId));
+  for (const item of current.goneItems) {
+    if (!inBatch.has(item.externalId)) continue;
+    await db().catalogItem.updateMany({
+      where: { id: item.id, state: 'ready', renderId: item.renderId },
+      data: { state: 'failed', error: 'The render was removed' },
+    });
+  }
   const { queued } = await submitCatalog(scope, batch, batch.length * quote.creditsPerModel);
   return { sent: queued, remaining: items.length - batch.length };
 }

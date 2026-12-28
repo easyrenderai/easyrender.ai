@@ -16,6 +16,7 @@ import { ADMIN_DENIED_PATH, adminVerificationPath } from './lib/admin-analytics/
 import { APP_LOCALE_COOKIE, isAppLocalePath, refererLocale, requestLocale } from './lib/app-locale';
 import { canonicalHostTarget } from './lib/canonical-host';
 import { isEdgeCachedPage } from './lib/edge-cache';
+import { EMBEDDED_PATH, shopifyFrameAncestors } from './lib/embedded';
 import {
   COUNTRY_HEADER,
   decideHome,
@@ -174,6 +175,8 @@ export async function proxy(request: NextRequest) {
   // App pages can depend on a browser preference. Indexable pages always use their URL.
   if (isApp || isPrivateTokenPage) response.headers.set('Cache-Control', 'private, no-store');
   if (isPrivateTokenPage) response.headers.set('Referrer-Policy', 'no-referrer');
+  const frameAncestors = shopifyFrameAncestors(pathname, searchParams.get('shop'));
+  if (frameAncestors) response.headers.set('Content-Security-Policy', frameAncestors);
   // The language a visitor last read the site in is the language the app opens in. A marketing page
   // cannot carry that cookie, so its own /api/viewer call writes it; here only the app side does.
   if (
@@ -214,7 +217,9 @@ async function anonymousId(
   page: { isCached: boolean; isPriced: boolean },
 ): Promise<{ id: string; isNew: boolean }> {
   const existing = request.cookies.get(ANON_COOKIE)?.value;
-  if (existing) return { id: existing, isNew: false };
+  // The Shopify app knows its shop from the session token, so it needs no visitor id.
+  if (existing || EMBEDDED_PATH.test(request.nextUrl.pathname))
+    return { id: existing ?? '', isNew: false };
   const isNeeded = !page.isCached || (page.isPriced && (await isPricingExperimentLive()));
   if (!isNeeded) return { id: '', isNew: false };
   const id = crypto.randomUUID();

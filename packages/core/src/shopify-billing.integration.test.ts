@@ -34,7 +34,12 @@ function fakeShopify({ isDevelopmentStore = false } = {}) {
     const target = String(input);
     const body = JSON.parse(String(init?.body ?? '{}'));
     if (target.endsWith('/admin/oauth/access_token')) {
-      return Response.json({ access_token: 'shpat_live', scope: 'read_products' });
+      return Response.json({
+        access_token: 'shpat_live',
+        scope: 'read_products',
+        expires_in: 3600,
+        refresh_token: 'shprt_live',
+      });
     }
     const query = String(body.query);
     if (query.includes('partnerDevelopment')) {

@@ -20,6 +20,11 @@ Prepare the store first: four to six active products with clean product photos (
 best, for example a wooden table, a swivel chair, a coffee table and a clay vase), so the grid shows
 every state at once. Leave one product without a photo for the "Needs attention" state.
 
+Publish those products to the Online Store sales channel (Shopify also ticks Shop when it manages
+taxes): Active is not enough. With no product in that channel, Shopify sends the app's theme editor
+link (`template=product`) to the Home page template instead, so the block cannot be added to the
+product page, and shots 4 and 5 are not possible.
+
 | #   | Shot                                                                                                                                   | Where                                              | Alt text                                                          |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------- |
 | 1   | The product grid with mixed states: two Ready, one Building with its stage line, one Missing. Filter on "All".                         | The app in the Shopify admin                       | Every product and whether it has a 3D model, in the Shopify admin |

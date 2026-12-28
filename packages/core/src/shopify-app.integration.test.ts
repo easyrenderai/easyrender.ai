@@ -54,15 +54,25 @@ function fakeShopify(products: { id: number; title: string; image: string | null
   const written: { ownerId: string; value: string }[] = [];
   const exchanges: unknown[] = [];
   const metafields = new Map<string, string>();
+  // Admin API tokens Shopify still accepts: expire them with clear().
+  const live = new Set<string>();
   const impl = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const target = String(input);
     const body = JSON.parse(String(init?.body ?? '{}'));
     if (target.endsWith('/admin/oauth/access_token')) {
       exchanges.push(body);
-      return Response.json({ access_token: 'shpat_live', scope: 'read_products,write_products' });
+      const token = `shpat_live_${exchanges.length}`;
+      live.add(token);
+      return Response.json({
+        access_token: token,
+        scope: 'read_products,write_products',
+        ...(body.expiring === '1' || body.grant_type === 'refresh_token'
+          ? { expires_in: 3600, refresh_token: `shprt_${exchanges.length}` }
+          : {}),
+      });
     }
     if (
-      ((init?.headers ?? {}) as Record<string, string>)['x-shopify-access-token'] !== 'shpat_live'
+      !live.has(((init?.headers ?? {}) as Record<string, string>)['x-shopify-access-token'] ?? '')
     ) {
       return new Response('no', { status: 401 });
     }
@@ -89,7 +99,7 @@ function fakeShopify(products: { id: number; title: string; image: string | null
       },
     });
   }) as typeof fetch;
-  return { impl, written, exchanges };
+  return { impl, written, exchanges, metafields, live };
 }
 
 run('shopify app (real database)', () => {
@@ -145,6 +155,49 @@ run('shopify app (real database)', () => {
     await shopifyOverview(SHOP, sessionToken(), shopify.impl);
     expect(shopify.exchanges).toHaveLength(1);
     expect(await db().user.count({ where: { shopifyShop: SHOP } })).toBe(1);
+  });
+
+  it('asks for a token that expires, and swaps an old or expired one when the app opens', async () => {
+    const { shopifyOverview } = await import('./shopify-app');
+    const shopify = fakeShopify(products);
+    await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    expect(shopify.exchanges).toEqual([expect.objectContaining({ expiring: '1' })]);
+    const stored = () => db().shopifyShop.findUniqueOrThrow({ where: { shop: SHOP } });
+    const first = await stored();
+    expect(first.tokenExpiresAt?.getTime()).toBeGreaterThan(Date.now() + 50 * 60 * 1000);
+    expect(first.refreshToken).not.toContain('shprt_');
+
+    // An hour later Shopify no longer accepts it. A shop from before this change has no expiry.
+    for (const tokenExpiresAt of [new Date(Date.now() - 1000), null]) {
+      const before = shopify.exchanges.length;
+      shopify.live.clear();
+      await db().shopifyShop.update({ where: { shop: SHOP }, data: { tokenExpiresAt } });
+      expect(await shopifyOverview(SHOP, sessionToken(), shopify.impl)).toMatchObject({
+        eligible: 2,
+      });
+      expect(shopify.exchanges).toHaveLength(before + 1);
+    }
+    expect((await stored()).userId).toBe(first.userId);
+  });
+
+  it('renews the token for a webhook, with nobody in the app', async () => {
+    const { shopifyOverview } = await import('./shopify-app');
+    const { shopAccessToken } = await import('./shopify');
+    const shopify = fakeShopify(products);
+    await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    expect(await shopAccessToken(SHOP, shopify.impl)).toBe('shpat_live_1');
+    await db().shopifyShop.update({
+      where: { shop: SHOP },
+      data: { tokenExpiresAt: new Date(Date.now() - 1000) },
+    });
+    expect(await shopAccessToken(SHOP, shopify.impl)).toBe('shpat_live_2');
+    expect(shopify.exchanges[1]).toMatchObject({
+      grant_type: 'refresh_token',
+      refresh_token: 'shprt_1',
+    });
+    // The new pair is stored: the next call uses it as it is.
+    expect(await shopAccessToken(SHOP, shopify.impl)).toBe('shpat_live_2');
+    expect(shopify.exchanges).toHaveLength(2);
   });
 
   it('keeps the store account and its credits through an uninstall and a reinstall', async () => {
@@ -370,6 +423,113 @@ run('shopify app (real database)', () => {
     // Written once: a later overview does not rewrite it.
     await shopifyOverview(SHOP, sessionToken(), shopify.impl);
     expect(shopify.written).toHaveLength(1);
+  });
+
+  // A store whose product 1 has a finished model, as the app and Shopify both see it.
+  async function readyModel() {
+    const { shopifyOverview } = await import('./shopify-app');
+    const { linkShop } = await import('./shopify');
+    const userId = await newUser(RENDER_CREDITS * 5);
+    const shopify = fakeShopify(products);
+    await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    await linkShop(SHOP, userId);
+    const render = await db().render.create({
+      data: {
+        userId,
+        status: 'ready',
+        glbKey: 'fake:model.glb',
+        sourceKey: 'fake:photo.jpg',
+        isPublic: false,
+        isLinkShared: true,
+      },
+    });
+    await db().catalogItem.create({
+      data: {
+        userId,
+        platform: 'shopify',
+        store: SHOP,
+        externalId: '1',
+        title: 'Oak chair',
+        imageUrl: 'https://cdn.shopify.com/1.jpg',
+        state: 'ready',
+        renderId: render.id,
+      },
+    });
+    const row = async () =>
+      (await shopifyOverview(SHOP, sessionToken(), shopify.impl)).products.find(
+        (product) => product.id === '1',
+      );
+    return { userId, shopify, render, row };
+  }
+
+  it('links a finished model to its public page, and only while a visitor can open it', async () => {
+    const { render, row } = await readyModel();
+    expect(await row()).toMatchObject({
+      status: 'ready',
+      modelUrl: expect.stringMatching(new RegExp(`/ar/${render.id}$`)),
+    });
+    await db().render.update({ where: { id: render.id }, data: { isLinkShared: false } });
+    // Still a model that was paid for: no link, and never offered again.
+    expect(await row()).toMatchObject({ status: 'ready', modelUrl: null, isSelectable: false });
+  });
+
+  it('offers a product again once its model was deleted, and builds it', async () => {
+    const { shopifyGenerate, shopifyOverview } = await import('./shopify-app');
+    const { userId, shopify, render, row } = await readyModel();
+    expect((await row())?.status).toBe('ready');
+    await db().render.update({
+      where: { id: render.id },
+      data: { deletedAt: new Date(), isLinkShared: false },
+    });
+    // Neither the metafield still on the product nor the queue's "ready" keeps it stuck.
+    expect(shopify.metafields.get('gid://shopify/Product/1')).toBe(render.id);
+    expect(await row()).toMatchObject({ status: 'missing', modelUrl: null, isSelectable: true });
+
+    const generate = () =>
+      shopifyGenerate(
+        SHOP,
+        sessionToken(),
+        { approvedCredits: RENDER_CREDITS, isFirst: true, externalIds: ['1'] },
+        shopify.impl,
+      );
+    expect(await generate()).toEqual({ sent: 1, remaining: 0 });
+    expect(await generate()).toEqual({ sent: 0, remaining: 0 });
+    expect((await row())?.status).toBe('building');
+
+    const item = await db().catalogItem.findFirstOrThrow({ where: { userId, externalId: '1' } });
+    expect(item.renderId).not.toBe(render.id);
+    await db().render.update({
+      where: { id: item.renderId ?? '' },
+      data: { status: 'ready', glbKey: 'fake:new.glb' },
+    });
+    await shopifyOverview(SHOP, sessionToken(), shopify.impl);
+    expect(shopify.metafields.get('gid://shopify/Product/1')).toBe(item.renderId);
+  });
+
+  it('never offers or charges for a finished model while the database cannot be read', async () => {
+    const { shopifyGenerate, shopifyOverview } = await import('./shopify-app');
+    const { userId, shopify, row } = await readyModel();
+    await row();
+    // Reinstalled since: only the id on the product says that it has a model.
+    await db().catalogItem.deleteMany({ where: { userId } });
+    const outage = vi
+      .spyOn(db().render, 'findMany')
+      .mockRejectedValue(new Error('connection refused'));
+    try {
+      await expect(shopifyOverview(SHOP, sessionToken(), shopify.impl)).rejects.toThrow();
+      await expect(
+        shopifyGenerate(
+          SHOP,
+          sessionToken(),
+          { approvedCredits: RENDER_CREDITS, isFirst: true, externalIds: ['1'] },
+          shopify.impl,
+        ),
+      ).rejects.toThrow('connection refused');
+    } finally {
+      outage.mockRestore();
+    }
+    expect(await db().catalogItem.count({ where: { userId } })).toBe(0);
+    expect(await row()).toMatchObject({ status: 'ready', isSelectable: false });
   });
 
   it('forgets the shop and its products when the app is uninstalled', async () => {

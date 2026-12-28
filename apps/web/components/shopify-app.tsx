@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { ExternalLink, Loader2 } from 'lucide-react';
+import { ExternalLink, Loader2, Rotate3d } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -19,7 +19,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { captureBrowser } from '@/lib/analytics/browser';
+import { creditShortfall, savedSelection, saveSelection } from '@/lib/shopify-credits';
 
 type ProductStatus =
   | 'missing'
@@ -38,6 +38,7 @@ type ProductRow = {
   status: ProductStatus;
   stage: 'waiting' | 'sheet' | 'final_sheet' | 'model' | 'starting_build' | null;
   error: string | null;
+  modelUrl: string | null;
   isSelectable: boolean;
 };
 
@@ -73,6 +74,7 @@ type Overview = {
   balance: number;
   packs: { credits: number; priceCents: number }[];
   hasPendingPurchase: boolean;
+  themeEditorUrl: string;
   products: ProductRow[];
 };
 
@@ -125,7 +127,10 @@ export function ShopifyApp() {
   const [buying, setBuying] = useState<number | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
   const [visible, setVisible] = useState(PAGE_SIZE);
-  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(() =>
+    // Nothing shows it before the products load, so the server and the browser draw the same page.
+    typeof window === 'undefined' ? new Set() : savedSelection(),
+  );
   const [isConnecting, setIsConnecting] = useState(false);
 
   // The overview is kept current while models are being made, or after the merchant opened the
@@ -163,7 +168,20 @@ export function ShopifyApp() {
   const selectedCount = selectedIds.length;
   const creditsPerModel = overview?.quote.creditsPerModel ?? 0;
   const selectedCredits = selectedCount * creditsPerModel;
-  const missingCredits = overview ? Math.max(0, selectedCredits - overview.balance) : 0;
+  const { missing: missingCredits, pack: neededPack } = overview
+    ? creditShortfall({
+        selected: selectedCount,
+        waiting:
+          overview.summary.queued + overview.summary.drafting + overview.summary.needs_credits,
+        creditsPerModel,
+        balance: overview.balance,
+        packs: overview.packs,
+      })
+    : { missing: 0, pack: null };
+  // One step stands out at a time: pay for what is ticked, generate it, then show it in the store.
+  let nextStep: 'buy' | 'generate' | 'theme' = 'generate';
+  if (missingCredits > 0) nextStep = 'buy';
+  else if (selectedCount === 0 && counts.ready > 0) nextStep = 'theme';
   const shownSelectable = shown.filter((row) => row.isSelectable);
   const isAllShownTicked =
     shownSelectable.length > 0 && shownSelectable.every((row) => ticked.has(row.id));
@@ -207,12 +225,8 @@ export function ShopifyApp() {
         setSent(total);
         if (result.remaining === 0 || result.sent === 0) break;
       }
-      if (total > 0)
-        captureBrowser('shopify_generation_started', {
-          item_count: total,
-          credits: approvedCredits,
-        });
       setTicked(new Set());
+      saveSelection([]);
     } catch (caught) {
       setGenerateError(caught instanceof Error ? caught.message : String(caught));
     }
@@ -228,7 +242,7 @@ export function ShopifyApp() {
       const { confirmationUrl } = await api<{ confirmationUrl: string }>('/api/shopify/purchase', {
         credits,
       });
-      captureBrowser('shopify_pack_started', { credits });
+      saveSelection(selectedIds);
       window.open(confirmationUrl, '_top');
     } catch (caught) {
       setGenerateError(caught instanceof Error ? caught.message : String(caught));
@@ -238,16 +252,33 @@ export function ShopifyApp() {
 
   if (isNotInShopify) {
     return (
-      <Alert>
-        <AlertDescription>{t('notInShopify')}</AlertDescription>
-      </Alert>
+      <div className="mx-auto max-w-4xl p-4">
+        <Alert>
+          <AlertDescription>{t('notInShopify')}</AlertDescription>
+        </Alert>
+      </div>
+    );
+  }
+  if (!overview && error && !query.isFetching) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-3 p-4">
+        <Alert variant="destructive">
+          <AlertDescription>{t('error', { message: error })}</AlertDescription>
+        </Alert>
+        <Button variant="outline" onClick={() => query.refetch()}>
+          {t('retry')}
+        </Button>
+      </div>
     );
   }
   if (!overview) {
     return (
-      <div className="flex items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
+      <div
+        className="mx-auto flex max-w-4xl items-center gap-2 p-4 text-sm text-muted-foreground"
+        aria-live="polite"
+      >
         <Loader2 className="size-4 animate-spin" />
-        {error ?? t('loading')}
+        {t('loading')}
       </div>
     );
   }
@@ -256,6 +287,22 @@ export function ShopifyApp() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 p-4">
+      {counts.ready > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">{t('themeTitle')}</CardTitle>
+            <CardDescription>{t('themeBody')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild variant={nextStep === 'theme' ? 'default' : 'outline'}>
+              <a href={overview.themeEditorUrl} target="_blank" rel="noopener noreferrer">
+                <ExternalLink />
+                {t('themeButton')}
+              </a>
+            </Button>
+          </CardContent>
+        </Card>
+      )}
       <Card>
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>
@@ -293,7 +340,7 @@ export function ShopifyApp() {
                     ))}
                   </TabsList>
                 </Tabs>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Button
                     variant="outline"
                     size="sm"
@@ -326,6 +373,9 @@ export function ShopifyApp() {
                     <TableHead>{t('columnProduct')}</TableHead>
                     <TableHead className="hidden text-right sm:table-cell">
                       {t('columnStatus')}
+                    </TableHead>
+                    <TableHead className="w-12">
+                      <span className="sr-only">{t('columnModel')}</span>
                     </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -371,6 +421,21 @@ export function ShopifyApp() {
                           {t(`status.${row.status}`)}
                         </Badge>
                       </TableCell>
+                      <TableCell>
+                        {row.modelUrl && (
+                          <Button asChild variant="ghost" size="icon-sm">
+                            <a
+                              href={row.modelUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={t('viewModel', { title: row.title })}
+                              title={t('viewModel', { title: row.title })}
+                            >
+                              <Rotate3d />
+                            </a>
+                          </Button>
+                        )}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -387,22 +452,30 @@ export function ShopifyApp() {
           )}
           {rows.length > 0 && (
             <div className="space-y-2 border-t pt-4">
-              <Button
-                onClick={generate}
-                disabled={sent !== null || selectedCount === 0}
-                className="h-10"
+              {(selectableIds.length > 0 || sent !== null) && (
+                <Button
+                  onClick={generate}
+                  variant={nextStep === 'generate' ? 'default' : 'outline'}
+                  disabled={sent !== null || selectedCount === 0 || missingCredits > 0}
+                  aria-describedby="shopify-balance"
+                  className="h-auto min-h-10 max-w-full whitespace-normal"
+                >
+                  {sent !== null && <Loader2 className="animate-spin" />}
+                  {sent !== null
+                    ? t('starting', { count: format.number(sent) })
+                    : selectedCount === 0
+                      ? t('pickSome')
+                      : t('generate', {
+                          count: selectedCount,
+                          credits: format.number(selectedCredits),
+                        })}
+                </Button>
+              )}
+              <p
+                id="shopify-balance"
+                className="text-sm text-muted-foreground tabular-nums"
+                aria-live="polite"
               >
-                {sent !== null && <Loader2 className="animate-spin" />}
-                {sent !== null
-                  ? t('starting', { count: format.number(sent) })
-                  : selectedCount === 0
-                    ? t('pickSome')
-                    : t('generate', {
-                        count: format.number(selectedCount),
-                        credits: format.number(selectedCredits),
-                      })}
-              </Button>
-              <p className="text-sm text-muted-foreground tabular-nums">
                 {t('balance', { credits: format.number(overview.balance) })}
                 {missingCredits > 0 &&
                   ` · ${t('missing', { credits: format.number(missingCredits) })}`}
@@ -411,7 +484,7 @@ export function ShopifyApp() {
                 {overview.packs.map((pack) => (
                   <Button
                     key={pack.credits}
-                    variant="outline"
+                    variant={nextStep === 'buy' && pack === neededPack ? 'default' : 'outline'}
                     size="sm"
                     disabled={buying !== null}
                     onClick={() => buy(pack.credits)}
@@ -436,12 +509,6 @@ export function ShopifyApp() {
             </div>
           )}
         </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{t('themeTitle')}</CardTitle>
-          <CardDescription>{t('themeBody')}</CardDescription>
-        </CardHeader>
       </Card>
       {overview.linkUrl && (
         <div className="flex justify-end">

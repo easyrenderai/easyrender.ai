@@ -54,7 +54,9 @@ export function requestLocale(pathname: string, choice: unknown, preference: unk
   const segment = pathname.split('/')[1];
   if (isRoutableLocale(segment)) return segment;
   if (!isAppLocalePath(pathname)) return DEFAULT_LOCALE;
-  if (isRoutableLocale(choice)) return choice;
+  // Shopify names the language of its admin with a region: pt-BR, es-ES.
+  const language = typeof choice === 'string' ? choice.split('-')[0]?.toLowerCase() : choice;
+  if (isRoutableLocale(language)) return language;
   return isRoutableLocale(preference) ? preference : DEFAULT_LOCALE;
 }
 

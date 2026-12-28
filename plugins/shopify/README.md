@@ -9,12 +9,18 @@ shopper's phone.
 ## How it is built
 
 - **Embedded page and server: `apps/web`, not a separate app.** The app URL is
-  `https://easyrender.ai/shopify` (`apps/web/app/shopify`, `apps/web/components/shopify-app.tsx`). It uses
+  `https://easyrender.ai/shopify` (`apps/web/app/(embedded)/shopify`, `apps/web/components/shopify-app.tsx`). It uses
   shadcn components like the rest of the site and App Bridge for the session token. There is no second
   server to host.
 - **Auth:** Shopify managed installation with token exchange. The page sends its App Bridge session
-  token (a JWT signed with the app secret); the server verifies it, swaps it once for an offline Admin API
-  token and stores that token AES-256-GCM encrypted (`ShopifyShop` table). No redirect OAuth flow.
+  token (a JWT signed with the app secret); the server verifies it, swaps it for an offline Admin API
+  token and stores that token AES-256-GCM encrypted (`ShopifyShop` table). No redirect OAuth flow. The
+  token expires after about an hour, which Shopify requires of new public apps: opening the app swaps it
+  again, and a webhook renews it with the stored refresh token. Shops saved with an old token that never
+  expires get a new one the next time they open the app.
+- **In the admin frame:** `apps/web/proxy.ts` lets only `admin.shopify.com` and the shop in the address
+  frame the page, and nobody frame `/shopify/connect` (`apps/web/lib/embedded.ts`). The page runs no
+  analytics or ads and sets no visitor id, so it asks for no consent. Only error reports (Sentry) remain.
 - **Paying:** the first time the app opens, the shop gets its own easyrender account (`User.shopifyShop`
   is the shop's domain). It starts with no credits, has a random `.invalid` address that receives no
   mail, and nobody can sign in to it. App Store apps may not make a merchant sign up elsewhere, so this
@@ -41,8 +47,10 @@ shopper's phone.
   the shop's domain as the store: free draft, then the paid 3D build, refund on failure.
 - **Showing it:** when a model is ready the server writes the product metafield
   `easyrender.render_id`. The theme app extension (`extensions/easyrender-ar`) reads it in Liquid and
-  renders the button and QR. The merchant adds the "View in your room" block to the product template in
-  the theme editor.
+  renders the button and QR. Once a model is ready, the app links to the theme editor on the product
+  template with the "View in your room" block to add (`themeEditorUrl`); the merchant still has to save.
+- **Deleted models:** a product whose render was deleted is offered again, at the usual price. That is
+  only decided by a database read that worked: if the read fails, the page shows an error and no price.
 - **Webhooks** (`/api/shopify/webhooks`, signed with the app secret): `app/uninstalled` and `shop/redact`
   forget the shop's token, its link to a connected account and its product list (the store account,
   with its credits, ledger and renders, is kept); `customers/data_request` and `customers/redact` return 200 because
@@ -73,7 +81,7 @@ The API version is pinned in `packages/core/src/shopify.ts` and `shopify.app.tom
 
 Tested in `packages/core` (unit and against a scratch Postgres, with Shopify's API faked): session
 token verification (signature, audience, expiry, issuer, shop domain, `alg: none`), webhook HMAC, link
-state, encrypted token storage, token exchange once per shop, the product listing, the price of a
+state, encrypted token storage, token exchange and renewal, the product listing, the price of a
 whole-catalogue run, the stale-price refusal, queueing, writing the metafield once, and uninstall
 cleanup. Live smoke test of the routes in `next dev`: security headers on `/shopify`, App Bridge tags in
 the head, 401 for bad tokens, webhook signature accepted and refused.
@@ -90,6 +98,8 @@ reports no errors. Its one finding is a `RemoteAsset` warning for the QR image s
 `easyrender.ai`, which is expected (the code is generated per product and cannot be a theme asset).
 
 **Not verified:**
+- Tokens that expire, the renewal in a webhook, the frame policy per shop and the theme editor link: tested
+  with Shopify faked, not yet on a development store.
 - The store's own account (no sign-up) and connecting an existing account afterwards (credits and packs
   move to it). Tested in `packages/core` against a scratch Postgres with Shopify faked, not yet on a
   development store.

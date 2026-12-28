@@ -1770,8 +1770,8 @@
     "loading": "A carregar…",
     "notInShopify": "Abre esta página a partir da administração da Shopify.",
     "error": "Algo correu mal: {message}",
-    "connectButton": "Usar uma conta Easy Render que já tem",
-    "generate": "Gerar 3D de {count} produtos ({credits} créditos)",
+    "connectButton": "Usar uma conta Easy Render que já tens",
+    "generate": "Gerar 3D de {count, plural, one {# produto} other {# produtos}} ({credits} créditos)",
     "starting": "A enviar produtos… {count} enviados",
     "balance": "Saldo: {credits} créditos",
     "missing": "Faltam {credits} créditos",
@@ -1779,7 +1779,7 @@
     "purchasePending": "À espera de que o Shopify confirme a tua compra…",
     "progress": "{ready} prontos, {running} em curso, {missing} ainda em falta",
     "themeTitle": "Mostra-o nas páginas de produto",
-    "themeBody": "Abre o editor de temas, vai a uma página de produto, adiciona o bloco «Ver na tua casa» e guarda. Os produtos com modelo concluído mostram um botão e um código QR.",
+    "themeBody": "Adiciona o bloco «View in your room» à tua página de produto e guarda. Os produtos com modelo concluído mostram um botão e um código QR.",
     "noProducts": "Ainda não há produtos ativos. Adiciona um produto com foto na Shopify e ele aparece aqui.",
     "filter": {
       "all": "Todos ({count})",
@@ -1814,7 +1814,11 @@
       "needs_credits": "Faltam créditos",
       "needs_info": "Precisa de foto",
       "failed": "Falhou"
-    }
+    },
+    "retry": "Tentar novamente",
+    "viewModel": "Abrir o modelo 3D de {title}",
+    "columnModel": "Abrir",
+    "themeButton": "Abrir o editor de temas"
   },
   "ShopifyConnect": {
     "title": "Ligar {shop} ao Easy Render",

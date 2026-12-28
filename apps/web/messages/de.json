@@ -1765,22 +1765,22 @@
     "linkCopied": "Link kopiert"
   },
   "ShopifyApp": {
-    "title": "3D-Modelle für Ihren gesamten Katalog",
-    "intro": "Sehen Sie jedes Produkt und ob es schon ein 3D-Modell hat. Wählen Sie die gewünschten Produkte oder alle fehlenden aus und erzeugen Sie sie mit einem Klick. Produkte mit Modell werden nie neu erstellt.",
+    "title": "3D-Modelle für deinen gesamten Katalog",
+    "intro": "Sieh jedes Produkt und ob es schon ein 3D-Modell hat. Wähle die gewünschten Produkte oder alle fehlenden aus und erzeuge sie mit einem Klick. Produkte mit Modell werden nie neu erstellt.",
     "loading": "Wird geladen…",
-    "notInShopify": "Öffnen Sie diese Seite im Shopify-Admin.",
+    "notInShopify": "Öffne diese Seite im Shopify-Admin.",
     "error": "Etwas ist schiefgelaufen: {message}",
-    "connectButton": "Bestehendes easyrender-Konto verwenden",
-    "generate": "3D für {count} Produkte erstellen ({credits} Credits)",
+    "connectButton": "Bestehendes Easy Render-Konto verwenden",
+    "generate": "3D für {count, plural, one {# Produkt} other {# Produkte}} erstellen ({credits} Credits)",
     "starting": "Produkte werden gesendet… {count} gesendet",
     "balance": "Guthaben: {credits} Credits",
     "missing": "{credits} weitere Credits nötig",
     "pack": "{credits} Credits · {price}",
     "purchasePending": "Warte auf die Bestätigung deines Kaufs durch Shopify…",
     "progress": "{ready} fertig, {running} in Arbeit, {missing} fehlen noch",
-    "themeTitle": "Auf Ihren Produktseiten anzeigen",
-    "themeBody": "Öffnen Sie den Theme-Editor, gehen Sie zu einer Produktseite, fügen Sie den Block „In deinem Zuhause ansehen“ hinzu und speichern Sie. Produkte mit fertigem Modell zeigen einen Button und einen QR-Code.",
-    "noProducts": "Noch keine aktiven Produkte. Fügen Sie in Shopify ein Produkt mit Foto hinzu, dann erscheint es hier.",
+    "themeTitle": "Auf deinen Produktseiten anzeigen",
+    "themeBody": "Füge deiner Produktseite den Block „View in your room“ hinzu und speichere. Produkte mit fertigem Modell zeigen einen Button und einen QR-Code.",
+    "noProducts": "Noch keine aktiven Produkte. Füge in Shopify ein Produkt mit Foto hinzu, dann erscheint es hier.",
     "filter": {
       "all": "Alle ({count})",
       "missing": "Fehlend ({count})",
@@ -1814,15 +1814,19 @@
       "needs_credits": "Credits fehlen",
       "needs_info": "Foto nötig",
       "failed": "Fehlgeschlagen"
-    }
+    },
+    "retry": "Erneut versuchen",
+    "viewModel": "3D-Modell von {title} öffnen",
+    "columnModel": "Öffnen",
+    "themeButton": "Theme-Editor öffnen"
   },
   "ShopifyConnect": {
     "title": "{shop} mit Easy Render verbinden",
-    "body": "Die Modelle dieses Shops werden mit Guthaben Ihres easyrender-Kontos bezahlt. Bereits für diesen Shop gekauftes Guthaben wird dorthin übertragen.",
+    "body": "Die Modelle dieses Shops werden mit dem Guthaben deines Easy Render-Kontos bezahlt. Bereits für diesen Shop gekauftes Guthaben wird dorthin übertragen.",
     "signIn": "Zum Fortfahren anmelden",
     "button": "Shop verbinden",
-    "done": "Verbunden. Gehen Sie zurück zu Shopify und öffnen Sie die App.",
-    "invalid": "Dieser Link ist abgelaufen. Öffnen Sie die App in Shopify erneut.",
+    "done": "Verbunden. Geh zurück zu Shopify und öffne die App.",
+    "invalid": "Dieser Link ist abgelaufen. Öffne die App in Shopify erneut.",
     "error": "Der Shop konnte nicht verbunden werden."
   },
   "CreditInvite": {

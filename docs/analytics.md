@@ -102,8 +102,8 @@ session/window IDs or park replay buffers in sessionStorage, so full document na
 a new recording session. SDK and lifecycle tests validate these contracts without contacting
 PostHog; they do not prove production ingestion or a playable production recording.
 
-CSP review: `apps/web/next.config.ts` currently defines only `frame-ancestors` policies for OAuth
-and Shopify. There is no `default-src`, `script-src`, `connect-src` or `worker-src` restriction in
+CSP review: the only policies are `frame-ancestors`, for OAuth in `apps/web/next.config.ts` and for
+Shopify in `apps/web/proxy.ts` (one shop per request). There is no `default-src`, `script-src`, `connect-src` or `worker-src` restriction in
 the repo, so no CSP change is needed. If a restrictive policy is added later, validate the EU
 PostHog ingestion/assets and recorder worker requirements (including `blob:` where used).
 

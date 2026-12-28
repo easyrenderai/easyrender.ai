@@ -2,14 +2,14 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { GOOGLE_TAG_BOOTSTRAP } from './google-tag';
 
-function browser(hostname = 'easyrender.ai') {
+function browser(hostname = 'easyrender.ai', pathname = '/es') {
   const scripts: Array<{ src?: string; async?: boolean }> = [];
   const dataLayer: unknown[] = [{ event: 'existing-event' }];
   const window = {
     location: {
       hostname,
       origin: `https://${hostname}`,
-      pathname: '/es',
+      pathname,
       search: '?email=private@example.com',
       hash: '#private',
     },
@@ -53,6 +53,13 @@ describe('Google Ads base tag', () => {
       expect(page.dataLayer).toEqual([{ event: 'existing-event' }]);
     },
   );
+
+  it('does not load inside the Shopify admin, where nobody is asked for consent', () => {
+    const page = browser('easyrender.ai', '/shopify');
+    page.run();
+    expect(page.scripts).toEqual([]);
+    expect(page.dataLayer).toEqual([{ event: 'existing-event' }]);
+  });
 
   it('denies storage and advertising consent before initializing measurement', () => {
     const page = browser();
