@@ -1623,12 +1623,12 @@
   },
   "Models": {
     "metaTitle": "Models: what Easy Render runs on · Easy Render",
-    "metaDescription": "The three models behind every Easy Render render, the settings they run with and what each step costs in credits. A failed step is refunded.",
+    "metaDescription": "The models behind every Easy Render render, the settings they run with and what each step costs in credits. A failed step is refunded.",
     "breadcrumb": "Models",
     "home": "Home",
     "eyebrow": "Models",
     "title": "How Easy Render turns your photo into a 3D model",
-    "description": "First we generate a free preview from several angles. When you choose to create the 3D model, we redraw the views at higher resolution and use them to build the textured file.",
+    "description": "First we generate a free preview from several angles. When you choose to create the 3D model, we build the textured file from those same views.",
     "provider": "We use the best image and 3D models available and switch when better ones ship.",
     "stepLabel": "Step {number}",
     "settingsTitle": "Settings",
@@ -2369,7 +2369,7 @@
       "copyError": "Could not copy. Select and copy the command manually.",
       "requirement": "The installer needs Node.js and npm. Your client must support Agent Skills. You can also copy the skill folder from GitHub. Connect your Easy Render account separately.",
       "exampleLabel": "Try this with your photo",
-      "example": "Use the Easy Render-image-to-3d skill to turn this product photo into a GLB. Show me the preview and cost before spending any credits.",
+      "example": "Use the easyrender-image-to-3d skill to turn this product photo into a GLB. Show me the preview and cost before spending any credits.",
       "cost": "The skill is open source under the MIT license. Check the current cost with your agent before approving a build; your AI client may charge separately. Instructions are in English, and the agent can respond in your language."
     }
   },
@@ -3323,7 +3323,7 @@
           "three": "Create 3D models from product photos",
           "four": "The button appears when a model is ready"
         },
-        "path": "Modules › Module Manager › Easy Render 3D & AR › Configure",
+        "path": "Modules › Module Manager › 3D & AR product models › Configure",
         "cta": "Download the PrestaShop module",
         "secondary": "Create a free account",
         "note": "Upload the ZIP in PrestaShop under Modules › Module Manager › Upload a module. Start with one product or the whole catalogue. Requires PrestaShop 1.7.7 or later (including 8.x) and product photos served over HTTPS."
