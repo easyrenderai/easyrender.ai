@@ -9,6 +9,9 @@ import {
 import { db } from '@easyrender/db';
 import { grantCreditsInTransaction, reclaimCreditsInTransaction } from './credits';
 import { AppError } from './errors';
+import { isShopDomain } from './shopify-domain';
+
+export { isShopDomain };
 
 // Shopify app plumbing: session-token and webhook verification, token exchange, an encrypted
 // store of each shop's Admin API token, and the few Admin GraphQL calls the app makes.
@@ -22,10 +25,6 @@ export const shopifyEnv = {
   apiKey: () => process.env.SHOPIFY_API_KEY ?? '',
   apiSecret: () => process.env.SHOPIFY_API_SECRET ?? '',
 };
-
-const SHOP_PATTERN = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
-export const isShopDomain = (value: unknown): value is string =>
-  typeof value === 'string' && SHOP_PATTERN.test(value);
 
 const safeEqual = (a: string, b: string) => {
   const left = Buffer.from(a);
@@ -118,13 +117,18 @@ export function decryptToken(stored: string): string {
 export type ShopifyGraphqlFetch = typeof fetch;
 type Fetch = ShopifyGraphqlFetch;
 
-// Trades the session token for an offline Admin API token (Shopify's token exchange, which needs
-// no redirect flow because the app is installed with managed installation).
-export async function exchangeSessionToken(
+type OfflineToken = {
+  accessToken: string;
+  scope: string;
+  expiresAt: Date | null;
+  refreshToken: string | null;
+};
+
+async function requestToken(
   shop: string,
-  sessionToken: string,
-  fetchImpl: Fetch = fetch,
-): Promise<{ accessToken: string; scope: string }> {
+  grant: Record<string, string>,
+  fetchImpl: Fetch,
+): Promise<OfflineToken> {
   const response = await fetchImpl(`https://${shop}/admin/oauth/access_token`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', accept: 'application/json' },
@@ -132,20 +136,75 @@ export async function exchangeSessionToken(
     body: JSON.stringify({
       client_id: shopifyEnv.apiKey(),
       client_secret: shopifyEnv.apiSecret(),
-      grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange',
-      subject_token: sessionToken,
-      subject_token_type: 'urn:ietf:params:oauth:token-type:id_token',
-      requested_token_type: 'urn:shopify:params:oauth:token-type:offline-access-token',
+      ...grant,
     }),
   });
   const data = (await response.json().catch(() => null)) as {
     access_token?: string;
     scope?: string;
+    expires_in?: number;
+    refresh_token?: string;
   } | null;
   if (!response.ok || !data?.access_token) {
     throw new AppError('Shopify refused the install', 502, 'shopify_exchange');
   }
-  return { accessToken: data.access_token, scope: data.scope ?? '' };
+  return {
+    accessToken: data.access_token,
+    scope: data.scope ?? '',
+    expiresAt: data.expires_in ? new Date(Date.now() + data.expires_in * 1000) : null,
+    refreshToken: data.refresh_token ?? null,
+  };
+}
+
+// Trades the session token for an offline Admin API token (Shopify's token exchange, which needs
+// no redirect flow because the app is installed with managed installation). `expiring` is required
+// of public apps: the token lasts about an hour and comes with a refresh token.
+export const exchangeSessionToken = (
+  shop: string,
+  sessionToken: string,
+  fetchImpl: Fetch = fetch,
+): Promise<OfflineToken> =>
+  requestToken(
+    shop,
+    {
+      grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange',
+      subject_token: sessionToken,
+      subject_token_type: 'urn:ietf:params:oauth:token-type:id_token',
+      requested_token_type: 'urn:shopify:params:oauth:token-type:offline-access-token',
+      expiring: '1',
+    },
+    fetchImpl,
+  );
+
+const storedFields = (token: OfflineToken) => ({
+  accessToken: encryptToken(token.accessToken),
+  tokenExpiresAt: token.expiresAt,
+  refreshToken: token.refreshToken ? encryptToken(token.refreshToken) : null,
+  scope: token.scope,
+});
+
+// Renewed a little early, so a token never runs out in the middle of a request.
+const TOKEN_MARGIN_MS = 5 * 60 * 1000;
+const isFresh = (expiresAt: Date | null) =>
+  expiresAt !== null && expiresAt.getTime() - TOKEN_MARGIN_MS > Date.now();
+
+// The shop's Admin API token for work with no merchant in the app (a webhook), renewed with the
+// refresh token when it ran out.
+export async function shopAccessToken(shop: string, fetchImpl: Fetch = fetch): Promise<string> {
+  const row = await db().shopifyShop.findUnique({ where: { shop } });
+  if (!row) throw new AppError('Open the app in Shopify first', 404, 'shop_not_installed');
+  if (!row.refreshToken || isFresh(row.tokenExpiresAt)) return decryptToken(row.accessToken);
+  const token = await requestToken(
+    shop,
+    { grant_type: 'refresh_token', refresh_token: decryptToken(row.refreshToken) },
+    fetchImpl,
+  );
+  // Another request may have renewed it meanwhile: its newer pair stays, and this one still works.
+  await db().shopifyShop.updateMany({
+    where: { shop, refreshToken: row.refreshToken },
+    data: storedFields(token),
+  });
+  return token.accessToken;
 }
 
 // The account the app makes for a shop, so a merchant can use the app with their Shopify login
@@ -168,23 +227,25 @@ async function shopAccount(shop: string): Promise<string> {
   return user.id;
 }
 
-// The shop's stored token, exchanging the session token for one the first time the app opens. A shop
-// is never without a paying account: the one it was linked to, or its own.
+// The shop with a working token: the session token is exchanged for one the first time the app opens
+// and again whenever the stored one ran out. A shop is never without a paying account: the one it
+// was linked to, or its own.
 export async function ensureShop(shop: string, sessionToken: string, fetchImpl: Fetch = fetch) {
   const existing = await db().shopifyShop.findUnique({ where: { shop } });
-  if (existing?.userId) return existing;
-  if (existing) {
+  if (existing && isFresh(existing.tokenExpiresAt)) {
+    if (existing.userId) return existing;
     return db().shopifyShop.update({
       where: { shop },
       data: { userId: await shopAccount(shop) },
     });
   }
-  const { accessToken, scope } = await exchangeSessionToken(shop, sessionToken, fetchImpl);
-  const userId = await shopAccount(shop);
+  const token = storedFields(await exchangeSessionToken(shop, sessionToken, fetchImpl));
+  const userId = existing?.userId ?? (await shopAccount(shop));
   return db().shopifyShop.upsert({
     where: { shop },
-    create: { shop, userId, accessToken: encryptToken(accessToken), scope },
-    update: { accessToken: encryptToken(accessToken), scope },
+    create: { shop, userId, ...token },
+    // A linked account is left as it is; only a shop with no account gets its own.
+    update: { ...token, ...(existing?.userId ? {} : { userId }) },
   });
 }
 

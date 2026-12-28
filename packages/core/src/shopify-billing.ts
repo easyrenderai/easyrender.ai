@@ -6,6 +6,7 @@ import {
   decryptToken,
   ensureShop,
   type ShopifyGraphqlFetch,
+  shopAccessToken,
   shopifyEnv,
   shopifyGraphql,
 } from './shopify';
@@ -61,12 +62,6 @@ const centsOf = (amount: string | number) => Math.round(Number(amount) * 100);
 
 // Where the merchant lands after approving or declining: the app, inside the Shopify admin.
 const returnUrl = (shop: string) => `https://${shop}/admin/apps/${shopifyEnv.apiKey()}`;
-
-async function storedToken(shop: string): Promise<string> {
-  const row = await db().shopifyShop.findUnique({ where: { shop } });
-  if (!row) throw new AppError('Open the app in Shopify first', 404, 'shop_not_installed');
-  return decryptToken(row.accessToken);
-}
 
 // Starts a purchase of one pack and returns the Shopify page where the merchant approves it.
 export async function createShopifyPurchase(
@@ -149,7 +144,13 @@ export async function settleShopifyPurchase(
       test: boolean;
       price: { amount: string; currencyCode: string };
     } | null;
-  }>(purchase.shop, await storedToken(purchase.shop), READ_CHARGE, { id: chargeId }, fetchImpl);
+  }>(
+    purchase.shop,
+    await shopAccessToken(purchase.shop, fetchImpl),
+    READ_CHARGE,
+    { id: chargeId },
+    fetchImpl,
+  );
   const charge = data.node;
   if (!charge) return 'pending';
   if (charge.status === 'DECLINED' || charge.status === 'EXPIRED') {

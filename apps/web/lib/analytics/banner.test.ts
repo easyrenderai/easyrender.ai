@@ -6,12 +6,13 @@ import { type ConsentChoice, readConsent } from './consent';
 
 const state = vi.hoisted(() => ({
   country: 'US',
+  path: '/',
   isResolved: true,
   hasGpc: false,
   choice: { accepted: null, advertising: false } as ConsentChoice,
 }));
 vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', 'G-TEST000000');
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
+vi.mock('next/navigation', () => ({ usePathname: () => state.path }));
 vi.mock('next-intl', () => ({
   useLocale: () => 'en',
   useTranslations: () => (key: string) => key,
@@ -51,6 +52,14 @@ it.each(['ES', 'DE', 'FR', 'IT', 'PT', 'NO', 'IS', 'LI', 'GB', 'CH', 'XX'])(
     expect(renderToStaticMarkup(createElement(Analytics))).toContain('consent-banner');
   },
 );
+it('never prompts inside the Shopify admin, in a region where the site has to ask', () => {
+  state.country = 'ES';
+  state.path = '/shopify';
+  expect(renderToStaticMarkup(createElement(Analytics))).toBe('');
+  state.path = '/shopify/connect';
+  expect(renderToStaticMarkup(createElement(Analytics))).toContain('consent-banner');
+  state.path = '/';
+});
 it('does not prompt while geolocation is loading or when GPC is active', () => {
   state.country = 'ES';
   state.isResolved = false;

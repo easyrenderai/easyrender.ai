@@ -31,7 +31,6 @@ const PRODUCT_EVENTS = [
   ['integration_setup_copy', { channel: 'mcp', client: 'codex' }],
   ['integration_action', { channel: 'api', action: 'setup' }],
   ['api_key_revoked', {}],
-  ['shopify_generation_started', { item_count: 5, credits: 320 }],
   ['shopify_account_linked', {}],
 ] as const;
 

@@ -658,6 +658,11 @@ model ShopifyShop {
   userId      String?
   user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   accessToken String
+  // Offline tokens expire after about an hour (Shopify refuses public apps on ones that never do).
+  // Null on a shop that still holds an old one: it is swapped the next time the app opens.
+  tokenExpiresAt DateTime?
+  // Renews the access token when no merchant is in the app. Encrypted like it, replaced on every use.
+  refreshToken String?
   scope       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

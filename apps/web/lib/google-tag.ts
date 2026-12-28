@@ -1,5 +1,6 @@
 import { UTM_KEYS } from '@easyrender/core/attribution';
 import { BOT_CHECK_SCRIPT } from '@/lib/bot';
+import { EMBEDDED_PATH } from '@/lib/embedded';
 import { MAILING_TOKEN_CHECK_SCRIPT } from '@/lib/mailing-privacy';
 
 // Public Google Ads destination selected in this account's installation screen. The AW
@@ -18,6 +19,8 @@ ${BOT_CHECK_SCRIPT}
   if (window.location.hostname !== 'easyrender.ai' || window.__erGoogleTagLoaded) return;
   // Token pages (invite, verify, reset, unsubscribe) never load a Google tag.
   if (erIsMailingTokenLocation(window.location.href)) return;
+  // The page inside the Shopify admin asks for no consent and loads no Google tag.
+  if (${EMBEDDED_PATH}.test(window.location.pathname)) return;
   window.__erGoogleTagLoaded = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };

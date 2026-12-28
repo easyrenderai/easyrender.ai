@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { buildProductRows } from './shopify-app';
+import { describe, expect, it, vi } from 'vitest';
+import { buildProductRows, themeEditorUrl } from './shopify-app';
 
 const product = (id: string, imageUrl: string | null, renderId: string | null = null) => ({
   id,
@@ -29,6 +29,7 @@ describe('buildProductRows', () => {
       ],
       new Set(['1', '5']),
       new Map([['2', 'model' as const]]),
+      new Set(['render-2', 'render-3']),
     );
     expect(rows.map((row) => [row.id, row.status, row.stage, row.isSelectable])).toEqual([
       ['1', 'missing', null, true],
@@ -39,8 +40,29 @@ describe('buildProductRows', () => {
       ['6', 'queued', 'waiting', false],
       ['7', 'ready', null, false],
     ]);
+    // Only a finished model a visitor can open has a link: product 2 is still building and nobody
+    // can open the model of product 7.
+    expect(rows.map((row) => row.modelUrl && new URL(row.modelUrl).pathname)).toEqual([
+      null,
+      null,
+      '/ar/render-3',
+      null,
+      null,
+      null,
+      null,
+    ]);
     // Thumbnails are resized by Shopify's CDN; a failed product shows why.
     expect(rows[0]?.imageUrl).toBe('https://cdn.shopify.com/1.jpg?v=3&width=120');
     expect(rows[4]?.error).toBe('Generation failed.');
   });
+});
+
+it('opens the theme editor on the product template with the block to add', () => {
+  vi.stubEnv('SHOPIFY_API_KEY', 'client123');
+  // The format in Shopify's docs (theme app extensions, deep linking); the block's handle is the
+  // name of its Liquid file in plugins/shopify/extensions/easyrender-ar/blocks.
+  expect(themeEditorUrl('my-store.myshopify.com')).toBe(
+    'https://my-store.myshopify.com/admin/themes/current/editor?template=product&addAppBlockId=client123/view-in-room&target=mainSection',
+  );
+  vi.unstubAllEnvs();
 });

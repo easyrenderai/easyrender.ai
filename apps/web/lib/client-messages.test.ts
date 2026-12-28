@@ -105,6 +105,7 @@ describe('client messages', () => {
     const account = pickClientMessages(en, 'account');
     expect(lookup(account, 'Studio.wheel')).toEqual(lookup(en, 'Studio.wheel'));
     expect(account).not.toHaveProperty('AdminCustomers');
+    expect(Object.keys(pickClientMessages(en, 'embedded'))).toEqual(['ShopifyApp']);
     expect(admin).toHaveProperty('AdminCustomers');
     expect(admin).not.toHaveProperty('Studio');
     // The admin render dialog opens the 3D viewer, whose download button reads Render.downloadFormat.

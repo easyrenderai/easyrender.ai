@@ -51,7 +51,14 @@ export const CLIENT_NAMESPACES = [
   'Studio.wheel',
 ] as const;
 
-export type ClientMessageScope = 'all' | 'marketing' | 'app' | 'auth' | 'account' | 'admin';
+export type ClientMessageScope =
+  | 'all'
+  | 'marketing'
+  | 'app'
+  | 'auth'
+  | 'account'
+  | 'embedded'
+  | 'admin';
 
 // Static marketing, pricing, tool and blog pages: excludes dashboard, library, agent, shopify,
 // admin and render-editor copy so edge-cached HTML stays lean.
@@ -121,12 +128,16 @@ const ADMIN_CLIENT_NAMESPACES = [
   'Render',
 ] as const;
 
+// The page inside the Shopify admin: its own copy and nothing about the site's prices.
+const EMBEDDED_CLIENT_NAMESPACES = ['ShopifyApp'] as const;
+
 const SCOPED_NAMESPACES: Record<ClientMessageScope, readonly string[]> = {
   all: CLIENT_NAMESPACES,
   marketing: MARKETING_CLIENT_NAMESPACES,
   app: APP_CLIENT_NAMESPACES,
   auth: AUTH_CLIENT_NAMESPACES,
   account: ACCOUNT_CLIENT_NAMESPACES,
+  embedded: EMBEDDED_CLIENT_NAMESPACES,
   admin: ADMIN_CLIENT_NAMESPACES,
 };
 

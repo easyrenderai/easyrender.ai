@@ -1771,7 +1771,7 @@
     "notInShopify": "Open this page from your Shopify admin.",
     "error": "Something went wrong: {message}",
     "connectButton": "Use an existing Easy Render account",
-    "generate": "Generate 3D for {count} products ({credits} credits)",
+    "generate": "Generate 3D for {count, plural, one {# product} other {# products}} ({credits} credits)",
     "starting": "Sending products… {count} sent",
     "balance": "Balance: {credits} credits",
     "missing": "{credits} more credits needed",
@@ -1779,7 +1779,7 @@
     "purchasePending": "Waiting for Shopify to confirm your purchase…",
     "progress": "{ready} ready, {running} in progress, {missing} still missing",
     "themeTitle": "Show it on your product pages",
-    "themeBody": "Open the theme editor, go to a product page, add the \"View in your room\" block and save. Products with a finished model show a button and a QR code.",
+    "themeBody": "Add the \"View in your room\" block to your product page and save. Products with a finished model show a button and a QR code.",
     "noProducts": "No active products yet. Add a product with a photo in Shopify and it shows up here.",
     "filter": {
       "all": "All ({count})",
@@ -1814,7 +1814,11 @@
       "needs_credits": "Needs credits",
       "needs_info": "Needs a photo",
       "failed": "Failed"
-    }
+    },
+    "retry": "Try again",
+    "viewModel": "Open the 3D model of {title}",
+    "columnModel": "Open",
+    "themeButton": "Open theme editor"
   },
   "ShopifyConnect": {
     "title": "Connect {shop} to Easy Render",
