@@ -50,6 +50,22 @@ async function readBody(req) {
 /** One-time codes and the challenge each one was approved with, as in packages/core/src/oauth.ts. */
 const codes = new Map();
 
+/** The browser fills in the shop from the address, so the server never writes a visitor's text into the page. */
+const consentPage = (code) => `<!doctype html><title>Connect</title><h1></h1>
+<a data-name="code" data-value="${code}">Yes, connect my shop</a>
+<a data-name="error" data-value="access_denied">Cancel</a>
+<script>
+  const query = new URLSearchParams(location.search);
+  const shop = new URL(query.get('redirect_uri'));
+  document.querySelector('h1').textContent = 'Is ' + shop.host + ' your shop?';
+  for (const link of document.querySelectorAll('a')) {
+    const back = new URL(shop);
+    back.searchParams.set(link.dataset.name, link.dataset.value);
+    back.searchParams.set('state', query.get('state'));
+    if (/^https?:$/.test(back.protocol)) link.href = back.href;
+  }
+</script>`;
+
 /** The connect flow: register, the consent page, and the swap of the code for the owner's key. */
 async function oauth(req, res, url) {
   if (url.pathname === '/api/oauth/register' && req.method === 'POST') {
@@ -69,17 +85,8 @@ async function oauth(req, res, url) {
     }
     const code = randomUUID();
     codes.set(code, { redirect, challenge: query.get('code_challenge') });
-    const back = (params) => {
-      const target = new URL(redirect);
-      for (const [name, value] of Object.entries({ ...params, state: query.get('state') }))
-        target.searchParams.set(name, value);
-      return target.toString().replaceAll('&', '&amp;');
-    };
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    return res.end(
-      `<!doctype html><title>Connect</title><h1>Is ${new URL(redirect).host} your shop?</h1>` +
-        `<a href="${back({ code })}">Yes, connect my shop</a> <a href="${back({ error: 'access_denied' })}">Cancel</a>`,
-    );
+    return res.end(consentPage(code));
   }
   if (url.pathname === '/api/oauth/token' && req.method === 'POST') {
     const form = new URLSearchParams(await readText(req));
