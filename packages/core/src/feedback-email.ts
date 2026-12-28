@@ -74,12 +74,6 @@ export const FEEDBACK_COPY_VERSION = 'feedback-v1';
 /** All but the preview follow-up. Off unless set: nothing is queued and nothing queued is sent. */
 const areQuestionsEnabled = () => process.env.FEEDBACK_EMAILS_ENABLED === 'true';
 
-/**
- * Languages these emails are not sent in. German courts treat a satisfaction survey by email as
- * advertising that needs consent, so German waits for legal advice.
- */
-const HELD_LOCALES: string[] = ['de'];
-
 type Account = { id: string; email: string; landing_path: string | null };
 type Plan = { purpose: FeedbackPurpose; from: Date; locale: ServiceEmailLocale; renderId?: string };
 
@@ -91,23 +85,20 @@ async function plan(user: Account, plans: Plan[]): Promise<void> {
   if (!resendRecipientAllowed(user.email) || isInternalAddress(user.email)) return;
   await db().serviceEmailDelivery.createMany({
     skipDuplicates: true,
-    data: plans
-      .filter((item) => !HELD_LOCALES.includes(item.locale))
-      .map((item) => {
-        const { purpose, from, locale, renderId } = item;
-        const sendAt = new Date(Math.max(Date.now(), +from + DELAY[purpose]));
-        return {
-          userId: user.id,
-          email: user.email,
-          purpose,
-          renderId,
-          locale,
-          dedupeKey: `${purpose}:${user.id}`,
-          createdAt: new Date(),
-          nextAttemptAt: sendAt,
-          expiresAt: new Date(+sendAt + LATEST),
-        };
-      }),
+    data: plans.map(({ purpose, from, locale, renderId }) => {
+      const sendAt = new Date(Math.max(Date.now(), +from + DELAY[purpose]));
+      return {
+        userId: user.id,
+        email: user.email,
+        purpose,
+        renderId,
+        locale,
+        dedupeKey: `${purpose}:${user.id}`,
+        createdAt: new Date(),
+        nextAttemptAt: sendAt,
+        expiresAt: new Date(+sendAt + LATEST),
+      };
+    }),
   });
 }
 
@@ -227,10 +218,9 @@ async function hasPaid(tx: Prisma.TransactionClient, userId: string, since?: Dat
  */
 export async function feedbackApplies(
   tx: Prisma.TransactionClient,
-  entry: Pick<ServiceEmailDelivery, 'userId' | 'purpose' | 'renderId' | 'locale' | 'createdAt'>,
+  entry: Pick<ServiceEmailDelivery, 'userId' | 'purpose' | 'renderId' | 'createdAt'>,
 ): Promise<boolean> {
   const { userId, purpose } = entry;
-  if (HELD_LOCALES.includes(entry.locale)) return false;
   const user = await tx.user.findUnique({
     where: { id: userId },
     select: {

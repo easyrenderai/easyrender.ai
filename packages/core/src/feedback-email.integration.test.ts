@@ -98,7 +98,7 @@ const feedback: FeedbackEmailTexts = {
   footer: { reason: 'You have an account.', unsubscribe: 'No more questions' },
 };
 const language = { render_ready: service, render_failed: service, ...feedback };
-const texts: ServiceEmailTexts = { en: language, es: language, de: language };
+const texts: ServiceEmailTexts = { en: language, es: language };
 
 type Mail = {
   from: string;
@@ -347,30 +347,6 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
       await run();
       expect(sent).toHaveLength(0);
       expect(await statuses(user.id)).toEqual({ checkout_question: 'cancelled' });
-    });
-  });
-
-  describe('German', () => {
-    it('plans none of them, the preview follow-up included', async () => {
-      const user = await account();
-      await db().user.update({ where: { id: user.id }, data: { landing_path: '/de/try' } });
-      await queueCheckoutQuestion(user.id, 'de');
-      await queuePreviewFollowup((await render(user.id, 'preview_ready')).id);
-      await queueFirstModelQuestions((await render(user.id, 'ready')).id);
-      expect(await statuses(user.id)).toEqual({});
-    });
-
-    it('cancels a follow-up planned in German before this rule', async () => {
-      const user = await account();
-      await queuePreviewFollowup((await render(user.id, 'preview_ready')).id);
-      await db().serviceEmailDelivery.updateMany({
-        where: { userId: user.id },
-        data: { locale: 'de' },
-      });
-      at(DAY);
-      await run();
-      expect(sent).toHaveLength(0);
-      expect(await statuses(user.id)).toEqual({ preview_followup: 'cancelled' });
     });
   });
 

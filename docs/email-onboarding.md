@@ -114,10 +114,6 @@ off nothing is planned, and anything already planned is cancelled when it comes 
 back on never releases old ones. `preview_followup` depends only on `SERVICE_EMAIL_ENABLED`, but one
 accepted while the switch is off gets no second email.
 
-**No German.** None of the seven is planned or sent to an account whose language is German
-(`HELD_LOCALES`), because German courts treat a satisfaction survey by email as advertising that needs
-consent. It follows the account's language, not the country. The German texts stay in the catalogue.
-
 Checked again right before sending, for all seven:
 
 - The address is current, verified, allowed and not suppressed, and is not a shop's internal account.
