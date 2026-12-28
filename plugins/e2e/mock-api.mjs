@@ -13,6 +13,7 @@ const KEY = process.env.E2E_API_KEY ?? 'er_e2e_key';
 const PUBLIC_URL = (process.env.E2E_PUBLIC_URL ?? 'http://api.test:4010').replace(/\/$/, '');
 const PER_MODEL = 64;
 const MAX_BATCH = 100;
+const LANGUAGES = ['en', 'es', 'de', 'fr', 'it', 'pt'];
 const STATES = ['queued', 'drafting', 'building', 'ready', 'needs_credits', 'needs_info', 'failed'];
 
 /** `${platform}|${store}` -> Map(externalId -> item) */
@@ -127,10 +128,10 @@ const server = createServer(async (req, res) => {
 
   const embed = path.match(/^\/embed\/([A-Za-z0-9_-]+)$/);
   if (embed) {
+    // Only a language the site has goes into the page, never the text of the address.
+    const lang = LANGUAGES.find((code) => code === url.searchParams.get('lang'));
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    return res.end(
-      `<!doctype html><title>3D ${embed[1]}</title><h1>3D ${url.searchParams.get('lang')}</h1>`,
-    );
+    return res.end(`<!doctype html><title>3D ${embed[1]}</title><h1>3D ${lang}</h1>`);
   }
 
   // The API proper: every call needs the owner's key.
