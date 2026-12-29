@@ -326,8 +326,17 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
   });
 
   describe('the switch', () => {
+    it('is on when nothing is set', async () => {
+      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', undefined);
+      const user = await account();
+      await queueCheckoutQuestion(user.id);
+      at(DAY);
+      await run();
+      expect(subjects()).toEqual(['Checkout']);
+    });
+
     it('plans none of the new questions while it is off, and keeps the preview follow-up', async () => {
-      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', '');
+      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', 'false');
       const user = await account();
       await queueCheckoutQuestion(user.id);
       await queueFirstModelQuestions((await render(user.id, 'ready')).id);
@@ -420,7 +429,7 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
       const user = await account();
       await queuePreviewFollowup((await render(user.id, 'preview_ready')).id);
       await queueCheckoutQuestion(user.id);
-      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', '');
+      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', 'false');
       at(DAY);
       await run();
       expect(subjects()).toEqual(['Preview']);
@@ -515,12 +524,12 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
 
     it('is off with the switch, the one after a preview included', async () => {
       const [before, after] = [await account(), await account()];
-      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', '');
+      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', 'false');
       await askFirst('preview', before.id);
       expect(await statuses(before.id)).toEqual({ preview_followup: 'accepted' });
       vi.stubEnv('FEEDBACK_EMAILS_ENABLED', 'true');
       const { sentAt } = await askFirst('preview', after.id);
-      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', '');
+      vi.stubEnv('FEEDBACK_EMAILS_ENABLED', 'false');
       vi.setSystemTime(sentAt + 5 * DAY);
       await run();
       expect(await statuses(after.id)).toEqual({

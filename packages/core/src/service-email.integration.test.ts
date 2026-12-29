@@ -126,6 +126,7 @@ describe.skipIf(!url)('service email outbox: scratch DB and fake transport only'
       .mockImplementation(async () => Response.json({ id: `provider-${randomUUID()}` }));
     for (const [k, v] of Object.entries({
       VERCEL_ENV: 'production',
+      FEEDBACK_EMAILS_ENABLED: 'false',
       SERVICE_EMAIL_ENABLED: 'true',
       SERVICE_EMAIL_ENCRYPTION_SECRET: secret,
       EMAIL_ONBOARDING_ENABLED: 'false',
