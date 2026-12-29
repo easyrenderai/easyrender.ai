@@ -13,13 +13,19 @@ export interface CommandSpec {
   cwd: string;
 }
 
-export function buildClaudeArgs(prompt: string): string[] {
+/**
+ * `acceptEdits` covers files only, and a `-p` run has nobody to approve a command, so Claude is
+ * refused Blender unless it is named here. Nothing else is allowed.
+ */
+export function buildClaudeArgs(prompt: string, blenderPath: string): string[] {
   return [
     '-p',
     '--model',
     CLAUDE_OPUS_MODEL,
     '--permission-mode',
     'acceptEdits',
+    '--allowedTools',
+    `Bash(${blenderPath} *)`,
     '--output-format',
     'text',
     prompt,

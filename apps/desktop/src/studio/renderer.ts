@@ -1,4 +1,5 @@
 import type {
+  BlenderInstallState,
   EasyrenderStudioBridge,
   StudioJobMode,
   StudioJobRecord,
@@ -45,6 +46,55 @@ const openFolderBtn = byId<HTMLButtonElement>('btn-open-folder');
 const openBlenderBtn = byId<HTMLButtonElement>('btn-open-blender');
 const previewStrip = byId<HTMLDivElement>('preview-strip');
 const jobLogs = byId<HTMLPreElement>('job-logs');
+
+const blenderCard = byId<HTMLDivElement>('blender-card');
+const blenderTitle = byId<HTMLHeadingElement>('blender-title');
+const blenderInstallBtn = byId<HTMLButtonElement>('btn-blender-install');
+const blenderCancelBtn = byId<HTMLButtonElement>('btn-blender-cancel');
+const blenderProgress = byId<HTMLProgressElement>('blender-progress');
+
+let isBlenderReady = false;
+let isStarting = false;
+let blenderDownloadBytes: number | null = null;
+
+const megabytes = (bytes: number) => `${Math.round(bytes / 1_000_000)} MB`;
+
+const INSTALL_ERRORS = {
+  unsupported: 'Blender has no version for this computer',
+  disk: 'Not enough free disk space for Blender',
+  download: 'The Blender download failed',
+  checksum: 'The Blender download was damaged',
+  unpack: 'Blender could not be installed',
+} as const;
+
+function renderRunButton(): void {
+  runBtn.disabled = isStarting || !isBlenderReady;
+}
+
+function renderBlenderInstall(state: BlenderInstallState): void {
+  blenderCard.classList.toggle('is-hidden', isBlenderReady);
+  const isBusy = state.status === 'downloading' || state.status === 'unpacking';
+  blenderInstallBtn.classList.toggle('is-hidden', isBusy);
+  blenderCancelBtn.classList.toggle('is-hidden', !isBusy);
+  blenderProgress.classList.toggle('is-hidden', !isBusy);
+  blenderInstallBtn.textContent =
+    blenderDownloadBytes === null
+      ? 'Open blender.org'
+      : `${state.status === 'failed' ? 'Try again' : 'Install Blender'} (${megabytes(blenderDownloadBytes)})`;
+
+  if (state.status === 'downloading') {
+    blenderTitle.textContent = `Downloading Blender, ${megabytes(state.receivedBytes)} of ${megabytes(state.totalBytes)}`;
+    blenderProgress.value = state.receivedBytes / state.totalBytes;
+  } else if (state.status === 'unpacking') {
+    blenderTitle.textContent = 'Installing Blender';
+    // No value: the bar shows work without inventing a percentage.
+    blenderProgress.removeAttribute('value');
+  } else if (state.status === 'failed') {
+    blenderTitle.textContent = INSTALL_ERRORS[state.reason];
+  } else {
+    blenderTitle.textContent = 'Blender is missing';
+  }
+}
 
 function showError(message: string | null): void {
   if (!message) {
@@ -181,8 +231,12 @@ function renderActiveJob(): void {
 }
 
 async function refreshTools(): Promise<void> {
-  const status = await bridge.detectTools();
+  const [status, install] = await Promise.all([bridge.detectTools(), bridge.getBlenderInstall()]);
+  isBlenderReady = status.blender.isAvailable;
+  blenderDownloadBytes = install.downloadBytes;
   renderTools(status);
+  renderBlenderInstall(install.state);
+  renderRunButton();
 }
 
 async function init(): Promise<void> {
@@ -213,7 +267,8 @@ async function init(): Promise<void> {
 
   runBtn.addEventListener('click', async () => {
     showError(null);
-    runBtn.disabled = true;
+    isStarting = true;
+    renderRunButton();
     try {
       const created = await bridge.startJob({
         mode,
@@ -230,7 +285,8 @@ async function init(): Promise<void> {
     } catch (error) {
       showError(error instanceof Error ? error.message : String(error));
     } finally {
-      runBtn.disabled = false;
+      isStarting = false;
+      renderRunButton();
     }
   });
 
@@ -247,6 +303,16 @@ async function init(): Promise<void> {
   openBlenderBtn.addEventListener('click', () => {
     const job = jobs.find((item) => item.id === selectedJobId);
     if (job?.outputGlbPath) void bridge.openInBlender(job.outputGlbPath);
+  });
+
+  blenderInstallBtn.addEventListener('click', () => {
+    if (blenderDownloadBytes === null) void bridge.openBlenderPage();
+    else void bridge.installBlender();
+  });
+  blenderCancelBtn.addEventListener('click', () => void bridge.cancelBlenderInstall());
+  bridge.onBlenderInstall((state) => {
+    if (state.status === 'installed') void refreshTools();
+    else renderBlenderInstall(state);
   });
 
   bridge.onJobEvent((event) => {

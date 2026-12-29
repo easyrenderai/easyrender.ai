@@ -48,6 +48,11 @@ studio window. It runs in its own isolated Electron window with a dedicated prel
   remove loose fragments, strip raw Bump nodes, guarantee UVs, render reopened-GLB preview) or
   full AI-guided cleanup with Claude Opus 5.6 / Astra 6.3.
 
+Blender runs in the background, with no window. The studio uses a Blender that is already installed.
+Without one it shows an alert whose button downloads the official build from blender.org into
+`~/.easyrender/blender/`, checks its SHA-256 and unpacks it. The version, sizes and checksums are in
+`src/shared/blender-release.ts`. Blender has no Intel Mac build, so there the button opens blender.org.
+
 Start `bun run dev` at the repo root first when you use the local URL. `EASYRENDER_DESKTOP_APP_URL`
 overrides the URL (https, or http on localhost only), for example a Vercel preview.
 
