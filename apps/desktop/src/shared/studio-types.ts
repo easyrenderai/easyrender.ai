@@ -54,6 +54,19 @@ export type StudioJobEvent =
   | { type: 'job-updated'; job: StudioJobRecord }
   | { type: 'job-log'; jobId: string; line: string };
 
+export type BlenderInstallState =
+  | { status: 'idle' }
+  | { status: 'downloading'; receivedBytes: number; totalBytes: number }
+  | { status: 'unpacking' }
+  | { status: 'installed' }
+  | { status: 'failed'; reason: 'unsupported' | 'disk' | 'download' | 'checksum' | 'unpack' };
+
+export interface BlenderInstallInfo {
+  /** Null when Blender publishes no build for this computer. */
+  downloadBytes: number | null;
+  state: BlenderInstallState;
+}
+
 export interface StudioFileFilter {
   name: string;
   extensions: string[];
@@ -68,5 +81,10 @@ export interface EasyrenderStudioBridge {
   openPath: (targetPath: string) => Promise<void>;
   openInBlender: (glbPath: string) => Promise<void>;
   openWebApp: () => Promise<void>;
+  getBlenderInstall: () => Promise<BlenderInstallInfo>;
+  installBlender: () => Promise<BlenderInstallState>;
+  cancelBlenderInstall: () => Promise<void>;
+  openBlenderPage: () => Promise<void>;
+  onBlenderInstall: (listener: (state: BlenderInstallState) => void) => () => void;
   onJobEvent: (listener: (event: StudioJobEvent) => void) => () => void;
 }

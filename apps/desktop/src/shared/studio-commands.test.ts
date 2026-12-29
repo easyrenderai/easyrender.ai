@@ -12,11 +12,12 @@ import {
 
 describe('studio-commands', () => {
   it('builds Claude Opus 5.6 non-interactive args', () => {
-    const args = buildClaudeArgs('Build a wooden table');
+    const args = buildClaudeArgs('Build a wooden table', '/opt/homebrew/bin/blender');
     expect(args).toContain('--model');
     expect(args).toContain(CLAUDE_OPUS_MODEL);
     expect(args).toContain('-p');
     expect(args.at(-1)).toBe('Build a wooden table');
+    expect(args[args.indexOf('--allowedTools') + 1]).toBe('Bash(/opt/homebrew/bin/blender *)');
   });
 
   it('builds Astra 6.3 Codex exec args', () => {

@@ -342,6 +342,17 @@ body {
   font-size: 13px;
 }
 
+/* The column scrolls; without this the card is squeezed under its content in a short window. */
+.install-card {
+  flex-shrink: 0;
+}
+
+.install-progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--bone);
+}
+
 .output-card {
   flex: 1;
   min-height: 260px;

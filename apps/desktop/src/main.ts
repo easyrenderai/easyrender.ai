@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 import {
   app,
@@ -18,8 +19,14 @@ import {
   resolveAppUrl,
   resolveDeepLink,
 } from './shared/app-url';
+import {
+  BLENDER_DOWNLOAD_PAGE,
+  blenderBuildFor,
+  managedBlenderRoot,
+} from './shared/blender-release';
 import { offlineDataUrl } from './shared/offline-page';
 import type { StudioFileFilter, StudioJobEvent, StudioJobRequest } from './shared/studio-types';
+import { BlenderInstaller } from './studio/blender-installer';
 import { LocalStudioRunner } from './studio/runner';
 
 const appUrl = resolveAppUrl(process.env.EASYRENDER_DESKTOP_APP_URL);
@@ -37,6 +44,15 @@ const SHOW_FALLBACK_MS = 2000;
 let mainWindow: BrowserWindow | null = null;
 let studioWindow: BrowserWindow | null = null;
 let studioRunner: LocalStudioRunner | null = null;
+const blenderBuild = blenderBuildFor(process.platform, process.arch);
+const blenderInstaller = new BlenderInstaller({
+  root: managedBlenderRoot(os.homedir()),
+  build: blenderBuild,
+  emit: (state) => {
+    if (studioWindow && !studioWindow.isDestroyed())
+      studioWindow.webContents.send('studio:blenderInstall', state);
+  },
+});
 // macOS delivers cold-start open-url events before whenReady() resolves.
 let pendingDeepLink: string | null = null;
 
@@ -126,7 +142,10 @@ function getStudioRunner(): LocalStudioRunner {
   if (!studioRunner) {
     studioRunner = new LocalStudioRunner({
       userDataDir: app.getPath('userData'),
-      cleanupScriptPath: path.join(__dirname, 'blender-cleanup.py'),
+      // Blender and the CLIs are other programs: they cannot read a file inside app.asar.
+      cleanupScriptPath: path
+        .join(__dirname, 'blender-cleanup.py')
+        .replace(`app.asar${path.sep}`, `app.asar.unpacked${path.sep}`),
       emit: (event: StudioJobEvent) => {
         if (studioWindow && !studioWindow.isDestroyed()) {
           studioWindow.webContents.send('studio:jobEvent', event);
@@ -218,6 +237,13 @@ function registerStudioIpc(): void {
     });
     child.unref();
   });
+  ipcMain.handle('studio:getBlenderInstall', () => ({
+    downloadBytes: blenderBuild?.bytes ?? null,
+    state: blenderInstaller.getState(),
+  }));
+  ipcMain.handle('studio:installBlender', () => blenderInstaller.install());
+  ipcMain.handle('studio:cancelBlenderInstall', () => blenderInstaller.cancel());
+  ipcMain.handle('studio:openBlenderPage', () => shell.openExternal(BLENDER_DOWNLOAD_PAGE));
   ipcMain.handle('studio:openWebApp', () => {
     showWindow();
   });
@@ -322,6 +348,7 @@ if (!app.requestSingleInstanceLock()) {
 
   app.on('before-quit', () => {
     studioRunner?.dispose();
+    blenderInstaller.cancel();
   });
 
   app.on('window-all-closed', () => {

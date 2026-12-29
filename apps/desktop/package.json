@@ -29,6 +29,9 @@
     "productName": "easyrender",
     "artifactName": "easyrender-${version}-${os}-${arch}.${ext}",
     "asar": true,
+    "asarUnpack": [
+      "dist/blender-cleanup.py"
+    ],
     "directories": {
       "output": "release",
       "buildResources": "build"

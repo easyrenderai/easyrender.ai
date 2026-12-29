@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { managedBlenderBinary } from '../shared/blender-release';
 import {
   ASTRA_CODEX_MODEL,
   buildAgentPrompt,
@@ -32,6 +33,10 @@ async function probeBinary(
   modelLabel: string,
 ): Promise<ToolInfo> {
   const candidates = candidateBinaryPaths(tool, os.homedir());
+  // A Blender the user already has comes first; easyrender's own copy is the fallback.
+  const managed =
+    tool === 'blender' ? managedBlenderBinary(os.homedir(), process.platform, process.arch) : null;
+  if (managed) candidates.push(managed);
   for (const bin of candidates) {
     if (path.isAbsolute(bin) && !fs.existsSync(bin)) continue;
     try {
@@ -85,7 +90,7 @@ export class LocalStudioRunner {
   private activeProcesses = new Map<string, ChildProcess>();
   private cancelledJobs = new Set<string>();
   private readonly historyPath: string;
-  private readonly jobsRoot: string;
+  protected jobsRoot: string;
   private readonly cleanupScriptPath: string;
   private readonly emit: (event: StudioJobEvent) => void;
 
@@ -120,9 +125,7 @@ export class LocalStudioRunner {
 
     const tools = await this.detectTools();
     if (!tools.blender.isAvailable || !tools.blender.binaryPath) {
-      throw new Error(
-        'Blender was not found on this machine. Install Blender to run local 3D jobs.',
-      );
+      throw new Error('Blender was not found on this computer. Install it to run local 3D jobs.');
     }
     if (
       (request.model === 'claude-opus-5-6' || request.model === 'dual-opus-astra') &&
@@ -217,7 +220,7 @@ export class LocalStudioRunner {
         await this.runProcess(
           job,
           tools.claude.binaryPath ?? 'claude',
-          buildClaudeArgs(planPrompt),
+          buildClaudeArgs(planPrompt, blenderBin),
           job.workspaceDir,
         );
 
@@ -254,7 +257,7 @@ export class LocalStudioRunner {
         await this.runProcess(
           job,
           tools.claude.binaryPath ?? 'claude',
-          buildClaudeArgs(prompt),
+          buildClaudeArgs(prompt, blenderBin),
           job.workspaceDir,
         );
       } else {
@@ -278,16 +281,12 @@ export class LocalStudioRunner {
 
       const producedGlb = this.findProducedGlb(job.workspaceDir, outputGlbPath);
       const previews = this.findPreviewImages(job.workspaceDir);
-      job.outputGlbPath = producedGlb ?? undefined;
       job.previewImages = previews;
+      if (!producedGlb) throw new Error('No 3D model was produced. The log says why.');
+      job.outputGlbPath = producedGlb;
       job.status = 'completed';
       job.finishedAt = new Date().toISOString();
-      this.appendLog(
-        job,
-        producedGlb
-          ? `[studio] Completed. Output GLB: ${producedGlb}`
-          : '[studio] Completed. Check workspace folder for generated files.',
-      );
+      this.appendLog(job, `[studio] Completed. Output GLB: ${producedGlb}`);
     } catch (error) {
       if (this.cancelledJobs.has(job.id)) {
         job.status = 'cancelled';

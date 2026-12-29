@@ -34,6 +34,20 @@
         </aside>
 
         <section class="composer-column">
+          <div id="blender-card" class="card install-card is-hidden">
+            <div class="section-header">
+              <h2 id="blender-title">Blender is missing</h2>
+              <div class="output-actions">
+                <button id="btn-blender-install" class="btn btn-primary" type="button">
+                  Install Blender
+                </button>
+                <button id="btn-blender-cancel" class="btn btn-ghost is-hidden" type="button">
+                  Cancel
+                </button>
+              </div>
+            </div>
+            <progress id="blender-progress" class="install-progress is-hidden" max="1" aria-labelledby="blender-title"></progress>
+          </div>
           <div class="card">
             <div class="segmented" role="tablist" aria-label="Job mode">
               <button
