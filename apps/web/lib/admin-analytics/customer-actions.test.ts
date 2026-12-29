@@ -1,15 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({ admin: vi.fn(), save: vi.fn(), revalidate: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  admin: vi.fn(),
+  save: vi.fn(),
+  send: vi.fn(),
+  revalidate: vi.fn(),
+}));
 vi.mock('server-only', () => ({}));
 vi.mock('./auth', () => ({ requireAdmin: mocks.admin }));
 vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidate }));
 vi.mock('@easyrender/core/admin-analytics', async (original) => ({
   ...(await original<typeof import('@easyrender/core/admin-analytics')>()),
   setCustomerContact: mocks.save,
+  sendOutreachEmail: mocks.send,
 }));
 
-import { saveCustomerContact } from './customer-actions';
+import { saveCustomerContact, sendOutreach } from './customer-actions';
 
 const form = (values: Record<string, string>) => {
   const data = new FormData();
@@ -21,6 +27,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.admin.mockResolvedValue({ id: 'admin-1' });
   mocks.save.mockResolvedValue('saved');
+  mocks.send.mockResolvedValue('sent');
 });
 
 describe('saving a customer follow-up', () => {
@@ -54,5 +61,23 @@ describe('saving a customer follow-up', () => {
     expect(
       (await saveCustomerContact(idle, form({ userId: 'x', status: 'none', note: '' }))).result,
     ).toBe('error');
+  });
+});
+
+describe('sending a personal email', () => {
+  it('passes on the account or the Stripe buyer, and nothing else the browser adds', async () => {
+    expect(await sendOutreach({ userId: 'u1' }, 'hi', 'text')).toBe('sent');
+    const buyer = { stripeCustomerId: 'cus_1', email: 'x@example.test' };
+    expect(await sendOutreach(buyer, 'hi', 'text')).toBe('sent');
+    expect(mocks.send.mock.calls).toEqual([
+      [{ userId: 'u1', adminId: 'admin-1', subject: 'hi', body: 'text' }],
+      [{ stripeCustomerId: 'cus_1', adminId: 'admin-1', subject: 'hi', body: 'text' }],
+    ]);
+  });
+  it('sends nothing without a recipient or when the guard refuses', async () => {
+    expect(await sendOutreach({} as never, 'hi', 'text')).toBe('invalid');
+    mocks.admin.mockRejectedValue(new Error('NEXT_HTTP_ERROR_FALLBACK;404'));
+    await expect(sendOutreach({ userId: 'u1' }, 'hi', 'text')).rejects.toThrow('404');
+    expect(mocks.send).not.toHaveBeenCalled();
   });
 });

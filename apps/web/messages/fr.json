@@ -3676,7 +3676,11 @@
     "privateNote": "Note privée",
     "rating": "Note",
     "paid": "Payé",
-    "marketingNote": "Le consentement marketing indique si la personne a accepté les e-mails promotionnels : seul « Abonné » peut en recevoir."
+    "marketingNote": "Le consentement marketing indique si la personne a accepté les e-mails promotionnels : seul « Abonné » peut en recevoir.",
+    "noAccount": "Acheteurs sans compte ici",
+    "noAccountNote": "Ils ont payé via Stripe, mais n’ont pas de compte dans cette base de données. L’envoi ne les marque pas comme contactés.",
+    "noAccountError": "Impossible de lire dans Stripe les acheteurs sans compte.",
+    "lastPaid": "Dernier paiement"
   },
   "BuyerOutreach": {
     "write": "Écrire",
@@ -3695,6 +3699,7 @@
     "sending": "Envoi…",
     "sentShort": "Envoyé",
     "sent": "E-mail envoyé et client marqué comme contacté.",
+    "sentNoAccount": "E-mail envoyé. Aucun compte à marquer comme contacté.",
     "error_unconfigured": "L'envoi n'est pas configuré ici.",
     "error_invalid": "Vérifie l'objet et le message.",
     "error_not_found": "Ce compte n'existe plus.",

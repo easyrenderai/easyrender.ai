@@ -48,6 +48,8 @@ export function OutreachProvider({ children, ...value }: Outreach & { children: 
 
 type Buyer = {
   id: string;
+  /** Set when `id` is a Stripe customer with no account here, so there is nobody to mark. */
+  isStripeOnly?: boolean;
   email: string;
   greeting: string;
   locale: Locale;
@@ -95,7 +97,8 @@ export function WriteEmailDialog({ buyer }: { buyer: Buyer }) {
   }
   function send() {
     startSending(async () => {
-      setResult(await sendOutreach(buyer.id, draft.subject, draft.body));
+      const to = buyer.isStripeOnly ? { stripeCustomerId: buyer.id } : { userId: buyer.id };
+      setResult(await sendOutreach(to, draft.subject, draft.body));
     });
   }
   const isSent = result === 'sent';
@@ -176,7 +179,7 @@ export function WriteEmailDialog({ buyer }: { buyer: Buyer }) {
         </div>
         {isSent && (
           <p role="status" className="text-sm text-muted-foreground">
-            {labels.sent}
+            {buyer.isStripeOnly ? labels.sentNoAccount : labels.sent}
           </p>
         )}
         {result && !isSent && (
