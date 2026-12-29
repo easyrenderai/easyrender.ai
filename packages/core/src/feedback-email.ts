@@ -71,8 +71,8 @@ const LATEST = 2 * DAY;
  */
 export const FEEDBACK_COPY_VERSION = 'feedback-v1';
 
-/** All but the preview follow-up. Off unless set: nothing is queued and nothing queued is sent. */
-const areQuestionsEnabled = () => process.env.FEEDBACK_EMAILS_ENABLED === 'true';
+/** All but the preview follow-up. `false` turns them off: nothing is queued, nothing queued is sent. */
+const areQuestionsEnabled = () => process.env.FEEDBACK_EMAILS_ENABLED !== 'false';
 
 type Account = { id: string; email: string; landing_path: string | null };
 type Plan = { purpose: FeedbackPurpose; from: Date; locale: ServiceEmailLocale; renderId?: string };

@@ -109,10 +109,10 @@ the second email still leaves. When someone
 replies, mark that customer as contacted in the admin: that is what stops every email in this table,
 the second one included.
 
-`FEEDBACK_EMAILS_ENABLED=true` turns on all but the first, on top of `SERVICE_EMAIL_ENABLED`. While it is
-off nothing is planned, and anything already planned is cancelled when it comes due, so turning it
-back on never releases old ones. `preview_followup` depends only on `SERVICE_EMAIL_ENABLED`, but one
-accepted while the switch is off gets no second email.
+All seven are on wherever `SERVICE_EMAIL_ENABLED` is. `FEEDBACK_EMAILS_ENABLED=false` turns off all but
+the first. While they are off nothing is planned, and anything already planned is cancelled when it
+comes due, so turning them back on never releases old ones. `preview_followup` depends only on
+`SERVICE_EMAIL_ENABLED`, but one accepted while they are off gets no second email.
 
 Checked again right before sending, for all seven:
 
