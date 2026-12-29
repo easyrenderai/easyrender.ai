@@ -437,7 +437,9 @@ describe.skipIf(!serverUrl)('backfill between two databases', () => {
       `SELECT "dedupeKey" k FROM "ServiceEmailDelivery" WHERE "renderId" = 'r_busy' ORDER BY 1`,
     );
     expect(keys.map(({ k }) => k)).toEqual([
+      'first_model_question:both_new',
       'preview_followup:both_new',
+      'recommend_question:both_new',
       'render:r_busy:render_failed',
       'render:r_busy:render_ready',
     ]);

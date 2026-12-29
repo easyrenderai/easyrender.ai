@@ -600,6 +600,8 @@ async function buildPlan(legacy, target, report) {
           ['render_ready', `render:${render.id}:render_ready`],
           ['render_failed', `render:${render.id}:render_failed`],
           ['preview_followup', `preview_followup:${render.userId}`],
+          ['first_model_question', `first_model_question:${render.userId}`],
+          ['recommend_question', `recommend_question:${render.userId}`],
         ]) {
           const row = {
             id: `${MARK}:${key}`,
