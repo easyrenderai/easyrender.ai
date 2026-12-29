@@ -8,6 +8,7 @@ import {
   sendResendMail,
 } from '../mailing/transport';
 import { markCustomerContacted } from './customers';
+import { findBuyerWithoutAccount } from './stripe-buyers';
 
 export const MAX_OUTREACH_SUBJECT = 200;
 export const MAX_OUTREACH_BODY = 10_000;
@@ -60,14 +61,28 @@ export function buildOutreachPayload(
   };
 }
 
+/** An account here, or a buyer who only exists in Stripe. */
+export type OutreachRecipient = { userId: string } | { stripeCustomerId: string };
+
+async function recipientEmail(
+  to: OutreachRecipient,
+  findBuyer: typeof findBuyerWithoutAccount,
+): Promise<string | null> {
+  if ('stripeCustomerId' in to) return (await findBuyer(to.stripeCustomerId))?.email ?? null;
+  const user = await db().user.findUnique({ where: { id: to.userId }, select: { email: true } });
+  return user?.email ?? null;
+}
+
 /**
  * Admin-only: sends one personal email to a customer, from the outreach sender, and marks them
  * contacted. The address is read here, never taken from the browser. The same text to the same
  * person is sent once a day at most (Resend's idempotency window), so a double click sends once.
+ * A buyer with no account has no row to mark: the blind copy is the record.
  */
 export async function sendOutreachEmail(
-  input: { userId: string; adminId: string; subject: string; body: string },
+  input: OutreachRecipient & { adminId: string; subject: string; body: string },
   fetcher: typeof fetch = fetch,
+  findBuyer: typeof findBuyerWithoutAccount = findBuyerWithoutAccount,
 ): Promise<OutreachResult> {
   const config = resendConfig();
   if (!config) return 'unconfigured';
@@ -82,12 +97,14 @@ export async function sendOutreachEmail(
     /[\r\n]/.test(subject)
   )
     return 'invalid';
-  const user = await db().user.findUnique({
-    where: { id: input.userId },
-    select: { email: true },
-  });
-  if (!user) return 'not_found';
-  const email = user.email.trim().toLowerCase();
+  let address: string | null;
+  try {
+    address = await recipientEmail(input, findBuyer);
+  } catch {
+    return 'failed';
+  }
+  if (!address) return 'not_found';
+  const email = address.trim().toLowerCase();
   if (!resendRecipientAllowed(email)) return 'blocked';
   const [suppression, suppressedSubscription] = await Promise.all([
     db().serviceEmailSuppression.findUnique({ where: { email } }),
@@ -97,14 +114,15 @@ export async function sendOutreachEmail(
     }),
   ]);
   if (suppression || suppressedSubscription) return 'suppressed';
-  const key = createHash('sha256').update(`${input.userId}\n${subject}\n${body}`).digest('hex');
+  const recipientId = 'userId' in input ? input.userId : input.stripeCustomerId;
+  const key = createHash('sha256').update(`${recipientId}\n${subject}\n${body}`).digest('hex');
   const result = await sendResendMail(
-    buildOutreachPayload(sender, user.email, subject, body),
+    buildOutreachPayload(sender, address, subject, body),
     `outreach/${key}`,
     config,
     fetcher,
   );
   if (result.status !== 'accepted') return 'failed';
-  await markCustomerContacted(input.userId, input.adminId);
+  if ('userId' in input) await markCustomerContacted(input.userId, input.adminId);
   return 'sent';
 }

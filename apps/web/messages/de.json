@@ -3676,7 +3676,11 @@
     "privateNote": "Private Notiz",
     "rating": "Bewertung",
     "paid": "Bezahlt",
-    "marketingNote": "Die Marketing-Einwilligung zeigt, ob die Person Werbe-E-Mails zugestimmt hat: Nur „Abonniert“ darf sie erhalten."
+    "marketingNote": "Die Marketing-Einwilligung zeigt, ob die Person Werbe-E-Mails zugestimmt hat: Nur „Abonniert“ darf sie erhalten.",
+    "noAccount": "Käufer ohne Konto hier",
+    "noAccountNote": "Sie haben über Stripe bezahlt, haben aber kein Konto in dieser Datenbank. Nach dem Senden werden sie nicht als kontaktiert markiert.",
+    "noAccountError": "Käufer ohne Konto konnten nicht aus Stripe gelesen werden.",
+    "lastPaid": "Letzte Zahlung"
   },
   "BuyerOutreach": {
     "write": "Schreiben",
@@ -3695,6 +3699,7 @@
     "sending": "Wird gesendet…",
     "sentShort": "Gesendet",
     "sent": "E-Mail gesendet und Kunde als kontaktiert markiert.",
+    "sentNoAccount": "E-Mail gesendet. Es gibt kein Konto, das als kontaktiert markiert werden kann.",
     "error_unconfigured": "Der Versand ist hier nicht eingerichtet.",
     "error_invalid": "Prüfe Betreff und Nachricht.",
     "error_not_found": "Dieses Konto existiert nicht mehr.",

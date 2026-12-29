@@ -4053,7 +4053,11 @@
     "privateNote": "Private note",
     "rating": "Rating",
     "paid": "Paid",
-    "marketingNote": "Marketing consent shows whether the person opted in to promotional email: only “Subscribed” may receive it."
+    "marketingNote": "Marketing consent shows whether the person opted in to promotional email: only “Subscribed” may receive it.",
+    "noAccount": "Buyers without an account here",
+    "noAccountNote": "They paid in Stripe but have no account in this database. Sending does not mark them as contacted.",
+    "noAccountError": "Buyers without an account could not be read from Stripe.",
+    "lastPaid": "Last payment"
   },
   "BuyerOutreach": {
     "write": "Write",
@@ -4072,6 +4076,7 @@
     "sending": "Sending…",
     "sentShort": "Sent",
     "sent": "Email sent and customer marked as contacted.",
+    "sentNoAccount": "Email sent. There is no account to mark as contacted.",
     "error_unconfigured": "Sending is not set up here.",
     "error_invalid": "Check the subject and the message.",
     "error_not_found": "This account no longer exists.",

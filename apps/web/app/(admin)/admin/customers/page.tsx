@@ -1,5 +1,6 @@
 import {
   type AdminCustomer,
+  type BuyerWithoutAccount,
   CUSTOMER_FILTERS,
   greetingName,
   outreachAvailable,
@@ -18,7 +19,7 @@ import { CopyEmailButton } from '@/components/admin-analytics/copy-email';
 import { InfoTip } from '@/components/admin-analytics/info-tip';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardHeader } from '@/components/ui/card';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import {
   Table,
@@ -30,12 +31,15 @@ import {
 } from '@/components/ui/table';
 import { isLocale, LOCALES, type Locale } from '@/i18n/config';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
-import { customersData } from '@/lib/admin-analytics/customers';
+import { buyersWithoutAccountData, customersData } from '@/lib/admin-analytics/customers';
 import { reasonText } from '@/lib/admin-analytics/outreach-email';
 
 /** The language to write to a customer in: theirs in the app, else their country's, else English. */
-function customerLocale(customer: AdminCustomer): Locale {
-  const code = outreachLocale(customer.locale, customer.country, LOCALES);
+function customerLocale(customer: {
+  locale?: AdminCustomer['locale'];
+  country: AdminCustomer['country'];
+}): Locale {
+  const code = outreachLocale(customer.locale ?? null, customer.country, LOCALES);
   return isLocale(code) ? code : 'en';
 }
 
@@ -78,6 +82,9 @@ export default async function AdminCustomersPage({
     ),
   ]);
   const labels = messages.AdminAnalytics.labels as Record<string, string>;
+  // Reads Stripe, so only for the list it belongs to.
+  const buyersWithoutAccount: BuyerWithoutAccount[] | null =
+    data.filter === 'buyers' && !data.query ? await buyersWithoutAccountData() : [];
   const displayLocale = isLocale(current) ? current : 'en';
   const { email: _templates, ...outreachLabels } = messages.BuyerOutreach;
   const money = (amounts: Record<string, number>) =>
@@ -151,13 +158,13 @@ export default async function AdminCustomersPage({
       <p className="text-xs tabular-nums text-muted-foreground">
         {t('count', { total: data.total })}
       </p>
-      {data.customers.length ? (
-        <OutreachProvider
-          copy={copy}
-          displayLocale={displayLocale}
-          labels={{ ...outreachLabels, giftCredits: labels.giftCredits }}
-          from={outreachAvailable()?.from ?? null}
-        >
+      <OutreachProvider
+        copy={copy}
+        displayLocale={displayLocale}
+        labels={{ ...outreachLabels, giftCredits: labels.giftCredits }}
+        from={outreachAvailable()?.from ?? null}
+      >
+        {data.customers.length ? (
           <Card className="min-w-0 py-0">
             <Table>
               <TableHeader>
@@ -300,12 +307,69 @@ export default async function AdminCustomersPage({
               </TableBody>
             </Table>
           </Card>
-        </OutreachProvider>
-      ) : (
-        <Card>
-          <CardHeader>{t('empty')}</CardHeader>
-        </Card>
-      )}
+        ) : (
+          <Card>
+            <CardHeader>{t('empty')}</CardHeader>
+          </Card>
+        )}
+        {(!buyersWithoutAccount || buyersWithoutAccount.length > 0) && (
+          <Card className="min-w-0">
+            <CardHeader>
+              <CardTitle>{t('noAccount')}</CardTitle>
+              <CardDescription role={buyersWithoutAccount ? undefined : 'alert'}>
+                {t(buyersWithoutAccount ? 'noAccountNote' : 'noAccountError')}
+              </CardDescription>
+            </CardHeader>
+            {buyersWithoutAccount && (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('email')}</TableHead>
+                    <TableHead>{t('lastPaid')}</TableHead>
+                    <TableHead className="text-right">{t('paid')}</TableHead>
+                    <TableHead>{t('contact')}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {buyersWithoutAccount.map((buyer) => (
+                    <TableRow key={buyer.id}>
+                      <TableCell>
+                        <div className="flex items-center gap-1">
+                          <span className="select-all truncate">{buyer.email}</span>
+                          <CopyEmailButton email={buyer.email} />
+                        </div>
+                        <p className="max-w-64 truncate text-xs text-muted-foreground">
+                          {[buyer.name, buyer.country, customerLocale(buyer).toUpperCase()]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </p>
+                      </TableCell>
+                      <TableCell className="tabular-nums">
+                        <time dateTime={buyer.lastPaidAt}>{buyer.lastPaidAt.slice(0, 10)}</time>
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">{money(buyer.paid)}</TableCell>
+                      <TableCell>
+                        <WriteEmailDialog
+                          buyer={{
+                            id: buyer.id,
+                            isStripeOnly: true,
+                            email: buyer.email,
+                            greeting: greetingName(buyer.name),
+                            locale: customerLocale(buyer),
+                            piece: null,
+                            reasons: [],
+                            segment: 'noSignal',
+                          }}
+                        />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </Card>
+        )}
+      </OutreachProvider>
       <nav
         aria-label={t('pagination')}
         className="flex flex-wrap items-center justify-between gap-3"

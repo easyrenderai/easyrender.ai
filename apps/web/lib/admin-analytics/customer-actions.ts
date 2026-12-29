@@ -2,12 +2,22 @@
 
 import {
   CONTACT_STATUSES,
+  type OutreachRecipient,
   type OutreachResult,
   sendOutreachEmail,
   setCustomerContact,
 } from '@easyrender/core/admin-analytics';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin } from './auth';
+
+/** The browser sends an id, never an address. */
+function parseRecipient(to: unknown): OutreachRecipient | null {
+  if (typeof to !== 'object' || to === null) return null;
+  if ('userId' in to && typeof to.userId === 'string') return { userId: to.userId };
+  if ('stripeCustomerId' in to && typeof to.stripeCustomerId === 'string')
+    return { stripeCustomerId: to.stripeCustomerId };
+  return null;
+}
 
 export type ContactFormState = { result: 'idle' | 'saved' | 'error'; at: number };
 
@@ -38,17 +48,20 @@ export async function saveCustomerContact(
   return { result: 'saved', at: Date.now() };
 }
 
-/** Admin-only: send a personal email to a customer from the outreach sender, then mark them contacted. */
+/**
+ * Admin-only: send a personal email from the outreach sender to a customer, who is then marked
+ * contacted, or to a buyer who has no account here.
+ */
 export async function sendOutreach(
-  userId: string,
+  to: OutreachRecipient,
   subject: string,
   body: string,
 ): Promise<OutreachResult> {
   const admin = await requireAdmin();
   if (!admin) throw new Error('Admin session unavailable');
-  if (typeof userId !== 'string' || typeof subject !== 'string' || typeof body !== 'string')
-    return 'invalid';
-  const result = await sendOutreachEmail({ userId, adminId: admin.id, subject, body });
+  const recipient = parseRecipient(to);
+  if (!recipient || typeof subject !== 'string' || typeof body !== 'string') return 'invalid';
+  const result = await sendOutreachEmail({ ...recipient, adminId: admin.id, subject, body });
   if (result === 'sent') revalidatePath('/admin/customers');
   return result;
 }

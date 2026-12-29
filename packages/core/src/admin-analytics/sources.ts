@@ -310,7 +310,7 @@ export interface StripeSubscriptionDetail {
 
 // Same lazy-client pattern as billing, but a restricted read-only key can be supplied separately.
 let stripeClient: { key: string; client: Stripe } | null = null;
-function getStripe() {
+export function getStripe() {
   const key = process.env.STRIPE_ANALYTICS_KEY || process.env.STRIPE_SECRET_KEY;
   if (!key) return undefined;
   if (stripeClient?.key !== key)
