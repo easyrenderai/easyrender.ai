@@ -68,7 +68,9 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
   await expect(panel).toBeVisible();
   await expect(panel).toContainText('Free account, no card');
   await page.screenshot({ path: testInfo.outputPath('1b-save-panel.png'), animations: 'disabled' });
-  await panel.getByLabel('Email').fill(`paid-flow-${crypto.randomUUID()}@example.invalid`);
+  await panel
+    .getByLabel('Email', { exact: true })
+    .fill(`paid-flow-${crypto.randomUUID()}@example.invalid`);
   await panel.getByLabel('Password').fill('paid-flow-password-123');
   await panel.getByRole('button', { name: 'Create account', exact: true }).click();
   await expect(panel).toBeHidden({ timeout: 60_000 });

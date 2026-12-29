@@ -45,3 +45,16 @@ it('only asks for email and password during email registration', () => {
   expect(html).toContain('name="password"');
   expect(html).not.toContain('name="name"');
 });
+
+it('offers an unticked way to refuse feedback emails at sign-up, and nothing at sign-in', () => {
+  const form = (mode: 'sign-up' | 'sign-in') =>
+    renderToStaticMarkup(
+      createElement(AuthFields, { mode, onDone: () => {}, callbackURL: () => '/r/example' }),
+    );
+  const html = form('sign-up');
+  expect(html).toContain('role="checkbox" aria-checked="false"');
+  expect(html).toContain('feedbackOptOut');
+  // It applies to both ways to sign up, so it comes before the first of them.
+  expect(html.indexOf('role="checkbox"')).toBeLessThan(html.indexOf('google'));
+  expect(form('sign-in')).not.toContain('role="checkbox"');
+});

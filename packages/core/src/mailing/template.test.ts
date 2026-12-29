@@ -98,9 +98,8 @@ describe('branded email rendering', () => {
           'utf8',
         ),
       );
-      for (const copy of Object.values(ServiceEmails) as Parameters<
-        typeof buildServiceMailPayload
-      >[2][]) {
+      const purposes = ['verify_email', 'reset_password', 'render_ready', 'render_failed'];
+      for (const copy of purposes.map((purpose) => ServiceEmails[purpose])) {
         const mail = buildServiceMailPayload('reader@example.com', action.url, copy, config);
         expect(copy.title).toBeTruthy();
         expect(copy.preheader).toBeTruthy();

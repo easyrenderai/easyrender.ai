@@ -1,6 +1,6 @@
 const INVITE_PATH = /^\/invite\/[^/]+\/?$/;
 const TOKEN_PATHS = [
-  /^\/(?:api\/)?email\/(?:confirm|unsubscribe)(?:\/|$)/,
+  /^\/(?:api\/)?email\/(?:confirm|unsubscribe|feedback)(?:\/|$)/,
   /^\/api\/email\/verify-account(?:\/|$)/,
   /^\/(?:api\/auth\/)?(?:verify-email|reset-password)(?:\/|$)/,
 ];

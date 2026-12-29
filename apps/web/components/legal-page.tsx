@@ -48,7 +48,9 @@ export async function LegalPage({ kind, locale }: { kind: 'privacy' | 'terms'; l
     <article className="mx-auto max-w-3xl space-y-8 px-4 py-12 sm:px-6">
       <header className="space-y-3">
         <h1 className="text-2xl font-semibold">{t(`${kind}.title`)}</h1>
-        <p className="text-sm text-muted-foreground">{t('updated')}</p>
+        <p className="text-sm text-muted-foreground">
+          {t(kind === 'privacy' ? 'privacy.updated' : 'updated')}
+        </p>
         {!isTranslated && <p className="text-sm text-muted-foreground">{t('languageNotice')}</p>}
       </header>
       {/* Untranslated locales retain the English disclosure and language attribute. */}

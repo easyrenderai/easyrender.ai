@@ -1219,7 +1219,8 @@
       "label": "Código de convite",
       "applied": "Convite aplicado",
       "hint": "Não tens de escrever nada. Recebes {credits} créditos quando verificares o teu e-mail."
-    }
+    },
+    "feedbackOptOut": "Não quero receber e-mails pessoais da equipa"
   },
   "OAuth": {
     "title": "Ligar {client} ao Easy Render?",
@@ -2612,6 +2613,7 @@
     },
     "privacy": {
       "title": "Política de privacidade",
+      "updated": "Última atualização: 28 de dezembro de 2026",
       "metaTitle": "Política de privacidade · Easy Render",
       "metaDescription": "Política de privacidade — easyrender.ai. O texto jurídico abaixo é disponibilizado em inglês.",
       "intro": "This policy explains how easyrender.ai handles personal data when you use our website, apps, API and MCP tools to turn a photo into a 3D model. MRRAMOS INMUEBLES SL, the Spanish company identified above, is the data controller. Applicable data protection laws include the EU General Data Protection Regulation (GDPR), Spanish Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights (LOPDGDD) and, where applicable to UK users, the UK GDPR. Contact info@easyrender.ai about privacy or your rights.",
@@ -2622,7 +2624,7 @@
         },
         "purposes": {
           "title": "2. Purposes and legal bases",
-          "body": "The contract, legal obligation, legitimate interests and consent bases described below apply under the EU GDPR and Spanish Organic Law 3/2018 (LOPDGDD), and under the UK GDPR where it applies. We use account, upload and transaction data to provide the service you request, generate and deliver files, manage credits and subscriptions, and answer service requests (performance of a contract or steps requested before entering one). We retain required billing records and respond to valid legal demands to meet legal obligations. We use proportionate security, abuse prevention, diagnostics and cookieless product measurement for our legitimate interests in protecting and improving the service; you may object to processing based on those interests. Optional analytics use consent where required, including in the EEA. Where local law permits analytics without prior consent, we rely on legitimate interests and offer a rejection control. We do not use your data for decisions that produce legal or similarly significant effects solely through automated processing."
+          "body": "The contract, legal obligation, legitimate interests and consent bases described below apply under the EU GDPR and Spanish Organic Law 3/2018 (LOPDGDD), and under the UK GDPR where it applies. We use account, upload and transaction data to provide the service you request, generate and deliver files, manage credits and subscriptions, and answer service requests (performance of a contract or steps requested before entering one). We retain required billing records and respond to valid legal demands to meet legal obligations. We use proportionate security, abuse prevention, diagnostics and cookieless product measurement for our legitimate interests in protecting and improving the service; you may object to processing based on those interests. We may also email account holders to ask about their experience with the service or help them use it, for our legitimate interest in improving it and supporting the people who use it; you can refuse when you create your account and in every one of those emails. Optional analytics use consent where required, including in the EEA. Where local law permits analytics without prior consent, we rely on legitimate interests and offer a rejection control. We do not use your data for decisions that produce legal or similarly significant effects solely through automated processing."
         },
         "public": {
           "title": "3. Uploads, AI processing and public models",
@@ -2630,7 +2632,7 @@
         },
         "providers": {
           "title": "4. Service providers and other recipients",
-          "body": "We use Vercel for hosting, Neon/Postgres for account and application data, AWS S3 and CloudFront for file storage and delivery, Better Auth software and its hosted dashboard for authentication administration, Stripe for payments and subscriptions, Replicate and the AI model providers used by the rendering pipeline for image and model processing, PostHog EU for product measurement, Google Analytics 4 for optional analytics, and Sentry for error monitoring where enabled. Google also receives authentication data if you choose Google sign-in. Providers receive the data needed for their role and act as processors where applicable; payment and identity providers may also act as independent controllers for their own legal or security purposes. We may disclose necessary information to professional advisers, authorities when legally required, or a successor in a business transfer subject to applicable safeguards. We do not sell personal data."
+          "body": "We use Vercel for hosting, Neon/Postgres for account and application data, AWS S3 and CloudFront for file storage and delivery, Better Auth software and its hosted dashboard for authentication administration, Stripe for payments and subscriptions, Resend for sending email, Replicate and the AI model providers used by the rendering pipeline for image and model processing, PostHog EU for product measurement, Google Analytics 4 for optional analytics, and Sentry for error monitoring where enabled. Google also receives authentication data if you choose Google sign-in. Providers receive the data needed for their role and act as processors where applicable; payment and identity providers may also act as independent controllers for their own legal or security purposes. We may disclose necessary information to professional advisers, authorities when legally required, or a successor in a business transfer subject to applicable safeguards. We do not sell personal data."
         },
         "transfers": {
           "title": "5. International transfers",
@@ -3100,25 +3102,71 @@
       "footerReason": "Uma mensagem sobre a tua conta ou projeto Easy Render. Se precisares de ajuda, responde a este e-mail."
     },
     "preview_followup": {
-      "subject": "O que te travou com o teu modelo 3D?",
-      "title": "As tuas vistas continuam guardadas",
-      "preheader": "Uma pergunta rápida: o que te faltou para gerar o modelo?",
-      "body": "Olá, sou o Jorge, da Easy Render.\n\n{seen} Gostava de saber porquê, sem rodeios:\n\n· As vistas não se pareciam o suficiente com o teu produto?\n· O preço?\n· Não sabias bem o que fazer depois com o modelo?\n\nResponde a este e-mail com uma linha. Sou eu que leio.\n\n{category}\n\nAs tuas vistas continuam na tua conta: podes gerar o modelo quando quiseres.\n\nJorge",
-      "seen": "Vi que carregaste uma foto e chegaste a ver as vistas do teu produto, mas não geraste o modelo 3D.",
-      "seenPiece": "Vi que carregaste uma foto {piece} e chegaste a ver as vistas, mas não geraste o modelo 3D.",
-      "action": "Voltar às minhas vistas",
-      "lang": "pt-PT",
-      "footerReason": "Escrevo-te só uma vez, porque começaste este projeto. Não vais receber mais e-mails como este.",
-      "categories": {
-        "general": "O que funciona melhor é uma foto nítida, com a peça inteira, bem iluminada e sobre um fundo liso.",
-        "furniture": "Em mobiliário é o que mais ajuda a vender: com as medidas reais, o teu cliente vê a peça na sala dele, em tamanho real, a partir do telemóvel.",
-        "jewelry": "As joias e os relógios são o mais exigente, porque o metal polido reflete o que está à volta na foto. Com luz difusa fica bastante melhor.",
-        "apparel": "Em roupa e calçado, uma foto a três quartos com a peça inteira costuma dar melhor resultado do que uma de frente.",
-        "bags": "Em malas, uma foto a três quartos que mostre o fole e as alças costuma dar melhor resultado do que uma de frente.",
-        "electronics": "Em eletrónica, se nas vistas apareceu algum botão, porta ou logótipo que o teu produto não tem, diz-me: é exatamente o que mais vigiamos.",
-        "glass": "O que é transparente, como vidro ou garrafas, é o mais difícil para qualquer ferramenta deste tipo. Se as vistas não te convenceram, diz-me e eu digo-te com sinceridade se vale a pena."
-      }
+      "subject": "O que não te convenceu?",
+      "preheader": "Tenho três suspeitas. Diz-me qual é.",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\n{seen}\n\nHouve alguma coisa que não te convenceu. E, em vez de adivinhar, prefiro perguntar-te.\n\nTenho três suspeitas:\n\n1. As vistas não se pareciam com o que carregaste.\n2. Achaste caro.\n3. Não ficou claro para que é que te ia servir.\n\nQual foi? Responde-me só com o número.\n\nE se não for nenhuma das três, melhor ainda. É precisamente essa que me falta.\n\nSou eu que leio e sou eu que te respondo.\n\nJorge",
+      "seen": "Carregaste uma foto, preparámos-te as vistas e a coisa ficou por aí.",
+      "seenPiece": "Carregaste uma foto {piece}, preparámos-te as vistas e a coisa ficou por aí.",
+      "ps": "P.S. As tuas vistas continuam guardadas, caso só te tenha faltado tempo:",
+      "action": "voltar às minhas vistas",
+      "lang": "pt-PT"
+    },
+    "checkout_question": {
+      "subject": "Ficaste a um passo",
+      "preheader": "O que te fez parar?",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\nNo outro dia chegaste à página de pagamento. E foste-te embora.\n\nSe calhar tocou o telefone. Se calhar o cartão estava no outro casaco.\n\nOu se calhar houve alguma coisa que não te soou bem. É isso que eu quero saber.\n\nO que te fez parar?\n\nO preço, uma dúvida, um erro na página, falta de confiança em nós. Seja o que for. Basta-me uma frase, e não precisa de ser simpática.\n\nSe foi uma dúvida, eu esclareço. Se a culpa foi nossa, quero saber hoje e não daqui a seis meses.\n\nJorge",
+      "ps": "P.S. Se foi mesmo o casaco, podes continuar por aqui:",
+      "action": "voltar à Easy Render",
+      "lang": "pt-PT"
+    },
+    "first_model_question": {
+      "subject": "O que fazes na vida?",
+      "preheader": "Fizeste um modelo 3D. Só me falta saber para quê.",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\n{made}\n\nIsso eu sei. O que não sei é para que o querias.\n\nUm modelo 3D serve para ver um candeeiro na tua sala antes de te decidires. Para abrir no Blender. Para mostrar a um cliente. Para pôr num site. São usos que não têm nada a ver uns com os outros, e o que é preciso melhorar muda de um para o outro.\n\nPor isso, duas perguntas:\n\nO que fazes na vida?\nPara que querias o modelo?\n\nE uma terceira, que é a que mais me interessa: saiu como esperavas? Se não, conta-me o que falhou, sem paninhos quentes.\n\nResponde a este e-mail como se escrevesses a alguém que conheces. Sou eu que leio.\n\nJorge",
+      "made": "Há uns dias fizeste o teu primeiro modelo 3D.",
+      "madePiece": "Há uns dias fizeste o modelo 3D {piece}.",
+      "lang": "pt-PT"
+    },
+    "recommend_question": {
+      "subject": "De 0 a 10",
+      "preheader": "Basta-me um número.",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\nHoje é só uma pergunta:\n\nDe 0 a 10, recomendavas a Easy Render a um amigo?\n\nResponde-me com o número e está feito.\n\nSe tiveres mais meio minuto, diz-me o que falta para ser um 10. Uma coisa só: a que mais te irritou ou a que te fez falta.\n\nUm 10 deixa-me bem-disposto o dia todo. Um 4 com um motivo serve-me para a semana inteira.\n\nJorge",
+      "lang": "pt-PT"
+    },
+    "preview_second": {
+      "subject": "Dou uma vista de olhos à tua foto?",
+      "preheader": "Diz-me o que esperavas ver e digo-te o que faria.",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHá uns dias perguntei-te o que não te tinha convencido nas vistas. Às vezes é mais fácil mostrar do que explicar.\n\nPor isso, hoje dou-te uma ajuda. Responde com a foto que carregaste e diz-me o que esperavas ver. Sou eu que a vejo, e digo-te o que faria.\n\nJorge",
+      "lang": "pt-PT"
+    },
+    "checkout_second": {
+      "subject": "Terá sido uma destas?",
+      "preheader": "Três dúvidas, três respostas curtas.",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHá uns dias perguntei-te o que te fez parar na página de pagamento. Terá sido uma destas três?\n\nÉ preciso fazer uma subscrição? Não. Podes comprar créditos uma vez e já está.\n\nCaducam? Não.\n\nE se o modelo não chegar a ser gerado? Devolvemos-te os créditos.\n\nSe foi outra coisa, é essa que me interessa. Conta-me.\n\nJorge",
+      "lang": "pt-PT"
+    },
+    "first_model_second": {
+      "subject": "Pousa-o no chão",
+      "preheader": "O teu modelo, em tua casa. Demora um minuto.",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHoje proponho-te uma coisa.\n\nAbre o teu modelo no telemóvel, toca no botão do cubo e pousa o modelo no chão da tua casa, ou em cima da mesa se for pequeno. Anda à volta dele.\n\nE depois diz-me só isto: é parecido com o verdadeiro?\n\nJorge",
+      "ps": "P.S. O teu modelo está aqui:",
+      "action": "abrir o meu modelo",
+      "lang": "pt-PT"
+    },
+    "footer": {
+      "reason": "Escrevo-te porque tens uma conta na Easy Render.",
+      "unsubscribe": "Não quero mais e-mails como este"
     }
+  },
+  "FeedbackOptOut": {
+    "title": "Deixar de receber estes e-mails",
+    "description": "Carrega no botão e não te enviaremos mais e-mails pessoais. Vais continuar a receber os e-mails sobre a tua conta e os teus modelos.",
+    "button": "Não receber mais e-mails pessoais",
+    "busy": "Um momento…",
+    "done": "Feito. Não te enviaremos mais e-mails pessoais.",
+    "invalidLink": "Esta ligação não é válida. Responde ao e-mail e nós tratamos disso.",
+    "tokenFailed": "Não resultou. Tenta de novo daqui a pouco.",
+    "account": "Ir para a minha conta"
   },
   "ActivationErrors": {
     "unreadable": "Não conseguimos ler esta fotografia. Escolhe outro ficheiro.",
@@ -3542,7 +3590,13 @@
     "reset_password": "Redefinição da palavra-passe",
     "render_ready": "Modelo pronto",
     "render_failed": "Render falhado",
-    "preview_followup": "Acompanhamento da pré-visualização"
+    "preview_followup": "Acompanhamento da pré-visualização",
+    "checkout_question": "Pergunta após um pagamento por concluir",
+    "first_model_question": "Pergunta após o primeiro modelo",
+    "recommend_question": "Pergunta de recomendação",
+    "preview_second": "Segundo e-mail após a pré-visualização",
+    "checkout_second": "Segundo e-mail após um pagamento por concluir",
+    "first_model_second": "Segundo e-mail após o primeiro modelo"
   },
   "ModelFeedback": {
     "title": "O que achaste do teu modelo 3D?",

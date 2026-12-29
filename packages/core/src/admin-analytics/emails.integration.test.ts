@@ -78,6 +78,10 @@ describe.skipIf(!url)('email stats against Postgres', () => {
     await db().render.create({
       data: { userId: builder.id, status: 'ready', sourceKey: 'x', createdAt: day(3) },
     });
+    const refused = await account();
+    await firstPreview(refused.id, day(3));
+    await followup(refused.id, refused.email, 'cancelled', day(4));
+    await db().user.update({ where: { id: refused.id }, data: { feedbackOptOutAt: day(4) } });
     const quiet = await account();
     await firstPreview(quiet.id, day(6));
     const teammate = await account(`emails-${randomUUID()}@team.easyrender.test`);
@@ -88,10 +92,11 @@ describe.skipIf(!url)('email stats against Postgres', () => {
     expect(stats.deliveries.rows).toEqual([
       expect.objectContaining({
         emailPurpose: 'preview_followup',
-        emailTotal: 2,
+        emailTotal: 3,
         emailDelivered: 1,
-        emailCancelled: 1,
+        emailCancelled: 2,
         emailCancelledBuilt: 1,
+        emailCancelledUnsubscribed: 1,
       }),
     ]);
     expect(stats.followup.rows).toEqual([
@@ -104,6 +109,6 @@ describe.skipIf(!url)('email stats against Postgres', () => {
       ['@team.easyrender.test'],
       day(60),
     );
-    expect(withTeam.deliveries.rows[0]).toMatchObject({ emailTotal: 3, emailDelivered: 2 });
+    expect(withTeam.deliveries.rows[0]).toMatchObject({ emailTotal: 4, emailDelivered: 2 });
   });
 });
