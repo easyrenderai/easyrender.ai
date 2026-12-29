@@ -15,13 +15,16 @@ export interface CommandSpec {
 
 /**
  * `acceptEdits` covers files only, and a `-p` run has nobody to approve a command, so Claude is
- * refused Blender unless it is named here. Nothing else is allowed.
+ * refused Blender unless it is named here. Nothing else is allowed. Personal settings are left out: a
+ * hook that rewrites commands makes Claude refuse them, and a job has to behave the same everywhere.
  */
 export function buildClaudeArgs(prompt: string, blenderPath: string): string[] {
   return [
     '-p',
     '--model',
     CLAUDE_OPUS_MODEL,
+    '--setting-sources',
+    'project',
     '--permission-mode',
     'acceptEdits',
     '--allowedTools',
@@ -99,6 +102,9 @@ export function buildAgentPrompt(options: {
     `Blender binary: ${blenderPath}`,
     `Target output GLB: ${outputGlbPath}`,
     `Target verification preview PNG: ${previewPath}`,
+    // Claude may run Blender and nothing else, and a chained command counts as all its parts.
+    'Save every script and file in the workspace directory, with your file tools rather than the shell.',
+    `Run Blender as a single plain command: ${blenderPath} --background --python <script>. No cd, pipes, && or other programs.`,
   );
 
   if (request.photoPath) {

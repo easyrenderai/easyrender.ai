@@ -280,7 +280,10 @@ export class LocalStudioRunner {
       }
 
       const producedGlb = this.findProducedGlb(job.workspaceDir, outputGlbPath);
-      const previews = this.findPreviewImages(job.workspaceDir);
+      // The agent's texture files sit next to the preview: show them only when it made no preview.
+      const previews = fs.existsSync(previewPath)
+        ? [previewPath]
+        : this.findPreviewImages(job.workspaceDir);
       job.previewImages = previews;
       if (!producedGlb) throw new Error('No 3D model was produced. The log says why.');
       job.outputGlbPath = producedGlb;
