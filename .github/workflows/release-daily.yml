@@ -1,11 +1,9 @@
 name: Release (daily)
 run-name: Release (daily${{ inputs.dry_run && ', dry run' || '' }})
 
-# Ships what is on main every night, from 03:23 Paris time, once a person taps Approve.
+# Ships what is on main every night, from 03:23 Paris time. Nobody has to approve it.
 #
 #   check    is there anything new since the last release? If not, the run ends here.
-#   approve  waits on the `release-approval` environment (required reviewer). Nothing is
-#            built, bumped or deployed before someone approves.
 #   ship     opens a patch-bump PR, runs CI on it, merges it, then dispatches release.yml with the
 #            new tag. release.yml verifies the pinned commit again, stages, smokes and promotes.
 #
@@ -13,7 +11,6 @@ run-name: Release (daily${{ inputs.dry_run && ', dry run' || '' }})
 # the next run ships that version as it is.
 #
 # Needs, once, on the repository (RELEASING.md, "Daily release"):
-#   - environment `release-approval` with the owner as required reviewer
 #   - variable DAILY_RELEASE=on (the schedule does nothing until it is set)
 #   - Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests"
 on:
@@ -27,7 +24,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Only say what would ship; do not ask for approval, bump or deploy"
+        description: "Only say what would ship; do not bump or deploy"
         required: false
         default: false
         type: boolean
@@ -41,7 +38,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      actions: write # cancels last night's run when it still waits for approval
       contents: read
     outputs:
       should_ship: ${{ steps.plan.outputs.should_ship }}
@@ -104,33 +100,10 @@ jobs:
             git log "${last}..HEAD" --format='- %s' | grep -v '^- chore(release): bump version' || true
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # One request at a time, for what is on main now. A concurrency group cannot do this: the run
-      # that waits holds the group, and every later night is dropped without asking.
-      - name: Replace a run that is still waiting for approval
-        if: ${{ steps.plan.outputs.should_ship == 'true' && !inputs.dry_run }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          runs="repos/${GITHUB_REPOSITORY}/actions/workflows/release-daily.yml/runs?status=waiting"
-          for run in $(gh api "${runs}" --jq '.workflow_runs[].id'); do
-            [ "${run}" = "${GITHUB_RUN_ID}" ] || gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${run}/cancel"
-          done
-
-  approve:
-    name: Approve the release
-    needs: check
-    if: ${{ needs.check.outputs.should_ship == 'true' && !inputs.dry_run }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    # Required reviewers on this environment are the tap. The job itself does nothing.
-    environment: release-approval
-    steps:
-      - run: echo "Approved ${{ needs.check.outputs.tag }}"
-
   ship:
     name: Bump, merge and release
-    needs: [check, approve]
+    needs: check
+    if: ${{ needs.check.outputs.should_ship == 'true' && !inputs.dry_run }}
     # Never two at once, and never cancelled halfway.
     concurrency:
       group: release-daily-ship

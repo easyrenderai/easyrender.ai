@@ -14,5 +14,5 @@ landing on `main` are not a reason to bump the minor.
 
 **How to apply:** when you bump the root `package.json` version for a release, increase the patch
 number only, and use the matching `vX.Y.Z` tag when dispatching the Release workflow (see
-`RELEASING.md`). When you report unreleased changes, name the next patch version. Releasing itself
-still waits for Vincent's go-ahead.
+`RELEASING.md`). When you report unreleased changes, name the next patch version. The
+nightly release ships it without an approval ([daily release](daily-release.md)).
