@@ -12,9 +12,6 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
   # Called by release.yml, which re-verifies the exact commit it is about to ship.
   workflow_call:
-  # Dispatched by release-daily.yml on its bump branch: a push made with GITHUB_TOKEN starts no
-  # workflow, and the ruleset on main needs "CI Gate" on the bump commit.
-  workflow_dispatch:
 
 permissions:
   contents: read
