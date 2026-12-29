@@ -1,15 +1,16 @@
 ---
 
 name: daily-release
-description: Releases ship nightly at 03:00 Paris after Vincent approves; patch bumps only
+description: Releases ship nightly at 03:00 Paris with no approval; patch bumps only
 type: project
 ---
 
-`release-daily.yml` ships `main` every night at 03:00 Paris time. It waits for an approval on the
-`release-approval` environment, opens and merges a patch-bump PR, then dispatches Release.
+`release-daily.yml` ships `main` every night at 03:00 Paris time. Nobody approves it: it opens
+and merges a patch-bump PR, then dispatches Release.
 
 **Why:** Vincent does not want to pay for a Vercel seat for Jorge, so merges ship without anyone
-needing Vercel access, but he still taps approve before anything goes live (2026-11-30).
+needing Vercel access (2026-11-30). It waited for an approval until 2026-12-29, when Vincent dropped
+release reviewers altogether: do not add one back.
 
 **How to apply:** do not dispatch Release by hand for a routine merge; it ships that night. The
 schedule is off until the repository variable `DAILY_RELEASE` is `on`. Steps and the setup commands

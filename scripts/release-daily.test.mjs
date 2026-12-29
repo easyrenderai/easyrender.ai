@@ -49,7 +49,7 @@ for (const [season, utcOffset] of [
   ['winter', '+0100'],
   ['summer', '+0200'],
 ]) {
-  test(`${season}: exactly one entry a night asks for approval, however late GitHub starts it`, () => {
+  test(`${season}: exactly one entry a night ships, however late GitHub starts it`, () => {
     for (const hour of ['03', '08', '17']) {
       const asked = CRONS.filter((schedule) => ships({ utcOffset, hour, schedule }));
       assert.equal(asked.length, 1, `at ${hour}: ${asked}`);
