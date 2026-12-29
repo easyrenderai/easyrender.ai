@@ -200,6 +200,26 @@ describe('the message files', () => {
     expect(messages.McpLanding.meta.description).not.toMatch(/credit|crédit|[$€]|plan/i);
   });
 
+  // Comparing with en.json misses a text whose English was rewritten later: the old English stays in
+  // the other languages. Words that only exist in English find both kinds. The legal pages are
+  // published in English and Spanish only, and Shopify shows the block name in English everywhere.
+  it.each(['es', 'de', 'fr', 'it', 'pt'] as const)('%s has no text left in English', (locale) => {
+    const leftInEnglish = [...flatten(MESSAGES[locale])]
+      .filter(([key]) => !key.startsWith('Legal.'))
+      .filter(([, value]) =>
+        /\b(the|your|you|with|this|from|and|are|when|which)\b/i.test(
+          value.replace(/View in your room|Pay as you go/g, ''),
+        ),
+      )
+      .map(([key]) => key);
+    expect(leftInEnglish).toEqual([]);
+  });
+
+  it('keeps French punctuation on the line of its word', () => {
+    const breakable = [...flatten(fr)].filter(([, value]) => /« | [;?!»]| :(\s|$)/.test(value));
+    expect(breakable.map(([key]) => key)).toEqual([]);
+  });
+
   it('keeps pt in European Portuguese', () => {
     const text = JSON.stringify(pt);
     expect(text).not.toMatch(/\bvocê\b|\bcelular\b|\bbaixar\b|\bcadastr/i);

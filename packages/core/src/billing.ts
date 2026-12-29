@@ -27,6 +27,7 @@ import {
 import { config } from './config';
 import { grantCredits } from './credits';
 import { AppError } from './errors';
+import { queueCheckoutQuestion } from './feedback-email';
 import { isGoogleMeasurementConfigured } from './google-measurement';
 import { enqueueGooglePurchase, linkGoogleCheckout } from './google-outbox';
 import { currencyForVisitor } from './pricing-context';
@@ -198,6 +199,12 @@ export function checkoutInlineReturn(input: {
   return { path, quality };
 }
 
+/** Plans the question for a buyer who leaves without paying. It can never cost the checkout. */
+const planCheckoutQuestion = (userId: string, locale?: string) =>
+  queueCheckoutQuestion(userId, locale).catch(() =>
+    reportError(new Error('Unable to plan the checkout question email'), { component: 'email' }),
+  );
+
 const devCheckoutUrl = (request: CheckoutRequest) =>
   request.plan === 'payg'
     ? `${config.appUrl()}/api/dev/checkout?plan=payg&credits=${request.credits}`
@@ -350,6 +357,7 @@ export async function createCheckoutDetails(
       ...urls,
     });
     if (!session.url) throw new AppError('Stripe did not return a checkout URL', 502, 'upstream');
+    await planCheckoutQuestion(userId, context.locale);
     return { url: session.url, sessionId: session.id, analytics };
   }
 
@@ -379,6 +387,7 @@ export async function createCheckoutDetails(
     },
   });
   if (!session.url) throw new AppError('Stripe did not return a checkout URL', 502, 'upstream');
+  await planCheckoutQuestion(userId, context.locale);
   return { url: session.url, sessionId: session.id, analytics };
 }
 

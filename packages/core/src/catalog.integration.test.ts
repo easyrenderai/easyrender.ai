@@ -246,6 +246,58 @@ run('catalogue runs (real database)', () => {
     expect((await itemState(userId, 'p2')).state).toBe('drafting');
   });
 
+  it('takes a deleted model off its product, and builds it again when asked', async () => {
+    const catalog = await load();
+    const { deleteRender } = await import('./render-actions');
+    const userId = await newUser(RENDER_CREDITS * 3);
+    const scope = scopeFor(userId);
+    await catalog.submitCatalog(scope, [product(1), product(2)], RENDER_CREDITS * 2);
+    await db().render.updateMany({
+      where: { userId },
+      data: { status: 'ready', glbKey: 'fake:model.glb' },
+    });
+    await catalog.listCatalog(scope);
+    const deleted = await itemState(userId, 'p1');
+    const kept = await itemState(userId, 'p2');
+    expect([deleted.state, kept.state]).toEqual(['ready', 'ready']);
+
+    await deleteRender(userId, deleted.renderId ?? '');
+    await catalog.releaseDeletedModels(scope);
+    const { items, summary } = await catalog.listCatalog(scope);
+    expect(items.find((item) => item.externalId === 'p1')).toMatchObject({
+      state: 'failed',
+      error: 'The render was removed',
+      renderId: null,
+      arUrl: null,
+      qrUrl: null,
+    });
+    expect(items.find((item) => item.externalId === 'p2')).toMatchObject({
+      state: 'ready',
+      renderId: kept.renderId,
+    });
+    expect(summary).toMatchObject({ ready: 1, failed: 1 });
+
+    const again = await catalog.submitCatalog(scope, [product(1), product(2)], RENDER_CREDITS);
+    expect(again).toMatchObject({ queued: 1, skipped: 1 });
+    expect((await itemState(userId, 'p1')).renderId).not.toBe(deleted.renderId);
+  });
+
+  it("leaves another account's products alone when it clears deleted models", async () => {
+    const catalog = await load();
+    const { deleteRender } = await import('./render-actions');
+    const a = await newUser(RENDER_CREDITS);
+    const b = await newUser(RENDER_CREDITS);
+    await catalog.submitCatalog(scopeFor(a), [product(1)], RENDER_CREDITS);
+    await db().render.updateMany({
+      where: { userId: a },
+      data: { status: 'ready', glbKey: 'fake:model.glb' },
+    });
+    await catalog.listCatalog(scopeFor(a));
+    await deleteRender(a, (await itemState(a, 'p1')).renderId ?? '');
+    await catalog.releaseDeletedModels(scopeFor(b));
+    expect((await itemState(a, 'p1')).state).toBe('ready');
+  });
+
   it("keeps one account's stores and products apart", async () => {
     const catalog = await load();
     const a = await newUser(RENDER_CREDITS);

@@ -71,6 +71,19 @@ export function resendConfig(): ResendConfig | null {
     return null;
   }
 }
+/**
+ * Who a personal email to a customer comes from. Resend only sends from its verified domain, so
+ * the address can differ from the reply mailbox, which also gets a blind copy of what the admin sends.
+ */
+export function outreachSender(
+  env: Record<string, string | undefined> = process.env,
+): { from: string; replyTo: string } | null {
+  const from = env.OUTREACH_EMAIL_FROM?.trim() ?? '';
+  const replyTo = env.OUTREACH_EMAIL_REPLY_TO?.trim() ?? '';
+  if (!from.includes('@') || !replyTo.includes('@') || /[\r\n]/.test(from + replyTo)) return null;
+  return { from, replyTo };
+}
+
 export function mailingConfig(): MailingConfig | null {
   const config = resendConfig();
   const secret = process.env.EMAIL_TOKEN_SECRET ?? '';

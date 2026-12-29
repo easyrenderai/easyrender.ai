@@ -44,6 +44,8 @@ describe('mail token privacy', () => {
   it('recognizes only token action routes', () => {
     expect(isMailingTokenLocation('https://easyrender.ai/email/confirm?token=private')).toBe(true);
     expect(isMailingTokenLocation('/api/email/unsubscribe?token=private')).toBe(true);
+    expect(isMailingTokenLocation('/email/feedback?token=private')).toBe(true);
+    expect(isMailingTokenLocation('/api/email/feedback?token=private')).toBe(true);
     expect(isMailingTokenLocation('/email/unsubscribe-other')).toBe(false);
     expect(isMailingTokenLocation('/account')).toBe(false);
     expect(isMailingTokenLocation('GET /email/confirm')).toBe(true);
@@ -115,6 +117,7 @@ it('the script the browser runs before the Google tag agrees with the server on 
     'https://easyrender.ai/sign-in?next=%2Fdashboard',
     'https://easyrender.ai/email/confirm?token=x',
     'https://easyrender.ai/email/unsubscribe/abc',
+    'https://easyrender.ai/email/feedback?token=x',
     'https://easyrender.ai/api/email/verify-account',
     'https://easyrender.ai/verify-email',
     'https://easyrender.ai/reset-password?token=x',

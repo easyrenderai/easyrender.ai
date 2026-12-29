@@ -153,52 +153,58 @@ export async function loadEmailStats(range: Range, exclusions: string[], now = n
   const until = new Date(Date.parse(range.end) + FOLLOWUP_DELAY + FOLLOWUP_WINDOW_DAYS * DAY);
   const input = await db().$transaction(
     async (client) => {
-      const [deliveries, previews, builds, purchases, shopify, unsubscribed] = await Promise.all([
-        client.serviceEmailDelivery.findMany({
-          where: { createdAt: { gte: from, lt: new Date(Date.parse(range.end)) } },
-          take: ROW_LIMIT + 1,
-          select: {
-            userId: true,
-            purpose: true,
-            status: true,
-            createdAt: true,
-            acceptedAt: true,
-            firstAttemptAt: true,
-            user: { select: { email: true } },
-          },
-        }),
-        client.render.groupBy({
-          by: ['userId'],
-          where: { userId: { not: null }, previewCompletedAt: { not: null } },
-          _min: { previewCompletedAt: true },
-        }),
-        client.render.findMany({
-          where: {
-            userId: { not: null },
-            status: { in: ['rendering', 'ready'] },
-            createdAt: { lt: until },
-          },
-          take: ROW_LIMIT + 1,
-          select: { userId: true, createdAt: true },
-        }),
-        client.purchase.findMany({
-          where: { status: 'paid', createdAt: { lt: until } },
-          take: ROW_LIMIT + 1,
-          select: { userId: true, paidAt: true, createdAt: true },
-        }),
-        client.shopifyPurchase.findMany({
-          where: { status: 'active', isTest: false, creditedAt: { not: null, lt: until } },
-          take: ROW_LIMIT + 1,
-          select: { userId: true, creditedAt: true },
-        }),
-        client.emailSubscription.findMany({
-          where: { status: { in: ['unsubscribed', 'suppressed'] } },
-          take: ROW_LIMIT + 1,
-          select: { userId: true },
-        }),
-      ]);
+      const [deliveries, previews, builds, purchases, shopify, unsubscribed, refused] =
+        await Promise.all([
+          client.serviceEmailDelivery.findMany({
+            where: { createdAt: { gte: from, lt: new Date(Date.parse(range.end)) } },
+            take: ROW_LIMIT + 1,
+            select: {
+              userId: true,
+              purpose: true,
+              status: true,
+              createdAt: true,
+              acceptedAt: true,
+              firstAttemptAt: true,
+              user: { select: { email: true } },
+            },
+          }),
+          client.render.groupBy({
+            by: ['userId'],
+            where: { userId: { not: null }, previewCompletedAt: { not: null } },
+            _min: { previewCompletedAt: true },
+          }),
+          client.render.findMany({
+            where: {
+              userId: { not: null },
+              status: { in: ['rendering', 'ready'] },
+              createdAt: { lt: until },
+            },
+            take: ROW_LIMIT + 1,
+            select: { userId: true, createdAt: true },
+          }),
+          client.purchase.findMany({
+            where: { status: 'paid', createdAt: { lt: until } },
+            take: ROW_LIMIT + 1,
+            select: { userId: true, paidAt: true, createdAt: true },
+          }),
+          client.shopifyPurchase.findMany({
+            where: { status: 'active', isTest: false, creditedAt: { not: null, lt: until } },
+            take: ROW_LIMIT + 1,
+            select: { userId: true, creditedAt: true },
+          }),
+          client.emailSubscription.findMany({
+            where: { status: { in: ['unsubscribed', 'suppressed'] } },
+            take: ROW_LIMIT + 1,
+            select: { userId: true },
+          }),
+          client.user.findMany({
+            where: { feedbackOptOutAt: { not: null } },
+            take: ROW_LIMIT + 1,
+            select: { id: true },
+          }),
+        ]);
       if (
-        [deliveries, previews, builds, purchases, shopify, unsubscribed].some(
+        [deliveries, previews, builds, purchases, shopify, unsubscribed, refused].some(
           (rows) => rows.length > ROW_LIMIT,
         )
       )
@@ -234,7 +240,10 @@ export async function loadEmailStats(range: Range, exclusions: string[], now = n
             p.creditedAt ? [{ userId: p.userId, at: p.creditedAt }] : [],
           ),
         ],
-        unsubscribed: keep(unsubscribed).map((s) => s.userId),
+        unsubscribed: [
+          ...keep(unsubscribed).map((s) => s.userId),
+          ...keep(refused.map((u) => ({ userId: u.id }))).map((s) => s.userId),
+        ],
       };
     },
     { isolationLevel: 'RepeatableRead' },

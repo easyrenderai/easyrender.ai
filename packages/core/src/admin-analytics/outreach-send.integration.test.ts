@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { db } from '@easyrender/db';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { sendOutreachEmail } from './outreach-send';
+import { outreachAvailable, sendOutreachEmail } from './outreach-send';
 
 const url = process.env.TEST_DATABASE_URL;
 if (url) {
@@ -102,9 +102,29 @@ describe.skipIf(!url)('personal email to a customer', () => {
     const other = await account();
     vi.stubEnv('EMAIL_ALLOWED_RECIPIENTS', 'someone@example.test');
     expect(await sendOutreachEmail({ ...body, userId: other.id }, fetcher)).toBe('blocked');
-    vi.stubEnv('OUTREACH_EMAIL_FROM', '');
+    vi.stubEnv('RESEND_API_KEY', '');
     expect(await sendOutreachEmail({ ...body, userId: other.id }, fetcher)).toBe('unconfigured');
+    expect(outreachAvailable()).toBeNull();
     expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it('uses the sender of the other emails when there is no personal one', async () => {
+    vi.stubEnv('OUTREACH_EMAIL_FROM', '');
+    vi.stubEnv('OUTREACH_EMAIL_REPLY_TO', '');
+    const user = await account();
+    const fetcher = accepted();
+    expect(outreachAvailable()).toEqual({ from: 'Team <hello@send.example.test>' });
+    expect(
+      await sendOutreachEmail(
+        { userId: user.id, adminId: 'admin', subject: 'hola', body: 'texto' },
+        fetcher,
+      ),
+    ).toBe('sent');
+    expect(sent(fetcher).body).toMatchObject({
+      from: 'Team <hello@send.example.test>',
+      bcc: ['hello@example.test'],
+      reply_to: 'hello@example.test',
+    });
   });
 
   it('does not mark the customer contacted when Resend refuses the email', async () => {

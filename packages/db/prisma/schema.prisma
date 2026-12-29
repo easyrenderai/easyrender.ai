@@ -38,6 +38,8 @@ model User {
   subscriptionId     String? @unique
   subscriptionStatus String?
   subscriptionPlan   String?
+  // When the person said they do not want the feedback emails (at sign-up or from one of them).
+  feedbackOptOutAt DateTime?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -856,6 +858,9 @@ model ServiceEmailDelivery {
   locale String @default("en")
   renderId String?
   payloadEncrypted String?
+  // Which rules the text of a feedback email was written with. Null on a sent preview_followup means
+  // the old text, which promised no more emails like it.
+  copyVersion String?
   status String @default("queued")
   attempts Int @default(0)
   firstAttemptAt DateTime?

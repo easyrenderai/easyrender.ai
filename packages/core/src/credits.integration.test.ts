@@ -7,7 +7,7 @@ import {
   topupPricing,
   unitAmountCents,
 } from '@easyrender/harness';
-import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Runs against a real Postgres: set TEST_DATABASE_URL (a scratch database with the schema pushed).
 // Replicate and storage are faked; everything else, including transactions, is the real code.
@@ -67,6 +67,11 @@ run('credits and generation billing (real database)', () => {
     db().render.create({
       data: { userId, sourceKey: 'fake:source.jpg', status: 'preview_ready', ...data },
     });
+
+  // The first import takes seconds on a busy CI machine: keep it out of the first test's time limit.
+  beforeAll(async () => {
+    await load();
+  }, 60_000);
 
   beforeEach(() => {
     process.env.FREE_PREVIEWS_PER_DAY = '2';

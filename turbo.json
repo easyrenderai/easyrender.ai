@@ -62,7 +62,8 @@
         "EMAIL_LEGAL_IDENTITY",
         "EMAIL_ALLOWED_RECIPIENTS",
         "SERVICE_EMAIL_ENABLED",
-        "SERVICE_EMAIL_ENCRYPTION_SECRET"
+        "SERVICE_EMAIL_ENCRYPTION_SECRET",
+        "FEEDBACK_EMAILS_ENABLED"
       ],
       "outputs": [".next/**", "!.next/cache/**"]
     },

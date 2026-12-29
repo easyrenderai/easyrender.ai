@@ -19,6 +19,7 @@ import {
 } from '@easyrender/harness';
 import { captureRender } from './analytics';
 import { config } from './config';
+import { queueFirstModelQuestions, queuePreviewFollowup } from './feedback-email';
 import { finishMaterialFidelity } from './render-fidelity';
 import { storedQuality, withQuality } from './render-quality';
 import { storeViewModel } from './render-view-model';
@@ -41,7 +42,7 @@ import {
 } from './renders-sheet';
 import { recoverSheetTiles } from './renders-tiles';
 import { reportError } from './report';
-import { queuePreviewFollowup, queueRenderServiceEmail } from './service-email';
+import { queueRenderServiceEmail } from './service-email';
 import { getFile, putFile } from './storage';
 
 // A sheet takes ~1 minute and a 3D build ~2: anything still running after this has been lost.
@@ -313,6 +314,14 @@ export async function advance(id: string): Promise<Render | null> {
         if (result.count) await queueRenderServiceEmail(id, tx);
         return result;
       });
+      // A rebuild keeps its first finishing time, so it is never taken for a first model.
+      if (count && !render.completedAt)
+        await queueFirstModelQuestions(id).catch(() =>
+          reportError(new Error('Unable to plan the first model emails'), {
+            renderId: id,
+            component: 'email',
+          }),
+        );
       if (count)
         await captureRender(
           'render_ready',

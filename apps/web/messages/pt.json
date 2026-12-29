@@ -51,15 +51,15 @@
       "signUp": "Criar conta",
       "signIn": "Iniciar sessão",
       "guides": "Guias",
-      "models": "Models",
-      "evals": "Evals",
+      "models": "Modelos",
+      "evals": "Avaliações",
       "cookies": "Cookies e análise",
-      "api": "REST API",
+      "api": "API REST",
       "privacy": "Política de privacidade",
       "terms": "Termos de serviço",
       "editorial": "Equipa editorial",
       "comparisons": "Comparações",
-      "ecommerce": "E-commerce plugins",
+      "ecommerce": "Plugins para e-commerce",
       "viewer": "Visualizador 3D",
       "converter": "Conversor 3D"
     },
@@ -84,7 +84,7 @@
           "body": "Cada modelo que o teu agente criar aparece no teu painel web e na tua biblioteca."
         }
       },
-      "openConnectors": "Abrir os conectores",
+      "openConnectors": "Abrir Ligações",
       "getKey": "Obter a chave de API grátis",
       "worksWith": "Funciona com {clients} e com qualquer cliente MCP."
     },
@@ -251,17 +251,17 @@
     }
   },
   "AgentDemo": {
-    "window": "Your agent · Easy Render MCP",
-    "illustration": "Illustrative conversation and tool sequence. No request runs on this page.",
-    "ask": "Turn this table photo into a 3D model. Show me the preview, then wait for my approval before building.",
-    "approval": "In this example, you instruct your agent to wait for approval. Configure that behavior in your client; the paid tool itself does not enforce a confirmation dialog.",
-    "budget": "Planning a catalogue? Review and approve each object before building its model.",
-    "budgetNote": "A budget example, not a completed batch. Your agent must create and track each render separately. Extra edits and AI-client charges are additional.",
+    "window": "O teu agente · Easy Render MCP",
+    "illustration": "Conversa e sequência de ferramentas ilustrativas. Esta página não executa nenhum pedido.",
+    "ask": "Transforma esta foto de uma mesa num modelo 3D. Mostra-me a pré-visualização e espera pela minha aprovação antes de o gerares.",
+    "approval": "Neste exemplo, dizes ao teu agente para esperar pela tua aprovação. Configura esse comportamento no teu cliente: a ferramenta paga não impõe uma janela de confirmação.",
+    "budget": "Estás a planear um catálogo? Revê e aprova cada objeto antes de gerares o modelo.",
+    "budgetNote": "Exemplo de orçamento, não um lote concluído. O teu agente tem de criar e acompanhar cada render em separado. As edições extra e os custos do cliente de IA são cobrados à parte.",
     "calls": {
-      "create_render": "Submit the product photo and request the free preview.",
-      "get_render": "Poll for the preview and return its link for inspection.",
-      "get_credits": "Check the balance and current full-build credit cost.",
-      "render_3d": "After your approval, request the paid build. Poll get_render until ready, then retrieve the GLB link."
+      "create_render": "Envia a foto de produto e pede a pré-visualização grátis.",
+      "get_render": "Consulta o estado até a pré-visualização estar pronta e devolve o link para a veres.",
+      "get_credits": "Consulta o saldo e o custo atual em créditos de uma geração completa.",
+      "render_3d": "Depois da tua aprovação, pede a geração paga. Consulta get_render até o estado ser ready e obtém o link do GLB."
     }
   },
   "McpSetup": {
@@ -933,8 +933,8 @@
     "home": "Ir para o início"
   },
   "Connectors": {
-    "metaTitle": "Integrações · Easy Render",
-    "title": "Integrações",
+    "metaTitle": "Ligações · Easy Render",
+    "title": "Ligações",
     "description": "Liga o Easy Render aos teus agentes, ferramentas e loja. Os novos modelos ficam na tua biblioteca.",
     "more": "Integrações para lojas",
     "comingSoon": "Disponível em breve",
@@ -1219,15 +1219,16 @@
       "label": "Código de convite",
       "applied": "Convite aplicado",
       "hint": "Não tens de escrever nada. Recebes {credits} créditos quando verificares o teu e-mail."
-    }
+    },
+    "feedbackOptOut": "Não quero receber e-mails pessoais da equipa"
   },
   "OAuth": {
-    "title": "Connect {client} to Easy Render?",
-    "description": "{client} will be able to use Easy Render on your behalf. You will be sent back to {host} afterwards.",
+    "title": "Ligar {client} ao Easy Render?",
+    "description": "{client} vai poder usar o Easy Render em teu nome. Depois voltas a {host}.",
     "can": {
-      "create": "Upload photos and start previews",
-      "read": "Read your renders and their status",
-      "spend": "Build 3D models, which spends your credits"
+      "create": "Carregar fotos e iniciar pré-visualizações",
+      "read": "Consultar os teus renders e o seu estado",
+      "spend": "Criar modelos 3D, o que gasta os teus créditos"
     },
     "trust": {
       "verified": "App verificada",
@@ -1242,11 +1243,11 @@
       "returnsTo": "Serás redirecionado para",
       "approveAnyway": "Permitir mesmo assim"
     },
-    "revoke": "You can disconnect it any time by revoking its key on the Connectors page.",
-    "approve": "Allow access",
-    "deny": "Cancel",
-    "invalidTitle": "This connection request is not valid",
-    "invalidBody": "Go back to the app you came from and try connecting again."
+    "revoke": "Podes terminar a ligação quando quiseres: basta revogar a chave na página Ligações.",
+    "approve": "Permitir acesso",
+    "deny": "Cancelar",
+    "invalidTitle": "Este pedido de ligação não é válido",
+    "invalidBody": "Volta à app de onde vieste e tenta ligar de novo."
   },
   "Studio": {
     "hero": {
@@ -1622,102 +1623,102 @@
     }
   },
   "Models": {
-    "metaTitle": "Models: what Easy Render runs on · Easy Render",
-    "metaDescription": "The three models behind every Easy Render render, the settings they run with and what each step costs in credits. A failed step is refunded.",
-    "breadcrumb": "Models",
-    "home": "Home",
-    "eyebrow": "Models",
-    "title": "The models behind every render",
-    "description": "Three models, one after the other: the first draws a quick draft of your photo from every side for free, the second redraws it at full size when you build, and the third builds the 3D file from those drawings. Here is which, with what settings, and what each step costs.",
+    "metaTitle": "Modelos de IA por trás do Easy Render · Easy Render",
+    "metaDescription": "Os modelos por trás de cada render, as definições que usam e quanto custa cada passo em créditos. Se um passo falhar, devolvemos os créditos.",
+    "breadcrumb": "Modelos",
+    "home": "Início",
+    "eyebrow": "Modelos",
+    "title": "Como o Easy Render transforma a tua foto num modelo 3D",
+    "description": "Primeiro geramos uma pré-visualização grátis a partir de vários ângulos. Se decidires criar o modelo 3D, usamos essas mesmas vistas para criar o ficheiro com texturas.",
     "provider": "Usamos os melhores modelos de imagem e 3D disponíveis e mudamos quando surgem melhores.",
-    "stepLabel": "Step {number}",
-    "settingsTitle": "Settings",
+    "stepLabel": "Passo {number}",
+    "settingsTitle": "Definições",
     "sheet": {
-      "title": "Draft sheet",
-      "role": "Draws the object from eight sides plus a top view on one 1K sheet, from your photo and a short prompt. It is your free preview: you see it before anything is built.",
+      "title": "Pré-visualização dos ângulos",
+      "role": "Desenha o objeto de oito lados e visto de cima numa só folha 1K, a partir da tua foto e de uma descrição curta. É a tua pré-visualização grátis: podes vê-la antes de se gerar o modelo.",
       "settings": {
-        "output": "Output: one 1K image (PNG)",
-        "prompt": "Prompt: a fixed turnaround brief, plus guidance for the product category and its material"
+        "output": "Resultado: uma imagem 1K (PNG)",
+        "prompt": "Prompt: instruções fixas para as vistas à volta do objeto, mais indicações para a categoria do produto e o seu material"
       }
     },
     "build": {
-      "title": "3D build",
-      "role": "Rebuilds a textured 3D model from your photo and the nine sheet views. The result downloads as GLB and USDZ.",
+      "title": "Geração 3D",
+      "role": "Reconstrói um modelo 3D com texturas a partir da tua foto e das nove vistas da folha. Podes descarregar o resultado em GLB e USDZ.",
       "settings": {
-        "texture": "Texture size: {texture} px",
-        "simplify": "Mesh simplification: {simplify}",
-        "seed": "Fixed random seed"
+        "texture": "Tamanho da textura: {texture} px",
+        "simplify": "Simplificação da malha: {simplify}",
+        "seed": "Semente aleatória fixa"
       }
     },
     "pricing": {
-      "title": "What each step costs",
-      "step": "Step",
-      "credits": "Credits",
-      "price": "Price",
-      "sheet": "Draft sheet",
-      "build": "3D build from the draft sheet",
-      "total": "Full 3D render, draft included",
-      "note": "The draft is free as a daily preview. A credit costs {unit} and never expires. If a step fails, its credits are refunded."
+      "title": "Quanto custa cada passo",
+      "step": "Passo",
+      "credits": "Créditos",
+      "price": "Preço",
+      "sheet": "Pré-visualização inicial (dentro do teu limite)",
+      "build": "Modelo 3D com texturas, a partir da pré-visualização",
+      "total": "Processo completo, da foto ao 3D",
+      "note": "A pré-visualização inicial não gasta créditos dentro do teu limite. A geração paga transforma essa mesma folha no modelo 3D, por isso nada é desenhado duas vezes. Voltar a desenhar a folha ou gerar a partir de um conjunto de vistas de produto pode ter outro custo: vê os créditos indicados em cada ação. Um crédito custa {unit}. Se uma geração falhar, os créditos são devolvidos."
     },
     "change": {
-      "title": "What can change",
-      "body": "Prompts and model settings can be tuned without a release. The models and their prices are fixed in the app, so the credits on the button are what you pay."
+      "title": "O que pode mudar",
+      "body": "Os prompts e as definições dos modelos podem ser afinados sem lançar uma nova versão. Os modelos e os seus preços estão fixos na aplicação, por isso pagas exatamente os créditos que vês no botão."
     },
-    "cta": "See how renders are checked"
+    "cta": "Ver como verificamos os modelos 3D"
   },
   "Evals": {
-    "metaTitle": "Evals: how renders are checked · Easy Render",
-    "metaDescription": "How Easy Render scores its own renders: the five criteria, the checks that run on every render, and the results of each published run.",
-    "breadcrumb": "Evals",
-    "home": "Home",
-    "eyebrow": "Evals",
-    "title": "How we check renders",
-    "description": "Every render passes automatic checks before it is stored. Separately, a run renders a golden set of product photos and scores them against five criteria, so a change to a prompt or a model shows up as a number.",
+    "metaTitle": "Avaliações: como verificamos os renders · Easy Render",
+    "metaDescription": "Como o Easy Render avalia os seus próprios renders: os cinco critérios, as verificações feitas em cada render e os resultados de cada avaliação publicada.",
+    "breadcrumb": "Avaliações",
+    "home": "Início",
+    "eyebrow": "Avaliações",
+    "title": "Como verificamos os modelos 3D",
+    "description": "Todos os renders passam por verificações automáticas. Em testes à parte, usamos um conjunto de fotos de produto de referência para medir como as alterações afetam cinco critérios de qualidade.",
     "checks": {
-      "title": "Checked on every render",
-      "description": "These checks already run in production. A render that fails one is not delivered, and its credits are refunded.",
-      "photo": "Photo: at least {min} px on the short side, under {max} px on the long side, no wider than {aspect}:1 and not a flat colour. It is rejected before any model runs, so it costs nothing.",
-      "sheet": "Sheet: at least {side} px, the object visible in at least {cells} of the 9 cells, and no more than {repeats} of the 8 turnaround views repeated.",
-      "file": "3D file: a complete GLB (binary glTF, version 2) of more than {kb} KB."
+      "title": "Verificado em cada render",
+      "description": "Estas verificações já funcionam em produção. Um render que falhe alguma delas não é entregue e os créditos são devolvidos.",
+      "photo": "Foto: pelo menos {min} px no lado menor, menos de {max} px no lado maior, proporção máxima de {aspect}:1 e sem ser uma cor lisa. É rejeitada antes de qualquer modelo ser executado, por isso não custa nada.",
+      "sheet": "Folha: pelo menos {side} px, com o objeto visível em pelo menos {cells} das 9 células e, das 8 vistas à volta do objeto, não mais de {repeats} repetidas.",
+      "file": "Ficheiro 3D: um GLB completo (glTF binário, versão 2) com mais de {kb} KB."
     },
     "criteria": {
-      "title": "What a run scores",
-      "description": "Each photo of the golden set is rendered with the live pipeline and scored on five criteria, pass or fail.",
+      "title": "O que avaliamos",
+      "description": "Geramos um modelo a partir de cada foto de referência, com o mesmo processo usado em produção, e registamos se cumpre ou não cada critério.",
       "shape": {
-        "title": "Shape and proportions",
-        "description": "The model keeps the shape, proportions and parts of the photographed object, with nothing added or removed."
+        "title": "Forma e proporções",
+        "description": "O modelo mantém a forma, as proporções e as peças do objeto fotografado, sem nada a mais nem a menos."
       },
       "views": {
-        "title": "Eight different views",
-        "description": "The eight turnaround views of the sheet are different pictures, and the object is in every cell."
+        "title": "Oito vistas diferentes",
+        "description": "As oito vistas à volta do objeto são imagens diferentes e o objeto aparece em todas as células da folha."
       },
       "material": {
-        "title": "Material realism",
-        "description": "The object looks makeable in its material: stone cut or carved and never bent, wood with the grain along each part, metal tube bending in smooth arcs."
+        "title": "Realismo do material",
+        "description": "O objeto parece possível de fabricar no seu material: a pedra é cortada ou esculpida e nunca dobrada, a madeira tem o veio ao longo de cada peça e o tubo metálico curva em arcos suaves."
       },
       "finish": {
-        "title": "Colour and finish",
-        "description": "Colour, texture and finish (polished, brushed, matte) match the photo."
+        "title": "Cor e acabamento",
+        "description": "A cor, a textura e o acabamento (polido, escovado, mate) correspondem à foto."
       },
       "file": {
-        "title": "A valid file",
-        "description": "The GLB opens, is complete and passes the file check."
+        "title": "Um ficheiro válido",
+        "description": "O GLB abre, está completo e passa na verificação do ficheiro."
       },
       "methods": {
-        "checks": "Automatic check",
-        "review": "Reviewed against the photo"
+        "checks": "Verificação automática",
+        "review": "Comparado com a foto"
       }
     },
     "results": {
-      "title": "Results",
-      "emptyTitle": "No run published yet",
-      "emptyBody": "The first run is published here. Until then this page shows no scores, and none are made up.",
-      "photos": "{photos} photos",
-      "overall": "Overall pass rate",
-      "passed": "{passed} of {total}",
-      "report": "Full report"
+      "title": "Resultados",
+      "emptyTitle": "Ainda não há resultados publicados",
+      "emptyBody": "Vamos publicar aqui os resultados do nosso primeiro teste.",
+      "photos": "{photos} fotos",
+      "overall": "Taxa de aprovação global",
+      "passed": "{passed} de {total}",
+      "report": "Relatório completo"
     },
-    "cta": "See the models behind a render"
+    "cta": "Ver os modelos por trás de um render"
   },
   "Analytics": {
     "title": "Cookies e análise",
@@ -2255,253 +2256,253 @@
   },
   "McpLanding": {
     "meta": {
-      "title": "Image to 3D MCP server for AI agents · Easy Render",
-      "description": "Connect Claude, Cursor or VS Code to Easy Render. Turn product photos into 3D models through MCP: review the free preview and download the GLB when ready."
+      "title": "Servidor MCP: imagem para 3D com agentes de IA · Easy Render",
+      "description": "Liga o Claude, o Cursor ou o VS Code ao Easy Render e transforma fotos de produto em modelos 3D por MCP. Revê a pré-visualização grátis e descarrega o GLB."
     },
     "hero": {
-      "title": "Product photos to 3D. From your agent.",
-      "subtitle": "Connect Easy Render through MCP. Give your agent a product photo, review the preview and build a textured GLB without switching to a modeling tool.",
-      "cta": "Connect your agent",
-      "note": "Review the free preview before building the 3D model."
+      "title": "Servidor MCP para agentes de IA: de imagem a 3D",
+      "subtitle": "Dá uma foto de produto ao teu agente. Revê a pré-visualização grátis e aprova os créditos para obteres um GLB com texturas.",
+      "cta": "Ver como ligar o teu agente",
+      "note": "Pré-visualização dos ângulos grátis, dentro do limite da tua conta"
     },
-    "clientsLabel": "Setup guides included for",
+    "clientsLabel": "Com guias de configuração para",
     "intro": {
-      "title": "The product asset your next project needs.",
-      "description": "Work with your own photos, inside the conversation where you are already building.",
+      "title": "O modelo de produto que falta ao teu próximo projeto.",
+      "description": "Trabalha com as tuas próprias fotos, na mesma conversa em que já estás a criar.",
       "catalog": {
-        "title": "Furniture & decor",
-        "body": "Turn a photo of a chair, lamp or decor object into a model you can inspect from every angle."
+        "title": "Mobiliário e decoração",
+        "body": "Transforma a foto de uma cadeira, de um candeeiro ou de uma peça de decoração num modelo que podes ver de todos os ângulos."
       },
       "web": {
-        "title": "Product pages & prototypes",
-        "body": "Ask your coding agent to generate a GLB for the 3D viewer you are building."
+        "title": "Páginas de produto e protótipos",
+        "body": "Estás a criar uma página de produto no Cursor ou no Claude Code? Pede ao agente para gerar um GLB a partir da tua foto de produto, descarregá-lo e usá-lo no visualizador que estás a desenvolver."
       },
       "workflow": {
-        "title": "Repeatable asset workflows",
-        "body": "Use the same tools to create a preview, check its status and retrieve the finished model for each product."
+        "title": "Um processo que podes repetir",
+        "body": "Cria uma tarefa que podes repetir para cada produto: envia a foto, revê a pré-visualização, aprova o custo e obtém o modelo. Os mesmos renders ficam disponíveis na tua biblioteca web."
       }
     },
     "workflow": {
-      "title": "One photo. A preview. Your GLB.",
-      "description": "Your agent calls the tools. You choose when to spend credits.",
+      "title": "Uma foto. Uma pré-visualização. O teu GLB.",
+      "description": "O teu agente chama as ferramentas. Tu decides quando gastar créditos.",
       "photo": {
-        "title": "Send a product photo",
-        "body": "Provide a JPEG, PNG or WebP image. Your agent starts a preview and checks until it is ready."
+        "title": "Envia uma foto de produto",
+        "body": "Fornece uma imagem JPEG, PNG ou WebP. O teu agente inicia a pré-visualização e vai verificando até estar pronta."
       },
       "review": {
-        "title": "Review before the paid build",
-        "body": "Inspect the angle sheet. Ask your agent to check your balance and wait for your approval before calling render_3d."
+        "title": "Revê antes da geração paga",
+        "body": "Revê os ângulos gerados. Pede ao teu agente para consultar pending_credits com get_render e o teu saldo com get_credits. Aprova o valor antes de ele chamar render_3d com max_credits."
       },
       "download": {
-        "title": "Build and retrieve the model",
-        "body": "The build runs asynchronously. Your agent checks the status, then retrieves the GLB with your authenticated connection."
+        "title": "Gera e descarrega o modelo",
+        "body": "A geração corre em segundo plano. O teu agente consulta o estado e depois obtém o GLB através da tua ligação autenticada."
       },
-      "exampleLabel": "Example request to your connected agent",
-      "prompt": "Turn this product photo into a 3D model. Show me the preview and the credit cost first. Wait for my approval before building the GLB. Once it is ready, download the model.",
-      "exampleNote": "Illustrative workflow. Use your own photo; the preview and model are generated when you run the tools.",
-      "toolsLabel": "O fluxo principal da fotografia ao 3D",
+      "exampleLabel": "Exemplo de pedido ao teu agente ligado",
+      "prompt": "Transforma esta foto de produto num modelo 3D. Mostra-me primeiro a pré-visualização e o custo em créditos. Espera pela minha aprovação antes de gerares o GLB. Quando estiver pronto, descarrega o modelo.",
+      "exampleNote": "Exemplo ilustrativo. Usa a tua própria foto: a pré-visualização e o modelo são gerados quando executas as ferramentas.",
+      "toolsLabel": "Processo principal, da foto ao 3D",
       "tools": {
-        "create_render": "Start the angle-sheet preview from a photo.",
-        "get_render": "Check progress and retrieve the result links.",
-        "get_credits": "Read your balance and current build cost.",
-        "render_3d": "Spend credits to build the textured GLB."
+        "create_render": "Inicia a folha de ângulos a partir de uma foto.",
+        "get_render": "Consulta o progresso e obtém os links do resultado.",
+        "get_credits": "Consulta o teu saldo e o preço de referência de uma geração completa.",
+        "render_3d": "Gera o GLB com texturas dentro do limite de créditos aprovado."
       },
-      "limit": "Made for individual objects. Generated geometry is approximate, without guaranteed real-world dimensions or manufacturing precision."
+      "limit": "Pensado para objetos individuais. A geometria gerada é aproximada, sem garantia de medidas reais nem de precisão de fabrico."
     },
     "connect": {
-      "title": "Give your agent a 3D tool.",
-      "description": "Use the Easy Render MCP endpoint with your account. Choose your client below for its setup instructions.",
-      "accountTitle": "Start with your account",
-      "accountBody": "Sign in or create an account to manage your API keys and credits. Use the same account to find your agent’s renders in your library.",
-      "cta": "Open connectors",
-      "endpoint": "MCP endpoint",
-      "security": "Use the sign-in flow where supported, or your own API key. Keep keys in your client configuration, never in shared prompts.",
-      "guide": "Choose your MCP client",
+      "title": "Dá ao teu agente uma ferramenta 3D.",
+      "description": "Usa o endpoint MCP do Easy Render com a tua conta. Escolhe o teu cliente abaixo para veres as instruções de configuração.",
+      "accountTitle": "Começa pela tua conta",
+      "accountBody": "Inicia sessão ou cria uma conta para gerires as tuas chaves de API e os teus créditos. Com essa mesma conta, encontras os renders do teu agente na tua biblioteca.",
+      "cta": "Abrir Ligações",
+      "endpoint": "Endpoint MCP",
+      "security": "No Claude.ai e no Codex podes iniciar sessão com a tua conta. Se a tua configuração usar uma chave de API, cria uma em Ligações e substitui er_your_key. Guarda a chave nas definições do teu cliente.",
+      "guide": "Escolhe o teu cliente MCP",
       "signup": "Criar conta para ligar o meu agente"
     },
     "faq": {
-      "title": "Before you connect",
+      "title": "Antes de ligares",
       "items": {
         "account": {
-          "q": "Do I need an Easy Render account?",
-          "a": "Yes. MCP requests are authenticated and renders belong to your account. The connector setup offers sign-in instructions for Claude and API-key configuration for the other listed clients."
+          "q": "Preciso de uma conta Easy Render?",
+          "a": "Sim. Os pedidos MCP usam a tua conta Easy Render. A configuração abaixo mostra como iniciar sessão com a conta no Claude.ai e no Codex e como usar uma chave de API nas restantes opções."
         },
         "input": {
-          "q": "Can my agent use a local photo?",
+          "q": "O meu agente pode usar uma foto local?",
           "a": "create_render aceita uma única origem da imagem: um URL HTTPS público, dados base64 sem prefixo ou um upload_id de um carregamento autenticado. Para uma fotografia local, o cliente tem de conseguir carregar ou codificar o ficheiro. São suportados JPEG, PNG e WebP. As imagens por URL ou carregamento podem ter até 4 MiB; em base64, o limite é de 3 MiB menos 16 KiB de dados de imagem descodificados. O upload_id expira ao fim de uma hora."
         },
         "payment": {
-          "q": "When are credits spent?",
-          "a": "The angle-sheet preview is free, subject to preview limits. render_3d starts the paid build. Ask your agent to call get_credits for the current cost and to request your approval before building. That instruction is part of your agent workflow, not an extra confirmation screen enforced by the MCP server. Failed 3D builds refund their credits."
+          "q": "Quando são gastos os créditos?",
+          "a": "A pré-visualização dos ângulos é grátis dentro do teu limite de utilização. Antes de chamar render_3d, o teu agente deve ler pending_credits em get_render e consultar o teu saldo com get_credits. Pede-lhe que espere pela tua aprovação e que envie o limite aprovado em max_credits. O servidor MCP conta com o cliente para mostrar a confirmação. Se a geração falhar, os créditos são devolvidos."
         },
         "output": {
-          "q": "What does my agent get back?",
-          "a": "The tools return a render ID, status and links to the render page, preview and GLB. Poll get_render until the model is ready before downloading. Private files require authentication; receiving a link does not make a render public."
+          "q": "O que recebe o meu agente?",
+          "a": "As ferramentas devolvem o ID do render, o estado e links para a página do render, a pré-visualização e o GLB. Consulta get_render até o modelo estar pronto e só depois descarrega. Os ficheiros privados exigem autenticação: receber um link não torna o render público."
         },
         "scope": {
-          "q": "Is this a model library or a CAD tool?",
-          "a": "Neither. It generates an approximate model of the object in your photo. It does not provide a library of downloadable assets, exact measurements, manufacturing-ready geometry or automatic publication to your store."
+          "q": "É uma biblioteca de modelos ou uma ferramenta CAD?",
+          "a": "Nem uma coisa nem outra. Gera um modelo aproximado do objeto da tua foto. Não oferece uma biblioteca de modelos para descarregar, medidas exatas, geometria pronta para fabrico nem publicação automática na tua loja."
         },
         "api": {
-          "q": "How is MCP different from a REST API?",
-          "a": "MCP exposes named tools that a compatible agent can discover and call in a conversation. You connect the server in your client instead of writing those tool integrations yourself. This page covers the MCP workflow."
+          "q": "Qual é a diferença entre MCP e uma API REST?",
+          "a": "O MCP expõe ferramentas com nome que um agente compatível consegue descobrir e chamar numa conversa. Ligas o servidor no teu cliente em vez de programares essas integrações. Esta página trata do processo por MCP."
         }
       }
     },
     "closing": {
-      "title": "Bring your next product into the conversation.",
-      "cta": "Connect Easy Render"
+      "title": "Cria a tua primeira pré-visualização com o teu agente",
+      "cta": "Abrir Ligações"
     },
     "skill": {
-      "cta": "Install agent skill",
-      "title": "Give your agent the photo-to-3D workflow.",
-      "description": "Add the Easy Render skill to guide your agent from the first photo to an approved GLB build.",
-      "body": "MCP connects the tools. The skill explains when to preview, how to check the current cost, how to work within your approved budget and how to resume a render after a timeout.",
+      "cta": "Ver como instalar a skill",
+      "title": "Ensina o teu agente a passar da foto ao 3D",
+      "description": "A skill diz ao teu agente quando deve mostrar uma pré-visualização, verificar os créditos e retomar um render. Liga a tua conta por MCP antes de a usares.",
+      "body": "O agente deve mostrar-te as vistas e o custo real restante e, depois, usar o orçamento que aprovares. Se um pedido exceder o tempo limite, o agente consulta o mesmo render antes de tentar de novo.",
       "steps": {
-        "install": "Run the install command from your project and choose a compatible agent.",
-        "connect": "Connect your Easy Render account using the MCP setup above.",
-        "ask": "Attach a product photo and tell your agent what to create and when it may spend credits."
+        "install": "Executa o comando no teu projeto e escolhe um agente compatível.",
+        "connect": "Liga a tua conta Easy Render com a configuração MCP acima.",
+        "ask": "Anexa uma foto de produto e diz ao teu agente o que deve criar e quando pode gastar créditos."
       },
-      "source": "Read the skill on GitHub",
-      "commandLabel": "Install in your project",
-      "copy": "Copy command",
-      "copied": "Copied",
-      "copyError": "Could not copy. Select and copy the command manually.",
-      "requirement": "Requires Node.js/npm for the installer and an Agent Skills-compatible client. Installation adds instructions; it does not connect your account or start a render. You can also copy the skill folder from GitHub.",
-      "exampleLabel": "Try this with your photo",
-      "example": "Use the Easy Render-image-to-3d skill to turn this product photo into a GLB. Show me the preview and cost before spending any credits.",
-      "cost": "The skill is open source under the MIT license. Check the current cost with your agent before approving a build; your AI client may charge separately. Instructions are in English, and the agent can respond in your language."
+      "source": "Ler a skill no GitHub",
+      "commandLabel": "Instalar no teu projeto",
+      "copy": "Copiar comando",
+      "copied": "Copiado",
+      "copyError": "Não foi possível copiar. Seleciona o comando e copia-o manualmente.",
+      "requirement": "O instalador precisa de Node.js e npm. O teu cliente tem de ser compatível com Agent Skills. Também podes copiar a pasta da skill a partir do GitHub. A tua conta Easy Render liga-se em separado.",
+      "exampleLabel": "Experimenta com a tua foto",
+      "example": "Usa a skill easyrender-image-to-3d para transformar esta foto de produto num GLB. Mostra-me a pré-visualização e o custo antes de gastares créditos.",
+      "cost": "A skill é de código aberto, com licença MIT. Consulta o custo atual com o teu agente antes de aprovares uma geração; o teu cliente de IA pode cobrar à parte. As instruções estão em inglês e o agente pode responder no teu idioma."
     }
   },
   "ApiLanding": {
     "meta": {
-      "title": "Image to 3D API for product photos · Easy Render",
-      "description": "Add photo-to-3D generation to your app with the Easy Render REST API. Upload a product image, review the preview, start the paid build and download a textured GLB."
+      "title": "API de imagem para 3D com fotos de produto · Easy Render",
+      "description": "Cria modelos 3D na tua app com a API REST do Easy Render. Carrega uma foto, revê a pré-visualização, inicia a geração paga e descarrega um GLB com texturas."
     },
     "hero": {
-      "title": "Photo to 3D. Built into your app.",
-      "subtitle": "Use the Easy Render REST API to turn product photos into textured GLBs. Your interface, your workflow, with a preview before the paid build.",
-      "cta": "Get your API key",
-      "note": "REST API · Product photo in. GLB out."
+      "title": "API de imagem para 3D com fotos de produto",
+      "subtitle": "Mostra na tua app uma pré-visualização grátis dos ângulos e gera um GLB com texturas quando o utilizador aprovar o custo.",
+      "cta": "Ver como integrar a API",
+      "note": "API REST · Pré-visualização grátis dentro do limite da tua conta"
     },
-    "headerCta": "Get API key",
-    "formatsLabel": "One HTTP workflow",
+    "headerCta": "Integrar a API",
+    "formatsLabel": "Tudo por HTTP",
     "formats": {
-      "auth": "Bearer authentication",
-      "upload": "Multipart upload",
-      "status": "JSON status",
-      "output": "GLB download"
+      "auth": "Autenticação Bearer",
+      "upload": "Envio multipart",
+      "status": "Estado em JSON",
+      "output": "Ficheiro GLB"
     },
     "intro": {
-      "title": "Make 3D generation part of your product.",
-      "description": "Connect your backend to Easy Render and decide how people upload, review and use each model.",
+      "title": "Integra a geração 3D no teu produto.",
+      "description": "Liga o teu backend ao Easy Render e decide como se carrega, revê e usa cada modelo.",
       "catalog": {
-        "title": "Catalog tools",
-        "body": "Add a photo-to-model step to the tools your team uses to prepare product assets."
+        "title": "Ferramentas de catálogo",
+        "body": "Dá à tua equipa de catálogo uma ferramenta para enviar fotos e rever resultados. Guarda o ID de cada render junto do respetivo produto e obtém o GLB quando a geração terminar."
       },
       "app": {
-        "title": "Your own upload experience",
-        "body": "Let users submit a product photo in your app. Your server creates the preview and starts the build when they approve it."
+        "title": "O teu próprio fluxo de envio",
+        "body": "Mantém a tua interface e o teu processo de aprovação. O teu backend envia a foto, devolve a pré-visualização ao utilizador e só inicia a geração paga depois da aprovação."
       },
       "web": {
-        "title": "3D product experiences",
-        "body": "Retrieve a GLB to use in your own product viewer, prototype or asset workflow."
+        "title": "Experiências de produto em 3D",
+        "body": "Descarrega um GLB com texturas para o teu visualizador web ou protótipo. A tua aplicação decide onde guardar o ficheiro e como o mostrar; a publicação na loja fica a cargo da tua integração."
       }
     },
     "workflow": {
-      "title": "You own the experience. We generate the model.",
-      "description": "Three stages, with a clear boundary between the preview and the paid build.",
+      "title": "Tu controlas a experiência. Nós geramos o modelo.",
+      "description": "Três etapas, com uma separação clara entre a pré-visualização e a geração paga.",
       "photo": {
-        "title": "Upload and preview",
-        "body": "Send a JPEG, PNG or WebP file as multipart form data. Keep the returned render ID and check progress."
+        "title": "Envia e pré-visualiza",
+        "body": "Envia um ficheiro JPEG, PNG ou WebP como formulário multipart. Guarda o ID do render que recebes e consulta o progresso."
       },
       "review": {
-        "title": "Approve the build",
-        "body": "Show the preview and credit cost in your UI. Call the build endpoint only when you are ready to spend credits."
+        "title": "Aprova a geração",
+        "body": "Mostra a pré-visualização e o custo em créditos na tua interface. Chama o endpoint de geração só quando quiseres gastar os créditos."
       },
       "download": {
-        "title": "Retrieve the GLB",
-        "body": "Poll for completion from your server, handle failures and download the finished model with your API key."
+        "title": "Obtém o GLB",
+        "body": "Consulta o estado a partir do teu servidor até a geração terminar, trata as falhas e descarrega o modelo concluído com a tua chave de API."
       }
     },
     "connect": {
-      "title": "Start with an API key.",
-      "description": "Create a key in Connectors, then make requests from your backend or terminal.",
-      "accountTitle": "Your account, your credits",
-      "accountBody": "Sign in or create an account to manage API keys, buy credits and find generated models in your library.",
-      "cta": "Get API key",
-      "setupLabel": "Terminal · environment",
-      "setupNote": "Replace er_your_key with your key. Run the examples in the same shell. Keep the key on your server; never put it in browser or mobile client code.",
-      "mcpTitle": "Want to connect an AI agent instead?",
-      "mcpLink": "See the MCP integration",
-      "signup": "Criar conta para obter uma chave API",
+      "title": "Começa com uma chave de API.",
+      "description": "Cria uma chave em Ligações e faz os pedidos a partir do teu backend ou do terminal.",
+      "accountTitle": "A tua conta, os teus créditos",
+      "accountBody": "Inicia sessão ou cria uma conta para gerires chaves de API, comprares créditos e encontrares os modelos gerados na tua biblioteca.",
+      "cta": "Criar uma chave de API",
+      "setupLabel": "Terminal · ambiente",
+      "setupNote": "Substitui er_your_key pela tua chave. Executa os exemplos na mesma sessão do terminal. Guarda a chave no teu servidor e nunca a coloques em código do navegador ou de uma app móvel.",
+      "mcpTitle": "Preferes ligar um agente de IA?",
+      "mcpLink": "Ver a integração MCP",
+      "signup": "Criar conta para obter uma chave de API",
       "curlLink": "Ver exemplos em cURL"
     },
     "examples": {
-      "title": "From the first request to a GLB.",
-      "description": "Copyable cURL examples for the current REST endpoints. Run each stage separately and wait for the required status.",
+      "title": "Do primeiro pedido ao GLB.",
+      "description": "Exemplos em cURL prontos a copiar para os endpoints REST atuais. Executa cada etapa em separado e espera pelo estado necessário.",
       "upload": {
-        "title": "01 · Upload your photo",
-        "body": "Use your own product.jpg. The response includes id, status and renderCredits. The image field is a file, not a JSON image_url.",
+        "title": "01 · Envia a tua foto",
+        "body": "Usa o teu próprio product.jpg. A resposta inclui id, status e renderCredits. O campo image é um ficheiro, não um image_url em JSON.",
         "label": "POST /api/renders"
       },
       "visibility": {
-        "title": "02 · Choose visibility",
-        "body": "O modelo é privado por predefinição. Define isPublic como true apenas se quiseres publicar o modelo concluído na galeria.",
-        "label": "PATCH /api/renders/'{'id'}'"
+        "title": "02 · Guarda o ID do render",
+        "body": "Substitui EASYRENDER_RENDER_ID pelo id da resposta. A pré-visualização e o modelo são privados por predefinição. Para mostrares um modelo concluído na galeria, ativa explicitamente a visibilidade pública.",
+        "label": "Terminal · ID do render"
       },
       "preview": {
-        "title": "03 · Wait for the preview",
-        "body": "Repeat the first request with a delay until status is preview_ready. Then run the second request and inspect preview.webp. Use renderCredits from the JSON response to show the build cost. Stop if status is failed.",
-        "label": "GET status → GET preview"
+        "title": "03 · Espera pela pré-visualização",
+        "body": "Repete o primeiro pedido a intervalos. Quando status for preview_ready e hasSheet for true, descarrega e revê preview.webp. O custo restante é renderCredits menos os créditos já registados neste render, com um mínimo de zero. Interrompe se status for failed.",
+        "label": "GET estado → GET pré-visualização"
       },
       "build": {
-        "title": "04 · Start the paid build",
-        "body": "This request spends credits. Run it only after reviewing the preview, confirming the cost and ensuring your account has enough credits. Your application must implement its own approval step.",
+        "title": "04 · Inicia a geração paga",
+        "body": "Este pedido gasta créditos. Depois de revista a pré-visualização, mostra o custo restante e confirma que há saldo suficiente. Define maxCredits com o valor aprovado na tua app. Se o pedido exceder o tempo limite, consulta o mesmo ID de render antes de tentares de novo.",
         "label": "POST /api/renders/'{'id'}'/render"
       },
       "download": {
-        "title": "05 · Download when ready",
-        "body": "Repeat the status request with a delay until status is ready and hasModel is true. Only then run the download request. A failed status ends the job; failed builds refund their credits.",
-        "label": "GET status → GET model"
+        "title": "05 · Descarrega quando estiver pronto",
+        "body": "Repete o pedido de estado, com um intervalo, até status ser ready e hasModel ser true. Só então executa o pedido para descarregar o modelo. O estado failed termina o processo; se a geração falhar, os créditos são devolvidos.",
+        "label": "GET estado → GET modelo"
       },
-      "copy": "Copy",
-      "copied": "Copied",
-      "copyError": "Clipboard unavailable. Select the code and copy it manually.",
-      "polling": "Use polling with a delay and a timeout in your application. These examples show individual requests, not an automatic retry loop. For HTTP errors, inspect the JSON error and code fields."
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyError": "Área de transferência indisponível. Seleciona o código e copia-o manualmente.",
+      "polling": "Na tua aplicação, consulta o estado com um intervalo e um tempo limite. Estes exemplos mostram pedidos individuais, não um ciclo automático de novas tentativas. Em caso de erro HTTP, vê os campos error e code do JSON."
     },
     "faq": {
-      "title": "Integration details",
+      "title": "Detalhes da integração",
       "items": {
         "input": {
-          "q": "What images can I upload?",
-          "a": "Send a JPEG, PNG or WebP file up to 4 MB in the multipart image field. An optional prompt adds notes about the object. Use a clear photo of one product; image quality checks may reject unsuitable inputs."
+          "q": "Que imagens posso enviar?",
+          "a": "Envia um ficheiro JPEG, PNG ou WebP até 4 MB no campo multipart image. O campo opcional prompt permite juntar notas sobre o objeto. Usa uma foto nítida de um só produto; a verificação de qualidade pode rejeitar imagens inadequadas."
         },
         "auth": {
-          "q": "Where should I use my API key?",
-          "a": "Send it as Authorization: Bearer from your backend. The key authorizes requests for your account, including paid builds. Do not expose it in a frontend bundle, a mobile app or shared example code. Manage and revoke keys in Connectors."
+          "q": "Onde devo usar a minha chave de API?",
+          "a": "Envia-a como Authorization: Bearer a partir do teu backend. A chave autoriza pedidos na tua conta, incluindo gerações pagas. Não a exponhas no código do frontend, numa app móvel nem em exemplos partilhados. Podes gerir e revogar chaves em Ligações."
         },
         "cost": {
-          "q": "How do I check the cost and my balance?",
-          "a": "Render responses include renderCredits, the total credit cost of a 3D build. GET /api/renders returns your library and balance. The preview has an allowance; a POST to the render endpoint starts the paid build. The pricing section below reflects the current plans."
+          "q": "Como consulto o custo e o meu saldo?",
+          "a": "renderCredits é o custo total da geração deste render e credits é o valor já registado. Subtrai credits a renderCredits para saberes quanto falta pagar, com um mínimo de zero. GET /api/renders devolve a biblioteca e o saldo. A pré-visualização dos ângulos é grátis dentro do teu limite."
         },
         "errors": {
-          "q": "How should I handle progress and errors?",
-          "a": "Poll GET /api/renders/'{'id'}' with delays and a timeout. Wait for preview_ready before building and ready before downloading; stop on failed. HTTP 402 means insufficient credits, 409 an invalid build state, 413 an oversized image, 415 an unsupported image type and 429 an exhausted preview allowance. Do not blindly repeat upload or payment requests."
+          "q": "Como devo tratar o progresso e os erros?",
+          "a": "Consulta GET /api/renders/'{'id'}' com um intervalo e um tempo limite. Verifica preview_ready e hasSheet antes de gerares, e ready e hasModel antes de descarregares. Interrompe se o estado for failed. O HTTP 402 indica saldo insuficiente; o 409, um estado incompatível ou um limite de créditos demasiado baixo; o 413, um ficheiro demasiado grande; o 415, um formato não suportado; e o 429, um limite de utilização. Se o tempo limite for excedido, consulta o mesmo render antes de tentares de novo."
         },
         "webhooks": {
-          "q": "Can my application receive a completion webhook?",
-          "a": "The public REST flow shown here uses polling. A customer-configurable completion webhook is not exposed by these endpoints. Use the status response to trigger the next step in your application."
+          "q": "A minha aplicação pode receber um webhook no fim?",
+          "a": "O processo REST público desta página funciona por consulta periódica do estado. Estes endpoints não disponibilizam um webhook de conclusão que possas configurar. Usa a resposta de estado para iniciar o passo seguinte na tua aplicação."
         },
         "scope": {
-          "q": "What kind of model does the API produce?",
-          "a": "A textured GLB representing the object in your photo. Geometry is approximate, without guaranteed real-world dimensions or manufacturing precision. This is generation from your own images, not a model library or a promise of automatic store publishing."
+          "q": "Que tipo de modelo gera a API?",
+          "a": "Um GLB com texturas que representa o objeto da tua foto. A geometria é aproximada, sem garantia de medidas reais nem de precisão de fabrico. Os modelos são gerados a partir das tuas imagens: não é uma biblioteca de modelos nem promete publicação automática na loja."
         }
       }
     },
     "closing": {
-      "title": "Add the next dimension to your product.",
-      "cta": "Get your API key"
+      "title": "Gera um modelo 3D a partir da tua app",
+      "cta": "Criar uma chave de API"
     }
   },
   "Upscale": {
@@ -2515,80 +2516,80 @@
   "IntegrationLanding": {
     "result": {
       "photo": {
-        "label": "Source photo",
+        "label": "Foto original",
         "alt": "Fotografia original de uma mesa retangular de madeira",
-        "body": "One clear image of the object. No 3D file or multi-camera capture required."
+        "body": "Uma imagem nítida do objeto. Não precisas de um ficheiro 3D nem de captar o objeto com várias câmaras."
       },
       "angles": {
-        "label": "Generated angle sheet",
+        "label": "Folha de ângulos gerada",
         "alt": "Nove vistas geradas da mesma mesa de madeira",
-        "body": "See how the object is interpreted from different sides before using the final asset."
+        "body": "Vê como o objeto é interpretado de vários lados antes de usares o modelo final."
       },
       "model": {
-        "label": "Textured GLB",
+        "label": "GLB com texturas",
         "alt": "Modelo 3D interativo gerado da mesa de madeira",
-        "body": "Drag to rotate the model. Download it to inspect in your own 3D viewer.",
+        "body": "Arrasta para rodar o modelo. Descarrega-o para o veres no teu próprio visualizador 3D.",
         "hint": "Arrasta para rodar"
       },
-      "note": "Pre-generated showcase assets, not a live request. This sheet is a finished example; the initial preview is watermarked. Geometry is approximate and unseen surfaces are inferred.",
-      "download": "Download sample GLB",
+      "note": "Exemplo gerado previamente, não um pedido em direto. Esta folha é um resultado final; a pré-visualização inicial tem marca de água. A geometria é aproximada e as superfícies que não se veem na foto são estimadas.",
+      "download": "Descarregar GLB de exemplo",
       "mcp": {
-        "title": "From an agent request to a 3D asset.",
-        "description": "See how a photo moves through the MCP tools, then inspect a real showcase result below."
+        "title": "Do pedido ao agente até ao modelo 3D.",
+        "description": "Vê como uma foto passa pelas ferramentas MCP e, mais abaixo, explora um resultado real da galeria."
       },
       "api": {
-        "title": "From your upload flow to a model response.",
-        "description": "See the application handoff and JSON response, then inspect the source photo, generated angles and downloadable GLB."
+        "title": "Do envio da foto à resposta com o modelo.",
+        "description": "Vê como a aplicação entrega a foto e que JSON recebe. Depois, explora a foto original, os ângulos gerados e o GLB para descarregar."
       },
       "evidence": {
         "title": "O que podes verificar",
-        "provenance": "Estes ficheiros são cópias inalteradas de um render público existente de uma mesa do Easy Render. A fotografia original, a folha de vistas e o GLB pertencem ao mesmo render. É uma amostra já gerada, não uma gravação em direto da API ou do MCP.",
+        "provenance": "Estes ficheiros são cópias inalteradas de um render público existente de uma mesa do Easy Render. A fotografia original, a folha de ângulos e o GLB pertencem ao mesmo render. É uma amostra já gerada, não uma gravação em direto da API ou do MCP.",
         "measurementTitle": "Estado da geração",
         "measurement": "Este exemplo existente não tem uma duração total verificada. Acompanha o estado do teu render para saber quando os ficheiros estão prontos."
       }
     },
     "costs": {
       "api": {
-        "title": "What does the image to 3D API cost?",
-        "description": "Pay for 3D builds with your account credits. API access uses the same credit balance as the web app.",
-        "check": "Read renderCredits in the render response before building; it is the credit cost for that render. Keep approval and spending limits in your application."
+        "title": "Quanto custa a API de imagem para 3D?",
+        "description": "Paga as gerações 3D com os créditos da tua conta. A API usa o mesmo saldo de créditos que a aplicação web.",
+        "check": "Consulta renderCredits e credits na resposta mais recente do render. Pede aprovação para o custo restante e envia esse limite em maxCredits."
       },
       "mcp": {
-        "title": "Review before you build",
-        "description": "The preview is free, subject to your account’s preview limits. Inspect the angles before deciding to build the GLB.",
-        "check": "Ask your agent to check get_credits and wait for your approval before calling render_3d. Your AI client may charge separately."
+        "title": "Revê antes de gerar",
+        "description": "A pré-visualização é grátis, dentro dos limites da tua conta. Verifica os ângulos antes de decidires gerar o GLB.",
+        "check": "Pede ao teu agente para ler pending_credits com get_render, consultar o teu saldo com get_credits e esperar pela tua aprovação antes de gerar. O teu cliente de IA pode cobrar à parte."
       },
       "preview": {
-        "label": "Angle-sheet preview",
-        "body": "No credits charged, subject to your account’s preview allowance. Review the preview before the paid build."
+        "label": "Pré-visualização dos ângulos",
+        "body": "Não gasta créditos, dentro do limite de pré-visualizações da tua conta. Revê-a antes da geração paga."
       },
       "build": {
-        "label": "Per full 3D build · pay as you go",
-        "body": "{credits} credits for the textured GLB, built from your preview sheet. This is the full photo-to-3D workflow."
+        "label": "Por geração 3D completa · pagamento por utilização",
+        "body": "{credits} créditos pelo GLB com texturas, criado a partir da tua folha de pré-visualização. Inclui todo o processo, da foto ao 3D."
       },
       "access": {
-        "label": "API & MCP access",
-        "value": "Included",
-        "body": "Use your account and credits through either integration. No separate connector fee."
+        "label": "Acesso por API e MCP",
+        "value": "Incluído",
+        "body": "Usa a tua conta e os teus créditos em qualquer uma das integrações. Sem custo adicional pela ligação."
       },
       "estimate": {
-        "title": "Budget example: {count} full builds",
-        "body": "{credits} credits = {price} at the pay-as-you-go rate of {unit} per credit. Monthly plans can lower the effective cost per credit."
+        "title": "Exemplo de custo: {count} gerações completas",
+        "body": "{credits} créditos = {price} à tarifa de pagamento por utilização de {unit} por crédito. Os planos mensais podem reduzir o custo efetivo por crédito."
       },
       "start": {
-        "title": "Start without a subscription",
-        "body": "The minimum credit purchase is {credits} credits ({price}). Credits do not expire. Review the total at checkout before paying."
+        "title": "Começa sem subscrição",
+        "body": "A compra mínima é de {credits} créditos ({price}). Os créditos não caducam. Revê o total antes de pagares."
       },
-      "refund": "Failed 3D builds refund their credits. Prices shown use your current currency and pricing offer."
+      "refund": "Se uma geração 3D falhar, os créditos são devolvidos. Os preços apresentados correspondem à tua moeda e à oferta atual."
     },
     "apiDemo": {
-      "title": "Your application · Easy Render REST API",
-      "illustration": "Illustrative application flow and partial JSON response. No upload or paid request runs here.",
+      "title": "A tua aplicação · API REST do Easy Render",
+      "illustration": "Processo da aplicação e resposta JSON parcial, a título ilustrativo. Aqui não se envia nenhuma foto nem se faz nenhum pedido pago.",
       "photoAlt": "Fotografia de mesa usada como exemplo de carregamento",
-      "upload": "Product photo received",
-      "flow": "Your backend sends the photo to POST /api/renders. Show the preview, display the returned cost and let the user approve the paid build. Poll the render status to retrieve the finished model.",
-      "cost": "Use the render’s current renderCredits field before building; the cost can change when a finished sheet is reused. Keep the API key on your server.",
-      "response": "Partial response after a full build has finished; sample ID, not a live render."
+      "upload": "Foto de produto recebida",
+      "flow": "O teu backend envia a foto para POST /api/renders. Mostra a pré-visualização e o custo devolvido e deixa o utilizador aprovar a geração paga. Consulta o estado do render para obteres o modelo concluído.",
+      "cost": "Usa os valores mais recentes de renderCredits e credits para calculares o que falta pagar. Usa maxCredits para limitares o gasto e guarda a chave de API no teu servidor.",
+      "response": "Resposta parcial com um ID de exemplo, não um render em direto. credits mostra os créditos registados nesse render."
     },
     "examples": {
       "title": "Executa o exemplo completo",
@@ -2612,6 +2613,7 @@
     },
     "privacy": {
       "title": "Política de privacidade",
+      "updated": "Última atualização: 28 de dezembro de 2026",
       "metaTitle": "Política de privacidade · Easy Render",
       "metaDescription": "Política de privacidade — easyrender.ai. O texto jurídico abaixo é disponibilizado em inglês.",
       "intro": "This policy explains how easyrender.ai handles personal data when you use our website, apps, API and MCP tools to turn a photo into a 3D model. MRRAMOS INMUEBLES SL, the Spanish company identified above, is the data controller. Applicable data protection laws include the EU General Data Protection Regulation (GDPR), Spanish Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights (LOPDGDD) and, where applicable to UK users, the UK GDPR. Contact info@easyrender.ai about privacy or your rights.",
@@ -2622,7 +2624,7 @@
         },
         "purposes": {
           "title": "2. Purposes and legal bases",
-          "body": "The contract, legal obligation, legitimate interests and consent bases described below apply under the EU GDPR and Spanish Organic Law 3/2018 (LOPDGDD), and under the UK GDPR where it applies. We use account, upload and transaction data to provide the service you request, generate and deliver files, manage credits and subscriptions, and answer service requests (performance of a contract or steps requested before entering one). We retain required billing records and respond to valid legal demands to meet legal obligations. We use proportionate security, abuse prevention, diagnostics and cookieless product measurement for our legitimate interests in protecting and improving the service; you may object to processing based on those interests. Optional analytics use consent where required, including in the EEA. Where local law permits analytics without prior consent, we rely on legitimate interests and offer a rejection control. We do not use your data for decisions that produce legal or similarly significant effects solely through automated processing."
+          "body": "The contract, legal obligation, legitimate interests and consent bases described below apply under the EU GDPR and Spanish Organic Law 3/2018 (LOPDGDD), and under the UK GDPR where it applies. We use account, upload and transaction data to provide the service you request, generate and deliver files, manage credits and subscriptions, and answer service requests (performance of a contract or steps requested before entering one). We retain required billing records and respond to valid legal demands to meet legal obligations. We use proportionate security, abuse prevention, diagnostics and cookieless product measurement for our legitimate interests in protecting and improving the service; you may object to processing based on those interests. We may also email account holders to ask about their experience with the service or help them use it, for our legitimate interest in improving it and supporting the people who use it; you can refuse when you create your account and in every one of those emails. Optional analytics use consent where required, including in the EEA. Where local law permits analytics without prior consent, we rely on legitimate interests and offer a rejection control. We do not use your data for decisions that produce legal or similarly significant effects solely through automated processing."
         },
         "public": {
           "title": "3. Uploads, AI processing and public models",
@@ -2630,7 +2632,7 @@
         },
         "providers": {
           "title": "4. Service providers and other recipients",
-          "body": "We use Vercel for hosting, Neon/Postgres for account and application data, AWS S3 and CloudFront for file storage and delivery, Better Auth software and its hosted dashboard for authentication administration, Stripe for payments and subscriptions, Replicate and the AI model providers used by the rendering pipeline for image and model processing, PostHog EU for product measurement, Google Analytics 4 for optional analytics, and Sentry for error monitoring where enabled. Google also receives authentication data if you choose Google sign-in. Providers receive the data needed for their role and act as processors where applicable; payment and identity providers may also act as independent controllers for their own legal or security purposes. We may disclose necessary information to professional advisers, authorities when legally required, or a successor in a business transfer subject to applicable safeguards. We do not sell personal data."
+          "body": "We use Vercel for hosting, Neon/Postgres for account and application data, AWS S3 and CloudFront for file storage and delivery, Better Auth software and its hosted dashboard for authentication administration, Stripe for payments and subscriptions, Resend for sending email, Replicate and the AI model providers used by the rendering pipeline for image and model processing, PostHog EU for product measurement, Google Analytics 4 for optional analytics, and Sentry for error monitoring where enabled. Google also receives authentication data if you choose Google sign-in. Providers receive the data needed for their role and act as processors where applicable; payment and identity providers may also act as independent controllers for their own legal or security purposes. We may disclose necessary information to professional advisers, authorities when legally required, or a successor in a business transfer subject to applicable safeguards. We do not sell personal data."
         },
         "transfers": {
           "title": "5. International transfers",
@@ -2786,168 +2788,168 @@
   },
   "EcommerceLanding": {
     "meta": {
-      "title": "3D e RA para e-commerce · Easy Render",
-      "description": "Add a View in your room button to your product pages. Easy Render turns your catalogue photos into 3D models that shoppers open in AR, on Shopify, WooCommerce, PrestaShop or any other store."
+      "title": "Modelos 3D e RA para lojas online · Easy Render",
+      "description": "Transforma fotos de produto em modelos 3D e adiciona um botão de realidade aumentada e um código QR à tua loja: Shopify, WooCommerce, PrestaShop ou outra."
     },
     "breadcrumb": "E-commerce",
-    "home": "Home",
+    "home": "Início",
     "hero": {
       "eyebrow": "E-commerce",
-      "title": "A View in your room button on every product page.",
-      "subtitle": "Easy Render turns the photos already in your catalogue into 3D models and adds an AR button and a QR code to each product page. Choose your platform to see how it is set up."
+      "title": "Modelos 3D e realidade aumentada para a tua loja online",
+      "subtitle": "Transforma as fotos do teu catálogo em modelos 3D. Adiciona o botão «Ver na tua casa» e um código QR aos produtos com modelo pronto. Escolhe a tua plataforma para veres como se configura."
     },
     "picker": {
-      "label": "Choose your store platform",
-      "manageKeys": "Manage API keys"
+      "label": "Escolhe a plataforma da tua loja",
+      "manageKeys": "Gerir chaves de API"
     },
     "platforms": {
       "shopify": {
         "name": "Shopify",
-        "title": "Easy Render for Shopify",
+        "title": "Easy Render para Shopify",
         "steps": {
-          "one": "Install the app",
-          "two": "Connect your Easy Render account",
-          "three": "Generate the catalogue",
-          "four": "Add the block to your theme"
+          "one": "Pede o link de instalação",
+          "two": "Liga a tua conta Easy Render",
+          "three": "Cria modelos 3D a partir das fotos dos teus produtos",
+          "four": "Adiciona o bloco ao teu tema"
         },
-        "path": "Online Store › Themes › Customize › Product › Add block",
-        "cta": "Ask for the Shopify app",
-        "secondary": "Create your account",
-        "note": "Installed from a link we send you; not in the Shopify App Store yet. Needs an Online Store 2.0 theme."
+        "path": "Loja online › Temas › Personalizar › Produto › Adicionar bloco",
+        "cta": "Marcar chamada sobre a app Shopify",
+        "secondary": "Pré-visualização grátis",
+        "note": "O acesso à app Shopify é por convite. Na chamada, confirmamos a disponibilidade e ajudamos-te a obter o link de instalação. É necessário um tema Online Store 2.0."
       },
       "woocommerce": {
         "name": "WooCommerce",
-        "title": "Easy Render for WooCommerce",
+        "title": "Easy Render para WooCommerce",
         "steps": {
           "one": "Descarrega o plugin e carrega-o",
           "two": "Liga a tua loja com um botão",
           "three": "Cria modelos 3D a partir das fotos dos teus produtos",
           "four": "O botão aparece quando um modelo está pronto"
         },
-        "path": "WooCommerce › 3D & AR",
-        "cta": "Download the WooCommerce plugin",
+        "path": "WooCommerce › 3D e RA",
+        "cta": "Descarregar o plugin para WooCommerce",
         "secondary": "Criar uma conta grátis",
-        "note": "Upload the ZIP in WordPress under Plugins › Add New › Upload Plugin. Start with one product or the whole catalogue. Requires WooCommerce, WordPress 6.0 or later, PHP 7.4 or later and product photos served over HTTPS."
+        "note": "Carrega o ZIP no WordPress em Plugins › Adicionar plugin › Carregar plugin. Começa com um produto ou com o catálogo completo. Requer WooCommerce, WordPress 6.0 ou posterior, PHP 7.4 ou posterior e fotos de produto acessíveis por HTTPS."
       },
       "prestashop": {
         "name": "PrestaShop",
-        "title": "Easy Render for PrestaShop",
+        "title": "Easy Render para PrestaShop",
         "steps": {
           "one": "Descarrega o módulo e carrega-o",
           "two": "Liga a tua loja com um botão",
           "three": "Cria modelos 3D a partir das fotos dos teus produtos",
           "four": "O botão aparece quando um modelo está pronto"
         },
-        "path": "Modules › Module Manager › Easy Render 3D & AR › Configure",
-        "cta": "Download the PrestaShop module",
+        "path": "Módulos › Gestor de módulos › Modelos 3D e RA de produtos › Configurar",
+        "cta": "Descarregar o módulo para PrestaShop",
         "secondary": "Criar uma conta grátis",
-        "note": "Upload the ZIP in PrestaShop under Modules › Module Manager › Upload a module. Start with one product or the whole catalogue. Requires PrestaShop 1.7.7 or later (including 8.x) and product photos served over HTTPS."
+        "note": "Carrega o ZIP no PrestaShop em Módulos › Gestor de módulos › Enviar um módulo. Começa com um produto ou com o catálogo completo. Requer PrestaShop 1.7.7 ou posterior (incluindo 8.x) e fotos de produto acessíveis por HTTPS."
       },
       "tiendanube": {
         "name": "Tiendanube",
-        "title": "Easy Render for Tiendanube",
+        "title": "Easy Render para Tiendanube",
         "steps": {
-          "one": "Create your account",
-          "two": "Turn your products into 3D",
-          "three": "Copy the model id",
-          "four": "Paste it in the product description"
+          "one": "Começa com uma pré-visualização grátis",
+          "two": "Cria e publica o modelo 3D",
+          "three": "Substitui o marcador pelo ID do teu modelo",
+          "four": "Cola o HTML na descrição do produto"
         },
-        "path": "Products › Edit › Description › HTML",
-        "cta": "Create your account",
-        "secondary": "Ask for a Tiendanube app",
-        "note": "There is no Tiendanube app yet: the button is two lines of HTML pasted into each product’s description or into your theme. The model has to be public or shared by link."
+        "path": "Produtos › Editar › Descrição › HTML",
+        "cta": "Pré-visualização grátis",
+        "secondary": "Marcar chamada sobre a Tiendanube",
+        "note": "Adiciona o botão com HTML na descrição do produto ou no tema. Esta configuração usa um modelo público ou partilhado por link e funciona sem uma app nativa da Tiendanube."
       },
       "other": {
-        "name": "Other platform",
-        "title": "Easy Render on any other store",
+        "name": "Outra plataforma",
+        "title": "Easy Render em qualquer outra loja",
         "steps": {
-          "one": "Create your account",
-          "two": "Turn your products into 3D",
-          "three": "Copy the model id",
-          "four": "Paste the button"
+          "one": "Começa com uma pré-visualização grátis",
+          "two": "Cria e publica o modelo 3D",
+          "three": "Substitui o marcador pelo ID do teu modelo",
+          "four": "Cola o HTML na tua página de produto"
         },
-        "path": "Your product template",
-        "cta": "Create your API key",
-        "secondary": "REST API guide",
-        "note": "Works on Magento, BigCommerce, Wix, Squarespace or a custom store. The model has to be public or shared by link."
+        "path": "O teu template de produto",
+        "cta": "Pré-visualização grátis",
+        "secondary": "Automatizar com a API REST",
+        "note": "Usa o HTML em plataformas que permitam código personalizado nas páginas de produto. O modelo tem de ser público ou partilhado por link. Só precisas de uma chave de API para automatizar."
       }
     },
     "snippet": {
-      "label": "Product template (HTML)",
-      "copy": "Copy",
-      "copied": "Copied",
-      "error": "Could not copy",
-      "placeholder": "YOUR_MODEL_ID"
+      "label": "Template de produto (HTML)",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "error": "Não foi possível copiar",
+      "placeholder": "ID_DO_TEU_MODELO"
     },
     "mock": {
-      "adminLabel": "In your admin",
-      "generate": "Generate 3D for {count} products ({credits} credits)",
-      "storeLabel": "On your product page",
-      "domain": "yourstore.com",
-      "productName": "Oak side table",
-      "productMeta": "Solid oak · In stock",
-      "addToCart": "Add to cart",
-      "added": "Added by Easy Render",
-      "button": "View in your room",
-      "qrCaption": "Scan with your phone to see it in your room",
-      "qrAlt": "QR code that opens this table in AR on a phone",
-      "photoAlt": "Product photo of an oak side table",
-      "live": "Live demo: the button and the QR code open a real model."
+      "adminLabel": "Na administração",
+      "generate": "Gerar 3D para {count} produtos ({credits} créditos)",
+      "storeLabel": "Na tua página de produto",
+      "domain": "atualoja.pt",
+      "productName": "Mesa de apoio em carvalho",
+      "productMeta": "Carvalho maciço · Em stock",
+      "addToCart": "Adicionar ao carrinho",
+      "added": "Adicionado pelo Easy Render",
+      "button": "Ver na tua casa",
+      "qrCaption": "Lê com o telemóvel para ver o produto na tua casa",
+      "qrAlt": "Código QR que abre esta mesa em realidade aumentada no telemóvel",
+      "photoAlt": "Foto de produto de uma mesa de apoio em carvalho",
+      "live": "Experimenta a demo. O botão e o código QR abrem um modelo real."
     },
     "shopper": {
-      "title": "What your shopper sees",
+      "title": "O que veem os teus clientes",
       "phone": {
-        "title": "On a phone: one tap",
-        "body": "The button opens the phone’s own AR viewer. No app to install."
+        "title": "No telemóvel: um toque",
+        "body": "O botão abre o modelo 3D interativo. Em telemóveis compatíveis, os teus clientes podem passar para a realidade aumentada sem instalar nenhuma app."
       },
       "desktop": {
-        "title": "On a computer: a QR code",
-        "body": "The QR code carries the page to the shopper’s phone."
+        "title": "No computador: um código QR",
+        "body": "Os teus clientes podem ler o código QR para abrir o modelo no telemóvel."
       },
       "quiet": {
-        "title": "No model, no button",
-        "body": "Products without a finished model show nothing."
+        "title": "Sem modelo, não há botão",
+        "body": "Os plugins mostram o botão e o código QR quando o produto tem um modelo pronto."
       }
     },
     "faq": {
-      "title": "Questions from store owners",
+      "title": "Perguntas frequentes",
       "items": {
         "photos": {
-          "q": "Which photos does it use?",
-          "a": "The main photo of each product. Products without a photo are skipped and counted on the plugin page, and a photo that cannot be used is reported so you can replace it."
+          "q": "Que fotos são usadas?",
+          "a": "A integração usa a foto principal de cada produto. Ignora os produtos sem uma foto utilizável e mostra quais precisam da tua atenção."
         },
         "cost": {
-          "q": "When am I charged?",
-          "a": "Credits are spent as each 3D model starts building, never before you click. The button shows the total for the run, and a model that fails is refunded."
+          "q": "Quando são gastos os créditos?",
+          "a": "Os créditos são gastos quando cada modelo 3D começa a ser criado, nunca antes de carregares no botão. O botão mostra o total dessa geração e, se um modelo falhar, os créditos são devolvidos."
         },
         "theme": {
-          "q": "Does it change my theme?",
-          "a": "No. On Shopify you add a block in the theme editor and can remove it there. On WooCommerce and PrestaShop the button is added through the platform’s own hooks, without editing theme files."
+          "q": "Isto altera o meu tema?",
+          "a": "Na Shopify, adicionas ou removes o bloco no editor de temas. No WooCommerce e no PrestaShop, o plugin usa as posições que a própria plataforma disponibiliza."
         },
         "devices": {
-          "q": "Which phones can open the AR view?",
-          "a": "iPhones and iPads through Quick Look and Android phones that support Scene Viewer. On a device without AR the page shows the 3D model and the QR code instead."
+          "q": "Que telemóveis abrem a vista em RA?",
+          "a": "Os iPhone e iPad, através do Quick Look, e os telemóveis Android compatíveis com o Scene Viewer. Num dispositivo sem realidade aumentada, a página mostra o modelo 3D e o código QR."
         },
         "accuracy": {
-          "q": "How close is the model to the real product?",
-          "a": "O modelo parte de uma só fotografia e estima os lados que não se veem. Revê cada modelo antes de o mostrares aos clientes. As medidas são aproximadas até indicares as reais; aí o AR mostra a peça em tamanho real."
+          "q": "O modelo é fiel ao produto real?",
+          "a": "O modelo parte de uma só foto de produto e estima os lados que não se veem. Revê cada modelo antes de o mostrares aos clientes. As medidas são aproximadas até indicares as reais; a partir daí, a realidade aumentada mostra a peça em tamanho real."
         },
         "remove": {
-          "q": "What happens if I uninstall it?",
-          "a": "The button disappears from your product pages and the store’s product list is forgotten. The models stay in your Easy Render account."
+          "q": "O que acontece se o desinstalar?",
+          "a": "O botão desaparece das tuas páginas de produto e a lista de produtos da loja é apagada. Os modelos ficam na tua conta Easy Render."
         }
       }
     },
     "closing": {
-      "title": "Put your catalogue in your shopper’s room.",
-      "cta": "Create your account"
+      "title": "Experimenta o 3D com uma foto do teu catálogo",
+      "cta": "Pré-visualização grátis"
     },
     "cost": {
-      "title": "What it costs",
-      "install": "Plugin and draft preview",
-      "model": "Per 3D model · {credits} credits",
-      "catalogue": "A catalogue of {count} products",
-      "note": "The total is on the button before you click. A model that fails is refunded."
+      "title": "Quanto custa",
+      "install": "Código dos plugins e pré-visualização na web",
+      "model": "Por modelo 3D · {credits} créditos",
+      "catalogue": "Um catálogo de {count} produtos",
+      "note": "Exemplo à tarifa de pagamento por utilização, sem edições opcionais. Os créditos compram-se antecipadamente. O botão de geração mostra o total antes de confirmares e, se um modelo falhar, os créditos são devolvidos."
     },
     "guides": {
       "title": "Guias para lojas"
@@ -3100,25 +3102,71 @@
       "footerReason": "Uma mensagem sobre a tua conta ou projeto Easy Render. Se precisares de ajuda, responde a este e-mail."
     },
     "preview_followup": {
-      "subject": "O que te travou com o teu modelo 3D?",
-      "title": "As tuas vistas continuam guardadas",
-      "preheader": "Uma pergunta rápida: o que te faltou para gerar o modelo?",
-      "body": "Olá, sou o Jorge, da Easy Render.\n\n{seen} Gostava de saber porquê, sem rodeios:\n\n· As vistas não se pareciam o suficiente com o teu produto?\n· O preço?\n· Não sabias bem o que fazer depois com o modelo?\n\nResponde a este e-mail com uma linha. Sou eu que leio.\n\n{category}\n\nAs tuas vistas continuam na tua conta: podes gerar o modelo quando quiseres.\n\nJorge",
-      "seen": "Vi que carregaste uma foto e chegaste a ver as vistas do teu produto, mas não geraste o modelo 3D.",
-      "seenPiece": "Vi que carregaste uma foto {piece} e chegaste a ver as vistas, mas não geraste o modelo 3D.",
-      "action": "Voltar às minhas vistas",
-      "lang": "pt-PT",
-      "footerReason": "Escrevo-te só uma vez, porque começaste este projeto. Não vais receber mais e-mails como este.",
-      "categories": {
-        "general": "O que funciona melhor é uma foto nítida, com a peça inteira, bem iluminada e sobre um fundo liso.",
-        "furniture": "Em mobiliário é o que mais ajuda a vender: com as medidas reais, o teu cliente vê a peça na sala dele, em tamanho real, a partir do telemóvel.",
-        "jewelry": "As joias e os relógios são o mais exigente, porque o metal polido reflete o que está à volta na foto. Com luz difusa fica bastante melhor.",
-        "apparel": "Em roupa e calçado, uma foto a três quartos com a peça inteira costuma dar melhor resultado do que uma de frente.",
-        "bags": "Em malas, uma foto a três quartos que mostre o fole e as alças costuma dar melhor resultado do que uma de frente.",
-        "electronics": "Em eletrónica, se nas vistas apareceu algum botão, porta ou logótipo que o teu produto não tem, diz-me: é exatamente o que mais vigiamos.",
-        "glass": "O que é transparente, como vidro ou garrafas, é o mais difícil para qualquer ferramenta deste tipo. Se as vistas não te convenceram, diz-me e eu digo-te com sinceridade se vale a pena."
-      }
+      "subject": "O que não te convenceu?",
+      "preheader": "Tenho três suspeitas. Diz-me qual é.",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\n{seen}\n\nHouve alguma coisa que não te convenceu. E, em vez de adivinhar, prefiro perguntar-te.\n\nTenho três suspeitas:\n\n1. As vistas não se pareciam com o que carregaste.\n2. Achaste caro.\n3. Não ficou claro para que é que te ia servir.\n\nQual foi? Responde-me só com o número.\n\nE se não for nenhuma das três, melhor ainda. É precisamente essa que me falta.\n\nSou eu que leio e sou eu que te respondo.\n\nJorge",
+      "seen": "Carregaste uma foto, preparámos-te as vistas e a coisa ficou por aí.",
+      "seenPiece": "Carregaste uma foto {piece}, preparámos-te as vistas e a coisa ficou por aí.",
+      "ps": "P.S. As tuas vistas continuam guardadas, caso só te tenha faltado tempo:",
+      "action": "voltar às minhas vistas",
+      "lang": "pt-PT"
+    },
+    "checkout_question": {
+      "subject": "Ficaste a um passo",
+      "preheader": "O que te fez parar?",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\nNo outro dia chegaste à página de pagamento. E foste-te embora.\n\nSe calhar tocou o telefone. Se calhar o cartão estava no outro casaco.\n\nOu se calhar houve alguma coisa que não te soou bem. É isso que eu quero saber.\n\nO que te fez parar?\n\nO preço, uma dúvida, um erro na página, falta de confiança em nós. Seja o que for. Basta-me uma frase, e não precisa de ser simpática.\n\nSe foi uma dúvida, eu esclareço. Se a culpa foi nossa, quero saber hoje e não daqui a seis meses.\n\nJorge",
+      "ps": "P.S. Se foi mesmo o casaco, podes continuar por aqui:",
+      "action": "voltar à Easy Render",
+      "lang": "pt-PT"
+    },
+    "first_model_question": {
+      "subject": "O que fazes na vida?",
+      "preheader": "Fizeste um modelo 3D. Só me falta saber para quê.",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\n{made}\n\nIsso eu sei. O que não sei é para que o querias.\n\nUm modelo 3D serve para ver um candeeiro na tua sala antes de te decidires. Para abrir no Blender. Para mostrar a um cliente. Para pôr num site. São usos que não têm nada a ver uns com os outros, e o que é preciso melhorar muda de um para o outro.\n\nPor isso, duas perguntas:\n\nO que fazes na vida?\nPara que querias o modelo?\n\nE uma terceira, que é a que mais me interessa: saiu como esperavas? Se não, conta-me o que falhou, sem paninhos quentes.\n\nResponde a este e-mail como se escrevesses a alguém que conheces. Sou eu que leio.\n\nJorge",
+      "made": "Há uns dias fizeste o teu primeiro modelo 3D.",
+      "madePiece": "Há uns dias fizeste o modelo 3D {piece}.",
+      "lang": "pt-PT"
+    },
+    "recommend_question": {
+      "subject": "De 0 a 10",
+      "preheader": "Basta-me um número.",
+      "body": "Olá, sou o Jorge, da Easy Render.\n\nHoje é só uma pergunta:\n\nDe 0 a 10, recomendavas a Easy Render a um amigo?\n\nResponde-me com o número e está feito.\n\nSe tiveres mais meio minuto, diz-me o que falta para ser um 10. Uma coisa só: a que mais te irritou ou a que te fez falta.\n\nUm 10 deixa-me bem-disposto o dia todo. Um 4 com um motivo serve-me para a semana inteira.\n\nJorge",
+      "lang": "pt-PT"
+    },
+    "preview_second": {
+      "subject": "Dou uma vista de olhos à tua foto?",
+      "preheader": "Diz-me o que esperavas ver e digo-te o que faria.",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHá uns dias perguntei-te o que não te tinha convencido nas vistas. Às vezes é mais fácil mostrar do que explicar.\n\nPor isso, hoje dou-te uma ajuda. Responde com a foto que carregaste e diz-me o que esperavas ver. Sou eu que a vejo, e digo-te o que faria.\n\nJorge",
+      "lang": "pt-PT"
+    },
+    "checkout_second": {
+      "subject": "Terá sido uma destas?",
+      "preheader": "Três dúvidas, três respostas curtas.",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHá uns dias perguntei-te o que te fez parar na página de pagamento. Terá sido uma destas três?\n\nÉ preciso fazer uma subscrição? Não. Podes comprar créditos uma vez e já está.\n\nCaducam? Não.\n\nE se o modelo não chegar a ser gerado? Devolvemos-te os créditos.\n\nSe foi outra coisa, é essa que me interessa. Conta-me.\n\nJorge",
+      "lang": "pt-PT"
+    },
+    "first_model_second": {
+      "subject": "Pousa-o no chão",
+      "preheader": "O teu modelo, em tua casa. Demora um minuto.",
+      "body": "Olá, sou outra vez o Jorge, da Easy Render.\n\nHoje proponho-te uma coisa.\n\nAbre o teu modelo no telemóvel, toca no botão do cubo e pousa o modelo no chão da tua casa, ou em cima da mesa se for pequeno. Anda à volta dele.\n\nE depois diz-me só isto: é parecido com o verdadeiro?\n\nJorge",
+      "ps": "P.S. O teu modelo está aqui:",
+      "action": "abrir o meu modelo",
+      "lang": "pt-PT"
+    },
+    "footer": {
+      "reason": "Escrevo-te porque tens uma conta na Easy Render.",
+      "unsubscribe": "Não quero mais e-mails como este"
     }
+  },
+  "FeedbackOptOut": {
+    "title": "Deixar de receber estes e-mails",
+    "description": "Carrega no botão e não te enviaremos mais e-mails pessoais. Vais continuar a receber os e-mails sobre a tua conta e os teus modelos.",
+    "button": "Não receber mais e-mails pessoais",
+    "busy": "Um momento…",
+    "done": "Feito. Não te enviaremos mais e-mails pessoais.",
+    "invalidLink": "Esta ligação não é válida. Responde ao e-mail e nós tratamos disso.",
+    "tokenFailed": "Não resultou. Tenta de novo daqui a pouco.",
+    "account": "Ir para a minha conta"
   },
   "ActivationErrors": {
     "unreadable": "Não conseguimos ler esta fotografia. Escolhe outro ficheiro.",
@@ -3542,7 +3590,13 @@
     "reset_password": "Redefinição da palavra-passe",
     "render_ready": "Modelo pronto",
     "render_failed": "Render falhado",
-    "preview_followup": "Acompanhamento da pré-visualização"
+    "preview_followup": "Acompanhamento da pré-visualização",
+    "checkout_question": "Pergunta após um pagamento por concluir",
+    "first_model_question": "Pergunta após o primeiro modelo",
+    "recommend_question": "Pergunta de recomendação",
+    "preview_second": "Segundo e-mail após a pré-visualização",
+    "checkout_second": "Segundo e-mail após um pagamento por concluir",
+    "first_model_second": "Segundo e-mail após o primeiro modelo"
   },
   "ModelFeedback": {
     "title": "O que achaste do teu modelo 3D?",

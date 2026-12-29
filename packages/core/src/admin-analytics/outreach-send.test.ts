@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildOutreachPayload, outreachSender } from './outreach-send';
+import { outreachSender } from '../mailing/transport';
+import { buildOutreachPayload } from './outreach-send';
 
 describe('outreach sender', () => {
   it('needs both addresses and refuses header injection', () => {

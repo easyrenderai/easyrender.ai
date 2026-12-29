@@ -13,7 +13,9 @@ import { config } from './config';
 import { AppError } from './errors';
 import { storedQuality } from './render-quality';
 import { isListed, isShared } from './renders-shared';
+import { reportError } from './report';
 import {
+  clearRenderMetafields,
   decryptToken,
   ensureShop,
   isShopAccount,
@@ -267,6 +269,18 @@ export async function shopifyOverview(
       : [];
   });
   if (finished.length > 0) await writeRenderMetafields(shop, accessToken, finished, fetchImpl);
+
+  // Deleted models come off theirs, unless a new one just took the place. The app opens either way:
+  // the next visit tries again.
+  const rewritten = new Set(finished.map((item) => item.gid));
+  const cleared = listed.flatMap(({ id, gid, renderId }) =>
+    renderId && !byId.get(id)?.renderId && !rewritten.has(gid) ? [gid] : [],
+  );
+  if (cleared.length > 0) {
+    await clearRenderMetafields(shop, accessToken, cleared, fetchImpl).catch((error) =>
+      reportError(error, { stage: 'shopify-clear-metafields' }),
+    );
+  }
 
   const { items, noPhoto } = plan(products, catalogItems);
   const [quote, stages] = await Promise.all([
