@@ -157,6 +157,9 @@ build time (`prisma.config.mjs`).
 
 ### Migrating data from Neon to RDS
 
+This works only when the RDS database is **empty**. If people already use it, go to
+[Backfilling the old Neon data into RDS](#backfilling-the-old-neon-data-into-rds).
+
 ```bash
 # Dump from the old Neon direct URL and restore into the new RDS instance:
 pg_dump --no-owner --no-acl --format=custom "$OLD_NEON_DIRECT_URL" -f easyrender-neon.dump
@@ -166,6 +169,57 @@ rm -f easyrender-neon.dump
 
 Then set both `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in Vercel to the new RDS URL and cut a
 release (`RELEASING.md`). Keep the Neon project untouched until 24 hours after cutover.
+
+### Backfilling the old Neon data into RDS
+
+Use this when RDS went live empty and already has accounts, purchases and renders of its own.
+`packages/db/scripts/backfill-legacy.mjs` copies the old rows and merges the people who signed up
+again. It opens Neon read-only, writes to RDS in one transaction (all or nothing), checks every
+balance before the commit, and does nothing when it runs a second time.
+
+1. Take a manual RDS snapshot. It is the way back once the data is committed.
+2. RDS must have the current schema (any release after the move). Use the **direct** Neon URL, not
+   the pooled one, and run it from a machine the RDS security group accepts.
+3. Put both URLs in the environment without leaving them in the shell history, then simulate:
+
+   ```bash
+   read -rs LEGACY_DATABASE_URL && export LEGACY_DATABASE_URL   # old: Neon
+   read -rs TARGET_DATABASE_URL && export TARGET_DATABASE_URL   # current: RDS
+   bun packages/db/scripts/backfill-legacy.mjs
+   ```
+
+4. Read the report. It has counts, ids and credit amounts only. Each conflict says how to go on: fix
+   it first, or accept the printed outcome with `--accept=<key>`.
+5. Apply it with the same `--accept` flags, at a quiet time:
+
+   ```bash
+   bun packages/db/scripts/backfill-legacy.mjs --write
+   unset LEGACY_DATABASE_URL TARGET_DATABASE_URL
+   ```
+
+   If a customer changes a merged account in those seconds, it stops with error `40001` and writes
+   nothing: run it again.
+6. In Stripe, resend the webhook events that failed from the start of the outage until now. Payments
+   and renewals of old accounts could not find their account. Each one adds its credits only once.
+   Events of a **merged** account still name its old id and keep failing: settle those by hand.
+
+What it decides:
+
+| Subject               | Rule                                                                                                                                                                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Same person           | Same email, ignoring case, or the same Shopify shop. The **new** account id stays and the old rows move to it. An unverified email on either side is a conflict: signing up does not prove that the address is yours                                                     |
+| Credits               | `user.credits` is the balance and `CreditLedger` its history. Both are added up, so the balance is old plus new and matches the ledger. A difference that was already there is reported and carried over                                                                 |
+| Free credits          | Gifts, invites, trials and referral bonuses on both sides are all **kept** and listed by account. Take back a repeated one afterwards if you decide so                                                                                                                   |
+| Account fields        | New: name, email, sign-in methods. Old, when it has them: referral code, first-touch attribution, creation date. Image and Shopify shop: whichever exists                                                                                                                |
+| Stripe                | Customer and subscription move together; a live subscription wins. Two customers, or an old live subscription on a merged account, are conflicts. For the second one, set `metadata.userId` of the subscription to the new id in Stripe, or renewals will add no credits |
+| Emails and events     | Anything waiting to be sent is copied as cancelled or dead, so no cron sends it. Old lesson subscriptions are copied paused (`isPaused`); setting it to false resumes them                                                                                               |
+| Renders still running | Copied as they are. The recovery cron finishes or refunds them, without an email                                                                                                                                                                                         |
+| First model campaign  | Copied paused, so the free offer does not start again by itself                                                                                                                                                                                                          |
+| Not copied            | Sessions, verification links, rate limit windows and used OAuth codes: all short-lived. Everybody signs in again                                                                                                                                                         |
+
+The result is stored in the table `legacy_backfill.run`, with the old and new ids of the merged
+accounts and any value that had to give way. It is outside the schema Prisma manages. Keep it: it
+also tells the script that the work is done.
 
 ## Outputs the app uses
 
