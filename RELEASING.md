@@ -65,7 +65,12 @@ Setup, once (the schedule does nothing until `DAILY_RELEASE` is `on`):
 gh variable set DAILY_RELEASE --body on --repo easyrenderai/easyrender.ai
 ```
 
-Also turn on Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
+The bump PR is opened by a private GitHub App of the organization, `easyrender-release`, installed on this
+repository only, with Contents and Pull requests set to read and write. Its client id is the variable
+`RELEASE_APP_CLIENT_ID` and its private key the secret `RELEASE_APP_PRIVATE_KEY`. The built-in
+`GITHUB_TOKEN` cannot do this: GitHub holds CI on a PR it opens until a person approves the run, and the
+merge is refused meanwhile.
+
 Try it without deploying: `gh workflow run release-daily.yml --repo easyrenderai/easyrender.ai --ref main -f dry_run=true`.
 Skip a night or stop the schedule with `gh variable set DAILY_RELEASE --body off --repo easyrenderai/easyrender.ai`.
 
