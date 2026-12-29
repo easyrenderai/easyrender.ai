@@ -17,6 +17,7 @@ describe('studio-commands', () => {
     expect(args).toContain(CLAUDE_OPUS_MODEL);
     expect(args).toContain('-p');
     expect(args.at(-1)).toBe('Build a wooden table');
+    expect(args[args.indexOf('--setting-sources') + 1]).toBe('project');
     expect(args[args.indexOf('--allowedTools') + 1]).toBe('Bash(/opt/homebrew/bin/blender *)');
   });
 
