@@ -33,8 +33,8 @@ export const AI_CRAWLABLE_NOINDEX_PREFIXES: readonly string[] = ['/try'];
 //
 // AI crawlers are the other way round: several of them do not honour a meta noindex, so the
 // zones that must stay out of answers (gallery, model pages, hub, ad landings, auth) are
-// disallowed for them outright, all but AI_CRAWLABLE_NOINDEX_PREFIXES. A group for a named agent replaces the `*` group for that agent,
-// so it repeats the app and API prefixes.
+// disallowed for them outright, all but AI_CRAWLABLE_NOINDEX_PREFIXES. A group for a named agent
+// replaces the `*` group for that agent, so it repeats the app and API prefixes.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
