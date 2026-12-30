@@ -25,6 +25,7 @@ import {
   enforce,
   extension,
   failureContext,
+  findRender,
   harness,
   isUncertainStart,
   lockRenderActor,
@@ -39,7 +40,7 @@ import { getFile } from './storage';
 // 3D render.
 export async function startSheet(id: string, actor: Actor): Promise<Render> {
   if (!actor.userId) throw new AppError('Sign in to generate an angle sheet', 401, 'sign_in');
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   if (render.sheetKey || render.sheetPredictionId) return render;
   if (render.status !== 'preview_ready') {
@@ -259,7 +260,7 @@ export async function redrawSheet(id: string, actor: Actor, note: string): Promi
   const fix = cleanNote(note);
   if (!fix) throw new AppError('Describe what to fix in the angle sheet', 400, 'empty_note');
   enforce(checkNote(fix), 400);
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   if (render.status !== 'preview_ready' || !render.sheetKey) {
     throw new AppError('This render has no angle sheet to redraw', 409, 'bad_state');

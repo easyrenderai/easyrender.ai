@@ -2,12 +2,12 @@ import { createSign } from 'node:crypto';
 import { InvokeCommand, LambdaClient } from '@aws-sdk/client-lambda';
 import { HeadObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { GetSecretValueCommand, SecretsManagerClient } from '@aws-sdk/client-secrets-manager';
-import { db } from '@easyrender/db';
 import { awsCredentialsProvider } from '@vercel/oidc-aws-credentials-provider';
 import { consumeApiRateLimit } from './api-limits';
 import { AppError, notFound } from './errors';
 import { servedModel } from './render-materials';
 import { type Actor, canAccess } from './renders';
+import { findRender } from './renders-shared';
 import { getFile } from './storage';
 
 // Download a finished render in another 3D format. The stored model is always the GLB; OBJ, FBX
@@ -107,7 +107,7 @@ export async function createModelExport(
       'bad_body',
     );
   }
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   // The same answer for a render that does not exist and one that is someone else's.
   if (!render || !actor.userId || !canAccess(render, actor)) throw notFound();
   if (render.status !== 'ready' || !render.glbKey) {

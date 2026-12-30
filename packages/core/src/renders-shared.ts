@@ -46,6 +46,16 @@ export function assertAuthorizedCredits(amount: number, actor: Actor) {
 
 export type RenderSource = 'web' | 'mcp' | 'api';
 
+const RENDER_ID = /^[\w-]{1,128}$/;
+
+/**
+ * The render behind an id the caller sent, or null. An id that cannot be one (a NUL byte makes
+ * Postgres throw, for example) is a missing render, not a failed query.
+ */
+export async function findRender(id: string): Promise<Render | null> {
+  return RENDER_ID.test(id) ? db().render.findUnique({ where: { id } }) : null;
+}
+
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 export const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
 export const DAY_MS = 24 * 60 * 60 * 1000;

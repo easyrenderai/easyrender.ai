@@ -1,5 +1,4 @@
-import { canView, getFile, notFound } from '@easyrender/core';
-import { db } from '@easyrender/db';
+import { canView, findRender, getFile, notFound } from '@easyrender/core';
 import { resolveActor } from '@/lib/actor';
 import { apiHandle, apiOptions } from '@/lib/api-http';
 
@@ -10,10 +9,7 @@ export const maxDuration = 60;
 export const GET = (request: Request, { params }: RouteContext<'/api/renders/[id]/source'>) =>
   apiHandle(request, async () => {
     const { id } = await params;
-    const [render, actor] = await Promise.all([
-      db().render.findUnique({ where: { id } }),
-      resolveActor(request.headers),
-    ]);
+    const [render, actor] = await Promise.all([findRender(id), resolveActor(request.headers)]);
     if (!render || !canView(render, actor)) throw notFound();
     if (render.sourceKey.startsWith('pending:')) throw notFound();
     const bytes = await getFile(render.sourceKey);

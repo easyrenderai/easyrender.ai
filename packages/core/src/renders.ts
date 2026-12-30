@@ -27,6 +27,7 @@ export {
   canAccess,
   canView,
   extension,
+  findRender,
   IMAGE_TYPES,
   isListed,
   isShared,

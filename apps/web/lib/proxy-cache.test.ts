@@ -177,3 +177,15 @@ it.each(['es', 'fr', 'de', 'it', 'pt'] as const)(
     );
   },
 );
+
+it('answers a path with broken percent-encoding with a 400, on pages and on the API', async () => {
+  for (const path of ['/ar/%ff', '/r/%E0%A4%A', '/admin/%ff']) {
+    const response = await proxy(request(path));
+    expect(response.status, path).toBe(400);
+    expect(response.headers.get('cache-control'), path).toBe('private, no-store');
+  }
+  const api = await proxy(request('/api/renders/%ff'));
+  expect(api.status).toBe(400);
+  expect(await api.json()).toEqual({ error: 'The address is not valid', code: 'bad_path' });
+  expect((await proxy(request('/ar/%F0%9F%98%80'))).status).toBe(200);
+});

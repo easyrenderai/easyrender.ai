@@ -11,6 +11,7 @@ import {
 import { AppError, notFound } from './errors';
 import { recordEdit } from './render-edits';
 import { type Actor, canAccess, getRender } from './renders';
+import { findRender } from './renders-shared';
 import { getFile } from './storage';
 
 // A render's materials as the editor needs them: what the generated file has, and what the owner
@@ -79,7 +80,7 @@ export async function saveMaterialEdits(
   actor: Actor,
   input: unknown,
 ): Promise<RenderMaterials> {
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   const original = await readOriginal(render);
   const count = readGlbMaterials(original).length;

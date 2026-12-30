@@ -55,7 +55,7 @@ import {
   lockRenderActor,
   MAX_UPLOAD_BYTES,
 } from './renders';
-import { failureContext, isUncertainStart } from './renders-shared';
+import { failureContext, findRender, isUncertainStart } from './renders-shared';
 import { reportError } from './report';
 import { isSafetyRefusal, SAFETY_REFUSAL_ERROR } from './safety-refusal';
 import { getFile, putFile } from './storage';
@@ -301,7 +301,7 @@ export async function createViewSetFromRender(
   actor: Actor,
 ): Promise<ViewSetWithViews> {
   if (!actor.userId) throw new AppError('Sign in to make product photos', 401, 'sign_in');
-  const render = await db().render.findUnique({ where: { id: renderId } });
+  const render = await findRender(renderId);
   // Someone else's render answers like a missing one.
   if (!render || render.deletedAt || render.userId !== actor.userId) throw notFound();
   if (render.sourceKey.startsWith('pending:')) {

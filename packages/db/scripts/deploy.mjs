@@ -1,4 +1,4 @@
-// Runs during the Vercel build: syncs the schema to the production database so a fresh Neon database gets its tables.
+// Runs during the Vercel build: syncs the schema to the production database so a fresh database gets its tables.
 // Previews and local builds skip it, so they never change the shared database.
 //
 // Prisma's `db push` stops on any new unique constraint ("possible data loss"), even on an empty

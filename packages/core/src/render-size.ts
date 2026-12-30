@@ -4,6 +4,7 @@ import { AppError, notFound } from './errors';
 import { recordEdit } from './render-edits';
 import { storedSize } from './render-materials';
 import { type Actor, canAccess, getRender } from './renders';
+import { findRender } from './renders-shared';
 
 // A render's real size as the AR page and the downloads use it. The stored GLB is never rewritten:
 // the size is applied when the model is served, so removing it restores the generated file.
@@ -25,7 +26,7 @@ export async function saveRenderSize(
   actor: Actor,
   input: unknown,
 ): Promise<RenderSize> {
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   const size = sanitizeRealSize(input);
   if (size === undefined) {

@@ -44,6 +44,26 @@ function canonicalHostRedirect(request: NextRequest): NextResponse | null {
   return target ? NextResponse.redirect(target, 301) : null;
 }
 
+/** False for a path with broken percent-encoding (`/ar/%ff`), which makes the route itself throw. */
+function isDecodablePath(pathname: string): boolean {
+  try {
+    decodeURIComponent(pathname);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function badPathResponse(pathname: string): NextResponse {
+  const headers = { 'cache-control': 'private, no-store' };
+  if (pathname.startsWith('/api/'))
+    return NextResponse.json(
+      { error: 'The address is not valid', code: 'bad_path' },
+      { status: 400, headers },
+    );
+  return new NextResponse('Bad request', { status: 400, headers });
+}
+
 /** Adds the headers the redirect depends on, so no cache serves one visitor's answer to another. */
 function varyHome(response: NextResponse): NextResponse {
   const current = response.headers.get('vary');
@@ -104,6 +124,7 @@ function homeRedirect(request: NextRequest) {
 // response that varies per visitor: no no-store, and a cookie only where the answer cannot be
 // had another way (see isEdgeCachedPage and mintsAnonymousId below).
 export async function proxy(request: NextRequest) {
+  if (!isDecodablePath(request.nextUrl.pathname)) return badPathResponse(request.nextUrl.pathname);
   if (request.nextUrl.pathname === '/admin' || request.nextUrl.pathname.startsWith('/admin/')) {
     return adminResponse(request);
   }
