@@ -128,6 +128,28 @@ case for the Rollback workflow. The workflow reads `PRODUCTION_URL` like Release
 secret. The checks live in `scripts/prod-smoke.mjs`; `scripts/prod-smoke.test.mjs` runs in CI. A
 pull request that changes the workflow or the script also runs it once against production.
 
+## IndexNow
+
+**IndexNow** (`indexnow.yml`) tells Bing and the other IndexNow engines which pages are new or
+changed. It runs once a day (11:41 UTC; GitHub may start it late), after the nightly release, and on
+demand. It reads the live sitemaps and sends the URLs whose `lastmod` is today or up to three days
+old in one request, so a page is sent on a few days in a row and a late release is not missed. A day
+with nothing new sends nothing and passes.
+
+`lastmod` is the `date` or `updated` written in a guide or comparison, never a build date. An edit
+that does not change `updated` is not sent. The home, pricing and product pages have no `lastmod`, so
+the daily run never sends them. After the first release with the key file, a redesign or a migration, send
+everything once:
+
+```bash
+gh workflow run indexnow.yml --repo easyrenderai/easyrender.ai --ref main -f all=true
+node scripts/indexnow.mjs --dry-run   # add --all; prints the URLs and sends nothing
+```
+
+The key is public by design: it is the name and the content of a `.txt` file in `apps/web/public`, and
+`KEY` in `scripts/indexnow.mjs`. To change it, change both. The run fails if production does not serve
+that file. A pull request that changes the workflow or the script only does a dry run.
+
 ## Not in this workflow
 
 - The mobile app (`apps/mobile`, `mobile-release.yml`) and the desktop shell (`apps/desktop`)
