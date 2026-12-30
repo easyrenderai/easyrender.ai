@@ -117,9 +117,11 @@ function setMode(nextMode: StudioJobMode): void {
   photoLabel.textContent = isGenerate
     ? 'Product Photo (.png, .jpg, .webp)'
     : 'Reference Product Photo (optional, for colour/material match)';
-  if (isGenerate && modelSelect.value === 'blender-only') {
-    modelSelect.value = 'dual-opus-astra';
-  }
+  const [unavailable, fallback] = isGenerate
+    ? ['blender-only', 'dual-opus-astra']
+    : ['dual-opus-astra', 'claude-opus-5-6'];
+  for (const option of modelSelect.options) option.hidden = option.value === unavailable;
+  if (modelSelect.value === unavailable) modelSelect.value = fallback;
   showError(null);
 }
 
@@ -240,6 +242,7 @@ async function refreshTools(): Promise<void> {
 }
 
 async function init(): Promise<void> {
+  setMode('generate');
   modeGenerateBtn.addEventListener('click', () => setMode('generate'));
   modeCleanupBtn.addEventListener('click', () => setMode('cleanup'));
 

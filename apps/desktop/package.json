@@ -30,7 +30,8 @@
     "artifactName": "easyrender-${version}-${os}-${arch}.${ext}",
     "asar": true,
     "asarUnpack": [
-      "dist/blender-cleanup.py"
+      "dist/blender-cleanup.py",
+      "dist/model-check.py"
     ],
     "directories": {
       "output": "release",

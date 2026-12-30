@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'bun:test';
 import {
   ASTRA_CODEX_MODEL,
-  buildAgentPrompt,
   buildBlenderCleanupArgs,
   buildClaudeArgs,
   buildCodexArgs,
+  buildModelPrompt,
   CLAUDE_OPUS_MODEL,
   candidateBinaryPaths,
+  parseReview,
   validateStudioRequest,
 } from './studio-commands';
 
@@ -26,7 +27,8 @@ describe('studio-commands', () => {
     expect(args[0]).toBe('exec');
     expect(args).toContain(ASTRA_CODEX_MODEL);
     expect(args).toContain('/tmp/job-1');
-    expect(args).toContain('--full-auto');
+    expect(args).toContain('--skip-git-repo-check');
+    expect(args[args.indexOf('-s') + 1]).toBe('workspace-write');
   });
 
   it('builds Blender cleanup args with optional reference photo', () => {
@@ -44,24 +46,32 @@ describe('studio-commands', () => {
     expect(args).toContain('/in/chair.jpg');
   });
 
-  it('includes reopened-GLB verification rules in generated prompts', () => {
-    const prompt = buildAgentPrompt({
+  it('passes on the size and the wishes of the user', () => {
+    const prompt = buildModelPrompt({
       request: {
         mode: 'generate',
         model: 'claude-opus-5-6',
-        photoPath: '/photos/table.jpg',
+        photoPath: '/job/photo.jpg',
         prompt: 'Oak bedside table',
         dimensionsCm: '50x40x60',
       },
-      workspaceDir: '/tmp/job-2',
-      outputGlbPath: '/tmp/job-2/output.glb',
-      previewPath: '/tmp/job-2/preview.png',
+      outputGlbPath: '/job/model.glb',
       blenderPath: '/opt/homebrew/bin/blender',
-      cleanupScriptPath: '/app/dist/blender-cleanup.py',
     });
-    expect(prompt).toContain('Reopen the exported GLB');
-    expect(prompt).toContain('Bump nodes');
-    expect(prompt).toContain('50x40x60');
+    for (const part of ['/job/photo.jpg', '/job/model.glb', '50x40x60', 'Oak bedside table']) {
+      expect(prompt).toContain(part);
+    }
+  });
+
+  it('reads a review an agent wrote, whatever is wrong with it', () => {
+    expect(
+      parseReview('```json\n{"better":"B","faults":{"A":["Leg too short"],"B":[]}}\n```'),
+    ).toEqual({ better: 'B', faults: { A: ['Leg too short'], B: [] } });
+    expect(parseReview('{"better":"both","faults":{"A":"none","B":[1,"","Too dark"]}}')).toEqual({
+      better: null,
+      faults: { A: [], B: ['Too dark'] },
+    });
+    expect(() => parseReview('I prefer A')).toThrow();
   });
 
   it('validates requests before spawning local processes', () => {

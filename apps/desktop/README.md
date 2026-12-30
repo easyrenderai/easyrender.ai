@@ -41,12 +41,14 @@ studio window. It runs in its own isolated Electron window with a dedicated prel
 
 - **Local subscriptions ($0 cloud spend):** detects and runs your local `claude` CLI
   (`claude-opus-5-6`) and `codex` CLI (`gpt-6.3-astra`) alongside local `blender`.
-- **Generate 3D (`Photo -> GLB`):** builds hard-edged products with separate named parts in
-  Blender, exports the GLB, reopens it in a fresh scene for a verification preview, and supports
-  single-model (Opus 5.6 or Astra 6.3) or dual-stage (Opus 5.6 plan + Astra 6.3 build) runs.
+- **Generate 3D (`Photo -> GLB`):** builds the product twice, each in its own folder, with separate
+  named parts. The app reopens both files in an empty Blender scene and compares each outline with
+  the photo (`src/studio/model-check.py`). A fresh model picks the better build, twice with the order
+  swapped, then one correction run fixes the faults it listed. The correction is kept only when it
+  wins the same comparison. Opus 5.6 or Astra 6.3 can make both builds, or each can make one.
 - **Clean up 3D (`GLB -> Cleaned GLB`):** runs deterministic Blender cleanup (merge vertices,
   remove loose fragments, strip raw Bump nodes, guarantee UVs, render reopened-GLB preview) or
-  full AI-guided cleanup with Claude Opus 5.6 / Astra 6.3.
+  full AI-guided cleanup with Claude Opus 5.6 or Astra 6.3.
 
 Blender runs in the background, with no window. The studio uses a Blender that is already installed.
 Without one it shows an alert whose button downloads the official build from blender.org into

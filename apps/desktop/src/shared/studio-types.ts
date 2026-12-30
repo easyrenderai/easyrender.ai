@@ -4,6 +4,8 @@ export type StudioModelId =
   | 'dual-opus-astra'
   | 'blender-only';
 
+export type StudioAgentId = 'claude' | 'codex';
+
 export type StudioJobMode = 'generate' | 'cleanup';
 
 export type StudioJobStatus = 'queued' | 'running' | 'completed' | 'failed' | 'cancelled';

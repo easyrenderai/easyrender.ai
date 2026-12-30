@@ -12,8 +12,8 @@ beforeEach(() => {
 afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
 /** Runs a job in which every tool is a program that succeeds and writes nothing. */
-function runJob(request: StudioJobRequest): Promise<StudioJobRecord> {
-  const tool = { label: '', modelLabel: '', isAvailable: true, version: '1', binaryPath: 'true' };
+function runJob(request: StudioJobRequest, binaryPath = 'true'): Promise<StudioJobRecord> {
+  const tool = { label: '', modelLabel: '', isAvailable: true, version: '1', binaryPath };
   class Runner extends LocalStudioRunner {
     protected override jobsRoot = path.join(dir, 'jobs');
     override async detectTools(): Promise<StudioToolsStatus> {
@@ -28,6 +28,7 @@ function runJob(request: StudioJobRequest): Promise<StudioJobRecord> {
     const runner = new Runner({
       userDataDir: dir,
       cleanupScriptPath: 'cleanup.py',
+      checkScriptPath: 'check.py',
       emit: (event) => {
         if (event.type === 'job-updated' && event.job.finishedAt) resolve(event.job);
       },
@@ -56,5 +57,15 @@ it('does not hand back the input model as the cleaned one', async () => {
   fs.writeFileSync(glbPath, 'glb');
   const ended = await runJob({ mode: 'cleanup', model: 'claude-opus-5-6', glbPath, prompt: '' });
   expect(path.dirname(ended.glbPath ?? '')).toBe(ended.workspaceDir);
+  expect(ended.status).toBe('failed');
+});
+
+it('ends when the agent exits, even if something it started is still running', async () => {
+  const agent = path.join(dir, 'agent.sh');
+  fs.writeFileSync(agent, '#!/bin/sh\nsleep 6 &\n', { mode: 0o755 });
+  const ended = await runJob(
+    { mode: 'generate', model: 'claude-opus-5-6', prompt: 'A stool' },
+    agent,
+  );
   expect(ended.status).toBe('failed');
 });
