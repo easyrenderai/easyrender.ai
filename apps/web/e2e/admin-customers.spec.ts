@@ -47,7 +47,10 @@ test('an admin flags a customer to contact, and only an admin can open the page'
       true,
     );
   }
-  execFileSync('bun', ['e2e/seed-admin.ts', ADMIN_EMAIL], { encoding: 'utf8', env: process.env });
+  execFileSync('bun', ['e2e/seed-admin.ts', ADMIN_EMAIL, customerEmail], {
+    encoding: 'utf8',
+    env: process.env,
+  });
   // Sign in again so the session reads the verified email.
   expect((await post('sign-in/email', { email: ADMIN_EMAIL, password: PASSWORD })).ok()).toBe(true);
 
@@ -83,6 +86,14 @@ test('an admin flags a customer to contact, and only an admin can open the page'
   await expect(dialog.getByLabel('Private note')).toHaveValue('Asked about the Pro plan');
   await page.keyboard.press('Escape');
 
+  // What they wrote to us: the newest first, as text, and where to read the one we could not.
+  await row().getByRole('button', { name: 'Replied 2026-12-05' }).click();
+  const replies = page.getByRole('dialog', { name: 'Replies' });
+  await expect(replies.getByRole('listitem').first()).toContainText('It was the <b>price</b>.');
+  await expect(replies.getByRole('listitem').last()).toContainText('only in the mailbox');
+  await shoot('replies-dialog-desktop');
+  await page.keyboard.press('Escape');
+
   // And it is listed under the "To contact" filter.
   await page.goto(`${APP_ORIGIN}/admin/customers?segment=toContact`);
   await expect(row()).toBeVisible({ timeout: 90_000 });
@@ -98,4 +109,9 @@ test('an admin flags a customer to contact, and only an admin can open the page'
   await shoot('follow-up-dialog-375');
   const box = await dialog.boundingBox();
   expect(box && box.x >= 0 && box.x + box.width <= 375).toBe(true);
+  await page.keyboard.press('Escape');
+  await row().getByRole('button', { name: 'Replied 2026-12-05' }).click();
+  await expect(replies).toBeVisible();
+  await shoot('replies-dialog-375');
+  expect(await replies.evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
 });

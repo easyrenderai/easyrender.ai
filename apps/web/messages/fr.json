@@ -3792,7 +3792,10 @@
     "noAccount": "Acheteurs sans compte ici",
     "noAccountNote": "Ils ont payé via Stripe, mais n’ont pas de compte dans cette base de données. L’envoi ne les marque pas comme contactés.",
     "noAccountError": "Impossible de lire dans Stripe les acheteurs sans compte.",
-    "lastPaid": "Dernier paiement"
+    "lastPaid": "Dernier paiement",
+    "replied": "A répondu le {date}",
+    "replies": "Réponses",
+    "replyInMailbox": "Le texte est seulement dans la boîte mail."
   },
   "BuyerOutreach": {
     "write": "Écrire",

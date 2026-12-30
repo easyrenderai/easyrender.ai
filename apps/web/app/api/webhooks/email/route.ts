@@ -1,4 +1,8 @@
-import { handleMailingWebhook, handleServiceEmailWebhook } from '@easyrender/core';
+import {
+  handleCustomerReplyWebhook,
+  handleMailingWebhook,
+  handleServiceEmailWebhook,
+} from '@easyrender/core';
 import { mailingBody, mailingResponse } from '@/lib/mailing-http';
 
 export const POST = (request: Request) =>
@@ -7,5 +11,6 @@ export const POST = (request: Request) =>
     const raw = await mailingBody(request, 1_048_576);
     await handleMailingWebhook(raw, request.headers);
     await handleServiceEmailWebhook(raw, request.headers);
+    await handleCustomerReplyWebhook(raw, request.headers);
     return Response.json({ received: true });
   });

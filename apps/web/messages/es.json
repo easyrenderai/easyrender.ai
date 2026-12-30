@@ -4169,7 +4169,10 @@
     "noAccount": "Compradores sin cuenta aquí",
     "noAccountNote": "Pagaron en Stripe, pero no tienen cuenta en esta base de datos. Al enviarles un correo no quedan como contactados.",
     "noAccountError": "No se pudieron leer de Stripe los compradores sin cuenta.",
-    "lastPaid": "Último pago"
+    "lastPaid": "Último pago",
+    "replied": "Respondió el {date}",
+    "replies": "Respuestas",
+    "replyInMailbox": "El texto solo está en el buzón."
   },
   "BuyerOutreach": {
     "write": "Escribir",

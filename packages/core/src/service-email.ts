@@ -1,6 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID } from 'node:crypto';
 import { db, type Prisma, type ServiceEmailDelivery } from '@easyrender/db';
-import { Webhook } from 'svix';
 import { AppError } from './errors';
 import {
   buildFeedbackEmail,
@@ -17,6 +16,7 @@ import { renderEmailPreview } from './mailing/result-preview';
 import { isSuppressed, lockUser, normalizedEmail, serviceConfig } from './mailing/service-config';
 import { buildServiceMailPayload, type ServiceEmailCopy } from './mailing/service-template';
 import { type MailPayload, resendRecipientAllowed, sendResendMail } from './mailing/transport';
+import { readEmailWebhook } from './mailing/webhook';
 import { storedQuality } from './render-quality';
 import {
   accountLocale,
@@ -251,17 +251,12 @@ export async function handleServiceEmailWebhook(
   raw: string,
   headers: Headers | Record<string, string>,
 ): Promise<void> {
-  const secret = process.env.RESEND_WEBHOOK_SECRET;
-  if (!secret) throw new AppError('Webhook unavailable', 503, 'webhook_unavailable');
-  const h = headers instanceof Headers ? Object.fromEntries(headers.entries()) : headers;
-  let event: unknown;
-  try {
-    if (raw.length > 262144) throw new Error('Oversize event');
-    new Webhook(secret).verify(raw, h);
-    event = JSON.parse(raw);
-  } catch {
+  if (!process.env.RESEND_WEBHOOK_SECRET)
+    throw new AppError('Webhook unavailable', 503, 'webhook_unavailable');
+  const verified = readEmailWebhook(raw, headers);
+  if (!verified)
     throw new AppError('Invalid email webhook signature', 400, 'service_email_webhook_invalid');
-  }
+  const { event, eventId } = verified;
   if (
     !event ||
     typeof event !== 'object' ||
@@ -282,16 +277,16 @@ export async function handleServiceEmailWebhook(
       : new Date();
   if (
     !Number.isFinite(+at) ||
-    !h['svix-id'] ||
-    h['svix-id'].length > 200 ||
+    !eventId ||
+    eventId.length > 200 ||
     !providerId ||
     providerId.length > 200
   )
     throw new AppError('Invalid email event', 400, 'invalid_email_event');
   await db().emailProviderEvent.upsert({
-    where: { id: h['svix-id'] },
+    where: { id: eventId },
     update: {},
-    create: { id: h['svix-id'], providerId, type: event.type, occurredAt: at },
+    create: { id: eventId, providerId, type: event.type, occurredAt: at },
   });
   const known = await db().serviceEmailDelivery.findUnique({ where: { providerId } });
   if (known)

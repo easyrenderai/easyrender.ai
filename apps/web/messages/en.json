@@ -4169,7 +4169,10 @@
     "noAccount": "Buyers without an account here",
     "noAccountNote": "They paid in Stripe but have no account in this database. Sending does not mark them as contacted.",
     "noAccountError": "Buyers without an account could not be read from Stripe.",
-    "lastPaid": "Last payment"
+    "lastPaid": "Last payment",
+    "replied": "Replied {date}",
+    "replies": "Replies",
+    "replyInMailbox": "The text is only in the mailbox."
   },
   "BuyerOutreach": {
     "write": "Write",

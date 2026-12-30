@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   mailing: vi.fn(),
   service: vi.fn(),
+  reply: vi.fn(),
   stripe: vi.fn(),
   advance: vi.fn(),
 }));
@@ -18,6 +19,7 @@ vi.mock('@easyrender/core', async (original) => ({
   ...(await original<typeof import('@easyrender/core')>()),
   handleMailingWebhook: mocks.mailing,
   handleServiceEmailWebhook: mocks.service,
+  handleCustomerReplyWebhook: mocks.reply,
   handleStripeWebhook: mocks.stripe,
   advance: mocks.advance,
   tickForRender: vi.fn(),

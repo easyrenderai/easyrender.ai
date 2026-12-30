@@ -164,6 +164,15 @@ const pay = (userId: string, status = 'paid') =>
       paidAt: new Date(),
     },
   });
+const reply = (userId: string) =>
+  db().customerReply.create({
+    data: {
+      providerId: randomUUID(),
+      userId,
+      email: `${userId}@example.com`,
+      receivedAt: new Date(),
+    },
+  });
 const contact = (userId: string, status: string) =>
   db().customerContact.create({ data: { userId, status } });
 
@@ -490,6 +499,33 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
       },
     );
 
+    it.each([
+      ['preview', 'preview_second'],
+      ['checkout', 'checkout_second'],
+      ['first_model', 'first_model_second'],
+    ] as const)(
+      'is cancelled by a reply to the first one, whatever the follow-up says: %s',
+      async (pair, second) => {
+        const user = await account();
+        const { sentAt } = await askFirst(pair, user.id);
+        vi.setSystemTime(sentAt + DAY);
+        await reply(user.id);
+        vi.setSystemTime(sentAt + 5 * DAY);
+        await run();
+        expect(sent).toHaveLength(1);
+        expect(await statuses(user.id)).toMatchObject({ [second]: 'cancelled' });
+      },
+    );
+
+    it('still goes to someone who wrote only before the first one', async () => {
+      const user = await account();
+      await reply(user.id);
+      const { sentAt } = await askFirst('checkout', user.id);
+      vi.setSystemTime(sentAt + 5 * DAY);
+      await run();
+      expect(subjects()).toEqual(['Checkout', 'Checkout again']);
+    });
+
     it('does not follow the recommendation question', async () => {
       const user = await account();
       await queueFirstModelQuestions((await render(user.id, 'ready')).id);
@@ -770,6 +806,20 @@ describe.skipIf(!url)('feedback emails: scratch DB and fake transport only', () 
       at(DAY);
       await run();
       expect(sent).toHaveLength(1);
+    });
+
+    it('does not start again when a customer in conversation writes back', async () => {
+      const user = await account();
+      await queueFirstModelQuestions((await render(user.id, 'ready')).id);
+      // They were contacted, answered, and wait for us: `to_contact`, but with a reply behind it.
+      await reply(user.id);
+      await contact(user.id, 'to_contact');
+      await runDaily(2, 10);
+      expect(sent).toHaveLength(0);
+      expect(await statuses(user.id)).toEqual({
+        first_model_question: 'cancelled',
+        recommend_question: 'cancelled',
+      });
     });
 
     it('skips unverified, suppressed, changed and shop addresses', async () => {
