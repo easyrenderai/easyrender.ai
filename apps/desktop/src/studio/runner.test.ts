@@ -1,38 +1,60 @@
-import { expect, it } from 'bun:test';
+import { afterEach, beforeEach, expect, it } from 'bun:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import type { StudioJobRecord, StudioToolsStatus } from '../shared/studio-types';
+import type { StudioJobRecord, StudioJobRequest, StudioToolsStatus } from '../shared/studio-types';
 import { LocalStudioRunner } from './runner';
 
-it('fails a job that ends without a 3D model', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-runner-'));
-  const tool = { label: '', modelLabel: '', isAvailable: true, version: '1' };
-  // Every tool is a program that succeeds and writes nothing.
+let dir: string;
+beforeEach(() => {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-runner-'));
+});
+afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+/** Runs a job in which every tool is a program that succeeds and writes nothing. */
+function runJob(request: StudioJobRequest): Promise<StudioJobRecord> {
+  const tool = { label: '', modelLabel: '', isAvailable: true, version: '1', binaryPath: 'true' };
   class Runner extends LocalStudioRunner {
-    protected override jobsRoot = dir;
+    protected override jobsRoot = path.join(dir, 'jobs');
     override async detectTools(): Promise<StudioToolsStatus> {
       return {
-        claude: { ...tool, id: 'claude', binaryPath: 'true' },
-        codex: { ...tool, id: 'codex', binaryPath: 'true' },
-        blender: { ...tool, id: 'blender', binaryPath: 'true' },
+        claude: { ...tool, id: 'claude' },
+        codex: { ...tool, id: 'codex' },
+        blender: { ...tool, id: 'blender' },
       };
     }
   }
-  try {
-    const ended = await new Promise<StudioJobRecord>((resolve) => {
-      const runner = new Runner({
-        userDataDir: dir,
-        cleanupScriptPath: 'cleanup.py',
-        emit: (event) => {
-          if (event.type === 'job-updated' && event.job.finishedAt) resolve(event.job);
-        },
-      });
-      void runner.startJob({ mode: 'generate', model: 'claude-opus-5-6', prompt: 'A stool' });
+  return new Promise((resolve, reject) => {
+    const runner = new Runner({
+      userDataDir: dir,
+      cleanupScriptPath: 'cleanup.py',
+      emit: (event) => {
+        if (event.type === 'job-updated' && event.job.finishedAt) resolve(event.job);
+      },
     });
-    expect(ended.status).toBe('failed');
-    expect(ended.error).toContain('No 3D model');
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
+    runner.startJob(request).catch(reject);
+  });
+}
+
+it('fails a job that ends without a 3D model', async () => {
+  const ended = await runJob({ mode: 'generate', model: 'claude-opus-5-6', prompt: 'A stool' });
+  expect(ended.status).toBe('failed');
+  expect(ended.error).toContain('No 3D model');
+});
+
+it('gives the agent the photo inside its job folder, the only place it may read', async () => {
+  const photoPath = path.join(dir, 'My chair.JPG');
+  fs.writeFileSync(photoPath, 'photo');
+  const ended = await runJob({ mode: 'generate', model: 'claude-opus-5-6', photoPath, prompt: '' });
+  expect(path.dirname(ended.photoPath ?? '')).toBe(ended.workspaceDir);
+  expect(fs.readFileSync(ended.photoPath ?? '', 'utf8')).toBe('photo');
+  expect(ended.previewImages).toEqual([]);
+});
+
+it('does not hand back the input model as the cleaned one', async () => {
+  const glbPath = path.join(dir, 'chair.glb');
+  fs.writeFileSync(glbPath, 'glb');
+  const ended = await runJob({ mode: 'cleanup', model: 'claude-opus-5-6', glbPath, prompt: '' });
+  expect(path.dirname(ended.glbPath ?? '')).toBe(ended.workspaceDir);
+  expect(ended.status).toBe('failed');
 });

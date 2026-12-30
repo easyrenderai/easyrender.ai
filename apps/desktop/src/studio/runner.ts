@@ -85,6 +85,13 @@ function enrichedEnv(): NodeJS.ProcessEnv {
   };
 }
 
+function copyInto(dir: string, source: string | undefined, name: string): string | undefined {
+  if (!source) return undefined;
+  const target = path.join(dir, `${name}${path.extname(source).toLowerCase()}`);
+  fs.copyFileSync(source, target);
+  return target;
+}
+
 export class LocalStudioRunner {
   private jobs: StudioJobRecord[] = [];
   private activeProcesses = new Map<string, ChildProcess>();
@@ -119,8 +126,8 @@ export class LocalStudioRunner {
     return this.jobs;
   }
 
-  async startJob(request: StudioJobRequest): Promise<StudioJobRecord> {
-    const validationError = validateStudioRequest(request);
+  async startJob(original: StudioJobRequest): Promise<StudioJobRecord> {
+    const validationError = validateStudioRequest(original);
     if (validationError) throw new Error(validationError);
 
     const tools = await this.detectTools();
@@ -128,13 +135,13 @@ export class LocalStudioRunner {
       throw new Error('Blender was not found on this computer. Install it to run local 3D jobs.');
     }
     if (
-      (request.model === 'claude-opus-5-6' || request.model === 'dual-opus-astra') &&
+      (original.model === 'claude-opus-5-6' || original.model === 'dual-opus-astra') &&
       (!tools.claude.isAvailable || !tools.claude.binaryPath)
     ) {
       throw new Error('Claude CLI was not found. Install and sign in to Claude Code for Opus 5.6.');
     }
     if (
-      (request.model === 'gpt-6.3-astra' || request.model === 'dual-opus-astra') &&
+      (original.model === 'gpt-6.3-astra' || original.model === 'dual-opus-astra') &&
       (!tools.codex.isAvailable || !tools.codex.binaryPath)
     ) {
       throw new Error('Codex CLI was not found. Install and sign in to Codex for Astra 6.3.');
@@ -143,6 +150,12 @@ export class LocalStudioRunner {
     const id = `job-${Date.now().toString(36)}-${crypto.randomBytes(3).toString('hex')}`;
     const workspaceDir = path.join(this.jobsRoot, id);
     fs.mkdirSync(workspaceDir, { recursive: true });
+    // Claude may only read inside its job folder, so the job works on copies of what the user picked.
+    const request: StudioJobRequest = {
+      ...original,
+      photoPath: copyInto(workspaceDir, original.photoPath, 'photo'),
+      glbPath: copyInto(workspaceDir, original.glbPath, 'input'),
+    };
 
     const job: StudioJobRecord = {
       id,
@@ -279,11 +292,9 @@ export class LocalStudioRunner {
         );
       }
 
-      const producedGlb = this.findProducedGlb(job.workspaceDir, outputGlbPath);
+      const producedGlb = this.findProducedGlb(job, outputGlbPath);
       // The agent's texture files sit next to the preview: show them only when it made no preview.
-      const previews = fs.existsSync(previewPath)
-        ? [previewPath]
-        : this.findPreviewImages(job.workspaceDir);
+      const previews = fs.existsSync(previewPath) ? [previewPath] : this.findPreviewImages(job);
       job.previewImages = previews;
       if (!producedGlb) throw new Error('No 3D model was produced. The log says why.');
       job.outputGlbPath = producedGlb;
@@ -346,25 +357,27 @@ export class LocalStudioRunner {
     });
   }
 
-  private findProducedGlb(workspaceDir: string, preferredPath: string): string | null {
+  private findProducedGlb(job: StudioJobRecord, preferredPath: string): string | null {
     if (fs.existsSync(preferredPath)) return preferredPath;
     try {
       const entries = fs
-        .readdirSync(workspaceDir)
+        .readdirSync(job.workspaceDir)
         .filter((name) => name.toLowerCase().endsWith('.glb'))
-        .map((name) => path.join(workspaceDir, name));
+        .map((name) => path.join(job.workspaceDir, name))
+        .filter((file) => file !== job.glbPath);
       return entries[0] ?? null;
     } catch {
       return null;
     }
   }
 
-  private findPreviewImages(workspaceDir: string): string[] {
+  private findPreviewImages(job: StudioJobRecord): string[] {
     try {
       return fs
-        .readdirSync(workspaceDir)
+        .readdirSync(job.workspaceDir)
         .filter((name) => /\.(png|jpe?g|webp)$/i.test(name))
-        .map((name) => path.join(workspaceDir, name));
+        .map((name) => path.join(job.workspaceDir, name))
+        .filter((file) => file !== job.photoPath);
     } catch {
       return [];
     }
