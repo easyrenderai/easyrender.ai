@@ -60,6 +60,7 @@
       "editorial": "Redazione",
       "comparisons": "Confronti",
       "ecommerce": "Plugin per e-commerce",
+      "imageTo3d": "Da immagine a 3D",
       "viewer": "Visualizzatore 3D",
       "converter": "Convertitore 3D"
     },
@@ -2785,6 +2786,117 @@
       "body": "Ruota l’esempio nel browser. Il file di esempio è un GLB. Per usare Quick Look su iPhone serve un file USDZ."
     },
     "sampleDisclosure": "Apre un modello 3D nel browser."
+  },
+  "ImageTo3d": {
+    "home": "Home",
+    "breadcrumb": "Da immagine a 3D",
+    "meta": {
+      "title": "Da immagine a 3D: la tua foto in modello 3D · Easy Render",
+      "description": "Da immagine a 3D: carica una foto e ottieni un modello da ruotare, scaricare in GLB e USDZ e vedere a casa tua dal telefono. Anteprima gratis, senza carta."
+    },
+    "hero": {
+      "title": "Da immagine a 3D con una sola foto",
+      "subtitle": "Carica una foto e guarda l’oggetto da più angolazioni, gratis e senza carta. Se la forma ti convince, crea il modello 3D e scaricalo."
+    },
+    "steps": {
+      "title": "Come passare da una foto al 3D",
+      "upload": {
+        "title": "Carica l’immagine",
+        "body": "Va bene una foto del telefono o di un catalogo. Questa è di un tavolo di legno.",
+        "alt": "Foto di un tavolo di legno con gambe spesse su sfondo bianco"
+      },
+      "check": {
+        "title": "Guardalo da ogni lato",
+        "body": "Disegniamo il tavolo da ogni angolazione, così controlli le gambe, il retro e il piano. Questo passaggio è gratuito.",
+        "alt": "Lo stesso tavolo visto da otto angolazioni e un primo piano del legno"
+      },
+      "build": {
+        "title": "Crea il modello 3D",
+        "body": "Lo stesso tavolo, ora in 3D: puoi ruotarlo, scaricarlo e usarlo nei tuoi progetti.",
+        "alt": "Modello 3D del tavolo di legno, creato dalla foto del primo passaggio"
+      }
+    },
+    "photo": {
+      "title": "Quale foto funziona meglio",
+      "description": "Per mobili, oggetti d’arredo e facciate di edifici.",
+      "photoAlt": "Foto di un tavolino rotondo di legno, scattata di tre quarti",
+      "modelAlt": "Modello 3D del tavolino rotondo, creato da quella foto",
+      "tips": {
+        "whole": {
+          "title": "L’oggetto intero",
+          "body": "Uno solo, con un po’ di spazio intorno."
+        },
+        "angle": {
+          "title": "Di tre quarti",
+          "body": "Si vedono insieme il fronte e un lato."
+        },
+        "light": {
+          "title": "Con luce morbida",
+          "body": "Vicino a una finestra si leggono bene la forma e il materiale."
+        },
+        "background": {
+          "title": "Su uno sfondo liscio",
+          "body": "Una parete, un lenzuolo o un pezzo di pavimento libero."
+        }
+      }
+    },
+    "files": {
+      "title": "Cosa scarichi e dove si apre",
+      "description": "Un modello 3D completo, con il retro e le texture.",
+      "glb": {
+        "title": "GLB",
+        "body": "Aprilo in Blender, mettilo su un sito o usalo in quasi tutti i programmi 3D."
+      },
+      "usdz": {
+        "title": "USDZ",
+        "body": "Il formato di Apple. Si apre su iPhone e iPad senza installare nulla."
+      },
+      "ar": {
+        "title": "Realtà aumentata sul telefono",
+        "body": "Con un iPhone o un Android compatibile, metti il mobile nel tuo salotto con la fotocamera o mostralo a un cliente a casa sua."
+      },
+      "viewer": "Aprire un GLB nel visualizzatore 3D",
+      "converter": "Convertirlo in un altro formato"
+    },
+    "price": {
+      "title": "Quanto costa",
+      "unit": "per modello 3D finito, in qualità Standard ({credits} crediti)",
+      "body": "Compri crediti a partire da {pack} e non scadono. Se un modello non può essere creato, i suoi crediti tornano nel tuo saldo.",
+      "link": "Vedi i prezzi"
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "items": {
+        "free": {
+          "q": "Posso trasformare un’immagine in 3D gratis?",
+          "a": "Vedere il tuo oggetto da più angolazioni è gratis: ti serve un account gratuito, senza carta. L’anteprima ha una filigrana e un limite giornaliero. Il modello 3D finito, in qualità Standard, costa {credits} crediti ({price})."
+        },
+        "one": {
+          "q": "Basta una sola foto?",
+          "a": "Sì, se si vede l’oggetto intero. Da quella disegniamo anche i lati e il retro, e tu li controlli prima di creare il modello. Vanno bene i file JPG, PNG, WebP e AVIF."
+        },
+        "what": {
+          "q": "Che cosa posso trasformare in 3D?",
+          "a": "Mobili, oggetti d’arredo e facciate di edifici: una sedia, una lampada, un vaso, la facciata di una casa. Carica una foto per ogni oggetto."
+        },
+        "blender": {
+          "q": "Posso aprire il modello in Blender?",
+          "a": "Sì. Scarica il GLB e scegli File, Importa, glTF 2.0. Le texture sono dentro il file."
+        },
+        "print": {
+          "q": "Posso stamparlo in 3D?",
+          "a": "Puoi convertire il GLB in STL con il nostro convertitore 3D gratuito e aprirlo nel tuo slicer. Il modello è pensato per lo schermo e la realtà aumentata: prima di stampare controlla la mesh e lo spessore delle parti sottili."
+        },
+        "private": {
+          "q": "Le mie foto e i miei modelli sono privati?",
+          "a": "Sì, per impostazione predefinita. Se vuoi mostrare un modello finito, puoi pubblicarlo nella galleria."
+        }
+      }
+    },
+    "closing": {
+      "title": "Hai una foto a portata di mano?",
+      "cta": "Carica una foto"
+    }
   },
   "EcommerceLanding": {
     "meta": {

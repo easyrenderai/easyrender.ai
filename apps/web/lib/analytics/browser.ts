@@ -9,6 +9,7 @@ import {
   UTM_KEYS,
 } from '@easyrender/core/attribution';
 import type { ModelFeedbackReason } from '@easyrender/core/model-feedback-input';
+import { IMAGE_TO_3D_PATHS } from '@easyrender/core/upload-pages';
 import { PRICING_FLAG, type PricingVariant } from '@easyrender/harness/pricing';
 import type { PostHog } from 'posthog-js';
 import { isBrowserBot } from '@/lib/bot';
@@ -450,17 +451,19 @@ export async function setBrowserTools(
           ? 'mcp'
           : path === '/image-to-3d-api' || path === '/api-imagen-a-3d'
             ? 'api'
-            : path === '/'
-              ? 'home'
-              : path.startsWith('/r/')
-                ? 'model_page'
-                : path === '/explore'
-                  ? 'explore'
-                  : path === '/credits'
-                    ? 'credits'
-                    : path.includes('services')
-                      ? 'services'
-                      : 'other';
+            : IMAGE_TO_3D_PATHS.includes(url.pathname)
+              ? 'image_to_3d'
+              : path === '/'
+                ? 'home'
+                : path.startsWith('/r/')
+                  ? 'model_page'
+                  : path === '/explore'
+                    ? 'explore'
+                    : path === '/credits'
+                      ? 'credits'
+                      : path.includes('services')
+                        ? 'services'
+                        : 'other';
       posthog.capture('landing_view', {
         landing_type: landingType,
         ...Object.fromEntries(UTM_KEYS.map((key) => [key, a?.[key] ?? null])),

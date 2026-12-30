@@ -35,6 +35,7 @@ describe('the per-language sitemaps', () => {
       '/pricing',
       '/mcp',
       '/image-to-3d-api',
+      '/image-to-3d',
       '/ecommerce',
       '/3d-viewer',
       '/3d-converter',
@@ -56,6 +57,7 @@ describe('the per-language sitemaps', () => {
       '/es/precios',
       '/es/mcp',
       '/es/api-imagen-a-3d',
+      '/es/imagen-a-3d',
       '/es/ecommerce',
       '/es/visor-3d',
       '/es/convertidor-3d',
@@ -173,6 +175,17 @@ describe('the per-language sitemaps', () => {
         (item) => item.path === (locale === 'en' ? '/image-to-3d-api' : '/es/api-imagen-a-3d'),
       );
       expect(entry?.alternates).toEqual({ en: '/image-to-3d-api', es: '/es/api-imagen-a-3d' });
+    }
+  });
+
+  it('publishes the image-to-3D page in English and Spanish only', () => {
+    for (const locale of LOCALES) {
+      const entry = localeEntries(locale, BEFORE_GUIDES).find(
+        (item) => item.path === ROUTES.imageTo3d.paths[locale],
+      );
+      if (locale === 'en' || locale === 'es')
+        expect(entry?.alternates).toEqual({ en: '/image-to-3d', es: '/es/imagen-a-3d' });
+      else expect(entry, locale).toBeUndefined();
     }
   });
 

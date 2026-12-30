@@ -71,7 +71,7 @@ Read the licence before you install it. The [Hunyuan 3D 2.1 licence](https://git
 
 ### Easy Render
 
-Easy Render builds a GLB and a USDZ from one product photo. Before the paid build, it draws a free angle preview, a sheet of nine views of the product, which needs a free account, no card. The finished model costs {{renderCredits}} credits, and AR is included.
+Easy Render [turns one photo into a 3D model](/image-to-3d), delivered as a GLB and a USDZ. Before the paid build, it draws a free angle preview, a sheet of nine views of the product, which needs a free account, no card. The finished model costs {{renderCredits}} credits, and AR is included.
 
 The vase below is a public Easy Render model, built from one catalogue photo of its front. Score its back as strictly as its front: that side is the tool's prediction, and it is where generators differ most.
 

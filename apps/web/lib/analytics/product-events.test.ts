@@ -89,7 +89,9 @@ it.each([
   ['/es/mcp', 'mcp'],
   ['/image-to-3d-api', 'api'],
   ['/es/api-imagen-a-3d', 'api'],
-])('identifies integration landing %s without private URL data', async (path, channel) => {
+  ['/image-to-3d', 'image_to_3d'],
+  ['/es/imagen-a-3d', 'image_to_3d'],
+])('identifies landing %s without private URL data', async (path, channel) => {
   vi.resetModules();
   vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_localtest');
   const location = new URL(`https://easyrender.ai${path}?token=private&email=private`);

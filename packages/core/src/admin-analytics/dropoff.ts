@@ -1,3 +1,4 @@
+import { UPLOAD_PAGE_PATHS, UPLOAD_SOURCES } from '../upload-pages';
 import type { Snapshot } from './database';
 import { modelCompletedAt, type Range, sheetCompletedAt } from './helpers';
 import type { Finance } from './report';
@@ -46,6 +47,9 @@ const text = (property: string) => `coalesce(toString(properties.${property}), '
 const RETURN_HOSTS = ['accounts.google.com', 'checkout.stripe.com', 'billing.stripe.com'];
 // One visitor can report the same page under two ids (see `is_repeat` in docs/analytics.md).
 const FIRST_REPORT = `${text('is_repeat')} NOT IN ('true', '1')`;
+const oneOf = (values: readonly string[]) => values.map((value) => `'${value}'`).join(', ');
+// Both pages with the uploader count: the try page and the public image-to-3D page.
+const FROM_UPLOADER = `properties.source IN (${oneOf(UPLOAD_SOURCES)})`;
 
 /**
  * Browser events in the order of the path. A visitor can open the upload page without a CTA click,
@@ -56,25 +60,25 @@ const BROWSER_STEPS = [
   {
     step: 'dropLanding',
     base: null,
-    when: `event = 'landing_view' AND ${text('referrer_host')} NOT IN (${RETURN_HOSTS.map((host) => `'${host}'`).join(', ')}) AND ${FIRST_REPORT}`,
+    when: `event = 'landing_view' AND ${text('referrer_host')} NOT IN (${oneOf(RETURN_HOSTS)}) AND ${FIRST_REPORT}`,
   },
   { step: 'dropCta', base: 'dropLanding', when: "event = 'try_cta_clicked'" },
   {
     step: 'dropUploadPage',
     base: 'dropLanding',
-    when: `event = '$pageview' AND properties.$pathname = '/try' AND ${FIRST_REPORT}`,
+    when: `event = '$pageview' AND properties.$pathname IN (${oneOf(UPLOAD_PAGE_PATHS)}) AND ${FIRST_REPORT}`,
   },
   {
     step: 'dropPhoto',
     base: 'dropUploadPage',
-    when: "event = 'photo_selected' AND properties.source = 'try'",
+    when: `event = 'photo_selected' AND ${FROM_UPLOADER}`,
   },
   // A file of the wrong type fails before `photo_selected`, so this is a count and not a share.
   { step: 'dropUploadFailed', base: null, when: "event = 'photo_upload_failed'" },
   {
     step: 'dropPreview',
     base: 'dropPhoto',
-    when: "event = 'render_preview_created' AND properties.source = 'try'",
+    when: `event = 'render_preview_created' AND ${FROM_UPLOADER}`,
   },
   { step: 'dropGate', base: 'dropPreview', when: "event = 'gate_viewed'" },
   { step: 'dropGateOpened', base: 'dropGate', when: "event = 'gate_dialog_opened'" },

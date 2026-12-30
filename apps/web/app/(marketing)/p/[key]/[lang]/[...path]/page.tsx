@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { ApiView } from '@/components/api-landing/api-view';
 import { EcommerceView } from '@/components/ecommerce/ecommerce-view';
+import { ImageTo3dView } from '@/components/image-to-3d/image-to-3d-view';
 import { ModelsView } from '@/components/models/models-view';
 import { PricingView } from '@/components/pricing/pricing-view';
 import { isRoutableLocale, ROUTABLE_LOCALES } from '@/i18n/config';
@@ -15,6 +16,8 @@ import {
   apiMetadata,
   ecommerceGraph,
   ecommerceMetadata,
+  imageTo3dGraph,
+  imageTo3dMetadata,
   modelsGraph,
   modelsMetadata,
   pricingGraph,
@@ -43,6 +46,7 @@ export async function generateMetadata({
   const match = resolveLocalePath(lang, path);
   if (match.kind === 'pricing') return pricingMetadata(match.locale);
   if (match.kind === 'api') return apiMetadata(match.locale);
+  if (match.kind === 'imageTo3d') return imageTo3dMetadata(match.locale);
   if (match.kind === 'ecommerce') return ecommerceMetadata(match.locale);
   if (match.kind === 'models') return modelsMetadata(match.locale);
   return {};
@@ -67,6 +71,14 @@ export default async function PricedLocalePage({ params }: PageProps<'/p/[key]/[
       <>
         <JsonLd graph={await apiGraph(match.locale)} />
         <ApiView locale={match.locale} />
+      </>
+    );
+  }
+  if (match.kind === 'imageTo3d') {
+    return (
+      <>
+        <JsonLd graph={await imageTo3dGraph(match.locale)} />
+        <ImageTo3dView locale={match.locale} />
       </>
     );
   }

@@ -1,5 +1,6 @@
 'use client';
 
+import type { UploadSource } from '@easyrender/core/upload-pages';
 import { Box, ImageOff, ImagePlus, Loader2, TriangleAlert } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -19,6 +20,7 @@ import {
 import { TRY_EXAMPLES } from '@/lib/marketing-examples';
 import { prepare } from '@/lib/prepare-image';
 import { captureUploadFailed, uploadFailureReason } from '@/lib/upload-failure';
+import { cn } from '@/lib/utils';
 
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
 
@@ -27,12 +29,21 @@ export { prepare };
 type PhotoRequest = { body: BodyInit; headers?: Record<string, string> };
 
 /**
- * The try page's upload: one button. Choosing, dropping or pasting a photo starts the free
- * preview at once, and the result page asks for an account before it shows the sheet. A photo
+ * The upload of the try page and of the image-to-3D page (`source`, sent with its events): one
+ * button. Choosing, dropping or pasting a photo starts the free preview at once, and the result
+ * page asks for an account before it shows the sheet. A photo
  * handed over by address (`imageUrl`, from the Chrome extension) is shown first and starts only on
  * a click, so a link from another site can never start a preview by itself.
  */
-export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
+export function PromptBar({
+  imageUrl = null,
+  source = 'try',
+  className,
+}: {
+  imageUrl?: string | null;
+  source?: UploadSource;
+  className?: string;
+}) {
   const t = useTranslations('PromptBar');
   const localizedError = useActivationError();
   const showcase = useTranslations('Showcase');
@@ -50,13 +61,13 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
     isSubmitting.current = true;
     setBusy(origin);
     setError(null);
-    captureBrowser('photo_selected', { source: 'try', photo_origin: origin });
+    captureBrowser('photo_selected', { source, photo_origin: origin });
     let isLeaving = false;
     try {
       const init = await request();
       if (!init) {
         setError(t('errors.unreadable'));
-        captureUploadFailed(origin, 'unreadable');
+        captureUploadFailed(source, origin, 'unreadable');
       } else {
         const response = await fetch('/api/renders', {
           method: 'POST',
@@ -70,11 +81,11 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
         const data = await response.json().catch(() => ({}));
         if (!response.ok || typeof data.id !== 'string') {
           setError(localizedError(data, t(origin === 'url' ? 'errors.remote' : 'errors.upload')));
-          captureUploadFailed(origin, uploadFailureReason(data));
+          captureUploadFailed(source, origin, uploadFailureReason(data));
         } else {
           observeRender(data);
           captureBrowser('render_preview_created', {
-            source: 'try',
+            source,
             has_prompt: false,
             photo_origin: origin,
           });
@@ -86,7 +97,7 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
       }
     } catch {
       setError(t(origin === 'url' ? 'errors.remote' : 'errors.upload'));
-      captureUploadFailed(origin, 'network');
+      captureUploadFailed(source, origin, 'network');
     }
     if (input.current) input.current.value = '';
     if (isLeaving) return;
@@ -98,7 +109,7 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
     if (!file || isSubmitting.current) return;
     if (!TYPES.includes(file.type)) {
       setError(t('errors.type'));
-      captureUploadFailed('file', 'file_type');
+      captureUploadFailed(source, 'file', 'file_type');
       return;
     }
     return submit('file', async () => {
@@ -130,7 +141,7 @@ export function PromptBar({ imageUrl = null }: { imageUrl?: string | null }) {
   return (
     <fieldset
       aria-label={t('startPreview')}
-      className="m-0 w-full min-w-0 space-y-4 border-0 p-0"
+      className={cn('m-0 w-full min-w-0 space-y-4 border-0 p-0', className)}
       aria-busy={isBusy}
       onDragOver={(event) => event.preventDefault()}
       onDrop={(event) => {

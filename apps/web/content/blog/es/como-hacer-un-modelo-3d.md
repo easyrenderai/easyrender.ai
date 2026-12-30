@@ -98,7 +98,7 @@ Un asistente de chat es otro caso. [¿Puede ChatGPT hacer modelos 3D?](/es/guias
 ![Un jarrón de gres mate en su foto de catálogo, de frente y sobre fondo blanco](/showcase/vase.jpg "La foto de partida.")
 ![El modelo 3D que Easy Render generó a partir de esa foto, un jarrón de gres claro en un visor que se puede girar](/showcase/vase.glb "El modelo que Easy Render generó a partir de ella, pasando por una hoja de ángulos gratis, con las texturas comprimidas para esta página: 16.708 triángulos. Gíralo y mira la parte de atrás, que la foto nunca enseñó.")
 
-Easy Render es una de estas herramientas. Primero dibuja una hoja gratis con nueve vistas, ocho alrededor del objeto cada 45 grados y una desde arriba, y luego construye el modelo a partir de esas vistas. Un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). [Sube una foto](/try)
+Easy Render es una de estas [herramientas de imagen a 3D](/es/imagen-a-3d). Primero dibuja una hoja gratis con nueve vistas, ocho alrededor del objeto cada 45 grados y una desde arriba, y luego construye el modelo a partir de esas vistas. Un modelo terminado cuesta {{renderCredits}} créditos ({{renderPrice}}). [Sube una foto](/try)
 
 Modela un objeto cada vez, como muebles, decoración o fachadas, no habitaciones enteras. Meshy y Tripo también convierten imágenes en modelos 3D y añaden texto a 3D, cada una con sus precios. Las comparamos en [alternativa a Meshy para fotos de producto](/es/comparativas/meshy) y [alternativa a Tripo para fotos de producto](/es/comparativas/tripo), y repasamos otros en [generadores de modelos 3D con IA](/es/guias/mejores-generadores-3d-ia).
 

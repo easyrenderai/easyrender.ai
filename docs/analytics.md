@@ -358,7 +358,7 @@ still counts database facts only (signups, sheets, models, purchases).
 | Event                                | Where                                                                                                                      | Properties                               | Purpose                                                                                                   |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `try_cta_clicked`                    | A link into the try flow (`components/try-link.tsx`, header links, article CTAs)                                           | `placement`                              | Which entry point starts the free preview                                                                 |
-| `photo_upload_failed`                | Try page, a photo that did not start a preview (`apps/web/lib/upload-failure.ts`)                                          | `source`, `photo_origin`, `reason`       | Why uploads are lost between choosing a photo and the preview                                             |
+| `photo_upload_failed`                | Try and image-to-3D pages, a photo that did not start a preview (`apps/web/lib/upload-failure.ts`)                         | `source`, `photo_origin`, `reason`       | Why uploads are lost between choosing a photo and the preview                                             |
 | `gate_viewed`                        | Render page, an anonymous owner's locked preview (`observeGate` in `browser.ts`)                                           | `render_id`                              | Visitors who reached the sign-up gate; once per render per tab, sent late if consent comes after the page |
 | `gate_dialog_opened`                 | Render page, the sign-up panel opened from the gate                                                                        | `render_id`, `trigger` (`save`, `build`) | Gate views that turn into a sign-up attempt, and which button                                             |
 | `build_blocked_insufficient_credits` | Render page "Add credits to build" (or the Credits link when packs are unavailable), library tile "Buy credits"            | `render_id`, `owed`, `balance`           | Signed-in owners who want a model and are short of credits                                                |
@@ -380,7 +380,12 @@ not a loss of interest**: compare unique visitors, or `photo_selected` per visit
 release date. `how_it_works`, `hub`, `explore`, `tools`, `models`, `footer` and `article_text`
 were not reported before, except as the `hero` click that followed.
 
-`photo_upload_failed` has `source: 'try'`, `photo_origin` (`file`, `url`) and one `reason` from a
+The uploader is on two pages, and `photo_selected`, `photo_upload_failed` and
+`render_preview_created` say which one in `source`: `try` (`/try`) or `image_to_3d` (the public
+image-to-3D page, `/image-to-3d` and its translations, `landing_type: 'image_to_3d'`). On that page
+the uploader is in the first screen, so a visitor who lands there sends no `try_cta_clicked`.
+
+`photo_upload_failed` has `source`, `photo_origin` (`file`, `url`) and one `reason` from a
 closed list: `file_type`, `unreadable`, `too_large`, `too_small`, `shape`, `blank`, `address` (a
 photo handed over by address that could not be fetched), `daily_limit`, `busy` (too many at once),
 `rate_limit`, `bot_check`, `not_accepted` (refused by the photo screen or blocked), `network` (no

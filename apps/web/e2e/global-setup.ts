@@ -12,6 +12,8 @@ const PUBLIC_ROUTES = [
   '/sign-up',
   '/sign-in',
   '/try',
+  '/image-to-3d',
+  '/es/imagen-a-3d',
   '/cookies',
   '/privacy',
   '/terms',

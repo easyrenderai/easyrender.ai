@@ -12,7 +12,7 @@ authorType: person
 cta: Elige una foto nítida de tu catálogo, una silla o un aparador de tres cuartos, y revísala desde todos los ángulos antes de gastar un crédito.
 ---
 
-Para generar un modelo 3D a partir de fotos te basta una foto nítida, con luz uniforme, de un solo objeto, y una herramienta de imagen a 3D que deduzca los lados que la cámara no vio. La otra vía es la fotogrametría, que necesita al menos 20 fotos solapadas hechas alrededor de la pieza. En los dos casos, la foto decide casi todo el resultado.
+Para generar un modelo 3D a partir de fotos te basta una foto nítida, con luz uniforme, de un solo objeto, y una [herramienta de imagen a 3D](/es/imagen-a-3d) que deduzca los lados que la cámara no vio. La otra vía es la fotogrametría, que necesita al menos 20 fotos solapadas hechas alrededor de la pieza. En los dos casos, la foto decide casi todo el resultado.
 
 ![Ilustración de una regadera de metal galvanizado, con una mitad en su metal real y la otra en arcilla gris mate cubierta por una malla blanca, sobre un fondo oscuro](/blog/illustrations/how-to-make-a-3d-model-from-photos/hero.webp "Ilustración, no un resultado de Easy Render: una regadera dibujada mitad en metal galvanizado y mitad como modelo de arcilla con su malla.")
 

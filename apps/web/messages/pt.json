@@ -60,6 +60,7 @@
       "editorial": "Equipa editorial",
       "comparisons": "Comparações",
       "ecommerce": "Plugins para e-commerce",
+      "imageTo3d": "Imagem para 3D",
       "viewer": "Visualizador 3D",
       "converter": "Conversor 3D"
     },
@@ -2785,6 +2786,117 @@
       "body": "Roda este exemplo no navegador. O ficheiro de exemplo é um GLB. Para usar o Quick Look no iPhone precisas de um ficheiro USDZ."
     },
     "sampleDisclosure": "Abre um modelo 3D no navegador."
+  },
+  "ImageTo3d": {
+    "home": "Início",
+    "breadcrumb": "Imagem para 3D",
+    "meta": {
+      "title": "Imagem para 3D: a tua foto em modelo 3D · Easy Render",
+      "description": "Passa uma imagem para 3D: um modelo que podes rodar, descarregar em GLB e USDZ e ver em tua casa no telemóvel. Pré-visualização grátis, sem cartão."
+    },
+    "hero": {
+      "title": "Passa uma imagem para 3D",
+      "subtitle": "Carrega uma foto e vê o objeto de vários ângulos, grátis e sem cartão. Se gostares da forma, cria o modelo 3D e descarrega-o."
+    },
+    "steps": {
+      "title": "Como passar uma foto para 3D",
+      "upload": {
+        "title": "Carrega a imagem",
+        "body": "Serve uma foto do telemóvel ou de um catálogo. Esta é de uma mesa de madeira.",
+        "alt": "Fotografia de uma mesa de madeira com pernas grossas sobre fundo branco"
+      },
+      "check": {
+        "title": "Vê todos os lados",
+        "body": "Desenhamos a mesa de cada ângulo para poderes verificar as pernas, a parte de trás e o tampo. Este passo é grátis.",
+        "alt": "A mesma mesa vista de oito ângulos e um grande plano da madeira"
+      },
+      "build": {
+        "title": "Cria o modelo 3D",
+        "body": "A mesma mesa, agora em 3D: podes rodá-la, descarregá-la e usá-la nos teus projetos.",
+        "alt": "Modelo 3D da mesa de madeira, criado a partir da foto do primeiro passo"
+      }
+    },
+    "photo": {
+      "title": "Que foto funciona melhor",
+      "description": "Para móveis, peças de decoração e fachadas de edifícios.",
+      "photoAlt": "Fotografia de uma mesa de centro redonda de madeira, tirada a três quartos",
+      "modelAlt": "Modelo 3D da mesa de centro redonda, criado a partir dessa foto",
+      "tips": {
+        "whole": {
+          "title": "O objeto inteiro",
+          "body": "Só um, com algum espaço à volta."
+        },
+        "angle": {
+          "title": "A três quartos",
+          "body": "Vê-se a frente e um lado ao mesmo tempo."
+        },
+        "light": {
+          "title": "Com luz suave",
+          "body": "Junto a uma janela, a forma e o material notam-se bem."
+        },
+        "background": {
+          "title": "Sobre um fundo liso",
+          "body": "Uma parede, um lençol ou um pedaço de chão livre."
+        }
+      }
+    },
+    "files": {
+      "title": "O que descarregas e onde se abre",
+      "description": "Um modelo 3D completo, com a parte de trás e as texturas.",
+      "glb": {
+        "title": "GLB",
+        "body": "Abre-o no Blender, põe-no num site ou usa-o em quase todos os programas 3D."
+      },
+      "usdz": {
+        "title": "USDZ",
+        "body": "O formato da Apple. Abre-se no iPhone e no iPad sem instalar nada."
+      },
+      "ar": {
+        "title": "Realidade aumentada no telemóvel",
+        "body": "Com um iPhone ou um Android compatível, coloca o móvel na tua sala através da câmara ou mostra-o a um cliente em casa dele."
+      },
+      "viewer": "Abrir um GLB no visualizador 3D",
+      "converter": "Convertê-lo para outro formato"
+    },
+    "price": {
+      "title": "Quanto custa",
+      "unit": "por modelo 3D concluído, em qualidade Padrão ({credits} créditos)",
+      "body": "Compras créditos a partir de {pack} e não expiram. Se um modelo não puder ser criado, os créditos voltam ao teu saldo.",
+      "link": "Ver preços"
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "items": {
+        "free": {
+          "q": "Posso passar uma imagem para 3D grátis?",
+          "a": "Ver o teu objeto de vários ângulos é grátis: só precisas de uma conta grátis, sem cartão. Essa pré-visualização tem marca de água e um limite diário. O modelo 3D concluído, em qualidade Padrão, custa {credits} créditos ({price})."
+        },
+        "one": {
+          "q": "Basta uma só foto?",
+          "a": "Sim, se o objeto aparecer inteiro. A partir dela desenhamos também os lados e a parte de trás, e tu verificas tudo antes de criar o modelo. Podes usar ficheiros JPG, PNG, WebP ou AVIF."
+        },
+        "what": {
+          "q": "O que posso passar para 3D?",
+          "a": "Móveis, peças de decoração e fachadas de edifícios: uma cadeira, um candeeiro, uma jarra, a fachada de uma casa. Carrega uma foto por objeto."
+        },
+        "blender": {
+          "q": "Posso abrir o modelo no Blender?",
+          "a": "Sim. Descarrega o GLB e escolhe Ficheiro, Importar, glTF 2.0. As texturas estão dentro do ficheiro."
+        },
+        "print": {
+          "q": "Dá para imprimir em 3D?",
+          "a": "Podes converter o GLB em STL com o nosso conversor 3D gratuito e abri-lo no teu programa de fatiamento. O modelo foi pensado para ecrãs e realidade aumentada, por isso verifica a malha e a espessura das partes finas antes de imprimir."
+        },
+        "private": {
+          "q": "As minhas fotos e os meus modelos são privados?",
+          "a": "Sim, por predefinição. Se quiseres mostrar um modelo concluído, podes publicá-lo na galeria."
+        }
+      }
+    },
+    "closing": {
+      "title": "Tens uma foto à mão?",
+      "cta": "Carregar uma foto"
+    }
   },
   "EcommerceLanding": {
     "meta": {

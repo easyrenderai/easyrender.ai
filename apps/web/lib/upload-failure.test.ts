@@ -55,11 +55,11 @@ const refusal = (status: number, body: unknown) =>
   vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));
 
 /** Chooses a photo on the try page and returns the upload failures that reached PostHog. */
-async function failuresAfterChoosing(file: File, isMeasuringAllowed = true) {
+async function failuresAfterChoosing(file: File, isMeasuringAllowed = true, props = {}) {
   const { PromptBar } = await import('@/components/prompt-bar');
   const { setBrowserTools } = await import('@/lib/analytics/browser');
   await setBrowserTools(isMeasuringAllowed, false);
-  renderToStaticMarkup(createElement(PromptBar));
+  renderToStaticMarkup(createElement(PromptBar, props));
   ui.choose?.({ target: { files: [file] } });
   await vi
     .waitFor(() => expect(ui.push.mock.calls.length + failures().length).toBeGreaterThan(0), {
@@ -77,6 +77,18 @@ it('reports a photo of a type the page does not take', async () => {
   expect(await failuresAfterChoosing(photo('image/heic'))).toEqual([
     expect.objectContaining({ source: 'try', photo_origin: 'file', reason: 'file_type' }),
   ]);
+});
+
+it('says when the upload was on the image-to-3D page', async () => {
+  vi.stubGlobal('fetch', refusal(500, {}));
+  const onPage = { source: 'image_to_3d' };
+  expect(await failuresAfterChoosing(photo(), true, onPage)).toEqual([
+    expect.objectContaining({ source: 'image_to_3d', reason: 'server' }),
+  ]);
+  expect(sdk.capture).toHaveBeenCalledWith(
+    'photo_selected',
+    expect.objectContaining({ source: 'image_to_3d', photo_origin: 'file' }),
+  );
 });
 
 it('reports a photo the browser cannot open', async () => {

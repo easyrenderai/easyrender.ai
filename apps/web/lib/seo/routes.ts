@@ -105,6 +105,21 @@ export const ROUTES = {
     priority: 0.8,
     changeFrequency: 'monthly',
   },
+  // The tool page for "image to 3D" searches: the uploader of /try, on a page that can be indexed.
+  // Written in six languages; the other four wait for reviewed copy.
+  imageTo3d: {
+    paths: {
+      en: '/image-to-3d',
+      es: '/es/imagen-a-3d',
+      de: '/de/bild-zu-3d-modell',
+      fr: '/fr/image-en-3d',
+      it: '/it/da-immagine-a-3d',
+      pt: '/pt/imagem-para-3d',
+    },
+    published: ['en', 'es'],
+    priority: 0.9,
+    changeFrequency: 'monthly',
+  },
   // The store plugins: Shopify, WooCommerce, PrestaShop and the two-line button for any other
   // platform. /shopify is taken by the app that runs inside the Shopify admin, so this is the
   // public page for all of them.
