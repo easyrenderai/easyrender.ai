@@ -27,6 +27,16 @@ describe('primary marketing action', () => {
       }
     }
   });
+  it('goes up to the uploader of the image-to-3D page, for visitors and members', () => {
+    for (const isSignedIn of [false, true]) {
+      expect(headerPrimaryAction('es', '/es/imagen-a-3d', isSignedIn)).toEqual({
+        kind: 'upload',
+        href: '/es/imagen-a-3d#upload',
+      });
+    }
+    // The API page starts with the same words and keeps its own action.
+    expect(headerPrimaryAction('en', '/image-to-3d-api', false).kind).toBe('api');
+  });
   it('preserves dashboard access elsewhere and never offers unpublished integration setup', () => {
     expect(headerPrimaryAction('es', '/es/precios', true)).toEqual({
       kind: 'dashboard',

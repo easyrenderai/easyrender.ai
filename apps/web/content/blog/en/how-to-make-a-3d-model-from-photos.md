@@ -12,7 +12,7 @@ keyword: how to turn a photo into a 3d model
 cta: Pick one sharp catalogue photo, a chair or a sideboard shot from three-quarters, and check it from every angle before you spend a credit.
 ---
 
-To turn a photo into a 3D model, take one sharp, evenly lit photo of a single object and give it to an image-to-3D tool, which predicts the sides the camera did not see. Photogrammetry is the other route: it needs at least 20 overlapping photos taken all the way round. Either way, the photo decides most of the result.
+To turn a photo into a 3D model, take one sharp, evenly lit photo of a single object and give it to an [image-to-3D tool](/image-to-3d), which predicts the sides the camera did not see. Photogrammetry is the other route: it needs at least 20 overlapping photos taken all the way round. Either way, the photo decides most of the result.
 
 ![Illustration of a galvanised metal watering can, one half in its real metal and the other half in matte grey clay covered by a white wireframe mesh, on a dark background](/blog/illustrations/how-to-make-a-3d-model-from-photos/hero.webp "Illustration, not an Easy Render result: a watering can drawn half as galvanised metal, half as a clay-and-wireframe mesh.")
 

@@ -1,7 +1,8 @@
+import type { UploadSource } from '@easyrender/core/upload-pages';
 import { captureBrowser } from '@/lib/analytics/browser';
 
 /**
- * Why a photo chosen on the try page did not start a preview. A closed list, so the event never
+ * Why a photo chosen in the uploader did not start a preview. A closed list, so the event never
  * carries an error message, a file name or an address. Server codes not listed here are `server`.
  */
 const REASONS = {
@@ -32,6 +33,10 @@ export function uploadFailureReason(data: unknown): UploadFailureReason {
     : 'server';
 }
 
-export function captureUploadFailed(origin: 'file' | 'url', reason: UploadFailureReason) {
-  return captureBrowser('photo_upload_failed', { source: 'try', photo_origin: origin, reason });
+export function captureUploadFailed(
+  source: UploadSource,
+  origin: 'file' | 'url',
+  reason: UploadFailureReason,
+) {
+  return captureBrowser('photo_upload_failed', { source, photo_origin: origin, reason });
 }

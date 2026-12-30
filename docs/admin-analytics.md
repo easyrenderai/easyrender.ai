@@ -259,18 +259,22 @@ such step, when that step is empty, and when this step counts more IDs than it.
 **Visitors**, from PostHog browser events. Each step counts unique `distinct_id`, so two clicks
 by one visitor count once.
 
-| Step                               | Event                                                      | Compared with          |
-| ---------------------------------- | ---------------------------------------------------------- | ---------------------- |
-| Landed on the site                 | `landing_view`                                             | none                   |
-| Clicked a button to try it         | `try_cta_clicked`                                          | Landed on the site     |
-| Opened the upload page             | `$pageview` on `/try`                                      | Landed on the site     |
-| Chose a photo                      | `photo_selected`, `source = try`                           | Opened the upload page |
-| Photo refused or upload failed     | `photo_upload_failed`                                      | none                   |
-| Started a preview                  | `render_preview_created`, `source = try` (upload accepted) | Chose a photo          |
-| Saw the locked preview             | `gate_viewed`                                              | Started a preview      |
-| Opened the sign-up panel           | `gate_dialog_opened`                                       | Saw the locked preview |
-| Wanted a model, not enough credits | `build_blocked_insufficient_credits`                       | none                   |
-| Went to checkout                   | `checkout_started`                                         | none                   |
+| Step                               | Event                                                    | Compared with          |
+| ---------------------------------- | -------------------------------------------------------- | ---------------------- |
+| Landed on the site                 | `landing_view`                                           | none                   |
+| Clicked a button to try it         | `try_cta_clicked`                                        | Landed on the site     |
+| Opened the upload page             | `$pageview` on `/try` or the image-to-3D page            | Landed on the site     |
+| Chose a photo                      | `photo_selected`, `source = try` or `image_to_3d`        | Opened the upload page |
+| Photo refused or upload failed     | `photo_upload_failed`                                    | none                   |
+| Started a preview                  | `render_preview_created`, same sources (upload accepted) | Chose a photo          |
+| Saw the locked preview             | `gate_viewed`                                            | Started a preview      |
+| Opened the sign-up panel           | `gate_dialog_opened`                                     | Saw the locked preview |
+| Wanted a model, not enough credits | `build_blocked_insufficient_credits`                     | none                   |
+| Went to checkout                   | `checkout_started`                                       | none                   |
+
+The uploader is on two pages: `/try` and the public image-to-3D page (its six addresses are in
+`packages/core/src/upload-pages.ts`). Someone who lands on the second one counts in the first and the
+third step with a single visit and no click. `$pathname` and `source` tell the two pages apart in PostHog.
 
 A failed upload is a count: a file of the wrong type is refused before `photo_selected`. The reasons
 are in PostHog ([analytics](analytics.md)). The last two come from signed-in people, many of whom

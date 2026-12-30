@@ -244,6 +244,41 @@ export async function ecommerceGraph(locale: Locale) {
   ];
 }
 
+/** The image-to-3D tool page. Its FAQ and the schema share one list, with the price of the page's key. */
+export async function imageTo3dMetadata(locale: Locale): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: 'ImageTo3d.meta' });
+  return pageMetadata({
+    locale,
+    path: ROUTES.imageTo3d.paths[locale],
+    title: t('title'),
+    description: t('description'),
+    alternates: livePaths('imageTo3d'),
+  });
+}
+
+export async function imageTo3dGraph(locale: Locale) {
+  const [{ currentPricing }, { imageTo3dFaqItems }] = await Promise.all([
+    import('@/lib/pricing'),
+    import('@/components/image-to-3d/image-to-3d-view'),
+  ]);
+  const [t, items, pricing] = await Promise.all([
+    getTranslations({ locale, namespace: 'ImageTo3d' }),
+    imageTo3dFaqItems(locale),
+    currentPricing(),
+  ]);
+  const path = ROUTES.imageTo3d.paths[locale];
+  return [
+    organization(),
+    webPage(locale, path, t('meta.title'), t('meta.description')),
+    softwareApplication(locale, t('meta.description'), pricing.variant, pricing.currency),
+    breadcrumbList([
+      { name: t('home'), path: ROUTES.home.paths[locale] },
+      { name: t('breadcrumb'), path },
+    ]),
+    faqPage(items, `${absoluteUrl(path)}#faq`),
+  ];
+}
+
 /** REST API landing: the visible FAQ and schema share their localized content. */
 export async function apiMetadata(locale: Locale): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'ApiLanding.meta' });

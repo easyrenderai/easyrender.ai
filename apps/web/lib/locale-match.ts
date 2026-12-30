@@ -25,6 +25,7 @@ export type Match =
   | { kind: 'pricing'; locale: Locale }
   | { kind: 'api'; locale: Locale }
   | { kind: 'mcp'; locale: Locale }
+  | { kind: 'imageTo3d'; locale: Locale }
   | { kind: 'ecommerce'; locale: Locale }
   | { kind: 'models'; locale: Locale }
   | { kind: 'viewer' | 'converter'; locale: Locale }
@@ -62,6 +63,9 @@ export function resolveLocalePath(lang: string, segments: string[]): Match {
   }
   if (isPublished('api', locale) && path === ROUTES.api.paths[locale]) {
     return { kind: 'api', locale };
+  }
+  if (isPublished('imageTo3d', locale) && path === ROUTES.imageTo3d.paths[locale]) {
+    return { kind: 'imageTo3d', locale };
   }
   if (isPublished('ecommerce', locale) && path === ROUTES.ecommerce.paths[locale]) {
     return { kind: 'ecommerce', locale };
@@ -107,6 +111,7 @@ export function resolveLocalePath(lang: string, segments: string[]): Match {
 export const PRICED_KINDS: ReadonlySet<Match['kind']> = new Set([
   'pricing',
   'api',
+  'imageTo3d',
   'ecommerce',
   'models',
 ]);

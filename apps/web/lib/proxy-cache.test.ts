@@ -39,6 +39,19 @@ it('rewrites a priced page to the build for the visitor country, with no cookie 
   );
 });
 
+it('serves the image-to-3D page from its priced build, and never the API page in its place', async () => {
+  for (const [path, build] of [
+    ['/image-to-3d', '/p/usd.control/image-to-3d'],
+    ['/es/imagen-a-3d', '/p/usd.control/es/imagen-a-3d'],
+    ['/image-to-3d-api', '/p/usd.control/image-to-3d-api'],
+  ] as const) {
+    const response = await proxy(request(path));
+    expect(rewrite(response), path).toBe(`https://easyrender.ai${build}`);
+    expect(response.headers.get('set-cookie'), path).toBeNull();
+    expect(response.headers.get('cache-control'), path).toBeNull();
+  }
+});
+
 it('keeps the euro kill switch', async () => {
   vi.stubEnv('EUR_CHECKOUT_DISABLED', '1');
   const response = await proxy(request('/pricing', { 'x-vercel-ip-country': 'DE' }));

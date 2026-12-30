@@ -60,6 +60,7 @@
       "editorial": "Editorial team",
       "comparisons": "Comparisons",
       "ecommerce": "E-commerce plugins",
+      "imageTo3d": "Image to 3D",
       "viewer": "3D viewer",
       "converter": "3D converter"
     },
@@ -3316,6 +3317,117 @@
       "body": "Rotate this example in a web viewer. The sample download is a GLB. Quick Look on iPhone uses a USDZ file."
     },
     "sampleDisclosure": "Opens a 3D model in your browser."
+  },
+  "ImageTo3d": {
+    "home": "Home",
+    "breadcrumb": "Image to 3D",
+    "meta": {
+      "title": "Image to 3D Model: Turn a Photo into 3D · Easy Render",
+      "description": "Turn an image into a 3D model you can rotate, download as GLB and USDZ and see at home on your phone. Upload one photo: the preview is free, no card."
+    },
+    "hero": {
+      "title": "Turn an image into a 3D model",
+      "subtitle": "Upload one photo and see the object from several angles, free and with no card. Like the shape? Build the 3D model and download it."
+    },
+    "steps": {
+      "title": "From photo to 3D model in three steps",
+      "upload": {
+        "title": "Upload the image",
+        "body": "A phone photo or a catalogue shot. This one is a wooden table.",
+        "alt": "Photo of a wooden table with thick block legs on a white background"
+      },
+      "check": {
+        "title": "Look at every side",
+        "body": "We draw the table from each angle, so you can check the legs, the back and the top. This step is free.",
+        "alt": "The same table seen from eight angles, plus a close-up of the wood"
+      },
+      "build": {
+        "title": "Build the 3D model",
+        "body": "The same table, now a 3D file you can turn, download and use in your own projects.",
+        "alt": "3D model of the wooden table, built from the photo in step one"
+      }
+    },
+    "photo": {
+      "title": "Which photo works best",
+      "description": "It works for furniture, decor and building exteriors.",
+      "photoAlt": "Photo of a round wooden coffee table, taken from a three-quarter angle",
+      "modelAlt": "3D model of the round coffee table, built from that photo",
+      "tips": {
+        "whole": {
+          "title": "The whole object",
+          "body": "Just the one, with some space around it."
+        },
+        "angle": {
+          "title": "A three-quarter angle",
+          "body": "It shows the front and one side at once."
+        },
+        "light": {
+          "title": "Soft light",
+          "body": "Daylight from a window brings out the shape and the material."
+        },
+        "background": {
+          "title": "A plain background",
+          "body": "A wall, a sheet or a clear bit of floor."
+        }
+      }
+    },
+    "files": {
+      "title": "What you download and where it opens",
+      "description": "A complete 3D model, with its back and its textures.",
+      "glb": {
+        "title": "GLB",
+        "body": "Open it in Blender, put it on a website or bring it into almost any 3D program."
+      },
+      "usdz": {
+        "title": "USDZ",
+        "body": "Apple’s format. It opens on iPhone and iPad with nothing to install."
+      },
+      "ar": {
+        "title": "AR on your phone",
+        "body": "On iPhone and compatible Android phones, stand the piece in your living room through the camera, or show it to a client in theirs."
+      },
+      "viewer": "Open a GLB in the 3D viewer",
+      "converter": "Convert it to another format"
+    },
+    "price": {
+      "title": "What it costs",
+      "unit": "per finished 3D model in Standard quality ({credits} credits)",
+      "body": "Credit packs start at {pack} and credits never expire. If a model can’t be built, its credits go back to your balance.",
+      "link": "See pricing"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "free": {
+          "q": "Can I turn an image into 3D for free?",
+          "a": "Seeing your object from several angles is free with a free account, no card. There is a daily limit of previews. A finished 3D model in Standard quality costs {credits} credits ({price})."
+        },
+        "one": {
+          "q": "Is one 2D image enough?",
+          "a": "Yes, as long as the whole object is in it. We draw the back and the sides from that image, and you check them before building the model. JPG, PNG, WebP and AVIF files all work."
+        },
+        "what": {
+          "q": "What can I turn into a 3D model?",
+          "a": "Furniture, decor objects and building exteriors: a chair, a lamp, a vase, the front of a house. Upload one object per photo."
+        },
+        "blender": {
+          "q": "Does the model open in Blender?",
+          "a": "Yes. Download the GLB and choose File, Import, glTF 2.0. The textures are inside the file."
+        },
+        "print": {
+          "q": "Can I 3D print it?",
+          "a": "You can turn the GLB into an STL with our free 3D converter and open it in your slicer. There you set the size and check the thickness of thin parts before you print."
+        },
+        "private": {
+          "q": "Are my photos and models private?",
+          "a": "Yes, by default. If you want to show a finished model, you can list it in the public gallery."
+        }
+      }
+    },
+    "closing": {
+      "title": "Got a photo handy?",
+      "cta": "Upload a photo"
+    }
   },
   "EcommerceLanding": {
     "meta": {

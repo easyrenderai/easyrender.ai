@@ -98,7 +98,7 @@ Al generar desde una foto, el precio de cada generación es fijo, así que lo qu
 
 Meshy, por ejemplo, documenta por separado los [créditos por tarea](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) y el [acceso a las descargas](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Lee las dos páginas antes de comparar un precio por modelo. Cómo probar varios generadores con las mismas fotos lo explica [generadores de modelos 3D con IA](/es/guias/mejores-generadores-3d-ia).
 
-En Easy Render la vista previa de ángulos es gratis con una cuenta, y un modelo terminado estándar cuesta {{renderCredits}} créditos ({{renderPrice}}), a {{creditPrice}} el crédito. La [página de precios de Easy Render](/es/precios) recoge los planes y las calidades superiores, así que revisa el coste de la calidad elegida antes de autorizar la generación.
+Si [pasas una foto a 3D](/es/imagen-a-3d) con Easy Render, la vista previa de ángulos es gratis con una cuenta, y un modelo terminado estándar cuesta {{renderCredits}} créditos ({{renderPrice}}), a {{creditPrice}} el crédito. La [página de precios de Easy Render](/es/precios) recoge los planes y las calidades superiores, así que revisa el coste de la calidad elegida antes de autorizar la generación.
 
 La vista previa gratis cambia la cuenta en un punto útil. Puedes descartar una foto mala antes de pagar por ella, y así los créditos se gastan sobre todo en productos que ya se veían bien desde todos los ángulos.
 

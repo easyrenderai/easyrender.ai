@@ -71,7 +71,7 @@ Lee la licencia antes de instalarlo. La [licencia de Hunyuan 3D 2.1](https://git
 
 ### Easy Render
 
-Easy Render genera un GLB y un USDZ a partir de una foto de producto. Antes de pagar, genera una vista previa gratuita, una hoja con nueve vistas del producto, para la que basta una cuenta gratuita, sin tarjeta. El modelo terminado cuesta {{renderCredits}} créditos y la realidad aumentada va incluida.
+Easy Render [convierte una imagen a 3D](/es/imagen-a-3d) y entrega el modelo en GLB y USDZ. Antes de pagar, genera una vista previa gratuita, una hoja con nueve vistas del producto, para la que basta una cuenta gratuita, sin tarjeta. El modelo terminado cuesta {{renderCredits}} créditos y la realidad aumentada va incluida.
 
 El jarrón de abajo es un modelo público de Easy Render, hecho a partir de una foto de catálogo de su frente. Puntúa la parte de atrás con el mismo rigor que el frente: ese lado es una predicción de la herramienta, y es donde más se diferencian los generadores.
 

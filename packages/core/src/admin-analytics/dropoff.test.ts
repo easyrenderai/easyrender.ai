@@ -32,6 +32,18 @@ describe('drop-off HogQL', () => {
     expect(query).toContain("timestamp < toDateTime('2026-12-01 00:00:00', 'UTC')");
     expect(query).toContain('LIMIT 1000');
   });
+  it('counts the uploader on the try page and on the image-to-3D page', () => {
+    const query = buildDropoffHogql('all', range);
+    const page = query.slice(
+      query.indexOf("event = '$pageview'"),
+      query.indexOf('AS dropUploadPage'),
+    );
+    for (const path of ['/try', '/image-to-3d', '/es/imagen-a-3d'])
+      expect(page).toContain(`'${path}'`);
+    expect(page).not.toContain('api');
+    for (const event of ['photo_selected', 'render_preview_created'])
+      expect(query).toContain(`event = '${event}' AND properties.source IN ('try', 'image_to_3d')`);
+  });
   it('rejects an unknown split and an injected date', () => {
     expect(() => buildDropoffHogql("all'; DROP" as DropoffSplit, range)).toThrow(
       'Unknown analytics dimension',

@@ -83,6 +83,14 @@ const PAGE_LABELS: Record<string, { title: string; note: string }> = {
   [ROUTES.api.paths.es]: { title: es.ApiLanding.meta.title, note: es.ApiLanding.meta.description },
   [ROUTES.mcp.paths.en]: { title: en.McpLanding.meta.title, note: en.McpLanding.meta.description },
   [ROUTES.mcp.paths.es]: { title: es.McpLanding.meta.title, note: es.McpLanding.meta.description },
+  [ROUTES.imageTo3d.paths.en]: {
+    title: 'Image to 3D',
+    note: 'Upload one photo of an object, see it free from several angles and build a 3D model as GLB and USDZ.',
+  },
+  [ROUTES.imageTo3d.paths.es]: {
+    title: 'Imagen a 3D',
+    note: 'Sube la foto de un objeto, míralo gratis desde varios ángulos y crea un modelo 3D en GLB y USDZ.',
+  },
   [ROUTES.ecommerce.paths.en]: {
     title: en.EcommerceLanding.meta.title,
     note: en.EcommerceLanding.meta.description,

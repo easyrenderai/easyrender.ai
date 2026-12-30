@@ -16,6 +16,7 @@ const COLUMNS = [
     links: [
       { hash: '#how-it-works', key: 'howItWorks' },
       { href: TRY_HREF, key: 'try' },
+      { route: 'imageTo3d', key: 'imageTo3d' },
       { route: 'blog', key: 'guides' },
       { route: 'compare', key: 'comparisons' },
       { route: 'author', key: 'editorial' },

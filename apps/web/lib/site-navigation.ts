@@ -37,6 +37,10 @@ export function headerPrimaryAction(locale: Locale, path: string | null, isSigne
   if (path === ROUTES.home.paths[locale]) {
     return { kind: 'upload', href: TRY_HREF } as const;
   }
+  // This page has the uploader itself, so the button goes up to it and not to another page.
+  if (isPublished('imageTo3d', locale) && path === ROUTES.imageTo3d.paths[locale]) {
+    return { kind: 'upload', href: `${path}#upload` } as const;
+  }
   for (const kind of ['api', 'mcp'] as const) {
     if (isPublished(kind, locale) && path === ROUTES[kind].paths[locale]) {
       return { kind, href: `${path}#connect` };

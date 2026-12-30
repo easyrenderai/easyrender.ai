@@ -98,7 +98,7 @@ With generation from a photo, the price per build is fixed, so the variable beco
 
 Meshy, for example, documents its [credit cost per task](https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost) separately from [download access](https://help.meshy.ai/en/articles/10421033-why-can-t-i-download-my-model). Read both before you compare a per-model price.
 
-On Easy Render, the angle preview is free with an account, and a standard finished model costs {{renderCredits}} credits, which is {{renderPrice}} at {{creditPrice}} per credit. The [Easy Render pricing page](/pricing) lists the plans and the higher build qualities, so check the quote for your chosen quality before you approve a build.
+When you [turn a photo into 3D](/image-to-3d) with Easy Render, the angle preview is free with an account, and a standard finished model costs {{renderCredits}} credits, which is {{renderPrice}} at {{creditPrice}} per credit. The [Easy Render pricing page](/pricing) lists the plans and the higher build qualities, so check the quote for your chosen quality before you approve a build.
 
 The free preview changes the maths in one useful way. You can reject a bad photo before paying for it, so the paid builds are mostly spent on products that already looked right from every angle. [Automating a 3D product catalog in n8n](/learn/n8n-batch-3d-catalog) shows how to cap the credits per batch.
 

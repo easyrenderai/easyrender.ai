@@ -69,7 +69,7 @@ export function HeaderConnect({
     <Button size="sm" asChild>
       <Link
         href={action.href}
-        onClick={action.kind === 'upload' ? () => captureTryCta('header') : undefined}
+        onClick={action.href === TRY_HREF ? () => captureTryCta('header') : undefined}
       >
         <span>
           {label}

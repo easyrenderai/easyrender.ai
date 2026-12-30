@@ -84,6 +84,7 @@ const PRODUCT_KEYS = [
   'pricing',
   'mcp',
   'api',
+  'imageTo3d',
   'ecommerce',
   'viewer',
   'converter',

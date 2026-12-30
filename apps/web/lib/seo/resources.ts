@@ -23,7 +23,7 @@ export function resourceLinks(locale: Locale, context: ResourceContext, now = ne
         ? (['mcp', 'compare', 'pricing'] as const)
         : context === 'article'
           ? (['compare', 'pricing', 'mcp', 'api'] as const)
-          : (['compare'] as const);
+          : (['imageTo3d', 'compare'] as const);
   return {
     comparisons:
       context === 'article'
