@@ -3400,7 +3400,7 @@
       "items": {
         "free": {
           "q": "Can I turn an image into 3D for free?",
-          "a": "Seeing your object from several angles is free with a free account, no card. That preview has a watermark and a daily limit. A finished 3D model in Standard quality costs {credits} credits ({price})."
+          "a": "Seeing your object from several angles is free with a free account, no card. There is a daily limit of previews. A finished 3D model in Standard quality costs {credits} credits ({price})."
         },
         "one": {
           "q": "Is one 2D image enough?",
@@ -3416,7 +3416,7 @@
         },
         "print": {
           "q": "Can I 3D print it?",
-          "a": "You can turn the GLB into an STL with our free 3D converter and open it in your slicer. The model is made for screens and AR, so check the mesh and the thickness of thin parts before you print."
+          "a": "You can turn the GLB into an STL with our free 3D converter and open it in your slicer. There you set the size and check the thickness of thin parts before you print."
         },
         "private": {
           "q": "Are my photos and models private?",

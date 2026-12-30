@@ -2869,7 +2869,7 @@
       "items": {
         "free": {
           "q": "Posso trasformare un’immagine in 3D gratis?",
-          "a": "Vedere il tuo oggetto da più angolazioni è gratis: ti serve un account gratuito, senza carta. L’anteprima ha una filigrana e un limite giornaliero. Il modello 3D finito, in qualità Standard, costa {credits} crediti ({price})."
+          "a": "Vedere il tuo oggetto da più angolazioni è gratis: ti serve un account gratuito, senza carta. C’è un limite giornaliero di anteprime. Il modello 3D finito, in qualità Standard, costa {credits} crediti ({price})."
         },
         "one": {
           "q": "Basta una sola foto?",
@@ -2885,7 +2885,7 @@
         },
         "print": {
           "q": "Posso stamparlo in 3D?",
-          "a": "Puoi convertire il GLB in STL con il nostro convertitore 3D gratuito e aprirlo nel tuo slicer. Il modello è pensato per lo schermo e la realtà aumentata: prima di stampare controlla la mesh e lo spessore delle parti sottili."
+          "a": "Puoi convertire il GLB in STL con il nostro convertitore 3D gratuito e aprirlo nel tuo slicer. Lì imposti le dimensioni e controlli lo spessore delle parti sottili prima di stampare."
         },
         "private": {
           "q": "Le mie foto e i miei modelli sono privati?",

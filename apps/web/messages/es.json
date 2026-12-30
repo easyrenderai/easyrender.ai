@@ -3400,7 +3400,7 @@
       "items": {
         "free": {
           "q": "¿Puedo convertir una imagen a 3D gratis?",
-          "a": "Ver tu objeto desde varios ángulos es gratis: solo necesitas una cuenta gratuita, sin tarjeta. Esa vista previa lleva marca de agua y tiene un límite diario. El modelo 3D terminado, en calidad Estándar, cuesta {credits} créditos ({price})."
+          "a": "Ver tu objeto desde varios ángulos es gratis: solo necesitas una cuenta gratuita, sin tarjeta. Hay un límite diario de vistas previas. El modelo 3D terminado, en calidad Estándar, cuesta {credits} créditos ({price})."
         },
         "one": {
           "q": "¿Basta con una sola foto?",
@@ -3416,7 +3416,7 @@
         },
         "print": {
           "q": "¿Sirve para imprimir en 3D?",
-          "a": "Puedes pasar el GLB a STL con nuestro convertidor 3D gratuito y abrirlo en tu laminador. El modelo está pensado para pantallas y realidad aumentada, así que revisa la malla y el grosor de las partes finas antes de imprimir."
+          "a": "Puedes pasar el GLB a STL con nuestro convertidor 3D gratuito y abrirlo en tu laminador. Ahí ajustas el tamaño y revisas el grosor de las partes finas antes de imprimir."
         },
         "private": {
           "q": "¿Mis fotos y mis modelos son privados?",

@@ -2869,7 +2869,7 @@
       "items": {
         "free": {
           "q": "Kann ich ein Bild kostenlos in 3D umwandeln?",
-          "a": "Dein Objekt aus mehreren Blickwinkeln zu sehen ist kostenlos. Du brauchst nur ein kostenloses Konto, keine Karte. Diese Vorschau hat ein Wasserzeichen und ein Tageslimit. Das fertige 3D-Modell in Standardqualität kostet {credits} Credits ({price})."
+          "a": "Dein Objekt aus mehreren Blickwinkeln zu sehen ist kostenlos. Du brauchst nur ein kostenloses Konto, keine Karte. Für Vorschauen gilt ein Tageslimit. Das fertige 3D-Modell in Standardqualität kostet {credits} Credits ({price})."
         },
         "one": {
           "q": "Reicht ein einziges Foto?",
@@ -2885,7 +2885,7 @@
         },
         "print": {
           "q": "Kann ich es in 3D drucken?",
-          "a": "Mit unserem kostenlosen 3D-Konverter machst du aus der GLB eine STL und öffnest sie in deinem Slicer. Das Modell ist für Bildschirm und AR gedacht. Prüfe deshalb vor dem Druck das Netz und die Stärke dünner Teile."
+          "a": "Mit unserem kostenlosen 3D-Konverter machst du aus der GLB eine STL und öffnest sie in deinem Slicer. Dort stellst du die Größe ein und prüfst vor dem Druck die Stärke dünner Teile."
         },
         "private": {
           "q": "Sind meine Fotos und Modelle privat?",

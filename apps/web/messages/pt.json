@@ -2869,7 +2869,7 @@
       "items": {
         "free": {
           "q": "Posso passar uma imagem para 3D grátis?",
-          "a": "Ver o teu objeto de vários ângulos é grátis: só precisas de uma conta grátis, sem cartão. Essa pré-visualização tem marca de água e um limite diário. O modelo 3D concluído, em qualidade Padrão, custa {credits} créditos ({price})."
+          "a": "Ver o teu objeto de vários ângulos é grátis: só precisas de uma conta grátis, sem cartão. Há um limite diário de pré-visualizações. O modelo 3D concluído, em qualidade Padrão, custa {credits} créditos ({price})."
         },
         "one": {
           "q": "Basta uma só foto?",
@@ -2885,7 +2885,7 @@
         },
         "print": {
           "q": "Dá para imprimir em 3D?",
-          "a": "Podes converter o GLB em STL com o nosso conversor 3D gratuito e abri-lo no teu programa de fatiamento. O modelo foi pensado para ecrãs e realidade aumentada, por isso verifica a malha e a espessura das partes finas antes de imprimir."
+          "a": "Podes converter o GLB em STL com o nosso conversor 3D gratuito e abri-lo no teu programa de fatiamento. Aí ajustas o tamanho e verificas a espessura das partes finas antes de imprimir."
         },
         "private": {
           "q": "As minhas fotos e os meus modelos são privados?",
