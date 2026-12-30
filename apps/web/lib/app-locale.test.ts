@@ -98,3 +98,41 @@ it('opens the app in the language of the marketing page the visitor clicked from
   const foreign = await from('https://example.com/es/precios');
   expect(foreign.headers.get('x-middleware-request-x-easyrender-locale')).toBe('en');
 });
+
+it('opens the free preview in the language of the browser on a first direct visit', async () => {
+  const open = async (headers: Record<string, string>, path = '/try') => {
+    const response = await proxy(
+      new NextRequest(`https://easyrender.ai${path}`, {
+        headers: { accept: 'text/html', 'sec-fetch-dest': 'document', ...headers },
+      }),
+    );
+    return response.headers.get('x-middleware-request-x-easyrender-locale');
+  };
+  for (const [language, locale] of [
+    ['es-MX,es;q=0.9,en;q=0.8', 'es'],
+    ['en;q=0.5, fr-CA', 'fr'],
+    ['ja,de;q=0.7,en;q=0.3', 'de'],
+    ['en-GB,es;q=0.9', 'en'],
+    ['it;q=0,en', 'en'],
+    // Portuguese is Portugal's only: Brazil reads English, as on the home.
+    ['pt-BR,pt;q=0.9,en;q=0.8', 'en'],
+    ['pt-PT,pt;q=0.9', 'pt'],
+    ['ja', 'en'],
+    ['*', 'en'],
+    [';;,q=', 'en'],
+  ])
+    expect(await open({ 'accept-language': language }), language).toBe(locale);
+  expect(
+    await open({ 'accept-language': 'es', referer: 'https://chatgpt.com/' }),
+    'from another site',
+  ).toBe('es');
+
+  // Whatever the visitor chose or was reading wins over the browser.
+  const spanish = { 'accept-language': 'es' };
+  expect(await open({ ...spanish, cookie: 'er_app_locale=en' })).toBe('en');
+  expect(await open({ ...spanish, referer: 'https://easyrender.ai/pricing' })).toBe('en');
+  expect(await open({ ...spanish, referer: 'https://easyrender.ai/fr' })).toBe('fr');
+  expect(await open(spanish, '/try?locale=de')).toBe('de');
+  // Indexed pages keep the language of their URL.
+  expect(await open(spanish, '/image-to-3d')).toBe('en');
+});

@@ -13,7 +13,13 @@ import {
 import { type NextRequest, NextResponse } from 'next/server';
 import { isRoutableLocale, LOCALE_HEADER, PATH_HEADER } from './i18n/config';
 import { ADMIN_DENIED_PATH, adminVerificationPath } from './lib/admin-analytics/navigation';
-import { APP_LOCALE_COOKIE, isAppLocalePath, refererLocale, requestLocale } from './lib/app-locale';
+import {
+  APP_LOCALE_COOKIE,
+  browserLocale,
+  isAppLocalePath,
+  refererLocale,
+  requestLocale,
+} from './lib/app-locale';
 import { canonicalHostTarget } from './lib/canonical-host';
 import { isEdgeCachedPage } from './lib/edge-cache';
 import { EMBEDDED_PATH, shopifyFrameAncestors } from './lib/embedded';
@@ -160,12 +166,17 @@ export async function proxy(request: NextRequest) {
   const isApp = isAppLocalePath(pathname);
   const isPrivateTokenPage = isMailingTokenLocation(request.nextUrl.href);
   const saved = request.cookies.get(APP_LOCALE_COOKIE)?.value;
+  const referer = request.headers.get('referer');
+  const ownHosts = [request.nextUrl.host, SITE_HOST];
   const locale = requestLocale(
     pathname,
     searchParams.get('locale'),
-    refererLocale(request.headers.get('referer'), [request.nextUrl.host, SITE_HOST]) ??
+    refererLocale(referer, ownHosts) ??
       saved ??
-      request.cookies.get(HOME_LOCALE_COOKIE)?.value,
+      request.cookies.get(HOME_LOCALE_COOKIE)?.value ??
+      (pathname === '/try'
+        ? browserLocale(request.headers.get('accept-language'), referer, ownHosts)
+        : null),
   );
   headers.set(LOCALE_HEADER, locale);
   headers.set(PATH_HEADER, pathname);
