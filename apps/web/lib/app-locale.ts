@@ -52,6 +52,37 @@ export function refererLocale(referer: string | null, hosts: readonly string[]):
   }
 }
 
+/**
+ * The language of the browser, for a visitor who opens the free preview straight from another site
+ * or an assistant's answer: there is no page of ours to read it from and no saved choice yet. Null
+ * when they come from one of our own pages, whose language is the answer even when it is English.
+ */
+export function browserLocale(
+  acceptLanguage: string | null,
+  referer: string | null,
+  hosts: readonly string[],
+): Locale | null {
+  if (!acceptLanguage) return null;
+  if (referer && URL.canParse(referer) && hosts.includes(new URL(referer).host.toLowerCase()))
+    return null;
+  const preferred = acceptLanguage
+    .split(',')
+    .map((entry) => {
+      const [tag = '', ...parameters] = entry.trim().toLowerCase().split(';');
+      const quality = parameters.find((parameter) => parameter.trim().startsWith('q='));
+      return { tag: tag.trim(), quality: quality ? Number(quality.trim().slice(2)) : 1 };
+    })
+    .filter(({ quality }) => quality > 0)
+    .sort((a, b) => b.quality - a.quality);
+  for (const { tag } of preferred) {
+    // Our Portuguese is Portugal's only (i18n/config.ts), so Brazil reads English.
+    if (tag === 'pt-br') return DEFAULT_LOCALE;
+    const language = tag.split('-')[0];
+    if (isRoutableLocale(language)) return language;
+  }
+  return null;
+}
+
 export function requestLocale(pathname: string, choice: unknown, preference: unknown): Locale {
   const segment = pathname.split('/')[1];
   if (isRoutableLocale(segment)) return segment;
