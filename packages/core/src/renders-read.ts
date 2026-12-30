@@ -12,7 +12,7 @@ import { AppError, notFound } from './errors';
 import { type RenderEditView, toEditView } from './render-edits';
 import { type RenderQuality, storedQuality } from './render-quality';
 import { advance } from './renders-advance';
-import { type Actor, canAccess, canView, type RenderSource } from './renders-shared';
+import { type Actor, canAccess, canView, findRender, type RenderSource } from './renders-shared';
 import {
   advanceSheetTiles,
   type RenderWithTiles,
@@ -137,7 +137,7 @@ export function toView(render: RenderWithTiles): RenderView {
 // when it is still running.
 // The render's history, newest first. Only the owner can read it.
 export async function listEdits(id: string, actor: Actor): Promise<RenderEditView[]> {
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   if (!actor.userId || render.userId !== actor.userId) return [];
   const rows = await db().renderEdit.findMany({
@@ -151,7 +151,7 @@ export async function listEdits(id: string, actor: Actor): Promise<RenderEditVie
 // Diagnostic read-back for the owner. Public/link sharing never exposes QA artifacts, and
 // this read cannot advance a generation or start provider work.
 export async function getRenderQuality(id: string, actor: Actor): Promise<RenderQuality> {
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   const quality = storedQuality(render);
   return {
@@ -167,7 +167,7 @@ export async function getRenderQuality(id: string, actor: Actor): Promise<Render
 }
 
 export async function getRender(id: string, actor: Actor): Promise<RenderWithTiles> {
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canView(render, actor)) throw notFound();
   if (render.status === 'preview_ready') {
     // A sheet with tiles being redrawn is moved on here too, at the same pace as a running render.
@@ -282,7 +282,7 @@ export async function listLibrary(userId: string, take = 500): Promise<Render[]>
 
 // Shows or hides a render in the public gallery. Only its owner can.
 export async function setVisibility(id: string, actor: Actor, isPublic: boolean): Promise<Render> {
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   if (!actor.userId || render.userId !== actor.userId) {
     throw new AppError('Sign in to change who can see this render', 401, 'sign_in');

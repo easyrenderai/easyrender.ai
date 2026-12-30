@@ -27,8 +27,11 @@
   `infra/aws/README.md`. Never put a private file on any other path of the distribution.
 - Env var changes only reach a deployment built after the change: cut a release (`RELEASING.md`).
 - `REPLICATE_API_TOKEN` (Vercel production, and the GitHub Actions secret on `easyrenderai/evals`) belongs to the shipshitdev Replicate org. A dead or empty-balance token returns 401/402 and renders and previews fail for users. Rotated 2026-11-16 after an outage: replace the Vercel value, then cut a release so a new deployment picks it up. Never store the value anywhere in the repo.
-- Database: Neon Postgres. Use the unpooled URL for schema syncs.
-- Neon compute only sleeps after a quiet spell (autosuspend is 5 minutes by default), so any
-  schedule tighter than that keeps it awake all day. The `crons` in `apps/web/vercel.json` all run
-  at :00/:30 (renders and email at the same minute, so they share one wake-up). Never set a cron
-  under 10 minutes, and keep every DB-touching cron on the same minute.
+- Database: PostgreSQL 17 on AWS RDS in eu-west-1 since 2026-12-24 (release v0.5.11, issue #540);
+  before that it was Neon. Stack, connection URL and backups: `infra/aws/README.md`. Vercel's
+  `DATABASE_URL` and `DATABASE_URL_UNPOOLED` both hold the RDS URL.
+- RDS went live empty. The rows from before the move stay in the old Neon database until
+  `packages/db/scripts/backfill-legacy.mjs` copies them (same README). Never use a plain
+  `pg_restore` for that: it clashes with accounts created since.
+- RDS is always on, so a cron no longer has to let the database sleep. The `crons` in
+  `apps/web/vercel.json` still run at :00/:30, a schedule chosen for Neon's compute quota.

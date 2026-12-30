@@ -34,6 +34,7 @@ import {
   enforce,
   extension,
   failureContext,
+  findRender,
   harness,
   isUncertainStart,
   lockRenderActor,
@@ -124,7 +125,7 @@ export async function redrawSheetTiles(
     }
     for (const comment of item.comments) enforce(checkNote(comment.note), 400);
   }
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   if (render.status !== 'preview_ready' || !render.sheetKey) {
     throw new AppError('This render has no angle sheet to redraw', 409, 'bad_state');

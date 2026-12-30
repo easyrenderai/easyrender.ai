@@ -21,6 +21,7 @@ import {
   assertNoTilesDrawing,
   canAccess,
   failureContext,
+  findRender,
   harness,
   isUncertainStart,
   lockRenderActor,
@@ -45,7 +46,7 @@ export async function startBuild(
     throw new AppError('The free model is built at Low quality', 400, 'bad_quality');
   }
   const price = BUILD_QUALITY_CREDITS[quality];
-  let render = await db().render.findUnique({ where: { id } });
+  let render = await findRender(id);
   if (!render || !canAccess(render, actor)) throw notFound();
   if (render.status !== 'preview_ready') {
     if (render.status === 'rendering' || render.status === 'ready') return render;
@@ -228,7 +229,7 @@ async function startThreeD(
 // click, an agent retry) refund a single time. The build runs on the sheet like any standard one.
 export async function rebuildStandard(id: string, actor: Actor): Promise<Render> {
   if (!actor.userId) throw new AppError('Sign in to rebuild this model', 401, 'sign_in');
-  const render = await db().render.findUnique({ where: { id } });
+  const render = await findRender(id);
   if (!render || !canAccess(render, actor) || render.userId !== actor.userId) throw notFound();
   if (render.status !== 'ready' || !render.buildQuality) {
     // A rebuild already running, or one that finished, is the same request answered again.

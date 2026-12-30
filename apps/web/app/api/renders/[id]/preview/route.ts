@@ -1,5 +1,4 @@
-import { canView, getFile, isListed, isShared, notFound } from '@easyrender/core';
-import { db } from '@easyrender/db';
+import { canView, findRender, getFile, isListed, isShared, notFound } from '@easyrender/core';
 import { lockedPreview, resizedPreview, watermark } from '@easyrender/harness';
 import { resolveActor } from '@/lib/actor';
 import { apiHandle, apiOptions } from '@/lib/api-http';
@@ -12,10 +11,7 @@ export const maxDuration = 60;
 export const GET = (request: Request, { params }: RouteContext<'/api/renders/[id]/preview'>) =>
   apiHandle(request, async () => {
     const { id } = await params;
-    const [actor, render] = await Promise.all([
-      resolveActor(request.headers),
-      db().render.findUnique({ where: { id } }),
-    ]);
+    const [actor, render] = await Promise.all([resolveActor(request.headers), findRender(id)]);
     if (!render || !canView(render, actor)) throw notFound();
     const key = render.sheetKey ?? (render.status === 'drafting' ? null : render.sourceKey);
     if (!key || key.startsWith('pending:')) throw notFound();

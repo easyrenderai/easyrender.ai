@@ -11,7 +11,7 @@ use it). Credits are the only unit; one margin rule prices everything (provider 
 Credit values, plan sizes and the margin live in `packages/harness/src/pricing.ts`: read them
 there, never copy a number into docs.
 
-- Prod: https://easyrender.ai, Vercel team `shipshitdev`, project root `apps/web`, Neon Postgres.
+- Prod: https://easyrender.ai, Vercel team `shipshitdev`, project root `apps/web`, Postgres on AWS RDS (`eu-west-1`).
 - Rendering runs on Replicate for the MVP. Genfeed is the long-term rendering engine.
 - Everything about money, auth, storage and webhooks touches production users. Treat it that way.
 
