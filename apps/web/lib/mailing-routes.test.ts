@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   webhook: vi.fn(),
   run: vi.fn(),
   serviceWebhook: vi.fn(),
+  replyWebhook: vi.fn(),
   serviceRun: vi.fn(),
   report: vi.fn(),
 }));
@@ -52,6 +53,7 @@ vi.mock('@easyrender/core', () => ({
   runMailing: mocks.run,
   runServiceEmails: mocks.serviceRun,
   handleServiceEmailWebhook: mocks.serviceWebhook,
+  handleCustomerReplyWebhook: mocks.replyWebhook,
 }));
 
 import { GET as cron } from '@/app/api/cron/email/route';
@@ -203,6 +205,7 @@ describe('mailing token routes and delivery', () => {
     const r = request('/api/webhooks/email', raw, { 'svix-signature': 'signature' });
     expect((await webhook(r)).status).toBe(200);
     expect(mocks.webhook).toHaveBeenCalledWith(raw, r.headers);
+    expect(mocks.replyWebhook).toHaveBeenCalledWith(raw, r.headers);
     expect(mocks.serviceWebhook).toHaveBeenCalledWith(raw, r.headers);
     const previous = process.env.CRON_SECRET;
     delete process.env.CRON_SECRET;

@@ -17,6 +17,7 @@ import {
 import { ContactDialog } from '@/components/admin-analytics/contact-dialog';
 import { CopyEmailButton } from '@/components/admin-analytics/copy-email';
 import { InfoTip } from '@/components/admin-analytics/info-tip';
+import { RepliesDialog } from '@/components/admin-analytics/replies-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -31,7 +32,11 @@ import {
 } from '@/components/ui/table';
 import { isLocale, LOCALES, type Locale } from '@/i18n/config';
 import { requireAdmin } from '@/lib/admin-analytics/auth';
-import { buyersWithoutAccountData, customersData } from '@/lib/admin-analytics/customers';
+import {
+  buyersWithoutAccountData,
+  customerRepliesData,
+  customersData,
+} from '@/lib/admin-analytics/customers';
 import { reasonText } from '@/lib/admin-analytics/outreach-email';
 
 /** The language to write to a customer in: theirs in the app, else their country's, else English. */
@@ -85,6 +90,7 @@ export default async function AdminCustomersPage({
   // Reads Stripe, so only for the list it belongs to.
   const buyersWithoutAccount: BuyerWithoutAccount[] | null =
     data.filter === 'buyers' && !data.query ? await buyersWithoutAccountData() : [];
+  const replies = await customerRepliesData([...data.customers, ...(buyersWithoutAccount ?? [])]);
   const displayLocale = isLocale(current) ? current : 'en';
   const { email: _templates, ...outreachLabels } = messages.BuyerOutreach;
   const money = (amounts: Record<string, number>) =>
@@ -286,6 +292,7 @@ export default async function AdminCustomersPage({
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
+                        <RepliesDialog email={customer.email} replies={replies.get(customer.id)} />
                         <ContactDialog customer={customer} />
                         {customer.outreach && (
                           <WriteEmailDialog
@@ -349,18 +356,21 @@ export default async function AdminCustomersPage({
                       </TableCell>
                       <TableCell className="text-right tabular-nums">{money(buyer.paid)}</TableCell>
                       <TableCell>
-                        <WriteEmailDialog
-                          buyer={{
-                            id: buyer.id,
-                            isStripeOnly: true,
-                            email: buyer.email,
-                            greeting: greetingName(buyer.name),
-                            locale: customerLocale(buyer),
-                            piece: null,
-                            reasons: [],
-                            segment: 'noSignal',
-                          }}
-                        />
+                        <div className="flex items-center gap-1">
+                          <RepliesDialog email={buyer.email} replies={replies.get(buyer.id)} />
+                          <WriteEmailDialog
+                            buyer={{
+                              id: buyer.id,
+                              isStripeOnly: true,
+                              email: buyer.email,
+                              greeting: greetingName(buyer.name),
+                              locale: customerLocale(buyer),
+                              piece: null,
+                              reasons: [],
+                              segment: 'noSignal',
+                            }}
+                          />
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))}

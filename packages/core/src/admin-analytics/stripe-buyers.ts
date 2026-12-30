@@ -16,6 +16,9 @@ export type BuyerWithoutAccount = {
   lastPaidAt: string;
 };
 type ChargesClient = Pick<StripeAnalyticsClient, 'charges'>;
+type SearchClient = ChargesClient & {
+  customers: { search(params: Stripe.CustomerSearchParams): Promise<{ data: Stripe.Customer[] }> };
+};
 
 const PAGE = 100;
 const MAX_PAGES = 10;
@@ -94,4 +97,24 @@ export async function findBuyerWithoutAccount(
   if (!client || !/^cus_[A-Za-z0-9]+$/.test(customerId)) return null;
   const buyers = await withoutAccount(groupByCustomer(await paidCharges(client, customerId)));
   return buyers.find((buyer) => buyer.id === customerId) ?? null;
+}
+
+/**
+ * Whether one of those buyers has this address, in one search instead of reading every payment.
+ * Throws when Stripe cannot be read. The caller has validated the address: no quotes, lower case.
+ */
+export async function isBuyerWithoutAccount(
+  email: string,
+  client: SearchClient | undefined = getStripe(),
+): Promise<boolean> {
+  if (!client) return false;
+  const { data } = await client.customers.search({ query: `email:"${email}"`, limit: 10 });
+  // The search also finds longer addresses that contain this one.
+  for (const customer of data)
+    if (
+      customer.email?.trim().toLowerCase() === email &&
+      (await findBuyerWithoutAccount(customer.id, client))
+    )
+      return true;
+  return false;
 }

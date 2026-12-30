@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import { db, type EmailDelivery, type EmailSubscription, type Prisma } from '@easyrender/db';
-import { Webhook } from 'svix';
 import { AppError } from '../errors';
 import {
   currentSlot,
@@ -23,6 +22,7 @@ import {
   recipientAllowed,
   sendMail,
 } from './transport';
+import { readEmailWebhook } from './webhook';
 
 type Tx = Prisma.TransactionClient;
 const HOUR = DAY / 24;
@@ -358,22 +358,14 @@ export async function handleMailingWebhook(
   raw: string,
   headers: Headers | Record<string, string>,
 ): Promise<void> {
-  const webhookSecret = process.env.RESEND_WEBHOOK_SECRET;
-  const normalized = headers instanceof Headers ? Object.fromEntries(headers.entries()) : headers;
-  let value: unknown;
-  try {
-    if (!webhookSecret || raw.length > 262144) throw new Error('Invalid webhook');
-    new Webhook(webhookSecret).verify(raw, normalized);
-    value = JSON.parse(raw);
-  } catch {
-    throw new AppError('Invalid webhook signature', 400, 'mailing_webhook_invalid');
-  }
+  const verified = readEmailWebhook(raw, headers);
+  if (!verified) throw new AppError('Invalid webhook signature', 400, 'mailing_webhook_invalid');
+  const { event: value, eventId } = verified;
   if (!isRecord(value) || !isRecord(value.data)) return;
   const type = value.type;
   if (typeof type !== 'string' || !PROVIDER_EVENTS.includes(type)) return;
   const data = value.data;
   const providerId = typeof data.email_id === 'string' ? data.email_id : null;
-  const eventId = normalized['svix-id'];
   if (!providerId || providerId.length > 200 || !eventId || eventId.length > 200) return;
   const parsedAt = typeof value.created_at === 'string' ? new Date(value.created_at) : new Date();
   const occurredAt = Number.isFinite(+parsedAt) ? parsedAt : new Date();

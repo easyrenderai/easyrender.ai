@@ -37,7 +37,7 @@ The same sender identity must be included in plain text and HTML. Do not invent 
 
 ## Production status (2026-11-16)
 
-- Resend team `shipshitdev`, sending domain `send.easyrender.ai` (a subdomain, so root mail stays untouched), region eu-west-1, status verified. Open and click tracking are off, receiving is off. Mail is sent from `Jorge Rodríguez <info@send.easyrender.ai>` with Reply-To `info@easyrender.ai`, so replies reach the team through Google Workspace (`info@` is a Google Group whose member is the lead's inbox).
+- Resend team `shipshitdev`, sending domain `send.easyrender.ai` (a subdomain, so root mail stays untouched), region eu-west-1, status verified. Open and click tracking are off, receiving is off on this domain (see [Customer replies](#customer-replies) for the separate receiving subdomain). Mail is sent from `Jorge Rodríguez <info@send.easyrender.ai>` with Reply-To `info@easyrender.ai`, so replies reach the team through Google Workspace (`info@` is a Google Group whose member is the lead's inbox).
 - DNS in Route 53 is additive: `resend._domainkey.send` (DKIM TXT) and `rsend.send` and `send.send` CNAMEs to Resend, plus the root `_dmarc` (`v=DMARC1; p=none;`) that covers the subdomain. The apex MX, SPF and DKIM are Google Workspace's (`jorge@` and `info@` are Google Groups, `hello@` and `vincent@` are aliases); do not add Resend's receiving MX at the apex, it would replace Google's. Tighten DMARC only after checking real traffic.
 - A sending-only API key scoped to `send.easyrender.ai` and the webhook for `https://easyrender.ai/api/webhooks/email` (the five events above) were created fresh. The key and signing secret exist only in Vercel production and the Resend dashboard.
 - Vercel production has `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`, `EMAIL_TOKEN_SECRET`, `EMAIL_FROM`, `EMAIL_REPLY_TO`, `EMAIL_LEGAL_IDENTITY` and `EMAIL_ONBOARDING_ENABLED=true`. `SERVICE_EMAIL_ENABLED` and `EMAIL_ALLOWED_RECIPIENTS` are unset.
@@ -104,10 +104,10 @@ that first email carries the current `copyVersion`. `recommend_question` has non
 second email for ever, of whichever pair comes first: when another one comes due after that, it is
 cancelled. If planning it fails, the error is reported and the first email stays recorded as sent.
 
-**Replies are not detected.** An answer goes to the reply address and nothing in the app reads it, so
-the second email still leaves. When someone
-replies, mark that customer as contacted in the admin: that is what stops every email in this table,
-the second one included.
+**A reply cancels the second email.** It does not leave when the person wrote to us after the first
+one of its pair was attempted, whatever their follow-up status says now. This needs the setup in
+[Customer replies](#customer-replies); until that is done nothing in the app reads the mailbox, and
+only marking the customer as contacted stops the emails in this table.
 
 All seven are on wherever `SERVICE_EMAIL_ENABLED` is. `FEEDBACK_EMAILS_ENABLED=false` turns off all but
 the first. While they are off nothing is planned, and anything already planned is cancelled when it
@@ -118,7 +118,9 @@ Checked again right before sending, for all seven:
 
 - The address is current, verified, allowed and not suppressed, and is not a shop's internal account.
 - The person has not refused (`User.feedbackOptOutAt`) nor left the educational series.
-- Nobody is already dealing with them: a `CustomerContact` marked `contacted` or `snoozed` stops it.
+- Nobody is already dealing with them: a `CustomerContact` marked `contacted` or `snoozed` stops it, and
+  so does `to_contact` when they have written to us: that is a conversation waiting for our answer. A
+  customer only flagged by hand as `to_contact` still gets them.
 - At most one of the seven per account every 3 days. The next one waits, with its deadline moved by the
   same time. A lock on the user row makes this hold across concurrent workers.
 - The follow-up sent before these rules promised no more emails like it. Deliveries built with the
@@ -140,6 +142,60 @@ button or image, the optional P.S. link, and a small footer with the reason, the
 the legal identity. They leave from `OUTREACH_EMAIL_FROM` with replies to `OUTREACH_EMAIL_REPLY_TO` when
 both are valid, otherwise from the service sender. The piece is named from its photo when a model
 can read it, and never stored.
+
+## Customer replies
+
+Replies go to `info@easyrender.ai`, a Google Group. One of its members is an address that Resend
+receives, and Resend posts `email.received` to the webhook we already have. When the sender is a
+customer, `packages/core/src/customer-replies.ts` stores the email in `CustomerReply`, Admin >
+Customers shows "Replied" with its text, and the account becomes "To contact" (its note and last
+contact date stay). The mailbox itself does not change: answer from there.
+
+- **Who counts:** an account with that address, or someone who paid in Stripe without an account
+  here. Team accounts (`ADMIN_EMAILS`, `ANALYTICS_EXCLUDE_EMAILS`), shops' internal accounts, our own
+  domain (the group gets blind copies of what the admin sends) and everyone else are ignored, and
+  nothing about them is stored or logged. Someone who answers from another address is not recognised.
+- **What is kept:** date, subject and plain text (10,000 characters at most, without the quoted email
+  when it is at the end). No HTML and no attachments. Deleting an account deletes its replies; those of
+  a buyer without an account have to be deleted by hand, by `email`.
+- **Automatic replies** (out of office) are ignored. That is read from the headers, so it needs the key.
+- **Rewritten senders:** when the sender's domain has a strict DMARC policy the group replaces the
+  From with its own address, and the real one is only in the headers. That needs the key too.
+- **Without `RESEND_RECEIVING_API_KEY`** a reply is stored with its date and subject, and the admin says
+  the text is in the mailbox. Automatic replies count as replies and rewritten senders are missed.
+- **Failures:** if Resend or Stripe is down the webhook answers 503 and Resend sends it again. If Resend
+  refuses the key, the reply is stored without text and the error is reported without any address.
+
+### Setup, in order
+
+1. Release the version with this code, so the table exists before the first event.
+2. In Resend, add a new domain for receiving only, for example `inbox.easyrender.ai`, and turn on
+   receiving. Leave `send.easyrender.ai` as it is.
+3. In Route 53, add the records Resend shows for that subdomain, copying the MX value and priority from
+   the Resend page. **Never add that MX at the apex**: it would take over Google Workspace's mail. Check
+   that the record name ends in `inbox.easyrender.ai` before saving, and wait for Resend to verify it.
+4. In Resend, edit the existing webhook (`https://easyrender.ai/api/webhooks/email`) and add the event
+   `email.received`. Do not create another one: it would have a different signing secret.
+5. In Resend, create an API key with full access; a sending-only key cannot read received email. Set it
+   in Vercel, production only, as `RESEND_RECEIVING_API_KEY`, and redeploy. It can do anything in the
+   Resend account, so keep it apart from `RESEND_API_KEY` and use it nowhere else.
+6. In Google Admin, add an address on the new subdomain, for example `replies@inbox.easyrender.ai`, as
+   a member of the `info@` group that receives every email. Keep the current member.
+
+### Test
+
+1. With an account that is not a team one, write to `info@easyrender.ai` from its address. The email
+   reaches the usual inbox, and Admin > Customers shows "Replied" with the text and "To contact".
+2. Write from an address without an account or a payment: it reaches the inbox and the admin shows nothing.
+3. Send a customer an email from the admin: its blind copy must not show as a reply.
+4. In Resend, the webhook's `email.received` attempts answer 200.
+
+### Switch off
+
+Remove the `@inbox.easyrender.ai` member from the group: Resend stops getting our mail at once.
+Removing `email.received` from the webhook also stops it, but Resend keeps receiving the emails.
+Neither changes the inbox or the replies already stored. From then on a new reply no longer cancels the
+second email: mark the customer as contacted by hand.
 
 ## Email presentation
 

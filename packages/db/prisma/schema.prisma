@@ -64,6 +64,7 @@ model User {
   upscales  Upscale[]
   firstModelEnrollment FirstModelEnrollment?
   customerContact CustomerContact?
+  customerReplies CustomerReply[]
 
   // Referral program: a lazily issued share code, and the referral that brought this user in.
   referralCode      String?    @unique
@@ -86,6 +87,25 @@ model CustomerContact {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([status])
+}
+
+// An email a customer sent to our mailbox, copied here for the admin. Only from people with an account
+// or a payment; `userId` is empty for a Stripe buyer who has no account. Plain text, never HTML.
+model CustomerReply {
+  id String @id @default(cuid())
+  // Resend's id of the received email: a webhook that arrives twice stores one row.
+  providerId String @unique
+  userId String?
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Lower case.
+  email String
+  subject String @default("")
+  // Null when the text could not be read: it is only in the mailbox.
+  body String?
+  receivedAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId, receivedAt])
+  @@index([email, receivedAt])
 }
 
 // One row per new account that signed up through a referral link. referredUserId is unique, so a

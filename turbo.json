@@ -54,6 +54,7 @@
         "EMAIL_ONBOARDING_ENABLED",
         "RESEND_API_KEY",
         "RESEND_WEBHOOK_SECRET",
+        "RESEND_RECEIVING_API_KEY",
         "EMAIL_TOKEN_SECRET",
         "EMAIL_FROM",
         "EMAIL_REPLY_TO",

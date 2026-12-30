@@ -42,6 +42,7 @@ export const STEPS = [
   skip('Verification', 'links that expired long ago', 'verification'),
   skip('ApiRateWindow', 'rate limit counters of past windows'),
   skip('OAuthCodeRedemption', 'authorization codes that expired within minutes'),
+  skip('CustomerReply', 'the old database stopped before replies were stored'),
   merge('CustomerContact'),
   merge('Referral', ['referredUserId']),
   merge('FirstModelCampaign', ['id']),

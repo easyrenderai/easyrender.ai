@@ -243,6 +243,14 @@ export async function feedbackApplies(
     ['contacted', 'snoozed'].includes(user.customerContact?.status ?? '')
   )
     return false;
+  // Their last email to us. While it waits for an answer they are in a conversation too: a reply
+  // turns `contacted` into `to_contact`, which on its own does not stop these emails.
+  const reply = await tx.customerReply.findFirst({
+    where: { userId },
+    orderBy: { receivedAt: 'desc' },
+    select: { receivedAt: true },
+  });
+  if (reply && user.customerContact?.status === 'to_contact') return false;
   const isSubscribed = SUBSCRIBED.includes(user.subscriptionStatus ?? '');
 
   if (purpose === 'preview_followup') {
@@ -277,6 +285,18 @@ export async function feedbackApplies(
     return !isSubscribed && !(await hasPaid(tx, userId, entry.createdAt));
   if (!SECONDS.includes(purpose)) return true;
 
+  // Written for someone who did not answer the first email of the pair.
+  if (reply) {
+    const first = await tx.serviceEmailDelivery.findFirst({
+      where: {
+        userId,
+        purpose: { in: [...SECOND.keys()].filter((key) => SECOND.get(key) === purpose) },
+        firstAttemptAt: { lte: reply.receivedAt },
+      },
+      select: { id: true },
+    });
+    if (first) return false;
+  }
   // One second email per account for ever. The caller holds the user lock when it claims one, so
   // of two that come due together the later claim sees the earlier attempt.
   const another = await tx.serviceEmailDelivery.findFirst({

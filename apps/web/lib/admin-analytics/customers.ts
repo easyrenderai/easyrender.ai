@@ -1,5 +1,9 @@
 import 'server-only';
-import { loadAdminCustomers, loadBuyersWithoutAccount } from '@easyrender/core/admin-analytics';
+import {
+  loadAdminCustomers,
+  loadBuyersWithoutAccount,
+  loadCustomerReplies,
+} from '@easyrender/core/admin-analytics';
 import { requireAdmin } from './auth';
 
 export async function customersData(page?: string, query?: string, filter?: string) {
@@ -11,4 +15,10 @@ export async function customersData(page?: string, query?: string, filter?: stri
 export async function buyersWithoutAccountData() {
   await requireAdmin();
   return loadBuyersWithoutAccount();
+}
+
+/** What the people on the page wrote to us, by the id each is listed with. */
+export async function customerRepliesData(people: { id: string; email: string }[]) {
+  await requireAdmin();
+  return loadCustomerReplies(people);
 }
