@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import robots, { AI_AGENT_ALLOWED_PATHS, AI_CRAWLERS } from '@/app/robots';
-import { NOINDEX_PREFIXES } from './noindex';
+import robots, {
+  AI_AGENT_ALLOWED_PATHS,
+  AI_CRAWLABLE_NOINDEX_PREFIXES,
+  AI_CRAWLERS,
+} from '@/app/robots';
+import { isNoindexPath, NOINDEX_HEADER_PATHS, NOINDEX_PREFIXES } from './noindex';
 import { DISALLOWED_PREFIXES } from './routes';
 
 describe('robots.txt', () => {
@@ -20,16 +24,30 @@ describe('robots.txt', () => {
   });
 
   it.each(['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'])(
-    'allows %s on the site and keeps it out of the noindex zones',
+    'allows %s on the site and keeps it out of the noindex zones other than /try',
     (agent) => {
       expect(AI_CRAWLERS).toContain(agent);
       const group = groupFor(agent);
       expect(group?.allow).toContain('/');
-      for (const prefix of [...NOINDEX_PREFIXES, ...DISALLOWED_PREFIXES]) {
+      const closed = NOINDEX_PREFIXES.filter((prefix) => prefix !== '/try');
+      for (const prefix of [...closed, ...DISALLOWED_PREFIXES]) {
         expect(group?.disallow, prefix).toContain(prefix);
       }
     },
   );
+
+  it('lets AI crawlers open the free upload page, which stays noindex', () => {
+    expect(AI_CRAWLABLE_NOINDEX_PREFIXES).toEqual(['/try']);
+    for (const agent of AI_CRAWLERS) {
+      const disallow = [groupFor(agent)?.disallow ?? []].flat();
+      expect(
+        disallow.filter((prefix) => '/try'.startsWith(prefix)),
+        agent,
+      ).toEqual([]);
+    }
+    expect(isNoindexPath('/try')).toBe(true);
+    expect(NOINDEX_HEADER_PATHS).toContain('/try');
+  });
 
   it('opens the MCP endpoint to AI agents and keeps the rest of /api/ and the app closed', () => {
     for (const agent of AI_CRAWLERS) {
