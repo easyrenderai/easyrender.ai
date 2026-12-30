@@ -1,0 +1,58 @@
+name: IndexNow
+
+# Tells Bing and the other IndexNow engines which pages are new or changed, once a day. It reads the
+# live sitemaps and posts the URLs whose lastmod is at most three days old in one request
+# (scripts/indexnow.mjs, RELEASING.md). A day with no new page sends nothing and passes. It needs no
+# secret: the IndexNow key is public and lives in apps/web/public.
+#
+# A pull request that changes the workflow or the script only does a dry run: it reads the production
+# sitemaps and prints the URLs, and sends nothing.
+on:
+  schedule:
+    # After the nightly release and after the guides dated today are out (midnight UTC). GitHub often
+    # starts schedules hours late, the release included; the three-day window covers a day when this
+    # runs first.
+    - cron: "41 11 * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Send every URL in the sitemaps (first run, redesign or migration)"
+        required: false
+        default: false
+        type: boolean
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/indexnow.yml
+      - scripts/indexnow.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Submit changed pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Dry run
+        if: ${{ github.event_name == 'pull_request' }}
+        run: node scripts/indexnow.mjs --dry-run
+      - name: Submit the pages changed in the last days
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.all) }}
+        run: node scripts/indexnow.mjs
+      - name: Submit every page
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: node scripts/indexnow.mjs --all

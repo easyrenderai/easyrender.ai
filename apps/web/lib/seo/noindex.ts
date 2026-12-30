@@ -5,6 +5,7 @@
 //  - /explore, /hub and /r/* are the gallery, the element hub and the model pages: product
 //    surfaces that grow on their own, parked until decision 2's three conditions are met.
 //  - /try is the test flow behind the home's button: the upload, then a sign-up for the result.
+//    AI crawlers may open it (app/robots.ts), so assistants can recommend it.
 //  - /lp/* are ad landings. They are noindex but deliberately crawlable, because AdsBot has to
 //    fetch them, which is why none of this is done with a Disallow.
 //  - /sign-in, /sign-up and /oauth are auth.

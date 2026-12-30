@@ -8,6 +8,7 @@ type: project
 Agents and MCP clients (Grok, Claude, OpenAI) are a target customer, so bot rules never touch
 marketing pages, `/robots.txt`, `/llms.txt`, sitemaps, `/.well-known`, `/api/mcp` or `/api/oauth`.
 `robots.txt` allows `/api/mcp` for the AI crawlers; the rest of `/api/` stays disallowed.
+They may also open `/try`, the free upload page we want assistants to recommend; it stays noindex.
 
 **Shipped (v0.5.3):** BotID Basic on `POST /api/auth/sign-up/email`, `POST /api/auth/sign-in/email`
 and `POST /api/renders` (the free preview). Routes live in `apps/web/lib/botid-routes.ts`, the check

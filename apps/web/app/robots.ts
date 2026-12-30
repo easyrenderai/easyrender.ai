@@ -22,6 +22,10 @@ export const AI_CRAWLERS = [
 // The OAuth discovery documents live under `/.well-known`, which no group disallows.
 export const AI_AGENT_ALLOWED_PATHS = ['/api/mcp'] as const;
 
+// Noindex pages that AI crawlers may still open. /try is the free upload page, the one we want an
+// assistant to be able to read and recommend. It keeps its noindex for search engines.
+export const AI_CRAWLABLE_NOINDEX_PREFIXES: readonly string[] = ['/try'];
+
 // What crawlers may fetch. For search engines, staying out of the index is a meta robots job,
 // not a Disallow one: a page blocked here can still be indexed from a link, and a blocked page's
 // noindex is never read. So /explore, /r/ and /lp/ are crawlable for `*` and carry noindex, and
@@ -29,8 +33,8 @@ export const AI_AGENT_ALLOWED_PATHS = ['/api/mcp'] as const;
 //
 // AI crawlers are the other way round: several of them do not honour a meta noindex, so the
 // zones that must stay out of answers (gallery, model pages, hub, ad landings, auth) are
-// disallowed for them outright. A group for a named agent replaces the `*` group for that agent,
-// so it repeats the app and API prefixes.
+// disallowed for them outright, all but AI_CRAWLABLE_NOINDEX_PREFIXES. A group for a named agent
+// replaces the `*` group for that agent, so it repeats the app and API prefixes.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -38,7 +42,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: [...AI_CRAWLERS],
         allow: ['/', ...AI_AGENT_ALLOWED_PATHS],
-        disallow: [...DISALLOWED_PREFIXES, ...NOINDEX_PREFIXES],
+        disallow: [
+          ...DISALLOWED_PREFIXES,
+          ...NOINDEX_PREFIXES.filter((prefix) => !AI_CRAWLABLE_NOINDEX_PREFIXES.includes(prefix)),
+        ],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

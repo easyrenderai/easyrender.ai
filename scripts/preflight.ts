@@ -24,21 +24,22 @@ const steps: Array<[string, string[]]> = [
   ['examples/rest typecheck', ['bunx', 'tsc', '-p', 'examples/rest/tsconfig.json']],
 ];
 
-// CI runs the release promotion and production smoke contracts with Node's test runner.
+// CI runs the release promotion, production smoke and IndexNow contracts with Node's test runner.
 if (Bun.which('node')) {
   steps.push([
-    'release promotion and smoke contracts',
+    'release promotion, smoke and IndexNow contracts',
     [
       'node',
       '--test',
       'scripts/promote-vercel.test.mjs',
       'scripts/prod-smoke.test.mjs',
       'scripts/release-daily.test.mjs',
+      'scripts/indexnow.test.mjs',
     ],
   ]);
 } else {
   console.warn(
-    'preflight: node not found, skipping the release promotion and smoke contract tests',
+    'preflight: node not found, skipping the release promotion, smoke and IndexNow contract tests',
   );
 }
 
