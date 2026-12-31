@@ -40,6 +40,24 @@ test('a photo uploaded on the page starts a preview and opens it', async ({ page
   await expect(page.getByText('Vista previa lista').first()).toBeVisible({ timeout: 90_000 });
 });
 
+test('the preview stays in Spanish when the page is left before its viewer call answers', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  // The call that saves the language never answers, as on a slow phone.
+  await page.route('**/api/viewer*', () => {});
+  await page.goto(`${APP_ORIGIN}/es/imagen-a-3d`);
+  await page.locator('input[type="file"]').first().setInputFiles({
+    name: 'mesa.png',
+    mimeType: 'image/png',
+    buffer: productPhoto(),
+  });
+  await page.waitForURL(/\/r\/[a-z0-9]+/i, { timeout: 60_000 });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.getByText('Vista previa lista').first()).toBeVisible({ timeout: 60_000 });
+});
+
 test('a language whose copy is not reviewed answers 404', async ({ page }) => {
   const response = await page.goto(`${APP_ORIGIN}/de/bild-zu-3d-modell`);
   expect(response?.status()).toBe(404);
