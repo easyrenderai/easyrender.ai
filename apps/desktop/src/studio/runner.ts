@@ -7,21 +7,23 @@ import { promisify } from 'node:util';
 import { managedBlenderBinary } from '../shared/blender-release';
 import {
   ASTRA_CODEX_MODEL,
-  buildAgentPrompt,
   buildBlenderCleanupArgs,
   buildClaudeArgs,
+  buildCleanupPrompt,
   buildCodexArgs,
   CLAUDE_OPUS_MODEL,
   candidateBinaryPaths,
   validateStudioRequest,
 } from '../shared/studio-commands';
 import type {
+  StudioAgentId,
   StudioJobEvent,
   StudioJobRecord,
   StudioJobRequest,
   StudioToolsStatus,
   ToolInfo,
 } from '../shared/studio-types';
+import { buildFromPhoto } from './photo-build';
 
 const execFileAsync = promisify(execFile);
 const MAX_LOGS_PER_JOB = 600;
@@ -94,21 +96,24 @@ function copyInto(dir: string, source: string | undefined, name: string): string
 
 export class LocalStudioRunner {
   private jobs: StudioJobRecord[] = [];
-  private activeProcesses = new Map<string, ChildProcess>();
+  private activeProcesses = new Map<string, Set<ChildProcess>>();
   private cancelledJobs = new Set<string>();
   private readonly historyPath: string;
   protected jobsRoot: string;
   private readonly cleanupScriptPath: string;
+  private readonly checkScriptPath: string;
   private readonly emit: (event: StudioJobEvent) => void;
 
   constructor(options: {
     userDataDir: string;
     cleanupScriptPath: string;
+    checkScriptPath: string;
     emit: (event: StudioJobEvent) => void;
   }) {
     this.historyPath = path.join(options.userDataDir, 'local-studio-jobs.json');
     this.jobsRoot = path.join(os.homedir(), '.easyrender', 'local-studio', 'jobs');
     this.cleanupScriptPath = options.cleanupScriptPath;
+    this.checkScriptPath = options.checkScriptPath;
     this.emit = options.emit;
     this.jobs = this.loadHistory();
   }
@@ -181,18 +186,15 @@ export class LocalStudioRunner {
   }
 
   cancelJob(jobId: string): boolean {
-    const proc = this.activeProcesses.get(jobId);
-    if (!proc) return false;
+    const processes = this.activeProcesses.get(jobId);
+    if (!processes) return false;
     this.cancelledJobs.add(jobId);
-    proc.kill('SIGTERM');
+    for (const child of processes) child.kill('SIGTERM');
     return true;
   }
 
   dispose(): void {
-    for (const [jobId, proc] of this.activeProcesses.entries()) {
-      this.cancelledJobs.add(jobId);
-      proc.kill('SIGTERM');
-    }
+    for (const jobId of [...this.activeProcesses.keys()]) this.cancelJob(jobId);
     this.activeProcesses.clear();
   }
 
@@ -201,106 +203,54 @@ export class LocalStudioRunner {
     request: StudioJobRequest,
     tools: StudioToolsStatus,
   ): Promise<void> {
-    const outputGlbPath = path.join(
-      job.workspaceDir,
-      request.mode === 'cleanup' ? 'cleaned.glb' : 'model.glb',
-    );
-    const previewPath = path.join(job.workspaceDir, 'preview.png');
+    this.activeProcesses.set(job.id, new Set());
     const blenderBin = tools.blender.binaryPath ?? 'blender';
+    const agents: StudioAgentId[] =
+      request.model === 'dual-opus-astra'
+        ? ['claude', 'codex']
+        : request.model === 'gpt-6.3-astra'
+          ? ['codex', 'codex']
+          : ['claude', 'claude'];
+    const runAgent = (agent: StudioAgentId, prompt: string, dir: string, label?: string) =>
+      agent === 'claude'
+        ? this.runProcess(
+            job,
+            tools.claude.binaryPath ?? 'claude',
+            buildClaudeArgs(prompt, blenderBin),
+            dir,
+            label,
+          )
+        : this.runProcess(
+            job,
+            tools.codex.binaryPath ?? 'codex',
+            buildCodexArgs(prompt, dir),
+            dir,
+            label,
+          );
 
     try {
-      if (request.model === 'blender-only') {
-        this.appendLog(job, '[studio] Running deterministic local Blender cleanup...');
-        const args = buildBlenderCleanupArgs({
-          scriptPath: this.cleanupScriptPath,
-          inputGlbPath: request.glbPath ?? '',
-          outputGlbPath,
-          previewPath,
-          photoPath: request.photoPath,
-        });
-        await this.runProcess(job, blenderBin, args, job.workspaceDir);
-      } else if (request.model === 'dual-opus-astra') {
-        this.appendLog(job, '[studio] Stage 1/2: Claude Opus 5.6 planning geometry & materials...');
-        const planPrompt = buildAgentPrompt({
+      if (request.mode === 'generate') {
+        const built = await buildFromPhoto({
           request,
           workspaceDir: job.workspaceDir,
-          outputGlbPath,
-          previewPath,
           blenderPath: blenderBin,
-          cleanupScriptPath: this.cleanupScriptPath,
-          stage: 'plan',
+          checkScriptPath: this.checkScriptPath,
+          agents,
+          runAgent,
+          runBlender: (args, dir, label) => this.runProcess(job, blenderBin, args, dir, label),
+          isCancelled: () => this.cancelledJobs.has(job.id),
+          log: (line) => this.appendLog(job, line),
         });
-        await this.runProcess(
-          job,
-          tools.claude.binaryPath ?? 'claude',
-          buildClaudeArgs(planPrompt, blenderBin),
-          job.workspaceDir,
-        );
-
-        this.appendLog(
-          job,
-          '[studio] Stage 2/2: Astra 6.3 executing Blender build & verification...',
-        );
-        const buildPrompt = buildAgentPrompt({
-          request,
-          workspaceDir: job.workspaceDir,
-          outputGlbPath,
-          previewPath,
-          blenderPath: blenderBin,
-          cleanupScriptPath: this.cleanupScriptPath,
-          stage: 'build',
-        });
-        await this.runProcess(
-          job,
-          tools.codex.binaryPath ?? 'codex',
-          buildCodexArgs(buildPrompt, job.workspaceDir),
-          job.workspaceDir,
-        );
-      } else if (request.model === 'claude-opus-5-6') {
-        this.appendLog(job, '[studio] Starting Claude Opus 5.6 (local subscription)...');
-        const prompt = buildAgentPrompt({
-          request,
-          workspaceDir: job.workspaceDir,
-          outputGlbPath,
-          previewPath,
-          blenderPath: blenderBin,
-          cleanupScriptPath: this.cleanupScriptPath,
-          stage: 'single',
-        });
-        await this.runProcess(
-          job,
-          tools.claude.binaryPath ?? 'claude',
-          buildClaudeArgs(prompt, blenderBin),
-          job.workspaceDir,
-        );
+        job.outputGlbPath = built.glbPath;
+        job.previewImages = built.previews;
       } else {
-        this.appendLog(job, '[studio] Starting Astra 6.3 via Codex CLI (local subscription)...');
-        const prompt = buildAgentPrompt({
-          request,
-          workspaceDir: job.workspaceDir,
-          outputGlbPath,
-          previewPath,
-          blenderPath: blenderBin,
-          cleanupScriptPath: this.cleanupScriptPath,
-          stage: 'single',
-        });
-        await this.runProcess(
-          job,
-          tools.codex.binaryPath ?? 'codex',
-          buildCodexArgs(prompt, job.workspaceDir),
-          job.workspaceDir,
+        await this.cleanUp(job, request, blenderBin, (prompt) =>
+          runAgent(agents[0] ?? 'claude', prompt, job.workspaceDir),
         );
       }
-
-      const producedGlb = this.findProducedGlb(job, outputGlbPath);
-      // The agent's texture files sit next to the preview: show them only when it made no preview.
-      const previews = fs.existsSync(previewPath) ? [previewPath] : this.findPreviewImages(job);
-      job.previewImages = previews;
-      if (!producedGlb) throw new Error('No 3D model was produced. The log says why.');
-      job.outputGlbPath = producedGlb;
       job.status = 'completed';
       job.finishedAt = new Date().toISOString();
-      this.appendLog(job, `[studio] Completed. Output GLB: ${producedGlb}`);
+      this.appendLog(job, `[studio] Completed. Output GLB: ${job.outputGlbPath}`);
     } catch (error) {
       if (this.cancelledJobs.has(job.id)) {
         job.status = 'cancelled';
@@ -320,32 +270,74 @@ export class LocalStudioRunner {
     }
   }
 
+  private async cleanUp(
+    job: StudioJobRecord,
+    request: StudioJobRequest,
+    blenderPath: string,
+    runAgent: (prompt: string) => Promise<void>,
+  ): Promise<void> {
+    const outputGlbPath = path.join(job.workspaceDir, 'cleaned.glb');
+    const previewPath = path.join(job.workspaceDir, 'preview.png');
+    if (request.model === 'blender-only') {
+      const args = buildBlenderCleanupArgs({
+        scriptPath: this.cleanupScriptPath,
+        inputGlbPath: request.glbPath ?? '',
+        outputGlbPath,
+        previewPath,
+        photoPath: request.photoPath,
+      });
+      await this.runProcess(job, blenderPath, args, job.workspaceDir);
+    } else {
+      await runAgent(
+        buildCleanupPrompt({
+          request,
+          outputGlbPath,
+          previewPath,
+          blenderPath,
+          cleanupScriptPath: this.cleanupScriptPath,
+        }),
+      );
+    }
+    if (!fs.existsSync(outputGlbPath)) {
+      throw new Error('No 3D model was produced. The log says why.');
+    }
+    job.outputGlbPath = outputGlbPath;
+    job.previewImages = fs.existsSync(previewPath) ? [previewPath] : [];
+  }
+
   private runProcess(
     job: StudioJobRecord,
     command: string,
     args: string[],
     cwd: string,
+    label?: string,
   ): Promise<void> {
     return new Promise((resolve, reject) => {
+      if (this.cancelledJobs.has(job.id)) {
+        reject(new Error('Cancelled'));
+        return;
+      }
       const child = spawn(command, args, {
         cwd,
         env: enrichedEnv(),
         stdio: ['ignore', 'pipe', 'pipe'],
       });
-      this.activeProcesses.set(job.id, child);
+      this.activeProcesses.get(job.id)?.add(child);
 
       const handleChunk = (chunk: Buffer) => {
         const text = chunk.toString('utf8');
         for (const rawLine of text.split(/\r?\n/)) {
           const line = rawLine.trimEnd();
-          if (line.length > 0) this.appendLog(job, line);
+          if (line.length > 0) this.appendLog(job, label ? `[${label}] ${line}` : line);
         }
       };
 
       child.stdout.on('data', handleChunk);
       child.stderr.on('data', handleChunk);
       child.on('error', (err) => reject(err));
-      child.on('close', (code) => {
+      // Not `close`: that also waits for anything the agent left running with its output still open.
+      child.on('exit', (code) => {
+        this.activeProcesses.get(job.id)?.delete(child);
         if (this.cancelledJobs.has(job.id)) {
           reject(new Error('Cancelled'));
         } else if (code === 0) {
@@ -355,32 +347,6 @@ export class LocalStudioRunner {
         }
       });
     });
-  }
-
-  private findProducedGlb(job: StudioJobRecord, preferredPath: string): string | null {
-    if (fs.existsSync(preferredPath)) return preferredPath;
-    try {
-      const entries = fs
-        .readdirSync(job.workspaceDir)
-        .filter((name) => name.toLowerCase().endsWith('.glb'))
-        .map((name) => path.join(job.workspaceDir, name))
-        .filter((file) => file !== job.glbPath);
-      return entries[0] ?? null;
-    } catch {
-      return null;
-    }
-  }
-
-  private findPreviewImages(job: StudioJobRecord): string[] {
-    try {
-      return fs
-        .readdirSync(job.workspaceDir)
-        .filter((name) => /\.(png|jpe?g|webp)$/i.test(name))
-        .map((name) => path.join(job.workspaceDir, name))
-        .filter((file) => file !== job.photoPath);
-    } catch {
-      return [];
-    }
   }
 
   private appendLog(job: StudioJobRecord, line: string): void {

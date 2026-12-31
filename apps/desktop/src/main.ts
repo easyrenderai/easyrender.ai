@@ -140,12 +140,13 @@ function showWindow(): BrowserWindow {
 
 function getStudioRunner(): LocalStudioRunner {
   if (!studioRunner) {
+    // Blender and the CLIs are other programs: they cannot read a file inside app.asar.
+    const script = (name: string) =>
+      path.join(__dirname, name).replace(`app.asar${path.sep}`, `app.asar.unpacked${path.sep}`);
     studioRunner = new LocalStudioRunner({
       userDataDir: app.getPath('userData'),
-      // Blender and the CLIs are other programs: they cannot read a file inside app.asar.
-      cleanupScriptPath: path
-        .join(__dirname, 'blender-cleanup.py')
-        .replace(`app.asar${path.sep}`, `app.asar.unpacked${path.sep}`),
+      cleanupScriptPath: script('blender-cleanup.py'),
+      checkScriptPath: script('model-check.py'),
       emit: (event: StudioJobEvent) => {
         if (studioWindow && !studioWindow.isDestroyed()) {
           studioWindow.webContents.send('studio:jobEvent', event);

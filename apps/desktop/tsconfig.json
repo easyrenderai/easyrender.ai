@@ -5,5 +5,5 @@
     "types": ["node", "bun"],
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "scripts/**/*.mjs"]
+  "include": ["src/**/*.ts", "bench/**/*.ts", "scripts/**/*.mjs"]
 }

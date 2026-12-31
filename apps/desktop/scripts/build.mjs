@@ -27,4 +27,5 @@ await Promise.all([
   copyFile('src/studio/studio.html', 'dist/studio.html'),
   copyFile('src/studio/studio.css', 'dist/studio.css'),
   copyFile('src/studio/blender-cleanup.py', 'dist/blender-cleanup.py'),
+  copyFile('src/studio/model-check.py', 'dist/model-check.py'),
 ]);
