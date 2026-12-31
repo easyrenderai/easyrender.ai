@@ -1,8 +1,8 @@
 """Checks a GLB the way a customer gets it: reopened in an empty scene, never the live build scene.
 
 Writes to --out:
-- check.json: parts, triangles, size, and how well the outline matches the photo (null when the photo
-  has no plain background to read an outline from)
+- check.json: parts, triangles, size, problems that break the file on the web, and how well the outline
+  matches the photo (null when the photo has no plain background to read an outline from)
 - views.png: eight sides, 45 degrees apart
 - match.png: the model from the angle that fits the photo best
 """
@@ -11,6 +11,7 @@ import argparse
 import json
 import math
 import os
+import struct
 import sys
 
 import bpy
@@ -28,6 +29,34 @@ def parse_args():
     parser.add_argument("--out", required=True)
     parser.add_argument("--photo")
     return parser.parse_args(argv)
+
+
+def file_problems(path):
+    """Parts with a texture but no UV map: Blender shows them, a web viewer cannot."""
+    with open(path, "rb") as file:
+        header = file.read(20)
+        document = json.loads(file.read(struct.unpack("<I", header[12:16])[0]))
+
+    def uv_maps(value):
+        """Every UV map a material reads, at any depth, extensions included."""
+        if isinstance(value, list):
+            return set().union(*map(uv_maps, value))
+        if not isinstance(value, dict):
+            return set()
+        own = {value.get("texCoord", 0)} if "index" in value else set()
+        return own.union(*map(uv_maps, value.values()))
+
+    needed = [uv_maps(material) for material in document.get("materials", [])]
+    names = {
+        mesh.get("name", "A part")
+        for mesh in document.get("meshes", [])
+        for primitive in mesh["primitives"]
+        if "material" in primitive
+        and any(f"TEXCOORD_{uv}" not in primitive["attributes"] for uv in needed[primitive["material"]])
+    }
+    return [
+        f"{name} has a texture but no UV map, so it does not show on the web" for name in sorted(names)
+    ]
 
 
 def surface(rng, count=60000):
@@ -277,6 +306,7 @@ def main():
                 "parts": parts,
                 "triangles": triangles,
                 "sizeCm": [round(float(side) * 100, 1) for side in high - low],
+                "problems": file_problems(args.glb),
                 "outline": None if score is None else round(score, 3),
             },
             file,

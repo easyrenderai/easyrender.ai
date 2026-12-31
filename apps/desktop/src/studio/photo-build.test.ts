@@ -66,7 +66,10 @@ function build(options: {
       fs.mkdirSync(out, { recursive: true });
       fs.writeFileSync(
         path.join(out, 'check.json'),
-        JSON.stringify({ outline: options.outlines?.[model] ?? 0.9 }),
+        JSON.stringify({
+          outline: options.outlines?.[model] ?? 0.9,
+          problems: model.includes('no UV') ? ['Rim has no UV map'] : [],
+        }),
       );
       for (const view of ['match', 'views']) fs.writeFileSync(path.join(out, `${view}.png`), model);
     },
@@ -104,4 +107,12 @@ it('keeps a correction only when it is clearly better', async () => {
   expect((await build({ ...base, prefers, correction: 'broken' })).model).toBe('two');
   const unsure = await build({ ...base, prefers: 'firstShown', correction: 'fixed' });
   expect(unsure.model).toBe('one');
+});
+
+it('corrects a file that breaks on the web even when the reviewer sees no fault', async () => {
+  const models = ['no UV', 'no UV'];
+  const repaired = await build({ models, prefers: 'firstShown', correction: 'repaired' });
+  expect(repaired.model).toBe('repaired');
+  const still = await build({ models, prefers: 'firstShown', correction: 'still no UV' });
+  expect(still.model).toBe('no UV');
 });

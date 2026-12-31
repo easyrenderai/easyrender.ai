@@ -32,6 +32,8 @@ interface Build {
   agent: StudioAgentId;
   glbPath: string;
   outline: number | null;
+  /** What breaks this file on the web, from the app's check. */
+  problems: string[];
 }
 
 type Verdict = 'first' | 'second' | 'split';
@@ -57,7 +59,10 @@ export async function buildFromPhoto(
   let best = second && isSecondBetter(review.verdict, first, second) ? second : first;
   context.log(`[studio] Picked ${best.name}.`);
 
-  const faults = best === first ? review.faults.first : review.faults.second;
+  const faults = [
+    ...best.problems,
+    ...(best === first ? review.faults.first : review.faults.second),
+  ];
   if (faults.length > 0) {
     context.log(`[studio] Correcting: ${faults.join(' | ')}`);
     const source = best;
@@ -76,7 +81,9 @@ export async function buildFromPhoto(
     );
     if (fixed) {
       const check = await compare(context, 'correction-review', source, fixed);
-      if (check.verdict === 'second') best = fixed;
+      // A file that works on the web beats one that does not, unless the correction clearly looks worse.
+      const isRepaired = source.problems.length > 0 && fixed.problems.length === 0;
+      if (check.verdict === 'second' || (isRepaired && check.verdict === 'split')) best = fixed;
       context.log(`[studio] ${best === fixed ? 'Kept the correction.' : `Kept ${best.name}.`}`);
     }
   }
@@ -134,11 +141,14 @@ async function attempt(
       dir,
       name,
     );
-    const { outline } = JSON.parse(fs.readFileSync(path.join(checkDir, 'check.json'), 'utf8'));
+    const { outline, problems } = JSON.parse(
+      fs.readFileSync(path.join(checkDir, 'check.json'), 'utf8'),
+    );
     context.log(
       `[studio] ${name}: file opens${outline === null ? '' : `, outline matches ${Math.round(outline * 100)}%`}`,
     );
-    return { name, dir, agent, glbPath, outline };
+    for (const problem of problems) context.log(`[studio] ${name}: ${problem}`);
+    return { name, dir, agent, glbPath, outline, problems };
   } catch (error) {
     if (context.isCancelled()) throw error;
     context.log(`[studio] ${name} failed: ${error instanceof Error ? error.message : error}`);

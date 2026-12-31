@@ -43,7 +43,8 @@ studio window. It runs in its own isolated Electron window with a dedicated prel
   (`claude-opus-5-6`) and `codex` CLI (`gpt-6.3-astra`) alongside local `blender`.
 - **Generate 3D (`Photo -> GLB`):** builds the product twice, each in its own folder, with separate
   named parts. The app reopens both files in an empty Blender scene and compares each outline with
-  the photo (`src/studio/model-check.py`). A fresh model picks the better build, twice with the order
+  the photo (`src/studio/model-check.py`). A texture without a UV map, which a web viewer cannot draw,
+  goes to the correction as a fault. A fresh model picks the better build, twice with the order
   swapped, then one correction run fixes the faults it listed. The correction is kept only when it
   wins the same comparison. Opus 5.6 or Astra 6.3 can make both builds, or each can make one.
 - **Clean up 3D (`GLB -> Cleaned GLB`):** runs deterministic Blender cleanup (merge vertices,
