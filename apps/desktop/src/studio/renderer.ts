@@ -1,3 +1,4 @@
+import { defaultModel } from '../shared/default-model';
 import type {
   BlenderInstallState,
   EasyrenderStudioBridge,
@@ -53,6 +54,9 @@ const blenderInstallBtn = byId<HTMLButtonElement>('btn-blender-install');
 const blenderCancelBtn = byId<HTMLButtonElement>('btn-blender-cancel');
 const blenderProgress = byId<HTMLProgressElement>('blender-progress');
 
+let hasClaude = false;
+let hasCodex = false;
+let hasPickedModel = false;
 let isBlenderReady = false;
 let isStarting = false;
 let blenderDownloadBytes: number | null = null;
@@ -106,6 +110,10 @@ function showError(message: string | null): void {
   formError.classList.remove('is-hidden');
 }
 
+function selectDefaultModel(): void {
+  if (!hasPickedModel) modelSelect.value = defaultModel(mode, hasClaude, hasCodex);
+}
+
 function setMode(nextMode: StudioJobMode): void {
   mode = nextMode;
   const isGenerate = mode === 'generate';
@@ -117,11 +125,10 @@ function setMode(nextMode: StudioJobMode): void {
   photoLabel.textContent = isGenerate
     ? 'Product Photo (.png, .jpg, .webp)'
     : 'Reference Product Photo (optional, for colour/material match)';
-  const [unavailable, fallback] = isGenerate
-    ? ['blender-only', 'dual-opus-astra']
-    : ['dual-opus-astra', 'claude-opus-5-6'];
+  const unavailable = isGenerate ? 'blender-only' : 'dual-opus-astra';
   for (const option of modelSelect.options) option.hidden = option.value === unavailable;
-  if (modelSelect.value === unavailable) modelSelect.value = fallback;
+  if (modelSelect.value === unavailable) hasPickedModel = false;
+  selectDefaultModel();
   showError(null);
 }
 
@@ -235,6 +242,9 @@ function renderActiveJob(): void {
 async function refreshTools(): Promise<void> {
   const [status, install] = await Promise.all([bridge.detectTools(), bridge.getBlenderInstall()]);
   isBlenderReady = status.blender.isAvailable;
+  hasClaude = status.claude.isAvailable;
+  hasCodex = status.codex.isAvailable;
+  selectDefaultModel();
   blenderDownloadBytes = install.downloadBytes;
   renderTools(status);
   renderBlenderInstall(install.state);
@@ -245,6 +255,10 @@ async function init(): Promise<void> {
   setMode('generate');
   modeGenerateBtn.addEventListener('click', () => setMode('generate'));
   modeCleanupBtn.addEventListener('click', () => setMode('cleanup'));
+
+  modelSelect.addEventListener('change', () => {
+    hasPickedModel = true;
+  });
 
   byId<HTMLButtonElement>('btn-refresh-tools').addEventListener('click', () => {
     void refreshTools();

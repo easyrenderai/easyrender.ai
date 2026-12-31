@@ -47,6 +47,7 @@ studio window. It runs in its own isolated Electron window with a dedicated prel
   goes to the correction as a fault. A fresh model picks the better build, twice with the order
   swapped, then one correction run fixes the faults it listed. The correction is kept only when it
   wins the same comparison. Opus 5.6 or Astra 6.3 can make both builds, or each can make one.
+  With both CLIs installed the studio starts on one build each; otherwise the one that is there makes both.
 - **Clean up 3D (`GLB -> Cleaned GLB`):** runs deterministic Blender cleanup (merge vertices,
   remove loose fragments, strip raw Bump nodes, guarantee UVs, render reopened-GLB preview) or
   full AI-guided cleanup with Claude Opus 5.6 or Astra 6.3.
