@@ -62,10 +62,11 @@ it('does not hand back the input model as the cleaned one', async () => {
 
 it('ends when the agent exits, even if something it started is still running', async () => {
   const agent = path.join(dir, 'agent.sh');
-  fs.writeFileSync(agent, '#!/bin/sh\nsleep 6 &\n', { mode: 0o755 });
+  fs.writeFileSync(agent, '#!/bin/sh\nsleep 12 &\n', { mode: 0o755 });
   const ended = await runJob(
     { mode: 'generate', model: 'claude-opus-5-6', prompt: 'A stool' },
     agent,
   );
   expect(ended.status).toBe('failed');
-});
+  // macOS checks a new script before its first start, which can take seconds.
+}, 10_000);
