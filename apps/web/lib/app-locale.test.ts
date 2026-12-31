@@ -136,3 +136,26 @@ it('opens the free preview in the language of the browser on a first direct visi
   // Indexed pages keep the language of their URL.
   expect(await open(spanish, '/image-to-3d')).toBe('en');
 });
+
+it('remembers the language of the page a visitor uploaded from when the router opens the app', async () => {
+  // A router fetch is not a document. The next refresh comes from /r/... itself, so the cookie is
+  // the only thing left that says which language the visitor was reading.
+  const open = (headers: Record<string, string>, path = '/r/abc') =>
+    proxy(
+      new NextRequest(`https://easyrender.ai${path}`, {
+        headers: { accept: '*/*', 'sec-fetch-dest': 'empty', ...headers },
+      }),
+    );
+  const from = 'https://easyrender.ai/es/imagen-a-3d';
+  expect((await open({ referer: from })).cookies.get('er_app_locale')?.value).toBe('es');
+  const changed = await open({ referer: from, cookie: 'er_app_locale=en' });
+  expect(changed.cookies.get('er_app_locale')?.value).toBe('es');
+
+  // Nothing to write: already saved, no language to read, or not a page of the app.
+  const saved = await open({ referer: from, cookie: 'er_app_locale=es' });
+  expect(saved.cookies.get('er_app_locale')).toBeUndefined();
+  const inside = await open({ referer: 'https://easyrender.ai/r/abc' });
+  expect(inside.cookies.get('er_app_locale')).toBeUndefined();
+  const marketing = await open({ referer: from }, '/es/precios');
+  expect(marketing.cookies.get('er_app_locale')).toBeUndefined();
+});

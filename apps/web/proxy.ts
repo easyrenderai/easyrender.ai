@@ -168,10 +168,11 @@ export async function proxy(request: NextRequest) {
   const saved = request.cookies.get(APP_LOCALE_COOKIE)?.value;
   const referer = request.headers.get('referer');
   const ownHosts = [request.nextUrl.host, SITE_HOST];
+  const cameFrom = refererLocale(referer, ownHosts);
   const locale = requestLocale(
     pathname,
     searchParams.get('locale'),
-    refererLocale(referer, ownHosts) ??
+    cameFrom ??
       saved ??
       request.cookies.get(HOME_LOCALE_COOKIE)?.value ??
       (pathname === '/try'
@@ -211,8 +212,10 @@ export async function proxy(request: NextRequest) {
   if (frameAncestors) response.headers.set('Content-Security-Policy', frameAncestors);
   // The language a visitor last read the site in is the language the app opens in. A marketing page
   // cannot carry that cookie, so its own /api/viewer call writes it; here only the app side does.
+  // Leaving the page cancels that call, so a router fetch into the app from a localized page writes
+  // it too: the app's next refresh has only the cookie to go by, and would turn to English.
   if (
-    isDocument &&
+    (isDocument || (isRead && isApp && cameFrom)) &&
     !isCached &&
     saved !== locale &&
     (isApp ||
