@@ -6,6 +6,7 @@
       "dependsOn": ["^build"],
       "env": [
         "VERCEL_ENV",
+        "NEXT_STANDALONE",
         "REPLICATE_API_TOKEN",
         "REPLICATE_API_BASE_URL",
         "RUNWAYML_API_SECRET",

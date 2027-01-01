@@ -18,6 +18,8 @@ const STATIC_MEDIA_PATHS = [
 ];
 
 const nextConfig: NextConfig = {
+  // A self-contained server for the container image (apps/web/Dockerfile). Vercel packages its own.
+  output: process.env.NEXT_STANDALONE === '1' ? 'standalone' : undefined,
   env: { NEXT_PUBLIC_GA_MEASUREMENT_ID: gaMeasurementId() },
   experimental: {
     optimizePackageImports: ['lucide-react', 'recharts', 'radix-ui'],
