@@ -90,6 +90,23 @@ describe.skipIf(!serverUrl)('the application role', () => {
     });
   });
 
+  it('hands over what the master created later, without the password', async () => {
+    await run(urlOf(master), 'create table made_by_master (id int)');
+    await expect(run(urlOf(app), 'select * from made_by_master')).rejects.toThrow('permission');
+    expect(await createAppRole({ masterUrl: urlOf(master), role: app })).toEqual({
+      isNew: false,
+      moved: 1,
+    });
+    // Logging in again proves that the password did not change.
+    expect(await run(urlOf(app), 'select * from made_by_master')).toEqual([]);
+  });
+
+  it('needs a password for a new role', async () => {
+    await expect(
+      createAppRole({ masterUrl: urlOf(master), role: `${name}_other` }),
+    ).rejects.toThrow('needs APP_DB_PASSWORD');
+  });
+
   it('has no rights over other roles or databases', async () => {
     const [rights] = await run(
       serverUrl,

@@ -5,8 +5,9 @@
 //
 // The role owns the tables, sequences and types of the public schema, because the production build
 // syncs the schema with it. The master role becomes a member of it and keeps full access, so the
-// release that is live while this runs keeps working. One transaction, safe to run again: a second
-// run only sets the password. Never prints a URL or a password.
+// release that is live while this runs keeps working. One transaction, safe to run again: with a
+// password it sets that password, without one it only hands over what the master created since.
+// Never prints a URL or a password.
 import { createHash, createHmac, pbkdf2Sync, randomBytes } from 'node:crypto';
 import { Client, escapeIdentifier, escapeLiteral } from 'pg';
 import { buildPgPoolConfig } from '../src/connection.ts';
@@ -36,7 +37,7 @@ const OWNED_BY_MASTER = `
     and t.typowner = current_user::regrole`;
 
 export async function createAppRole({ masterUrl, password, role = 'easyrender_app' }) {
-  if (!/^[A-Za-z0-9]{32,}$/.test(password ?? ''))
+  if (password !== undefined && !/^[A-Za-z0-9]{32,}$/.test(password))
     throw new Error('APP_DB_PASSWORD must be at least 32 letters and digits');
   const client = new Client(buildPgPoolConfig(masterUrl));
   await client.connect();
@@ -47,13 +48,15 @@ export async function createAppRole({ masterUrl, password, role = 'easyrender_ap
     );
     const [{ master, found }] = rows;
     if (master === role) throw new Error('Connect with the master role, not the application role');
+    if (!found && password === undefined) throw new Error('A new role needs APP_DB_PASSWORD');
     const app = escapeIdentifier(role);
     await client.query('begin');
     // Changing an owner locks the table for an instant: give up rather than queue behind a long query.
     await client.query("set local lock_timeout = '5s'");
-    await client.query(
-      `${found ? 'alter' : 'create'} role ${app} login password ${escapeLiteral(scramVerifier(password))}`,
-    );
+    if (password !== undefined)
+      await client.query(
+        `${found ? 'alter' : 'create'} role ${app} login password ${escapeLiteral(scramVerifier(password))}`,
+      );
     await client.query(`grant ${app} to current_user with inherit true, set true`);
     await client.query(`grant usage, create on schema public to ${app}`);
     const { rows: owned } = await client.query(OWNED_BY_MASTER);

@@ -204,6 +204,14 @@ approves it first.
    user `easyrender_app` and that password, then `unset MASTER_DATABASE_URL APP_DB_PASSWORD`.
 3. Redeploy or cut a release. `/api/health` must answer 200 on the staged build before it is promoted.
 
+The password is kept only in those two Vercel variables, which cannot be read back. If it is lost, set
+a new one. To go back, put the master URL with its current password in both variables and redeploy;
+that works until the next rotation.
+
+A table that the master role creates later is closed to the app ("permission denied for table"), for
+example when a build still had the master URL. Run the script again without `APP_DB_PASSWORD`: it hands
+the table over and leaves the password alone.
+
 Running it again with a new `APP_DB_PASSWORD` changes the password; repeat steps 2 and 3 straight
 away, because the live release keeps the old one. Use the master role, with its current password from
 Secrets Manager, only for administration such as the Neon backfill.
