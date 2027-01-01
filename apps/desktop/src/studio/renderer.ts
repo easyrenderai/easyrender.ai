@@ -3,10 +3,12 @@ import { canBuild, isSetupDone, SIGN_IN_COMMANDS, setupState } from '../shared/s
 import type {
   BlenderInstallState,
   EasyrenderStudioBridge,
+  SaveStage,
   StudioAgentId,
   StudioJobMode,
   StudioJobRecord,
   StudioModelId,
+  StudioPhoto,
   StudioToolsStatus,
   ToolInfo,
 } from '../shared/studio-types';
@@ -32,6 +34,8 @@ let blenderInstall: BlenderInstallState = { status: 'idle' };
 let blenderDownloadBytes: number | null = null;
 let hasPickedModel = false;
 let isStarting = false;
+/** The job being saved to the Library. One at a time. */
+let saving: { jobId: string; stage: SaveStage } | null = null;
 
 function byId<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id);
@@ -65,11 +69,15 @@ const activeJobTitle = byId<HTMLHeadingElement>('active-job-title');
 const activeJobMeta = byId<HTMLParagraphElement>('active-job-meta');
 const openFolderBtn = byId<HTMLButtonElement>('btn-open-folder');
 const openBlenderBtn = byId<HTMLButtonElement>('btn-open-blender');
+const saveBtn = byId<HTMLButtonElement>('btn-save');
+const jobError = byId<HTMLParagraphElement>('job-error');
 const previewStrip = byId<HTMLDivElement>('preview-strip');
 const jobLogs = byId<HTMLPreElement>('job-logs');
 const setupBar = byId<HTMLDivElement>('setup-bar');
 const blenderProgress = byId<HTMLProgressElement>('blender-progress');
 
+const MAX_PHOTO_BYTES = 4_000_000;
+const MAX_PHOTO_SIDE = 2048;
 const PHOTO_TYPES = ['png', 'jpg', 'jpeg', 'webp'];
 
 const megabytes = (bytes: number) => `${Math.round(bytes / 1_000_000)} MB`;
@@ -95,7 +103,8 @@ function showView(next: View): void {
 function showError(message: string | null): void {
   for (const [el, isShown] of [
     [startError, view === 'start'],
-    [formError, view !== 'start'],
+    [formError, view === 'compose'],
+    [jobError, view === 'job'],
   ] as const) {
     el.textContent = isShown ? message : null;
     el.classList.toggle('is-hidden', !isShown || !message);
@@ -277,7 +286,7 @@ function renderJobs(): void {
 
     const sub = document.createElement('div');
     sub.className = 'job-item-prompt';
-    sub.textContent = job.prompt || modelDisplayName(job.model);
+    sub.textContent = job.name || job.prompt || modelDisplayName(job.model);
 
     item.append(top, sub);
     jobList.append(item);
@@ -298,6 +307,7 @@ function renderActiveJob(): void {
   activeJobMeta.textContent = `${job.status} · ${job.id}`;
   openBlenderBtn.classList.toggle('is-hidden', !job.outputGlbPath);
   cancelBtn.classList.toggle('is-hidden', job.status !== 'running');
+  renderSaveButton(job);
 
   previewStrip.textContent = '';
   if (job.previewImages.length > 0) {
@@ -314,6 +324,72 @@ function renderActiveJob(): void {
 
   jobLogs.textContent = job.logs.join('\n') || 'Waiting for output...';
   jobLogs.scrollTop = jobLogs.scrollHeight;
+}
+
+function renderSaveButton(job: StudioJobRecord): void {
+  const hasPicture = Boolean(job.photoPath) || job.previewImages.length > 0;
+  saveBtn.classList.toggle(
+    'is-hidden',
+    job.status !== 'completed' || !job.outputGlbPath || !hasPicture,
+  );
+  const stage = saving?.jobId === job.id ? saving.stage : null;
+  saveBtn.disabled = saving !== null && stage !== 'signing-in';
+  if (stage === 'signing-in') saveBtn.textContent = 'Cancel sign-in';
+  else if (stage === 'saving') saveBtn.textContent = 'Saving…';
+  else saveBtn.textContent = job.libraryId ? 'Open in Library' : 'Save to Library';
+}
+
+/** The website takes photos up to 4 MB, so a larger one goes as a smaller JPEG. */
+async function fitPhoto(photo: StudioPhoto): Promise<StudioPhoto> {
+  if (photo.bytes.byteLength <= MAX_PHOTO_BYTES) return photo;
+  const image = await createImageBitmap(
+    new Blob([new Uint8Array(photo.bytes)], { type: photo.type }),
+  );
+  const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(image.width, image.height));
+  const canvas = new OffscreenCanvas(
+    Math.round(image.width * scale),
+    Math.round(image.height * scale),
+  );
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('The photo could not be read.');
+  // JPEG has no transparency, and would turn it black.
+  context.fillStyle = 'white';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.9 });
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), type: 'image/jpeg' };
+}
+
+async function saveSelectedJob(): Promise<void> {
+  const job = jobs.find((item) => item.id === selectedJobId);
+  if (!job) return;
+  if (saving) {
+    if (saving.stage === 'signing-in') void bridge.cancelSignIn();
+    return;
+  }
+  showError(null);
+  if (job.libraryId) {
+    await bridge.openSavedJob(job.id);
+    return;
+  }
+  saving = { jobId: job.id, stage: 'saving' };
+  renderSaveButton(job);
+  let message: string | null = null;
+  try {
+    const result = await bridge.saveJob(job.id, await fitPhoto(await bridge.readJobPhoto(job.id)));
+    if (result.status === 'failed') message = result.message;
+  } catch (error) {
+    message = errorText(error);
+  }
+  saving = null;
+  if (selectedJobId === job.id && view === 'job') showError(message);
+  renderActiveJob();
+}
+
+/** Electron puts the name of the call in front of the message. */
+function errorText(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
 }
 
 async function refreshTools(): Promise<void> {
@@ -397,9 +473,7 @@ async function startJob(): Promise<void> {
     startOver();
     openJob(created);
   } catch (error) {
-    // Electron puts the name of the call in front of the message.
-    const message = error instanceof Error ? error.message : String(error);
-    showError(message.replace(/^Error invoking remote method '[^']+': (Error: )?/, ''));
+    showError(errorText(error));
     void refreshTools();
   } finally {
     isStarting = false;
@@ -411,7 +485,7 @@ async function init(): Promise<void> {
   modelSelect.addEventListener('change', () => {
     hasPickedModel = true;
   });
-  byId('btn-open-web').addEventListener('click', () => void bridge.openWebApp());
+  byId('btn-library').addEventListener('click', () => void bridge.openLibrary());
   byId('btn-new').addEventListener('click', () => {
     startOver();
     showView('start');
@@ -441,6 +515,12 @@ async function init(): Promise<void> {
   openBlenderBtn.addEventListener('click', () => {
     const job = jobs.find((item) => item.id === selectedJobId);
     if (job?.outputGlbPath) void bridge.openInBlender(job.outputGlbPath);
+  });
+
+  saveBtn.addEventListener('click', () => void saveSelectedJob());
+  bridge.onSaveStage((stage) => {
+    if (saving) saving.stage = stage;
+    renderActiveJob();
   });
 
   listenToAgentTile('claude');

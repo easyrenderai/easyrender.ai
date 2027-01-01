@@ -27,6 +27,7 @@ a line here. Keep this map short.
 - **Render page speed (viewing copy of the GLB, resized sheet, what stays original):** [render viewing copy](context/render-viewing-copy.md).
 - **Rename, archive, delete a render (soft flags, what reads filter them):** [render actions](context/render-actions.md).
 - **Redrawing one tile of the preview sheet (pinned comments, cost, tile_busy):** [sheet tile redraw](context/sheet-tile-redraw.md).
+- **Models saved from the desktop studio (source `studio`, file checks, what counts them):** [local models](context/local-models.md).
 - **Real size (Render.sizeCm, AR at true size, store sync):** [real size](context/real-size.md).
 - **Render models and cost (sheet model, TRELLIS build, bake-off results):** [render models](context/render-models.md); results in `docs/benchmarks/`.
 - **Lumpy Low builds (sheet views disagree, pose rule, Lite hedge, flat-slab guard):** [low build sheet](context/low-build-sheet.md); results in `docs/benchmarks/2026-12-low-recipe.md`.

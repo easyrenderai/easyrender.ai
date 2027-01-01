@@ -61,6 +61,7 @@ it('gives the agent the photo inside its job folder, the only place it may read'
   expect(path.dirname(ended.photoPath ?? '')).toBe(ended.workspaceDir);
   expect(fs.readFileSync(ended.photoPath ?? '', 'utf8')).toBe('photo');
   expect(ended.previewImages).toEqual([]);
+  expect(ended.name).toBe('My chair');
 });
 
 it('does not hand back the input model as the cleaned one', async () => {

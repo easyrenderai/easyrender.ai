@@ -161,6 +161,23 @@ export class LocalStudioRunner {
     return this.jobs;
   }
 
+  /** The finished model of a job. Refuses an id that is not one. */
+  finishedJob(jobId: string): StudioJobRecord & { outputGlbPath: string } {
+    const job = this.jobs.find((item) => item.id === jobId);
+    if (job?.status !== 'completed' || !job.outputGlbPath || !fs.existsSync(job.outputGlbPath)) {
+      throw new Error('This model is no longer on this computer.');
+    }
+    return { ...job, outputGlbPath: job.outputGlbPath };
+  }
+
+  markSaved(jobId: string, libraryId: string): void {
+    const job = this.jobs.find((item) => item.id === jobId);
+    if (!job) return;
+    job.libraryId = libraryId;
+    this.saveHistory();
+    this.emit({ type: 'job-updated', job });
+  }
+
   async startJob(original: StudioJobRequest): Promise<StudioJobRecord> {
     const validationError = validateStudioRequest(original);
     if (validationError) throw new Error(validationError);
@@ -188,8 +205,11 @@ export class LocalStudioRunner {
       glbPath: copyInto(workspaceDir, original.glbPath, 'input'),
     };
 
+    const picked = original.photoPath ?? original.glbPath ?? '';
     const job: StudioJobRecord = {
       id,
+      // The same name the website gives an uploaded photo.
+      name: path.basename(picked, path.extname(picked)).replace(/[-_]+/g, ' '),
       mode: request.mode,
       model: request.model,
       status: 'running',

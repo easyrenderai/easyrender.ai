@@ -16,9 +16,9 @@ export class SignInCancelled extends Error {}
 
 /** Electron's safeStorage: the key is only ever written encrypted by the system's own keychain. */
 export interface SecretBox {
-  isEncryptionAvailable: () => boolean;
-  encryptString: (text: string) => Buffer;
-  decryptString: (data: Buffer) => string;
+  isAsyncEncryptionAvailable: () => Promise<boolean>;
+  encryptStringAsync: (text: string) => Promise<Buffer>;
+  decryptStringAsync: (data: Buffer) => Promise<{ result: string }>;
 }
 
 interface AccountOptions {
@@ -39,14 +39,14 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
 }
 
 export class StudioAccount {
-  private token: string | null;
+  /** Undefined until the saved key has been read. */
+  private token: string | null | undefined;
   private cancelCurrent: (() => void) | null = null;
 
-  constructor(private readonly options: AccountOptions) {
-    this.token = this.load();
-  }
+  constructor(private readonly options: AccountOptions) {}
 
-  getToken(): string | null {
+  async getToken(): Promise<string | null> {
+    if (this.token === undefined) this.token = await this.load();
     return this.token;
   }
 
@@ -68,7 +68,7 @@ export class StudioAccount {
       const token = await this.authorize(cancelled.signal);
       if (cancelled.signal.aborted) throw new SignInCancelled();
       this.token = token;
-      this.save(token);
+      await this.save(token);
       return token;
     } catch (error) {
       if (cancelled.signal.aborted) throw new SignInCancelled();
@@ -86,6 +86,8 @@ export class StudioAccount {
         headers: { 'content-type': type },
         body,
         signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
+      }).catch(() => {
+        throw new Error('Could not reach Easy Render. Check your connection and try again.');
       });
     const state = randomText();
     const verifier = randomText();
@@ -135,21 +137,24 @@ export class StudioAccount {
     }
   }
 
-  private load(): string | null {
+  private async load(): Promise<string | null> {
     try {
-      return this.options.secrets.decryptString(fs.readFileSync(this.options.tokenPath)) || null;
+      const { result } = await this.options.secrets.decryptStringAsync(
+        fs.readFileSync(this.options.tokenPath),
+      );
+      return result || null;
     } catch {
       // No key yet, or one this computer can no longer read: the user signs in again.
       return null;
     }
   }
 
-  private save(token: string): void {
+  private async save(token: string): Promise<void> {
     const { secrets, tokenPath } = this.options;
     // Without a system keychain the key stays in memory until the app closes.
-    if (!secrets.isEncryptionAvailable()) return;
+    if (!(await secrets.isAsyncEncryptionAvailable())) return;
     fs.mkdirSync(path.dirname(tokenPath), { recursive: true });
-    fs.writeFileSync(tokenPath, secrets.encryptString(token), { mode: 0o600 });
+    fs.writeFileSync(tokenPath, await secrets.encryptStringAsync(token), { mode: 0o600 });
   }
 }
 

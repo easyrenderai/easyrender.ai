@@ -10,6 +10,29 @@ const MAX_MODEL_BYTES = 40 * 1024 * 1024;
 /** The website no longer knows this key: it was revoked, or the account is gone. */
 export class SignedOut extends Error {}
 
+/** The website could not be reached at all. */
+export class Unreachable extends Error {
+  constructor() {
+    super('Could not reach Easy Render. Check your connection and try again.');
+  }
+}
+
+/**
+ * Sends a request, once more when the connection drops: one left open from an earlier request may
+ * have been closed by the other side. Every step here gives the same result when it is repeated.
+ */
+async function send(url: string, timeoutMs: number, init: RequestInit): Promise<Response> {
+  const attempt = () => fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+  try {
+    return await attempt().catch((error: unknown) => {
+      if (error instanceof TypeError) return attempt();
+      throw error;
+    });
+  } catch {
+    throw new Unreachable();
+  }
+}
+
 export interface LibraryUpload {
   origin: string;
   token: string;
@@ -39,14 +62,13 @@ export async function saveToLibrary(upload: LibraryUpload): Promise<string> {
   const authorization = `Bearer ${token}`;
   const post = async (pathname: string, body: unknown) =>
     check(
-      await fetch(`${origin}${pathname}`, {
+      await send(`${origin}${pathname}`, REQUEST_TIMEOUT_MS, {
         method: 'POST',
         headers: {
           authorization,
           ...(body instanceof FormData ? {} : { 'content-type': 'application/json' }),
         },
         body: body instanceof FormData ? body : JSON.stringify(body),
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       }),
     );
 
@@ -62,8 +84,9 @@ export async function saveToLibrary(upload: LibraryUpload): Promise<string> {
   const id = String(model.id);
   // The key goes to the website only, never to the storage address.
   const isDirect = typeof model.url === 'string';
-  const sent = await fetch(
+  const sent = await send(
     isDirect ? String(model.url) : `${origin}/api/local-models/${encodeURIComponent(id)}/file`,
+    UPLOAD_TIMEOUT_MS,
     {
       method: 'PUT',
       headers: {
@@ -71,7 +94,6 @@ export async function saveToLibrary(upload: LibraryUpload): Promise<string> {
         ...(isDirect ? {} : { authorization }),
       },
       body: new Uint8Array(fs.readFileSync(upload.glbPath)),
-      signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),
     },
   );
   if (!sent.ok) throw new Error('The model could not be sent. Try again.');
