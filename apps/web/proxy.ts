@@ -193,7 +193,8 @@ export async function proxy(request: NextRequest) {
   const anon = await anonymousId(request, headers, {
     isCached,
     isPriced,
-    isBackgroundRead: isRead && !isDocument,
+    // The analytics writes act on the account only (app/api/analytics).
+    isBackground: (isRead && !isDocument) || pathname.startsWith('/api/analytics/'),
   });
   const response = isPriced
     ? await pricedResponse(request, headers, anon.id)
@@ -251,16 +252,17 @@ const anonCookie = (request: NextRequest) => ({
  * experiment is live (its arm is picked from the id). A cached page with no experiment carries no
  * cookie at all.
  *
- * A background read (a fetch, a router prefetch) never mints. A marketing page sends several at once,
- * each with no cookie yet, and every one would answer with an id of its own. The slowest would then
- * replace the id a photo was just uploaded with, and its visitor would get a 404 on their preview.
+ * A call the page makes on its own (a background read, a router prefetch, an analytics call) never
+ * mints. A marketing page sends several at once, each with no cookie yet, and every one would answer
+ * with an id of its own. The slowest would then replace the id a photo was just uploaded with, and its
+ * visitor would get a 404 on their preview.
  * While the experiment is live the viewer call still mints, because it answers with the arm: every
  * marketing page with an uploader is a priced page, so its visitor has the id from the page itself.
  */
 async function anonymousId(
   request: NextRequest,
   headers: Headers,
-  page: { isCached: boolean; isPriced: boolean; isBackgroundRead: boolean },
+  page: { isCached: boolean; isPriced: boolean; isBackground: boolean },
 ): Promise<{ id: string; isNew: boolean }> {
   const existing = request.cookies.get(ANON_COOKIE)?.value;
   // The Shopify app knows its shop from the session token, so it needs no visitor id.
@@ -268,8 +270,7 @@ async function anonymousId(
     return { id: existing ?? '', isNew: false };
   const isArmNeeded = page.isPriced || request.nextUrl.pathname === '/api/viewer';
   const isNeeded =
-    (!page.isCached && !page.isBackgroundRead) ||
-    (isArmNeeded && (await isPricingExperimentLive()));
+    (!page.isCached && !page.isBackground) || (isArmNeeded && (await isPricingExperimentLive()));
   if (!isNeeded) return { id: '', isNew: false };
   const id = crypto.randomUUID();
   const cookie = request.headers.get('cookie');

@@ -96,6 +96,13 @@ it('never gives an anonymous id to a call a page makes on its own', async () => 
     const response = await proxy(request(path, background));
     expect(response.cookies.get('er_anon'), path).toBeUndefined();
   }
+  // Sent when the visitor answers the cookie banner, which can be just before they upload.
+  for (const path of ['/api/analytics/revoke', '/api/analytics/signup']) {
+    const response = await proxy(
+      new NextRequest(`https://easyrender.ai${path}`, { method: 'POST', headers: background }),
+    );
+    expect(response.cookies.get('er_anon'), path).toBeUndefined();
+  }
 });
 
 it('never serves the internal path of a priced page', async () => {
