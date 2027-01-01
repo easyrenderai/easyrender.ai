@@ -13,20 +13,22 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test src",
     "pack": "bun run build && electron-builder --dir --publish never",
-    "dist": "bun run build && electron-builder --publish never"
+    "dist": "bun run build && electron-builder --publish never",
+    "release": "bun scripts/release.ts"
   },
   "devDependencies": {
     "@types/bun": "1.4.4",
     "@types/node": "26.6.6",
     "electron": "45.2.3",
     "electron-builder": "26.18.0",
+    "electron-updater": "6.8.11",
     "esbuild": "0.28.2",
     "typescript": "6.0.3"
   },
   "build": {
     "appId": "ai.easyrender.desktop",
-    "productName": "easyrender",
-    "artifactName": "easyrender-${version}-${os}-${arch}.${ext}",
+    "productName": "Easy Render",
+    "artifactName": "easy-render-${version}-${os}-${arch}.${ext}",
     "asar": true,
     "asarUnpack": [
       "dist/blender-cleanup.py",
@@ -54,8 +56,18 @@
     "mac": {
       "category": "public.app-category.graphics-design",
       "target": [
-        "dmg",
-        "zip"
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
       ],
       "hardenedRuntime": true
     },
@@ -69,6 +81,12 @@
         "AppImage"
       ],
       "category": "Graphics"
-    }
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/easyrenderai/easyrender.ai/releases/download/desktop-latest"
+      }
+    ]
   }
 }

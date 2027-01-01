@@ -72,6 +72,22 @@ bun run pack       # unsigned, unpacked app in release/ to check the packaging c
 bun run dist       # installers for the current OS: dmg+zip, nsis, AppImage
 ```
 
+## Release it
+
+Releases are made on the Mac that holds the Developer ID certificate, from a commit that is on
+`main`, with `APPLE_API_KEY` (path to the `.p8`), `APPLE_API_KEY_ID` and `APPLE_API_ISSUER` set:
+
+```bash
+bun run release 0.1.0 --check   # builds, signs, notarises and verifies; publishes nothing
+bun run release 0.1.0
+```
+
+It builds for Macs with an Apple chip and publishes two GitHub releases:
+
+- `desktop-vX.Y.Z`: the `.dmg` people download.
+- `desktop-latest`: the feed installed apps read (`src/updater.ts`). They check at start and every six
+  hours, download in the background and install when the app quits.
+
 ## What it does
 
 - Security: `contextIsolation`, `sandbox`, no Node in the page. The app origin stays in the window.
@@ -85,9 +101,7 @@ bun run dist       # installers for the current OS: dmg+zip, nsis, AppImage
 
 ## Not done yet
 
-- **Signed, auto-updating releases.** `dist` builds unsigned installers. Shipping needs an Apple
-  Developer ID certificate and notarisation key, a Windows signing certificate, a release workflow
-  and an update feed (`electron-updater`). See the follow-up issue.
+- **Windows and Linux releases.** Windows needs its own signing certificate and a test on a real computer.
 - **Google sign-in.** Google blocks OAuth in embedded browsers, so "Continue with Google" opens in
   the system browser and the desktop session stays signed out. Email sign-in works in the window.
   The fix is a one-time code handed back through `easyrender://`. See the follow-up issue.
