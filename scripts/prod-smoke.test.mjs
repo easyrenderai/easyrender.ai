@@ -38,6 +38,9 @@ function respond(request, response, override) {
   } else if (path === '/.well-known/oauth-authorization-server') {
     response.writeHead(200, { 'content-type': 'application/json' });
     response.end('{"issuer":"https://example.test"}');
+  } else if (path === '/api/health') {
+    response.writeHead(200, { 'content-type': 'application/json' });
+    response.end('{"ok":true}');
   } else if (['/', '/pricing', '/3d-viewer'].includes(path)) {
     response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     response.end('<html></html>');
@@ -63,7 +66,7 @@ test('a healthy site passes every check with no retries', async () => {
   await withServer(undefined, async (baseUrl) => {
     const report = await runSmoke(baseUrl, options);
     assert.equal(report.isOk, true);
-    assert.equal(report.results.length, 7);
+    assert.equal(report.results.length, 8);
     assert.ok(report.results.every((result) => result.attempts === 1));
     assert.equal(report.mitigatedCount, 0);
   });
@@ -130,6 +133,24 @@ test('the MCP check fails when the endpoint answers 200 instead of 401', async (
       const report = await runSmoke(baseUrl, options);
       assert.equal(report.isOk, false);
       assert.equal(report.results.find((result) => !result.isOk).name, 'mcp-unauthenticated');
+    },
+  );
+});
+
+test('a site whose static pages answer but whose database does not fails the run', async () => {
+  await withServer(
+    (path) =>
+      path === '/api/health'
+        ? { status: 503, headers: { 'content-type': 'application/json' }, body: '{"ok":false}' }
+        : undefined,
+    async (baseUrl) => {
+      const report = await runSmoke(baseUrl, options);
+      assert.equal(report.isOk, false);
+      const failed = report.results.filter((result) => !result.isOk);
+      assert.deepEqual(
+        failed.map((result) => [result.name, result.failure]),
+        [['database', 'HTTP 503, expected 200']],
+      );
     },
   );
 });

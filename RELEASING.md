@@ -33,7 +33,8 @@ What the workflow does, in order. A failure before step 5 leaves production as i
 3. **Stage**: `vercel deploy --prod --skip-domain`. Vercel builds with the project's own variables.
    The production build also syncs the database schema (`packages/db/scripts/deploy.mjs`): additive
    changes apply, anything else fails here, before any user sees the release.
-4. **Smoke**: `/` and `/api/openapi.json` on the staged URL. The staged build is a production
+4. **Smoke**: `/`, `/api/openapi.json` and `/api/health` on the staged URL. `/api/health` answers
+   200 only when the database does, so a build that cannot read it is never promoted. The staged build is a production
    build, so `apps/web/proxy.ts` would 301 it to easyrender.ai; `lib/canonical-host.ts` lets the
    deployment's own host (`VERCEL_URL`) through and still redirects www and every other alias.
 5. **Promote**: uses the team-scoped Vercel API after checking the staged deployment is READY,
@@ -116,7 +117,8 @@ aws cloudformation deploy --region eu-west-1 --stack-name easyrender-github-rele
 
 **Production smoke** (`prod-smoke.yml`) runs once a day (06:17 UTC; GitHub may start it late) and on demand (Actions, **Production
 smoke**, Run workflow). It is read-only: it reads `/`, `/pricing`, `/3d-viewer`,
-`/api/openapi.json` and the two `/.well-known/oauth-*` documents, and sends one unauthenticated
+`/api/openapi.json`, `/api/health` (200 only when the database answers) and the two
+`/.well-known/oauth-*` documents, and sends one unauthenticated
 `POST /api/mcp` that must answer 401 with the JSON error. It never signs in, uploads or pays. Each
 check is retried once, so a single refused request does not turn the run red.
 
@@ -124,7 +126,9 @@ The run summary shows one line you can read at a glance: the number of responses
 `x-vercel-mitigated` header, which is how Vercel's edge marks a request it refused (`deny`).
 A run that is red because of `edge refused` in the failure column is the edge, not the app: check
 Vercel's firewall page before rolling back. A red run with `HTTP 5xx` right after a release is the
-case for the Rollback workflow. The workflow reads `PRODUCTION_URL` like Release does and needs no
+case for the Rollback workflow. When only `/api/health` fails, the database is the likely problem
+and a rollback rarely helps: start with "When the password rotates" in `infra/aws/README.md`. A `404`
+there means production runs a release older than that endpoint. The workflow reads `PRODUCTION_URL` like Release does and needs no
 secret. The checks live in `scripts/prod-smoke.mjs`; `scripts/prod-smoke.test.mjs` runs in CI. A
 pull request that changes the workflow or the script also runs it once against production.
 

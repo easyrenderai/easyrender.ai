@@ -19,11 +19,12 @@ Parameters:
     Description: Host name the health check requests over HTTPS.
   ResourcePath:
     Type: String
-    Default: /
+    Default: /api/health
     Description: >-
-      Path to request. `/` answers 200 from the app itself on every request (no-store), so it
-      fails when the app is down and not only when the CDN is. A path that answers 404 makes a
-      deliberately failing check.
+      Path to request. `/api/health` runs one trivial query and answers 200, or 503 when the database
+      does not answer. Static pages such as `/` stay 200 while the database is down. Route 53 counts
+      only 2xx and 3xx as healthy, so a path that answers 404 makes a deliberately failing check.
+      Production must already run a release that has the path.
   FailureThreshold:
     Type: Number
     Default: 2
@@ -80,7 +81,8 @@ Resources:
       AlarmName: !Sub "${AWS::StackName}-down"
       AlarmDescription: !Sub >-
         https://${Domain}${ResourcePath} failed the Route 53 health check for two minutes.
-        Roll back with the Rollback workflow if a release caused it (RELEASING.md).
+        Roll back with the Rollback workflow if a release caused it (RELEASING.md). If static pages
+        still answer, check the database first (infra/aws/README.md).
       Namespace: AWS/Route53
       MetricName: HealthCheckStatus
       Dimensions:
