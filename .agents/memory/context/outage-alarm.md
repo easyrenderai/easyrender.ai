@@ -12,6 +12,10 @@ redeploys it with `ResourcePath=/api/health`, after a release that has the endpo
 Route 53 health check metrics exist only in `us-east-1`, so the alarm and topic live there. Stacks in `infra/aws` are deployed by hand, not
 on merge. Delivery was proven with a throwaway stack on a path that returns 404.
 
+Vercel's edge keeps a healthy `/api/health` answer for 60 seconds (`Vercel-CDN-Cache-Control`), because
+46,000 checks a day each ran a function. A 503 is never kept. To read the database right now, add a
+query string (`/api/health?now=1`): the edge keeps one answer per full address.
+
 **Why:** the daily GitHub smoke workflow is not an alarm: GitHub starts scheduled runs hours late or
 not at all, and real customers use production. The AWS zone and stack already existed, so no new
 vendor.

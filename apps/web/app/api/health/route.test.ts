@@ -10,6 +10,8 @@ describe('GET /api/health', () => {
     const response = await GET();
     expect(response.status).toBe(503);
     expect(response.headers.get('cache-control')).toBe('no-store');
+    // A failure kept at the edge would outlive the outage, and one behind a kept 200 would hide it.
+    expect(response.headers.get('vercel-cdn-cache-control')).toBe('no-store');
     expect(response.headers.get('set-cookie')).toBeNull();
     expect(await response.text()).toBe('{"ok":false}');
   });
