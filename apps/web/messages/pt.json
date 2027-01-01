@@ -2238,7 +2238,7 @@
       "dropNotComparable": "Não comparável",
       "dropLanding": "Entrou no site",
       "dropCta": "Clicou num botão para experimentar",
-      "dropUploadPage": "Abriu a página de envio",
+      "dropUploadPage": "Abriu uma página de envio ou usou o envio da página inicial",
       "dropPhoto": "Escolheu uma foto",
       "dropUploadFailed": "Foto recusada ou envio falhado",
       "dropPreview": "Iniciou uma pré-visualização",
@@ -2254,7 +2254,12 @@
       "dropModel": "Obteve um modelo 3D",
       "dropPhone": "Telemóvel",
       "dropDesktop": "Computador",
-      "dropTablet": "Tablet"
+      "dropTablet": "Tablet",
+      "dropUploader": "Visitantes por página com envio",
+      "dropPageOpened": "Abriu a página",
+      "home": "Página inicial",
+      "try": "Página para experimentar",
+      "image_to_3d": "Página de imagem para 3D"
     }
   },
   "McpLanding": {
@@ -3567,7 +3572,6 @@
     "metaDescription": "Carrega a fotografia de um produto e recebe uma pré-visualização 3D grátis. Cria uma conta grátis para veres o resultado.",
     "title": "Experimenta grátis",
     "description": "Carrega a fotografia de um produto. A pré-visualização grátis começa logo e, com uma conta grátis, vês todos os ângulos.",
-    "cta": "Experimenta grátis",
     "step1": "Carrega uma fotografia",
     "step2": "Cria uma conta grátis",
     "step3": "Vê todos os ângulos"

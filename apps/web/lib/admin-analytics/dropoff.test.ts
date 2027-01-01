@@ -53,6 +53,7 @@ it('shows each step with its count, its loss and what it compares with', () => {
       all: steps,
       device: [{ value: 'dropPhone', steps }],
       language: [{ value: 'es', steps }],
+      uploader: [{ value: 'home', steps: [step('dropPageOpened', 900, null, null)] }],
     },
     upload,
   );
@@ -61,6 +62,8 @@ it('shows each step with its count, its loss and what it compares with', () => {
   expect(text).toContain('PostHog · Proxy / estimate · Unique anonymous IDs per step');
   expect(text).toContain('Step Phone');
   expect(text).toContain('Step Español');
+  expect(text).toContain('Visitors by page with the upload');
+  expect(text).toContain('Step Home Opened the page 900 —');
   // An empty step has no percentage.
   expect(text).toContain('Paid vs. Started a checkout 0 —');
 });
@@ -72,6 +75,7 @@ it('says PostHog is unavailable instead of showing zeros, and keeps the database
       all: null,
       device: [],
       language: [],
+      uploader: [],
     },
     upload,
     es as unknown as typeof en,
@@ -84,7 +88,7 @@ it('says PostHog is unavailable instead of showing zeros, and keeps the database
 });
 
 it('says Postgres is unavailable when the database did not answer', () => {
-  const text = page({ health, all: steps, device: [], language: [] }, null);
+  const text = page({ health, all: steps, device: [], language: [], uploader: [] }, null);
   expect(text).toContain('Postgres unavailable');
   expect(text).toContain('Landed on the site 1,200');
 });

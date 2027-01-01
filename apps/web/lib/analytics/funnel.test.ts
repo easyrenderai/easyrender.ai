@@ -99,7 +99,7 @@ it('sends nothing without permission to measure', async () => {
   const browser = await import('./browser');
   const funnel = await import('./funnel');
   await browser.setBrowserTools(false, false);
-  funnel.captureTryCta('hero');
+  funnel.captureTryCta('header');
   funnel.captureGateDialog('render_1', 'save');
   funnel.captureBuildBlocked('render_1', 80, 10);
   funnel.captureArOpened('ar_page');

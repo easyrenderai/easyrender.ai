@@ -2238,7 +2238,7 @@
       "dropNotComparable": "Nicht vergleichbar",
       "dropLanding": "Auf der Website gelandet",
       "dropCta": "Auf einen Button zum Testen geklickt",
-      "dropUploadPage": "Upload-Seite geöffnet",
+      "dropUploadPage": "Upload-Seite geöffnet oder Upload auf der Startseite genutzt",
       "dropPhoto": "Foto ausgewählt",
       "dropUploadFailed": "Foto abgelehnt oder Upload fehlgeschlagen",
       "dropPreview": "Vorschau gestartet",
@@ -2254,7 +2254,12 @@
       "dropModel": "3D-Modell erhalten",
       "dropPhone": "Smartphone",
       "dropDesktop": "Computer",
-      "dropTablet": "Tablet"
+      "dropTablet": "Tablet",
+      "dropUploader": "Besucher nach Seite mit Upload",
+      "dropPageOpened": "Seite geöffnet",
+      "home": "Startseite",
+      "try": "Testseite",
+      "image_to_3d": "Seite Bild zu 3D"
     }
   },
   "McpLanding": {
@@ -3567,7 +3572,6 @@
     "metaDescription": "Lade ein Produktfoto hoch und erhalte eine kostenlose 3D-Vorschau. Für das Ergebnis erstellst du ein kostenloses Konto.",
     "title": "Kostenlos testen",
     "description": "Lade ein Produktfoto hoch. Die kostenlose Vorschau startet sofort, und mit einem kostenlosen Konto siehst du jeden Blickwinkel.",
-    "cta": "Kostenlos testen",
     "step1": "Foto hochladen",
     "step2": "Kostenloses Konto erstellen",
     "step3": "Jeden Blickwinkel ansehen"

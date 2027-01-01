@@ -2238,7 +2238,7 @@
       "dropNotComparable": "Non confrontabile",
       "dropLanding": "Arrivo sul sito",
       "dropCta": "Clic su un pulsante di prova",
-      "dropUploadPage": "Pagina di caricamento aperta",
+      "dropUploadPage": "Pagina di caricamento aperta o caricamento usato nella home",
       "dropPhoto": "Foto scelta",
       "dropUploadFailed": "Foto rifiutata o caricamento non riuscito",
       "dropPreview": "Anteprima avviata",
@@ -2254,7 +2254,12 @@
       "dropModel": "Modello 3D ottenuto",
       "dropPhone": "Telefono",
       "dropDesktop": "Computer",
-      "dropTablet": "Tablet"
+      "dropTablet": "Tablet",
+      "dropUploader": "Visitatori per pagina con caricamento",
+      "dropPageOpened": "Pagina aperta",
+      "home": "Home page",
+      "try": "Pagina di prova",
+      "image_to_3d": "Pagina da immagine a 3D"
     }
   },
   "McpLanding": {
@@ -3567,7 +3572,6 @@
     "metaDescription": "Carica la foto di un prodotto e ottieni un’anteprima 3D gratuita. Crea un account gratuito per vedere il risultato.",
     "title": "Provalo gratis",
     "description": "Carica la foto di un prodotto. L’anteprima gratuita parte subito e con un account gratuito vedi ogni angolazione.",
-    "cta": "Provalo gratis",
     "step1": "Carica una foto",
     "step2": "Crea un account gratuito",
     "step3": "Guarda ogni angolazione"

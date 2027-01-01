@@ -2238,7 +2238,7 @@
       "dropNotComparable": "Non comparable",
       "dropLanding": "Arrivée sur le site",
       "dropCta": "Clic sur un bouton d’essai",
-      "dropUploadPage": "Page d’envoi ouverte",
+      "dropUploadPage": "Page d’envoi ouverte ou envoi utilisé sur l’accueil",
       "dropPhoto": "Photo choisie",
       "dropUploadFailed": "Photo refusée ou envoi échoué",
       "dropPreview": "Aperçu lancé",
@@ -2254,7 +2254,12 @@
       "dropModel": "Modèle 3D obtenu",
       "dropPhone": "Téléphone",
       "dropDesktop": "Ordinateur",
-      "dropTablet": "Tablette"
+      "dropTablet": "Tablette",
+      "dropUploader": "Visiteurs par page d’envoi",
+      "dropPageOpened": "Page ouverte",
+      "home": "Accueil",
+      "try": "Page d’essai",
+      "image_to_3d": "Page image en 3D"
     }
   },
   "McpLanding": {
@@ -3567,7 +3572,6 @@
     "metaDescription": "Importe la photo d’un produit et obtiens un aperçu 3D gratuit. Crée un compte gratuit pour voir le résultat.",
     "title": "Essai gratuit",
     "description": "Importe la photo d’un produit. L’aperçu gratuit démarre tout de suite, et un compte gratuit te montre tous les angles.",
-    "cta": "Essai gratuit",
     "step1": "Importer une photo",
     "step2": "Créer un compte gratuit",
     "step3": "Voir tous les angles"

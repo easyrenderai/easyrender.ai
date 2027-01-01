@@ -1,14 +1,12 @@
 import { getTranslations } from 'next-intl/server';
+import { PromptBar } from '@/components/prompt-bar';
 import { HeroStack } from '@/components/studio/hero-stack';
-import { TryLink } from '@/components/try-link';
-import { Button } from '@/components/ui/button';
-import { TRY_HREF } from '@/lib/site-navigation';
 
-// The top of the home: what the product does and the way into the test flow, next to one object read five ways
-// (photo, mesh, depth, normals, render) that turns and can be dragged.
+// The top of the home: what the product does and the uploader, next to one object read five ways
+// (photo, mesh, depth, normals, render) that turns and can be dragged. A photo chosen here starts
+// the free preview at once, as on /try.
 export async function HomeHero() {
   const t = await getTranslations('Home.motionHero');
-  const tryIt = await getTranslations('Try');
   const hero = await getTranslations('Studio.hero');
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
@@ -19,11 +17,10 @@ export async function HomeHero() {
         <p className="home-hero__headline">{t('title')}</p>
         <p className="home-hero__lead">{t('description')}</p>
         <div id="try" className="home-hero__upload">
-          <Button size="lg" className="h-12 px-8 text-base" asChild>
-            <TryLink href={TRY_HREF} placement="hero">
-              {tryIt('cta')}
-            </TryLink>
-          </Button>
+          <PromptBar
+            source="home"
+            className="rounded-2xl border border-dashed border-muted-foreground/40 bg-card p-5 sm:p-6 **:data-[slot=examples-label]:basis-full **:data-[slot=examples-label]:text-center"
+          />
         </div>
       </div>
       <HeroStack />

@@ -358,7 +358,7 @@ still counts database facts only (signups, sheets, models, purchases).
 | Event                                | Where                                                                                                                      | Properties                               | Purpose                                                                                                   |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `try_cta_clicked`                    | A link into the try flow (`components/try-link.tsx`, header links, article CTAs)                                           | `placement`                              | Which entry point starts the free preview                                                                 |
-| `photo_upload_failed`                | Try and image-to-3D pages, a photo that did not start a preview (`apps/web/lib/upload-failure.ts`)                         | `source`, `photo_origin`, `reason`       | Why uploads are lost between choosing a photo and the preview                                             |
+| `photo_upload_failed`                | Home, try and image-to-3D pages, a photo that did not start a preview (`apps/web/lib/upload-failure.ts`)                   | `source`, `photo_origin`, `reason`       | Why uploads are lost between choosing a photo and the preview                                             |
 | `gate_viewed`                        | Render page, an anonymous owner's locked preview (`observeGate` in `browser.ts`)                                           | `render_id`                              | Visitors who reached the sign-up gate; once per render per tab, sent late if consent comes after the page |
 | `gate_dialog_opened`                 | Render page, the sign-up panel opened from the gate                                                                        | `render_id`, `trigger` (`save`, `build`) | Gate views that turn into a sign-up attempt, and which button                                             |
 | `build_blocked_insufficient_credits` | Render page "Add credits to build" (or the Credits link when packs are unavailable), library tile "Buy credits"            | `render_id`, `owed`, `balance`           | Signed-in owners who want a model and are short of credits                                                |
@@ -367,7 +367,7 @@ still counts database facts only (signups, sheets, models, purchases).
 | `ar_opened`                          | AR page "View in your room" and the viewer's own AR button (`ar_page`); the render page viewer's AR button (`render_page`) | `source`                                 | AR actually launched                                                                                      |
 | `ar_unavailable`                     | AR page, the button pressed where the browser cannot open AR                                                               | `device` (`ios`, `android`, `other`)     | Phones that miss AR                                                                                       |
 
-`placement` values: every one opens `/try` directly. `hero`, `header`, `header_nav` and
+`placement` values: every one opens `/try` directly. `header`, `header_nav` and
 `header_mobile` (the "Try" nav item on desktop and in the phone menu), `intro`, `how_it_works` and
 `closing` on the home, `pricing` (pricing page and home pricing section), `ecommerce`, `article`
 (the guide's buttons), `article_text` (links inside the text of a guide),
@@ -381,10 +381,17 @@ not a loss of interest**: compare unique visitors, or `photo_selected` per visit
 release date. `how_it_works`, `hub`, `explore`, `tools`, `models`, `footer` and `article_text`
 were not reported before, except as the `hero` click that followed.
 
-The uploader is on two pages, and `photo_selected`, `photo_upload_failed` and
-`render_preview_created` say which one in `source`: `try` (`/try`) or `image_to_3d` (the public
-image-to-3D page, `/image-to-3d` and its translations, `landing_type: 'image_to_3d'`). On that page
-the uploader is in the first screen, so a visitor who lands there sends no `try_cta_clicked`.
+The uploader is on three pages, and `photo_selected`, `photo_upload_failed` and
+`render_preview_created` say which one in `source`: `home` (`/` and its translations,
+`landing_type: 'home'`), `try` (`/try`) or `image_to_3d` (the public image-to-3D page, `/image-to-3d`
+and its translations, `landing_type: 'image_to_3d'`). On the home and on the image-to-3D page the
+uploader is in the first screen, so a visitor who uploads there sends no `try_cta_clicked`.
+
+The `hero` placement was the home hero's link to `/try`. The uploader took its place, so no page sends
+`hero` any more; older events keep it. **`try_cta_clicked` drops again from that release on**, and
+visits to `/try` with it. To compare across the release date use unique visitors with
+`photo_selected` over unique visitors who landed, all sources together, and not the clicks or the
+visits to `/try`.
 
 `photo_upload_failed` has `source`, `photo_origin` (`file`, `url`) and one `reason` from a
 closed list: `file_type`, `unreadable`, `too_large`, `too_small`, `shape`, `blank`, `address` (a
