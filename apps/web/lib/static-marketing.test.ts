@@ -47,6 +47,18 @@ it('no cacheable marketing route reads the request, outside the account pages', 
   }
 });
 
+it('rebuilds marketing pages at most once a day', () => {
+  // Each rebuild is a paid write on Vercel, and the lowest value in a page's tree wins.
+  const values = sources(join(ROOT, 'app/(marketing)')).flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(/export const revalidate = (\d+)/g)].map((match) => ({
+      file,
+      seconds: Number(match[1]),
+    })),
+  );
+  expect(values.length).toBeGreaterThan(0);
+  expect(values.filter(({ seconds }) => seconds < 86400)).toEqual([]);
+});
+
 it('draws the root 404 without taking over the language of the request', () => {
   // A not-found file is rendered next to every page. If it set the request language it would turn
   // /es, /de and the rest into English pages with Spanish, German... messages in the provider only.

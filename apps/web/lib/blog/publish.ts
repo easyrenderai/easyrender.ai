@@ -7,7 +7,7 @@ const WINDOW_MS = 26 * 60 * 60 * 1000;
 
 /**
  * What the daily publish run refreshes. A guide's page is built ahead of time as a 404 while its
- * date is in the future, and the hourly revalidation only replaces it after someone asks for it, so
+ * date is in the future, and the daily revalidation only replaces it after someone asks for it, so
  * the first crawler after the publication date could still get the 404. On its day the run marks
  * the new guides, every other guide of that language (their links to the new one stop being plain
  * text), the hub, the sitemaps and llms.txt as stale, then asks for the new pages so they are built.

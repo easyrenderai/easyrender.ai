@@ -7,7 +7,7 @@ import { postGraph, postMetadata } from '@/lib/seo/pages';
 
 // An English guide. A slug with no content file, or one dated in the future, is a 404: that is
 // what makes a publication date a schedule rather than a note.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return listPosts('en').map((post) => ({ slug: post.slug }));

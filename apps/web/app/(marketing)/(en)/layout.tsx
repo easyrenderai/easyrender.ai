@@ -5,8 +5,8 @@ import { SiteChrome } from '@/components/site-chrome';
 
 // The English marketing pages that quote no money: built once, served from the edge cache. English
 // has no language segment, so this layout is what names it.
-// Rebuilt at most hourly: a guide's publication date passing must show without a deploy.
-export const revalidate = 3600;
+// Rebuilt at most daily. /api/cron/publish refreshes the guides on their publication day.
+export const revalidate = 86400;
 
 export default function EnglishMarketingLayout({ children }: { children: ReactNode }) {
   setRequestLocale('en');

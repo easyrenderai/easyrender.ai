@@ -27,7 +27,7 @@ import {
 // The pages below a language home that quote money, one set per pricing key. The same registry
 // lookup as app/[lang]/[...path], which renders everything else and none of these.
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return PRICING_CONTEXT_KEYS.flatMap((key) =>
