@@ -259,6 +259,16 @@ export function topupAmountCents(
   return Math.round((credits * rate.priceCents) / rate.creditsPerUnit);
 }
 
+/**
+ * The Pro plan, when one month of it costs no more than the pay-as-you-go pack being chosen. Null for
+ * a smaller pack and for a subscriber, whose top-ups already use the rate of their plan.
+ */
+export function proOfferFor(credits: number, rate: ReturnType<typeof topupPricing>) {
+  if (rate.plan) return null;
+  const { pro } = displayPricing(rate.variant, rate.currency).plans;
+  return pro.priceCents <= topupAmountCents(credits, rate) ? pro : null;
+}
+
 export const rendersFor = (credits: number) => Math.floor(credits / RENDER_CREDITS);
 
 // Referral program. A new account that signs up through a share link gets REFERRAL_REFERRED_CREDITS
