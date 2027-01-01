@@ -28,6 +28,12 @@ test('a Library tile opens its render in a dialog: rename, expand to the page, d
   await page.goto(`${APP_ORIGIN}/library`);
   const tile = () => page.getByRole('link', { name: 'Oak table' }).first();
   await expect(tile()).toBeVisible({ timeout: 90_000 });
+  // The tiles are in the server HTML and are drawn again when the Library mounts. On a slow machine
+  // that falls between pointer-down and pointer-up, and the click is lost. The filters reach the
+  // drawer once it has mounted.
+  await expect(
+    page.getByRole('navigation', { name: 'Library' }).getByRole('button', { name: /^All \d/ }),
+  ).toBeVisible({ timeout: 60_000 });
 
   // The tile opens a dialog over the Library, and the address follows.
   await tile().click();

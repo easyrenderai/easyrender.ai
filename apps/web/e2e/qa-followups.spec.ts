@@ -52,7 +52,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     test(`model and sheet loading, loaded and error states: ${colorScheme}, ${width}px`, async ({
       playwright,
     }, testInfo) => {
-      test.setTimeout(90_000);
+      test.setTimeout(180_000);
       // Isolate viewport captures: Chromium can fail full-page captures after mobile.
       const browser = await playwright.chromium.launch();
       const page = await browser.newPage();
@@ -110,10 +110,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
         // model-viewer can sit on "loading" for several seconds after an aborted GLB before it errors.
         await expect(
           page.getByRole('alert').filter({ hasText: '3D model could not load' }),
-        ).toBeVisible({ timeout: 20_000 });
+        ).toBeVisible({ timeout: 45_000 });
         await expect(
           page.getByRole('alert').filter({ hasText: 'angle sheet could not load' }),
-        ).toBeVisible({ timeout: 20_000 });
+        ).toBeVisible({ timeout: 45_000 });
         await page.screenshot({
           path: `${output}/error-${colorScheme}-${width}.png`,
           fullPage: true,

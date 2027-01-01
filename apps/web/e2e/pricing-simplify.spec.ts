@@ -137,9 +137,13 @@ test('monthly subscriber buys a top-up without changing Pro', async ({ page, con
   await page.goto(`${base}/credits`);
   await expect(page.locator('html')).toHaveAttribute('data-pricing-variant', 'control');
   await page.getByRole('button', { name: 'Subscribe to Pro', exact: true }).click();
+  // While the page is replaced the text can be in the DOM twice, and `toBeVisible` fails at once on
+  // two matches. A count waits until exactly one is on screen.
   await expect(
-    page.getByText(`You have ${proCreditsText} credits and you are on Pro.`, { exact: true }),
-  ).toBeVisible();
+    page
+      .getByText(`You have ${proCreditsText} credits and you are on Pro.`, { exact: true })
+      .filter({ visible: true }),
+  ).toHaveCount(1);
   await expect(page.getByText('Top up credits', { exact: true })).toBeVisible();
   await expect(page.getByText('Top-ups at your Pro rate', { exact: true })).toBeVisible();
   const preset = page.getByRole('button', { name: topUpText, exact: true });
@@ -157,8 +161,10 @@ test('monthly subscriber buys a top-up without changing Pro', async ({ page, con
   ).toBeVisible();
   await page.getByRole('button', { name: `Buy ${topUpText} credits`, exact: true }).click();
   await expect(
-    page.getByText(`You have ${afterTopUpText} credits and you are on Pro.`, { exact: true }),
-  ).toBeVisible();
+    page
+      .getByText(`You have ${afterTopUpText} credits and you are on Pro.`, { exact: true })
+      .filter({ visible: true }),
+  ).toHaveCount(1);
   await expect(page.getByText('Top-up credits never expire.', { exact: true })).toBeVisible();
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
