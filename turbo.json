@@ -33,6 +33,7 @@
         "PAID_PREVIEWS_PER_DAY",
         "DATA_DIR",
         "DATABASE_URL_UNPOOLED",
+        "DATABASE_SECRET_ID",
         "ADMIN_EMAILS",
         "ANALYTICS_EXCLUDE_EMAILS",
         "ANALYTICS_TZ",
