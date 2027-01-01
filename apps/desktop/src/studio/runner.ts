@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { managedBlenderBinary } from '../shared/blender-release';
+import { isSignedOutAnswer, SIGN_IN_COMMANDS, setupState } from '../shared/setup';
 import {
   ASTRA_CODEX_MODEL,
   buildBlenderCleanupArgs,
@@ -20,6 +21,7 @@ import type {
   StudioJobEvent,
   StudioJobRecord,
   StudioJobRequest,
+  StudioModelId,
   StudioToolsStatus,
   ToolInfo,
 } from '../shared/studio-types';
@@ -28,6 +30,18 @@ import { buildFromPhoto } from './photo-build';
 const execFileAsync = promisify(execFile);
 const MAX_LOGS_PER_JOB = 600;
 const MAX_STORED_JOBS = 40;
+
+async function isSignedIn(agent: StudioAgentId, bin: string): Promise<boolean> {
+  const args = agent === 'claude' ? ['auth', 'status', '--json'] : ['login', 'status'];
+  try {
+    await execFileAsync(bin, args, { timeout: 8000, env: enrichedEnv() });
+    return true;
+  } catch (error) {
+    // Both CLIs exit with 1 when signed out, and say so in what they print.
+    const { stdout = '', stderr = '' } = error as { stdout?: string; stderr?: string };
+    return !isSignedOutAnswer(agent, `${stdout}\n${stderr}`);
+  }
+}
 
 async function probeBinary(
   tool: 'claude' | 'codex' | 'blender',
@@ -55,6 +69,7 @@ async function probeBinary(
         label,
         modelLabel,
         isAvailable: true,
+        isSignedIn: tool === 'blender' || (await isSignedIn(tool, bin)),
         binaryPath: bin,
         version: firstLine ?? 'installed',
       };
@@ -67,6 +82,7 @@ async function probeBinary(
     label,
     modelLabel,
     isAvailable: false,
+    isSignedIn: false,
     binaryPath: null,
     version: null,
   };
@@ -85,6 +101,20 @@ function enrichedEnv(): NodeJS.ProcessEnv {
     ...process.env,
     PATH: Array.from(new Set(merged)).join(path.delimiter),
   };
+}
+
+/** The agent behind each of the two builds. Blender's own clean-up uses none. */
+function agentsFor(model: StudioModelId): StudioAgentId[] {
+  switch (model) {
+    case 'dual-opus-astra':
+      return ['claude', 'codex'];
+    case 'gpt-6.3-astra':
+      return ['codex', 'codex'];
+    case 'claude-opus-5-6':
+      return ['claude', 'claude'];
+    case 'blender-only':
+      return [];
+  }
 }
 
 function copyInto(dir: string, source: string | undefined, name: string): string | undefined {
@@ -139,17 +169,13 @@ export class LocalStudioRunner {
     if (!tools.blender.isAvailable || !tools.blender.binaryPath) {
       throw new Error('Blender was not found on this computer. Install it to run local 3D jobs.');
     }
-    if (
-      (original.model === 'claude-opus-5-6' || original.model === 'dual-opus-astra') &&
-      (!tools.claude.isAvailable || !tools.claude.binaryPath)
-    ) {
-      throw new Error('Claude CLI was not found. Install and sign in to Claude Code for Opus 5.6.');
-    }
-    if (
-      (original.model === 'gpt-6.3-astra' || original.model === 'dual-opus-astra') &&
-      (!tools.codex.isAvailable || !tools.codex.binaryPath)
-    ) {
-      throw new Error('Codex CLI was not found. Install and sign in to Codex for Astra 6.3.');
+    for (const agent of agentsFor(original.model)) {
+      const name = agent === 'claude' ? 'Claude Code' : 'Codex';
+      const state = setupState(tools[agent]);
+      if (state === 'missing') throw new Error(`${name} was not found on this computer.`);
+      if (state === 'signed-out') {
+        throw new Error(`${name} is signed out. Run "${SIGN_IN_COMMANDS[agent]}" in a terminal.`);
+      }
     }
 
     const id = `job-${Date.now().toString(36)}-${crypto.randomBytes(3).toString('hex')}`;
@@ -205,12 +231,7 @@ export class LocalStudioRunner {
   ): Promise<void> {
     this.activeProcesses.set(job.id, new Set());
     const blenderBin = tools.blender.binaryPath ?? 'blender';
-    const agents: StudioAgentId[] =
-      request.model === 'dual-opus-astra'
-        ? ['claude', 'codex']
-        : request.model === 'gpt-6.3-astra'
-          ? ['codex', 'codex']
-          : ['claude', 'claude'];
+    const agents = agentsFor(request.model);
     const runAgent = (agent: StudioAgentId, prompt: string, dir: string, label?: string) =>
       agent === 'claude'
         ? this.runProcess(

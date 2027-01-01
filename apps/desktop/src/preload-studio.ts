@@ -1,7 +1,8 @@
-import { contextBridge, ipcRenderer } from 'electron';
+import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import type {
   BlenderInstallState,
   EasyrenderStudioBridge,
+  StudioAgentId,
   StudioFileFilter,
   StudioJobEvent,
   StudioJobRequest,
@@ -9,6 +10,8 @@ import type {
 
 const studioBridge: EasyrenderStudioBridge = {
   detectTools: () => ipcRenderer.invoke('studio:detectTools'),
+  listSamplePhotos: () => ipcRenderer.invoke('studio:listSamplePhotos'),
+  pathForFile: (file: File) => webUtils.getPathForFile(file),
   pickFile: (title: string, filters: StudioFileFilter[]) =>
     ipcRenderer.invoke('studio:pickFile', { title, filters }),
   startJob: (request: StudioJobRequest) => ipcRenderer.invoke('studio:startJob', request),
@@ -21,6 +24,7 @@ const studioBridge: EasyrenderStudioBridge = {
   installBlender: () => ipcRenderer.invoke('studio:installBlender'),
   cancelBlenderInstall: () => ipcRenderer.invoke('studio:cancelBlenderInstall'),
   openBlenderPage: () => ipcRenderer.invoke('studio:openBlenderPage'),
+  openAgentPage: (agent: StudioAgentId) => ipcRenderer.invoke('studio:openAgentPage', agent),
   onBlenderInstall: (listener: (state: BlenderInstallState) => void) => {
     const handler = (_event: Electron.IpcRendererEvent, state: BlenderInstallState) => {
       listener(state);
