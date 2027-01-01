@@ -35,7 +35,7 @@ Es gibt kein Briefing und kein Angebot. Du gibst dem Werkzeug ein Foto, und es l
 1. Wähl ein scharfes Foto des ganzen Stücks, idealerweise schräg von vorn vor schlichtem Hintergrund. Welche Aufnahme funktioniert, steht in [3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen).
 2. Lade es hoch. Bei Easy Render bekommst du zuerst ein kostenloses Ansichtsblatt: neun Ansichten, acht rund um das Objekt und eine von oben.
 3. Prüf auf diesem Blatt Rückseite, Beine und Griffe. Stimmt etwas nicht, probier ein anderes Foto. Ausgegeben hast du bis dahin nichts.
-4. Stimmt es, lässt du das Modell für {{renderCredits}} Credits ({{renderPrice}}) bauen und lädst die GLB- und die USDZ-Datei herunter.
+4. Stimmt es, lässt du das Modell für {{renderCredits}} Credits ({{renderPrice}}) bauen und lädst die GLB- und die USDZ-Datei herunter. Der Export als OBJ, FBX und BLEND kostet keine zusätzlichen Credits.
 5. Füg die GLB-Datei mit den Werkzeugen deiner Plattform in den Shop ein. [Shopify nimmt GLB und USDZ](https://help.shopify.com/de/manual/products/product-media/product-media-types) als Produktmedien bis 500 MB an.
 
 Für einen Katalog kannst du gesammelt aus deiner Bibliothek hochladen. Schlägt ein Aufbau fehl, gehen die Credits automatisch zurück auf dein Guthaben.
@@ -131,7 +131,7 @@ Eine Standardlieferzeit gibt es nicht, und die Uhr läuft ab dem vollständigen 
 
 ### Kann KI einen 3D-Modellierer ersetzen?
 
-Für bestehende Produkte, von denen du ein gutes Foto hast, deckt KI aus einem Foto ab, was die meisten Produktseiten brauchen: ein drehbares Modell als GLB und USDZ. Für CAD-genaue Teile, Animation, spielfertige Assets oder Produkte, die es noch nicht gibt, bleibt ein Modellierer die richtige Wahl. Beides lässt sich in einem Katalog kombinieren.
+Für bestehende Produkte, von denen du ein gutes Foto hast, deckt KI aus einem Foto ab, was die meisten Produktseiten brauchen: ein drehbares Modell als GLB und USDZ, dazu OBJ, FBX und BLEND zum Weiterbearbeiten. Für CAD-genaue Teile, Animation, spielfertige Assets oder Produkte, die es noch nicht gibt, bleibt ein Modellierer die richtige Wahl. Beides lässt sich in einem Katalog kombinieren.
 
 ### Was sollte ich einem 3D-Modellierer schicken?
 

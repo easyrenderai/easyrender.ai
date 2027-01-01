@@ -4,7 +4,7 @@ group: compare-tripo
 title: "4 alternativas a Tripo: precios y pruebas 3D"
 description: "¿Necesitas un archivo 3D que puedas usar? Compara 4 alternativas a Tripo por exportación, detalle y coste, con tablas y resultados reales."
 date: 2026-11-15
-updated: "2026-11-16"
+updated: "2027-01-01"
 keyword: "alternativas a Tripo"
 author: Jorge Rodríguez
 authorType: person
@@ -64,7 +64,7 @@ En las pruebas directas de Meshy Workspace y Tripo Studio, esas cuentas pidieron
 
 ### Easy Render: revisar un producto antes de gastar créditos
 
-**Encaja si vendes muebles o decoración y partes de una foto.** Revisa la hoja de nueve ángulos, cuenta las piezas y genera solo cuando te convenza. El modelo cuesta {{renderCredits}} créditos ({{renderPrice}}), con salida GLB y USDZ. La vista previa es gratis; el archivo 3D no lo es.
+**Encaja si vendes muebles o decoración y partes de una foto.** Revisa la hoja de nueve ángulos, cuenta las piezas y genera solo cuando te convenza. El modelo cuesta {{renderCredits}} créditos ({{renderPrice}}), con descarga en GLB y USDZ y exportación a OBJ, FBX y BLEND sin gastar más créditos. La vista previa es gratis; el archivo 3D no lo es.
 
 Si tienes varias fotos reales o necesitas rigging y animación, revisa las otras opciones. Con cualquier herramienta, compara la parte trasera del modelo con el producto real antes de publicarlo. [Prueba tu foto](/try) o consulta los [precios](/es/precios).
 
@@ -92,7 +92,7 @@ Guest permite una generación diaria, pero sus exportaciones se limitan a modelo
 
 | Herramienta     | Entrada                                | Formatos relevantes        |
 | --------------- | -------------------------------------- | -------------------------- |
-| **Easy Render** | Una foto y nota opcional               | GLB, USDZ                  |
+| **Easy Render** | Una foto y nota opcional               | GLB, USDZ, OBJ, FBX, BLEND |
 | **Meshy**       | Texto o 1–4 fotos                      | GLB, FBX, OBJ, USDZ, BLEND |
 | **Tripo**       | Texto, una foto o 2–4 vistas           | GLB; FBX, OBJ, USDZ        |
 | **Rodin**       | Texto o hasta 5 imágenes en la API     | GLB, USDZ, FBX, OBJ        |

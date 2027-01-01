@@ -100,7 +100,7 @@ La realtà aumentata mostra un modello, non il pezzo vero. La luce della stanza 
 
 Prima di pubblicare un modello, giralo e confronta retro e base con il pezzo vero. Come ogni metodo arriva a un modello è in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
-Easy Render consegna per ogni modello completato sia il GLB sia l’USDZ, e la sua pagina pubblica porta già il pulsante per la realtà aumentata. Quanto costa un modello è nei [prezzi di Easy Render](/it/prezzi).
+Easy Render consegna per ogni modello completato sia il GLB sia l’USDZ, con OBJ, FBX e BLEND come esportazioni aggiuntive, e la sua pagina pubblica porta già il pulsante per la realtà aumentata. Quanto costa un modello è nei [prezzi di Easy Render](/it/prezzi).
 
 Tieni nella pagina, per ogni cliente, le foto originali, le misure scritte e l’elenco dei materiali. La realtà aumentata si aggiunge a queste informazioni e non le sostituisce mai. Che cosa deve contenere il resto della pagina è in [scheda prodotto per mobili](/it/guide/scheda-prodotto-arredamento).
 

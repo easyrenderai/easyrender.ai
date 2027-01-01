@@ -113,7 +113,7 @@ In Blender scegli File, Export, glTF 2.0 e glTF Binary (.glb), così le texture 
 
 La guida su [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta modellazione, scansione e foto. Per scegliere il metodo adatto al tuo catalogo, consulta [modelli 3D per ecommerce](/it/guide/modelli-3d-ecommerce).
 
-Easy Render fornisce GLB e USDZ per ogni modello completato da una foto, con i passaggi descritti in [creare un modello 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Il costo di ogni modello è sulla [pagina prezzi di Easy Render](/it/prezzi).
+Easy Render fornisce GLB e USDZ, oltre a OBJ, FBX e BLEND, per ogni modello completato da una foto, con i passaggi descritti in [creare un modello 3D da foto](/it/guide/creare-un-modello-3d-da-foto). Il costo di ogni modello è sulla [pagina prezzi di Easy Render](/it/prezzi).
 
 ## Da GLB a USDZ: servono entrambi?
 

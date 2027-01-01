@@ -35,7 +35,7 @@ Não há briefing nem orçamento. Dás à ferramenta uma fotografia e ela deduz 
 1. Escolhe uma fotografia nítida da peça inteira, de preferência a três quartos e sobre fundo liso. [Como criar um modelo 3D a partir de uma fotografia](/pt/guias/criar-um-modelo-3d-a-partir-de-fotografias) explica que fotografia resulta.
 2. Carrega-a. No Easy Render recebes primeiro uma folha de ângulos grátis: nove vistas, oito à volta do objeto e uma de cima.
 3. Confere as costas, as pernas e os puxadores nessa folha. Se algo estiver mal, experimenta outra fotografia. Ainda não gastaste nada.
-4. Se o resultado estiver correto, gera o modelo por {{renderCredits}} créditos ({{renderPrice}}) e descarrega o GLB e o USDZ.
+4. Se o resultado estiver correto, gera o modelo por {{renderCredits}} créditos ({{renderPrice}}) e descarrega o GLB e o USDZ. Exportar em OBJ, FBX e BLEND não gasta mais créditos.
 5. Acrescenta o GLB à tua loja com as ferramentas da própria plataforma. A [Shopify aceita GLB e USDZ](https://help.shopify.com/en/manual/products/product-media/product-media-types) como multimédia do produto, até 500 MB.
 
 Para um catálogo, podes carregar em lote a partir da tua biblioteca. Se uma geração falhar, os créditos voltam automaticamente ao teu saldo.
@@ -135,7 +135,7 @@ Não há um prazo único, e o relógio começa quando o briefing está completo.
 
 ### A IA pode substituir um modelador 3D?
 
-Para produtos de que tens uma boa fotografia, a IA permite criar um modelo que o cliente roda no ecrã, em GLB e USDZ. Para precisão de CAD, animação, recursos 3D para jogos ou produtos que ainda não existem, um modelador continua a ser a escolha certa. Podes usar os dois no mesmo catálogo.
+Para produtos de que tens uma boa fotografia, a IA permite criar um modelo que o cliente roda no ecrã, em GLB e USDZ, e em OBJ, FBX e BLEND para continuar a editar. Para precisão de CAD, animação, recursos 3D para jogos ou produtos que ainda não existem, um modelador continua a ser a escolha certa. Podes usar os dois no mesmo catálogo.
 
 ### O que deves enviar a um modelador 3D?
 

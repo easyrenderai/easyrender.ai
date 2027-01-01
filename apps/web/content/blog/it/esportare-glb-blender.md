@@ -106,7 +106,7 @@ Il peso dipende da dove va il file. La [guida di Shopify per il brief di un mode
 
 Esporta prima senza compressione e verifica che l’aspetto sia giusto, poi alleggerisci una copia. [Come comprimere un file GLB](/it/guide/comprimere-glb) mette a confronto Draco, Meshopt e il ridimensionamento delle texture con risultati misurati. Per sapere che cosa c’è dentro il file, leggi [che cos’è un file GLB](/it/guide/file-glb).
 
-Se il modello non l’hai ancora costruito, [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta le strade possibili. Con Easy Render parti da una foto del prodotto e scarichi un GLB e un USDZ pronti, e quanto costa un modello completato è nei [prezzi di Easy Render](/it/prezzi).
+Se il modello non l’hai ancora costruito, [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta le strade possibili. Con Easy Render parti da una foto del prodotto e scarichi un GLB e un USDZ pronti, oltre a OBJ, FBX e BLEND, e quanto costa un modello completato è nei [prezzi di Easy Render](/it/prezzi).
 
 ## FAQ
 

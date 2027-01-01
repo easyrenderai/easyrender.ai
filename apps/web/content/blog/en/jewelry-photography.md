@@ -125,7 +125,7 @@ If you retouch with a generative tool, Merchant Center requires the image to kee
 
 The photo that works on the product page is also the one an image-to-3D tool reads best: the whole piece in frame, soft light that shows where the surface turns, and no hard glare that reads as a pattern. The same rule holds for every product, as [how to make a 3D model](/learn/how-to-make-a-3d-model) explains.
 
-With Easy Render, you upload that photo and check the piece from every angle in a free angle preview, with a free account and no card. The photo is checked before any credits are spent, and a model costs {{renderCredits}} credits once the angles look right. You download GLB and USDZ files, and buyers can open the model in AR.
+With Easy Render, you upload that photo and check it from every side in a free preview, with a free account and no card. The photo is checked before any credits are spent, and a model costs {{renderCredits}} credits once the angles look right. You download GLB, USDZ, OBJ, FBX or BLEND, and buyers can open the model in AR.
 
 Easy Render checks the file before drawing anything: it refuses a photo under 400 pixels on the shorter side or with one side more than four times the other, and warns about one under 800 pixels or out of focus. Export the copy you upload at 800 pixels or more on the short side.
 

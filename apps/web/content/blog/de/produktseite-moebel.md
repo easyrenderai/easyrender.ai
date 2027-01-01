@@ -96,7 +96,7 @@ Shopify nimmt GLB- und USDZ-Dateien als Produktmedien an, das Modell erscheint a
 
 Der Maßblock bleibt der Ort, an dem die Größe steht. Trägst du dieselben Maße bei Easy Render im Tab „Größe“ ein, zeigt die AR-Ansicht das Stück in dieser Größe. Wie Käufer ein Modell in ihrem Raum öffnen, erklärt [Augmented Reality für Möbel](/de/ratgeber/moebel-augmented-reality).
 
-Hast du noch kein Modell, baut Easy Render aus einem Produktfoto eine GLB- und eine USDZ-Datei. Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust; die Tarife stehen in den [Easy-Render-Preisen](/de/preise). Andere Wege zum Modell beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
+Hast du noch kein Modell, baut Easy Render aus einem Produktfoto eine GLB- und eine USDZ-Datei, dazu OBJ, FBX und BLEND als zusätzliche Exporte. Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust; die Tarife stehen in den [Easy-Render-Preisen](/de/preise). Andere Wege zum Modell beschreibt [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
 ## Was geht auf Möbel-Produktseiten schief, und wie behebst du es?
 

@@ -5,7 +5,7 @@ topic: making
 title: "Generadores de modelos 3D con IA: cuál probar"
 description: "Elige qué generador de modelos 3D con IA probar según entrada, formato, vista previa y licencia, y compáralos con las mismas dos fotos de producto."
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2027-01-01
 author: Jorge Rodríguez
 authorType: person
 keyword: "generador de modelos 3d"
@@ -71,13 +71,27 @@ Lee la licencia antes de instalarlo. La [licencia de Hunyuan 3D 2.1](https://git
 
 ### Easy Render
 
-Easy Render [convierte una imagen a 3D](/es/imagen-a-3d) y entrega el modelo en GLB y USDZ. Antes de pagar, genera una vista previa gratuita, una hoja con nueve vistas del producto, para la que basta una cuenta gratuita, sin tarjeta. El modelo terminado cuesta {{renderCredits}} créditos y la realidad aumentada va incluida.
+Easy Render [convierte una imagen a 3D](/es/imagen-a-3d) y entrega el modelo en GLB y USDZ, y puedes exportarlo a OBJ, FBX y BLEND sin gastar más créditos. Antes de pagar, genera una vista previa gratuita, una hoja con nueve vistas del producto, para la que basta una cuenta gratuita, sin tarjeta. El modelo terminado cuesta {{renderCredits}} créditos y la realidad aumentada va incluida.
 
 El jarrón de abajo es un modelo público de Easy Render, hecho a partir de una foto de catálogo de su frente. Puntúa la parte de atrás con el mismo rigor que el frente: ese lado es una predicción de la herramienta, y es donde más se diferencian los generadores.
 
 ![Un modelo de jarrón de barro gris envejecido con anillos en relieve, renderizado dos veces sobre un suelo gris: de frente a la izquierda y por detrás a la derecha, con el mismo acabado desgastado por los dos lados](/blog/figures/best-ai-3d-model-generators/clay-vase-front-back.webp "El modelo del jarrón de barro de Easy Render renderizado en Blender 5.2.3 de frente y por detrás, con la misma luz. La foto solo enseñaba el frente, así que la parte de atrás es la que hay que revisar.")
 
 También funciona desde código: la [API de imagen a 3D](/es/api-imagen-a-3d) y el [servidor MCP](/es/mcp) dan los mismos pasos a scripts y agentes. Trátalo como cualquier otra fila: pásale tus dos fotos de prueba y puntúa el resultado.
+
+## ¿Cuánto cuesta empezar con cada generador?
+
+Unos venden un plan mensual, otros cobran por modelo y uno se descarga gratis. Esta tabla recoge el primer plan de pago mensual, o el precio por modelo, sin ofertas y en dólares estadounidenses, consultado en la página del propio fabricante en la fecha de la última columna.
+
+| Herramienta     | Precio de entrada                                                                                | Consultado         |
+| --------------- | ------------------------------------------------------------------------------------------------ | ------------------ |
+| Meshy           | [Plan Pro, 20 USD al mes](https://www.meshy.ai/pricing), con pago mensual                        | 1 de enero de 2027 |
+| Tripo           | [Mira su página de precios](https://www.tripo3d.ai/pricing)                                      | Sin consultar      |
+| Rodin (Hyper3D) | [Plan Creator, 30 USD al mes](https://hyper3d.ai/pricing), con pago mensual                      | 1 de enero de 2027 |
+| Hunyuan3D 2.1   | [Descarga gratuita](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1), funciona en tu propia GPU | 1 de enero de 2027 |
+| Easy Render     | [{{renderPrice}} por modelo](/es/precios), créditos desde {{paygMinPrice}}, sin suscripción      | Precio actual      |
+
+La tabla no incluye las ofertas de temporada. Ese día Meshy rebajaba un 50 % el primer mes de Pro, y Hyper3D, un 50 % sus planes anuales. Los dos tienen además un plan gratuito: el de Meshy da 100 créditos al mes y el de Hyper3D limita las exportaciones a sus modelos antiguos.
 
 ## ¿Cómo comparas generadores de forma justa?
 

@@ -5,7 +5,7 @@ title: "4 alternativas a Polycam: captura y descargas"
 description: "¿Solo tienes una foto, no tienes LiDAR o no puedes exportar? Compara 4 alternativas a Polycam por captura, descargas gratis y uso comercial."
 keyword: alternativas a Polycam
 date: 2026-11-16
-updated: 2026-11-16
+updated: 2027-01-01
 author: Jorge Rodríguez
 authorType: person
 cta: ¿Solo tienes una foto del producto? Revisa gratis sus ángulos generados y decide después si necesitas crear el modelo 3D de pago.
@@ -17,7 +17,7 @@ La alternativa a Polycam depende de lo que tengas: **una foto de producto, el ob
 
 | Herramienta            | Cuándo elegirla                                  | Acceso gratuito                              | Qué comprobar                                              |
 | ---------------------- | ------------------------------------------------ | -------------------------------------------- | ---------------------------------------------------------- |
-| **Easy Render**        | Solo tienes una foto del producto                | Vista de ángulos; modelo por {{renderPrice}} | Revisa las caras generadas; GLB y USDZ                     |
+| **Easy Render**        | Solo tienes una foto del producto                | Vista de ángulos; modelo por {{renderPrice}} | Revisa las caras generadas; GLB, USDZ, OBJ, FBX y BLEND    |
 | **KIRI Engine**        | Puedes fotografiar el objeto por todos los lados | Escaneos y exportaciones Basic               | Los modos avanzados requieren Pro                          |
 | **RealityScan Mobile** | Quieres captura guiada con el móvil              | Aplicación móvil gratuita                    | OBJ en iOS; GLB en Android                                 |
 | **Scaniverse**         | Capturas espacios o trabajas con un equipo       | Classic local; cupo Free en la nube          | Classic y la plataforma nueva tienen condiciones distintas |
@@ -46,7 +46,7 @@ Estas imágenes muestran nuestro ejemplo existente de un jarrón. La segunda con
 ![Fotografía de producto de un jarrón utilizada como entrada del ejemplo](/showcase/vase.jpg "Entrada: una fotografía del producto. Contrasta el borde, las asas y la base con las vistas generadas.")
 ![Hoja de ángulos generados del mismo jarrón](/showcase/vase-angles.jpg "Vistas generadas: revisa silueta, aberturas y base. Las partes ocultas son predicciones; es una muestra existente de Easy Render, no una prueba de Polycam.")
 
-**Antes de un catálogo:** descarga el GLB o USDZ y compruébalo en el visor de destino antes de producir un catálogo.
+**Antes de un catálogo:** descarga el GLB o USDZ, o exporta a OBJ, FBX o BLEND sin gastar más créditos, y comprueba el archivo en el visor de destino antes de producir un catálogo.
 
 ### KIRI Engine: capturar objetos y exportar con Basic
 

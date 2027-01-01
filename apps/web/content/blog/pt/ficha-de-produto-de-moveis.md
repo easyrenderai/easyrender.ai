@@ -96,7 +96,7 @@ A Shopify aceita ficheiros GLB e USDZ como multimédia de produto, por isso o mo
 
 Mantém o bloco de medidas como o sítio onde o tamanho fica escrito. Num modelo do Easy Render, põe os mesmos números no separador Tamanho, e a RA mostra a peça à escala dessas medidas. A [realidade aumentada para móveis](/pt/guias/realidade-aumentada-moveis) explica como os clientes abrem um modelo na sua casa.
 
-Sem modelo, o Easy Render cria um GLB e um USDZ a partir de uma fotografia do produto. Vês a folha de ângulos de graça, com uma conta gratuita e sem cartão, e só gastas {{renderCredits}} créditos ao criar o modelo, segundo os [preços do Easy Render](/pt/precos). Outras formas de o obter estão em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
+Sem modelo, o Easy Render cria um GLB e um USDZ a partir de uma fotografia do produto, com OBJ, FBX e BLEND como exportações extra. Vês a folha de ângulos de graça, com uma conta gratuita e sem cartão, e só gastas {{renderCredits}} créditos ao criar o modelo, segundo os [preços do Easy Render](/pt/precos). Outras formas de o obter estão em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 
 ## O que corre mal nas fichas de móveis, e como se corrige?
 

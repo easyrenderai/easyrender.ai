@@ -158,7 +158,7 @@ Sì, con uno strumento da immagine a 3D, che stima i lati che la fotocamera non 
 
 ### A cosa serve un modello creato da una foto?
 
-Serve a mostrare l'aspetto di un oggetto sullo schermo: puoi ruotarlo, guardare i fianchi e controllare il retro. Easy Render esporta GLB e USDZ per il web e la realtà aumentata. Prima di usarlo, confronta il retro e i fianchi con il prodotto.
+Serve a mostrare l'aspetto di un oggetto sullo schermo: puoi ruotarlo, guardare i fianchi e controllare il retro. Easy Render esporta GLB e USDZ per il web e la realtà aumentata, e OBJ, FBX e BLEND per chi continua a modificare il modello. Prima di usarlo, confronta il retro e i fianchi con il prodotto.
 
 ### In che formato deve essere un modello 3D?
 

@@ -90,7 +90,7 @@ Prova tutto il percorso, non solo l’apertura. Chi apre la realtà aumentata de
 
 Quasi tutti i cataloghi partono solo dalle foto. [Come creare un modello 3D](/it/guide/come-creare-un-modello-3d) mette a confronto le strade, da un artista 3D alla fotogrammetria fino a un modello ricavato da una sola foto prodotto.
 
-Easy Render costruisce un modello da una foto. L’anteprima delle angolazioni è gratuita con un account gratuito, e un modello completato costa {{renderCredits}} crediti, come riportano i [prezzi di Easy Render](/it/prezzi). Ogni modello completato si scarica in GLB e in USDZ, quindi l’uno o l’altro va direttamente tra i contenuti del prodotto.
+Easy Render costruisce un modello da una foto. L’anteprima delle angolazioni è gratuita con un account gratuito, e un modello completato costa {{renderCredits}} crediti, come riportano i [prezzi di Easy Render](/it/prezzi). Ogni modello completato si scarica in GLB e in USDZ, con OBJ, FBX e BLEND come esportazioni aggiuntive, quindi il GLB o l’USDZ va direttamente tra i contenuti del prodotto.
 
 Per un catalogo intero, l’app di Easy Render per Shopify funziona in un altro modo: crea i modelli dalle foto dei prodotti e aggiunge, con un blocco del tema, un pulsante «View in your room» e un codice QR. L’accesso è su invito e richiede un tema Online Store 2.0.
 

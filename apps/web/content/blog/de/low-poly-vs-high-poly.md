@@ -128,7 +128,7 @@ Zur Zeile mit den Texturen zeigt [GLB-Datei erklärt](/de/ratgeber/glb-datei), w
 
 ## Wo passt ein Modell aus einem Foto hinein?
 
-Hast du noch kein Modell, ist die Quelle vielleicht ein Produktfoto statt einer Skulptur. Easy Render baut aus diesem Foto eine GLB- und eine USDZ-Datei, und du prüfst eine kostenlose Vorschau des Produkts von allen Seiten, bevor du {{renderCredits}} Credits für die 3D-Datei einsetzt.
+Hast du noch kein Modell, ist die Quelle vielleicht ein Produktfoto statt einer Skulptur. Easy Render baut aus diesem Foto eine GLB- und eine USDZ-Datei, dazu OBJ, FBX und BLEND als zusätzliche Exporte, und du prüfst eine kostenlose Vorschau des Produkts von allen Seiten, bevor du {{renderCredits}} Credits für die 3D-Datei einsetzt.
 
 Die Vorschau braucht ein kostenloses Konto, keine Kreditkarte. Ist die GLB gebaut, gelten dieselben Prüfungen: im Viewer öffnen, den Umriss aus den Blickwinkeln der Käufer ansehen und auf einem Handy testen, auch in AR, das inklusive ist.
 

@@ -5,7 +5,7 @@ title: "4 alternatives à Tripo : prix et tests 3D"
 description: "Besoin d’un export Tripo utilisable ? Compare 4 alternatives selon les téléchargements, les détails et le coût, avec tableaux et vrais GLB."
 keyword: "alternatives à Tripo"
 date: 2026-11-11
-updated: "2026-11-16"
+updated: "2027-01-01"
 author: Jorge Rodríguez
 authorType: person
 cta: Pars de la photo de produit que tu as déjà et vérifie gratuitement les vues générées avant de créer le modèle 3D.
@@ -64,7 +64,7 @@ Lors des essais directs, les comptes Meshy Workspace et Tripo Studio demandaient
 
 ### Easy Render : vérifier le produit avant de payer
 
-**Pour vendre meubles ou décoration à partir d’une photo : examine les neuf angles, compte les pièces et génère si la forme convient.** Le modèle coûte {{renderCredits}} crédits ({{renderPrice}}), en GLB et USDZ. L’aperçu est gratuit ; le fichier 3D est payant.
+**Pour vendre meubles ou décoration à partir d’une photo : examine les neuf angles, compte les pièces et génère si la forme convient.** Le modèle coûte {{renderCredits}} crédits ({{renderPrice}}), en GLB et USDZ, avec l’export en OBJ, FBX et BLEND sans crédit supplémentaire. L’aperçu est gratuit ; le fichier 3D est payant.
 
 Pour plusieurs photos réelles, du rigging ou de l’animation, regarde les autres outils. Quel que soit l’outil, compare l’arrière du modèle avec le vrai produit avant de le publier. [Essaye ta photo](/try) ou consulte les [tarifs](/fr/tarifs).
 
@@ -92,7 +92,7 @@ Guest permet une génération quotidienne, mais les exports sont réservés aux 
 
 | Outil           | Entrée                                          | Formats utiles             |
 | --------------- | ----------------------------------------------- | -------------------------- |
-| **Easy Render** | Une photo et une note facultative               | GLB, USDZ                  |
+| **Easy Render** | Une photo et une note facultative               | GLB, USDZ, OBJ, FBX, BLEND |
 | **Meshy**       | Texte ou 1–4 photos                             | GLB, FBX, OBJ, USDZ, BLEND |
 | **Tripo**       | Texte, une photo ou 2–4 vues                    | GLB; FBX, OBJ, USDZ        |
 | **Rodin**       | Texte ou jusqu’à 5 images par API               | GLB, USDZ, FBX, OBJ        |

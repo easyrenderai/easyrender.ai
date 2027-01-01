@@ -96,7 +96,7 @@ Shopify acepta archivos GLB y USDZ como contenido del producto, así que el mode
 
 Deja el bloque de medidas como el lugar donde se dice el tamaño. Si el modelo es de Easy Render, escribe esas mismas cifras de ancho, fondo y alto en su pestaña Tamaño, y la realidad aumentada usará ese tamaño. [Cómo revisar un mueble en realidad aumentada](/es/guias/realidad-aumentada-muebles) explica cómo lo abre el cliente en su casa.
 
-Si aún no tienes modelo, Easy Render genera un GLB y un USDZ a partir de una foto del producto. Revisas la hoja de ángulos gratis, con una cuenta gratuita y sin tarjeta, y solo gastas {{renderCredits}} créditos al generarlo. Otras vías, en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d); su coste, en [cuánto cuesta un modelo 3D de producto](/es/guias/cuanto-cuesta-un-modelo-3d).
+Si aún no tienes modelo, Easy Render genera un GLB y un USDZ a partir de una foto del producto, con OBJ, FBX y BLEND como exportaciones adicionales. Revisas la hoja de ángulos gratis, con una cuenta gratuita y sin tarjeta, y solo gastas {{renderCredits}} créditos al generarlo. Otras vías, en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d); su coste, en [cuánto cuesta un modelo 3D de producto](/es/guias/cuanto-cuesta-un-modelo-3d).
 
 ## ¿Qué falla en las fichas de muebles y cómo se arregla?
 

@@ -130,7 +130,7 @@ Per la riga delle texture, [che cos’è un file GLB](/it/guide/file-glb) mostra
 
 ## Dove entra un modello creato da una foto?
 
-Se non hai ancora un modello, la sorgente può essere una foto del prodotto invece di una scultura digitale. Easy Render crea un GLB e un USDZ da quella foto, e controlli gratis un’anteprima del prodotto da ogni lato prima di spendere {{renderCredits}} crediti per il file 3D.
+Se non hai ancora un modello, la sorgente può essere una foto del prodotto invece di una scultura digitale. Easy Render crea un GLB e un USDZ da quella foto, con OBJ, FBX e BLEND come esportazioni aggiuntive, e controlli gratis un’anteprima del prodotto da ogni lato prima di spendere {{renderCredits}} crediti per il file 3D.
 
 L’anteprima richiede un account gratuito, senza carta. Una volta creato il GLB valgono gli stessi controlli: aprilo in un visualizzatore, guarda la sagoma dalle angolazioni che usa chi compra e provalo su un telefono, anche in realtà aumentata, che è inclusa.
 

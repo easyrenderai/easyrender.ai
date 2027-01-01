@@ -118,7 +118,7 @@ Las apps de escaneo y las herramientas de IA suelen ofrecer el GLB como descarga
 
 Las formas de conseguir el modelo, desde modelarlo a mano hasta partir de una sola foto, se comparan en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d). Para el catálogo de una tienda, [modelos 3D para ecommerce](/es/guias/modelos-3d-para-ecommerce) explica qué camino conviene a cada producto.
 
-Easy Render, por ejemplo, genera el modelo a partir de una sola foto y entrega un GLB y un USDZ de cada modelo terminado. Los pasos están en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
+Easy Render, por ejemplo, genera el modelo a partir de una sola foto y entrega un GLB y un USDZ de cada modelo terminado, con OBJ, FBX y BLEND como exportaciones adicionales. Los pasos están en [cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos).
 
 ## GLB a USDZ: ¿necesitas los dos?
 

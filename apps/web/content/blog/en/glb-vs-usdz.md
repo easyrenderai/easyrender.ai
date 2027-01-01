@@ -109,7 +109,7 @@ For the heavy-file row, [how to compress a GLB](/learn/compress-glb) compares th
 
 If you have no model yet, start from [how to make a 3D model](/learn/how-to-make-a-3d-model), which compares scanning, modelling and building one from a photo. To host the pair outside your store, [Sketchfab alternatives for publishing 3D models](/learn/sketchfab) compares the hosted options.
 
-Easy Render takes the photo route: you check the free angle preview with a free account, no card, and the finished model comes as a GLB and a USDZ, with AR included. For the Shopify upload itself, [how to add 3D models to Shopify](/learn/shopify-3d-models) walks through the product media screen.
+Easy Render takes the photo route: you check the free angle preview with a free account, no card, and the finished model comes as a GLB and a USDZ, with AR included and OBJ, FBX and BLEND as extra exports. For the Shopify upload itself, [how to add 3D models to Shopify](/learn/shopify-3d-models) walks through the product media screen.
 
 ## FAQ
 

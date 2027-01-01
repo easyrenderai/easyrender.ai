@@ -113,7 +113,7 @@ Quand les trois passent, le meuble est prêt pour un plan, une présentation cli
 
 ## Où trouver le GLB d’un meuble dont tu n’as qu’une photo ?
 
-Les architectes d’intérieur ont souvent le canapé existant d’un client ou la photo d’un fournisseur, et aucun modèle. Easy Render transforme une photo produit en GLB et en USDZ. Tu vérifies la planche de vues gratuite avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’à la construction du modèle, selon les [tarifs d’Easy Render](/fr/tarifs).
+Les architectes d’intérieur ont souvent le canapé existant d’un client ou la photo d’un fournisseur, et aucun modèle. Easy Render transforme une photo produit en GLB et en USDZ, avec l’OBJ, le FBX et le BLEND en exports supplémentaires. Tu vérifies la planche de vues gratuite avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’à la construction du modèle, selon les [tarifs d’Easy Render](/fr/tarifs).
 
 Le GLB passe ensuite par les mêmes étapes d’import, de contrôle de taille et de composant que n’importe quel fichier. Les autres façons d’obtenir un modèle, de l’artiste 3D à la photogrammétrie, sont comparées dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d). L’USDZ sert à montrer le meuble au client sur iPhone, comme l’explique [GLB ou USDZ](/fr/guides/glb-vs-usdz).
 

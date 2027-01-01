@@ -120,7 +120,7 @@ Per tutti i passaggi leggi [come aggiungere modelli 3D a Shopify](/it/guide/mode
 
 Da un artista 3D, dai file CAD del produttore, da una scansione o da una foto. [Come creare un modello 3D](/it/guide/come-creare-un-modello-3d) mette a confronto i vari metodi.
 
-Easy Render parte dalla foto: carichi una foto del prodotto e vedi nove viste prima di pagare, con un account gratuito e senza carta. Il modello finito costa {{renderCredits}} crediti e arriva in GLB e USDZ, con la sua pagina **Guardalo a casa tua**: attiva **Mostra nella galleria pubblica** perché i clienti possano aprirla.
+Easy Render parte dalla foto: carichi una foto del prodotto e vedi nove viste prima di pagare, con un account gratuito e senza carta. Il modello finito costa {{renderCredits}} crediti e arriva in GLB e USDZ, oltre a OBJ, FBX e BLEND, con la sua pagina **Guardalo a casa tua**: attiva **Mostra nella galleria pubblica** perché i clienti possano aprirla.
 
 Aggiungi la larghezza, la profondità o l’altezza del pezzo nella scheda **Dimensioni**, e l’AR lo mostra con quella misura. Nella pagina dei [prezzi di Easy Render](/it/prezzi) trovi i piani e un calcolatore per stimare quanto costano i modelli della tua prova.
 

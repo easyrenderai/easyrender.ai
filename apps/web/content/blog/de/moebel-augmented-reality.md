@@ -102,7 +102,7 @@ AR zeigt ein Modell, nicht das Möbel selbst. Das Licht im Raum verändert, wie 
 
 Bevor du ein Modell veröffentlichst, dreh es und vergleiche Rückseite und Unterseite mit dem echten Möbel. Wie jede Methode zu einem Modell kommt, steht in [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 
-Bei Easy Render ist die Vorschau der Blickwinkel mit einem kostenlosen Konto gratis, ohne Kreditkarte. Ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen, und du lädst es als GLB und USDZ herunter, AR inklusive.
+Bei Easy Render ist die Vorschau der Blickwinkel mit einem kostenlosen Konto gratis, ohne Kreditkarte. Ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen, und du lädst es als GLB und USDZ herunter, AR inklusive, dazu OBJ, FBX und BLEND als zusätzliche Exporte.
 
 Lass Originalfotos, schriftliche Maße und die Materialliste für alle Käufer auf der Seite. AR ergänzt sie. Ersetzen kann sie sie nicht.
 

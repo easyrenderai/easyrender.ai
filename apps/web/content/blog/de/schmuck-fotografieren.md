@@ -127,7 +127,7 @@ Retuschierst du mit einem generativen Werkzeug, verlangt Merchant Center, dass d
 
 Das Foto, das auf der Produktseite funktioniert, ist auch das, was ein Bild-zu-3D-Werkzeug am besten liest: das ganze Stück im Bild, weiches Licht, das zeigt, wo die Oberfläche abknickt, und kein harter Glanz, der wie ein Muster wirkt. Dieselbe Regel gilt für jedes Produkt, wie [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) erklärt.
 
-Mit Easy Render lädst du dieses Foto hoch und prüfst das Stück in einer kostenlosen Vorschau aus allen Blickwinkeln, mit einem kostenlosen Konto und ohne Kreditkarte. Das Foto wird geprüft, bevor ein Credit fällig wird, und ein Modell kostet {{renderCredits}} Credits, sobald die Blickwinkel stimmen. Du lädst GLB- und USDZ-Dateien herunter, und Käufer können das Modell in AR öffnen.
+Mit Easy Render lädst du dieses Foto hoch und prüfst das Stück in einer kostenlosen Vorschau aus allen Blickwinkeln, mit einem kostenlosen Konto und ohne Kreditkarte. Das Foto wird geprüft, bevor ein Credit fällig wird, und ein Modell kostet {{renderCredits}} Credits, sobald die Blickwinkel stimmen. Du lädst GLB- und USDZ-Dateien herunter oder exportierst OBJ, FBX und BLEND, und Käufer können das Modell in AR öffnen.
 
 Easy Render prüft die Datei, bevor etwas gezeichnet wird: Ein Foto unter 400 Pixeln an der kürzeren Seite oder mit einer Seite mehr als viermal so lang wie die andere wird abgelehnt, und eines unter 800 Pixeln oder unscharf löst eine Warnung aus. Exportier die Kopie zum Hochladen mit mindestens 800 Pixeln an der kurzen Seite.
 

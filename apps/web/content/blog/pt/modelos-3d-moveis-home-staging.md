@@ -89,7 +89,7 @@ Do lado do negócio, conta as rondas de revisão por divisão e o tempo para ent
 
 ## Onde entra um modelo criado a partir de uma fotografia?
 
-Quem faz home staging tem muitas vezes só uma fotografia: o sofá do próprio cliente, um aparador vintage, um candeeiro do catálogo de um fornecedor. O Easy Render transforma uma fotografia de produto num GLB e num USDZ, que depois passam pelos mesmos passos de preparação de qualquer modelo da biblioteca.
+Quem faz home staging tem muitas vezes só uma fotografia: o sofá do próprio cliente, um aparador vintage, um candeeiro do catálogo de um fornecedor. O Easy Render transforma uma fotografia de produto num GLB e num USDZ, com OBJ, FBX e BLEND como exportações extra, e os ficheiros passam depois pelos mesmos passos de preparação de qualquer modelo da biblioteca.
 
 Se juntares a largura, a profundidade ou a altura da peça no separador Tamanho antes de descarregar, o GLB chega já à escala dessas medidas. O passo 4, dimensionar pela ficha técnica, passa então a ser só uma verificação.
 

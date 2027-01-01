@@ -112,7 +112,7 @@ Après la conversion, ouvre le résultat dans la même visionneuse que l’origi
 
 Pour ce que contient le bloc binaire d’un GLB, octet par octet, lis [fichier GLB : l’ouvrir, le vérifier, l’alléger](/fr/guides/fichier-glb). Pour choisir les produits d’un catalogue qui méritent un modèle, vois [les modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce).
 
-Easy Render livre chaque modèle terminé en un seul GLB, avec en plus un USDZ pour la réalité augmentée sur iPhone, donc aucun fichier isolé à garder ensemble. L’aperçu des angles est gratuit avec un compte gratuit, et le modèle terminé se paie en crédits, comme l’indiquent les [tarifs d’Easy Render](/fr/tarifs).
+Easy Render livre chaque modèle terminé en un seul GLB, avec en plus un USDZ pour la réalité augmentée sur iPhone, donc aucun fichier isolé à garder ensemble. Tu peux aussi l’exporter en OBJ, FBX et BLEND. L’aperçu des angles est gratuit avec un compte gratuit, et le modèle terminé se paie en crédits, comme l’indiquent les [tarifs d’Easy Render](/fr/tarifs).
 
 ## FAQ
 

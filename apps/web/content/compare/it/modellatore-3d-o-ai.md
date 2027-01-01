@@ -35,7 +35,7 @@ Non c'è brief e non c'è preventivo. Dai allo strumento una foto, e lui stima i
 1. Scegli una foto nitida del pezzo intero, meglio se a tre quarti su sfondo semplice. [Come creare un modello 3D da una foto](/it/guide/creare-un-modello-3d-da-foto) spiega quale scatto funziona.
 2. Caricala. Su Easy Render ottieni prima una tavola delle angolazioni gratuita: nove viste, otto intorno all'oggetto e una dall'alto.
 3. Controlla in quella tavola il retro, le gambe e le maniglie. Se qualcosa non torna, prova un'altra foto. Non hai speso nulla.
-4. Se ti convince, costruisci il modello per {{renderCredits}} crediti ({{renderPrice}}) e scarica il GLB e lo USDZ.
+4. Se ti convince, costruisci il modello per {{renderCredits}} crediti ({{renderPrice}}) e scarica il GLB e lo USDZ. Esportarlo in OBJ, FBX e BLEND non costa altri crediti.
 5. Aggiungi il GLB al tuo negozio con gli strumenti della tua piattaforma. [Shopify accetta GLB e USDZ](https://help.shopify.com/en/manual/products/product-media/product-media-types) come contenuti multimediali del prodotto, fino a 500 MB.
 
 Per un catalogo puoi caricare in blocco dalla tua libreria. Se una costruzione non va a buon fine, i crediti tornano automaticamente nel tuo saldo.
@@ -133,7 +133,7 @@ Non c'è un tempo standard, e il lavoro può iniziare quando il tuo brief è com
 
 ### L'IA può sostituire un modellatore 3D?
 
-Per i prodotti esistenti di cui hai una buona foto, l'IA da una foto può fornire un contenuto utile alla scheda prodotto: un modello che chi compra può girare, in GLB e USDZ. Per precisione CAD, animazioni, modelli per videogiochi o prodotti che non esistono ancora, serve ancora il modellatore. Puoi usare entrambi sullo stesso catalogo.
+Per i prodotti esistenti di cui hai una buona foto, l'IA da una foto può fornire un contenuto utile alla scheda prodotto: un modello che chi compra può girare, in GLB e USDZ, e in OBJ, FBX e BLEND per continuare a modificarlo. Per precisione CAD, animazioni, modelli per videogiochi o prodotti che non esistono ancora, serve ancora il modellatore. Puoi usare entrambi sullo stesso catalogo.
 
 ### Cosa devo mandare a un modellatore 3D?
 

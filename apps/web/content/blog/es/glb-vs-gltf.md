@@ -113,7 +113,7 @@ Después de convertir, abre el resultado en el mismo visor que el original y com
 
 Si todavía no tienes modelo, la [guía para hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara modelar, escanear y partir de una sola foto. Para situar GLB y glTF frente a OBJ, FBX o USDZ, consulta los [formatos de archivo 3D](/es/guias/formatos-de-archivo-3d). Cómo abrir y revisar un GLB paso a paso está en [qué es un archivo GLB](/es/guias/archivo-glb).
 
-Easy Render entrega cada modelo terminado como un único GLB, más un USDZ para la realidad aumentada en iPhone, así que no hay archivos sueltos que mantener juntos. La vista previa de ángulos es gratis con una cuenta gratuita, y el modelo terminado se paga con créditos.
+Easy Render entrega cada modelo terminado como un único GLB, más un USDZ para la realidad aumentada en iPhone, así que no hay archivos sueltos que mantener juntos. También puedes exportarlo a OBJ, FBX y BLEND. La vista previa de ángulos es gratis con una cuenta gratuita, y el modelo terminado se paga con créditos.
 
 ## Preguntas frecuentes
 

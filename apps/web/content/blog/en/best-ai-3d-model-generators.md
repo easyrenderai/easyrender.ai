@@ -5,7 +5,7 @@ topic: making
 title: "AI 3D model generators: which should you try?"
 description: "Pick AI 3D model generators to test by input, export, preview and licence, then run them on the same two product photos and score the files in one viewer."
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2027-01-01
 author: Jorge Rodríguez
 authorType: person
 keyword: "ai 3d model generator"
@@ -71,13 +71,27 @@ Read the licence before you install it. The [Hunyuan 3D 2.1 licence](https://git
 
 ### Easy Render
 
-Easy Render [turns one photo into a 3D model](/image-to-3d), delivered as a GLB and a USDZ. Before the paid build, it draws a free angle preview, a sheet of nine views of the product, which needs a free account, no card. The finished model costs {{renderCredits}} credits, and AR is included.
+Easy Render [turns one photo into a 3D model](/image-to-3d), delivered as a GLB and a USDZ, with OBJ, FBX and BLEND exports at no extra credits. Before the paid build, it draws a free angle preview, a sheet of nine product views, which needs a free account, no card. The finished model costs {{renderCredits}} credits, and AR is included.
 
 The vase below is a public Easy Render model, built from one catalogue photo of its front. Score its back as strictly as its front: that side is the tool's prediction, and it is where generators differ most.
 
 ![A distressed grey clay vase model with raised rings, rendered twice on a grey floor: from the front on the left and from behind on the right, with the same worn finish on both sides](/blog/figures/best-ai-3d-model-generators/clay-vase-front-back.webp "The Easy Render clay vase model rendered in Blender 5.2.3 from the front and from behind, same light. The photo only showed the front, so the back is the side to check.")
 
 It also runs from code: the [image-to-3D API](/image-to-3d-api) and the [MCP server](/mcp) expose the same steps to scripts and agents, as in [automating a 3D product catalog in n8n](/learn/n8n-batch-3d-catalog) or [staging a model with Blender MCP](/learn/blender-mcp-product-workflow). Treat it like every other row: run your two test photos through it and score the result.
+
+## What does each generator cost to start?
+
+Some sell a monthly plan, some a single model, and one is a free download. This table shows the first paid plan billed by the month, or the price per model, at regular prices in US dollars, read on the vendor's own page on the date in the last column.
+
+| Tool            | Entry price                                                                                | Checked        |
+| --------------- | ------------------------------------------------------------------------------------------ | -------------- |
+| Meshy           | [Pro plan, USD 20 a month](https://www.meshy.ai/pricing), billed monthly                   | 1 January 2027 |
+| Tripo           | [See their pricing page](https://www.tripo3d.ai/pricing)                                   | Not checked    |
+| Rodin (Hyper3D) | [Creator plan, USD 30 a month](https://hyper3d.ai/pricing), billed monthly                 | 1 January 2027 |
+| Hunyuan3D 2.1   | [Free to download](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1), runs on your own GPU | 1 January 2027 |
+| Easy Render     | [{{renderPrice}} per model](/pricing), credits from {{paygMinPrice}}, no subscription      | Current price  |
+
+The table leaves out seasonal offers. That day Meshy took 50% off the first month of Pro, and Hyper3D took 50% off its yearly plans. Both also have a free plan: Meshy's gives 100 credits a month, and Hyper3D's limits exports to its legacy models.
 
 ## How do you compare generators fairly?
 

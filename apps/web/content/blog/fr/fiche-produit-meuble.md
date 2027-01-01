@@ -96,7 +96,7 @@ Shopify accepte les fichiers GLB et USDZ comme médias produit : le modèle s�
 
 Garde le bloc des dimensions comme l’endroit où la taille est indiquée, et saisis les mêmes chiffres dans l’onglet Taille d’Easy Render pour que la vue en réalité augmentée y corresponde. [La réalité augmentée pour les meubles](/fr/guides/realite-augmentee-meubles) explique comment le client ouvre un modèle chez lui.
 
-Si tu n’as pas encore de modèle, Easy Render construit un GLB et un USDZ depuis une seule photo. Tu vérifies la planche de vues avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’au moment de construire le modèle, selon les [tarifs d’Easy Render](/fr/tarifs). Les autres façons d’en obtenir un sont dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
+Si tu n’as pas encore de modèle, Easy Render construit un GLB et un USDZ depuis une seule photo, avec l’OBJ, le FBX et le BLEND en exports supplémentaires. Tu vérifies la planche de vues avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’au moment de construire le modèle, selon les [tarifs d’Easy Render](/fr/tarifs). Les autres façons d’en obtenir un sont dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 
 ## Quels défauts reviennent sur les fiches de meubles, et comment les corriger ?
 

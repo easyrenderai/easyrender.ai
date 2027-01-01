@@ -116,7 +116,7 @@ I sei modelli della nostra vetrina vanno dai 14.590 triangoli di un vaso in terr
 
 Un GLB si apre in Blender (File, Importa, glTF 2.0) e in visualizzatori gratuiti nel browser come la [Babylon.js Sandbox](https://sandbox.babylonjs.com/). In Blender, attiva Statistiche nelle sovrapposizioni della vista per leggere il numero di triangoli. Apri il file una volta prima di usarlo su una piattaforma, e giralo piano.
 
-Easy Render ti dà entrambi i file per ogni modello finito. Lo USDZ viene convertito dal GLB nel tuo browser al momento del download, quindi i due derivano dallo stesso modello. La realtà aumentata è inclusa.
+Easy Render ti dà entrambi i file per ogni modello finito. Lo USDZ viene convertito dal GLB nel tuo browser al momento del download, quindi i due derivano dallo stesso modello. La realtà aumentata è inclusa, e così l’esportazione in OBJ, FBX e BLEND.
 
 Aggiungi la larghezza, la profondità o l'altezza del pezzo nella scheda Dimensioni, senza costi in crediti: il GLB, lo USDZ e la realtà aumentata useranno quella grandezza.
 

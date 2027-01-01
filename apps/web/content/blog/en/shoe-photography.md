@@ -108,7 +108,7 @@ The outer side profile and the three-quarter view are also the photos an image-t
 
 Easy Render checks the photo before the preview starts. It needs at least 400 pixels on each side, flags a short side under 800 pixels as low resolution, and accepts frames up to four times wider than tall, so export the profile at full size and leave some background above and below a low sneaker.
 
-With Easy Render, you upload one of those photos and turn the shoe in a free angle preview, with a free account and no card. You spend {{renderCredits}} credits only to build the model, and get GLB and USDZ files that buyers open in AR. The [Easy Render pricing page](/pricing) lists the credit packs and the Pro plan.
+With Easy Render, you upload one of those photos and turn the shoe in a free angle preview, with a free account and no card. You spend {{renderCredits}} credits only to build the model, and get GLB and USDZ files for AR, plus OBJ, FBX and BLEND. The [Easy Render pricing page](/pricing) lists the credit packs and the Pro plan.
 
 For the order of a gallery in general, see [product photography angles](/learn/product-photography-angles), and for small, reflective accessories such as buckles and charms, [jewelry photography](/learn/jewelry-photography).
 

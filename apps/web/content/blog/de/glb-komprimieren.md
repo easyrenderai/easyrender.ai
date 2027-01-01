@@ -115,7 +115,7 @@ Hat deine Seite noch keinen Viewer, bekommst du in der [Anleitung zum Einbinden 
 
 Das Verpacken ist kein Kompressionsschritt. Eine GLB und dasselbe Modell als getrennte glTF-Dateien wiegen fast gleich viel, wie [GLB vs. glTF](/de/ratgeber/glb-vs-gltf) an einer Vase zeigt.
 
-Wenn du noch überlegst, wie du überhaupt zu einem Modell kommst, vergleicht [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) die Wege. Easy Render erstellt aus einem Produktfoto eine GLB und eine USDZ, mit einer kostenlosen Vorschau aus allen Blickwinkeln, bevor du Credits für das fertige Modell ausgibst. Was das kostet, steht auf der [Easy-Render-Preisseite](/de/preise).
+Wenn du noch überlegst, wie du überhaupt zu einem Modell kommst, vergleicht [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) die Wege. Easy Render erstellt aus einem Produktfoto eine GLB und eine USDZ, auf Wunsch auch OBJ, FBX und BLEND, mit einer kostenlosen Vorschau aus allen Blickwinkeln, bevor du Credits für das fertige Modell ausgibst. Was das kostet, steht auf der [Easy-Render-Preisseite](/de/preise).
 
 ## FAQ
 

@@ -120,7 +120,7 @@ Alle Schritte findest du in [3D-Modelle zu Shopify-Produkten hinzufügen](/de/ra
 
 Von einem 3D-Artist, aus den CAD-Daten des Herstellers, aus einem Scan oder aus einem Foto. [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht die Wege.
 
-Easy Render ist der Weg über das Foto: Du lädst ein Produktfoto hoch und siehst neun Ansichten, bevor du zahlst, mit kostenlosem Konto und ohne Kreditkarte. Das fertige Modell kostet {{renderCredits}} Credits und kommt als GLB und USDZ, samt eigener Seite mit dem Button **In deinem Zuhause ansehen**. Schalte **In der öffentlichen Galerie zeigen** ein, damit Kunden sie öffnen können.
+Easy Render ist der Weg über das Foto: Du lädst ein Produktfoto hoch und siehst neun Ansichten, bevor du zahlst, mit kostenlosem Konto und ohne Kreditkarte. Das fertige Modell kostet {{renderCredits}} Credits und kommt als GLB und USDZ, auf Wunsch auch als OBJ, FBX und BLEND, samt eigener Seite mit dem Button **In deinem Zuhause ansehen**. Schalte **In der öffentlichen Galerie zeigen** ein, damit Kunden sie öffnen können.
 
 Trag im Tab **Größe** Breite, Tiefe oder Höhe des Stücks ein, dann zeigt AR es in dieser Größe. Was Credits kosten und wie die kostenlose Vorschau funktioniert, steht auf der [Preisseite von Easy Render](/de/preise).
 

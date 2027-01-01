@@ -125,7 +125,7 @@ Se ritocchi con uno strumento generativo, Merchant Center chiede che l’immagin
 
 La foto che funziona sulla scheda prodotto è anche quella che uno strumento da immagine a 3D legge meglio: tutto il pezzo nell’inquadratura, una luce morbida che mostra dove gira la superficie e nessun riflesso duro che sembri un motivo. La stessa regola vale per ogni prodotto, come spiega [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
-Con Easy Render carichi quella foto e controlli il pezzo da ogni angolazione in un’anteprima gratuita, con un account gratuito e senza carta. La foto viene controllata prima che tu spenda un credito, e un modello costa {{renderCredits}} crediti una volta che le angolazioni ti convincono. Scarichi file GLB e USDZ, e chi compra può aprire il modello in AR.
+Con Easy Render carichi quella foto e controlli il pezzo da ogni angolazione in un’anteprima gratuita, con un account gratuito e senza carta. La foto viene controllata prima che tu spenda un credito, e un modello costa {{renderCredits}} crediti una volta che le angolazioni ti convincono. Scarichi file GLB e USDZ, o esporti in OBJ, FBX e BLEND, e chi compra può aprire il modello in AR.
 
 Easy Render controlla il file prima di disegnare qualsiasi cosa: rifiuta una foto sotto i 400 pixel sul lato corto o con un lato più di quattro volte l’altro, e avvisa per una foto sotto gli 800 pixel o fuori fuoco. Esporta la copia da caricare con almeno 800 pixel sul lato corto.
 

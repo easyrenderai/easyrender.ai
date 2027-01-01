@@ -112,7 +112,7 @@ Dans Blender, passe par Fichier, Exporter, glTF 2.0 et choisis le format glTF bi
 
 Pour un catalogue de boutique, [modèles 3D pour l’e-commerce](/fr/guides/modeles-3d-e-commerce) compare les façons d’obtenir un modèle, de la modélisation à une seule photo, et la voie qui convient à chaque produit.
 
-Easy Render, par exemple, te remet un GLB et un USDZ pour chaque modèle terminé qu’il construit à partir d’une photo, prise selon les règles de [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce). L’aperçu des angles ne coûte rien avec un compte gratuit, et le modèle terminé se paie en crédits, selon les [tarifs d’Easy Render](/fr/tarifs).
+Easy Render, par exemple, te remet un GLB et un USDZ, plus des exports OBJ, FBX et BLEND, pour chaque modèle terminé qu’il construit à partir d’une photo, prise selon les règles de [la photographie produit pour l’e-commerce](/fr/guides/photographie-produit-e-commerce). L’aperçu des angles ne coûte rien avec un compte gratuit, et le modèle terminé se paie en crédits, selon les [tarifs d’Easy Render](/fr/tarifs).
 
 ## Du GLB à l’USDZ : faut-il les deux ?
 

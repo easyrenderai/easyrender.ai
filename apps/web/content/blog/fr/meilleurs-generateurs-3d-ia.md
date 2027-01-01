@@ -5,7 +5,7 @@ topic: making
 title: "Modélisation 3D par IA : quels générateurs essayer ?"
 description: "Modélisation 3D par IA : choisis les générateurs à tester selon l’entrée, l’export, l’aperçu et la licence, puis compare-les sur les deux mêmes photos."
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2027-01-01
 author: Jorge Rodríguez
 authorType: person
 keyword: "modélisation 3d ia"
@@ -73,13 +73,27 @@ Lis la licence avant de l’installer. La [licence Hunyuan 3D 2.1](https://githu
 
 ### Easy Render
 
-Easy Render construit un GLB et un USDZ à partir d’une photo produit. Avant la construction payante, il dessine un aperçu gratuit des angles, une planche de neuf vues du produit, qui demande un compte gratuit, sans carte. Le modèle terminé coûte {{renderCredits}} crédits, détaillés sur les [tarifs d’Easy Render](/fr/tarifs), et la réalité augmentée est incluse.
+Easy Render construit un GLB et un USDZ à partir d’une photo produit, avec l’export en OBJ, FBX et BLEND sans crédit supplémentaire. Avant la construction payante, il dessine un aperçu gratuit des angles, une planche de neuf vues du produit, qui demande un compte gratuit, sans carte. Le modèle terminé coûte {{renderCredits}} crédits, détaillés sur les [tarifs d’Easy Render](/fr/tarifs), et la réalité augmentée est incluse.
 
 Le vase ci-dessous est un modèle Easy Render public, construit à partir d’une seule photo de catalogue prise de face. Note son dos aussi sévèrement que sa face : ce côté est la prédiction de l’outil, et c’est là que les générateurs diffèrent le plus.
 
 ![Un modèle de vase en terre cuite grise patinée à anneaux en relief, rendu deux fois sur un sol gris : de face à gauche et de dos à droite, avec la même finition usée des deux côtés](/blog/figures/best-ai-3d-model-generators/clay-vase-front-back.webp "Le modèle de vase en terre cuite Easy Render rendu dans Blender 5.2.3 de face et de dos, même lumière. La photo ne montrait que la face, donc le dos est le côté à vérifier.")
 
 Il se pilote aussi par le code : l’API image vers 3D et le serveur MCP d’Easy Render, documentés pour l’instant en anglais, exposent les mêmes étapes aux scripts et aux agents. Traite-le comme toutes les autres lignes : passe tes deux photos de test et note le résultat.
+
+## Combien coûte chaque générateur pour commencer ?
+
+Certains vendent un abonnement mensuel, d’autres facturent au modèle, et l’un d’eux se télécharge gratuitement. Ce tableau donne la première offre payante facturée au mois, ou le prix par modèle, au tarif normal et en dollars américains, relevé sur la page de l’éditeur à la date de la dernière colonne.
+
+| Outil           | Prix d’entrée                                                                                         | Vérifié le       |
+| --------------- | ----------------------------------------------------------------------------------------------------- | ---------------- |
+| Meshy           | [Offre Pro, 20 USD par mois](https://www.meshy.ai/pricing), facturée au mois                          | 1er janvier 2027 |
+| Tripo           | [Voir leur page de tarifs](https://www.tripo3d.ai/pricing)                                            | Non vérifié      |
+| Rodin (Hyper3D) | [Offre Creator, 30 USD par mois](https://hyper3d.ai/pricing), facturée au mois                        | 1er janvier 2027 |
+| Hunyuan3D 2.1   | [Téléchargement gratuit](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1), tourne sur ton propre GPU | 1er janvier 2027 |
+| Easy Render     | [{{renderPrice}} par modèle](/fr/tarifs), crédits à partir de {{paygMinPrice}}, sans abonnement       | Prix actuel      |
+
+Le tableau ne compte pas les offres de saison. Ce jour-là, Meshy accordait 50 % sur le premier mois de Pro, et Hyper3D 50 % sur ses offres annuelles. Les deux ont aussi une offre gratuite : celle de Meshy donne 100 crédits par mois, celle de Hyper3D limite les exports à ses anciens modèles.
 
 ## Comment comparer des générateurs équitablement ?
 
