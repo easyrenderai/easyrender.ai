@@ -1,7 +1,8 @@
 // Whether this browser can create a WebGL context. Google's <model-viewer> leaves its AR renderer
 // null when it cannot, and then throws "Cannot read properties of null (reading
-// 'supportsPresentation')" from its async AR mode selection, which no caller can catch. So the
-// viewer only asks for AR when a context exists. Browser only; the answer is cached.
+// 'supportsPresentation')" from its async AR mode selection, which no caller can catch. It also
+// reports a model as loaded without drawing it. So the viewer only loads it when a context exists.
+// Browser only; the answer is cached.
 let cached: boolean | null = null;
 
 export function hasWebGL(): boolean {

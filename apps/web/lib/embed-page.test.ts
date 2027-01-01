@@ -7,6 +7,7 @@ const input = {
   name: 'Oak "chair" <script>alert(1)</script>',
   src: '/api/renders/r1/model?view=1&v=2',
   errorText: 'No se pudo cargar',
+  noWebglText: 'Los "gráficos" están desactivados',
 };
 
 describe('the page a shop frames to show a model', () => {
@@ -15,6 +16,7 @@ describe('the page a shop frames to show a model', () => {
     expect(html).toContain('<html lang="es">');
     expect(html).toContain('src="/api/renders/r1/model?view=1&amp;v=2"');
     expect(html).toContain('No se pudo cargar');
+    expect(html).toContain('data-no-webgl="Los &quot;gráficos&quot; están desactivados"');
   });
 
   it('never runs a product name as code', () => {
