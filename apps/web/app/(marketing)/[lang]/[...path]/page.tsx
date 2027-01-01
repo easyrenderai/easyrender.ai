@@ -43,10 +43,10 @@ import {
   viewerMetadata,
 } from '@/lib/seo/pages';
 
-// Built ahead of time for every page the registry serves and refreshed hourly, so a guide whose
-// publication date has passed appears without a deploy. A path outside the list is built on its
-// first request (and is a 404 when the registry does not know it).
-export const revalidate = 3600;
+// Built ahead of time for every page the registry serves and refreshed daily. /api/cron/publish
+// refreshes the guides on their publication day, so a new one appears without a deploy. A path outside
+// the list is built on its first request (and is a 404 when the registry does not know it).
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return ROUTABLE_LOCALES.filter((lang) => lang !== 'en').flatMap((lang) =>

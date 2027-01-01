@@ -7,10 +7,13 @@ type: project
 
 # Cached marketing pages
 
-Marketing pages are static (ISR, hourly) and served from the edge cache. Nothing per visitor may be
+Marketing pages are static (ISR, daily) and served from the edge cache. Nothing per visitor may be
 read in the root layout, the marketing layouts or the page tree above `(account)`: no `cookies()`,
 `headers()`, session or `connection()`. `lib/static-marketing.test.ts` fails if one appears.
 
+- **Rebuilds** are daily (`revalidate = 86400`), not hourly: every rebuild is a paid Vercel write, and it
+  was 20% of the site's usage in December 2026. `/api/cron/publish` refreshes a guide's pages on its
+  publication day and the nightly release rebuilds everything.
 - **Pricing** is part of the page: `proxy.ts` picks a pricing key (`usd|eur` x `control|test`, see
   `packages/core/src/pricing-context.ts`) from the country header, the experiment flag and the
   anonymous id, and rewrites `/pricing` to `/p/{key}/pricing`. Priced pages live under

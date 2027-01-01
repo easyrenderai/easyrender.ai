@@ -16,8 +16,8 @@ import { isRoutableLocale, ROUTABLE_LOCALES } from '@/i18n/config';
 // from the edge cache.
 export const dynamicParams = false;
 
-// Rebuilt at most hourly: a guide's publication date passing must show without a deploy.
-export const revalidate = 3600;
+// Rebuilt at most daily. /api/cron/publish refreshes the guides on their publication day.
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return ROUTABLE_LOCALES.filter((locale) => locale !== 'en').map((lang) => ({ lang }));
