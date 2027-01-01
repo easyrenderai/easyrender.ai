@@ -171,7 +171,9 @@ SECRET_ARN="$(aws cloudformation describe-stacks --region eu-west-1 --stack-name
 ### When the password rotates
 
 With `ManageMasterUserPassword: true`, RDS rotates the master password **every seven days by
-default**. `DATABASE_URL` in Vercel is a copy, so it stops working at the next rotation.
+default**. When `DATABASE_URL` in Vercel logs in as the master role, it holds a copy of that password
+and stops working at the next rotation. Production logs in as `easyrender_app` instead, so the steps
+here only matter if it was put back on the master role.
 
 - **Symptom:** static pages answer 200, every database read answers 500 (sign-in, `/r/{id}`,
   `/embed/{id}`) and `/api/health` answers 503. To confirm the cause, compare the secret's last
@@ -182,9 +184,40 @@ default**. `DATABASE_URL` in Vercel is a copy, so it stops working at the next r
   the Vercel dashboard, or cut a release (`RELEASING.md`). A variable change does not reach a
   deployment that is already built, and a rollback restores the old password.
   This lasts until the next rotation.
-- **Lasting options** (the owner's decision, neither is applied): a fixed master password that RDS does
-  not manage, or a separate application role with its own password, which the rotation does not touch.
-  The role in `DATABASE_URL_UNPOOLED` also syncs the schema during the build, so it needs those rights.
+- **Lasting fix:** the application role below, in use on production since 2027-01-01. The rotation
+  does not touch it.
+
+### The application role
+
+`packages/db/scripts/app-role.mjs` creates `easyrender_app`, a role with its own password that RDS
+never rotates, and makes it the owner of the tables so that the build can still sync the schema. The
+master role stays a member of it and keeps full access, so the live release keeps working while it
+runs. It is one transaction: if it fails, nothing changed. This writes to production: the owner
+approves it first.
+
+1. Read the master URL into the environment and choose a password, without printing either:
+
+   ```bash
+   read -rs MASTER_DATABASE_URL && export MASTER_DATABASE_URL
+   export APP_DB_PASSWORD="$(openssl rand -hex 24)"
+   bun packages/db/scripts/app-role.mjs
+   ```
+
+2. Set both `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in Vercel (production) to the same URL with the
+   user `easyrender_app` and that password, then `unset MASTER_DATABASE_URL APP_DB_PASSWORD`.
+3. Redeploy or cut a release. `/api/health` must answer 200 on the staged build before it is promoted.
+
+The password is kept only in those two Vercel variables, which cannot be read back. If it is lost, set
+a new one. To go back, put the master URL with its current password in both variables and redeploy;
+that works until the next rotation.
+
+A table that the master role creates later is closed to the app ("permission denied for table"), for
+example when a build still had the master URL. Run the script again without `APP_DB_PASSWORD`: it hands
+the table over and leaves the password alone.
+
+Running it again with a new `APP_DB_PASSWORD` changes the password; repeat steps 2 and 3 straight
+away, because the live release keeps the old one. Use the master role, with its current password from
+Secrets Manager, only for administration such as the Neon backfill.
 
 `packages/db` automatically verifies `*.rds.amazonaws.com` connections against the bundled AWS RDS
 `eu-west-1` root CA (`packages/db/certs/rds-eu-west-1-bundle.pem`) at both runtime (`PrismaPg`) and
