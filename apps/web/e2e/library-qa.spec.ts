@@ -109,7 +109,9 @@ test('desktop filters have width and receive clicks, and remain usable after col
       body: JSON.stringify(panels),
       contentType: 'application/json',
     });
-    await drawer.getByRole('button', { name: /^Needs 3D/ }).click({ timeout: 5000 });
+    // Playwright waits for painted frames before it clicks, and a busy CI runner takes more than 5 s
+    // to paint them right after a resize. Same limit as `expect` in playwright.config.ts.
+    await drawer.getByRole('button', { name: /^Needs 3D/ }).click({ timeout: 30_000 });
     await expect(page.locator('figure')).toHaveCount(3);
     await drawer.getByRole('button', { name: /^All \d/ }).click();
   }
@@ -161,7 +163,7 @@ test('returning from a full render page preserves the filters and modal close be
   await page
     .getByRole('navigation', { name: 'Library' })
     .getByRole('button', { name: /^Needs 3D/ })
-    .click({ timeout: 5000 });
+    .click({ timeout: 30_000 });
   await expect(page.locator('figure')).toHaveCount(3);
   await page.getByRole('link', { name: 'Armchair with sheet', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
