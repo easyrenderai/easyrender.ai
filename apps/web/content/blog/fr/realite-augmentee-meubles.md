@@ -61,7 +61,7 @@ Sur le téléphone, la page affiche d’abord le modèle dans le navigateur, ave
 
 Vérifie que le bouton apparaît sur un téléphone compatible et reste caché, ou laisse la place aux photos, sur un téléphone qui ne l’est pas. Touche-le ensuite sur un iPhone dans Safari et sur un téléphone Android dans Chrome : ce sont les deux voies que prendront la plupart des clients.
 
-Chaque modèle terminé chez Easy Render se télécharge aussi en GLB et en USDZ, pour ta propre boutique. L’aperçu des angles est gratuit, et le prix du modèle terminé figure sur les [tarifs d’Easy Render](/fr/tarifs).
+Chaque modèle terminé chez Easy Render se télécharge aussi en GLB et en USDZ, avec l’OBJ, le FBX et le BLEND en exports supplémentaires. L’aperçu des angles est gratuit, et le prix du modèle terminé figure sur les [tarifs d’Easy Render](/fr/tarifs).
 
 ## Étape 3 : contrôle le meuble une fois la caméra ouverte
 

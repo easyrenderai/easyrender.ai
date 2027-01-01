@@ -113,7 +113,7 @@ After converting, open the result in the same viewer as the original and compare
 
 If you do not have a model yet, [how to make a 3D model](/learn/how-to-make-a-3d-model) compares modelling, scanning and starting from one photo. For what sits inside the binary chunk, byte by byte, read [what a GLB file is](/learn/glb-file).
 
-Easy Render delivers every finished model as one GLB, plus a USDZ for AR on iPhone, so there are no loose files to keep together. The angle preview is free with a free account, and the finished model costs credits.
+Easy Render delivers every finished model as one GLB, plus a USDZ for AR on iPhone, so there are no loose files to keep together. OBJ, FBX and BLEND are there as extra exports. The angle preview is free with a free account, and the finished model costs credits.
 
 ## FAQ
 

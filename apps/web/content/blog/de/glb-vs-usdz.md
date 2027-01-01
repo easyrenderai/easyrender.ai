@@ -111,7 +111,7 @@ Für die Zeile mit der schweren Datei vergleicht [GLB komprimieren](/de/ratgeber
 
 Hast du noch kein Modell, fang mit [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) an, das Scannen, Modellieren und den Weg über ein Foto vergleicht.
 
-Easy Render geht den Weg über das Foto: Du prüfst die kostenlose Vorschau der Blickwinkel mit einem kostenlosen Konto, ohne Kreditkarte, und das fertige Modell kommt als GLB und USDZ, AR inklusive. Was es kostet, zeigen die [Easy-Render-Preise](/de/preise). Durch den Upload selbst bei Shopify führt [3D-Modelle zu Shopify-Produkten hinzufügen](/de/ratgeber/3d-modelle-shopify) über die Seite der Produktmedien.
+Easy Render geht den Weg über das Foto: Du prüfst die kostenlose Vorschau der Blickwinkel mit einem kostenlosen Konto, ohne Kreditkarte, und das fertige Modell kommt als GLB und USDZ, AR inklusive, dazu OBJ, FBX und BLEND als zusätzliche Exporte. Was es kostet, zeigen die [Easy-Render-Preise](/de/preise). Durch den Upload selbst bei Shopify führt [3D-Modelle zu Shopify-Produkten hinzufügen](/de/ratgeber/3d-modelle-shopify) über die Seite der Produktmedien.
 
 ## FAQ
 

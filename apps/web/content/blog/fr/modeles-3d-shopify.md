@@ -90,7 +90,7 @@ Teste l’aller-retour complet, pas seulement l’ouverture. Un client qui ouvre
 
 La plupart des catalogues commencent avec des photos seulement. Easy Render construit un modèle à partir d’une seule photo produit. L’aperçu des angles est gratuit avec un compte gratuit, et un modèle terminé coûte {{renderCredits}} crédits, selon les [tarifs d’Easy Render](/fr/tarifs).
 
-Chaque modèle terminé se télécharge en GLB et en USDZ, donc l’un ou l’autre peut aller directement dans la section des médias. Avant l’import, ouvre-le dans une visionneuse comme n’importe quel autre fichier.
+Chaque modèle terminé se télécharge en GLB et en USDZ, avec l’OBJ, le FBX et le BLEND en exports supplémentaires, donc le GLB ou l’USDZ peut aller directement dans la section des médias. Avant l’import, ouvre-le dans une visionneuse comme n’importe quel autre fichier.
 
 Shopify n’a pas de champ de dimensions que l’application Easy Render puisse lire. Avant de télécharger ou de publier, saisis la largeur, la profondeur ou la hauteur du produit dans l’onglet Taille du rendu : le GLB, l’USDZ et la réalité augmentée suivent alors ces dimensions, sans dépenser de crédit.
 

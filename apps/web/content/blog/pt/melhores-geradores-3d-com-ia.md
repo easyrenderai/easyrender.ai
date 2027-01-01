@@ -5,7 +5,7 @@ topic: making
 title: "Gerador de modelos 3D com IA: qual experimentar"
 description: "Escolhe um gerador de modelos 3D com IA pela entrada, exportação, pré-visualização e licença, e testa cada um nas mesmas duas fotografias de produto."
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2027-01-01
 author: Jorge Rodríguez
 authorType: person
 keyword: "gerador de modelos 3d"
@@ -73,13 +73,27 @@ Lê a licença antes de o instalares. A [licença do Hunyuan 3D 2.1](https://git
 
 ### Easy Render
 
-O Easy Render cria um GLB e um USDZ a partir de uma fotografia de produto. Antes da criação paga, desenha uma pré-visualização grátis dos ângulos, uma folha com nove vistas do produto, que só precisa de uma conta gratuita, sem cartão. O modelo terminado custa {{renderCredits}} créditos, e a RA está incluída.
+O Easy Render cria um GLB e um USDZ a partir de uma fotografia de produto, e podes exportar também em OBJ, FBX e BLEND sem gastar mais créditos. Antes da criação paga, desenha uma pré-visualização grátis dos ângulos, uma folha com nove vistas do produto, que só precisa de uma conta gratuita, sem cartão. O modelo terminado custa {{renderCredits}} créditos, e a RA está incluída.
 
 A jarra abaixo é um modelo público do Easy Render, criado a partir de uma fotografia de catálogo da frente. Avalia as costas com o mesmo rigor da frente: esse lado é a previsão da ferramenta, e é onde os geradores mais diferem.
 
 ![Um modelo de jarra de barro cinzento envelhecido com anéis em relevo, renderizado duas vezes sobre um chão cinzento: de frente à esquerda e de costas à direita, com o mesmo acabamento gasto dos dois lados](/blog/figures/best-ai-3d-model-generators/clay-vase-front-back.webp "O modelo da jarra de barro do Easy Render renderizado no Blender 5.2.3 de frente e de costas, com a mesma luz. A fotografia só mostrava a frente, por isso as costas são o lado a conferir.")
 
 Também funciona a partir de código: uma API de imagem para 3D e um servidor MCP expõem os mesmos passos a scripts e a agentes. Trata-o como qualquer outra linha: corre as tuas duas fotografias de teste e avalia o resultado. Os créditos de cada pacote estão nos [preços do Easy Render](/pt/precos).
+
+## Quanto custa começar com cada gerador?
+
+Uns vendem um plano mensal, outros cobram por modelo e um descarrega-se de graça. Esta tabela mostra o primeiro plano pago com cobrança mensal, ou o preço por modelo, sem promoções e em dólares americanos, lido na página do próprio fornecedor na data da última coluna.
+
+| Ferramenta      | Preço de entrada                                                                                     | Verificado a         |
+| --------------- | ---------------------------------------------------------------------------------------------------- | -------------------- |
+| Meshy           | [Plano Pro, 20 USD por mês](https://www.meshy.ai/pricing), com cobrança mensal                       | 1 de janeiro de 2027 |
+| Tripo           | [Vê a página de preços deles](https://www.tripo3d.ai/pricing)                                        | Não verificado       |
+| Rodin (Hyper3D) | [Plano Creator, 30 USD por mês](https://hyper3d.ai/pricing), com cobrança mensal                     | 1 de janeiro de 2027 |
+| Hunyuan3D 2.1   | [Transferência gratuita](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1), corre na tua própria GPU | 1 de janeiro de 2027 |
+| Easy Render     | [{{renderPrice}} por modelo](/pt/precos), créditos a partir de {{paygMinPrice}}, sem subscrição      | Preço atual          |
+
+A tabela deixa de fora as promoções da época. Nesse dia, a Meshy fazia 50% de desconto no primeiro mês do Pro e a Hyper3D 50% nos planos anuais. Ambas têm também um plano gratuito: o da Meshy dá 100 créditos por mês e o da Hyper3D limita as exportações aos modelos antigos.
 
 ## Como comparas geradores de forma justa?
 

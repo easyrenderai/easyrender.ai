@@ -113,7 +113,7 @@ Wähle in Blender File, Export, glTF 2.0 und als Format glTF Binary (.glb), dami
 
 Die Anleitung [ein 3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht die Methoden vom manuellen Modellieren bis zur KI, die ein einzelnes Foto nutzt. Der Ratgeber [3D-Modelle für Onlineshops](/de/ratgeber/3d-modelle-fuer-onlineshops) erklärt, welcher Weg zu welchem Produkt passt.
 
-Easy Render liefert beispielsweise GLB und USDZ zu jedem fertigen Modell aus einem Foto, nach den Schritten in [ein 3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen). Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise).
+Easy Render liefert beispielsweise GLB und USDZ sowie Exporte als OBJ, FBX und BLEND zu jedem fertigen Modell aus einem Foto, nach den Schritten in [ein 3D-Modell aus Fotos erstellen](/de/ratgeber/3d-modell-aus-fotos-erstellen). Was ein Modell kostet, steht auf der [Easy-Render-Preisseite](/de/preise).
 
 ## GLB zu USDZ: Brauchst du beide?
 

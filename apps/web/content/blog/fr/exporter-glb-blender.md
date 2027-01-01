@@ -112,7 +112,7 @@ Pour savoir ce que contient le fichier, lis [fichier GLB : l’ouvrir, le véri
 
 Pour mettre en scène le GLB exporté sans régler chaque lumière à la main, [Blender MCP avec Claude](/fr/guides/blender-mcp-claude) montre comment cadrer, éclairer et rendre une copie de scène.
 
-Si tu pars d’une photo produit et non d’une scène Blender, Easy Render livre directement un GLB et un USDZ par modèle terminé. L’aperçu des angles est gratuit, et le prix du modèle figure sur les [tarifs d’Easy Render](/fr/tarifs).
+Si tu pars d’une photo produit et non d’une scène Blender, Easy Render livre directement un GLB et un USDZ par modèle terminé, avec l’OBJ, le FBX et le BLEND en exports supplémentaires. L’aperçu des angles est gratuit, et le prix du modèle figure sur les [tarifs d’Easy Render](/fr/tarifs).
 
 ## FAQ
 

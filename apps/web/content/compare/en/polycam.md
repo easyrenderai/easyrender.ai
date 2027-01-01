@@ -5,7 +5,7 @@ title: "4 Polycam alternatives: capture, cost and exports"
 description: "Only one photo, no LiDAR or a blocked export? Compare four Polycam alternatives by input, free downloads, commercial use and the file you need."
 keyword: polycam alternatives
 date: 2026-11-16
-updated: 2026-11-16
+updated: 2027-01-01
 author: Jorge Rodríguez
 authorType: person
 cta: Only have a product photo? Preview its generated angles for free, check the shape, then decide whether to build the paid 3D model.
@@ -15,13 +15,13 @@ The right Polycam alternative depends on what you have: **one product photo, the
 
 ## Which alternative solves your problem?
 
-| Tool                   | Choose it when                                 | Free access                                 | Check before committing                              |
-| ---------------------- | ---------------------------------------------- | ------------------------------------------- | ---------------------------------------------------- |
-| **Easy Render**        | You only have one product photo                | Angle preview; model costs {{renderPrice}}  | Generated hidden sides need inspection; GLB and USDZ |
-| **KIRI Engine**        | You can photograph the object from all sides   | Basic photo scans and exports               | Advanced reconstruction modes need Pro               |
-| **RealityScan Mobile** | You want guided capture on a phone             | Free mobile app                             | Local OBJ on iOS; GLB on Android                     |
-| **Scaniverse**         | You need to capture places or work with a team | Classic on-device; new Free cloud allowance | Classic and new Scaniverse have different terms      |
-| **Polycam**            | Its capture and sharing workflow already fits  | Limited captures and GLTF exports           | More export formats require an upgrade               |
+| Tool                   | Choose it when                                 | Free access                                 | Check before committing                           |
+| ---------------------- | ---------------------------------------------- | ------------------------------------------- | ------------------------------------------------- |
+| **Easy Render**        | You only have one product photo                | Angle preview; model costs {{renderPrice}}  | Check generated sides; GLB, USDZ, OBJ, FBX, BLEND |
+| **KIRI Engine**        | You can photograph the object from all sides   | Basic photo scans and exports               | Advanced reconstruction modes need Pro            |
+| **RealityScan Mobile** | You want guided capture on a phone             | Free mobile app                             | Local OBJ on iOS; GLB on Android                  |
+| **Scaniverse**         | You need to capture places or work with a team | Classic on-device; new Free cloud allowance | Classic and new Scaniverse have different terms   |
+| **Polycam**            | Its capture and sharing workflow already fits  | Limited captures and GLTF exports           | More export formats require an upgrade            |
 
 Conditions checked on 16 November 2026 against [Polycam pricing](https://poly.cam/pricing), [KIRI pricing](https://www.kiriengine.app/pricing), [RealityScan Mobile](https://www.realityscan.com/mobile), [Scaniverse pricing](https://www.nianticspatial.com/pricing) and [Easy Render pricing](/pricing). These are different workflows, not a measured quality ranking.
 
@@ -46,7 +46,7 @@ The images below show our own existing vase example. The second image contains g
 ![Product photograph of a vase used as the input to our example](/showcase/vase.jpg "Input: one product photograph. Check the lip, handles and base against the generated views.")
 ![Generated angle sheet of the same vase](/showcase/vase-angles.jpg "Generated views: inspect the silhouette, openings and underside. Hidden details are predictions; this is an existing Easy Render example, not a Polycam benchmark.")
 
-**Before a catalogue:** download GLB or USDZ and check it in the destination viewer before producing a catalogue.
+**Before a catalogue:** download GLB or USDZ, or export OBJ, FBX or BLEND at no extra credits, and check the file in the destination viewer before producing a catalogue.
 
 ### KIRI Engine: capture objects and export on Basic
 

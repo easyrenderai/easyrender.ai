@@ -33,7 +33,7 @@ There is no brief and no quote. You give the tool one photo and it predicts the 
 1. Pick one sharp photo of the whole piece, ideally from three-quarters on a plain background. [How to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos) covers which shot works.
 2. Upload it. On Easy Render you get a free angle sheet first: nine views, eight round the object and one from above.
 3. Check the back, the legs and the handles in that sheet. If something is off, try a different photo. Nothing has been spent.
-4. If it looks right, build the model for {{renderCredits}} credits ({{renderPrice}}) and download the GLB and the USDZ.
+4. If it looks right, build the model for {{renderCredits}} credits ({{renderPrice}}) and download the GLB and the USDZ. OBJ, FBX and BLEND exports cost no extra credits.
 5. Add the GLB to your store with your platform's own tools. [Shopify accepts GLB and USDZ](https://help.shopify.com/en/manual/products/product-media/product-media-types) as product media, up to 500 MB.
 
 For a catalogue, you can upload in bulk from your library. If a build ever fails, the credits go back to your balance automatically.
@@ -129,7 +129,7 @@ There is no standard turnaround, and the clock starts when your brief is complet
 
 ### Can AI replace a 3D modeler?
 
-For existing products you have a good photo of, AI from a photo covers what most product pages need: a model shoppers can turn, in GLB and USDZ. For CAD-accurate parts, animation, game-ready assets or products that do not exist yet, a modeler is still the right choice. You can use both on one catalogue.
+For existing products you have a good photo of, AI from a photo covers what most product pages need: a model shoppers can turn, in GLB and USDZ, with OBJ, FBX and BLEND exports to keep editing. For CAD-accurate parts, animation, game-ready assets or products that do not exist yet, a modeler is still the right choice. You can use both on one catalogue.
 
 ### What should I send a 3D modeler?
 

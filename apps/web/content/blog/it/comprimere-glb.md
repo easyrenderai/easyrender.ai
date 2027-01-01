@@ -113,7 +113,7 @@ Se la tua pagina non ha ancora un visualizzatore, la guida per [mostrare un mode
 
 Il confezionamento non è un passo di compressione. Un GLB e lo stesso modello in file glTF separati pesano quasi uguale, come mostra con un vaso il confronto [GLB vs glTF](/it/guide/glb-vs-gltf). Per scegliere il formato giusto per ogni destinazione, leggi la guida ai [formati di file 3D](/it/guide/formati-file-3d).
 
-Se stai ancora scegliendo come ottenere un modello, [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta le strade possibili. Easy Render crea un GLB e un USDZ da una foto di prodotto, con un'anteprima gratuita delle angolazioni prima di spendere crediti sul modello finito; il costo è sulla [pagina prezzi di Easy Render](/it/prezzi).
+Se stai ancora scegliendo come ottenere un modello, [come creare un modello 3D](/it/guide/come-creare-un-modello-3d) confronta le strade possibili. Easy Render crea un GLB e un USDZ da una foto di prodotto, oltre a OBJ, FBX e BLEND, con un'anteprima gratuita delle angolazioni prima di spendere crediti sul modello finito; il costo è sulla [pagina prezzi di Easy Render](/it/prezzi).
 
 ## FAQ
 

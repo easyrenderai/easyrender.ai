@@ -91,7 +91,7 @@ En la parte de negocio, cuenta las rondas de cambios por estancia y el tiempo qu
 
 ## ¿Dónde encaja un modelo hecho desde una foto?
 
-A menudo solo hay una foto: el sillón del cliente, un aparador vintage, una lámpara del catálogo de un proveedor. Easy Render convierte una foto de producto en un GLB y un USDZ, que pasan por los mismos pasos de preparación que cualquier modelo de biblioteca.
+A menudo solo hay una foto: el sillón del cliente, un aparador vintage, una lámpara del catálogo de un proveedor. Easy Render convierte una foto de producto en un GLB y un USDZ, con OBJ, FBX y BLEND como exportaciones adicionales, y los archivos pasan por los mismos pasos de preparación que cualquier modelo de biblioteca.
 
 Revisas una hoja de ángulos gratis, con una cuenta gratuita, sin tarjeta, y solo gastas {{renderCredits}} créditos cuando generas el modelo. Cómo tiene que ser la foto está en [cómo crear un modelo 3D de un mueble desde una foto](/es/guias/modelo-3d-mueble-desde-foto), y el resto de caminos, de la fotogrametría a un artista 3D, se comparan en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 

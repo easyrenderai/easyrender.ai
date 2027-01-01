@@ -113,7 +113,7 @@ Quando as três passam, a peça está pronta para uma planta, uma apresentação
 
 ## Onde arranjas o GLB de uma peça de que só tens uma fotografia?
 
-Os designers têm muitas vezes o sofá que o cliente já tem, ou a fotografia de um fornecedor, e nenhum modelo. O Easy Render transforma uma fotografia de produto num GLB e num USDZ. Vês a folha de ângulos de graça, com uma conta gratuita e sem cartão, e só gastas {{renderCredits}} créditos quando crias o modelo.
+Os designers têm muitas vezes o sofá que o cliente já tem, ou a fotografia de um fornecedor, e nenhum modelo. O Easy Render transforma uma fotografia de produto num GLB e num USDZ, com OBJ, FBX e BLEND como exportações extra. Vês a folha de ângulos de graça, com uma conta gratuita e sem cartão, e só gastas {{renderCredits}} créditos quando crias o modelo.
 
 O custo de cada pacote de créditos está nos [preços do Easy Render](/pt/precos). O GLB passa depois pelos mesmos passos de importação, verificação de medidas e componente de qualquer outro ficheiro. Outras formas de obter um modelo, de um artista 3D à fotogrametria, estão comparadas em [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 

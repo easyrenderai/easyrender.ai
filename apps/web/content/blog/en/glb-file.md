@@ -114,7 +114,7 @@ In Blender, use File, Export, glTF 2.0 and set the format to glTF Binary (.glb),
 
 The routes to a model in the first place, from modelling to a single photo, are compared in [how to make a 3D model](/learn/how-to-make-a-3d-model). For a store catalogue, [3D for ecommerce](/learn/3d-models-for-ecommerce) covers which route suits which product.
 
-Easy Render, for example, gives you a GLB and a USDZ for every finished model it makes from one photo, following the steps in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
+Easy Render, for example, gives you a GLB and a USDZ, plus OBJ, FBX and BLEND exports, for every finished model it makes from one photo, following the steps in [how to turn a photo into a 3D model](/learn/how-to-make-a-3d-model-from-photos).
 
 ## GLB to USDZ: do you need both?
 

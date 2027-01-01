@@ -90,7 +90,7 @@ Test the round trip, not only the opening. A shopper who opens AR should land ba
 
 Most catalogues start with photos only. [How to make a 3D model](/learn/how-to-make-a-3d-model) compares the routes, from a 3D artist to photogrammetry to a model built from one product photo.
 
-Easy Render builds a model from one photo. The angle preview is free with a free account, and a finished model costs {{renderCredits}} credits, as the [Easy Render pricing page](/pricing) lists. Every finished model downloads as GLB and USDZ, so either file can go into the Media section.
+Easy Render builds a model from one photo. The angle preview is free with a free account, and a finished model costs {{renderCredits}} credits, as the [Easy Render pricing page](/pricing) lists. Every finished model downloads as GLB and USDZ, with OBJ, FBX and BLEND as extra exports, so the GLB or the USDZ can go into the Media section.
 
 For a whole catalogue, the Easy Render Shopify app works differently: it builds models from your product photos and adds a View in your room button and a QR code through a theme block. Access is by invitation and needs an Online Store 2.0 theme, as [Easy Render for online stores](/ecommerce) explains.
 

@@ -113,7 +113,7 @@ When all three pass, the piece is ready for a floor plan, a client presentation 
 
 ## Where do you get a GLB of a piece you only have a photo of?
 
-Designers often have a client's existing sofa or a supplier's photo and no model. Easy Render turns one product photo into a GLB and a USDZ. You check the free angle sheet with a free account, no card, and spend {{renderCredits}} credits only when you build the model.
+Designers often have a client's existing sofa or a supplier's photo and no model. Easy Render turns one product photo into a GLB and a USDZ, with OBJ, FBX and BLEND as extra exports. You check the free angle sheet with a free account, no card, and spend {{renderCredits}} credits only when you build the model.
 
 The GLB then goes through the same import, size check and component steps as any other file. Other ways to get a model, from a 3D artist to photogrammetry, are compared in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 

@@ -115,7 +115,7 @@ Bestehen alle drei, ist das Stück bereit für einen Grundriss, eine Kundenpräs
 
 ## Woher bekommst du eine GLB eines Möbels, von dem du nur ein Foto hast?
 
-Planer haben oft das vorhandene Sofa eines Kunden oder ein Lieferantenfoto und kein Modell. Easy Render macht aus einem Produktfoto eine GLB- und eine USDZ-Datei. Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust.
+Planer haben oft das vorhandene Sofa eines Kunden oder ein Lieferantenfoto und kein Modell. Easy Render macht aus einem Produktfoto eine GLB- und eine USDZ-Datei, dazu OBJ, FBX und BLEND als zusätzliche Exporte. Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust.
 
 Was Tarife und Pakete kosten, zeigen die [Easy-Render-Preise](/de/preise). Die GLB durchläuft dann dieselben Schritte für Import, Größenprüfung und Komponente wie jede andere Datei. Andere Wege zum Modell, vom 3D-Artist bis zur Photogrammetrie, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 

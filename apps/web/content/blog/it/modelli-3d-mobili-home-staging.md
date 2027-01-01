@@ -91,7 +91,7 @@ Sul lato del lavoro, conta i giri di revisione per stanza e il tempo per consegn
 
 ## Dove entra un modello creato da una foto?
 
-Chi fa home staging spesso ha solo una foto: la poltrona del cliente, una credenza vintage, una lampada dal catalogo di un fornitore. Easy Render trasforma una foto di prodotto in un GLB e un USDZ, che poi passano per gli stessi passaggi di preparazione di qualsiasi modello di libreria.
+Chi fa home staging spesso ha solo una foto: la poltrona del cliente, una credenza vintage, una lampada dal catalogo di un fornitore. Easy Render trasforma una foto di prodotto in un GLB e un USDZ, con OBJ, FBX e BLEND come esportazioni aggiuntive, e i file passano poi per gli stessi passaggi di preparazione di qualsiasi modello di libreria.
 
 Controlli gratis la tavola delle angolazioni con un account gratuito, senza carta, e spendi {{renderCredits}} crediti solo quando crei il modello; i piani sono nei [prezzi di Easy Render](/it/prezzi).
 

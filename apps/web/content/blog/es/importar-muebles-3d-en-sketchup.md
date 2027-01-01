@@ -111,7 +111,7 @@ Si pasa las tres, la pieza está lista para un plano, una presentación al clien
 
 ## ¿De dónde sacas el GLB de un mueble del que solo tienes una foto?
 
-En interiorismo es habitual tener el sofá del cliente o la foto de un proveedor y ningún modelo. Easy Render convierte una foto de producto en un GLB y un USDZ. Revisas gratis la hoja de ángulos, con una cuenta gratuita, sin tarjeta, y solo gastas {{renderCredits}} créditos cuando generas el modelo.
+En interiorismo es habitual tener el sofá del cliente o la foto de un proveedor y ningún modelo. Easy Render convierte una foto de producto en un GLB y un USDZ, con OBJ, FBX y BLEND como exportaciones adicionales. Revisas gratis la hoja de ángulos, con una cuenta gratuita, sin tarjeta, y solo gastas {{renderCredits}} créditos cuando generas el modelo.
 
 El GLB pasa después por los mismos pasos de importación, medida y componente que cualquier otro archivo. Las demás formas de conseguir un modelo, de un artista 3D a la fotogrametría, se comparan en [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 

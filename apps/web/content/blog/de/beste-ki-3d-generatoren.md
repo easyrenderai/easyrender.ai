@@ -5,7 +5,7 @@ topic: making
 title: "KI-3D-Modell-Generatoren: Welche solltest du testen?"
 description: "KI-3D-Modell-Generatoren nach Eingabe, Export, Vorschau und Lizenz auswählen, mit denselben zwei Produktfotos testen und die Dateien im Viewer bewerten."
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2027-01-01
 author: Jorge Rodríguez
 authorType: person
 keyword: "ki 3d modell"
@@ -71,13 +71,27 @@ Lies die Lizenz, bevor du es installierst. Die [Lizenz von Hunyuan 3D 2.1](https
 
 ### Easy Render
 
-Easy Render baut aus einem Produktfoto eine GLB- und eine USDZ-Datei. Vor dem bezahlten Build zeichnet es eine kostenlose Vorschau der Blickwinkel, ein Blatt mit neun Ansichten des Produkts, für die du ein kostenloses Konto brauchst, keine Kreditkarte. Das fertige Modell kostet {{renderCredits}} Credits, AR ist inklusive, und die Pakete stehen in den [Easy-Render-Preisen](/de/preise).
+Easy Render baut aus einem Produktfoto eine GLB- und eine USDZ-Datei. Den Export als OBJ, FBX und BLEND gibt es ohne zusätzliche Credits dazu. Vor dem bezahlten Build zeichnet es eine kostenlose Vorschau der Blickwinkel, ein Blatt mit neun Ansichten des Produkts, für die du ein kostenloses Konto brauchst, keine Kreditkarte. Das fertige Modell kostet {{renderCredits}} Credits, AR ist inklusive, und die Pakete stehen in den [Easy-Render-Preisen](/de/preise).
 
 Die Vase unten ist ein öffentliches Easy-Render-Modell, gebaut aus einem Katalogfoto ihrer Vorderseite. Bewerte ihre Rückseite so streng wie die Front: Diese Seite ist die Vorhersage des Werkzeugs, und dort unterscheiden sich Generatoren am stärksten.
 
 ![Ein Modell einer gealterten grauen Tonvase mit erhabenen Ringen, zweimal auf grauem Boden gerendert: links von vorn, rechts von hinten, mit derselben abgenutzten Oberfläche auf beiden Seiten](/blog/figures/best-ai-3d-model-generators/clay-vase-front-back.webp "Das Tonvasenmodell von Easy Render, in Blender 5.2.3 von vorn und von hinten gerendert, gleiches Licht. Das Foto zeigte nur die Front, also ist die Rückseite die Seite, die du prüfst.")
 
 Es läuft auch aus Code heraus: Eine API und ein MCP-Server stellen dieselben Schritte für Skripte und Agenten bereit. Behandle es wie jede andere Zeile: Lass deine zwei Testfotos durchlaufen und bewerte das Ergebnis.
+
+## Was kostet der Einstieg bei jedem Generator?
+
+Manche verkaufen ein Monatsabo, andere rechnen pro Modell ab, und einer ist ein kostenloser Download. Die Tabelle zeigt den ersten bezahlten Tarif mit monatlicher Zahlung oder den Preis pro Modell, regulär und in US-Dollar, abgelesen auf der Seite des Anbieters am Datum in der letzten Spalte.
+
+| Werkzeug        | Einstiegspreis                                                                                         | Geprüft am      |
+| --------------- | ------------------------------------------------------------------------------------------------------ | --------------- |
+| Meshy           | [Pro-Tarif, 20 USD im Monat](https://www.meshy.ai/pricing), monatlich abgerechnet                      | 1. Januar 2027  |
+| Tripo           | [Siehe Preisseite des Anbieters](https://www.tripo3d.ai/pricing)                                       | Nicht geprüft   |
+| Rodin (Hyper3D) | [Creator-Tarif, 30 USD im Monat](https://hyper3d.ai/pricing), monatlich abgerechnet                    | 1. Januar 2027  |
+| Hunyuan3D 2.1   | [Kostenloser Download](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1), läuft auf deiner eigenen GPU | 1. Januar 2027  |
+| Easy Render     | [{{renderPrice}} pro Modell](/de/preise), Credits ab {{paygMinPrice}}, kein Abo                        | Aktueller Preis |
+
+Saisonale Angebote lässt die Tabelle weg. An diesem Tag gab Meshy 50 % Rabatt auf den ersten Monat Pro und Hyper3D 50 % auf seine Jahrestarife. Beide haben auch einen kostenlosen Tarif: Bei Meshy bekommst du 100 Credits im Monat, bei Hyper3D sind Exporte auf ältere Modelle beschränkt.
 
 ## Wie vergleichst du Generatoren fair?
 

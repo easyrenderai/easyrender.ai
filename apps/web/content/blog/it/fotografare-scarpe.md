@@ -110,7 +110,7 @@ Il profilo laterale esterno e la vista di tre quarti sono anche le foto che uno 
 
 Easy Render controlla la foto prima che parta l’anteprima. Servono almeno 400 pixel per lato, un lato corto sotto gli 800 pixel viene segnalato come bassa risoluzione e sono accettate inquadrature fino a quattro volte più larghe che alte, quindi esporta il profilo a piena risoluzione e lascia un po’ di sfondo sopra e sotto una sneaker bassa.
 
-Con Easy Render carichi una di quelle foto e giri la scarpa in un’anteprima gratuita delle angolazioni, con un account gratuito e senza carta. Spendi {{renderCredits}} crediti solo per creare il modello, e ricevi file GLB e USDZ che chi compra apre in AR. I [prezzi di Easy Render](/it/prezzi) elencano i pacchetti di crediti e il piano Pro.
+Con Easy Render carichi una di quelle foto e giri la scarpa in un’anteprima gratuita delle angolazioni, con un account gratuito e senza carta. Spendi {{renderCredits}} crediti solo per creare il modello, e ricevi file GLB e USDZ che chi compra apre in AR, oltre a OBJ, FBX e BLEND. I [prezzi di Easy Render](/it/prezzi) elencano i pacchetti di crediti e il piano Pro.
 
 Per l’ordine di una galleria in generale, vedi le [angolazioni nella fotografia di prodotto](/it/guide/angolazioni-fotografia-prodotto), e per accessori piccoli e riflettenti come fibbie e ciondoli, la [fotografia di gioielli](/it/guide/fotografia-gioielli).
 

@@ -114,7 +114,7 @@ Easy Render contrôle la photo avant le lancement de l’aperçu. Il lui faut au
 
 Exporte donc le profil en pleine taille et laisse un peu de fond au-dessus et au-dessous d’une basket basse.
 
-Avec Easy Render, tu importes l’une de ces photos et tu fais tourner la chaussure dans un aperçu gratuit des angles, avec un compte gratuit et sans carte bancaire. Tu ne dépenses {{renderCredits}} crédits que pour construire le modèle, et tu récupères des fichiers GLB et USDZ que tes acheteurs ouvrent en réalité augmentée.
+Avec Easy Render, tu importes l’une de ces photos et tu fais tourner la chaussure dans un aperçu gratuit des angles, avec un compte gratuit et sans carte bancaire. Tu ne dépenses {{renderCredits}} crédits que pour construire le modèle, et tu récupères des fichiers GLB et USDZ que tes acheteurs ouvrent en réalité augmentée, avec l’OBJ, le FBX et le BLEND en exports supplémentaires.
 
 La [page des tarifs d’Easy Render](/fr/tarifs) liste les packs de crédits et l’offre Pro.
 

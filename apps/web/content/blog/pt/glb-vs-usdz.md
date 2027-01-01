@@ -109,7 +109,7 @@ Para a linha do ficheiro pesado, [como comprimir um GLB](/pt/guias/comprimir-glb
 
 Se ainda não tens um modelo, começa por [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d), que compara a digitalização, a modelação e a criação a partir de uma fotografia.
 
-O Easy Render segue o caminho da fotografia: vês a pré-visualização dos ângulos de graça, com uma conta gratuita e sem cartão, e o modelo terminado chega em GLB e em USDZ, com a RA incluída. O custo de cada modelo está nos [preços do Easy Render](/pt/precos).
+O Easy Render segue o caminho da fotografia: vês a pré-visualização dos ângulos de graça, com uma conta gratuita e sem cartão, e o modelo terminado chega em GLB e em USDZ, com a RA incluída e OBJ, FBX e BLEND como exportações extra. O custo de cada modelo está nos [preços do Easy Render](/pt/precos).
 
 Para o carregamento na Shopify, [como adicionar modelos 3D à Shopify](/pt/guias/modelos-3d-shopify) percorre o ecrã de multimédia do produto.
 

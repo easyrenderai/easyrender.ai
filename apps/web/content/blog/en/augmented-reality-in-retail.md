@@ -118,7 +118,7 @@ For the full steps, see [adding 3D models to Shopify](/learn/shopify-3d-models),
 
 From a 3D artist, the factory's CAD files, a scan or a photo. [How to make a 3D model](/learn/how-to-make-a-3d-model) compares them.
 
-Easy Render is the photo route: you upload one product photo and see nine views before you pay, with a free account, no card. The finished model costs {{renderCredits}} credits and comes as GLB and USDZ, with its own **View in your room** page: turn on **Show in public gallery** so shoppers can open it.
+Easy Render is the photo route: upload one product photo and see nine views before you pay, with a free account, no card. The finished model costs {{renderCredits}} credits and comes as GLB and USDZ, plus OBJ, FBX and BLEND exports, with its own **View in your room** page: turn on **Show in public gallery** so shoppers can open it.
 
 Add the piece's width, depth or height in the Size tab, and AR shows it at that size. [Easy Render for online stores](/ecommerce) shows how to put that button in your shop.
 

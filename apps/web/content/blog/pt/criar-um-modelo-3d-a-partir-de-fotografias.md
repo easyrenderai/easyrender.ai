@@ -124,7 +124,7 @@ Os seis modelos da nossa montra vão de 14.590 triângulos, num vaso de barro, a
 
 Um GLB abre-se no Blender (Ficheiro, Importar, glTF 2.0) e em visualizadores gratuitos no navegador, como a [Babylon.js Sandbox](https://sandbox.babylonjs.com/). No Blender, ativa as Estatísticas nas sobreposições da vista para ler o número de triângulos. Abre o ficheiro uma vez antes de o usares e roda-o devagar.
 
-O Easy Render entrega os dois ficheiros em cada modelo pronto. O USDZ é convertido a partir do GLB no teu navegador, ao descarregar, por isso os dois representam o mesmo modelo.
+O Easy Render entrega os dois ficheiros em cada modelo pronto. O USDZ é convertido a partir do GLB no teu navegador, ao descarregar, por isso os dois representam o mesmo modelo. Também o podes exportar em OBJ, FBX e BLEND.
 
 A realidade aumentada está incluída. Se juntares a largura, a profundidade ou a altura reais da peça no separador Tamanho, sem gastar créditos, o GLB, o USDZ e a RA passam a usar essa medida.
 

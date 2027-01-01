@@ -132,7 +132,7 @@ Para a linha das texturas, [o que é um ficheiro GLB](/pt/guias/ficheiro-glb) mo
 
 ## Onde entra um modelo criado a partir de uma fotografia?
 
-Se ainda não tens modelo, a fonte pode ser uma fotografia do produto em vez de uma escultura digital. O Easy Render cria um GLB e um USDZ a partir dessa fotografia, e vês primeiro uma pré-visualização grátis dos ângulos do produto, de todos os lados, antes de gastares {{renderCredits}} créditos no ficheiro 3D.
+Se ainda não tens modelo, a fonte pode ser uma fotografia do produto em vez de uma escultura digital. O Easy Render cria um GLB e um USDZ a partir dessa fotografia, com OBJ, FBX e BLEND como exportações extra, e vês primeiro uma pré-visualização grátis dos ângulos do produto, de todos os lados, antes de gastares {{renderCredits}} créditos no ficheiro 3D.
 
 A pré-visualização precisa de uma conta gratuita, sem cartão. Com o GLB criado, valem as mesmas verificações: abre-o num visualizador, olha para o contorno dos ângulos que os clientes usam e testa-o num telemóvel, também em RA, que está incluída.
 

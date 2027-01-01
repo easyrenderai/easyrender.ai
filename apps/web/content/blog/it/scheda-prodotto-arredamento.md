@@ -96,7 +96,7 @@ Shopify accetta file GLB e USDZ come contenuti multimediali del prodotto, quindi
 
 Lascia al blocco delle misure il compito di dire le dimensioni. Se il modello viene da Easy Render, inserisci gli stessi numeri nella scheda Dimensioni e la realtà aumentata lo mostrerà alla grandezza scritta nella pagina. La guida sulla [realtà aumentata per i mobili](/it/guide/realta-aumentata-mobili) spiega come chi compra apre un modello nella propria stanza.
 
-Se non hai ancora un modello, Easy Render crea un GLB e un USDZ da una sola foto del prodotto. Controlli gratis la tavola delle angolazioni con un account gratuito, senza carta, e spendi {{renderCredits}} crediti solo quando crei il modello; i piani sono nei [prezzi di Easy Render](/it/prezzi). Per le altre strade, leggi [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
+Se non hai ancora un modello, Easy Render crea un GLB e un USDZ da una sola foto del prodotto, con OBJ, FBX e BLEND come esportazioni aggiuntive. Controlli gratis la tavola delle angolazioni con un account gratuito, senza carta, e spendi {{renderCredits}} crediti solo quando crei il modello; i piani sono nei [prezzi di Easy Render](/it/prezzi). Per le altre strade, leggi [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 
 ## Che cosa va storto nelle schede di mobili, e come si rimedia?
 

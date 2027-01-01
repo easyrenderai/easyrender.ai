@@ -126,7 +126,7 @@ Si quieres ver cómo se reparten los bytes entre imágenes y geometría en un ar
 
 ## ¿Dónde encaja un modelo hecho a partir de una foto?
 
-Si aún no tienes modelo, el punto de partida puede ser una foto del producto en lugar de una escultura digital. Easy Render genera un GLB y un USDZ a partir de esa foto, y revisas gratis una vista previa del producto desde todos los lados antes de gastar {{renderCredits}} créditos en el archivo 3D.
+Si aún no tienes modelo, el punto de partida puede ser una foto del producto en lugar de una escultura digital. Easy Render genera un GLB y un USDZ a partir de esa foto, con OBJ, FBX y BLEND como exportaciones adicionales, y revisas gratis una vista previa del producto desde todos los lados antes de gastar {{renderCredits}} créditos en el archivo 3D.
 
 La vista previa solo pide una cuenta gratuita, sin tarjeta. Con el GLB ya generado se aplican las mismas pruebas: ábrelo en un visor, mira el contorno desde los ángulos que usan los compradores y pruébalo en el móvil, también en realidad aumentada, que va incluida.
 

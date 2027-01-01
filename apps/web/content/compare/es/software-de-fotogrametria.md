@@ -65,7 +65,7 @@ La imagen a 3D parte de una sola foto y deduce los lados que la cámara no vio. 
 
 Easy Render trabaja así, en dos fases, y combina varios modelos de IA. Primero dibuja gratis una hoja de ángulos: nueve vistas del objeto, ocho a su alrededor en pasos de 45 grados y una desde arriba. Tú revisas esa hoja, y solo gastas créditos cuando te convence.
 
-Después, la generación lee esas nueve vistas y crea un modelo con textura, que descargas en GLB y USDZ. Un modelo cuesta {{renderCredits}} créditos ({{renderPrice}}), y la [página de precios](/es/precios) recoge los paquetes. [Sube una foto](/try) para ver gratis la hoja de ángulos.
+Después, la generación lee esas nueve vistas y crea un modelo con textura, que descargas en GLB y USDZ y puedes exportar a OBJ, FBX y BLEND sin gastar más créditos. Un modelo cuesta {{renderCredits}} créditos ({{renderPrice}}), y la [página de precios](/es/precios) recoge los paquetes. [Sube una foto](/try) para ver gratis la hoja de ángulos.
 
 ## ¿Qué quieres conseguir y cómo lo mides?
 

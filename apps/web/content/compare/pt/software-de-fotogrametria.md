@@ -63,7 +63,7 @@ O image-to-3D parte de uma única fotografia e deduz os lados que a câmara não
 
 O Easy Render trabalha assim, em duas fases. Primeiro desenha uma folha de ângulos grátis: nove vistas do objeto, oito à volta em passos de 45 graus e uma de cima. Conferes essa folha e só gastas créditos quando estiver certa.
 
-A geração lê depois essas nove vistas e cria um modelo com textura, que se descarrega em GLB e USDZ. Um modelo custa {{renderCredits}} créditos, ou seja {{renderPrice}}, e a [página de preços](/pt/precos) mostra os pacotes. [Carrega uma fotografia](/try) para veres a folha de ângulos grátis.
+A geração lê depois essas nove vistas e cria um modelo com textura, que se descarrega em GLB e USDZ e se exporta em OBJ, FBX e BLEND sem gastar mais créditos. Um modelo custa {{renderCredits}} créditos, ou seja {{renderPrice}}, e a [página de preços](/pt/precos) mostra os pacotes. [Carrega uma fotografia](/try) para veres a folha de ângulos grátis.
 
 ## O que queres obter, e como o medes?
 

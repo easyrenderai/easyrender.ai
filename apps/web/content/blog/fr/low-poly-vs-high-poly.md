@@ -130,7 +130,7 @@ Pour la ligne des textures, [le guide du fichier GLB](/fr/guides/fichier-glb) mo
 
 ## Où se place un modèle créé à partir d’une photo ?
 
-Si tu n’as pas encore de modèle, la source peut être une photo produit plutôt qu’une sculpture. Easy Render construit un GLB et un USDZ à partir de cette photo, et tu vérifies un aperçu gratuit du produit sous tous les angles avant de dépenser {{renderCredits}} crédits pour le fichier 3D.
+Si tu n’as pas encore de modèle, la source peut être une photo produit plutôt qu’une sculpture. Easy Render construit un GLB et un USDZ à partir de cette photo, avec l’OBJ, le FBX et le BLEND en exports supplémentaires, et tu vérifies un aperçu gratuit du produit sous tous les angles avant de dépenser {{renderCredits}} crédits pour le fichier 3D.
 
 L’aperçu demande un compte gratuit, sans carte. Une fois le GLB construit, les mêmes contrôles s’appliquent : ouvre-le dans une visionneuse, regarde la silhouette sous les angles des acheteurs et teste-le sur un téléphone, en réalité augmentée aussi, qui est incluse.
 

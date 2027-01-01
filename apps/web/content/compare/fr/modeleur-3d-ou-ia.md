@@ -35,7 +35,7 @@ Pas de brief, pas de devis. Tu donnes une photo à l’outil, qui estime les fac
 1. Choisis une photo nette du meuble entier, idéalement de trois-quarts sur fond uni. [Comment créer un modèle 3D à partir d’une photo](/fr/guides/creer-un-modele-3d-a-partir-de-photos) explique quelle prise de vue fonctionne.
 2. Envoie-la. Sur Easy Render, tu reçois d’abord une planche de vues gratuite : neuf vues, huit autour de l’objet et une de dessus.
 3. Contrôle l’arrière, les pieds et les poignées sur cette planche. Si quelque chose cloche, essaye une autre photo. Tu n’as encore rien dépensé.
-4. Si le résultat est juste, construis le modèle pour {{renderCredits}} crédits ({{renderPrice}}) et télécharge le GLB et l’USDZ.
+4. Si le résultat est juste, construis le modèle pour {{renderCredits}} crédits ({{renderPrice}}) et télécharge le GLB et l’USDZ. L’export en OBJ, FBX et BLEND ne coûte aucun crédit de plus.
 5. Ajoute le GLB à ta boutique avec les outils de ta plateforme. [Shopify accepte le GLB et l’USDZ](https://help.shopify.com/fr/manual/products/product-media/product-media-types) comme médias produit, jusqu’à 500 Mo.
 
 Pour un catalogue, tu peux envoyer les photos par lots depuis ta bibliothèque. Si une construction échoue, les crédits reviennent automatiquement sur ton solde.
@@ -131,7 +131,7 @@ Il n’y a pas de délai standard, et le chrono démarre quand ton brief est com
 
 ### L’IA peut-elle remplacer un modeleur 3D ?
 
-Pour des produits existants dont tu as une bonne photo, l’IA couvre ce dont la plupart des fiches produit ont besoin : un modèle que l’acheteur fait tourner, en GLB et en USDZ. Pour des pièces exactes au plan CAO, de l’animation, des modèles pour le jeu vidéo ou des produits pas encore fabriqués, le modeleur reste le bon choix.
+Pour des produits existants dont tu as une bonne photo, l’IA couvre ce dont la plupart des fiches produit ont besoin : un modèle que l’acheteur fait tourner, en GLB et en USDZ, et en OBJ, FBX et BLEND pour continuer à le modifier. Pour des pièces exactes au plan CAO, de l’animation, des modèles pour le jeu vidéo ou des produits pas encore fabriqués, le modeleur reste le bon choix.
 
 ### Que faut-il envoyer à un modeleur 3D ?
 
