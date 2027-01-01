@@ -25,8 +25,8 @@ After 48 hours of logs with no verified bot, monitor or MCP client logged, switc
 `/`, and a challenge there would page the owner. A bare `curl` is not proof that BotID works: without
 an `Origin` header Better Auth answers `403 MISSING_OR_NULL_ORIGIN` first. Send `Origin` and a JSON
 body to see `BOT_DETECTED`.
-**How to apply:** add no rule on `/` or the public files. The Expo app signs in with cookies and no
-browser proof, so BotID blocks it; it needs an API key or another client proof before real users.
+**How to apply:** add no rule on `/`, `/api/health` (the health check's new path) or the public files.
+The Expo app signs in with cookies and no browser proof, so BotID blocks it; it needs an API key or another client proof before real users.
 Intermittent `403` with `x-vercel-mitigated: deny` from some networks is Vercel's platform layer,
 not our rules; only Vercel support can lift it (issue #388, needs the blocked IP and `x-vercel-id`,
 kept out of public text).

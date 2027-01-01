@@ -39,6 +39,7 @@ a line here. Keep this map short.
 - **Bots, BotID, robots, Vercel firewall (agents are welcome, Expo caveat):** [bot protection](context/bot-protection.md).
 - **Mail (Google Workspace inbound, Resend sending, Route 53):** [email and domains](context/email-and-domains.md).
 - **Production outage alarm (AWS, not Sentry uptime):** [outage alarm](context/outage-alarm.md).
+- **Database password rotation (static pages 200, every database read 500):** [RDS password rotation](context/rds-password-rotation.md).
 - **Shopify credit packs and the Billing API decision:** [shopify billing](context/shopify-billing.md).
 - **Admin in six languages (language switch, CI check, translation test):** [admin languages](context/admin-languages.md).
 - **UI copy (no hint or helper text, icons first):** [ui copy minimal](context/ui-copy-minimal.md).

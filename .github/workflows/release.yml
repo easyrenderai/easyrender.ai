@@ -12,7 +12,7 @@ run-name: Release ${{ inputs.tag }}${{ inputs.stage_only && ' (stage only)' || '
 #                Ships the exports converter (services/model-export) when it changed
 #   3. stage     builds a production deployment with `--skip-domain`, so no domain points at it. The
 #                Vercel build also syncs the database schema, additive changes only (deploy.mjs)
-#   4. smoke     checks the staged deployment answers
+#   4. smoke     checks the staged deployment answers and can read the database (/api/health)
 #   5. promote   points easyrender.ai at the staged deployment (seconds, no rebuild), smokes prod
 #   6. publish   tags the commit and writes the GitHub release, which names the deployment so
 #                rollback.yml can restore it
@@ -328,7 +328,7 @@ jobs:
           fetch() {
             curl -sS -o /dev/null -w '%{http_code}' --max-time 20 -H "x-vercel-protection-bypass: ${BYPASS}" "${STAGED_URL%/}$1"
           }
-          for path in / /api/openapi.json; do
+          for path in / /api/openapi.json /api/health; do
             status=""
             for attempt in 1 2 3 4 5 6; do
               status="$(fetch "${path}" 2>>curl.err || true)"
@@ -375,7 +375,7 @@ jobs:
       - name: Smoke production
         run: |
           set -euo pipefail
-          for path in / /api/openapi.json; do
+          for path in / /api/openapi.json /api/health; do
             for attempt in 1 2 3 4 5 6; do
               status="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "${PRODUCTION_URL%/}${path}" || true)"
               [ "${status}" = "200" ] && break

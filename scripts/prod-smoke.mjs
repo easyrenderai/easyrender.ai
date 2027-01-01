@@ -4,7 +4,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 /**
- * Read-only production smoke. It never signs in, uploads, pays or sends a key: seven GET/POST
+ * Read-only production smoke. It never signs in, uploads, pays or sends a key: eight GET/POST
  * requests that any anonymous visitor or agent can make. Each check gets one retry. Every response
  * is inspected for `x-vercel-mitigated` (the edge refusing a request), including the ones that a
  * retry later recovers, so the run summary shows how often the edge pushed back.
@@ -52,6 +52,14 @@ export const CHECKS = [
       const body = await jsonBody(response);
       return (isJson(response) && typeof body?.issuer === 'string') || 'no issuer in metadata';
     },
+  },
+  {
+    // The only check that reads the database: every other one stays green while it is down. The
+    // viewer looks the id up, so a working database means 404 and a broken one means 500.
+    name: 'database',
+    path: '/embed/smoke-no-such-model',
+    expectStatus: 404,
+    verify: async (response) => isHtml(response) || 'not HTML',
   },
   {
     name: 'mcp-unauthenticated',

@@ -87,12 +87,14 @@ role gains two rights here: write the model to convert under `exports/*`, and st
 ## Outage alarm
 
 `outage-alarm.yml` emails when production is down. A Route 53 health check requests
-`https://easyrender.ai/` every 30 seconds from eight AWS regions. `/` answers from the app itself
-on every request (it is not cached), so the check fails when the app is down and not only when the
-CDN is. The alarm goes red after two minutes of failures and mails again on recovery. Route 53
-publishes health check metrics in us-east-1 only, so the stack, the alarm and the SNS topic live
-there. It runs beside the daily `prod-smoke.yml`, which keeps the deeper checks: this one only says
-that the site answers, within a few minutes.
+`https://easyrender.ai/api/health` every 30 seconds from eight AWS regions. That path runs one
+`SELECT 1` and answers 200, or 503 when the database does not answer; it is never cached. Static
+pages such as `/` keep answering 200 while the database is down, so they cannot be used here. The
+checkers add up to about one request every two seconds (around 43,000 a day), so the endpoint must
+stay a trivial query on the shared pool. The alarm goes red after two minutes of failures and mails
+again on recovery. Route 53 publishes health check metrics in us-east-1 only, so the stack, the alarm
+and the SNS topic live there. It runs beside the daily `prod-smoke.yml`, which keeps the deeper checks: this one only says
+that the site and its database answer, within a few minutes.
 
 The address is a parameter and is never committed. AWS mails it a confirmation link; **until the
 link is clicked the alarm mails nobody**.
@@ -105,6 +107,21 @@ aws cloudformation deploy --region us-east-1 --stack-name easyrender-outage-alar
 # (a stack left in ROLLBACK_COMPLETE by a failed first attempt has to be deleted before a retry)
 aws cloudformation deploy --region us-east-1 --stack-name easyrender-outage-alarm \
   --template-file infra/aws/outage-alarm.yml --parameter-overrides AlarmEmail=<address>
+```
+
+**Moving an existing stack to `/api/health`.** A merge or a release does not change the alarm: someone
+has to deploy the stack. Do it only after a release that contains `/api/health` is in production
+(`curl -i https://easyrender.ai/api/health` answers 200), or the alarm fires on a 404. Name the path,
+because a stack keeps its stored parameter value and ignores a new default in the template. Until
+then the alarm still watches `/` and does not see a database outage. Rolling back to a release older
+than the endpoint also fires the alarm.
+
+```bash
+aws cloudformation deploy --region us-east-1 --stack-name easyrender-outage-alarm \
+  --template-file infra/aws/outage-alarm.yml \
+  --parameter-overrides ResourcePath=/api/health --no-execute-changeset
+# read the change set (health check and alarm show Modify; stop if either would be replaced), then
+# run it again without --no-execute-changeset
 ```
 
 Prove it after a change to the template. A second stack watches a path that answers 404, so its
@@ -150,6 +167,24 @@ SECRET_ARN="$(aws cloudformation describe-stacks --region eu-west-1 --stack-name
 # Retrieve password from AWS Secrets Manager (secret JSON has {"username","password"}).
 # Format: postgresql://easyrender:<url-encoded-password>@<ENDPOINT>:5432/easyrender?sslmode=require
 ```
+
+### When the password rotates
+
+With `ManageMasterUserPassword: true`, RDS rotates the master password **every seven days by
+default**. `DATABASE_URL` in Vercel is a copy, so it stops working at the next rotation.
+
+- **Symptom:** static pages answer 200, every database read answers 500 (sign-in, `/r/{id}`,
+  `/embed/{id}`) and `/api/health` answers 503. To confirm the cause, compare the secret's last
+  rotation date in Secrets Manager with the start of the outage, and look for a password
+  authentication error in the logs.
+- **Immediate fix:** read the current password from the secret (step 2 above), URL-encode it, set both
+  `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in Vercel, then redeploy the current production deployment from
+  the Vercel dashboard, or cut a release (`RELEASING.md`). A variable change does not reach a
+  deployment that is already built, and a rollback restores the old password.
+  This lasts until the next rotation.
+- **Lasting options** (the owner's decision, neither is applied): a fixed master password that RDS does
+  not manage, or a separate application role with its own password, which the rotation does not touch.
+  The role in `DATABASE_URL_UNPOOLED` also syncs the schema during the build, so it needs those rights.
 
 `packages/db` automatically verifies `*.rds.amazonaws.com` connections against the bundled AWS RDS
 `eu-west-1` root CA (`packages/db/certs/rds-eu-west-1-bundle.pem`) at both runtime (`PrismaPg`) and

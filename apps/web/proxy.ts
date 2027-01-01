@@ -333,9 +333,10 @@ async function adminResponse(request: NextRequest) {
 export const config = {
   // robots.txt, the sitemaps, llms.txt and llms-full.txt are served by route handlers that need neither the
   // anonymous cookie nor a locale, so they stay out of the proxy entirely. So does /embed/, which is
-  // framed by other people's sites and must set no cookie there. /api/local-models takes files of up to
+  // framed by other people's sites and must set no cookie there, and /api/health, which the outage
+  // alarm asks every two seconds. /api/local-models takes files of up to
   // 40 MB in local development, and the proxy would cut them at 10 MB.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap.*\\.xml|llms.*\\.txt|embed/|api/webhooks|api/mcp|api/oauth|api/local-models|monitoring|\\.well-known).*)',
+    '/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap.*\\.xml|llms.*\\.txt|embed/|api/health$|api/webhooks|api/mcp|api/oauth|api/local-models|monitoring|\\.well-known).*)',
   ],
 };
