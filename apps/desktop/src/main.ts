@@ -34,6 +34,7 @@ import type {
 } from './shared/studio-types';
 import { BlenderInstaller } from './studio/blender-installer';
 import { LocalStudioRunner } from './studio/runner';
+import { keepUpToDate } from './updater';
 
 const appUrl = resolveAppUrl(process.env.EASYRENDER_DESKTOP_APP_URL);
 const appOrigin = appUrl.origin;
@@ -357,6 +358,7 @@ if (!app.requestSingleInstanceLock()) {
       app.setAsDefaultProtocolClient(APP_PROTOCOL);
       registerStudioIpc();
       buildMenu();
+      keepUpToDate();
       const launchLink = pendingDeepLink ?? findDeepLinkInArgv(process.argv);
       pendingDeepLink = null;
       const linkedUrl = launchLink ? resolveDeepLink(launchLink, appOrigin) : null;
