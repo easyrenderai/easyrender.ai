@@ -17,6 +17,10 @@ read in the root layout, the marketing layouts or the page tree above `(account)
   `app/(marketing)/p/[key]`; a direct `/p/...` request redirects to the public path.
 - **Who is looking** (signed in, balance, subscriber top-up quote, the arm) comes from `/api/viewer`
   in the browser (`components/use-viewer.ts`, `by-viewer.tsx`). It also writes the app language cookie.
+- **The anonymous id** (`er_anon`) comes from opening an app page or from a write, never from a page's
+  own background reads (`/api/viewer`, prefetches). They leave together on a first visit, and the slowest
+  answer replaced the id a photo was just uploaded with: the visitor got a 404 on their own preview
+  (v0.5.13, and the release job of v0.5.14).
 - **Language** of a marketing page is its URL: each layout calls `setRequestLocale`. A not-found file
   is drawn beside every page, so `IntlBoundary isFallback` must not set the request language.
 - The proxy adds no cookie and no `no-store` to a cacheable marketing response; either would make

@@ -58,6 +58,47 @@ test('the preview stays in Spanish when the page is left before its viewer call 
   await expect(page.getByText('Vista previa lista').first()).toBeVisible({ timeout: 60_000 });
 });
 
+test('a slow answer to a call of the page does not take the preview away from its visitor', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  // A first visit: the viewer call leaves with no cookie, and its answer lands once the preview
+  // exists but before the page opens it, as on a busy phone. It must not change who the visitor is.
+  const answers: Array<() => Promise<void>> = [];
+  await page.route('**/api/viewer*', async (route) => {
+    const { cookie: _, ...headers } = route.request().headers();
+    const response = await fetch(route.request().url(), { headers });
+    const body = await response.text();
+    const cookies = response.headers.getSetCookie().join('\n');
+    answers.push(() =>
+      route
+        .fulfill({
+          status: response.status,
+          contentType: 'application/json',
+          headers: cookies ? { 'set-cookie': cookies } : {},
+          body,
+        })
+        .catch(() => undefined),
+    );
+  });
+  await page.route('**/api/renders', async (route) => {
+    const response = await route.fetch();
+    await expect.poll(() => answers.length).toBeGreaterThan(0);
+    for (const answer of answers) await answer();
+    await route.fulfill({ response });
+  });
+  const region = page.waitForResponse('**/api/privacy-region*');
+  await page.goto(`${APP_ORIGIN}/es/imagen-a-3d`);
+  await region;
+  await page.locator('input[type="file"]').first().setInputFiles({
+    name: 'mesa.png',
+    mimeType: 'image/png',
+    buffer: productPhoto(),
+  });
+  await page.waitForURL(/\/r\/[a-z0-9]+/i, { timeout: 60_000 });
+  await expect(page.getByText('Vista previa lista').first()).toBeVisible({ timeout: 60_000 });
+});
+
 test('a language whose copy is not reviewed answers 404', async ({ page }) => {
   const response = await page.goto(`${APP_ORIGIN}/de/bild-zu-3d-modell`);
   expect(response?.status()).toBe(404);

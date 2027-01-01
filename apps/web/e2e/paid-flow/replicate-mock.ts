@@ -66,6 +66,20 @@ createServer(async (request, response) => {
     return void response.end(isSheet ? (url.pathname.endsWith('.tile.png') ? tile : sheet) : glb);
   }
 
+  // The explicit-photo screen (packages/core/src/photo-screen.ts): every test photo is fine.
+  if (request.method === 'POST' && url.pathname === '/openrouter/v1/messages') {
+    return json(200, {
+      id: `mock-screen-${randomUUID()}`,
+      type: 'message',
+      role: 'assistant',
+      model: 'mock',
+      content: [{ type: 'text', text: '{"explicit": false}' }],
+      stop_reason: 'end_turn',
+      stop_sequence: null,
+      usage: { input_tokens: 1, output_tokens: 1 },
+    });
+  }
+
   if (request.headers.authorization !== `Bearer ${MOCK_TOKEN}`) {
     return json(401, { detail: 'Unauthenticated' });
   }

@@ -80,7 +80,9 @@ export default defineConfig({
         REPLICATE_API_TOKEN: MOCK_TOKEN,
         REPLICATE_API_BASE_URL: `${MOCK_ORIGIN}/v1`,
         // The Agent page lists its chats only when a key is set. No spec sends a message.
-        OPENROUTER_API_KEY: 'e2e-key-never-called',
+        OPENROUTER_API_KEY: 'e2e-key',
+        // The same key turns on the explicit-photo screen of every upload: the mock answers it.
+        OPENROUTER_BASE_URL: `${MOCK_ORIGIN}/openrouter`,
         // Many sign-ups and previews come from one address in a run.
         FREE_PREVIEWS_PER_DAY: '1000',
         DATA_DIR: join(tmpdir(), 'easyrender-e2e-storage'),
