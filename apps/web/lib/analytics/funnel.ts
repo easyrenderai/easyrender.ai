@@ -48,6 +48,11 @@ export function captureBuildBlocked(renderId: string, owed: number, balance: num
   });
 }
 
+/** A buyer choosing a big credit pack followed the notice to the Pro plan. */
+export function captureProOfferClick(credits: number) {
+  return captureBrowser('pro_offer_clicked', { credits });
+}
+
 /** A shop owner downloaded the plugin zip from the stores page. */
 export function capturePluginDownload(platform: 'woocommerce' | 'prestashop') {
   return captureBrowser('plugin_downloaded', { platform });

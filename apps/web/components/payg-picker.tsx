@@ -6,6 +6,7 @@ import {
   displayPricing,
   isValidPaygCredits,
   type PricingVariant,
+  proOfferFor,
   rendersFor,
   topupAmountCents,
   topupPricing,
@@ -16,6 +17,7 @@ import { BuyButton } from '@/components/buy-button';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { intlLocale } from '@/i18n/config';
+import { captureProOfferClick } from '@/lib/analytics/funnel';
 import { cn } from '@/lib/utils';
 
 export function PaygPicker({
@@ -47,6 +49,7 @@ export function PaygPicker({
     });
   const [credits, setCredits] = useState(PAYG.min);
   const isValid = isValidPaygCredits(credits, pricingVariant);
+  const pro = isValid ? proOfferFor(credits, rate) : null;
   return (
     <div className="w-full space-y-3">
       {rate.plan && (
@@ -98,6 +101,30 @@ export function PaygPicker({
           ? t('estimate', { price: usd(credits), count: rendersFor(credits) })
           : t('range', { min: format(PAYG.min), max: format(PAYG.max) })}
       </p>
+      {pro && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-muted px-3 py-2 text-sm">
+          <p>
+            {t('proOffer', {
+              plan: pro.label,
+              credits: format(pro.monthlyCredits),
+              price: format(pro.priceCents / 100, {
+                style: 'currency',
+                currency: rate.currency.toUpperCase(),
+                minimumFractionDigits: pro.priceCents % 100 === 0 ? 0 : 2,
+              }),
+            })}
+          </p>
+          <Button variant="outline" size="sm" asChild>
+            {/* A plain link: a router navigation does not set :target, which outlines the Pro card. */}
+            <a
+              href={`/credits${next ? `?next=${encodeURIComponent(next)}` : ''}#pro`}
+              onClick={() => captureProOfferClick(credits)}
+            >
+              {t('proOfferCta', { plan: pro.label })}
+            </a>
+          </Button>
+        </div>
+      )}
       <BuyButton
         label={isValid ? t('buyAmount', { credits: format(credits) }) : t('buy')}
         body={{
