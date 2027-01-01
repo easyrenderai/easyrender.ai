@@ -17,9 +17,6 @@ import { isPublished, ROUTES } from '@/lib/seo/routes';
 export { isBot } from '@/lib/bot';
 export { HOME_LOCALE_COOKIE, HOME_LOCALE_MAX_AGE, HOME_VARY } from './home-locale-constants';
 
-/** The country header Vercel sets at the edge. Absent locally and on other hosts. */
-export const COUNTRY_HEADER = 'x-vercel-ip-country';
-
 // Multilingual countries are mapped by decision, not detected: CH goes to German and BE to French.
 // Brazil and Latin America stay in English: pt is Portugal only, es is Spain only.
 const COUNTRY_LOCALE: Record<string, Locale> = {

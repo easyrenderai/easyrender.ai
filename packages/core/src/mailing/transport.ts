@@ -1,3 +1,4 @@
+import { deployEnv } from '@easyrender/harness/deploy-env';
 import type { MailingCopy } from './policy';
 import { renderBrandedEmail } from './template';
 export type MailingSystemCopy = {
@@ -41,7 +42,7 @@ export type MailingConfig = ResendConfig & { secret: string };
 /** Fail closed in previews, local development, or incomplete sender setup. */
 export function resendConfig(): ResendConfig | null {
   const env = process.env;
-  if (env.VERCEL_ENV !== 'production') return null;
+  if (deployEnv(env) !== 'production') return null;
   const apiKey = env.RESEND_API_KEY ?? '';
   const from = env.EMAIL_FROM ?? '';
   const replyTo = env.EMAIL_REPLY_TO ?? '';

@@ -13,10 +13,10 @@ import { assessChange } from './schema-gate.mjs';
 
 const isCheck = process.argv.includes('--check');
 
-if (!isCheck && process.env.VERCEL_ENV !== 'production') {
-  console.log('db:deploy skipped (not a Vercel production build)');
+if (!isCheck && (process.env.DEPLOY_ENV || process.env.VERCEL_ENV) !== 'production') {
+  console.log('db:deploy skipped (not a production build)');
 } else if (!process.env.DATABASE_URL_UNPOOLED && !process.env.DATABASE_URL) {
-  throw new Error('db:deploy needs DATABASE_URL in the Vercel production environment');
+  throw new Error('db:deploy needs DATABASE_URL in the production environment');
 } else {
   const sql = execSync(
     'prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script',

@@ -5,6 +5,7 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { isDeployed } from '@easyrender/harness/deploy-env';
 import { awsCredentialsProvider } from '@vercel/oidc-aws-credentials-provider';
 
 const LOCAL_PREFIX = 'local:';
@@ -30,8 +31,9 @@ const withSuffix = (pathname: string) => {
 
 let s3: S3Client | undefined;
 
-// On Vercel, AWS_ROLE_ARN makes the client exchange the deployment's OIDC token for
-// short-lived role credentials, so no static AWS keys live in the project.
+// On AWS the server has its own role and AWS_ROLE_ARN stays empty. On Vercel, AWS_ROLE_ARN makes
+// the client exchange the deployment's OIDC token for short-lived role credentials. Either way no
+// static AWS keys live in the project.
 const s3Client = () => {
   s3 ??= new S3Client({
     region: process.env.AWS_REGION,
@@ -69,7 +71,7 @@ export async function putFile(
     );
     return `${cdn.replace(/\/+$/, '')}/${key}`;
   }
-  if (process.env.VERCEL) {
+  if (isDeployed()) {
     throw new Error('S3_BUCKET is not set: configure S3 storage for this deployment');
   }
   const target = join(localRoot(), key);
@@ -97,7 +99,7 @@ export async function createDirectUpload(
 ): Promise<DirectUpload> {
   const bucket = process.env.S3_BUCKET;
   if (!bucket) {
-    if (process.env.VERCEL)
+    if (isDeployed())
       throw new Error('S3_BUCKET is not set: configure S3 storage for this deployment');
     return {
       key: `${LOCAL_PREFIX}${withSuffix(pathname)}`,

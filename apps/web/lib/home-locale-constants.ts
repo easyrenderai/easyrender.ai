@@ -7,4 +7,10 @@ export const HOME_LOCALE_MAX_AGE = 60 * 60 * 24 * 365;
  * Every request header the root's answer depends on, for `Vary`. Accept-Language is not one of
  * them: the country decides, and in doubt the answer is English.
  */
-export const HOME_VARY = ['x-vercel-ip-country', 'Cookie', 'User-Agent', 'Referer'] as const;
+export const HOME_VARY = [
+  'x-vercel-ip-country',
+  'cloudfront-viewer-country',
+  'Cookie',
+  'User-Agent',
+  'Referer',
+] as const;

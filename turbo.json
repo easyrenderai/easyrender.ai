@@ -28,6 +28,8 @@
         "SENTRY_*",
         "SHOPIFY_*",
         "APP_URL",
+        "DEPLOY_ENV",
+        "DEPLOY_HOST",
         "SHEET_ENABLED",
         "FREE_PREVIEWS_PER_DAY",
         "PAID_PREVIEWS_PER_DAY",
