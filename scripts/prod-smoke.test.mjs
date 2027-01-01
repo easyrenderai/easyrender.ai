@@ -38,9 +38,9 @@ function respond(request, response, override) {
   } else if (path === '/.well-known/oauth-authorization-server') {
     response.writeHead(200, { 'content-type': 'application/json' });
     response.end('{"issuer":"https://example.test"}');
-  } else if (path === '/api/health') {
-    response.writeHead(200, { 'content-type': 'application/json' });
-    response.end('{"ok":true}');
+  } else if (path === '/embed/smoke-no-such-model') {
+    response.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+    response.end('<html></html>');
   } else if (['/', '/pricing', '/3d-viewer'].includes(path)) {
     response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     response.end('<html></html>');
@@ -139,17 +139,14 @@ test('the MCP check fails when the endpoint answers 200 instead of 401', async (
 
 test('a site whose static pages answer but whose database does not fails the run', async () => {
   await withServer(
-    (path) =>
-      path === '/api/health'
-        ? { status: 503, headers: { 'content-type': 'application/json' }, body: '{"ok":false}' }
-        : undefined,
+    (path) => (path.startsWith('/embed/') ? { status: 500, headers: {}, body: '' } : undefined),
     async (baseUrl) => {
       const report = await runSmoke(baseUrl, options);
       assert.equal(report.isOk, false);
       const failed = report.results.filter((result) => !result.isOk);
       assert.deepEqual(
         failed.map((result) => [result.name, result.failure]),
-        [['database', 'HTTP 503, expected 200']],
+        [['database', 'HTTP 500, expected 404']],
       );
     },
   );

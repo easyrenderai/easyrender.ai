@@ -178,8 +178,9 @@ default**. `DATABASE_URL` in Vercel is a copy, so it stops working at the next r
   rotation date in Secrets Manager with the start of the outage, and look for a password
   authentication error in the logs.
 - **Immediate fix:** read the current password from the secret (step 2 above), URL-encode it, set both
-  `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in Vercel, then cut a release (`RELEASING.md`). A variable
-  change does not reach a deployment that is already built, and a rollback restores the old password.
+  `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in Vercel, then redeploy the current production deployment from
+  the Vercel dashboard, or cut a release (`RELEASING.md`). A variable change does not reach a
+  deployment that is already built, and a rollback restores the old password.
   This lasts until the next rotation.
 - **Lasting options** (the owner's decision, neither is applied): a fixed master password that RDS does
   not manage, or a separate application role with its own password, which the rotation does not touch.

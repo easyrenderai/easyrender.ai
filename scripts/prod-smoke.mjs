@@ -54,10 +54,12 @@ export const CHECKS = [
     },
   },
   {
-    // The only check that reads the database: every other one stays green while it is down.
+    // The only check that reads the database: every other one stays green while it is down. The
+    // viewer looks the id up, so a working database means 404 and a broken one means 500.
     name: 'database',
-    path: '/api/health',
-    verify: async (response) => (await jsonBody(response))?.ok === true || 'database not ok',
+    path: '/embed/smoke-no-such-model',
+    expectStatus: 404,
+    verify: async (response) => isHtml(response) || 'not HTML',
   },
   {
     name: 'mcp-unauthenticated',

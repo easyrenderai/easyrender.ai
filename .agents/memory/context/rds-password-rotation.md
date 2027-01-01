@@ -12,9 +12,10 @@ database read (sign-in, `/r/{id}`, `/embed/{id}`, `/api/renders/{id}`) answers 5
 
 **Why:** the daily smoke and the outage alarm only read pages that need no database, so both stayed
 green through a database outage on 2027-01-01. Rotation was the suspected cause, not confirmed when
-this was written. `GET /api/health` (200 or 503, one `SELECT 1`) now covers that gap.
+this was written. `GET /api/health` (200 or 503, one `SELECT 1`) and the smoke's `database` check
+now cover that gap.
 **How to apply:** if static pages answer and `/api/health` does not, compare the secret's last
 rotation date with the start of the outage. Copy the current password (URL-encoded) into both Vercel
-variables, then cut a release: a rollback restores a deployment with the old password. To stop it
+variables, then redeploy production from Vercel or cut a release: a rollback restores a deployment with the old password. To stop it
 for good, the owner picks a fixed password RDS does not manage, or a separate application role with
 its own password. Steps: `infra/aws/README.md`, "When the password rotates".

@@ -1,8 +1,9 @@
 name: Production smoke
 
 # Read-only check that production answers, once a day. It makes eight anonymous requests
-# (the public pages, the API and OAuth documents, /api/health, which reads the database, and one unauthenticated POST to /api/mcp that
-# must answer 401) and never signs in, uploads or pays. Each check is retried once. The run summary
+# (the public pages, the API and OAuth documents, a viewer page for a model that does not exist,
+# which reads the database and must answer 404, and one unauthenticated POST to /api/mcp that must
+# answer 401) and never signs in, uploads or pays. Each check is retried once. The run summary
 # counts responses carrying `x-vercel-mitigated`, which is how Vercel's edge marks a request it
 # refused. A red run means production is down or the edge refuses requests; the Rollback workflow
 # is the response if a release caused it (RELEASING.md). Only `database` red: see

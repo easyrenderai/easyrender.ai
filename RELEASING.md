@@ -117,8 +117,8 @@ aws cloudformation deploy --region eu-west-1 --stack-name easyrender-github-rele
 
 **Production smoke** (`prod-smoke.yml`) runs once a day (06:17 UTC; GitHub may start it late) and on demand (Actions, **Production
 smoke**, Run workflow). It is read-only: it reads `/`, `/pricing`, `/3d-viewer`,
-`/api/openapi.json`, `/api/health` (200 only when the database answers) and the two
-`/.well-known/oauth-*` documents, and sends one unauthenticated
+`/api/openapi.json`, the two `/.well-known/oauth-*` documents and `/embed/smoke-no-such-model`
+(404 when the database answers, 500 when it does not), and sends one unauthenticated
 `POST /api/mcp` that must answer 401 with the JSON error. It never signs in, uploads or pays. Each
 check is retried once, so a single refused request does not turn the run red.
 
@@ -126,9 +126,8 @@ The run summary shows one line you can read at a glance: the number of responses
 `x-vercel-mitigated` header, which is how Vercel's edge marks a request it refused (`deny`).
 A run that is red because of `edge refused` in the failure column is the edge, not the app: check
 Vercel's firewall page before rolling back. A red run with `HTTP 5xx` right after a release is the
-case for the Rollback workflow. When only `/api/health` fails, the database is the likely problem
-and a rollback rarely helps: start with "When the password rotates" in `infra/aws/README.md`. A `404`
-there means production runs a release older than that endpoint. The workflow reads `PRODUCTION_URL` like Release does and needs no
+case for the Rollback workflow. When only `database` fails, the database is the likely problem
+and a rollback rarely helps: start with "When the password rotates" in `infra/aws/README.md`. The workflow reads `PRODUCTION_URL` like Release does and needs no
 secret. The checks live in `scripts/prod-smoke.mjs`; `scripts/prod-smoke.test.mjs` runs in CI. A
 pull request that changes the workflow or the script also runs it once against production.
 
