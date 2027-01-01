@@ -10,6 +10,7 @@ import {
   REFERRAL_COOKIE,
   REFERRAL_COOKIE_MAX_AGE,
 } from '@easyrender/core/referral-code';
+import { deployEnv } from '@easyrender/harness/deploy-env';
 import { type NextRequest, NextResponse } from 'next/server';
 import { isRoutableLocale, LOCALE_HEADER, PATH_HEADER } from './i18n/config';
 import { ADMIN_DENIED_PATH, adminVerificationPath } from './lib/admin-analytics/navigation';
@@ -22,9 +23,9 @@ import {
 } from './lib/app-locale';
 import { canonicalHostTarget } from './lib/canonical-host';
 import { isEdgeCachedPage } from './lib/edge-cache';
+import { visitorCountry } from './lib/edge-headers';
 import { EMBEDDED_PATH, shopifyFrameAncestors } from './lib/embedded';
 import {
-  COUNTRY_HEADER,
   decideHome,
   HOME_LOCALE_COOKIE,
   HOME_LOCALE_MAX_AGE,
@@ -44,8 +45,8 @@ function canonicalHostRedirect(request: NextRequest): NextResponse | null {
     method: request.method,
     url: request.nextUrl.toString(),
     host: request.headers.get('host'),
-    vercelEnv: process.env.VERCEL_ENV,
-    deploymentHost: process.env.VERCEL_URL,
+    deployEnv: deployEnv(),
+    deploymentHost: process.env.DEPLOY_HOST || process.env.VERCEL_URL,
   });
   return target ? NextResponse.redirect(target, 301) : null;
 }
@@ -99,7 +100,7 @@ function homeRedirect(request: NextRequest) {
     method: request.method,
     pathname: request.nextUrl.pathname,
     host: request.headers.get('host'),
-    country: request.headers.get(COUNTRY_HEADER),
+    country: visitorCountry(request.headers),
     userAgent: request.headers.get('user-agent'),
     cookie: request.cookies.get(HOME_LOCALE_COOKIE)?.value ?? null,
     referer: request.headers.get('referer'),
@@ -282,7 +283,7 @@ async function anonymousId(
 async function pricedResponse(request: NextRequest, headers: Headers, anonId: string) {
   const remembered = request.cookies.get(PRICING_CONTEXT_COOKIE)?.value;
   const key = await visitorPricingContext({
-    country: request.headers.get(COUNTRY_HEADER),
+    country: visitorCountry(request.headers),
     anonId: anonId || null,
     remembered: isPricingContextKey(remembered) ? remembered : null,
   });

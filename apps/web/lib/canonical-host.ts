@@ -6,9 +6,9 @@ interface CanonicalHostInput {
   url: string;
   /** The Host header. */
   host: string | null;
-  /** `process.env.VERCEL_ENV`: only `production` has a canonical host. */
-  vercelEnv: string | undefined;
-  /** `process.env.VERCEL_URL`: the unique host of the deployment that is answering. */
+  /** `deployEnv()`: only `production` has a canonical host. */
+  deployEnv: string | undefined;
+  /** The deployment's own address: DEPLOY_HOST on AWS, VERCEL_URL on Vercel. */
   deploymentHost: string | undefined;
 }
 
@@ -19,13 +19,13 @@ interface CanonicalHostInput {
  * which is what makes it reviewable. A production build staged with `--skip-domain` (the Release
  * workflow) is only reachable on its own deployment URL, so that one host is let through, or the
  * smoke of `/` could never see a 200. Aliases of the deployment (www, easyrenderai.vercel.app)
- * still redirect: they are never `VERCEL_URL`.
+ * still redirect: they are never its own address.
  *
  * Only GET and HEAD: a 301 would turn a webhook POST into a GET and lose its body, and /api is
  * excluded for the same reason.
  */
 export function canonicalHostTarget(input: CanonicalHostInput): string | null {
-  if (input.vercelEnv !== 'production') return null;
+  if (input.deployEnv !== 'production') return null;
   if (input.method !== 'GET' && input.method !== 'HEAD') return null;
 
   const requested = new URL(input.url);

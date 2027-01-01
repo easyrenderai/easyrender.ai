@@ -7,6 +7,7 @@
     ".": {
       "default": "./src/index.ts"
     },
+    "./deploy-env": "./src/deploy-env.ts",
     "./glb": {
       "default": "./src/glb.ts"
     },

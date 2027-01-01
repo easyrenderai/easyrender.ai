@@ -23,12 +23,14 @@ import {
 import { nextCookies } from 'better-auth/next-js';
 import { privacyRegion } from '@/lib/analytics/privacy-region';
 import { BOT_BLOCKED_CODE, BOT_BLOCKED_MESSAGE, isBlockedBot } from '@/lib/bot-check';
+import { AWS_CLIENT_IP_HEADER } from '@/lib/edge-headers';
 import { queueAuthServiceEmail, serviceEmailQueueFailure } from '@/lib/service-email';
 
 const cookieValue = (headers: Headers, name: string) =>
   headers.get('cookie')?.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))?.[1] ?? null;
 
 function createAuth() {
+  const deploymentHost = process.env.DEPLOY_HOST || process.env.VERCEL_URL;
   return betterAuth({
     database: prismaAdapter(db(), { provider: 'postgresql' }),
     // Existing Better Auth state cookie carries only its CSRF nonce; attribution stays in DB state.
@@ -254,6 +256,10 @@ function createAuth() {
         }
       },
     },
+    // Sign-in limits are counted per address, so it has to be one a visitor cannot make up.
+    advanced: process.env.DEPLOY_ENV
+      ? { ipAddress: { ipAddressHeaders: [AWS_CLIENT_IP_HEADER] } }
+      : {},
     rateLimit: {
       enabled: true,
       customRules: {
@@ -279,7 +285,7 @@ function createAuth() {
     trustedOrigins: [
       'https://easyrender.ai',
       'https://www.easyrender.ai',
-      ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+      ...(deploymentHost ? [`https://${deploymentHost}`] : []),
     ],
     // dash() reads BETTER_AUTH_API_KEY; it powers the hosted Better Auth dashboard.
     plugins: [dash(), nextCookies()],
