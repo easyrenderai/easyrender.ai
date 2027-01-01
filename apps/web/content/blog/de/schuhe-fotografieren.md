@@ -108,7 +108,7 @@ Seitenprofil und Dreiviertelansicht sind auch die Fotos, die ein Bild-zu-3D-Werk
 
 Easy Render prüft das Foto, bevor die Vorschau startet. Es braucht mindestens 400 Pixel an jeder Seite, markiert eine kurze Seite unter 800 Pixeln als niedrige Auflösung und nimmt Bilder an, die bis zu viermal so breit wie hoch sind, also exportierst du das Profil in voller Größe und lässt über und unter einem flachen Sneaker etwas Hintergrund stehen.
 
-Mit Easy Render lädst du eines dieser Fotos hoch und drehst den Schuh in einer kostenlosen Vorschau der Blickwinkel, mit einem kostenlosen Konto und ohne Kreditkarte. {{renderCredits}} Credits gibst du nur für den Bau des Modells aus und bekommst GLB- und USDZ-Dateien, die Käufer in AR öffnen. Die [Easy-Render-Preise](/de/preise) zeigen die Credit-Pakete und den Pro-Tarif.
+Mit Easy Render lädst du eines dieser Fotos hoch und drehst den Schuh in einer kostenlosen Vorschau der Blickwinkel, mit einem kostenlosen Konto und ohne Kreditkarte. {{renderCredits}} Credits gibst du nur für den Bau des Modells aus und bekommst GLB- und USDZ-Dateien, die Käufer in AR öffnen, dazu OBJ, FBX und BLEND als zusätzliche Exporte. Die [Easy-Render-Preise](/de/preise) zeigen die Credit-Pakete und den Pro-Tarif.
 
 Zur Reihenfolge einer Galerie allgemein lies [Perspektiven in der Produktfotografie](/de/ratgeber/perspektiven-produktfotografie), und für kleine, spiegelnde Accessoires wie Schnallen und Anhänger [Schmuck fotografieren](/de/ratgeber/schmuck-fotografieren).
 

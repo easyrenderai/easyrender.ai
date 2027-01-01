@@ -113,7 +113,7 @@ Si tu página todavía no tiene visor, la guía para [poner un modelo 3D en tu p
 
 Cambiar de paquete no comprime nada. Un GLB y el mismo modelo en archivos glTF separados pesan casi lo mismo, como muestra [GLB frente a glTF](/es/guias/glb-vs-gltf) con un jarrón.
 
-Si todavía estás eligiendo cómo conseguir el modelo, la [guía para hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara los caminos. Easy Render genera un GLB y un USDZ a partir de una foto de producto, con una vista previa de ángulos gratuita antes de gastar créditos en el modelo terminado.
+Si todavía estás eligiendo cómo conseguir el modelo, la [guía para hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara los caminos. Easy Render genera un GLB y un USDZ a partir de una foto de producto, además de OBJ, FBX y BLEND, con una vista previa de ángulos gratuita antes de gastar créditos en el modelo terminado.
 
 ## Preguntas frecuentes
 

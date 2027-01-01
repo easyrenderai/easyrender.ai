@@ -112,7 +112,7 @@ Depois da conversão, abre o resultado no mesmo visualizador do original e compa
 
 Se ainda não tens um modelo, [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara modelação, digitalização e o caminho a partir de uma só fotografia. Para a realidade aumentada no iPhone precisas também de um USDZ, e [o que é um ficheiro USDZ](/pt/guias/ficheiro-usdz) explica o que contém.
 
-O Easy Render entrega cada modelo final como um único GLB, mais um USDZ para a realidade aumentada no iPhone, por isso não há ficheiros soltos para manter juntos. A pré-visualização dos ângulos é gratuita com uma conta gratuita, e o modelo final custa créditos, como indicam os [preços do Easy Render](/pt/precos).
+O Easy Render entrega cada modelo final como um único GLB, mais um USDZ para a realidade aumentada no iPhone, por isso não há ficheiros soltos para manter juntos. Também o podes exportar em OBJ, FBX e BLEND. A pré-visualização dos ângulos é gratuita com uma conta gratuita, e o modelo final custa créditos, como indicam os [preços do Easy Render](/pt/precos).
 
 ## Perguntas frequentes
 

@@ -117,7 +117,7 @@ Se a tua página ainda não tem visualizador, o guia para [mostrar um modelo 3D 
 
 O empacotamento não é um passo de compressão. Um GLB e o mesmo modelo em ficheiros glTF separados pesam quase o mesmo, como mostra [GLB ou glTF](/pt/guias/glb-vs-gltf) com um vaso.
 
-Se ainda estás a escolher como obter um modelo, [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara os caminhos. O Easy Render constrói um GLB e um USDZ a partir de uma fotografia de produto, com uma pré-visualização grátis dos ângulos antes de gastares créditos no modelo final; os valores estão nos [preços do Easy Render](/pt/precos).
+Se ainda estás a escolher como obter um modelo, [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d) compara os caminhos. O Easy Render constrói um GLB e um USDZ a partir de uma fotografia de produto, além de OBJ, FBX e BLEND, com uma pré-visualização grátis dos ângulos antes de gastares créditos no modelo final; os valores estão nos [preços do Easy Render](/pt/precos).
 
 ## Perguntas frequentes
 

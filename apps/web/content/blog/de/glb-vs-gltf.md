@@ -112,7 +112,7 @@ In keiner Richtung geht etwas verloren, weil der Inhalt derselbe ist. Zwei Wege 
 
 Hast du noch kein Modell, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) Modellieren, Scannen und den Weg über ein einziges Foto. Für AR auf dem iPhone brauchst du zusätzlich eine USDZ, und was darin steckt, erklärt [Was ist eine USDZ-Datei?](/de/ratgeber/usdz-datei).
 
-Easy Render liefert jedes fertige Modell als eine GLB und zusätzlich als USDZ für AR auf dem iPhone, also gibt es keine losen Dateien. Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, das fertige Modell kostet Credits, wie die [Easy-Render-Preise](/de/preise) zeigen.
+Easy Render liefert jedes fertige Modell als eine GLB und zusätzlich als USDZ für AR auf dem iPhone, also gibt es keine losen Dateien. Auch OBJ, FBX und BLEND kannst du exportieren. Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, das fertige Modell kostet Credits, wie die [Easy-Render-Preise](/de/preise) zeigen.
 
 ## FAQ
 

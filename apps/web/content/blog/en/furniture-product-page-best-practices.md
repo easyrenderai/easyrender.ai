@@ -96,7 +96,7 @@ Shopify takes GLB and USDZ files as product media, so a model shows in the galle
 
 Keep the dimensions block as the place where size is stated. Enter the same numbers in the Size tab of an Easy Render model, and the AR view opens the piece at that size. [Augmented reality for furniture](/learn/augmented-reality-furniture) explains how shoppers open a model in their room.
 
-If you have no model yet, Easy Render builds a GLB and a USDZ from one product photo. You check the angle sheet for free with a free account, no card, and spend {{renderCredits}} credits only when you build the model. For other ways to get one, read [how to make a 3D model](/learn/how-to-make-a-3d-model).
+If you have no model yet, Easy Render builds a GLB and a USDZ from one product photo, with OBJ, FBX and BLEND as extra exports. You check the angle sheet for free with a free account, no card, and spend {{renderCredits}} credits only when you build the model. For other routes, read [how to make a 3D model](/learn/how-to-make-a-3d-model).
 
 ## What goes wrong on furniture product pages, and how do you fix it?
 

@@ -90,7 +90,7 @@ Teste den ganzen Weg, nicht nur das Öffnen. Wer AR öffnet, sollte mit der gew�
 
 Die meisten Kataloge starten nur mit Fotos. [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) vergleicht die Wege, vom 3D-Artist über Photogrammetrie bis zum Modell aus einem einzigen Produktfoto.
 
-Easy Render baut ein Modell aus einem Foto. Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen. Jedes fertige Modell lädst du als GLB und USDZ herunter, und beide Dateien passen direkt in den Bereich Medien.
+Easy Render baut ein Modell aus einem Foto. Die Vorschau der Blickwinkel ist mit einem kostenlosen Konto gratis, ein fertiges Modell kostet {{renderCredits}} Credits, wie die [Easy-Render-Preise](/de/preise) zeigen. Jedes fertige Modell lädst du als GLB und USDZ herunter, auf Wunsch auch als OBJ, FBX und BLEND, und GLB wie USDZ passen direkt in den Bereich Medien.
 
 Für einen ganzen Katalog arbeitet die Easy-Render-App für Shopify anders: Sie baut Modelle aus deinen Produktfotos und fügt über einen Theme-Block eine Schaltfläche „View in your room“ und einen QR-Code hinzu. Der Zugang läuft auf Einladung und setzt ein Online-Store-2.0-Theme voraus.
 

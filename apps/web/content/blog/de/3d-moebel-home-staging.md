@@ -91,7 +91,7 @@ Auf der geschäftlichen Seite zählst du die Korrekturschleifen pro Raum und die
 
 ## Wo passt ein Modell aus einem Foto hinein?
 
-Stager haben oft nur ein Foto: den eigenen Sessel des Kunden, ein Vintage-Sideboard, eine Lampe aus dem Katalog eines Lieferanten. Easy Render macht aus einem Produktfoto eine GLB- und eine USDZ-Datei, die dann dieselben Vorbereitungsschritte durchlaufen wie jedes Bibliotheksmodell.
+Stager haben oft nur ein Foto: den eigenen Sessel des Kunden, ein Vintage-Sideboard, eine Lampe aus dem Katalog eines Lieferanten. Easy Render macht aus einem Produktfoto eine GLB- und eine USDZ-Datei, dazu OBJ, FBX und BLEND als zusätzliche Exporte. Die Dateien durchlaufen dann dieselben Vorbereitungsschritte wie jedes Bibliotheksmodell.
 
 Die Vorschau der Blickwinkel prüfst du kostenlos mit einem kostenlosen Konto, ohne Kreditkarte, und {{renderCredits}} Credits fallen erst an, wenn du das Modell baust; Tarife und Pakete stehen in den [Easy-Render-Preisen](/de/preise). Wie das Foto aussehen sollte, steht in [3D-Möbelmodell aus einem Foto](/de/ratgeber/3d-moebelmodell-aus-foto). Die anderen Wege, von Photogrammetrie bis zum 3D-Artist, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen).
 

@@ -113,7 +113,7 @@ If your page has no viewer yet, the guide to [putting a 3D model on your own pag
 
 Packaging is not a compression step. A GLB and the same model as separate glTF files weigh almost the same, as [GLB vs glTF](/learn/glb-vs-gltf) shows with one vase.
 
-If you are still choosing how to get a model at all, [how to make a 3D model](/learn/how-to-make-a-3d-model) compares the routes. Easy Render builds a GLB and a USDZ from one product photo, with a free angle preview before you spend credits on the finished model.
+If you are still choosing how to get a model at all, [how to make a 3D model](/learn/how-to-make-a-3d-model) compares the routes. Easy Render builds a GLB and a USDZ from one product photo, plus OBJ, FBX and BLEND exports, with a free angle preview before you spend credits on the finished model.
 
 ## FAQ
 

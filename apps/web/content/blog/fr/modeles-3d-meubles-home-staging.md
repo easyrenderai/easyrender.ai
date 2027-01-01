@@ -91,7 +91,7 @@ Côté activité, compte les allers-retours de correction par pièce et le temps
 
 ## Où se place un modèle créé à partir d’une photo ?
 
-Les home stagers n’ont souvent qu’une photo : le fauteuil du client, un buffet vintage, une lampe du catalogue d’un fournisseur. Easy Render transforme une photo produit en GLB et en USDZ, qui passent ensuite par les mêmes étapes de préparation que tout modèle de bibliothèque.
+Les home stagers n’ont souvent qu’une photo : le fauteuil du client, un buffet vintage, une lampe du catalogue d’un fournisseur. Easy Render transforme une photo produit en GLB et en USDZ, avec l’OBJ, le FBX et le BLEND en exports supplémentaires, et les fichiers passent ensuite par les mêmes étapes de préparation que tout modèle de bibliothèque.
 
 Tu vérifies la planche de vues avec un compte gratuit, sans carte, et ne dépenses {{renderCredits}} crédits qu’à la construction du modèle (voir les [tarifs d’Easy Render](/fr/tarifs)). La photo à prévoir est décrite dans [créer le modèle 3D d’un meuble depuis une photo](/fr/guides/modele-3d-de-meuble-depuis-une-photo), et les autres voies, de la photogrammétrie à l’artiste 3D, sont comparées dans [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d).
 

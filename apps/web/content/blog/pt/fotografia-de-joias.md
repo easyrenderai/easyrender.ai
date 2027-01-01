@@ -127,7 +127,7 @@ Se retocares com uma ferramenta generativa, o Merchant Center exige que a imagem
 
 A fotografia que funciona na página de produto é também a que uma ferramenta de imagem para 3D lê melhor: a peça inteira no enquadramento, luz suave que mostra onde a superfície vira e nenhum brilho duro que se leia como um padrão. A mesma regra vale para qualquer produto, como explica [como criar um modelo 3D](/pt/guias/como-criar-um-modelo-3d).
 
-Com o Easy Render, carregas essa fotografia e vês a peça de todos os ângulos numa pré-visualização gratuita, com uma conta gratuita e sem cartão. Um modelo custa {{renderCredits}} créditos quando os ângulos te convencem, como indicam os [preços do Easy Render](/pt/precos). Descarregas ficheiros GLB e USDZ, e os compradores podem abrir o modelo em realidade aumentada.
+Com o Easy Render, carregas essa fotografia e vês a peça de todos os ângulos numa pré-visualização gratuita, com uma conta gratuita e sem cartão. Um modelo custa {{renderCredits}} créditos quando os ângulos te convencem, como indicam os [preços do Easy Render](/pt/precos). Descarregas ficheiros GLB e USDZ, ou exportas em OBJ, FBX e BLEND, e os compradores podem abrir o modelo em realidade aumentada.
 
 Antes de gerar seja o que for, o Easy Render verifica a fotografia: recusa uma imagem com menos de 400 píxeis no lado curto ou com um lado mais de quatro vezes maior do que o outro, e avisa abaixo de 800 píxeis ou se estiver desfocada. Exporta a cópia a carregar com 800 píxeis ou mais no lado curto.
 

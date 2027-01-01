@@ -125,7 +125,7 @@ Si retocas con una herramienta generativa, Merchant Center exige que la imagen c
 
 La foto que funciona en la ficha es también la que mejor lee una herramienta de imagen a 3D: la pieza entera en el encuadre, luz suave que muestra dónde gira la superficie y ningún brillo duro que parezca un dibujo. Es la misma regla que para cualquier producto, como explica [cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d).
 
-Con Easy Render subes esa foto y revisas la pieza desde todos los ángulos en una vista previa gratuita, con una cuenta gratuita, sin tarjeta. La foto se comprueba antes de gastar créditos, y el modelo cuesta {{renderCredits}} créditos cuando los ángulos te convencen. Descargas archivos GLB y USDZ, y el comprador puede abrir el modelo en realidad aumentada.
+Con Easy Render subes esa foto y revisas la pieza desde todos los ángulos en una vista previa gratuita, con una cuenta gratuita, sin tarjeta. La foto se comprueba antes de gastar créditos, y el modelo cuesta {{renderCredits}} créditos cuando los ángulos te convencen. Descargas archivos GLB y USDZ, o exportas a OBJ, FBX y BLEND, y el comprador puede abrir el modelo en realidad aumentada.
 
 Easy Render revisa el archivo antes de dibujar nada: rechaza una foto con el lado corto por debajo de 400 píxeles o con un lado más de cuatro veces mayor que el otro, y avisa si no llega a 800 píxeles o está desenfocada. Exporta la copia que subas con 800 píxeles o más en el lado corto.
 

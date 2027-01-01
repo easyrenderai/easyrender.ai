@@ -37,7 +37,7 @@ No hay encargo ni presupuesto. Le das a la herramienta una foto y deduce los lad
 1. Elige una foto nítida de la pieza entera, a ser posible de tres cuartos y con fondo liso. [Cómo generar un modelo 3D a partir de fotos](/es/guias/como-crear-un-modelo-3d-a-partir-de-fotos) explica qué foto funciona.
 2. Súbela. En Easy Render recibes primero una hoja de ángulos gratis: nueve vistas, ocho alrededor del objeto y una desde arriba.
 3. Revisa en esa hoja la parte de atrás, las patas y los tiradores. Si algo no cuadra, prueba con otra foto. No has gastado nada.
-4. Si te convence, genera el modelo por {{renderCredits}} créditos ({{renderPrice}}) y descarga el GLB y el USDZ.
+4. Si te convence, genera el modelo por {{renderCredits}} créditos ({{renderPrice}}) y descarga el GLB y el USDZ. Exportarlo a OBJ, FBX y BLEND no gasta más créditos.
 5. Añade el GLB a tu tienda con las herramientas de tu plataforma. [Shopify acepta GLB y USDZ](https://help.shopify.com/es/manual/products/product-media/product-media-types) como contenido multimedia del producto, hasta 500 MB.
 
 Para un catálogo, puedes subir las fotos por lotes desde tu biblioteca. Si una generación falla, los créditos vuelven a tu saldo automáticamente.
@@ -137,7 +137,7 @@ No hay un plazo estándar, y el reloj empieza cuando tu encargo está completo. 
 
 ### ¿Puede la IA sustituir a un modelador 3D?
 
-Para productos que existen y de los que tienes una buena foto, la IA cubre lo que necesitan casi todas las fichas: un modelo que el comprador puede girar, en GLB y USDZ. Para precisión de CAD, animación, videojuegos o productos que aún no existen, sigue haciendo falta un modelador. Puedes combinar los dos en un catálogo.
+Para productos que existen y de los que tienes una buena foto, la IA cubre lo que necesitan casi todas las fichas: un modelo que el comprador puede girar, en GLB y USDZ, y en OBJ, FBX y BLEND para seguir editando. Para precisión de CAD, animación, videojuegos o productos que aún no existen, sigue haciendo falta un modelador. Puedes combinar los dos en un catálogo.
 
 ### ¿Qué le mando a un modelador 3D?
 

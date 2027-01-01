@@ -110,7 +110,7 @@ O perfil do lado exterior e a vista a três quartos são também as fotografias 
 
 O Easy Render verifica a fotografia antes da pré-visualização. Precisa de pelo menos 400 píxeis em cada lado, assinala como baixa resolução um lado curto com menos de 800 píxeis e aceita imagens até quatro vezes mais largas do que altas, por isso exporta o perfil em tamanho completo e deixa algum fundo acima e abaixo de uma sapatilha baixa.
 
-Com o Easy Render, carregas uma dessas fotografias e rodas o sapato numa pré-visualização gratuita dos ângulos, com conta gratuita, sem cartão. Só gastas {{renderCredits}} créditos para criar o modelo, e recebes ficheiros GLB e USDZ que os compradores abrem em RA. A [página de preços do Easy Render](/pt/precos) indica os pacotes de créditos e o plano Pro.
+Com o Easy Render, carregas uma dessas fotografias e rodas o sapato numa pré-visualização gratuita dos ângulos, com conta gratuita, sem cartão. Só gastas {{renderCredits}} créditos para criar o modelo, e recebes ficheiros GLB e USDZ que os compradores abrem em RA, além de OBJ, FBX e BLEND. A [página de preços do Easy Render](/pt/precos) indica os pacotes de créditos e o plano Pro.
 
 Para a ordem de uma galeria em geral, vê os [ângulos de fotografia de produto](/pt/guias/angulos-de-fotografia-de-produto) e, para acessórios pequenos e brilhantes como fivelas e pendentes, a [fotografia de joias](/pt/guias/fotografia-de-joias).
 

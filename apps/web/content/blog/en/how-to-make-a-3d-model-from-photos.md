@@ -118,7 +118,7 @@ The six models on our showcase run from 14,590 triangles for a clay vase to 69,9
 
 A GLB opens in Blender (File, Import, glTF 2.0) and in free browser viewers such as the [Babylon.js Sandbox](https://sandbox.babylonjs.com/). In Blender, turn on Statistics in the viewport overlays to read the triangle count. Open the file once before you use it anywhere, and spin it slowly.
 
-Easy Render gives you both files for every finished model. The USDZ is converted from the GLB in your browser when you download it, so the two always match. AR is included.
+Easy Render gives you both files for every finished model. The USDZ is converted from the GLB in your browser when you download it, so the two always match. AR is included, and so are OBJ, FBX and BLEND exports.
 
 Add the piece's real width, depth or height in the Size tab, and the GLB, the USDZ and the AR view all use that size.
 

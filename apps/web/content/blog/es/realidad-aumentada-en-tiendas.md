@@ -120,7 +120,7 @@ Los pasos completos están en [cómo añadir modelos 3D a Shopify](/es/guias/mod
 
 De un artista 3D, de los archivos CAD de la fábrica, de un escaneo o de una foto. [Cómo hacer un modelo 3D](/es/guias/como-hacer-un-modelo-3d) compara las cuatro vías.
 
-Easy Render es la vía de la foto: subes una y ves nueve vistas antes de pagar, con una cuenta gratuita y sin tarjeta. El modelo terminado cuesta {{renderCredits}} créditos y viene en GLB y USDZ, con su propia página y el botón **Verlo en tu casa**. Activa **Mostrar en la galería pública** para que tus clientes puedan abrirla.
+Easy Render es la vía de la foto: subes una y ves nueve vistas antes de pagar, con una cuenta gratuita y sin tarjeta. El modelo terminado cuesta {{renderCredits}} créditos y viene en GLB y USDZ, además de OBJ, FBX y BLEND, con su propia página y el botón **Verlo en tu casa**. Activa **Mostrar en la galería pública** para que tus clientes puedan abrirla.
 
 Añade el ancho, el fondo o el alto de la pieza en la pestaña Tamaño y la RA la mostrará con esa medida. En [Easy Render para tiendas online](/es/ecommerce) ves cómo poner en tus fichas de producto un botón de RA que abre la página del modelo.
 

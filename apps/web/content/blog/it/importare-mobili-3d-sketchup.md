@@ -117,7 +117,7 @@ Se preferisci ambientarlo in Blender con l’aiuto di Claude, [Blender MCP con C
 
 ## Dove trovi il GLB di un mobile di cui hai solo una foto?
 
-Chi progetta interni ha spesso il divano che il cliente possiede già, o la foto di un fornitore, e nessun modello. Easy Render trasforma una foto di prodotto in un GLB e un USDZ. Controlli gratis la tavola delle angolazioni con un account gratuito, senza carta, e spendi {{renderCredits}} crediti solo quando crei il modello.
+Chi progetta interni ha spesso il divano che il cliente possiede già, o la foto di un fornitore, e nessun modello. Easy Render trasforma una foto di prodotto in un GLB e un USDZ, con OBJ, FBX e BLEND come esportazioni aggiuntive. Controlli gratis la tavola delle angolazioni con un account gratuito, senza carta, e spendi {{renderCredits}} crediti solo quando crei il modello.
 
 I piani sono nei [prezzi di Easy Render](/it/prezzi). Il GLB passa poi per gli stessi passaggi di importazione, controllo delle misure e componente di qualsiasi altro file. Le altre strade per avere un modello, da un artista 3D alla fotogrammetria, sono confrontate in [come creare un modello 3D](/it/guide/come-creare-un-modello-3d).
 

@@ -109,7 +109,7 @@ Pour le fichier trop lourd, notre guide pour [compresser un GLB](/fr/guides/comp
 
 Si tu n’as pas encore de modèle, commence par [comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d), qui compare le scan, la modélisation et la création à partir d’une photo.
 
-Easy Render prend la voie de la photo : tu vérifies l’aperçu gratuit des angles avec un compte gratuit, sans carte bancaire, et le modèle terminé arrive en GLB et en USDZ, réalité augmentée comprise. Son prix figure sur les [tarifs d’Easy Render](/fr/tarifs). Pour l’import dans Shopify, [ajouter des modèles 3D à Shopify](/fr/guides/modeles-3d-shopify) passe en revue l’écran des médias produit.
+Easy Render prend la voie de la photo : tu vérifies l’aperçu gratuit des angles avec un compte gratuit, sans carte bancaire, et le modèle terminé arrive en GLB et en USDZ, réalité augmentée comprise, avec l’OBJ, le FBX et le BLEND en exports supplémentaires. Son prix figure sur les [tarifs d’Easy Render](/fr/tarifs). Pour l’import dans Shopify, [ajouter des modèles 3D à Shopify](/fr/guides/modeles-3d-shopify) passe en revue l’écran des médias produit.
 
 Sur WooCommerce, [le visualiseur 3D pour WooCommerce](/fr/guides/visualiseur-3d-woocommerce) montre comment afficher le GLB sur la fiche produit. Pour publier le modèle sur une page hébergée, hors de ta boutique, [les alternatives à Sketchfab](/fr/guides/alternatives-a-sketchfab) comparent les options avec le même fichier.
 

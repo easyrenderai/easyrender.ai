@@ -108,7 +108,7 @@ El lateral exterior y la vista de tres cuartos son también las fotos que mejor 
 
 Easy Render revisa la foto antes de empezar la vista previa. Necesita al menos 400 píxeles por lado, avisa de baja resolución si el lado corto no llega a 800 píxeles y acepta encuadres de hasta cuatro veces más anchos que altos, así que exporta el lateral a tamaño completo y deja algo de fondo por encima y por debajo de una zapatilla baja.
 
-Con Easy Render subes una de esas fotos y giras el zapato en una vista previa gratis; solo necesitas una cuenta gratuita, sin tarjeta. Los {{renderCredits}} créditos se gastan únicamente al generar el modelo, y recibes archivos GLB y USDZ que el cliente puede abrir en realidad aumentada. La [página de precios de Easy Render](/es/precios) detalla los paquetes de créditos y el plan Pro.
+Con Easy Render subes una de esas fotos y giras el zapato en una vista previa gratis; solo necesitas una cuenta gratuita, sin tarjeta. Los {{renderCredits}} créditos se gastan únicamente al generar el modelo, y recibes archivos GLB y USDZ que el cliente puede abrir en realidad aumentada, además de OBJ, FBX y BLEND. La [página de precios de Easy Render](/es/precios) detalla los paquetes de créditos y el plan Pro.
 
 Para el orden de una galería en general, mira [los ángulos de la fotografía de producto](/es/guias/angulos-fotografia-de-producto), y para accesorios pequeños y brillantes como hebillas y abalorios, [fotografía de joyas](/es/guias/fotografia-de-joyas).
 

@@ -120,7 +120,7 @@ Pour les étapes complètes, lis [ajouter des modèles 3D à Shopify](/fr/guides
 
 D’un modeleur 3D, des fichiers CAO de l’usine, d’un scan ou d’une photo. [Comment faire un modèle 3D](/fr/guides/comment-faire-un-modele-3d) compare ces voies.
 
-Easy Render est la voie photo : tu importes une seule photo produit et tu regardes neuf vues avant de payer, avec un compte gratuit, sans carte bancaire. Le modèle terminé coûte {{renderCredits}} crédits et se télécharge en GLB et en USDZ.
+Easy Render est la voie photo : tu importes une seule photo produit et tu regardes neuf vues avant de payer, avec un compte gratuit, sans carte bancaire. Le modèle terminé coûte {{renderCredits}} crédits et se télécharge en GLB et en USDZ, avec l’OBJ, le FBX et le BLEND en exports supplémentaires.
 
 Il a aussi sa propre page **Voir chez toi** : active **Afficher dans la galerie publique** pour que tes clients puissent l’ouvrir.
 

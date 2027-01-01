@@ -133,7 +133,7 @@ La photo qui fonctionne sur la fiche produit est aussi celle qu’un outil image
 
 Avec Easy Render, tu importes cette photo et tu vérifies la pièce sous tous les angles dans un aperçu gratuit, avec un compte gratuit et sans carte bancaire. La photo est contrôlée avant toute dépense.
 
-Un modèle coûte {{renderCredits}} crédits une fois les angles validés, selon les [tarifs d’Easy Render](/fr/tarifs). Tu télécharges des fichiers GLB et USDZ, et tes acheteurs peuvent ouvrir le modèle en réalité augmentée.
+Un modèle coûte {{renderCredits}} crédits une fois les angles validés, selon les [tarifs d’Easy Render](/fr/tarifs). Tu télécharges des fichiers GLB et USDZ, ou tu exportes en OBJ, FBX et BLEND, et tes acheteurs peuvent ouvrir le modèle en réalité augmentée.
 
 Easy Render contrôle le fichier avant de dessiner quoi que ce soit : il refuse une photo de moins de 400 pixels sur le petit côté, ou dont un côté fait plus de quatre fois l’autre, et prévient sous 800 pixels ou si l’image est floue. Exporte la copie à importer avec au moins 800 pixels sur le petit côté.
 

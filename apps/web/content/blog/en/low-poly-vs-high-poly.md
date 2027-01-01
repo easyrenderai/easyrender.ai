@@ -126,7 +126,7 @@ For the textures row, [what a GLB file is](/learn/glb-file) shows how the bytes 
 
 ## Where does a model from a photo fit in?
 
-If you do not have a model yet, the source may be one product photo rather than a sculpt. Easy Render builds a GLB and a USDZ from that photo, and you check a free angle preview of the product from every side before you spend {{renderCredits}} credits on the 3D file.
+If you do not have a model yet, the source may be one product photo rather than a sculpt. Easy Render builds a GLB and a USDZ from that photo, with OBJ, FBX and BLEND as extra exports, and you check a free angle preview of the product from every side before you spend {{renderCredits}} credits on the 3D file.
 
 The preview needs a free account, no card. Once the GLB is built, the same checks apply: open it in a viewer, look at the outline from the angles buyers use, and test it on a phone, in AR too, which is included.
 

@@ -91,7 +91,7 @@ For the business side, count the revision rounds per room and the time to delive
 
 ## Where does a model made from a photo fit in?
 
-Stagers often have a photo and nothing else: the client's own armchair, a vintage sideboard, a lamp from a supplier's catalogue. Easy Render turns one product photo into a GLB and a USDZ, which then go through the same preparation steps as any library model.
+Stagers often have a photo and nothing else: the client's own armchair, a vintage sideboard, a lamp from a supplier's catalogue. Easy Render turns one product photo into a GLB and a USDZ, with OBJ, FBX and BLEND as extra exports, and the files then go through the same preparation steps as any library model.
 
 You check a free angle sheet with a free account, no card, and spend {{renderCredits}} credits only when you build the model. How the photo should look is in [how to make a 3D model of furniture from a photo](/learn/furniture-model-from-photo), and the other routes, from photogrammetry to a 3D artist, are compared in [how to make a 3D model](/learn/how-to-make-a-3d-model).
 

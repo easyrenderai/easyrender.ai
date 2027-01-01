@@ -108,7 +108,7 @@ Exportier zuerst unkomprimiert und prüf, ob alles stimmt, dann verkleinerst du 
 
 Soll Claude Boden, Licht und Kamera um ein fertiges Modell setzen, führt [Blender MCP mit Claude](/de/ratgeber/blender-mcp-claude) durch einen sicheren ersten Test.
 
-Hast du das Modell noch gar nicht gebaut, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) die Wege dorthin. Easy Render baut ein Modell aus einem Produktfoto und liefert es als GLB und USDZ, die Vorschau ist mit einem kostenlosen Konto gratis, und den Preis eines fertigen Modells zeigen die [Easy-Render-Preise](/de/preise).
+Hast du das Modell noch gar nicht gebaut, vergleicht [3D-Modell erstellen](/de/ratgeber/3d-modell-erstellen) die Wege dorthin. Easy Render baut ein Modell aus einem Produktfoto und liefert es als GLB und USDZ sowie auf Wunsch als OBJ, FBX und BLEND, die Vorschau ist mit einem kostenlosen Konto gratis, und den Preis eines fertigen Modells zeigen die [Easy-Render-Preise](/de/preise).
 
 ## FAQ
 
