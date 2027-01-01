@@ -1,16 +1,19 @@
 import { CONFIG_VERSION, classifyCountry, type PrivacyRegion } from '@easyrender/core/attribution';
+import { deployEnv, isDeployed } from '@easyrender/harness/deploy-env';
+import { visitorCountry } from '@/lib/edge-headers';
 
 type Environment = {
+  DEPLOY_ENV?: string;
   VERCEL_ENV?: string;
   VERCEL?: string;
   NODE_ENV?: string;
   ANALYTICS_LOCAL_TEST?: string;
 };
 export function arePrivacyOverridesAllowed(env: Environment = process.env) {
-  if (env.VERCEL_ENV === 'production') return false;
+  if (deployEnv(env) === 'production') return false;
   return (
-    env.VERCEL_ENV === 'preview' ||
-    (!env.VERCEL && (env.NODE_ENV !== 'production' || env.ANALYTICS_LOCAL_TEST === '1'))
+    deployEnv(env) === 'preview' ||
+    (!isDeployed(env) && (env.NODE_ENV !== 'production' || env.ANALYTICS_LOCAL_TEST === '1'))
   );
 }
 export function privacyRegion(
@@ -25,7 +28,7 @@ export function privacyRegion(
       ? query.get('__geo')
       : override && headers.has('x-test-country')
         ? headers.get('x-test-country')
-        : headers.get('x-vercel-ip-country');
+        : visitorCountry(headers, env);
   return {
     ...classifyCountry(country),
     gpc: headers.get('sec-gpc') === '1',

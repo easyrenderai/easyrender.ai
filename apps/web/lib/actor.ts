@@ -14,6 +14,7 @@ import { cache } from 'react';
 import { isRoutableLocale } from '@/i18n/config';
 import { privacyRegion } from '@/lib/analytics/privacy-region';
 import { APP_LOCALE_COOKIE } from '@/lib/app-locale';
+import { visitorIp } from '@/lib/edge-headers';
 import { auth } from './auth';
 
 export const ANON_COOKIE = 'er_anon';
@@ -29,7 +30,7 @@ function readCookie(headers: Headers, name: string): string | null {
 }
 
 function ipHash(headers: Headers): string | null {
-  const ip = headers.get('x-forwarded-for')?.split(',')[0]?.trim() || headers.get('x-real-ip');
+  const ip = visitorIp(headers);
   if (!ip) return null;
   return createHash('sha256')
     .update(`${ip}:${process.env.BETTER_AUTH_SECRET ?? ''}`)

@@ -1,0 +1,17 @@
+# Only what the build reads is sent to it, so a local .env file can never end up in an image.
+*
+!package.json
+!bun.lock
+!packages
+!plugins
+!apps/web
+**/.env*
+**/node_modules
+**/.next
+**/.turbo
+**/.vercel
+**/.data
+**/generated
+**/*.tsbuildinfo
+**/.DS_Store
+apps/web/e2e

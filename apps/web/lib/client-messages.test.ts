@@ -89,6 +89,8 @@ describe('client messages', () => {
     }
     expect(lookup(marketing, 'Render.modelLoading')).toEqual(lookup(en, 'Render.modelLoading'));
     expect(lookup(marketing, 'Render.modelLoadError')).toEqual(lookup(en, 'Render.modelLoadError'));
+    expect(lookup(marketing, 'Render.modelNoWebgl')).toBe(en.Render.modelNoWebgl);
+    expect(lookup(marketing, 'Render.modelNoWebglHint')).toBe(en.Render.modelNoWebglHint);
     expect(lookup(marketing, 'Render.nextSteps')).toEqual(lookup(en, 'Render.nextSteps'));
     expect(lookup(marketing, 'Render.tiles')).toBeUndefined();
     expect(JSON.stringify(marketing).length).toBeLessThan(JSON.stringify(all).length * 0.55);

@@ -7,6 +7,7 @@ import { ModelViewer } from '@/components/model-viewer';
 import { Button } from '@/components/ui/button';
 import { captureArOpened, captureArUnavailable } from '@/lib/analytics/funnel';
 import { arPlatform, useArDevice } from '@/lib/ar-device';
+import { hasWebGL } from '@/lib/webgl';
 
 type ArElement = HTMLElement & { canActivateAR?: boolean; activateAR?: () => Promise<void> };
 
@@ -57,7 +58,13 @@ export function ArView({ src, name, qrUrl }: { src: string; name: string; qrUrl:
         </div>
         {device === 'phone' ? (
           <>
-            <Button size="lg" className="h-11 w-full" onClick={openAr} disabled={!viewer}>
+            {/* Without WebGL the viewer never loads: the button stays on, to say AR is unavailable. */}
+            <Button
+              size="lg"
+              className="h-11 w-full"
+              onClick={openAr}
+              disabled={!viewer && hasWebGL()}
+            >
               <Smartphone />
               {t('viewInRoom')}
             </Button>

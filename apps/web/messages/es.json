@@ -627,6 +627,8 @@
     },
     "modelLoading": "Cargando modelo 3D…",
     "modelLoadError": "No se pudo cargar el modelo 3D. Recarga la página para volver a intentarlo.",
+    "modelNoWebgl": "Los gráficos 3D (WebGL) están desactivados en este navegador.",
+    "modelNoWebglHint": "Prueba con otro navegador o dispositivo.",
     "sheetLoading": "Cargando hoja de ángulos…",
     "sheetLoadError": "No se pudo cargar la hoja de ángulos. Recarga la página para volver a intentarlo.",
     "repeatedViewsFailure": "No hemos podido generar ángulos distintos. Prueba con otra foto. Los créditos cobrados se han devuelto.",

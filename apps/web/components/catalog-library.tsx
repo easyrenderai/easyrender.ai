@@ -58,6 +58,7 @@ import type { LibraryFilter } from '@/lib/library-filter';
 import { prepare } from '@/lib/prepare-image';
 import { renderTitle } from '@/lib/render-title';
 import { cn } from '@/lib/utils';
+import { hasWebGL } from '@/lib/webgl';
 
 const UPLOAD_CONCURRENCY = 2;
 const BUILD_CONCURRENCY = 3;
@@ -1116,7 +1117,12 @@ function Pane({ icon, text, children }: { icon: ReactNode; text: string; childre
 
 function ModelPane({ item, viewerReady }: { item: RenderView; viewerReady: boolean }) {
   const t = useTranslations('Library');
+  const tRender = useTranslations('Render');
   if (item.hasModel) {
+    // <model-viewer> draws nothing without WebGL and reports no error, so the pane has to say it.
+    if (viewerReady && !hasWebGL()) {
+      return <Pane icon={<AlertCircle className="size-5" />} text={tRender('modelNoWebgl')} />;
+    }
     return viewerReady ? (
       <div className="absolute inset-0 bg-muted">
         <model-viewer

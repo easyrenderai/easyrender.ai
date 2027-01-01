@@ -171,7 +171,9 @@ SECRET_ARN="$(aws cloudformation describe-stacks --region eu-west-1 --stack-name
 ### When the password rotates
 
 With `ManageMasterUserPassword: true`, RDS rotates the master password **every seven days by
-default**. `DATABASE_URL` in Vercel is a copy, so it stops working at the next rotation.
+default**. When `DATABASE_URL` in Vercel logs in as the master role, it holds a copy of that password
+and stops working at the next rotation. Production logs in as `easyrender_app` instead, so the steps
+here only matter if it was put back on the master role.
 
 - **Symptom:** static pages answer 200, every database read answers 500 (sign-in, `/r/{id}`,
   `/embed/{id}`) and `/api/health` answers 503. To confirm the cause, compare the secret's last
@@ -182,7 +184,8 @@ default**. `DATABASE_URL` in Vercel is a copy, so it stops working at the next r
   the Vercel dashboard, or cut a release (`RELEASING.md`). A variable change does not reach a
   deployment that is already built, and a rollback restores the old password.
   This lasts until the next rotation.
-- **Lasting fix:** the application role below. The rotation does not touch it.
+- **Lasting fix:** the application role below, in use on production since 2027-01-01. The rotation
+  does not touch it.
 
 ### The application role
 

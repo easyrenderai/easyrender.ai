@@ -1,3 +1,4 @@
+import { deployEnv } from '@easyrender/harness/deploy-env';
 export type GoogleContext = {
   id?: string;
   clientId: string;
@@ -15,7 +16,7 @@ type Purchase = {
 };
 export function isGoogleMeasurementConfigured() {
   return (
-    process.env.VERCEL_ENV === 'production' &&
+    deployEnv() === 'production' &&
     /^G-[A-Z0-9]+$/.test(process.env.GA_MEASUREMENT_ID ?? '') &&
     Boolean(process.env.GA_MEASUREMENT_API_SECRET)
   );

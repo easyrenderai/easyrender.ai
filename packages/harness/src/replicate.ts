@@ -2,6 +2,7 @@
 // it never waits for one to finish inside a request. The caller polls or receives a webhook.
 
 import sharp from 'sharp';
+import { deployEnv } from './deploy-env';
 
 const DEFAULT_API = 'https://api.replicate.com/v1';
 const MAX_ATTEMPTS = 3;
@@ -77,8 +78,8 @@ export function replicateBaseUrl(env: NodeJS.ProcessEnv = process.env): string {
   const override = env.REPLICATE_API_BASE_URL?.trim();
   if (!override) return DEFAULT_API;
   const isProduction =
-    env.VERCEL_ENV === 'production' ||
-    (env.NODE_ENV === 'production' && env.VERCEL_ENV !== 'preview');
+    deployEnv(env) === 'production' ||
+    (env.NODE_ENV === 'production' && deployEnv(env) !== 'preview');
   if (isProduction) {
     throw new Error('REPLICATE_API_BASE_URL is not allowed in production');
   }

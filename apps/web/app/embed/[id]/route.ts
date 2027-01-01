@@ -29,7 +29,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 async function modelPage(locale: Locale, name: string, src: string) {
   const t = await getTranslations({ locale, namespace: 'Render' });
   return html(
-    embedPage({ locale, name, src, errorText: t('modelLoadError') }),
+    embedPage({
+      locale,
+      name,
+      src,
+      errorText: t('modelLoadError'),
+      noWebglText: t('modelNoWebgl'),
+    }),
     200,
     'public, max-age=300, s-maxage=3600',
   );

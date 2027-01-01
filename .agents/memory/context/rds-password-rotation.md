@@ -18,4 +18,4 @@ now cover that gap.
 rotation date with the start of the outage. Copy the current password (URL-encoded) into both Vercel
 variables, then redeploy production from Vercel or cut a release: a rollback restores a deployment with the old password. To stop it
 for good, the app connects as `easyrender_app`, a role with its own password that the rotation does not
-touch (`packages/db/scripts/app-role.mjs`). Steps: `infra/aws/README.md`, "The application role".
+touch (`packages/db/scripts/app-role.mjs`). In use on production since 2027-01-01. Steps: `infra/aws/README.md`, "The application role".

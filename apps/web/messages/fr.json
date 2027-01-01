@@ -627,6 +627,8 @@
     },
     "modelLoading": "Chargement du modèle 3D…",
     "modelLoadError": "Le modèle 3D n’a pas pu être chargé. Recharge la page pour réessayer.",
+    "modelNoWebgl": "Les graphismes 3D (WebGL) sont désactivés dans ce navigateur.",
+    "modelNoWebglHint": "Essaie un autre navigateur ou appareil.",
     "sheetLoading": "Chargement de la planche de vues…",
     "sheetLoadError": "La planche de vues n’a pas pu être chargée. Recharge la page pour réessayer.",
     "repeatedViewsFailure": "Nous n’avons pas pu générer des angles distincts. Essaie une autre photo. Les crédits débités ont été remboursés.",

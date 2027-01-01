@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { db } from '@easyrender/db';
+import { isDeployed } from '@easyrender/harness/deploy-env';
 import { AppError } from '../errors';
 import { getFileStream } from '../storage';
 
@@ -79,7 +80,7 @@ export async function readAdminAsset(id: string, rawAsset: string, signal?: Abor
   if (!key) throw new AppError('Asset not found', 404, 'not_found');
   const base = process.env.ASSETS_CDN_URL?.replace(/\/+$/, '');
   // Storage currently records CDN URLs. Keep them server-side and reject arbitrary URLs/SSRF.
-  const isLocal = key.startsWith('local:') && !process.env.VERCEL;
+  const isLocal = key.startsWith('local:') && !isDeployed();
   if (!isLocal) {
     if (!base || !key.startsWith(`${base}/renders/`))
       throw new AppError('Asset unavailable', 404, 'not_found');

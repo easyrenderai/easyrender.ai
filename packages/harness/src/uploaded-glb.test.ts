@@ -136,7 +136,8 @@ describe('a model uploaded from a computer', () => {
       ok: false,
       code: 'glb_invalid',
     });
-  });
+    // The check only reads the header. Drawing 81 million pixels is what takes long on a busy CI machine.
+  }, 30_000);
 
   it.each([
     ['not a model at all', new Uint8Array(30_000).fill(65), 'glb_invalid'],

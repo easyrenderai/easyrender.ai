@@ -11,7 +11,7 @@ function get(host: string, path = '/', overrides: Partial<Input> = {}) {
     method: 'GET',
     url: `https://${host}${path}`,
     host,
-    vercelEnv: 'production',
+    deployEnv: 'production',
     deploymentHost: STAGED,
     ...overrides,
   });
@@ -36,13 +36,13 @@ describe('canonicalHostTarget', () => {
     expect(get('easyrender-landing.vercel.app')).toBe('https://easyrender.ai/es');
   });
 
-  it('redirects every other host when VERCEL_URL is unset', () => {
+  it('redirects every other host when the deployment has no address of its own', () => {
     expect(get(STAGED, '/', { deploymentHost: undefined })).toBe('https://easyrender.ai/');
   });
 
   it('leaves previews, API calls and non-GET requests alone', () => {
-    expect(get('www.easyrender.ai', '/', { vercelEnv: 'preview' })).toBeNull();
-    expect(get('www.easyrender.ai', '/', { vercelEnv: undefined })).toBeNull();
+    expect(get('www.easyrender.ai', '/', { deployEnv: 'preview' })).toBeNull();
+    expect(get('www.easyrender.ai', '/', { deployEnv: undefined })).toBeNull();
     expect(get('www.easyrender.ai', '/', { method: 'POST' })).toBeNull();
     expect(get('www.easyrender.ai', '/api/openapi.json')).toBeNull();
   });
