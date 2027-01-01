@@ -448,8 +448,10 @@ above to exercise integration suites, in addition to `bun run test` for the norm
 
 ## Existing cookies and legal gaps
 
-`apps/web/proxy.ts` writes `er_anon` on first visit (HttpOnly, SameSite=Lax, Secure on HTTPS,
-one year). `lib/actor.ts` reads it into the actor. Core render access and daily allowance checks
+`apps/web/proxy.ts` writes `er_anon` when a visitor first opens a page of the app or uploads
+(HttpOnly, SameSite=Lax, Secure on HTTPS, one year), never in the answer to a call the page makes
+on its own.
+`lib/actor.ts` reads it into the actor. Core render access and daily allowance checks
 use `anonId`; the signup handoff uses that ownership proof. Without it an anonymous visitor
 cannot reliably access or claim an earlier preview, and an anonymous request without another
 actor identifier can fail the allowance check. It is never an analytics distinct ID.

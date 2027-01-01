@@ -185,7 +185,17 @@ export async function proxy(request: NextRequest) {
   const isRead = request.method === 'GET' || request.method === 'HEAD';
   const isCached = isRead && !isPrivateTokenPage && isEdgeCachedPage(pathname);
   const isPriced = isRead && isPricedPage(pathname);
-  const anon = await anonymousId(request, headers, { isCached, isPriced });
+  const destination = request.headers.get('sec-fetch-dest');
+  const isDocument =
+    request.method === 'GET' &&
+    (destination === 'document' ||
+      (!destination && request.headers.get('accept')?.includes('text/html') === true));
+  const anon = await anonymousId(request, headers, {
+    isCached,
+    isPriced,
+    // The analytics writes act on the account only (app/api/analytics).
+    isBackground: (isRead && !isDocument) || pathname.startsWith('/api/analytics/'),
+  });
   const response = isPriced
     ? await pricedResponse(request, headers, anon.id)
     : NextResponse.next({ request: { headers } });
@@ -200,11 +210,6 @@ export async function proxy(request: NextRequest) {
       path: '/',
       maxAge: REFERRAL_COOKIE_MAX_AGE,
     });
-  const destination = request.headers.get('sec-fetch-dest');
-  const isDocument =
-    request.method === 'GET' &&
-    (destination === 'document' ||
-      (!destination && request.headers.get('accept')?.includes('text/html')));
   // App pages can depend on a browser preference. Indexable pages always use their URL.
   if (isApp || isPrivateTokenPage) response.headers.set('Cache-Control', 'private, no-store');
   if (isPrivateTokenPage) response.headers.set('Referrer-Policy', 'no-referrer');
@@ -242,20 +247,30 @@ const anonCookie = (request: NextRequest) => ({
 });
 
 /**
- * The visitor's anonymous id, minted on a first visit where it is needed: everywhere that is not a
- * cacheable marketing page, and on a priced page only while the pricing experiment is live (its arm
- * is picked from the id). A cached page with no experiment carries no cookie at all.
+ * The visitor's anonymous id, minted on a first visit where it is needed: when a page of the app is
+ * opened, when something is written (an upload), and on a priced page only while the pricing
+ * experiment is live (its arm is picked from the id). A cached page with no experiment carries no
+ * cookie at all.
+ *
+ * A call the page makes on its own (a background read, a router prefetch, an analytics call) never
+ * mints. A marketing page sends several at once, each with no cookie yet, and every one would answer
+ * with an id of its own. The slowest would then replace the id a photo was just uploaded with, and its
+ * visitor would get a 404 on their preview.
+ * While the experiment is live the viewer call still mints, because it answers with the arm: every
+ * marketing page with an uploader is a priced page, so its visitor has the id from the page itself.
  */
 async function anonymousId(
   request: NextRequest,
   headers: Headers,
-  page: { isCached: boolean; isPriced: boolean },
+  page: { isCached: boolean; isPriced: boolean; isBackground: boolean },
 ): Promise<{ id: string; isNew: boolean }> {
   const existing = request.cookies.get(ANON_COOKIE)?.value;
   // The Shopify app knows its shop from the session token, so it needs no visitor id.
   if (existing || EMBEDDED_PATH.test(request.nextUrl.pathname))
     return { id: existing ?? '', isNew: false };
-  const isNeeded = !page.isCached || (page.isPriced && (await isPricingExperimentLive()));
+  const isArmNeeded = page.isPriced || request.nextUrl.pathname === '/api/viewer';
+  const isNeeded =
+    (!page.isCached && !page.isBackground) || (isArmNeeded && (await isPricingExperimentLive()));
   if (!isNeeded) return { id: '', isNew: false };
   const id = crypto.randomUUID();
   const cookie = request.headers.get('cookie');

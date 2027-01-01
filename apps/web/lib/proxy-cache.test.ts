@@ -82,8 +82,27 @@ it('still gives the app and the API an anonymous id and keeps them private', asy
   const app = await proxy(request('/dashboard'));
   expect(app.cookies.get('er_anon')?.value).toBeTruthy();
   expect(app.headers.get('cache-control')).toBe('private, no-store');
-  const api = await proxy(request('/api/renders'));
-  expect(api.cookies.get('er_anon')?.value).toBeTruthy();
+  const upload = await proxy(
+    new NextRequest('https://easyrender.ai/api/renders', { method: 'POST' }),
+  );
+  expect(upload.cookies.get('er_anon')?.value).toBeTruthy();
+});
+
+it('never gives an anonymous id to a call a page makes on its own', async () => {
+  // They leave together on a first visit. An id in a late answer would replace the one the visitor
+  // just uploaded a photo with, and their own preview would be a 404.
+  const background = { accept: '*/*', 'sec-fetch-dest': 'empty' };
+  for (const path of ['/api/viewer?locale=es', '/api/privacy-region', '/try', '/r/abc']) {
+    const response = await proxy(request(path, background));
+    expect(response.cookies.get('er_anon'), path).toBeUndefined();
+  }
+  // Sent when the visitor answers the cookie banner, which can be just before they upload.
+  for (const path of ['/api/analytics/revoke', '/api/analytics/signup']) {
+    const response = await proxy(
+      new NextRequest(`https://easyrender.ai${path}`, { method: 'POST', headers: background }),
+    );
+    expect(response.cookies.get('er_anon'), path).toBeUndefined();
+  }
 });
 
 it('never serves the internal path of a priced page', async () => {
@@ -117,6 +136,9 @@ it('mints the anonymous id on a priced page only while the experiment is live', 
   const first = await proxy(request('/pricing', { 'x-vercel-ip-country': 'DE' }));
   expect(first.cookies.get('er_anon')?.value).toBeTruthy();
   expect(rewrite(first)).toBe('https://easyrender.ai/p/eur.test/pricing');
+  // The viewer call answers with the arm, so a first visit to a guide gets its id there.
+  const viewer = await proxy(request('/api/viewer', { accept: '*/*', 'sec-fetch-dest': 'empty' }));
+  expect(viewer.cookies.get('er_anon')?.value).toBeTruthy();
   // A guide still carries nothing, experiment or not.
   const guide = await proxy(request('/learn'));
   expect(guide.headers.get('set-cookie')).toBeNull();

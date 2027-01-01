@@ -55,7 +55,9 @@ describe('what the Shopify app collects', () => {
   it('gets no visitor id', async () => {
     const cookies = (await open(`/shopify?shop=${SHOP}`)).headers.get('set-cookie') ?? '';
     expect(cookies).not.toContain('er_anon');
-    expect((await open('/try')).headers.get('set-cookie')).toContain('er_anon');
+    expect(
+      (await open('/try', { 'sec-fetch-dest': 'document' })).headers.get('set-cookie'),
+    ).toContain('er_anon');
   });
 
   it('loads App Bridge from Shopify, as a blocking script, on this page only', async () => {
