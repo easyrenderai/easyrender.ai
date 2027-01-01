@@ -15,6 +15,8 @@ export interface ToolInfo {
   label: string;
   modelLabel: string;
   isAvailable: boolean;
+  /** False only when the CLI says it is signed out. Always true for Blender. */
+  isSignedIn: boolean;
   binaryPath: string | null;
   version: string | null;
 }
@@ -76,6 +78,10 @@ export interface StudioFileFilter {
 
 export interface EasyrenderStudioBridge {
   detectTools: () => Promise<StudioToolsStatus>;
+  /** The bundled product photos, for someone who has none at hand. */
+  listSamplePhotos: () => Promise<string[]>;
+  /** Where a dropped file lives on disk. */
+  pathForFile: (file: File) => string;
   pickFile: (title: string, filters: StudioFileFilter[]) => Promise<string | null>;
   startJob: (request: StudioJobRequest) => Promise<StudioJobRecord>;
   cancelJob: (jobId: string) => Promise<boolean>;
@@ -87,6 +93,7 @@ export interface EasyrenderStudioBridge {
   installBlender: () => Promise<BlenderInstallState>;
   cancelBlenderInstall: () => Promise<void>;
   openBlenderPage: () => Promise<void>;
+  openAgentPage: (agent: StudioAgentId) => Promise<void>;
   onBlenderInstall: (listener: (state: BlenderInstallState) => void) => () => void;
   onJobEvent: (listener: (event: StudioJobEvent) => void) => () => void;
 }

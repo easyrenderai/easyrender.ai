@@ -6,114 +6,87 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' file: data:; style-src 'self'; script-src 'self';"
     />
-    <title>Local 3D Studio · Easy Render</title>
+    <title>Easy Render</title>
     <link rel="stylesheet" href="./studio.css" />
   </head>
   <body>
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <h1>Local 3D Studio</h1>
-          <span class="subtitle">Local subscriptions · $0 cloud spend</span>
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <g transform="rotate(-38 24 24)">
+              <circle cx="24" cy="24" r="19.5" />
+              <path d="M24 4.5A19.5 19.5 0 0 1 24 43.5A7.5 19.5 0 0 0 24 4.5Z" />
+            </g>
+          </svg>
+          <h1>Easy Render</h1>
         </div>
         <div class="topbar-actions">
-          <div id="tools-bar" class="tools-bar" aria-live="polite"></div>
-          <button id="btn-refresh-tools" class="btn btn-ghost" type="button">Refresh tools</button>
-          <button id="btn-open-web" class="btn btn-ghost" type="button">Open Web Library</button>
+          <button id="btn-cleanup" class="btn btn-ghost" type="button">Clean up a model</button>
+          <button id="btn-open-web" class="btn btn-ghost" type="button">Library</button>
         </div>
       </header>
 
-      <main class="workspace">
-        <aside class="sidebar">
-          <div class="section-header">
-            <h2>Jobs</h2>
-            <span id="job-count" class="mono muted">0</span>
-          </div>
+      <main id="workspace" class="workspace">
+        <aside id="sidebar" class="sidebar is-hidden">
+          <button id="btn-new" class="btn btn-secondary" type="button">New model</button>
           <div id="job-list" class="job-list"></div>
         </aside>
 
-        <section class="composer-column">
-          <div id="blender-card" class="card install-card is-hidden">
-            <div class="section-header">
-              <h2 id="blender-title">Blender is missing</h2>
-              <div class="output-actions">
-                <button id="btn-blender-install" class="btn btn-primary" type="button">
-                  Install Blender
-                </button>
-                <button id="btn-blender-cancel" class="btn btn-ghost is-hidden" type="button">
-                  Cancel
-                </button>
-              </div>
+        <section class="main-column">
+          <div id="view-start" class="drop-zone">
+            <h2>Drop a product photo</h2>
+            <button id="btn-start-photo" class="btn btn-primary btn-large" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M4 16l5-5 4 4 2-2 5 5" /></svg>
+              Choose photo
+            </button>
+            <p id="start-error" class="alert is-hidden" role="alert"></p>
+            <div class="samples">
+              <span class="muted">Or try one</span>
+              <div id="sample-list" class="sample-list"></div>
             </div>
-            <progress id="blender-progress" class="install-progress is-hidden" max="1" aria-labelledby="blender-title"></progress>
           </div>
-          <div class="card">
-            <div class="segmented" role="tablist" aria-label="Job mode">
-              <button
-                id="mode-generate"
-                class="seg-btn is-active"
-                type="button"
-                role="tab"
-                aria-selected="true"
-              >
-                Generate 3D (Photo → GLB)
-              </button>
-              <button
-                id="mode-cleanup"
-                class="seg-btn"
-                type="button"
-                role="tab"
-                aria-selected="false"
-              >
-                Clean up 3D Render (GLB)
-              </button>
-            </div>
 
-            <div class="field-group">
-              <label for="model-select">Local Engine</label>
-              <select id="model-select" class="input">
-                <option value="dual-opus-astra">
-                  Best of Claude Opus 5.6 and Astra 6.3
-                </option>
-                <option value="claude-opus-5-6">Claude Opus 5.6 (local claude CLI)</option>
-                <option value="gpt-6.3-astra">Astra 6.3 (local codex CLI)</option>
-                <option value="blender-only">Blender Fast Cleanup (deterministic script)</option>
-              </select>
-            </div>
-
+          <div id="view-compose" class="card compose-card is-hidden">
+            <h2 id="compose-title">New 3D model</h2>
             <div id="glb-field" class="field-group is-hidden">
-              <label for="glb-path">Input 3D Model (.glb)</label>
+              <label for="glb-path">3D model</label>
               <div class="picker-row">
                 <input
                   id="glb-path"
                   class="input mono"
                   type="text"
                   readonly
-                  placeholder="Select a TRELLIS or existing .glb file"
+                  placeholder=".glb"
                 />
-                <button id="btn-pick-glb" class="btn btn-secondary" type="button">Choose GLB</button>
+                <button id="btn-pick-glb" class="btn btn-secondary" type="button">Choose model</button>
               </div>
             </div>
 
             <div class="field-group">
-              <label for="photo-path" id="photo-label">Product Photo (.png, .jpg, .webp)</label>
-              <div class="picker-row">
-                <input
-                  id="photo-path"
-                  class="input mono"
-                  type="text"
-                  readonly
-                  placeholder="Select a product reference photo"
-                />
+              <span id="photo-label" class="field-label">Photo</span>
+              <div class="photo-row">
+                <img id="photo-preview" class="photo-preview is-hidden" alt="" />
                 <button id="btn-pick-photo" class="btn btn-secondary" type="button">
-                  Choose Photo
+                  Choose photo
                 </button>
               </div>
             </div>
 
             <div class="field-group">
-              <label for="dimensions-input">Real-world dimensions (cm, optional)</label>
+              <label for="model-select">Engine</label>
+              <select id="model-select" class="input">
+                <option value="dual-opus-astra">
+                  Best of Claude Opus 5.6 and Astra 6.3
+                </option>
+                <option value="claude-opus-5-6">Claude Opus 5.6</option>
+                <option value="gpt-6.3-astra">Astra 6.3</option>
+                <option value="blender-only">Blender only</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="dimensions-input">Size in cm (optional)</label>
               <input
                 id="dimensions-input"
                 class="input mono"
@@ -123,32 +96,32 @@
             </div>
 
             <div class="field-group">
-              <label for="prompt-input">Instructions</label>
+              <label for="prompt-input">Instructions (optional)</label>
               <textarea
                 id="prompt-input"
                 class="input textarea"
                 rows="4"
-                placeholder="Describe materials, hard-edged parts, or cleanup fixes (e.g. oak top, brushed brass handles, preserve exact drawer front)."
+                placeholder="Oak top, brushed brass handles"
               ></textarea>
             </div>
 
             <div id="form-error" class="alert is-hidden" role="alert"></div>
 
             <div class="actions-row">
-              <button id="btn-run" class="btn btn-primary" type="button">Run Local Job</button>
-              <button id="btn-cancel" class="btn btn-danger is-hidden" type="button">Cancel</button>
+              <button id="btn-run" class="btn btn-primary" type="button">Build 3D model</button>
             </div>
           </div>
 
-          <div class="card output-card">
+          <div id="view-job" class="card output-card is-hidden">
             <div class="section-header">
               <div>
-                <h2 id="active-job-title">No job selected</h2>
+                <h2 id="active-job-title">3D model</h2>
                 <p id="active-job-meta" class="muted mono"></p>
               </div>
               <div class="output-actions">
-                <button id="btn-open-folder" class="btn btn-ghost is-hidden" type="button">
-                  Open Folder
+                <button id="btn-cancel" class="btn btn-danger is-hidden" type="button">Cancel</button>
+                <button id="btn-open-folder" class="btn btn-ghost" type="button">
+                  Open folder
                 </button>
                 <button id="btn-open-blender" class="btn btn-secondary is-hidden" type="button">
                   Open in Blender
@@ -157,7 +130,44 @@
             </div>
 
             <div id="preview-strip" class="preview-strip is-hidden"></div>
-            <pre id="job-logs" class="logs mono">Select a product photo or GLB and start a local job.</pre>
+            <pre id="job-logs" class="logs mono"></pre>
+          </div>
+
+          <div id="setup-bar" class="setup-bar is-hidden">
+            <div class="setup-tile" data-tool="claude">
+              <span class="setup-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.8v.2" /></svg>
+              </span>
+              <div class="setup-text">
+                <strong>Claude Code</strong>
+                <span id="setup-claude-state" class="muted"></span>
+              </div>
+              <button id="setup-claude-action" class="btn btn-secondary" type="button"></button>
+            </div>
+            <div class="setup-tile" data-tool="codex">
+              <span class="setup-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.8v.2" /></svg>
+              </span>
+              <div class="setup-text">
+                <strong>Codex</strong>
+                <span id="setup-codex-state" class="muted"></span>
+              </div>
+              <button id="setup-codex-action" class="btn btn-secondary" type="button"></button>
+            </div>
+            <div class="setup-tile" data-tool="blender">
+              <span class="setup-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.8v.2" /></svg>
+              </span>
+              <div class="setup-text">
+                <strong>Blender</strong>
+                <span id="setup-blender-state" class="muted"></span>
+                <progress id="blender-progress" class="install-progress is-hidden" max="1" aria-label="Blender"></progress>
+              </div>
+              <button id="setup-blender-action" class="btn btn-secondary" type="button"></button>
+            </div>
           </div>
         </section>
       </main>

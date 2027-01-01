@@ -1,10 +1,11 @@
 # easyrender desktop
 
-An Electron shell around the signed-in web app. There is no second UI: the window loads the hosted
-app (`https://easyrender.ai/dashboard` by default), so the dashboard, library, connectors and
-credits ship once, in `apps/web`, and the design system (`DESIGN.md`) applies unchanged. The shell
-adds the native parts: its own window and menu, one running instance, an `easyrender://` link
-handler, and an offline screen that retries by itself.
+The desktop app opens on the studio, which builds 3D models on this computer with the user's own
+Claude Code or Codex and Blender. `Library` opens the signed-in web app in a second window. That part
+has no second UI: it loads the hosted app (`https://easyrender.ai/dashboard` by default), so the
+library, connectors and credits ship once, in `apps/web`. The shell adds the native parts: windows
+and menu, one running instance, an `easyrender://` link handler, and an offline screen that retries
+by itself.
 
 It lives outside the root Bun workspace, like `apps/mobile`, with its own `bun.lock`. Electron
 downloads a ~100 MB binary when it installs, and Vercel installs the root workspace on every build.
@@ -28,32 +29,36 @@ Replicate and the shell only shows it.
 ```bash
 cd apps/desktop
 bun install
-bun run dev        # builds, then opens the window on http://localhost:3000/dashboard
-bun run dev:studio # builds, then opens Local 3D Studio directly
-bun run start      # builds, then opens the window on production
+bun run start      # builds, then opens the studio; its Library is production
+bun run dev        # builds, then opens the web app window on http://localhost:3000/dashboard
 ```
 
-## Local 3D Studio
+## The studio
 
-Press `Cmd/Ctrl+5` (or `Go -> Local 3D Studio`, or `bun run dev:studio`) to open the local 3D
-studio window. It runs in its own isolated Electron window with a dedicated preload
-(`preload-studio.cjs`), so the hosted web app window never gains access to local CLI execution.
+It runs in its own isolated Electron window with a dedicated preload (`preload-studio.cjs`), so the
+hosted web app window never gains access to local CLI execution. `Cmd/Ctrl+5` brings it back.
 
-- **Local subscriptions ($0 cloud spend):** detects and runs your local `claude` CLI
-  (`claude-opus-5-6`) and `codex` CLI (`gpt-6.3-astra`) alongside local `blender`.
+- **First run:** the window asks for a photo and offers four samples, the same files the website
+  shows (`apps/web/public/showcase`). A bar below says what is missing: Claude Code, Codex, Blender.
+  One agent and Blender are enough. The bar goes away when nothing is left to fix, and the checks run
+  again when the window gets focus back (`src/shared/setup.ts`).
+- **Sign-in stays with the CLI:** the app asks `claude auth status` and `codex login status`, and
+  shows the command to run when one says it is signed out. It never handles that login.
+- **Engines:** the local `claude` CLI (`claude-opus-5-6`) and `codex` CLI (`gpt-6.3-astra`), with
+  the local `blender`.
 - **Generate 3D (`Photo -> GLB`):** builds the product twice, each in its own folder, with separate
   named parts. The app reopens both files in an empty Blender scene and compares each outline with
   the photo (`src/studio/model-check.py`). A texture without a UV map, which a web viewer cannot draw,
   goes to the correction as a fault. A fresh model picks the better build, twice with the order
   swapped, then one correction run fixes the faults it listed. The correction is kept only when it
   wins the same comparison. Opus 5.6 or Astra 6.3 can make both builds, or each can make one.
-  With both CLIs installed the studio starts on one build each; otherwise the one that is there makes both.
+  With both CLIs ready the studio starts on one build each; otherwise the one that is there makes both.
 - **Clean up 3D (`GLB -> Cleaned GLB`):** runs deterministic Blender cleanup (merge vertices,
   remove loose fragments, strip raw Bump nodes, guarantee UVs, render reopened-GLB preview) or
   full AI-guided cleanup with Claude Opus 5.6 or Astra 6.3.
 
 Blender runs in the background, with no window. The studio uses a Blender that is already installed.
-Without one it shows an alert whose button downloads the official build from blender.org into
+Without one the setup bar has a button that downloads the official build from blender.org into
 `~/.easyrender/blender/`, checks its SHA-256 and unpacks it. The version, sizes and checksums are in
 `src/shared/blender-release.ts`. Blender has no Intel Mac build, so there the button opens blender.org.
 

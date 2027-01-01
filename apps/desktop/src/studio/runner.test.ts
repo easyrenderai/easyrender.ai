@@ -12,15 +12,26 @@ beforeEach(() => {
 afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
 /** Runs a job in which every tool is a program that succeeds and writes nothing. */
-function runJob(request: StudioJobRequest, binaryPath = 'true'): Promise<StudioJobRecord> {
-  const tool = { label: '', modelLabel: '', isAvailable: true, version: '1', binaryPath };
+function runJob(
+  request: StudioJobRequest,
+  binaryPath = 'true',
+  isSignedIn = true,
+): Promise<StudioJobRecord> {
+  const tool = {
+    label: '',
+    modelLabel: '',
+    isAvailable: true,
+    isSignedIn,
+    version: '1',
+    binaryPath,
+  };
   class Runner extends LocalStudioRunner {
     protected override jobsRoot = path.join(dir, 'jobs');
     override async detectTools(): Promise<StudioToolsStatus> {
       return {
         claude: { ...tool, id: 'claude' },
         codex: { ...tool, id: 'codex' },
-        blender: { ...tool, id: 'blender' },
+        blender: { ...tool, id: 'blender', isSignedIn: true },
       };
     }
   }
@@ -70,3 +81,9 @@ it('ends when the agent exits, even if something it started is still running', a
   expect(ended.status).toBe('failed');
   // macOS checks a new script before its first start, which can take seconds.
 }, 10_000);
+
+it('does not start a job with an agent that is signed out', async () => {
+  const request: StudioJobRequest = { mode: 'generate', model: 'gpt-6.3-astra', prompt: 'A stool' };
+  await expect(runJob(request, 'true', false)).rejects.toThrow('codex login');
+  expect(fs.existsSync(path.join(dir, 'jobs'))).toBe(false);
+});

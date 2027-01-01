@@ -4,7 +4,9 @@ import { build } from 'esbuild';
 
 const shared = { bundle: true, platform: 'node', target: 'node22', external: ['electron'] };
 
-await mkdir('dist', { recursive: true });
+const SAMPLE_PHOTOS = ['bedside-table', 'vase', 'swivel-chair', 'armchair'];
+
+await mkdir('dist/samples', { recursive: true });
 
 await Promise.all([
   build({ ...shared, entryPoints: ['src/main.ts'], outfile: 'dist/main.js', format: 'cjs' }),
@@ -24,6 +26,10 @@ await Promise.all([
     outfile: 'dist/studio.js',
     format: 'iife',
   }),
+  // The same photos the website shows, so there is one copy of each in the repo.
+  ...SAMPLE_PHOTOS.map((name) =>
+    copyFile(`../web/public/showcase/${name}.jpg`, `dist/samples/${name}.jpg`),
+  ),
   copyFile('src/studio/studio.html', 'dist/studio.html'),
   copyFile('src/studio/studio.css', 'dist/studio.css'),
   copyFile('src/studio/blender-cleanup.py', 'dist/blender-cleanup.py'),

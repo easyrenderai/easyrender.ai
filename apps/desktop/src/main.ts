@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
@@ -25,7 +26,12 @@ import {
   managedBlenderRoot,
 } from './shared/blender-release';
 import { offlineDataUrl } from './shared/offline-page';
-import type { StudioFileFilter, StudioJobEvent, StudioJobRequest } from './shared/studio-types';
+import type {
+  StudioAgentId,
+  StudioFileFilter,
+  StudioJobEvent,
+  StudioJobRequest,
+} from './shared/studio-types';
 import { BlenderInstaller } from './studio/blender-installer';
 import { LocalStudioRunner } from './studio/runner';
 
@@ -36,6 +42,10 @@ const isMac = process.platform === 'darwin';
 // The window background matches the page so the first paint has no white flash in dark mode.
 const BACKGROUND_LIGHT = '#ffffff';
 const BACKGROUND_DARK = '#09090b';
+const AGENT_PAGES: Record<StudioAgentId, string> = {
+  claude: 'https://code.claude.com/docs/en/setup',
+  codex: 'https://developers.openai.com/codex/cli',
+};
 // An aborted load (ERR_ABORTED) is a navigation replaced by another one, not a failure.
 const ERR_ABORTED = -3;
 // Show the themed window even if a slow network delays the first ready-to-show event.
@@ -171,7 +181,7 @@ function showStudioWindow(): BrowserWindow {
     minWidth: 960,
     minHeight: 640,
     show: false,
-    title: 'Local 3D Studio · Easy Render',
+    title: 'Easy Render',
     backgroundColor: BACKGROUND_DARK,
     webPreferences: {
       preload: path.join(__dirname, 'preload-studio.cjs'),
@@ -198,6 +208,13 @@ function showStudioWindow(): BrowserWindow {
 function registerStudioIpc(): void {
   const runner = getStudioRunner();
   ipcMain.handle('studio:detectTools', () => runner.detectTools());
+  ipcMain.handle('studio:listSamplePhotos', () => {
+    const samples = path.join(__dirname, 'samples');
+    return fs
+      .readdirSync(samples)
+      .filter((name) => name.endsWith('.jpg'))
+      .map((name) => path.join(samples, name));
+  });
   ipcMain.handle(
     'studio:pickFile',
     async (_event, payload: { title: string; filters: StudioFileFilter[] }) => {
@@ -245,9 +262,18 @@ function registerStudioIpc(): void {
   ipcMain.handle('studio:installBlender', () => blenderInstaller.install());
   ipcMain.handle('studio:cancelBlenderInstall', () => blenderInstaller.cancel());
   ipcMain.handle('studio:openBlenderPage', () => shell.openExternal(BLENDER_DOWNLOAD_PAGE));
+  ipcMain.handle('studio:openAgentPage', (_event, agent: StudioAgentId) =>
+    shell.openExternal(agent === 'codex' ? AGENT_PAGES.codex : AGENT_PAGES.claude),
+  );
   ipcMain.handle('studio:openWebApp', () => {
     showWindow();
   });
+}
+
+/** What a second launch or a click on the dock icon brings back. */
+function showLastWindow(): void {
+  if (mainWindow && !studioWindow) showWindow();
+  else showStudioWindow();
 }
 
 function openDeepLink(link: string): void {
@@ -262,12 +288,12 @@ function go(pathname: string): void {
 
 function buildMenu(): void {
   const goItems: MenuItemConstructorOptions[] = [
+    { label: 'Studio', accelerator: 'CmdOrCtrl+5', click: () => showStudioWindow() },
+    { type: 'separator' },
     { label: 'Dashboard', accelerator: 'CmdOrCtrl+1', click: () => go('/dashboard') },
     { label: 'Library', accelerator: 'CmdOrCtrl+2', click: () => go('/library') },
     { label: 'Connectors', accelerator: 'CmdOrCtrl+3', click: () => go('/connectors') },
     { label: 'Credits', accelerator: 'CmdOrCtrl+4', click: () => go('/credits') },
-    { type: 'separator' },
-    { label: 'Local 3D Studio', accelerator: 'CmdOrCtrl+5', click: () => showStudioWindow() },
   ];
   const template: MenuItemConstructorOptions[] = [
     ...(isMac ? [{ role: 'appMenu' } as MenuItemConstructorOptions] : []),
@@ -317,7 +343,7 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', (_event, argv) => {
     const link = findDeepLinkInArgv(argv);
     if (link) openDeepLink(link);
-    else showWindow();
+    else showLastWindow();
   });
   app.on('open-url', (event, url) => {
     event.preventDefault();
@@ -333,17 +359,11 @@ if (!app.requestSingleInstanceLock()) {
       buildMenu();
       const launchLink = pendingDeepLink ?? findDeepLinkInArgv(process.argv);
       pendingDeepLink = null;
-      if (!launchLink && process.env.EASYRENDER_DESKTOP_MODE === 'studio') {
-        showStudioWindow();
-      } else {
-        const initialUrl =
-          (launchLink && resolveDeepLink(launchLink, appOrigin)) || appUrl.toString();
-        mainWindow = createWindow(initialUrl);
-      }
-      app.on('activate', () => {
-        if (studioWindow && !mainWindow) showStudioWindow();
-        else showWindow();
-      });
+      const linkedUrl = launchLink ? resolveDeepLink(launchLink, appOrigin) : null;
+      if (linkedUrl) mainWindow = createWindow(linkedUrl);
+      else if (process.env.EASYRENDER_DESKTOP_MODE === 'web') mainWindow = createWindow();
+      else showStudioWindow();
+      app.on('activate', showLastWindow);
     })
     .catch(() => app.quit());
 
