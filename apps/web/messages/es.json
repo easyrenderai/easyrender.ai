@@ -1177,7 +1177,9 @@
     "range": "Elige entre {min} y {max} créditos",
     "buyAmount": "Comprar {credits} créditos",
     "buy": "Comprar créditos",
-    "planRate": "Recargas a la tarifa de tu plan {plan}"
+    "planRate": "Recargas a la tarifa de tu plan {plan}",
+    "proOffer": "{plan}: {credits} créditos al mes por {price}",
+    "proOfferCta": "Ver {plan}"
   },
   "BuyButton": {
     "failed": "No hemos podido abrir el pago. Inténtalo de nuevo.",

@@ -1177,7 +1177,9 @@
     "range": "Choose between {min} and {max} credits",
     "buyAmount": "Buy {credits} credits",
     "buy": "Buy credits",
-    "planRate": "Top-ups at your {plan} rate"
+    "planRate": "Top-ups at your {plan} rate",
+    "proOffer": "{plan}: {credits} credits a month for {price}",
+    "proOfferCta": "See {plan}"
   },
   "BuyButton": {
     "failed": "We couldn’t open checkout. Try again.",

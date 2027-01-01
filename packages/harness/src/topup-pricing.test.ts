@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { topupAmountCents, topupPricing } from './pricing';
+import { displayPricing, proOfferFor, topupAmountCents, topupPricing } from './pricing';
 
 describe('top-up rate selection and whole-pack rounding', () => {
   it.each(['usd', 'eur'] as const)('keeps PAYG unchanged in %s', (currency) => {
@@ -48,4 +48,16 @@ describe('top-up rate selection and whole-pack rounding', () => {
     expect(topupAmountCents(500, pro)).toBe(445);
     expect(topupAmountCents(100000, pro)).toBe(89091);
   });
+});
+
+it('offers Pro only when a month of it costs no more than the pack, in both currencies', () => {
+  for (const currency of ['usd', 'eur'] as const) {
+    const rate = topupPricing(null, 'control', currency);
+    const { pro } = displayPricing('control', currency).plans;
+    const same = pro.priceCents / rate.priceCents;
+    expect(proOfferFor(same, rate)).toEqual(pro);
+    expect(proOfferFor(same - 1, rate)).toBeNull();
+  }
+  const subscriber = topupPricing({ status: 'active', plan: 'pro', variant: 'control' });
+  expect(proOfferFor(50_000, subscriber)).toBeNull();
 });
