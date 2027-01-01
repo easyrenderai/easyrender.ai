@@ -100,8 +100,8 @@
     "intro": {
       "eyebrow": "Vom Foto zu 3D",
       "title": "Was ist Easy Render?",
-      "body": "Verwandle ein Foto von einem Produkt, einem Möbelstück oder einer Gebäudefassade in ein 3D-Modell. Prüfe zuerst die kostenlose Vorschau aus mehreren Blickwinkeln. Wenn sie passt, erstelle ein 3D-Modell, das du drehen und als GLB oder USDZ herunterladen kannst.",
-      "scope": "Ganze Räume modelliert es nicht, und Maße erfindet es auch nicht. Du bekommst die Datei und entscheidest selbst, ob sie gut genug ist.",
+      "body": "Easy Render ist eine Web-App, die aus einem einzigen Foto eines Objekts ein 3D-Modell mit Texturen macht. Nutze es, um online zu verkaufen, Räume einzurichten, Spiele zu entwickeln oder ein Stück per AR bei dir zu Hause anzusehen.",
+      "facts": "Das Objekt aus mehreren Blickwinkeln zu sehen ist kostenlos: Du brauchst nur ein kostenloses Konto, keine Karte. Ein fertiges Modell in Standardqualität kostet {price} in Credits, ganz ohne Abo. Du lädst es als GLB, USDZ, OBJ, FBX oder BLEND herunter.",
       "primaryCta": "Foto hochladen",
       "secondaryCta": "Galerie ansehen"
     },
@@ -242,7 +242,7 @@
         },
         "formats": {
           "q": "In welchen Formaten kann ich das Modell herunterladen?",
-          "a": "In zwei Formaten: als texturierte GLB-Datei für das Web und die meisten 3D-Programme und als USDZ-Datei für Apple-Geräte. Das Modell übernimmt Form und Materialien. Gibst du die echte Breite, Tiefe oder Höhe an, nutzen beide Dateien und AR diese Originalgröße."
+          "a": "In fünf: als GLB mit Texturen für Web, Spiele und die meisten 3D-Programme, als USDZ für Apple-Geräte und als OBJ, FBX oder BLEND, wenn du das Modell in anderer 3D-Software weiterbearbeiten willst. Alle sind beim Modell dabei, ohne Aufpreis. Gibst du die echte Breite, Tiefe oder Höhe an, nutzen alle Dateien und AR diese Größe."
         },
         "ar": {
           "q": "Kann ich mir das Modell bei mir zu Hause ansehen?",
@@ -2816,6 +2816,33 @@
         "title": "3D-Modell erstellen",
         "body": "Derselbe Tisch, jetzt in 3D: zum Drehen, Herunterladen und Verwenden in deinen Projekten.",
         "alt": "3D-Modell des Holztischs, erstellt aus dem Foto im ersten Schritt"
+      }
+    },
+    "facts": {
+      "title": "Das Wichtigste auf einen Blick",
+      "need": {
+        "label": "Was du brauchst",
+        "value": "Ein Foto, auf dem das ganze Objekt zu sehen ist, als JPG, PNG, WebP oder AVIF."
+      },
+      "free": {
+        "label": "Was kostenlos ist",
+        "value": "Das Objekt aus mehreren Blickwinkeln ansehen, mit kostenlosem Konto und ohne Karte."
+      },
+      "price": {
+        "label": "Preis pro Modell",
+        "value": "{price} in Standardqualität ({credits} Credits), ohne Abo."
+      },
+      "minimum": {
+        "label": "Mindestkauf",
+        "value": "{pack} in Credits, die nicht verfallen."
+      },
+      "files": {
+        "label": "Dateien",
+        "value": "GLB, USDZ, OBJ, FBX und BLEND."
+      },
+      "audience": {
+        "label": "Für wen",
+        "value": "Für alle, die ein echtes Objekt in 3D haben möchten: um online zu verkaufen, Räume einzurichten, ein Spiel zu entwickeln oder es in AR zu sehen."
       }
     },
     "photo": {

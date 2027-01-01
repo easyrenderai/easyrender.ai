@@ -100,8 +100,8 @@
     "intro": {
       "eyebrow": "Foto em 3D",
       "title": "O que é o Easy Render?",
-      "body": "Transforma a fotografia de um produto, de um móvel ou de uma fachada num modelo 3D. Revê primeiro a pré-visualização grátis de vários ângulos. Se o resultado te convencer, cria um modelo 3D que podes rodar e descarregar em GLB ou USDZ.",
-      "scope": "Não modela divisões inteiras nem inventa medidas. Recebes o ficheiro e decides tu se vale a pena ficar com ele.",
+      "body": "O Easy Render é uma aplicação web que transforma uma só fotografia de um objeto num modelo 3D com texturas. Serve para venderes online, decorares interiores, criares um jogo ou veres uma peça em tua casa com realidade aumentada.",
+      "facts": "Ver o objeto de vários ângulos é grátis: só precisas de uma conta grátis, sem cartão. O modelo pronto, em qualidade Padrão, custa {price} em créditos e não precisas de subscrição. Descarrega-o em GLB, USDZ, OBJ, FBX ou BLEND.",
       "primaryCta": "Carregar uma fotografia",
       "secondaryCta": "Ver a galeria"
     },
@@ -242,7 +242,7 @@
         },
         "formats": {
           "q": "Em que formatos posso descarregar?",
-          "a": "Em dois: GLB com texturas, para a web e para a maioria dos programas 3D, e USDZ, para dispositivos Apple. O modelo mantém a forma e os materiais. Se indicares a largura, a profundidade ou a altura reais, os dois ficheiros e o AR usam esse tamanho real."
+          "a": "Em cinco: GLB com texturas, para a web, os jogos e a maioria dos programas 3D; USDZ, para dispositivos Apple; e OBJ, FBX ou BLEND, para continuares a trabalhar o modelo noutros programas 3D. Estão todos incluídos com o modelo, sem custos extra. Se indicares a largura, a profundidade ou a altura reais, todos os ficheiros e o AR usam esse tamanho."
         },
         "ar": {
           "q": "Posso ver o modelo na minha casa?",
@@ -2816,6 +2816,33 @@
         "title": "Cria o modelo 3D",
         "body": "A mesma mesa, agora em 3D: podes rodá-la, descarregá-la e usá-la nos teus projetos.",
         "alt": "Modelo 3D da mesa de madeira, criado a partir da foto do primeiro passo"
+      }
+    },
+    "facts": {
+      "title": "O essencial",
+      "need": {
+        "label": "Do que precisas",
+        "value": "Uma foto em que se veja o objeto inteiro, em JPG, PNG, WebP ou AVIF."
+      },
+      "free": {
+        "label": "O que é grátis",
+        "value": "Ver o objeto de vários ângulos, com uma conta grátis e sem cartão."
+      },
+      "price": {
+        "label": "Preço de um modelo",
+        "value": "{price} em qualidade Padrão ({credits} créditos), sem subscrição."
+      },
+      "minimum": {
+        "label": "Compra mínima",
+        "value": "{pack} em créditos, que não expiram."
+      },
+      "files": {
+        "label": "Ficheiros",
+        "value": "GLB, USDZ, OBJ, FBX e BLEND."
+      },
+      "audience": {
+        "label": "Para quem é",
+        "value": "Para quem quer um objeto real em 3D: para vender online, decorar interiores, criar um jogo ou vê-lo em realidade aumentada."
       }
     },
     "photo": {

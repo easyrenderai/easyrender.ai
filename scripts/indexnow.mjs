@@ -11,8 +11,9 @@ import { fileURLToPath } from 'node:url';
  *   node scripts/indexnow.mjs             send the URLs changed in the last 3 days
  *   node scripts/indexnow.mjs --all       send every URL in the sitemaps
  *
- * lastmod is the date written in a guide or comparison, never a build date. Registry pages (home,
- * pricing, product pages) have none, so only --all sends them. Protocol: https://www.indexnow.org.
+ * lastmod is the date written in a guide, a comparison or the route registry (`updated` in
+ * apps/web/lib/seo/routes.ts for the home, pricing and product pages), never a build date. A page
+ * with no date is only sent by --all. Protocol: https://www.indexnow.org.
  */
 
 export const SITE = 'https://easyrender.ai';

@@ -1,3 +1,12 @@
+import { MODEL_EXPORT_FORMATS } from '@easyrender/core';
+import {
+  CREDIT_USD,
+  PAYG,
+  PRO_PLAN,
+  RENDER_CREDITS,
+  topupAmountCents,
+  topupPricing,
+} from '@easyrender/harness';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { LOCALES } from '@/i18n/config';
 import { FAQ_KEYS } from '@/lib/faq';
@@ -13,7 +22,7 @@ import { DISALLOWED_PREFIXES } from './routes';
 import { absoluteUrl, SITE_URL } from './site';
 import { localeEntries } from './sitemap';
 
-// llms.txt has to say what the sitemaps say and what claims.md allows, nothing more.
+// llms.txt has to say what the sitemaps say and what the product does today, nothing more.
 
 // Mirror the production route's parsed article cache when traversing the published corpus.
 vi.stubEnv('NODE_ENV', 'production');
@@ -49,8 +58,6 @@ const AGENT_URLS = [
 // are allowed, so these match the promise, not the word.
 const FORBIDDEN = [
   /\bSTL\b/,
-  /\bOBJ\b/,
-  /\bFBX\b/,
   /3D[- ]print/i,
   /impresi[oó]n 3D/i,
   /\b(true|real)[- ]to[- ]size\b/i,
@@ -145,11 +152,39 @@ describe('llms.txt', () => {
   });
 
   it('describes the product within claims.md', () => {
-    expect(text).toContain('GLB and USDZ');
     expect(text).toMatch(/angle sheet/);
     expect(text).toMatch(/Quick Look/);
     expect(text).not.toMatch(/coming soon/i);
     for (const pattern of FORBIDDEN) expect(text, String(pattern)).not.toMatch(pattern);
+  });
+
+  it('names every format the owner of a model can download', () => {
+    const downloads = text.split('\n').find((line) => line.startsWith('- Downloads:')) ?? '';
+    for (const format of ['glb', 'usdz', ...MODEL_EXPORT_FORMATS])
+      expect(downloads).toContain(format.toUpperCase());
+  });
+
+  it('says models are private by default, wherever they are made', () => {
+    expect(text).toContain('models are private by default');
+    expect(text).not.toMatch(/public gallery by default/i);
+  });
+
+  it('says how to connect an agent and which products are not this one', () => {
+    expect(text).toMatch(/signing in with your Easy Render account \(OAuth\) or with an API key/);
+    expect(text).toContain('not affiliated with easyrender.com or easyrender.app');
+  });
+
+  it('quotes the price of a model, the smallest purchase and the top-ups from the harness', () => {
+    const usd = (value: number) => `$${value.toFixed(2)}`;
+    const pack = PAYG.presets[0] as number;
+    const rate = topupPricing({ status: 'active', plan: 'pro', variant: 'control' });
+    const topup = topupAmountCents(pack, rate) / 100;
+    expect(text).toContain(`${RENDER_CREDITS} credits (${usd(RENDER_CREDITS * CREDIT_USD)})`);
+    expect(text).toContain(`from ${PAYG.min} credits (${usd(PAYG.min * CREDIT_USD)})`);
+    expect(text).toContain(`Pro ${usd(topup)}, pay as you go ${usd(pack * CREDIT_USD)}`);
+    // The subscriber rate is the plan's own, below pay as you go.
+    expect(topup / pack).toBeCloseTo(PRO_PLAN.priceCents / 100 / PRO_PLAN.monthlyCredits, 4);
+    expect(text).not.toMatch(/top up at the displayed pay-as-you-go rate/);
   });
 
   it('offers one monthly plan and explicitly describes subscriber top-ups', () => {
@@ -219,6 +254,14 @@ describe('the home FAQ copy', () => {
         expect(items[key]?.q, key).toBeTruthy();
         expect(items[key]?.a, key).toBeTruthy();
       }
+    }
+  });
+
+  it('names every download format in the formats answer and the home intro', () => {
+    for (const [locale, messages] of Object.entries(MESSAGES)) {
+      for (const copy of [messages.Landing.faq.items.formats.a, messages.Home.intro.facts])
+        for (const format of ['glb', 'usdz', ...MODEL_EXPORT_FORMATS])
+          expect(copy, locale).toContain(format.toUpperCase());
     }
   });
 

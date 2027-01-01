@@ -3,6 +3,7 @@ import en from '@/messages/en.json';
 import {
   article,
   breadcrumbList,
+  comparison,
   faqPage,
   organization,
   softwareApplication,
@@ -165,6 +166,46 @@ describe('guide structured data', () => {
     });
     expect(node.dateModified).toBe('2026-11-23T00:00:00.000Z');
   });
+});
+
+describe('comparison structured data', () => {
+  const page = {
+    locale: 'en',
+    title: 'Meshy alternatives',
+    description: 'Which one to use.',
+    path: '/compare/meshy',
+  } as const;
+
+  it('carries the author and the last change the file states', () => {
+    const author = {
+      name: 'Jorge Rodríguez',
+      type: 'Person',
+      url: '/authors/jorge-rodriguez',
+    } as const;
+    expect(comparison({ ...page, updated: '2026-11-16', author })).toMatchObject({
+      '@type': 'Article',
+      '@id': `${SITE_URL}/compare/meshy#article`,
+      dateModified: '2026-11-16',
+      author: {
+        '@type': 'Person',
+        name: 'Jorge Rodríguez',
+        url: `${SITE_URL}/authors/jorge-rodriguez`,
+      },
+    });
+  });
+
+  it('invents neither when the file has none', () => {
+    const node = comparison(page);
+    expect(node).not.toHaveProperty('author');
+    expect(node).not.toHaveProperty('dateModified');
+    expect(node).not.toHaveProperty('datePublished');
+  });
+});
+
+it('tells this Easy Render from the products with the same name', () => {
+  const { disambiguatingDescription } = organization();
+  expect(disambiguatingDescription).toContain('easyrender.com');
+  expect(disambiguatingDescription).toContain('easyrender.app');
 });
 
 it('advertises only PAYG and Pro priced offers in either experiment arm', () => {

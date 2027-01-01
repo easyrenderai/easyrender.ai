@@ -100,8 +100,8 @@
     "intro": {
       "eyebrow": "Image vers 3D",
       "title": "Qu'est-ce qu'Easy Render ?",
-      "body": "Transforme une photo de produit, de meuble ou de façade en modèle 3D. Examine d’abord l’aperçu gratuit sous différents angles. Si le résultat te convient, crée un modèle 3D à faire pivoter et à télécharger au format GLB ou USDZ.",
-      "scope": "Easy Render modélise un objet à la fois. Le modèle n’est pas à l’échelle réelle.",
+      "body": "Easy Render est une application web qui transforme une seule photo d’un objet en modèle 3D texturé. Elle te sert à vendre en ligne, à aménager un intérieur, à créer un jeu ou à voir une pièce chez toi en réalité augmentée.",
+      "facts": "Voir l’objet sous plusieurs angles est gratuit : il te faut juste un compte gratuit, sans carte. Le modèle terminé, en qualité Standard, coûte {price} en crédits, sans abonnement. Télécharge-le en GLB, USDZ, OBJ, FBX ou BLEND.",
       "primaryCta": "Importer une photo",
       "secondaryCta": "Voir la galerie"
     },
@@ -242,7 +242,7 @@
         },
         "formats": {
           "q": "Quels formats puis-je télécharger ?",
-          "a": "Deux : un GLB texturé, pour le web et la plupart des logiciels 3D, et un USDZ, pour les appareils Apple. Le modèle conserve sa forme et ses matières. Si tu indiques la largeur, la profondeur ou la hauteur réelles, les deux fichiers et l’AR utilisent cette taille réelle."
+          "a": "Cinq : un GLB texturé, pour le web, les jeux et la plupart des logiciels 3D ; un USDZ, pour les appareils Apple ; et OBJ, FBX ou BLEND, pour continuer à travailler ton modèle dans d’autres logiciels 3D. Tous sont inclus avec le modèle, sans supplément. Si tu indiques la largeur, la profondeur ou la hauteur réelles, tous les fichiers et l’AR utilisent cette taille."
         },
         "ar": {
           "q": "Puis-je voir le modèle chez moi ?",
@@ -2816,6 +2816,33 @@
         "title": "Crée le modèle 3D",
         "body": "La même table, maintenant en 3D : à faire tourner, à télécharger et à utiliser dans tes projets.",
         "alt": "Modèle 3D de la table en bois, créé à partir de la photo de la première étape"
+      }
+    },
+    "facts": {
+      "title": "L’essentiel",
+      "need": {
+        "label": "Ce qu’il te faut",
+        "value": "Une photo où l’on voit l’objet en entier, en JPG, PNG, WebP ou AVIF."
+      },
+      "free": {
+        "label": "Ce qui est gratuit",
+        "value": "Voir l’objet sous plusieurs angles, avec un compte gratuit et sans carte."
+      },
+      "price": {
+        "label": "Prix d’un modèle",
+        "value": "{price} en qualité Standard ({credits} crédits), sans abonnement."
+      },
+      "minimum": {
+        "label": "Achat minimum",
+        "value": "{pack} de crédits, qui n’expirent pas."
+      },
+      "files": {
+        "label": "Fichiers",
+        "value": "GLB, USDZ, OBJ, FBX et BLEND."
+      },
+      "audience": {
+        "label": "Pour qui",
+        "value": "Pour tous ceux qui veulent un objet réel en 3D : pour vendre en ligne, aménager un intérieur, créer un jeu ou le voir en réalité augmentée."
       }
     },
     "photo": {

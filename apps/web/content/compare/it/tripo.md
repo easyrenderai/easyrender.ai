@@ -4,6 +4,7 @@ group: compare-tripo
 title: "4 alternative a Tripo: prezzi e test 3D"
 description: "Serve un export Tripo utilizzabile? Confronta 4 alternative per download, dettagli e costo, con tabelle e risultati GLB reali."
 date: 2026-11-15
+updated: 2026-12-04
 keyword: "alternative a Tripo"
 author: Jorge Rodríguez
 authorType: person
