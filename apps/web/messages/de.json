@@ -2614,7 +2614,7 @@
     },
     "privacy": {
       "title": "Datenschutzerklärung",
-      "updated": "Zuletzt aktualisiert: 30. Dezember 2026",
+      "updated": "Zuletzt aktualisiert: 1. Januar 2027",
       "metaTitle": "Datenschutzerklärung · Easy Render",
       "metaDescription": "Datenschutzerklärung — easyrender.ai. Der folgende Rechtstext ist auf Englisch verfügbar.",
       "intro": "This policy explains how easyrender.ai handles personal data when you use our website, apps, API and MCP tools to turn a photo into a 3D model. MRRAMOS INMUEBLES SL, the Spanish company identified above, is the data controller. Applicable data protection laws include the EU General Data Protection Regulation (GDPR), Spanish Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights (LOPDGDD) and, where applicable to UK users, the UK GDPR. Contact info@easyrender.ai about privacy or your rights.",
@@ -2633,7 +2633,7 @@
         },
         "providers": {
           "title": "4. Service providers and other recipients",
-          "body": "We use Vercel for hosting, AWS for account and application data (Amazon RDS) and for file storage and delivery (S3 and CloudFront), Neon for an earlier copy of account and application data, Better Auth software and its hosted dashboard for authentication administration, Stripe for payments and subscriptions, Resend for sending email, Replicate and the AI model providers used by the rendering pipeline for image and model processing, PostHog EU for product measurement, Google Analytics 4 for optional analytics, and Sentry for error monitoring where enabled. Google also receives authentication data if you choose Google sign-in. Providers receive the data needed for their role and act as processors where applicable; payment and identity providers may also act as independent controllers for their own legal or security purposes. We may disclose necessary information to professional advisers, authorities when legally required, or a successor in a business transfer subject to applicable safeguards. We do not sell personal data."
+          "body": "We use Vercel for hosting, AWS for account and application data (Amazon RDS) and for file storage and delivery (S3 and CloudFront), Neon for an earlier copy of account and application data, Better Auth software and its hosted dashboard for authentication administration, Stripe for payments and subscriptions, Resend for sending and receiving email, Replicate and the AI model providers used by the rendering pipeline for image and model processing, PostHog EU for product measurement, Google Analytics 4 for optional analytics, and Sentry for error monitoring where enabled. Google also receives authentication data if you choose Google sign-in. Providers receive the data needed for their role and act as processors where applicable; payment and identity providers may also act as independent controllers for their own legal or security purposes. We may disclose necessary information to professional advisers, authorities when legally required, or a successor in a business transfer subject to applicable safeguards. We do not sell personal data."
         },
         "transfers": {
           "title": "5. International transfers",
