@@ -1,0 +1,46 @@
+# apps/web as a container (issue #41). Build from the repo root:
+#   docker build -f apps/web/Dockerfile -t easyrender-web .
+# No secret is needed to build, and none may be passed as a build argument: build arguments stay
+# readable in the image. Everything private is read from the environment when the container runs.
+FROM oven/bun:1.4.2 AS bun
+
+FROM node:24-bookworm-slim AS build
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx
+WORKDIR /app
+ENV HUSKY=0 NEXT_TELEMETRY_DISABLED=1
+
+# packages/ comes whole: installing generates the Prisma client from packages/db/prisma.
+COPY package.json bun.lock ./
+COPY packages ./packages
+COPY apps/web/package.json ./apps/web/package.json
+RUN bun install --frozen-lockfile
+
+# The downloadable store plugins are zipped from plugins/ at build time (lib/plugin-zip.ts).
+COPY plugins ./plugins
+COPY apps/web ./apps/web
+
+# These ship to the browser, so they are public and fixed at build time.
+ARG NEXT_PUBLIC_SENTRY_DSN=
+ARG NEXT_PUBLIC_POSTHOG_KEY=
+ARG NEXT_PUBLIC_POSTHOG_HOST=https://eu.i.posthog.com
+ARG NEXT_PUBLIC_GA_MEASUREMENT_ID=
+ENV NEXT_PUBLIC_SENTRY_DSN=$NEXT_PUBLIC_SENTRY_DSN \
+    NEXT_PUBLIC_POSTHOG_KEY=$NEXT_PUBLIC_POSTHOG_KEY \
+    NEXT_PUBLIC_POSTHOG_HOST=$NEXT_PUBLIC_POSTHOG_HOST \
+    NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID \
+    NEXT_STANDALONE=1
+RUN cd apps/web && node --run build
+
+FROM node:24-bookworm-slim
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
+WORKDIR /app
+# Owned by the runtime user: Next.js rewrites the hourly pages under .next while it runs.
+COPY --from=build --chown=node:node /app/apps/web/.next/standalone ./
+COPY --from=build --chown=node:node /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=build --chown=node:node /app/apps/web/public ./apps/web/public
+USER node
+WORKDIR /app/apps/web
+EXPOSE 3000
+# node is process 1, so a stop signal reaches Next.js and it finishes open requests and after() work.
+CMD ["node", "server.js"]

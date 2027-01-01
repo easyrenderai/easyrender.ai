@@ -1,0 +1,101 @@
+name: Web container
+
+# Builds apps/web as the container that will run on AWS (issue #41), starts it with an empty
+# throwaway database and runs the production smoke against it. It pushes nothing and deploys
+# nothing: production still ships through release.yml.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/web/**"
+      - "packages/**"
+      - "plugins/**"
+      - "package.json"
+      - "bun.lock"
+      - "scripts/prod-smoke.mjs"
+      - ".github/workflows/web-container.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-container-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    name: Build and smoke
+    # Arm, like the AWS service: native modules (sharp) are built for the machine that runs them.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: easyrender
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/easyrender
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker build -f apps/web/Dockerfile -t easyrender-web .
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.2
+      - name: Create the schema
+        run: |
+          bun install --frozen-lockfile
+          bun run --cwd packages/db db:push
+      - name: Start it with the memory it will have in production
+        run: |
+          docker run -d --name web --network host --memory 2g --cpus 1 \
+            -e DATABASE_URL \
+            -e APP_URL=http://localhost:3000 \
+            -e BETTER_AUTH_URL=http://localhost:3000 \
+            -e BETTER_AUTH_SECRET="$(openssl rand -hex 32)" \
+            easyrender-web
+          for attempt in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:3000/api/openapi.json && exit 0
+            sleep 1
+          done
+          echo "::error::The container did not answer within 30 seconds."
+          exit 1
+      - name: Production smoke
+        env:
+          PRODUCTION_URL: http://localhost:3000
+        run: node scripts/prod-smoke.mjs
+      # 404 needs a real query: a server that cannot read its database answers 500.
+      - name: It reads the database, the content files and the image library
+        run: |
+          expect() {
+            status="$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000$2")"
+            echo "$2 -> ${status}"
+            [ "${status}" = "$1" ] || { echo "::error::$2 answered ${status}, expected $1"; exit 1; }
+          }
+          expect 404 /embed/smoke-no-such-model
+          expect 200 /learn
+          expect 200 /es
+          expect 200 /sitemap.xml
+          expect 200 "/_next/image?url=%2Fshowcase%2Farmchair.jpg&w=640&q=75"
+      - name: It stops cleanly
+        run: |
+          docker stop -t 30 web
+          code="$(docker inspect web --format '{{.State.ExitCode}}')"
+          echo "exit code ${code}"
+          # 137 means it ignored the stop signal and was killed, which would cut off open requests.
+          [ "${code}" != "137" ]
+      - name: Logs and size
+        if: always()
+        run: |
+          docker logs web 2>&1 | tail -n 60 || true
+          docker image inspect easyrender-web --format 'Image size: {{.Size}} bytes'
