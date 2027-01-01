@@ -16,6 +16,7 @@ import {
   livePaths,
   ROUTE_KEYS,
   ROUTES,
+  updatedOn,
 } from './routes';
 import { absoluteUrl, SITE_URL } from './site';
 
@@ -58,8 +59,10 @@ export function localeEntries(locale: Locale, now: Date = new Date()): SitemapEn
     const posts = key === 'blog' ? listPosts(locale, now) : [];
     const comparisons =
       key === 'compare' && isComparePublished(locale) ? listComparePages(locale, now) : [];
+    const updated = updatedOn(key, locale);
     // Publication order is not update order: editing an older guide changes the hub too.
     const lastModified = [
+      ...(updated ? [updated] : []),
       ...posts.map(modifiedDate),
       ...comparisons.flatMap((page) => (page.updated ? [page.updated] : [])),
     ]

@@ -40,6 +40,12 @@ describe('published editorial navigation', () => {
       sameAs: expect.arrayContaining(['https://github.com/easyrenderai']),
     });
   });
+
+  it('only claims public pages the README already links', () => {
+    const readme = readFileSync(join(process.cwd(), '../../README.md'), 'utf8');
+    const { sameAs } = organization() as { sameAs: string[] };
+    for (const url of sameAs) expect(readme, url).toContain(url);
+  });
   it('every comparison link resolves to a real localized comparison', () => {
     const comparisons = LOCALES.flatMap((locale) => readComparePages(locale));
     const paths = new Set(comparisons.map((page) => page.path));

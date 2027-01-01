@@ -28,6 +28,14 @@ export type RouteEntry = {
   review?: readonly Locale[];
   priority: number;
   changeFrequency: ChangeFrequency;
+  /**
+   * The day (YYYY-MM-DD) the page last changed for a reader: its words, its figures or its links.
+   * One date, or one per locale when a translation changed on its own. It is the sitemap's
+   * lastmod, which is what the daily IndexNow job announces, so change it in the PR that changes
+   * the page and never write a date that is not true. The guides and comparisons hubs have none:
+   * theirs is the newest page they list.
+   */
+  updated?: string | Partial<Record<Locale, string>>;
 };
 
 export const ROUTES = {
@@ -43,6 +51,14 @@ export const ROUTES = {
     published: LOCALES,
     priority: 0.4,
     changeFrequency: 'monthly',
+    updated: {
+      en: '2026-11-17',
+      es: '2026-11-17',
+      de: '2026-12-04',
+      fr: '2026-12-28',
+      it: '2026-11-17',
+      pt: '2026-11-17',
+    },
   },
   home: {
     paths: { en: '/', es: '/es', de: '/de', fr: '/fr', it: '/it', pt: '/pt' },
@@ -51,6 +67,7 @@ export const ROUTES = {
     published: ['en', 'es', 'de', 'fr', 'it', 'pt'],
     priority: 1,
     changeFrequency: 'weekly',
+    updated: '2027-01-01',
   },
   blog: {
     paths: {
@@ -77,6 +94,7 @@ export const ROUTES = {
     published: LOCALES,
     priority: 0.8,
     changeFrequency: 'monthly',
+    updated: '2026-12-28',
   },
   mcp: {
     paths: {
@@ -90,6 +108,7 @@ export const ROUTES = {
     published: ['en', 'es'],
     priority: 0.8,
     changeFrequency: 'monthly',
+    updated: '2026-12-28',
   },
   // Marketing content lives outside /api/, which is reserved for HTTP handlers.
   api: {
@@ -104,6 +123,7 @@ export const ROUTES = {
     published: ['en', 'es'],
     priority: 0.8,
     changeFrequency: 'monthly',
+    updated: '2026-12-28',
   },
   // The tool page for "image to 3D" searches: the uploader of /try, on a page that can be indexed.
   // Written in six languages; the other four wait for reviewed copy.
@@ -119,6 +139,7 @@ export const ROUTES = {
     published: ['en', 'es'],
     priority: 0.9,
     changeFrequency: 'monthly',
+    updated: '2027-01-01',
   },
   // The store plugins: Shopify, WooCommerce, PrestaShop and the two-line button for any other
   // platform. /shopify is taken by the app that runs inside the Shopify admin, so this is the
@@ -135,6 +156,7 @@ export const ROUTES = {
     published: ['en', 'es'],
     priority: 0.8,
     changeFrequency: 'monthly',
+    updated: '2026-12-28',
   },
   // The free tool: drop a 3D file and look at it in the browser. Nothing is uploaded, so it needs
   // no account and no credits. Open in English and Spanish; the other four wait for reviewed copy.
@@ -150,6 +172,7 @@ export const ROUTES = {
     published: ['en', 'es'],
     priority: 0.8,
     changeFrequency: 'monthly',
+    updated: '2026-12-28',
   },
   // The viewer's sibling: the same stage, read as a converter. It writes the open model as GLB,
   // GLTF, OBJ, STL, PLY or USDZ in the browser.
@@ -165,6 +188,7 @@ export const ROUTES = {
     published: ['en', 'es'],
     priority: 0.8,
     changeFrequency: 'monthly',
+    updated: '2026-12-28',
   },
   // What runs under the product, and how it is checked. Open in English and Spanish like the
   // pricing and guides; the other four wait for reviewed copy. /evals stays out of the sitemap
@@ -182,6 +206,7 @@ export const ROUTES = {
     published: ['en', 'es'],
     priority: 0.7,
     changeFrequency: 'monthly',
+    updated: '2026-12-28',
   },
   evals: {
     paths: {
@@ -239,6 +264,7 @@ export const ROUTES = {
     published: ['en', 'es', 'de', 'fr', 'it', 'pt'],
     priority: 0.3,
     changeFrequency: 'yearly',
+    updated: '2026-12-30',
   },
   terms: {
     paths: {
@@ -252,6 +278,7 @@ export const ROUTES = {
     published: ['en', 'es', 'de', 'fr', 'it', 'pt'],
     priority: 0.3,
     changeFrequency: 'yearly',
+    updated: '2026-11-18',
   },
   cookies: {
     paths: {
@@ -265,6 +292,14 @@ export const ROUTES = {
     published: ['en', 'es', 'de', 'fr', 'it', 'pt'],
     priority: 0.3,
     changeFrequency: 'yearly',
+    updated: {
+      en: '2026-12-07',
+      es: '2026-12-07',
+      de: '2026-12-07',
+      fr: '2026-12-28',
+      it: '2026-12-07',
+      pt: '2026-12-07',
+    },
   },
   legal: {
     paths: {
@@ -297,6 +332,12 @@ export const DISALLOWED_PREFIXES = [
 
 export const isPublished = (key: RouteKey, locale: Locale): boolean =>
   (ROUTES[key].published as readonly Locale[]).includes(locale);
+
+/** The day a page last changed in a locale, when the registry states one. */
+export function updatedOn(key: RouteKey, locale: Locale): string | undefined {
+  const { updated } = ROUTES[key] as RouteEntry;
+  return typeof updated === 'string' ? updated : updated?.[locale];
+}
 
 /** True when a locale of a page is served for review only: 200, noindex, never listed. */
 export const isInReview = (key: RouteKey, locale: Locale): boolean =>

@@ -1,11 +1,12 @@
+import { MODEL_EXPORT_FORMATS } from '@easyrender/core';
 import { IMAGE_TO_3D_PATHS } from '@easyrender/core/upload-pages';
-import { displayPricing, RENDER_CREDITS } from '@easyrender/harness/pricing';
+import { type ChargeCurrency, displayPricing, RENDER_CREDITS } from '@easyrender/harness/pricing';
 import { createTranslator } from 'next-intl';
 import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { LOCALES, type Locale } from '@/i18n/config';
-import { formatMoney } from '@/lib/price-format';
+import { formatCount, formatMoney } from '@/lib/price-format';
 import { ROUTES } from '@/lib/seo/routes';
 import de from '@/messages/de.json';
 import en from '@/messages/en.json';
@@ -15,10 +16,15 @@ import itMessages from '@/messages/it.json';
 import pt from '@/messages/pt.json';
 
 const MESSAGES = { en, es, de, fr, it: itMessages, pt };
-const page = vi.hoisted((): { locale: Locale } => ({ locale: 'en' }));
+const page = vi.hoisted((): { locale: Locale; currency: ChargeCurrency } => ({
+  locale: 'en',
+  currency: 'eur',
+}));
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/pricing', () => ({ currentPricing: async () => displayPricing('control', 'eur') }));
+vi.mock('@/lib/pricing', () => ({
+  currentPricing: async () => displayPricing('control', page.currency),
+}));
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: () => {} }),
   usePathname: () => '/image-to-3d',
@@ -91,6 +97,26 @@ describe('the image-to-3D page', () => {
     expect(await render('en')).toContain(price);
     const copy = JSON.stringify(Object.values(MESSAGES).map((messages) => messages.ImageTo3d));
     expect(copy).not.toMatch(/[$€]\s?\d|\d\s?[$€]|\d+ (credits|créditos|crédits|crediti)/i);
+  });
+
+  it.each(
+    LOCALES.flatMap((locale) =>
+      (['usd', 'eur'] as const).map((currency) => ({ locale, currency })),
+    ),
+  )('$locale states the facts in a table, in $currency', async ({ locale, currency }) => {
+    page.currency = currency;
+    const html = await render(locale).finally(() => {
+      page.currency = 'eur';
+    });
+    const table = plain(html.match(/<table[\s\S]*?<\/table>/)?.[0] ?? '');
+    const { creditPrice, payg } = displayPricing('control', currency);
+    expect(table.match(/<th[^>]*scope="row"/g)).toHaveLength(6);
+    expect(table).toContain(formatMoney(locale, RENDER_CREDITS * creditPrice, currency));
+    expect(table).toContain(formatMoney(locale, payg.min * creditPrice, currency));
+    expect(table).toContain(formatCount(locale, RENDER_CREDITS));
+    for (const format of ['glb', 'usdz', ...MODEL_EXPORT_FORMATS])
+      expect(table).toContain(format.toUpperCase());
+    expect(table).not.toMatch(/\{\w+\}/);
   });
 
   it('describes in FAQPage exactly the questions and answers on the page', async () => {

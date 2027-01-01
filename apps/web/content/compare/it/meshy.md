@@ -4,6 +4,7 @@ group: compare-meshy
 title: "4 alternative a Meshy: prezzi e test 3D"
 description: "Paghi per modelli che scarti? Confronta 4 alternative a Meshy per costo, download e fedeltà al prodotto, con tabelle e risultati reali."
 date: 2026-11-15
+updated: 2026-12-04
 keyword: "alternative a Meshy"
 author: Jorge Rodríguez
 authorType: person

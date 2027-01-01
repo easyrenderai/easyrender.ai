@@ -100,8 +100,8 @@
     "intro": {
       "eyebrow": "Da foto a 3D",
       "title": "Che cos'è Easy Render?",
-      "body": "Trasforma la foto di un prodotto, di un mobile o di una facciata in un modello 3D. Controlla prima l’anteprima gratuita da più angolazioni. Se il risultato ti convince, crea un modello 3D da ruotare e scaricare in formato GLB o USDZ.",
-      "scope": "Non modella stanze intere e non inventa misure. Ricevi il file e decidi tu se tenerlo.",
+      "body": "Easy Render è un’app web che trasforma una sola foto di un oggetto in un modello 3D con texture. Ti serve per vendere online, progettare interni, creare un videogioco o vedere un pezzo a casa tua in realtà aumentata.",
+      "facts": "Vedere l’oggetto da più angolazioni è gratis: ti basta un account gratuito, senza carta. Il modello finito, in qualità Standard, costa {price} in crediti e non serve un abbonamento. Scaricalo in GLB, USDZ, OBJ, FBX o BLEND.",
       "primaryCta": "Carica una foto",
       "secondaryCta": "Guarda la galleria"
     },
@@ -242,7 +242,7 @@
         },
         "formats": {
           "q": "In quali formati posso scaricarlo?",
-          "a": "Due: GLB con texture, per il web e la maggior parte dei programmi 3D, e USDZ, per i dispositivi Apple. Il modello conserva forma e materiali. Se aggiungi larghezza, profondità o altezza reali, entrambi i file e l’AR usano quella grandezza reale."
+          "a": "In cinque: GLB con texture, per il web, i videogiochi e la maggior parte dei programmi 3D; USDZ, per i dispositivi Apple; e OBJ, FBX o BLEND, per continuare a lavorare sul modello in altri programmi 3D. Sono tutti inclusi con il modello, senza costi extra. Se aggiungi larghezza, profondità o altezza reali, tutti i file e l’AR usano quelle misure."
         },
         "ar": {
           "q": "Posso vedere il modello a casa mia?",
@@ -2814,6 +2814,33 @@
         "title": "Crea il modello 3D",
         "body": "Lo stesso tavolo, ora in 3D: puoi ruotarlo, scaricarlo e usarlo nei tuoi progetti.",
         "alt": "Modello 3D del tavolo di legno, creato dalla foto del primo passaggio"
+      }
+    },
+    "facts": {
+      "title": "In breve",
+      "need": {
+        "label": "Cosa ti serve",
+        "value": "Una foto in cui si vede l’oggetto intero, in JPG, PNG, WebP o AVIF."
+      },
+      "free": {
+        "label": "Cosa è gratis",
+        "value": "Vedere l’oggetto da più angolazioni, con un account gratuito e senza carta."
+      },
+      "price": {
+        "label": "Prezzo di un modello",
+        "value": "{price} in qualità Standard ({credits} crediti), senza abbonamento."
+      },
+      "minimum": {
+        "label": "Acquisto minimo",
+        "value": "{pack} in crediti, che non scadono."
+      },
+      "files": {
+        "label": "File",
+        "value": "GLB, USDZ, OBJ, FBX e BLEND."
+      },
+      "audience": {
+        "label": "Per chi è",
+        "value": "Per chi vuole un oggetto reale in 3D: per vendere online, progettare interni, creare un videogioco o vederlo in realtà aumentata."
       }
     },
     "photo": {

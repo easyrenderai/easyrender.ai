@@ -100,8 +100,8 @@
     "intro": {
       "eyebrow": "Photo to 3D",
       "title": "What is Easy Render?",
-      "body": "Turn a photo of a product, a piece of furniture or a building exterior into a 3D model. First, review a free preview from several angles. If it looks right, create a 3D model you can rotate and download in GLB and USDZ.",
-      "scope": "It does not model whole rooms. It does not invent measurements. You get the file; you decide if it is good enough to keep.",
+      "body": "Easy Render is a web app that turns one photo of an object into a textured 3D model. Use it to sell online, plan an interior, build a game or see a piece at home in AR.",
+      "facts": "Seeing the object from several angles is free: all you need is a free account, no card. A finished model in Standard quality costs {price} in credits, with no subscription. Download it as GLB, USDZ, OBJ, FBX or BLEND.",
       "primaryCta": "Upload a photo",
       "secondaryCta": "See models made from a photo"
     },
@@ -242,7 +242,7 @@
         },
         "formats": {
           "q": "Which file formats can I download?",
-          "a": "Two: a textured GLB, for the web and most 3D tools, and a USDZ, for Apple devices. The model keeps its shape and materials. Add the real width, depth or height and both files, and AR, use that true size."
+          "a": "Five: a textured GLB for the web, games and most 3D tools, a USDZ for Apple devices, and OBJ, FBX or BLEND to keep working on your model in other 3D software. They all come with the model, at no extra cost. Add the real width, depth or height and every file, and AR, uses that true size."
         },
         "ar": {
           "q": "Can I see the model in my room?",
@@ -3345,6 +3345,33 @@
         "title": "Build the 3D model",
         "body": "The same table, now a 3D file you can turn, download and use in your own projects.",
         "alt": "3D model of the wooden table, built from the photo in step one"
+      }
+    },
+    "facts": {
+      "title": "The essentials",
+      "need": {
+        "label": "What you need",
+        "value": "One photo that shows the whole object, as JPG, PNG, WebP or AVIF."
+      },
+      "free": {
+        "label": "What’s free",
+        "value": "Seeing the object from several angles, with a free account and no card."
+      },
+      "price": {
+        "label": "Price of a model",
+        "value": "{price} in Standard quality ({credits} credits), with no subscription."
+      },
+      "minimum": {
+        "label": "Minimum purchase",
+        "value": "{pack} in credits, which never expire."
+      },
+      "files": {
+        "label": "Files",
+        "value": "GLB, USDZ, OBJ, FBX and BLEND."
+      },
+      "audience": {
+        "label": "Who it’s for",
+        "value": "Anyone who wants a real object in 3D: to sell online, plan an interior, build a game or see it in AR."
       }
     },
     "photo": {

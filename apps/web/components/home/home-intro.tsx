@@ -1,19 +1,26 @@
+import { RENDER_CREDITS } from '@easyrender/harness';
 import { ArrowRight } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { SiteLink as Link } from '@/components/site-link';
 import { TryLink } from '@/components/try-link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { formatMoney } from '@/lib/price-format';
 import { TRY_HREF } from '@/lib/site-navigation';
 
 /**
- * The opening copy of the home, server rendered so it is in the HTML a crawler reads: what the
- * product does, and the two things it does not do. Says "no whole rooms" and "no measurements"
- * out loud, because the keyword research brings in 3D-printing and virtual-staging searches that
- * easyrender is not for (decisiones/claims.md).
+ * The opening copy of the home, server rendered so it is in the HTML a crawler reads and an
+ * assistant quotes: what Easy Render is and what it is for, then what is free, the price of a
+ * Standard model in the currency of the page, and the files. What it can model is in the FAQ.
  */
 export async function HomeIntro() {
-  const t = await getTranslations('Home.intro');
+  const { currentPricing } = await import('@/lib/pricing');
+  const [t, locale, { creditPrice, currency }] = await Promise.all([
+    getTranslations('Home.intro'),
+    getLocale(),
+    currentPricing(),
+  ]);
+  const price = formatMoney(locale, RENDER_CREDITS * creditPrice, currency);
   return (
     <section className="sec sec--center" id="what-it-does" aria-labelledby="what-it-does-title">
       <div className="sec__column space-y-5">
@@ -22,7 +29,7 @@ export async function HomeIntro() {
           {t('title')}
         </h2>
         <p className="text-lg leading-relaxed text-pretty">{t('body')}</p>
-        <p className="leading-relaxed text-muted-foreground text-pretty">{t('scope')}</p>
+        <p className="leading-relaxed text-muted-foreground text-pretty">{t('facts', { price })}</p>
         <div className="flex flex-wrap gap-3 pt-1">
           <Button size="lg" asChild>
             <TryLink href={TRY_HREF} placement="intro">

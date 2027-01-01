@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { LOCALES } from '@/i18n/config';
 import { NOINDEX_PREFIXES } from './noindex';
-import { ROUTES } from './routes';
+import { ROUTE_KEYS, ROUTES, type RouteEntry, updatedOn } from './routes';
 import { SITE_URL } from './site';
 import { localeEntries, localeSitemapXml, sitemapIndexXml, sitemapLocales } from './sitemap';
 
@@ -140,6 +140,37 @@ describe('the per-language sitemaps', () => {
     expect(localeEntries('en', ALL_WEEK_1_GUIDES_OUT).map((entry) => entry.path)).toContain(
       '/learn',
     );
+  });
+
+  it('dates every page, so the daily IndexNow job can announce its changes', () => {
+    const undated = LOCALES.flatMap((locale) => localeEntries(locale, NOW))
+      .filter((entry) => !entry.lastModified)
+      .map((entry) => entry.path);
+    expect(undated).toEqual([]);
+  });
+
+  it('prints the date the registry states, per language when a translation changed alone', () => {
+    const lastmod = (locale: (typeof LOCALES)[number], path: string) =>
+      localeSitemapXml(locale, NOW)
+        .split(`<loc>${SITE_URL}${path}</loc>`)[1]
+        ?.split('</url>')[0]
+        ?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    expect(lastmod('es', '/es/precios')).toBe(updatedOn('pricing', 'es'));
+    expect(lastmod('fr', ROUTES.author.paths.fr)).toBe(ROUTES.author.updated.fr);
+    expect(lastmod('en', ROUTES.author.paths.en)).toBe(ROUTES.author.updated.en);
+    expect(ROUTES.author.updated.fr).not.toBe(ROUTES.author.updated.en);
+  });
+
+  it('states real days: written as YYYY-MM-DD and never ahead of today', () => {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const key of ROUTE_KEYS) {
+      const { updated } = ROUTES[key] as RouteEntry;
+      const dates = typeof updated === 'string' ? [updated] : Object.values(updated ?? {});
+      for (const date of dates) {
+        expect(new Date(date).toISOString().slice(0, 10), key).toBe(date);
+        expect(date <= today, `${key} ${date}`).toBe(true);
+      }
+    }
   });
 
   it('never lists a noindex path', () => {

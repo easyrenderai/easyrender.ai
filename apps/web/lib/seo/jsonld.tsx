@@ -23,14 +23,19 @@ export function organization(): Thing {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
-    // Another company trades as easyrender.com. The domain and one sentence tell search and answer
-    // engines which Easy Render this is.
+    // Other products use the same name at easyrender.com and easyrender.app. The domain and one
+    // sentence tell search and answer engines which Easy Render this is.
     alternateName: 'easyrender.ai',
     disambiguatingDescription:
-      'Easy Render (easyrender.ai) turns a product photo into a 3D model and AR. Not affiliated with easyrender.com.',
+      'Easy Render (easyrender.ai) turns a product photo into a 3D model and AR. Not affiliated with easyrender.com or easyrender.app.',
     url: SITE_URL,
     logo: absoluteUrl('/icon.svg'),
-    sameAs: ['https://github.com/easyrenderai'],
+    // Our own public pages, the ones the README links.
+    sameAs: [
+      'https://github.com/easyrenderai',
+      'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.easyrenderai/easyrender',
+      'https://clawhub.ai/jorgerl02/skills/easyrender-image-to-3d',
+    ],
   };
 }
 
@@ -131,6 +136,56 @@ export function breadcrumbList(items: { name: string; path: string }[]): Thing {
   };
 }
 
+type ArticleAuthor = { name: string; type: 'Person' | 'Organization'; url?: string };
+type ArticleImage = { src: string; width: number; height: number };
+
+/** What a guide and a comparison share: everything but the dates and the byline. */
+function articleNode(
+  type: 'Article' | 'BlogPosting',
+  page: {
+    locale: Locale;
+    title: string;
+    description: string;
+    path: string;
+    keyword?: string;
+    image?: ArticleImage;
+  },
+): Thing {
+  const url = absoluteUrl(page.path);
+  const image = page.image ?? { src: OG_IMAGE, ...OG_IMAGE_SIZE };
+  return {
+    '@type': type,
+    '@id': `${url}#article`,
+    url,
+    headline: page.title,
+    description: page.description,
+    inLanguage: HTML_LANG[page.locale],
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    isPartOf: { '@id': WEBSITE_ID },
+    image: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(image.src),
+      width: image.width,
+      height: image.height,
+    },
+    ...(page.keyword ? { keywords: page.keyword } : {}),
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+}
+
+function authorNode(author: ArticleAuthor): Thing {
+  return {
+    '@type': author.type,
+    name: author.name,
+    url: author.url
+      ? /^https?:/.test(author.url)
+        ? author.url
+        : absoluteUrl(author.url)
+      : SITE_URL,
+    ...(author.type === 'Organization' ? { parentOrganization: { '@id': ORGANIZATION_ID } } : {}),
+  };
+}
+
 /**
  * A guide. BlogPosting, signed by its author: a named Person only when one has been agreed,
  * otherwise the easyrender team as an Organization. dateModified is never earlier than
@@ -144,42 +199,35 @@ export function article(post: {
   updated?: string;
   path: string;
   keyword?: string;
-  author?: { name: string; type: 'Person' | 'Organization'; url?: string };
-  image?: { src: string; width: number; height: number };
+  author?: ArticleAuthor;
+  image?: ArticleImage;
 }): Thing {
-  const url = absoluteUrl(post.path);
-  const image = post.image ?? { src: OG_IMAGE, ...OG_IMAGE_SIZE };
-  const author = post.author ?? { name: 'Easy Render team', type: 'Organization' as const };
-  const modified = post.updated && post.updated > post.date ? post.updated : post.date;
   return {
-    '@type': 'BlogPosting',
-    '@id': `${url}#article`,
-    url,
-    headline: post.title,
-    description: post.description,
-    inLanguage: HTML_LANG[post.locale],
+    ...articleNode('BlogPosting', post),
     datePublished: post.date,
-    dateModified: modified,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    isPartOf: { '@id': WEBSITE_ID },
-    image: {
-      '@type': 'ImageObject',
-      url: absoluteUrl(image.src),
-      width: image.width,
-      height: image.height,
-    },
-    ...(post.keyword ? { keywords: post.keyword } : {}),
-    author: {
-      '@type': author.type,
-      name: author.name,
-      url: author.url
-        ? /^https?:/.test(author.url)
-          ? author.url
-          : absoluteUrl(author.url)
-        : SITE_URL,
-      ...(author.type === 'Organization' ? { parentOrganization: { '@id': ORGANIZATION_ID } } : {}),
-    },
-    publisher: { '@id': ORGANIZATION_ID },
+    dateModified: post.updated && post.updated > post.date ? post.updated : post.date,
+    author: authorNode(post.author ?? { name: 'Easy Render team', type: 'Organization' }),
+  };
+}
+
+/**
+ * A comparison. An Article with the author and the last change its file states, the same two the
+ * page shows in its byline. A file that names no author, or no date, says nothing about it here.
+ */
+export function comparison(page: {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  keyword?: string;
+  updated?: string;
+  author?: ArticleAuthor;
+  image?: ArticleImage;
+}): Thing {
+  return {
+    ...articleNode('Article', page),
+    ...(page.updated ? { dateModified: page.updated } : {}),
+    ...(page.author ? { author: authorNode(page.author) } : {}),
   };
 }
 

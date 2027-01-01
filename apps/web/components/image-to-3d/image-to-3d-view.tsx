@@ -20,6 +20,7 @@ import { SiteLink as Link } from '@/components/site-link';
 import { StudioClosing } from '@/components/studio/proof';
 import { StudioShell } from '@/components/studio/shell';
 import { Button } from '@/components/ui/button';
+import { Table, TableBody, TableCell, TableHead, TableRow } from '@/components/ui/table';
 import type { Locale } from '@/i18n/config';
 import { postsByGroups } from '@/lib/blog/posts';
 import { MODEL_EXAMPLE } from '@/lib/marketing-examples';
@@ -47,6 +48,7 @@ const FILES: readonly { key: 'glb' | 'usdz' | 'ar'; icon: LucideIcon }[] = [
   { key: 'usdz', icon: Box },
   { key: 'ar', icon: Smartphone },
 ];
+const FACTS = ['need', 'free', 'price', 'minimum', 'files', 'audience'] as const;
 const FAQ_KEYS = ['free', 'one', 'what', 'blender', 'print', 'private'] as const;
 
 /** What a finished model and the smallest credit pack cost, in the currency of the page's pricing key. */
@@ -154,6 +156,26 @@ export async function ImageTo3dView({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section id="facts" title={t('facts.title')}>
+        <Table className="text-base">
+          <TableBody>
+            {FACTS.map((key) => (
+              <TableRow key={key} className="grid py-3 sm:table-row">
+                <TableHead
+                  scope="row"
+                  className="h-auto whitespace-normal px-0 py-1 align-top text-muted-foreground sm:w-56 sm:py-4"
+                >
+                  {t(`facts.${key}.label`)}
+                </TableHead>
+                <TableCell className="whitespace-normal px-0 py-1 align-top sm:py-4 sm:pl-4">
+                  {t(`facts.${key}.value`, prices)}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </Section>
 
       <Section id="photo" title={t('photo.title')} description={t('photo.description')}>

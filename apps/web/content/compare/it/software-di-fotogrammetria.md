@@ -4,6 +4,7 @@ group: compare-photogrammetry-software
 title: "Software di fotogrammetria o IA da una foto: quale usare"
 description: "Software di fotogrammetria e IA da una foto a confronto: RealityScan, Metashape, Meshroom, Polycam e Zephyr, foto richieste, prezzi e quando usarli."
 date: 2026-11-15
+updated: 2026-11-15
 keyword: software di fotogrammetria
 author: Jorge Rodríguez
 authorType: person

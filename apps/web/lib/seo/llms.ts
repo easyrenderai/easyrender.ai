@@ -4,6 +4,8 @@ import {
   PUBLIC_PLAN_IDS,
   RENDER_CREDITS,
   SUBSCRIPTION_PLANS,
+  topupAmountCents,
+  topupPricing,
 } from '@easyrender/harness';
 import type { Locale } from '@/i18n/config';
 import { type BlogPost, isLiveBlogLink, listPosts } from '@/lib/blog/posts';
@@ -26,9 +28,10 @@ import { localeEntries, sitemapLocales } from './sitemap';
 // indexable URLs: never the gallery, model pages, hub, ad landings, auth or the app, and a guide
 // appears on the day it is published, with no deploy. Agent entry points are listed separately.
 //
-// Every product statement here follows decisiones/claims.md: one photo, a free angle sheet, a 3D
-// model as GLB and USDZ, AR on a phone. The generated model is not measured: real size only
-// when the owner or the store gives it. No other formats, no timings, no own figures. Prices come from the harness, like the pricing page.
+// Every product statement here is what the code does today: one photo, a free angle sheet, a 3D
+// model as GLB and USDZ, its exports (MODEL_EXPORT_FORMATS in packages/core), AR on a phone. The
+// generated model is not measured: real size only when the owner or the store gives it. No
+// timings, no own figures. Prices come from the harness, like the pricing page.
 
 type FaqMessages = { Landing: { faq: { items: Record<string, { q: string; a: string }> } } };
 
@@ -180,21 +183,28 @@ function summary(): string[] {
     const plan = SUBSCRIPTION_PLANS[id];
     return `${plan.label} ${usd(plan.priceCents / 100)} for ${plan.monthlyCredits.toLocaleString('en-US')} credits`;
   }).join(', ');
+  // A subscriber buys extra credits at the rate of their plan, not at the pay-as-you-go one.
+  const topupPack = PAYG.presets[0] as number;
+  const topups = PUBLIC_PLAN_IDS.map((id) => {
+    const rate = topupPricing({ status: 'active', plan: id, variant: 'control' });
+    return `${SUBSCRIPTION_PLANS[id].label} ${usd(topupAmountCents(topupPack, rate) / 100)}`;
+  }).join(', ');
+  const credits = (value: number) => value.toLocaleString('en-US');
   return [
     `# ${SITE_NAME}`,
     '',
-    '> Easy Render (easyrender.ai, not affiliated with easyrender.com) turns one photo of an object into a 3D model. You upload a photo of a piece of furniture, a decor object or a building exterior, check a free angle sheet that shows the object from every side, and spend credits only if you want the finished 3D model, which downloads as GLB and USDZ.',
+    '> Easy Render (easyrender.ai, not affiliated with easyrender.com or easyrender.app) is a web app that turns one photo of an object into a textured 3D model, for selling online, interior design, games and AR. You upload a photo of a piece of furniture, a decor object or a building exterior, check a free angle sheet that shows the object from every side, and spend credits only if you want the finished 3D model, which downloads as GLB, USDZ, OBJ, FBX or BLEND.',
     '',
     'Key facts:',
     '',
     '- Input: one photo of a single object (furniture, decor, building exterior).',
-    '- Free step: an angle sheet that draws the object from every side, so you can check the shape before paying.',
-    `- Paid step: a finished, textured 3D model for ${RENDER_CREDITS} credits (${modelPrice}). Credits cost ${usd(CREDIT_USD)} each, from ${PAYG.min.toLocaleString('en-US')} credits; monthly plan: ${plans}. Enterprise offers custom volume pricing by contacting the team. Monthly subscribers can top up at the displayed pay-as-you-go rate from Credits without changing plans. Credits never expire. If a 3D build fails, its credits are refunded.`,
-    '- Downloads: GLB and USDZ.',
+    '- Free step: an angle sheet that draws the object from every side, so you can check the shape before paying. It needs a free account and no card.',
+    `- Paid step: a finished, textured 3D model in Standard quality for ${RENDER_CREDITS} credits (${modelPrice}). Credits cost ${usd(CREDIT_USD)} each, from ${credits(PAYG.min)} credits (${usd(PAYG.min * CREDIT_USD)}), with no subscription; monthly plan: ${plans}. Enterprise offers custom volume pricing by contacting the team. Monthly subscribers can buy extra credits at the rate of their plan, without changing plans (${credits(topupPack)} credits: ${topups}, pay as you go ${usd(topupPack * CREDIT_USD)}). Credits never expire. If a 3D build fails, its credits are refunded.`,
+    '- Downloads: the owner of a finished model gets a textured GLB and a USDZ, and can export it to OBJ (a ZIP with its materials and textures), FBX and BLEND for no extra credits. The REST API and MCP offer the same three exports.',
     '- Augmented reality: open the model in your room from a phone (iPhone and iPad through Quick Look, Android through Scene Viewer).',
     '- Limits: one object at a time, not whole interior rooms. The model keeps shape and materials; its size is approximate until the owner enters the real width, depth or height (or the store syncs them), and then the downloads and AR use that true size.',
-    '- Web-created models appear in the public gallery by default. New API and MCP renders are private unless explicitly shared.',
-    '- For agents: easyrender is also an MCP server, so Claude, Cursor, VS Code and other MCP clients can create models with an API key.',
+    '- Privacy: models are private by default, whether they are created on the web, over the REST API or over MCP. The owner can choose to list a finished model in the public gallery. Store integrations can share a model by link without listing it.',
+    '- For agents: easyrender is also an MCP server, so Claude, Cursor, VS Code and other MCP clients can create models. Connect by signing in with your Easy Render account (OAuth) or with an API key.',
     '',
   ];
 }

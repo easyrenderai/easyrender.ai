@@ -17,6 +17,7 @@ import { formatCount, formatMoney } from '@/lib/price-format';
 import {
   article,
   breadcrumbList,
+  comparison,
   faqPage,
   organization,
   softwareApplication,
@@ -501,9 +502,13 @@ export function comparePageMetadata(page: ComparePage): Metadata {
   });
 }
 
+/** Organization, the comparison with its author and last change, its breadcrumb and its FAQ. */
 export async function comparePageGraph(page: ComparePage) {
   const t = await getTranslations({ locale: page.locale, namespace: 'Blog' });
+  const image = schemaImage(page.body);
   return [
+    organization(),
+    comparison({ ...page, ...(image ? { image } : {}) }),
     breadcrumbList([
       { name: t('breadcrumb.home'), path: ROUTES.home.paths[page.locale] },
       { name: t('comparisons.title'), path: ROUTES.compare.paths[page.locale] },
