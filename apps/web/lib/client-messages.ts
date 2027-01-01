@@ -78,6 +78,8 @@ const MARKETING_CLIENT_NAMESPACES = [
   'PromptBar',
   'Render.modelLoading',
   'Render.modelLoadError',
+  'Render.modelNoWebgl',
+  'Render.modelNoWebglHint',
   'Render.nextSteps',
   'Showcase',
   'Studio.hero',

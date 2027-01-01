@@ -61,7 +61,9 @@ type Props = {
   /** Starting camera, in model-viewer's `camera-orbit` syntax. */
   cameraOrbit?: string;
   autoRotate?: boolean;
-  /** Called once the model has loaded and is drawn, with the <model-viewer> element. */
+  /** The caller shows a still picture behind the viewer: without WebGL it stays, with no message. */
+  hasStill?: boolean;
+  /** Called once the model is drawn, with the <model-viewer> element. Never without WebGL. */
   onLoad?: (element: HTMLElement) => void;
   /** Called when the viewer's own AR button is pressed, which opens the phone's AR. */
   onArOpen?: () => void;
@@ -87,11 +89,12 @@ function ModelViewerInstance({
   rotationSpeed = '24deg',
   cameraOrbit,
   autoRotate = true,
+  hasStill = false,
   onLoad,
   onArOpen,
 }: Props) {
   const t = useTranslations('Render');
-  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'error' | 'noWebgl'>('loading');
   const box = useRef<HTMLDivElement>(null);
   const viewer = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
@@ -109,6 +112,12 @@ function ModelViewerInstance({
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
+        // Without WebGL <model-viewer> reports the model as loaded and draws nothing (and its AR mode
+        // selection throws), so the library is not even downloaded.
+        if (!hasWebGL()) {
+          setStatus('noWebgl');
+          return;
+        }
         loadModelViewer()
           .then(() => {
             if (!controller.signal.aborted) setReady(true);
@@ -171,9 +180,6 @@ function ModelViewerInstance({
     };
   }, [ready]);
 
-  // Without WebGL <model-viewer> has no AR renderer and its AR mode selection throws.
-  const canAr = ar && ready && hasWebGL();
-
   return (
     <div
       ref={box}
@@ -181,7 +187,18 @@ function ModelViewerInstance({
       style={style}
       aria-busy={status === 'loading'}
     >
-      {status !== 'loaded' && (
+      {status === 'noWebgl' && !hasStill && (
+        // A container, so a small tile shows the reason alone and a larger box adds what to do.
+        <div
+          role="status"
+          className="@container pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-2 text-center text-muted-foreground"
+        >
+          <p className="text-xs @3xs:p-2 @3xs:text-sm">
+            {t('modelNoWebgl')} <span className="hidden @3xs:inline">{t('modelNoWebglHint')}</span>
+          </p>
+        </div>
+      )}
+      {(status === 'loading' || status === 'error') && (
         <div
           role={status === 'error' ? 'alert' : 'status'}
           className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 p-4 text-center text-sm text-muted-foreground"
@@ -206,8 +223,8 @@ function ModelViewerInstance({
           camera-controls={interactive || undefined}
           disable-zoom={!interactive || !zoom || undefined}
           touch-action={interactive ? 'pan-y' : undefined}
-          ar={canAr || undefined}
-          ar-modes={canAr ? 'webxr scene-viewer quick-look' : undefined}
+          ar={ar || undefined}
+          ar-modes={ar ? 'webxr scene-viewer quick-look' : undefined}
           shadow-intensity="1"
           shadow-softness="1"
           exposure="1"

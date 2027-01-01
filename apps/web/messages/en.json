@@ -627,6 +627,8 @@
     },
     "modelLoading": "Loading 3D model…",
     "modelLoadError": "The 3D model could not load. Reload the page to try again.",
+    "modelNoWebgl": "3D graphics (WebGL) are turned off in this browser.",
+    "modelNoWebglHint": "Try another browser or device.",
     "sheetLoading": "Loading angle sheet…",
     "sheetLoadError": "The angle sheet could not load. Reload the page to try again.",
     "repeatedViewsFailure": "We could not generate distinct angles. Try another photo. Any credits charged were refunded.",

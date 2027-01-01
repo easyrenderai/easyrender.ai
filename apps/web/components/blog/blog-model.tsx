@@ -45,6 +45,7 @@ export function BlogModel({ src, alt, poster, orbit, hint }: Props) {
         zoom={false}
         cameraOrbit={orbit}
         autoRotate={!isStill}
+        hasStill
         onLoad={() => setIsLoaded(true)}
         className="absolute inset-0"
       />
