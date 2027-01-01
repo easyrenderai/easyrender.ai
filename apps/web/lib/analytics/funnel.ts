@@ -6,7 +6,6 @@ import { captureBrowser } from './browser';
 
 /** Where a link into the try flow sits. Stable values: dashboards filter on them. */
 export type TryCtaPlacement =
-  | 'hero'
   | 'header'
   | 'header_nav'
   | 'header_mobile'

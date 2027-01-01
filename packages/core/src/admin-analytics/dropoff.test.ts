@@ -1,4 +1,6 @@
+import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it, vi } from 'vitest';
+import { HOME_PATHS } from '../upload-pages';
 import { buildDropoffHogql, type DropoffSplit, fetchDropoff, uploadDropoff } from './dropoff';
 
 const range = { start: '2026-11-01T00:00:00.000Z', end: '2026-12-01T00:00:00.000Z' };
@@ -6,7 +8,7 @@ const config = { host: 'http://localhost:9999', projectId: '123', key: 'local-te
 const queryOf = (init?: RequestInit) =>
   (JSON.parse(String(init?.body)) as { query: { query: string } }).query.query;
 const respond = (rows: unknown[][]) => Response.json({ results: rows });
-/** Answers the three splits; a split that is not given answers with no rows. */
+/** Answers the four splits; a split that is not given answers with no rows. */
 const posthog = (rows: Partial<Record<DropoffSplit, unknown[][]>>) =>
   vi.fn<typeof fetch>(async (_input, init) => {
     const query = queryOf(init);
@@ -14,7 +16,9 @@ const posthog = (rows: Partial<Record<DropoffSplit, unknown[][]>>) =>
       ? 'device'
       : query.includes('ui_locale')
         ? 'language'
-        : 'all';
+        : query.includes('dropPageOpened')
+          ? 'uploader'
+          : 'all';
     return respond(rows[split] ?? []);
   });
 const lossOf = (steps: Array<{ step: string; lost: number | null }> | null) =>
@@ -32,7 +36,7 @@ describe('drop-off HogQL', () => {
     expect(query).toContain("timestamp < toDateTime('2026-12-01 00:00:00', 'UTC')");
     expect(query).toContain('LIMIT 1000');
   });
-  it('counts the uploader on the try page and on the image-to-3D page', () => {
+  it('counts a visit to the try and image-to-3D pages, never a visit to the home, as reaching the uploader', () => {
     const query = buildDropoffHogql('all', range);
     const page = query.slice(
       query.indexOf("event = '$pageview'"),
@@ -40,9 +44,12 @@ describe('drop-off HogQL', () => {
     );
     for (const path of ['/try', '/image-to-3d', '/es/imagen-a-3d'])
       expect(page).toContain(`'${path}'`);
+    for (const path of HOME_PATHS) expect(page).not.toContain(`'${path}'`);
     expect(page).not.toContain('api');
     for (const event of ['photo_selected', 'render_preview_created'])
-      expect(query).toContain(`event = '${event}' AND properties.source IN ('try', 'image_to_3d')`);
+      expect(query).toContain(
+        `event = '${event}' AND properties.source IN ('home', 'try', 'image_to_3d')`,
+      );
   });
   it('rejects an unknown split and an injected date', () => {
     expect(() => buildDropoffHogql("all'; DROP" as DropoffSplit, range)).toThrow(
@@ -54,6 +61,107 @@ describe('drop-off HogQL', () => {
     expect(() => buildDropoffHogql('all', { ...range, start: "2026-11-01' OR 1=1" })).toThrow(
       'Invalid ISO',
     );
+  });
+});
+
+type TestEvent = [id: string, event: string, properties?: Record<string, unknown>];
+/** Runs the real query on these events. SQLite reads the HogQL once its few functions exist. */
+function count(split: DropoffSplit, events: TestEvent[]) {
+  const db = new DatabaseSync(':memory:');
+  db.function('toString', (value) => (value === null ? null : String(value)));
+  db.function('toDateTime', { varargs: true }, (value) => value);
+  db.function('multiIf', { varargs: true }, (...args) => {
+    for (let i = 0; i + 1 < args.length; i += 2) if (args[i]) return args[i + 1];
+    return args[args.length - 1];
+  });
+  db.exec('CREATE TABLE events (distinct_id, event, properties, timestamp)');
+  const insert = db.prepare("INSERT INTO events VALUES (?, ?, ?, '2026-11-10 12:00:00')");
+  for (const [id, event, properties = {}] of events)
+    insert.run(id, event, JSON.stringify(properties));
+  const sql = buildDropoffHogql(split, range)
+    .replace(
+      /uniqIf\(distinct_id, (.*?)\) AS (\w+)/g,
+      (_match, when, step) => `count(DISTINCT CASE WHEN ${when} THEN distinct_id END) AS ${step}`,
+    )
+    .replace(/properties\.(\$?\w+)/g, (_match, name) => `json_extract(properties, '$."${name}"')`);
+  return db.prepare(sql).all() as Array<Record<string, number | string>>;
+}
+const visit = (id: string, path: string, isRepeat = false): TestEvent => [
+  id,
+  '$pageview',
+  { $pathname: path, ...(isRepeat ? { is_repeat: true } : {}) },
+];
+const landing = (id: string, isRepeat = false): TestEvent => [
+  id,
+  'landing_view',
+  isRepeat ? { is_repeat: true } : {},
+];
+const upload = (id: string, source: string): TestEvent[] => [
+  [id, 'photo_selected', { source }],
+  [id, 'render_preview_created', { source }],
+  [id, 'gate_viewed'],
+];
+
+describe('counting the uploader of the home', () => {
+  const events: TestEvent[] = [
+    // Two people read the home and leave; a third uploads there.
+    ...['reader', 'reader-es', 'home'].map((id) => landing(id)),
+    visit('reader', '/'),
+    visit('reader-es', '/es'),
+    visit('home', '/'),
+    ...upload('home', 'home'),
+    // One more tries the home with a file that is refused before it counts as chosen.
+    landing('refused'),
+    visit('refused', '/'),
+    ['refused', 'photo_upload_failed', { source: 'home', reason: 'file_type' }],
+    // The link to the try page, and no photo.
+    landing('clicker'),
+    visit('clicker', '/'),
+    ['clicker', 'try_cta_clicked', { placement: 'closing' }],
+    visit('clicker', '/try'),
+    // A visit reported again under a second id, which is the one that uploads: one visitor.
+    landing('tool'),
+    visit('tool', '/es/imagen-a-3d'),
+    landing('tool-again', true),
+    visit('tool-again', '/es/imagen-a-3d', true),
+    ...upload('tool-again', 'image_to_3d'),
+  ];
+
+  it('keeps landing and reaching the uploader apart, and no step larger than the one before', () => {
+    const [all] = count('all', events);
+    expect(all).toMatchObject({
+      dropLanding: 6,
+      dropCta: 1,
+      // The home upload, the refused file, the try page and the image-to-3D page. Not the readers.
+      dropUploadPage: 4,
+      dropPhoto: 2,
+      dropUploadFailed: 1,
+      dropPreview: 2,
+      dropGate: 2,
+    });
+  });
+  it('counts a visitor who uploads on the home in every step but the click on a link', () => {
+    const [all] = count('all', [landing('home'), visit('home', '/es'), ...upload('home', 'home')]);
+    expect(all).toMatchObject({
+      dropLanding: 1,
+      dropCta: 0,
+      dropUploadPage: 1,
+      dropPhoto: 1,
+      dropPreview: 1,
+      dropGate: 1,
+    });
+  });
+  it('compares the home with the other pages by the visits of each', () => {
+    const rows = count('uploader', events);
+    const of = (segment: string) => rows.find((row) => row.segment === segment);
+    expect(of('home')).toMatchObject({
+      dropPageOpened: 5,
+      dropPhoto: 1,
+      dropUploadFailed: 1,
+      dropPreview: 1,
+    });
+    expect(of('try')).toMatchObject({ dropPageOpened: 1, dropPhoto: 0, dropPreview: 0 });
+    expect(of('image_to_3d')).toMatchObject({ dropPageOpened: 1, dropPhoto: 1, dropPreview: 1 });
   });
 });
 
@@ -69,13 +177,17 @@ describe('browser drop-off', () => {
           ['dropDesktop', 50, 20, 30, 20, 2, 15, 15, 10, 3, 5],
         ],
         language: [['es', 200, 80, 100, 40, 8, 30, 30, 15, 4, 6]],
+        uploader: [
+          ['unknown', 0, 0, 0, 0],
+          ['home', 180, 9, 2, 6],
+        ],
       }),
     );
     expect(result.health.error).toBeNull();
     expect(result.all?.map(({ step, count, lost }) => [step, count, lost])).toEqual([
       ['dropLanding', 200, null],
       ['dropCta', 80, 0.6],
-      // Compared with the landing: a visitor can open the upload page without that click.
+      // Compared with the landing: a visitor can reach the uploader without that click.
       ['dropUploadPage', 100, 0.5],
       ['dropPhoto', 40, 0.6],
       // Some failures come before a chosen photo is counted: a count, never a percentage.
@@ -89,6 +201,15 @@ describe('browser drop-off', () => {
     ]);
     expect(result.device.map((segment) => segment.value)).toEqual(['dropPhone', 'dropDesktop']);
     expect(lossOf(result.device[1].steps).dropGateOpened).toBeCloseTo(1 / 3);
+    // The three pages, always in the same order; one without events is a zero.
+    expect(result.uploader.map(({ value }) => value)).toEqual(['home', 'try', 'image_to_3d']);
+    expect(result.uploader[0].steps.map(({ step, count, lost }) => [step, count, lost])).toEqual([
+      ['dropPageOpened', 180, null],
+      ['dropPhoto', 9, 0.95],
+      ['dropUploadFailed', 2, null],
+      ['dropPreview', 6, 1 - 6 / 9],
+    ]);
+    expect(result.uploader[1].steps.every(({ count }) => count === 0)).toBe(true);
     expect(JSON.stringify(result)).not.toContain(config.key);
   });
   it('gives no percentage over an empty step or over a smaller one', async () => {
@@ -111,7 +232,7 @@ describe('browser drop-off', () => {
   it('is unavailable, never zero, without configuration or when a query fails', async () => {
     const fetcher = vi.fn<typeof fetch>();
     const missing = await fetchDropoff(range, { ...config, key: '' }, fetcher);
-    expect(missing).toMatchObject({ all: null, device: [], language: [] });
+    expect(missing).toMatchObject({ all: null, device: [], language: [], uploader: [] });
     expect(missing.health).toMatchObject({
       configured: false,
       missing: ['POSTHOG_PERSONAL_API_KEY'],

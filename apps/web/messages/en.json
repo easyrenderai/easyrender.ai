@@ -2152,7 +2152,7 @@
       "dropNotComparable": "Not comparable",
       "dropLanding": "Landed on the site",
       "dropCta": "Clicked a button to try it",
-      "dropUploadPage": "Opened the upload page",
+      "dropUploadPage": "Opened an upload page or used the upload on the home",
       "dropPhoto": "Chose a photo",
       "dropUploadFailed": "Photo refused or upload failed",
       "dropPreview": "Started a preview",
@@ -2168,7 +2168,12 @@
       "dropModel": "Got a 3D model",
       "dropPhone": "Phone",
       "dropDesktop": "Desktop",
-      "dropTablet": "Tablet"
+      "dropTablet": "Tablet",
+      "dropUploader": "Visitors by page with the upload",
+      "dropPageOpened": "Opened the page",
+      "home": "Home",
+      "try": "Try it page",
+      "image_to_3d": "Image to 3D page"
     }
   },
   "CreditInvite": {
@@ -3915,7 +3920,6 @@
     "metaDescription": "Upload a product photo and get a free 3D preview. Create a free account to see the result.",
     "title": "Try it free",
     "description": "Upload one product photo. We start a free preview straight away, and you create a free account to see every angle.",
-    "cta": "Try it free",
     "step1": "Upload a photo",
     "step2": "Create a free account",
     "step3": "See every angle"

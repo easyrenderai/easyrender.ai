@@ -29,7 +29,7 @@ export { prepare };
 type PhotoRequest = { body: BodyInit; headers?: Record<string, string> };
 
 /**
- * The upload of the try page and of the image-to-3D page (`source`, sent with its events): one
+ * The upload of the home, the try page and the image-to-3D page (`source`, sent with its events): one
  * button. Choosing, dropping or pasting a photo starts the free preview at once, and the result
  * page asks for an account before it shows the sheet. A photo
  * handed over by address (`imageUrl`, from the Chrome extension) is shown first and starts only on
@@ -225,12 +225,14 @@ export function PromptBar({
       {error && (
         <Alert variant="destructive">
           <TriangleAlert />
-          <AlertTitle>{t('errors.title')}</AlertTitle>
+          <AlertTitle className="line-clamp-none">{t('errors.title')}</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
       <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
-        <span className="text-muted-foreground">{t('seeExample')}</span>
+        <span data-slot="examples-label" className="text-muted-foreground">
+          {t('seeExample')}
+        </span>
         {TRY_EXAMPLES.map((example) => (
           <Button key={example.id} variant="outline" size="sm" asChild>
             <Link href={`/r/${example.id}`}>

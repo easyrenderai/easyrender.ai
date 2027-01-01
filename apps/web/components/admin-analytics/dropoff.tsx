@@ -181,6 +181,12 @@ export function Dropoff({
             segments={browser.language}
             labels={labels}
           />
+          <SplitCard
+            title={label('dropUploader')}
+            description={splitNote}
+            segments={browser.uploader}
+            labels={labels}
+          />
         </div>
       )}
     </div>
