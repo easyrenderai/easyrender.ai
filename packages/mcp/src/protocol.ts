@@ -39,7 +39,7 @@ export const renderSchema = {
   upscaleCredits: z.number().nonnegative(),
   canUpscale: z.boolean(),
   isPublic: z.boolean(),
-  source: z.enum(['web', 'mcp', 'api']),
+  source: z.enum(['web', 'mcp', 'api', 'studio']),
   createdAt: z.string(),
   // When the step now running started; only while drafting or rendering.
   stageStartedAt: z.string().optional(),

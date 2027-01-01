@@ -295,6 +295,7 @@ model Render {
   // stays out of the public gallery unless isPublic is also true.
   isLinkShared      Boolean      @default(false)
   // Where the render was started: "web" (the app), "mcp" (an agent) or "api" (REST with a key).
+  // "studio" is a model built on the user's own computer with the desktop app and saved here.
   source            String       @default("web")
   createdAt         DateTime     @default(now())
   updatedAt         DateTime     @updatedAt

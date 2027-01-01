@@ -601,7 +601,7 @@ export const openapi = {
           upscaleCredits: integer,
           canUpscale: boolean,
           isPublic: boolean,
-          source: { type: 'string', enum: ['web', 'api', 'mcp'] },
+          source: { type: 'string', enum: ['web', 'api', 'mcp', 'studio'] },
           createdAt: date,
           // Only while drafting or rendering: when the step now running started.
           stageStartedAt: date,

@@ -60,7 +60,11 @@ export async function loadDatabase(
     }),
     client.render.findMany({
       // An empty relation filter inside OR is discarded by Prisma, leaving only anonymous rows.
-      where: includeTeam || !excluded.length ? {} : { OR: [{ userId: null }, { user: userWhere }] },
+      // A model saved from the desktop app was not made here, so it is no step of the funnel.
+      where: {
+        source: { not: 'studio' },
+        ...(includeTeam || !excluded.length ? {} : { OR: [{ userId: null }, { user: userWhere }] }),
+      },
       orderBy: { createdAt: 'asc' },
       take: ROW_LIMIT + 1,
       select: {
