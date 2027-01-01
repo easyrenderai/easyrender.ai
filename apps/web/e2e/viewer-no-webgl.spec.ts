@@ -8,6 +8,9 @@ const base = process.env.QA_BASE_URL || APP_ORIGIN;
 const MESSAGE = '3D graphics (WebGL) are turned off in this browser.';
 const HINT = 'Try another browser or device.';
 
+// `next dev` compiles each of these pages on its first visit, which takes long on a CI runner.
+test.setTimeout(180_000);
+
 test.use({ launchOptions: { args: ['--disable-gpu', '--disable-3d-apis'] } });
 
 function modelRequests(page: Page) {
@@ -82,7 +85,6 @@ test.describe('on a phone', () => {
 });
 
 test('the owner can still download, edit and rate the model', async ({ page, context }) => {
-  test.setTimeout(120_000);
   const signup = await context.request.post(`${base}/api/auth/sign-up/email`, {
     headers: { origin: base },
     data: {
@@ -112,4 +114,28 @@ test('the owner can still download, edit and rate the model', async ({ page, con
   await expect(
     page.getByRole('heading', { name: 'How did your 3D model turn out?' }),
   ).toBeVisible();
+});
+
+test('the viewer a shop frames says why it is empty', async ({ page }) => {
+  await page.goto(`${base}/embed/demo-vase`);
+  await expect(page.getByRole('alert')).toHaveText(MESSAGE);
+  await expect(page.locator('model-viewer')).toHaveCount(0);
+});
+
+test('the Library says why the 3D side of a tile is empty', async ({ page, context }) => {
+  const signup = await context.request.post(`${base}/api/auth/sign-up/email`, {
+    headers: { origin: base },
+    data: {
+      name: 'No WebGL Library',
+      email: `no-webgl-library-${crypto.randomUUID()}@example.invalid`,
+      password: 'viewer-fixture-password',
+    },
+  });
+  expect(signup.ok()).toBe(true);
+  const { user } = (await signup.json()) as { user: { id: string } };
+  execFileSync('bun', ['e2e/seed-library-tidy.ts', user.id], { env: process.env });
+  await page.goto(`${base}/library`);
+  await expect(page.locator('figure').getByText(MESSAGE).first()).toBeVisible();
+  await expect(page.locator('model-viewer')).toHaveCount(0);
+  await page.screenshot({ path: test.info().outputPath('library.png') });
 });

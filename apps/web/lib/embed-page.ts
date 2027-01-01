@@ -39,23 +39,30 @@ export function embedPage(input: {
   name: string;
   src: string;
   errorText: string;
+  noWebglText: string;
 }): string {
   // The wheel scrolls the shop's page until the shopper has clicked the model, as in our own viewer.
   return page(
     input.locale,
     input.name,
     `<model-viewer src="${escapeHtml(input.src)}" alt="${escapeHtml(input.name)}" camera-controls auto-rotate auto-rotate-delay="0" interaction-prompt="none" touch-action="pan-y" shadow-intensity="1" shadow-softness="1"></model-viewer>
-<p role="alert" hidden>${escapeHtml(input.errorText)}</p>
+<p role="alert" data-no-webgl="${escapeHtml(input.noWebglText)}" hidden>${escapeHtml(input.errorText)}</p>
 <script>
 (function () {
   var viewer = document.querySelector('model-viewer');
+  var message = document.querySelector('p');
   var armed = false;
   window.easyrenderFailed = function () {
     viewer.remove();
-    document.querySelector('p').hidden = false;
+    message.hidden = false;
   };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) viewer.removeAttribute('auto-rotate');
   viewer.addEventListener('error', window.easyrenderFailed);
+  // Without WebGL the element draws nothing and reports no error.
+  if (!document.createElement('canvas').getContext('webgl2')) {
+    message.textContent = message.dataset.noWebgl;
+    window.easyrenderFailed();
+  }
   viewer.addEventListener('pointerdown', function () { armed = true; });
   document.addEventListener('pointerleave', function () { armed = false; });
   document.addEventListener('wheel', function (event) {
