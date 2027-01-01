@@ -41,7 +41,7 @@ export async function reconcileBusinessAnalytics() {
     }
     // Indexed anti-joins avoid repeatedly scanning the already-enqueued first page.
     const models = await db().$queryRaw<{ id: string }[]>`
-      SELECT r.id FROM "Render" r WHERE r."completedAt" >= ${since} AND (r."userId" IS NOT NULL OR r."anonId" IS NOT NULL)
+      SELECT r.id FROM "Render" r WHERE r."completedAt" >= ${since} AND r.source <> 'studio' AND (r."userId" IS NOT NULL OR r."anonId" IS NOT NULL)
       AND NOT EXISTS (SELECT 1 FROM "PosthogDelivery" e WHERE e.event = 'render_ready' AND e."subjectId" = r.id)
       ORDER BY r."completedAt", r.id LIMIT 50`;
     const previews = await db().$queryRaw<{ id: string }[]>`

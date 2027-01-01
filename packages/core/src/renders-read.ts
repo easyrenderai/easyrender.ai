@@ -354,7 +354,7 @@ export async function getDashboardStats(userId: string): Promise<DashboardStats>
     stats.total += count;
     if (group.status === 'ready') stats.ready += count;
     if (IN_FLIGHT.includes(group.status)) stats.inFlight += count;
-    if (group.source !== 'web') stats.byAgent += count;
+    if (group.source === 'mcp' || group.source === 'api') stats.byAgent += count;
   }
   return stats;
 }

@@ -107,6 +107,19 @@ Raw storage URLs are not returned by this endpoint, but storage URLs themselves 
 authentication boundary. Keep any such URL out of public logs and shared output. Creating a render
 copies its source into that render's storage; expiring an upload does not delete the render.
 
+`/api/local-models` is how the desktop app saves a model it built on the user's computer. It costs no
+credits and needs the `write` scope:
+
+1. `POST /api/local-models` with `{size}` in bytes (at most 40 MB) returns `{id, url, headers, expiresAt}`.
+2. `PUT` the GLB to `url` with exactly those `headers`, within ten minutes. Do not send the API key
+   there. A null `url` (a server without a storage bucket) means `PUT /api/local-models/{id}/file`, with the key.
+3. `POST /api/local-models/{id}` with `{photoUploadId, key, name?}` checks the file and returns the
+   finished render, private. `photoUploadId` comes from `/api/uploads`; `key` is the caller's own id for
+   the model, and the same key returns the same render.
+
+The GLB must hold everything it uses, without compression extensions. An account keeps at most 100
+such models and starts at most 40 uploads a day.
+
 `POST /api/renders` accepts exactly one multipart source (`image`, `upload_id`, or `image_url`), or JSON
 `{upload_id, prompt?, name?, isPublic?}` or `{image_url, prompt?, name?, isPublic?}`.
 Supply exactly one image source. `image_url` must be a public HTTPS JPEG, PNG, WebP or AVIF

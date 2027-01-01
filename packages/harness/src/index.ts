@@ -13,4 +13,5 @@ export * from './sculpture';
 export * from './sheet';
 export * from './skills';
 export * from './tile';
+export * from './uploaded-glb';
 export * from './watermark';

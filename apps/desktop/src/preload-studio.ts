@@ -2,10 +2,12 @@ import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import type {
   BlenderInstallState,
   EasyrenderStudioBridge,
+  SaveStage,
   StudioAgentId,
   StudioFileFilter,
   StudioJobEvent,
   StudioJobRequest,
+  StudioPhoto,
 } from './shared/studio-types';
 
 const studioBridge: EasyrenderStudioBridge = {
@@ -19,7 +21,19 @@ const studioBridge: EasyrenderStudioBridge = {
   listJobs: () => ipcRenderer.invoke('studio:listJobs'),
   openPath: (targetPath: string) => ipcRenderer.invoke('studio:openPath', targetPath),
   openInBlender: (glbPath: string) => ipcRenderer.invoke('studio:openInBlender', glbPath),
-  openWebApp: () => ipcRenderer.invoke('studio:openWebApp'),
+  openLibrary: () => ipcRenderer.invoke('studio:openLibrary'),
+  readJobPhoto: (jobId: string) => ipcRenderer.invoke('studio:readJobPhoto', jobId),
+  saveJob: (jobId: string, photo: StudioPhoto) =>
+    ipcRenderer.invoke('studio:saveJob', jobId, photo),
+  cancelSignIn: () => ipcRenderer.invoke('studio:cancelSignIn'),
+  openSavedJob: (jobId: string) => ipcRenderer.invoke('studio:openSavedJob', jobId),
+  onSaveStage: (listener: (stage: SaveStage) => void) => {
+    const handler = (_event: Electron.IpcRendererEvent, stage: SaveStage) => {
+      listener(stage);
+    };
+    ipcRenderer.on('studio:saveStage', handler);
+    return () => ipcRenderer.removeListener('studio:saveStage', handler);
+  },
   getBlenderInstall: () => ipcRenderer.invoke('studio:getBlenderInstall'),
   installBlender: () => ipcRenderer.invoke('studio:installBlender'),
   cancelBlenderInstall: () => ipcRenderer.invoke('studio:cancelBlenderInstall'),

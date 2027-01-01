@@ -38,6 +38,8 @@ export interface StudioJobRequest {
 
 export interface StudioJobRecord {
   id: string;
+  /** What the user called the file they picked. */
+  name?: string;
   mode: StudioJobMode;
   model: StudioModelId;
   status: StudioJobStatus;
@@ -51,12 +53,27 @@ export interface StudioJobRecord {
   createdAt: string;
   finishedAt?: string;
   error?: string;
+  /** The model's id in the user's Library, once they saved it there. */
+  libraryId?: string;
   logs: string[];
 }
 
 export type StudioJobEvent =
   | { type: 'job-updated'; job: StudioJobRecord }
   | { type: 'job-log'; jobId: string; line: string };
+
+/** What saving is waiting for: the person in the browser, or the upload. */
+export type SaveStage = 'signing-in' | 'saving';
+
+export type SaveResult =
+  | { status: 'saved' }
+  | { status: 'cancelled' }
+  | { status: 'failed'; message: string };
+
+export interface StudioPhoto {
+  bytes: Uint8Array;
+  type: string;
+}
 
 export type BlenderInstallState =
   | { status: 'idle' }
@@ -88,7 +105,14 @@ export interface EasyrenderStudioBridge {
   listJobs: () => Promise<StudioJobRecord[]>;
   openPath: (targetPath: string) => Promise<void>;
   openInBlender: (glbPath: string) => Promise<void>;
-  openWebApp: () => Promise<void>;
+  openLibrary: () => Promise<void>;
+  /** The picture shown with a model in the Library: its photo, else a preview of the model. */
+  readJobPhoto: (jobId: string) => Promise<StudioPhoto>;
+  /** Signs in through the browser first when needed. */
+  saveJob: (jobId: string, photo: StudioPhoto) => Promise<SaveResult>;
+  cancelSignIn: () => Promise<void>;
+  openSavedJob: (jobId: string) => Promise<void>;
+  onSaveStage: (listener: (stage: SaveStage) => void) => () => void;
   getBlenderInstall: () => Promise<BlenderInstallInfo>;
   installBlender: () => Promise<BlenderInstallState>;
   cancelBlenderInstall: () => Promise<void>;

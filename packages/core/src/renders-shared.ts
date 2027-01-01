@@ -44,7 +44,8 @@ export function assertAuthorizedCredits(amount: number, actor: Actor) {
   }
 }
 
-export type RenderSource = 'web' | 'mcp' | 'api';
+// 'studio' is a model built on the user's own computer and saved here: nothing was generated or paid.
+export type RenderSource = 'web' | 'mcp' | 'api' | 'studio';
 
 const RENDER_ID = /^[\w-]{1,128}$/;
 

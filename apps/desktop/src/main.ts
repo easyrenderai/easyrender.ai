@@ -11,6 +11,7 @@ import {
   Menu,
   type MenuItemConstructorOptions,
   nativeTheme,
+  safeStorage,
   shell,
 } from 'electron';
 import {
@@ -27,12 +28,17 @@ import {
 } from './shared/blender-release';
 import { offlineDataUrl } from './shared/offline-page';
 import type {
+  SaveResult,
+  SaveStage,
   StudioAgentId,
   StudioFileFilter,
   StudioJobEvent,
   StudioJobRequest,
+  StudioPhoto,
 } from './shared/studio-types';
+import { SignInCancelled, StudioAccount } from './studio/account';
 import { BlenderInstaller } from './studio/blender-installer';
+import { SignedOut, saveToLibrary } from './studio/library';
 import { LocalStudioRunner } from './studio/runner';
 import { keepUpToDate } from './updater';
 
@@ -55,6 +61,7 @@ const SHOW_FALLBACK_MS = 2000;
 let mainWindow: BrowserWindow | null = null;
 let studioWindow: BrowserWindow | null = null;
 let studioRunner: LocalStudioRunner | null = null;
+let studioAccount: StudioAccount | null = null;
 const blenderBuild = blenderBuildFor(process.platform, process.arch);
 const blenderInstaller = new BlenderInstaller({
   root: managedBlenderRoot(os.homedir()),
@@ -168,6 +175,64 @@ function getStudioRunner(): LocalStudioRunner {
   return studioRunner;
 }
 
+function getAccount(): StudioAccount {
+  studioAccount ??= new StudioAccount({
+    origin: appOrigin,
+    tokenPath: path.join(app.getPath('userData'), 'account'),
+    secrets: safeStorage,
+    openBrowser: (url) => void shell.openExternal(url),
+  });
+  return studioAccount;
+}
+
+async function signIn(): Promise<string> {
+  try {
+    return await getAccount().signIn();
+  } finally {
+    // The browser is in front now. The person is done there, or gave up.
+    showStudioWindow();
+  }
+}
+
+async function saveJob(jobId: string, photo: StudioPhoto): Promise<SaveResult> {
+  const report = (stage: SaveStage) => {
+    if (studioWindow && !studioWindow.isDestroyed())
+      studioWindow.webContents.send('studio:saveStage', stage);
+  };
+  const askToSignIn = () => {
+    report('signing-in');
+    return signIn();
+  };
+  const runner = getStudioRunner();
+  try {
+    const job = runner.finishedJob(jobId);
+    const save = (token: string) => {
+      report('saving');
+      return saveToLibrary({
+        origin: appOrigin,
+        token,
+        key: job.id,
+        name: job.name ?? null,
+        glbPath: job.outputGlbPath,
+        photo,
+      });
+    };
+    let libraryId: string;
+    try {
+      libraryId = await save((await getAccount().getToken()) ?? (await askToSignIn()));
+    } catch (error) {
+      if (!(error instanceof SignedOut)) throw error;
+      getAccount().signOut();
+      libraryId = await save(await askToSignIn());
+    }
+    runner.markSaved(jobId, libraryId);
+    return { status: 'saved' };
+  } catch (error) {
+    if (error instanceof SignInCancelled) return { status: 'cancelled' };
+    return { status: 'failed', message: error instanceof Error ? error.message : String(error) };
+  }
+}
+
 function showStudioWindow(): BrowserWindow {
   if (studioWindow && !studioWindow.isDestroyed()) {
     if (studioWindow.isMinimized()) studioWindow.restore();
@@ -266,9 +331,26 @@ function registerStudioIpc(): void {
   ipcMain.handle('studio:openAgentPage', (_event, agent: StudioAgentId) =>
     shell.openExternal(agent === 'codex' ? AGENT_PAGES.codex : AGENT_PAGES.claude),
   );
-  ipcMain.handle('studio:openWebApp', () => {
-    showWindow();
+  // The browser, not the app's own window: that is where the person signs in to save.
+  ipcMain.handle('studio:openLibrary', () => shell.openExternal(`${appOrigin}/library`));
+  ipcMain.handle('studio:openSavedJob', (_event, jobId: string) => {
+    const { libraryId } = runner.finishedJob(jobId);
+    if (libraryId) return shell.openExternal(`${appOrigin}/r/${encodeURIComponent(libraryId)}`);
   });
+  ipcMain.handle('studio:readJobPhoto', async (_event, jobId: string): Promise<StudioPhoto> => {
+    const job = runner.finishedJob(jobId);
+    const file = job.photoPath ?? job.previewImages[0];
+    if (!file) throw new Error('This model has no photo.');
+    const extension = path.extname(file).slice(1).toLowerCase();
+    return {
+      bytes: await fs.promises.readFile(file),
+      type: `image/${extension === 'jpg' ? 'jpeg' : extension}`,
+    };
+  });
+  ipcMain.handle('studio:saveJob', (_event, jobId: string, photo: StudioPhoto) =>
+    saveJob(jobId, photo),
+  );
+  ipcMain.handle('studio:cancelSignIn', () => getAccount().cancelSignIn());
 }
 
 /** What a second launch or a click on the dock icon brings back. */
@@ -298,7 +380,14 @@ function buildMenu(): void {
   ];
   const template: MenuItemConstructorOptions[] = [
     ...(isMac ? [{ role: 'appMenu' } as MenuItemConstructorOptions] : []),
-    { label: 'File', submenu: [isMac ? { role: 'close' } : { role: 'quit' }] },
+    {
+      label: 'File',
+      submenu: [
+        { label: 'Sign out of Easy Render', click: () => getAccount().signOut() },
+        { type: 'separator' },
+        isMac ? { role: 'close' } : { role: 'quit' },
+      ],
+    },
     { role: 'editMenu' },
     {
       label: 'View',
@@ -372,6 +461,7 @@ if (!app.requestSingleInstanceLock()) {
   app.on('before-quit', () => {
     studioRunner?.dispose();
     blenderInstaller.cancel();
+    studioAccount?.cancelSignIn();
   });
 
   app.on('window-all-closed', () => {

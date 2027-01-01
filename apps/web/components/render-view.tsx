@@ -451,6 +451,8 @@ export function RenderView({
       </div>
     );
 
+  // A model built on the owner's computer never had an angle sheet or a preview to review.
+  const isFromStudio = render.source === 'studio';
   const isFixable = owner && signedIn && render.status === 'preview_ready' && render.hasSheet;
   const sheet = render.hasPreview ? (
     <div className="relative">
@@ -914,7 +916,7 @@ export function RenderView({
           render.status === 'preview_ready' || (owner && render.status === 'rendering')
         }
         activity={
-          owner ? (
+          owner && !isFromStudio ? (
             <RenderJourneyStatus
               status={render.status}
               hasPreview={render.hasPreview}
@@ -936,7 +938,7 @@ export function RenderView({
         isViewerFirst={render.status === 'ready'}
         input={`${base}/source`}
         angles={angles}
-        hasAngles={render.status !== 'failed'}
+        hasAngles={render.status !== 'failed' && !isFromStudio}
         anglesUrl={
           render.hasPreview && !isGated ? `${base}/preview?v=${render.modelVersion}` : null
         }

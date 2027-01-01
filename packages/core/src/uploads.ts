@@ -52,7 +52,13 @@ export async function createUploadedImage(actor: Actor, bytes: Uint8Array, conte
 
 export async function getUploadedImage(id: string, actor: Actor) {
   const row = await db().imageUpload.findUnique({ where: { id } });
-  if (!actor.userId || !row || row.userId !== actor.userId || row.expiresAt <= new Date())
+  if (
+    !actor.userId ||
+    !row ||
+    row.userId !== actor.userId ||
+    row.expiresAt <= new Date() ||
+    !IMAGE_TYPES.has(row.contentType)
+  )
     throw notFound();
   return { bytes: await getFile(row.sourceKey), contentType: row.contentType };
 }

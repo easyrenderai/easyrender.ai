@@ -1,7 +1,7 @@
 # easyrender desktop
 
 The desktop app opens on the studio, which builds 3D models on this computer with the user's own
-Claude Code or Codex and Blender. `Library` opens the signed-in web app in a second window. That part
+Claude Code or Codex and Blender. The Go menu opens the signed-in web app in a second window. That part
 has no second UI: it loads the hosted app (`https://easyrender.ai/dashboard` by default), so the
 library, connectors and credits ship once, in `apps/web`. The shell adds the native parts: windows
 and menu, one running instance, an `easyrender://` link handler, and an offline screen that retries
@@ -56,6 +56,12 @@ hosted web app window never gains access to local CLI execution. `Cmd/Ctrl+5` br
 - **Clean up 3D (`GLB -> Cleaned GLB`):** runs deterministic Blender cleanup (merge vertices,
   remove loose fragments, strip raw Bump nodes, guarantee UVs, render reopened-GLB preview) or
   full AI-guided cleanup with Claude Opus 5.6 or Astra 6.3.
+
+- **Save to Library:** the button on a finished model sends the GLB and its photo to the user's
+  account, for free, and nothing leaves the computer before that click. Signed out, it opens the
+  system browser first, where Google sign-in works, and saves when the browser comes back
+  (`src/studio/account.ts`: the site's OAuth with PKCE on a local port). The key is kept encrypted by
+  the system keychain. File > Sign out of Easy Render forgets it. `Library` opens in the browser too.
 
 Blender runs in the background, with no window. The studio uses a Blender that is already installed.
 Without one the setup bar has a button that downloads the official build from blender.org into

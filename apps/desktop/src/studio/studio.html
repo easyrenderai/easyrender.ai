@@ -23,7 +23,7 @@
         </div>
         <div class="topbar-actions">
           <button id="btn-cleanup" class="btn btn-ghost" type="button">Clean up a model</button>
-          <button id="btn-open-web" class="btn btn-ghost" type="button">Library</button>
+          <button id="btn-library" class="btn btn-ghost" type="button">Library</button>
         </div>
       </header>
 
@@ -126,8 +126,12 @@
                 <button id="btn-open-blender" class="btn btn-secondary is-hidden" type="button">
                   Open in Blender
                 </button>
+                <button id="btn-save" class="btn btn-primary is-hidden" type="button">
+                  Save to Library
+                </button>
               </div>
             </div>
+            <p id="job-error" class="alert is-hidden" role="alert"></p>
 
             <div id="preview-strip" class="preview-strip is-hidden"></div>
             <pre id="job-logs" class="logs mono"></pre>
