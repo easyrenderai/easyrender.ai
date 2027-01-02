@@ -28,7 +28,7 @@ export type Match =
   | { kind: 'imageTo3d'; locale: Locale }
   | { kind: 'ecommerce'; locale: Locale }
   | { kind: 'models'; locale: Locale }
-  | { kind: 'viewer' | 'converter'; locale: Locale }
+  | { kind: 'viewer' | 'converter' | 'mac'; locale: Locale }
   | { kind: 'evals'; locale: Locale }
   | { kind: 'privacy' | 'terms'; locale: Locale }
   | { kind: 'cookies'; locale: Locale }
@@ -76,7 +76,7 @@ export function resolveLocalePath(lang: string, segments: string[]): Match {
   if (isPublished('models', locale) && path === ROUTES.models.paths[locale]) {
     return { kind: 'models', locale };
   }
-  for (const kind of ['viewer', 'converter'] as const) {
+  for (const kind of ['viewer', 'converter', 'mac'] as const) {
     if (isPublished(kind, locale) && path === ROUTES[kind].paths[locale]) {
       return { kind, locale };
     }

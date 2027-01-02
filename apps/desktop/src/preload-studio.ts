@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import type {
   BlenderInstallState,
   EasyrenderStudioBridge,
+  LinkedPhoto,
   SaveStage,
   StudioAgentId,
   StudioFileFilter,
@@ -16,6 +17,13 @@ const studioBridge: EasyrenderStudioBridge = {
   pathForFile: (file: File) => webUtils.getPathForFile(file),
   pickFile: (title: string, filters: StudioFileFilter[]) =>
     ipcRenderer.invoke('studio:pickFile', { title, filters }),
+  onLinkedPhoto: (listener: (photo: LinkedPhoto) => void) => {
+    const handler = (_event: Electron.IpcRendererEvent, photo: LinkedPhoto) => {
+      listener(photo);
+    };
+    ipcRenderer.on('studio:linkedPhoto', handler);
+    return () => ipcRenderer.removeListener('studio:linkedPhoto', handler);
+  },
   startJob: (request: StudioJobRequest) => ipcRenderer.invoke('studio:startJob', request),
   cancelJob: (jobId: string) => ipcRenderer.invoke('studio:cancelJob', jobId),
   listJobs: () => ipcRenderer.invoke('studio:listJobs'),

@@ -20,6 +20,7 @@ export type TryCtaPlacement =
   | 'hub'
   | 'explore'
   | 'tools'
+  | 'mac'
   | 'models'
   | 'footer';
 

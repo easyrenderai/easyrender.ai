@@ -517,6 +517,13 @@ async function init(): Promise<void> {
     if (job?.outputGlbPath) void bridge.openInBlender(job.outputGlbPath);
   });
 
+  bridge.onLinkedPhoto((photo) => {
+    startOver();
+    showView('start');
+    if ('file' in photo) usePhoto(photo.file);
+    else showError(photo.message);
+  });
+
   saveBtn.addEventListener('click', () => void saveSelectedJob());
   bridge.onSaveStage((stage) => {
     if (saving) saving.stage = stage;

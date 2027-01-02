@@ -14,6 +14,7 @@ import {
   CircleCheck,
   Globe,
   Grid3x3,
+  Laptop,
   Loader2,
   Lock,
   Maximize2,
@@ -72,7 +73,9 @@ import { localizedAuthPath } from '@/lib/app-locale';
 import { newRenderHref } from '@/lib/new-render-href';
 import { startRenderPolling } from '@/lib/render-polling';
 import { renderTitle } from '@/lib/render-title';
+import { isPublished, ROUTES } from '@/lib/seo/routes';
 import { correctionNote, SHEET_ISSUES, type SheetIssue } from '@/lib/sheet-correction';
+import { useIsMac } from '@/lib/use-is-mac';
 
 const RUNNING = new Set(['drafting', 'rendering']);
 // Mirrors MAX_NOTE_LENGTH in the harness, which a client component cannot import (it pulls in sharp).
@@ -126,6 +129,7 @@ export function RenderView({
   const trialText = useTranslations('FirstModel');
   const format = useFormatter();
   const router = useRouter();
+  const isMac = useIsMac();
   const [render, setRender] = useState(initial);
   const [hasConnectionError, setHasConnectionError] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -632,6 +636,16 @@ export function RenderView({
     </div>
   );
 
+  // The free way to build, under the paid one: the page offers the app and hands it this photo.
+  const macBuild = isMac && owner && isPublished('mac', locale) && (
+    <Button variant="outline" className="h-auto min-h-11 w-full whitespace-normal" asChild>
+      <Link href={`${ROUTES.mac.paths[locale]}?photo=${encodeURIComponent(render.id)}`}>
+        <Laptop />
+        {t('buildOnMac')}
+      </Link>
+    </Button>
+  );
+
   const buildAction = (
     <>
       <BuildQualityPicker
@@ -712,6 +726,7 @@ export function RenderView({
           {t('render3d', { credits: format.number(owed) })}
         </Button>
       )}
+      {macBuild}
     </>
   );
 
@@ -729,14 +744,17 @@ export function RenderView({
     </Button>
   );
   const gate = (
-    <Button
-      variant="outline"
-      className="h-auto min-h-11 w-full whitespace-normal"
-      onClick={() => openSavePanel('build')}
-    >
-      <Box />
-      {t('render3d', { credits: format.number(owed) })}
-    </Button>
+    <>
+      <Button
+        variant="outline"
+        className="h-auto min-h-11 w-full whitespace-normal"
+        onClick={() => openSavePanel('build')}
+      >
+        <Box />
+        {t('render3d', { credits: format.number(owed) })}
+      </Button>
+      {macBuild}
+    </>
   );
 
   const galleryToggle =

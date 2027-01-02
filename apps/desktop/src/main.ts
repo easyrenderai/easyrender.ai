@@ -20,6 +20,7 @@ import {
   findDeepLinkInArgv,
   resolveAppUrl,
   resolveDeepLink,
+  resolvePhotoLink,
 } from './shared/app-url';
 import {
   BLENDER_DOWNLOAD_PAGE,
@@ -28,6 +29,7 @@ import {
 } from './shared/blender-release';
 import { offlineDataUrl } from './shared/offline-page';
 import type {
+  LinkedPhoto,
   SaveResult,
   SaveStage,
   StudioAgentId,
@@ -39,6 +41,7 @@ import type {
 import { SignInCancelled, StudioAccount } from './studio/account';
 import { BlenderInstaller } from './studio/blender-installer';
 import { SignedOut, saveToLibrary } from './studio/library';
+import { fetchLinkedPhoto } from './studio/linked-photo';
 import { LocalStudioRunner } from './studio/runner';
 import { keepUpToDate } from './updater';
 
@@ -359,7 +362,28 @@ function showLastWindow(): void {
   else showStudioWindow();
 }
 
+/** Shows the photo of a preview from the website in the studio, ready to build. */
+async function openLinkedPhoto(url: string): Promise<void> {
+  const window = showStudioWindow();
+  const loaded = window.webContents.isLoading()
+    ? new Promise<void>((resolve) => window.webContents.once('did-finish-load', () => resolve()))
+    : Promise.resolve();
+  const photo = await fetchLinkedPhoto(url, app.getPath('temp')).then(
+    (file): LinkedPhoto => ({ file }),
+    (error: unknown): LinkedPhoto => ({
+      message: error instanceof Error ? error.message : String(error),
+    }),
+  );
+  await loaded;
+  if (!window.isDestroyed()) window.webContents.send('studio:linkedPhoto', photo);
+}
+
 function openDeepLink(link: string): void {
+  const photoUrl = resolvePhotoLink(link, appOrigin);
+  if (photoUrl) {
+    void openLinkedPhoto(photoUrl);
+    return;
+  }
   const target = resolveDeepLink(link, appOrigin);
   if (!target) return;
   void showWindow().loadURL(target);
@@ -451,7 +475,9 @@ if (!app.requestSingleInstanceLock()) {
       const launchLink = pendingDeepLink ?? findDeepLinkInArgv(process.argv);
       pendingDeepLink = null;
       const linkedUrl = launchLink ? resolveDeepLink(launchLink, appOrigin) : null;
+      const linkedPhoto = launchLink ? resolvePhotoLink(launchLink, appOrigin) : null;
       if (linkedUrl) mainWindow = createWindow(linkedUrl);
+      else if (linkedPhoto) void openLinkedPhoto(linkedPhoto);
       else if (process.env.EASYRENDER_DESKTOP_MODE === 'web') mainWindow = createWindow();
       else showStudioWindow();
       app.on('activate', showLastWindow);
