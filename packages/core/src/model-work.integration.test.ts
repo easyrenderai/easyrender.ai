@@ -1,3 +1,5 @@
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { db } from '@easyrender/db';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -144,5 +146,63 @@ run('finished builds on a server with one model slot (real database)', () => {
     await vi.waitFor(async () => expect(await status(good.id)).toBe('ready'), 5000);
     const user = await db().user.findUniqueOrThrow({ where: { id: userId } });
     expect(user.credits).toBe(35);
+  });
+
+  describe('with a separate model worker', () => {
+    const asked: string[] = [];
+    let answer = 200;
+    let workMs = 20;
+    const worker = createServer((request, response) => {
+      asked.push(`${request.method} ${request.url}`);
+      setTimeout(() => response.writeHead(answer).end(), workMs);
+    });
+
+    beforeEach(async () => {
+      asked.length = 0;
+      answer = 200;
+      workMs = 20;
+      await new Promise<void>((resolve) => worker.listen(0, '127.0.0.1', resolve));
+      const { port } = worker.address() as AddressInfo;
+      vi.stubEnv('MODEL_WORKER_URL', `http://127.0.0.1:${port}`);
+    });
+    afterEach(async () => {
+      worker.closeAllConnections();
+      await new Promise((resolve) => worker.close(resolve));
+    });
+
+    it('hands the model over once and never loads it here', async () => {
+      const { advance } = await load();
+      const render = await building(await newUser(), 'handed');
+      workMs = 1000;
+      await Promise.all([advance(render.id), advance(render.id), advance(render.id)]);
+      await advance(render.id, { isWaiting: true });
+
+      await vi.waitFor(() => expect(asked.length).toBeGreaterThan(0), 5000);
+      expect(new Set(asked)).toEqual(new Set([`POST /api/webhooks/replicate?render=${render.id}`]));
+      expect(asked).toHaveLength(1);
+      expect(downloads.started).toHaveLength(0);
+    });
+
+    it('asks again on the next poll when the worker failed', async () => {
+      const { advance } = await load();
+      const render = await building(await newUser(), 'retried');
+      answer = 500;
+      expect((await advance(render.id, { isWaiting: true }))?.status).toBe('rendering');
+      await advance(render.id, { isWaiting: true });
+      expect(asked).toHaveLength(2);
+    });
+
+    it('fails and refunds a render whose model the worker never manages', async () => {
+      const { advance } = await load();
+      const userId = await newUser();
+      const render = await building(userId, 'hopeless');
+      await db().$executeRaw`UPDATE "Render" SET "updatedAt" = now() - interval '2 hours'
+        WHERE id = ${render.id}`;
+      answer = 500;
+
+      expect((await advance(render.id, { isWaiting: true }))?.status).toBe('failed');
+      const user = await db().user.findUniqueOrThrow({ where: { id: userId } });
+      expect(user.credits).toBe(35);
+    });
   });
 });

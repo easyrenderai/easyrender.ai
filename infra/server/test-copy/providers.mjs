@@ -205,11 +205,12 @@ createServer(async (request, response) => {
   const startedAt = id && predictions.get(id);
   if (!startedAt) return json(404, { detail: 'not found' });
   if (Date.now() - startedAt < DELAY_MS) return json(200, { id, status: 'processing' });
+  // The app only takes a model whose address ends in .glb.
   const output = `${origin}/files/${id}`;
   return json(200, {
     id,
     status: 'succeeded',
-    output: id.startsWith('sheet') ? [output] : { model_file: output },
+    output: id.startsWith('sheet') ? [`${output}.png`] : { model_file: `${output}.glb` },
     metrics: { predict_time: 1 },
   });
 }).listen(PORT, () => console.log('providers ready'));

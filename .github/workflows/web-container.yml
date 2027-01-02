@@ -67,7 +67,7 @@ jobs:
           bun run --cwd packages/db db:push
       - name: Start it with the memory it will have in production
         run: |
-          docker run -d --name web --network host --memory 1280m --memory-swap 1280m --cpus 1 \
+          docker run -d --name web --network host --memory 896m --memory-swap 896m --cpus 1 \
             -e DATABASE_URL \
             -e DEPLOY_ENV=preview \
             -e APP_URL=http://localhost:3000 \
@@ -80,6 +80,9 @@ jobs:
           done
           echo "::error::The container did not answer within 30 seconds."
           exit 1
+      # Without it the process keeps the memory of every build. A missing library is only a warning.
+      - name: It runs with the allocator that gives memory back
+        run: docker exec web grep -q libjemalloc /proc/1/maps
       - name: Production smoke
         env:
           PRODUCTION_URL: http://localhost:3000
@@ -122,6 +125,29 @@ jobs:
           echo "exit code ${code}"
           # 137 means it ignored the stop signal and was killed, which would cut off open requests.
           [ "${code}" != "137" ]
+      # The shared server's own scripts, both containers, a real restart of Docker as after a reboot.
+      - name: The server setup comes back by itself after a restart
+        working-directory: infra/server
+        run: |
+          (cd ../../packages/db && bunx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script) > "${RUNNER_TEMP}/schema.sql"
+          # Twice, so that there is also a previous version, which must stay off.
+          ./test-copy/up.sh easyrender-web "${RUNNER_TEMP}/schema.sql"
+          ./test-copy/up.sh easyrender-web
+          sudo systemctl restart docker
+          start="${SECONDS}"
+          until curl -sf -o /dev/null http://127.0.0.1:3010/api/health; do
+            [ "$((SECONDS - start))" -lt 90 ] || { echo "::error::The site did not come back after a restart."; docker ps -a; exit 1; }
+            sleep 1
+          done
+          echo "The site answered $((SECONDS - start)) s after Docker was back." | tee -a "$GITHUB_STEP_SUMMARY"
+          running="$(docker ps --format '{{.Names}}' | grep '^easyrender-test' | sort | xargs)"
+          echo "${running}"
+          [ "${running}" = "easyrender-test-db easyrender-test-models easyrender-test-providers easyrender-test-web" ] || {
+            echo "::error::Not the expected containers."; exit 1; }
+          # The way back still works after it.
+          NETWORK=easyrender-test PUBLISH=3010 NAME=easyrender-test-web ./run.sh back
+          curl -sf -o /dev/null http://127.0.0.1:3010/api/health
+          ./test-copy/up.sh down
       - name: Logs and size
         if: always()
         run: |

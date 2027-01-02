@@ -32,6 +32,7 @@
         "DEPLOY_ENV",
         "DEPLOY_HOST",
         "MODEL_WORK_SLOTS",
+        "MODEL_WORKER_URL",
         "SHEET_ENABLED",
         "FREE_PREVIEWS_PER_DAY",
         "PAID_PREVIEWS_PER_DAY",

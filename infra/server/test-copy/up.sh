@@ -10,6 +10,7 @@ cd "$(dirname "$0")"
 
 NETWORK=easyrender-test
 APP=easyrender-test-web
+WORKER=easyrender-test-models
 DB=easyrender-test-db
 PROVIDERS=easyrender-test-providers
 PORT=3010
@@ -19,6 +20,7 @@ LIMITS=(--cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --oom-s
 
 if [ "${1:-}" = down ]; then
   NAME="${APP}" ../run.sh remove
+  NAME="${WORKER}" ../run.sh remove
   docker rm -f "${DB}" "${PROVIDERS}" >/dev/null 2>&1 || true
   docker volume rm "${DB}" "${APP}-data" >/dev/null 2>&1 || true
   docker network rm "${NETWORK}" >/dev/null 2>&1 || true
@@ -64,9 +66,15 @@ REPLICATE_API_BASE_URL=http://${PROVIDERS}:3917/v1
 OPENROUTER_API_KEY=test
 OPENROUTER_BASE_URL=http://${PROVIDERS}:3917/openrouter
 FREE_PREVIEWS_PER_DAY=1000
-MODEL_WORK_SLOTS=1
 SETTINGS
   )
 fi
 
-NAME="${APP}" NETWORK="${NETWORK}" PUBLISH="${PORT}" ENV_FILE="${ENV_FILE}" ../run.sh start "${IMAGE}"
+# The same settings for both, apart from who prepares the models.
+export NETWORK VOLUME="${APP}-data"
+trap 'rm -f "${ENV_FILE}.pages" "${ENV_FILE}.models"' EXIT
+umask 077
+{ cat "${ENV_FILE}"; echo "MODEL_WORKER_URL=http://${WORKER}:3000"; } >"${ENV_FILE}.pages"
+{ cat "${ENV_FILE}"; echo "MODEL_WORK_SLOTS=1"; } >"${ENV_FILE}.models"
+NAME="${WORKER}" MEMORY=1152m SHARES=256 ENV_FILE="${ENV_FILE}.models" ../run.sh start "${IMAGE}"
+NAME="${APP}" PUBLISH="${PORT}" ENV_FILE="${ENV_FILE}.pages" ../run.sh start "${IMAGE}"
