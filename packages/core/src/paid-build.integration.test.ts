@@ -272,7 +272,7 @@ run('a payment that starts the model it was for (real database)', () => {
 
   it.each([
     ['deleted', { deletedAt: new Date() }],
-    ['being redrawn', { status: 'drafting' }],
+    ['being redrawn', { status: 'drafting' as const }],
   ])(
     'keeps the credits and answers Stripe normally when the render is %s meanwhile',
     async (_, data) => {
