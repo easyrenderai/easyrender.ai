@@ -24,6 +24,8 @@ const STAYS_ON_VERCEL = new Set([
   '/api/cron/publish',
   '/api/admin/analytics/ad-spend',
   '/api/admin/shopify/refunds',
+  // Only Vercel has the key that sends purchases to Google. The server records them.
+  '/api/cron/analytics',
   // They read no database, or watch the pages themselves.
   '/api/health',
   '/api/locale-options',

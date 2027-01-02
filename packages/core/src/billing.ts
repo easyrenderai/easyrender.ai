@@ -28,7 +28,7 @@ import { config } from './config';
 import { grantCredits } from './credits';
 import { AppError } from './errors';
 import { queueCheckoutQuestion } from './feedback-email';
-import { isGoogleMeasurementConfigured } from './google-measurement';
+import { isGooglePurchaseRecorded } from './google-measurement';
 import { enqueueGooglePurchase, linkGoogleCheckout } from './google-outbox';
 import { currencyForVisitor } from './pricing-context';
 import {
@@ -897,7 +897,7 @@ export async function confirmedPurchase(
         where: { purchaseId: purchase.id },
         select: { purchaseId: true },
       })) ||
-        (isGoogleMeasurementConfigured() &&
+        (isGooglePurchaseRecorded() &&
           (await db().googleCheckout.findFirst({
             where: {
               userId,

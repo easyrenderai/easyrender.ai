@@ -1,7 +1,7 @@
 import {
   AppError,
   createCheckoutDetails,
-  isGoogleMeasurementConfigured,
+  isGooglePurchaseRecorded,
   parseGoogleContext,
   reportError,
 } from '@easyrender/core';
@@ -48,7 +48,7 @@ export const POST = (request: Request) =>
     if (
       details.sessionId &&
       context &&
-      isGoogleMeasurementConfigured() &&
+      isGooglePurchaseRecorded() &&
       body.googleAnalytics?.measurementId === process.env.GA_MEASUREMENT_ID
     ) {
       try {

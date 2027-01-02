@@ -25,6 +25,7 @@ const state = vi.hoisted(() => ({
 }));
 vi.mock('./google-measurement', () => ({
   isGoogleMeasurementConfigured: () => true,
+  isGooglePurchaseRecorded: () => true,
   sendGooglePurchase: state.sent,
 }));
 vi.mock('@easyrender/db', () => ({

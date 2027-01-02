@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@easyrender/core', async (original) => ({
   ...(await original<typeof import('@easyrender/core')>()),
   createCheckoutDetails: mocks.checkout,
-  isGoogleMeasurementConfigured: () => true,
+  isGooglePurchaseRecorded: () => true,
   reportError: mocks.report,
 }));
 vi.mock('@easyrender/db', () => ({

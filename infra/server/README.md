@@ -80,7 +80,8 @@ visitor -> Vercel (pages, bot check) -> /api/* -> the server's proxy (Caddyfile)
 - Vercel writes the visitor's address, country and bot verdict over whatever was sent, and adds the secret
   the proxy asks for.
 - Sign-up, sign-in and the free preview run Vercel's bot check in their own route first.
-- Seven paths stay on Vercel (`STAYS_ON_VERCEL`): three clear pages Vercel keeps, four need no server.
+- Eight paths stay on Vercel (`STAYS_ON_VERCEL`): three clear pages Vercel keeps, four need no server, and
+  the daily analytics job has the key that sends purchases to Google. The server only records them.
 - Vercel keeps the clock of every scheduled job and its calls are handed over like any other, so a job
   cannot be scheduled twice. `./site.sh crons` stays off. Vercel stops waiting after 120 seconds; the
   server finishes the job.
@@ -89,6 +90,10 @@ visitor -> Vercel (pages, bot check) -> /api/* -> the server's proxy (Caddyfile)
 
 It needs `API_ORIGIN`, `API_ORIGIN_SECRET` and `GLOBAL_CONFIG` in Vercel, a DNS name for the server, the
 block of `Caddyfile`, and `DEPLOY_ENV=production` in `site.env`.
+
+The server gets no reporting key, so it always charges the normal price. Setting `API_ORIGIN` therefore
+turns the price experiment off on Vercel too: every page shows the normal price, also when the flag is
+active in PostHog. To run the experiment again, remove `API_ORIGIN` from Vercel and release.
 
 ## The switch
 
@@ -99,10 +104,13 @@ either while addresses change. No step below takes the site down.
 
 1. Deploy `infra/aws/server.yml` in the server's region and `infra/aws/site.yml` in us-east-1. Make the
    access key of `easyrender-app` and the origin secret on the server, never on paper.
-2. Settings: `node settings.mjs key` on the server prints a public key. A Vercel build runs
-   `settings.mjs seal <key>` and fails on purpose, so it can never be promoted. `settings.mjs open`
-   on the server turns its log into `site.env`. Then add `DEPLOY_ENV=production`,
-   `TURNSTILE_SECRET_KEY` and the two `AWS_` keys of `easyrender-app`.
+2. Settings: `node settings.mjs key` on the server prints a public key. Save a presigned upload link to the
+   private exports bucket as the secret `SETTINGS_UPLOAD_URL` of the environment `production`, and run
+   **Settings handover** with the key, first as a rehearsal with made-up values. A Vercel build locks the
+   settings of the list `MOVED` and uploads them; nothing of them is in a log. `settings.mjs open` on the
+   server turns the upload into `site.env`. Delete the upload, the secret and `settings.key`; the workflow
+   deletes the build. Then add `DEPLOY_ENV=production`, `TURNSTILE_SECRET_KEY` and the two `AWS_` keys of
+   `easyrender-app`.
 3. Add `Caddyfile`, filled in, to the proxy: `caddy validate`, then `caddy reload`, which keeps the other
    sites running. The way back is the copy made before, and another reload.
 4. Set the variables above and release. The crons stay off.
