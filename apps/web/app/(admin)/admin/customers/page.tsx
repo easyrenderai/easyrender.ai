@@ -1,3 +1,4 @@
+import { feedbackCopy } from '@easyrender/core';
 import {
   type AdminCustomer,
   type BuyerWithoutAccount,
@@ -17,6 +18,10 @@ import {
 import { ContactDialog } from '@/components/admin-analytics/contact-dialog';
 import { CopyEmailButton } from '@/components/admin-analytics/copy-email';
 import { InfoTip } from '@/components/admin-analytics/info-tip';
+import {
+  type OldPreviewLetter,
+  OldPreviewsControl,
+} from '@/components/admin-analytics/old-previews';
 import { RepliesDialog } from '@/components/admin-analytics/replies-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -36,8 +41,10 @@ import {
   buyersWithoutAccountData,
   customerRepliesData,
   customersData,
+  oldPreviewsData,
 } from '@/lib/admin-analytics/customers';
 import { reasonText } from '@/lib/admin-analytics/outreach-email';
+import { serviceEmailTexts } from '@/lib/service-email';
 
 /** The language to write to a customer in: theirs in the app, else their country's, else English. */
 function customerLocale(customer: {
@@ -64,6 +71,21 @@ async function outreachCopy(): Promise<OutreachCopy> {
   return copy;
 }
 
+/** The preview follow-up in one language, from the texts and the code the worker sends it with. */
+function oldPreviewLetter(code: Locale): OldPreviewLetter {
+  const texts = serviceEmailTexts[code];
+  const { subject, body, ps, action } = feedbackCopy('preview_followup', texts, null);
+  return {
+    subject,
+    body,
+    named: texts.preview_followup.seenPiece.replace('{piece}', '[…]'),
+    ps,
+    action,
+    footer: texts.footer.reason,
+    unsubscribe: texts.footer.unsubscribe,
+  };
+}
+
 export async function generateMetadata() {
   return { title: (await getTranslations('AdminCustomers'))('title') };
 }
@@ -75,7 +97,7 @@ export default async function AdminCustomersPage({
 }) {
   await requireAdmin();
   const search = await searchParams;
-  const [t, messages, current, copy, data] = await Promise.all([
+  const [t, messages, current, copy, data, oldPreviews] = await Promise.all([
     getTranslations('AdminCustomers'),
     getMessages(),
     getLocale(),
@@ -85,6 +107,7 @@ export default async function AdminCustomersPage({
       typeof search.q === 'string' ? search.q : undefined,
       typeof search.segment === 'string' ? search.segment : undefined,
     ),
+    oldPreviewsData(),
   ]);
   const labels = messages.AdminAnalytics.labels as Record<string, string>;
   // Reads Stripe, so only for the list it belongs to.
@@ -114,6 +137,17 @@ export default async function AdminCustomersPage({
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
+      <OldPreviewsControl
+        state={oldPreviews}
+        letters={{
+          en: oldPreviewLetter('en'),
+          es: oldPreviewLetter('es'),
+          de: oldPreviewLetter('de'),
+          fr: oldPreviewLetter('fr'),
+          it: oldPreviewLetter('it'),
+          pt: oldPreviewLetter('pt'),
+        }}
+      />
       <nav aria-label={t('segmentFilter')} className="flex flex-wrap gap-2">
         <Button asChild size="sm" variant={data.filter ? 'outline' : 'secondary'}>
           <Link href={href(1, null)} aria-current={data.filter ? undefined : 'page'}>

@@ -3830,7 +3830,20 @@
     "lastPaid": "Letzte Zahlung",
     "replied": "Geantwortet am {date}",
     "replies": "Antworten",
-    "replyInMailbox": "Der Text ist nur im Postfach."
+    "replyInMailbox": "Der Text ist nur im Postfach.",
+    "oldPreviews": {
+      "count": "{total, plural, one {# Person hat ihre Vorschau gesehen und nie von uns gehört} other {# Personen haben ihre Vorschau gesehen und nie von uns gehört}}",
+      "review": "Prüfen und senden",
+      "title": "{total, plural, one {# E-Mail} other {# E-Mails}} senden?",
+      "pace": "Sie gehen nach und nach raus, innerhalb von etwa {hours, plural, one {# Stunde} other {# Stunden}}. Wer nichts tut, bekommt fünf Tage später noch eine E-Mail.",
+      "named": "Wenn das Foto erkannt wird, lautet der Satz dazu:",
+      "confirm": "{total, plural, one {# E-Mail} other {# E-Mails}} einreihen",
+      "queueing": "Wird eingereiht…",
+      "queued": "{total, plural, one {# E-Mail eingereiht} other {# E-Mails eingereiht}}",
+      "alreadyQueued": "Alle waren schon eingereiht",
+      "unavailable": "Der E-Mail-Versand ist hier ausgeschaltet.",
+      "failed": "Es wurde nichts eingereiht. Versuch es noch einmal."
+    }
   },
   "BuyerOutreach": {
     "write": "Schreiben",

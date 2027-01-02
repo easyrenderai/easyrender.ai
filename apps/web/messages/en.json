@@ -4207,7 +4207,20 @@
     "lastPaid": "Last payment",
     "replied": "Replied {date}",
     "replies": "Replies",
-    "replyInMailbox": "The text is only in the mailbox."
+    "replyInMailbox": "The text is only in the mailbox.",
+    "oldPreviews": {
+      "count": "{total, plural, one {# person saw their preview and never heard from us} other {# people saw their preview and never heard from us}}",
+      "review": "Review and send",
+      "title": "Send {total, plural, one {# email} other {# emails}}?",
+      "pace": "They leave a few at a time, within about {hours, plural, one {# hour} other {# hours}}. Anyone who does nothing gets one more email five days later.",
+      "named": "When the photo can be recognised, the line about it reads:",
+      "confirm": "Queue {total, plural, one {# email} other {# emails}}",
+      "queueing": "Queueing…",
+      "queued": "{total, plural, one {# email queued} other {# emails queued}}",
+      "alreadyQueued": "Everyone was already queued",
+      "unavailable": "Email sending is off here.",
+      "failed": "Nothing was queued. Try again."
+    }
   },
   "BuyerOutreach": {
     "write": "Write",

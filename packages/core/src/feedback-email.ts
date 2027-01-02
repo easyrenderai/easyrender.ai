@@ -72,40 +72,46 @@ const LATEST = 2 * DAY;
 export const FEEDBACK_COPY_VERSION = 'feedback-v1';
 
 /** All but the preview follow-up. `false` turns them off: nothing is queued, nothing queued is sent. */
-const areQuestionsEnabled = () => process.env.FEEDBACK_EMAILS_ENABLED !== 'false';
+export const areQuestionsEnabled = () => process.env.FEEDBACK_EMAILS_ENABLED !== 'false';
 
 type Account = { id: string; email: string; landing_path: string | null };
-type Plan = { purpose: FeedbackPurpose; from: Date; locale: ServiceEmailLocale; renderId?: string };
+type Letter = { purpose: FeedbackPurpose; locale: ServiceEmailLocale; renderId?: string };
+type Plan = Letter & { from: Date };
 
 /** The account the Shopify app makes for a shop has no reader behind its reserved address. */
-const isInternalAddress = (email: string) => email.trim().toLowerCase().endsWith('.invalid');
+export const isInternalAddress = (email: string) => email.trim().toLowerCase().endsWith('.invalid');
 
-/** One of each purpose per account for ever: the key is the account, and an existing row stays. */
+/** One of each purpose per account for ever: the key is the account. Insert with `skipDuplicates`. */
+export const plannedDelivery = (
+  user: Pick<Account, 'id' | 'email'>,
+  { purpose, locale, renderId }: Letter,
+  sendAt: Date,
+) => ({
+  userId: user.id,
+  email: user.email,
+  purpose,
+  renderId,
+  locale,
+  dedupeKey: `${purpose}:${user.id}`,
+  createdAt: new Date(),
+  nextAttemptAt: sendAt,
+  expiresAt: new Date(+sendAt + LATEST),
+});
+
 async function plan(user: Account, plans: Plan[]): Promise<void> {
   if (!resendRecipientAllowed(user.email) || isInternalAddress(user.email)) return;
   await db().serviceEmailDelivery.createMany({
     skipDuplicates: true,
-    data: plans.map(({ purpose, from, locale, renderId }) => {
-      const sendAt = new Date(Math.max(Date.now(), +from + DELAY[purpose]));
-      return {
-        userId: user.id,
-        email: user.email,
-        purpose,
-        renderId,
-        locale,
-        dedupeKey: `${purpose}:${user.id}`,
-        createdAt: new Date(),
-        nextAttemptAt: sendAt,
-        expiresAt: new Date(+sendAt + LATEST),
-      };
-    }),
+    data: plans.map(({ from, ...letter }) =>
+      plannedDelivery(user, letter, new Date(Math.max(Date.now(), +from + DELAY[letter.purpose]))),
+    ),
   });
 }
 
 /**
  * After an account's first angle views, a day later. Called when a preview completes for an owner
  * and when a visitor's preview joins a new account. No backfill scan: previews from before this
- * existed never get one.
+ * existed get one only when an admin asks (`admin-analytics/old-previews.ts`).
  */
 export async function queuePreviewFollowup(renderId: string): Promise<void> {
   if (!serviceConfig()) return;
@@ -189,23 +195,58 @@ const SUBSCRIBED = ['active', 'trialing', 'past_due'];
 // An attempt that was cancelled never left; any other attempt may have reached the reader.
 const ATTEMPTED = { firstAttemptAt: { not: null }, status: { not: 'cancelled' } };
 
-const hasBuiltModel = async (tx: Prisma.TransactionClient, userId: string) =>
-  Boolean(
-    await tx.render.findFirst({
-      where: { userId, status: { in: ['rendering', 'ready'] } },
-      select: { id: true },
-    }),
-  );
+/**
+ * Accounts that may be written to. This and the two rules below are conditions on the account, not
+ * code, so that one query can also answer them for every account at once.
+ */
+const REACHABLE: Prisma.UserWhereInput = {
+  shopifyShop: null,
+  feedbackOptOutAt: null,
+  NOT: [
+    // Leaving the educational series says "do not write to me" just as clearly.
+    { emailSubscription: { status: { in: ['unsubscribed', 'suppressed'] } } },
+    // Someone is already talking to this customer, or decided to leave them alone for now.
+    { customerContact: { status: { in: ['contacted', 'snoozed'] } } },
+    // While their last email to us waits for an answer they are in a conversation too: a reply
+    // turns `contacted` into `to_contact`, which on its own does not stop these emails.
+    { customerContact: { status: 'to_contact' }, customerReplies: { some: {} } },
+  ],
+};
+const NEVER_BUILT_OR_PAID: Prisma.UserWhereInput = {
+  OR: [{ subscriptionStatus: null }, { subscriptionStatus: { notIn: SUBSCRIBED } }],
+  renders: { none: { status: { in: ['rendering', 'ready'] } } },
+  purchases: { none: { status: 'paid' } },
+  shopifyPurchases: { none: { status: 'active' } },
+};
+/** Accounts the preview follow-up is for, whichever of their previews it is about. */
+export const previewFollowupAccounts = (): Prisma.UserWhereInput => ({
+  AND: [REACHABLE, NEVER_BUILT_OR_PAID],
+  // Someone who reached the payment page is asked about that instead.
+  serviceEmailDeliveries: {
+    none: {
+      purpose: 'checkout_question',
+      OR: [
+        ATTEMPTED,
+        ...(areQuestionsEnabled() ? [{ status: { in: ['queued', 'retry', 'sending'] } }] : []),
+      ],
+    },
+  },
+});
+const isAccount = async (
+  tx: Prisma.TransactionClient,
+  id: string,
+  ...rules: Prisma.UserWhereInput[]
+) => Boolean(await tx.user.findFirst({ where: { AND: [{ id }, ...rules] }, select: { id: true } }));
 
-/** Since a moment, a payment counts even when it was refunded later. */
-async function hasPaid(tx: Prisma.TransactionClient, userId: string, since?: Date) {
+/** A payment counts even when it was refunded later. */
+async function hasPaidSince(tx: Prisma.TransactionClient, userId: string, since: Date) {
   const purchase = await tx.purchase.findFirst({
-    where: { userId, ...(since ? { paidAt: { gte: since } } : { status: 'paid' }) },
+    where: { userId, paidAt: { gte: since } },
     select: { id: true },
   });
   if (purchase) return true;
   const charge = await tx.shopifyPurchase.findFirst({
-    where: { userId, ...(since ? { creditedAt: { gte: since } } : { status: 'active' }) },
+    where: { userId, creditedAt: { gte: since } },
     select: { id: true },
   });
   return Boolean(charge);
@@ -221,59 +262,16 @@ export async function feedbackApplies(
   entry: Pick<ServiceEmailDelivery, 'userId' | 'purpose' | 'renderId' | 'createdAt'>,
 ): Promise<boolean> {
   const { userId, purpose } = entry;
-  const user = await tx.user.findUnique({
-    where: { id: userId },
-    select: {
-      email: true,
-      shopifyShop: true,
-      feedbackOptOutAt: true,
-      subscriptionStatus: true,
-      emailSubscription: { select: { status: true } },
-      customerContact: { select: { status: true } },
-    },
+  const user = await tx.user.findFirst({
+    where: { AND: [{ id: userId }, REACHABLE] },
+    select: { email: true, subscriptionStatus: true },
   });
-  if (
-    !user ||
-    user.shopifyShop ||
-    isInternalAddress(user.email) ||
-    user.feedbackOptOutAt ||
-    // Leaving the educational series says "do not write to me" just as clearly.
-    ['unsubscribed', 'suppressed'].includes(user.emailSubscription?.status ?? '') ||
-    // Someone is already talking to this customer, or decided to leave them alone for now.
-    ['contacted', 'snoozed'].includes(user.customerContact?.status ?? '')
-  )
-    return false;
-  // Their last email to us. While it waits for an answer they are in a conversation too: a reply
-  // turns `contacted` into `to_contact`, which on its own does not stop these emails.
-  const reply = await tx.customerReply.findFirst({
-    where: { userId },
-    orderBy: { receivedAt: 'desc' },
-    select: { receivedAt: true },
-  });
-  if (reply && user.customerContact?.status === 'to_contact') return false;
-  const isSubscribed = SUBSCRIBED.includes(user.subscriptionStatus ?? '');
+  if (!user || isInternalAddress(user.email)) return false;
 
-  if (purpose === 'preview_followup') {
-    if (isSubscribed || (await hasPaid(tx, userId))) return false;
-    const preview = await tx.render.findFirst({
-      where: { id: entry.renderId ?? '', userId, status: 'preview_ready', deletedAt: null },
-      select: { id: true },
+  if (purpose === 'preview_followup')
+    return isAccount(tx, userId, previewFollowupAccounts(), {
+      renders: { some: { id: entry.renderId ?? '', status: 'preview_ready', deletedAt: null } },
     });
-    if (!preview || (await hasBuiltModel(tx, userId))) return false;
-    // Someone who reached the payment page is asked about that instead.
-    const checkout = await tx.serviceEmailDelivery.findFirst({
-      where: {
-        userId,
-        purpose: 'checkout_question',
-        OR: [
-          ATTEMPTED,
-          ...(areQuestionsEnabled() ? [{ status: { in: ['queued', 'retry', 'sending'] } }] : []),
-        ],
-      },
-      select: { id: true },
-    });
-    return !checkout;
-  }
 
   if (!areQuestionsEnabled()) return false;
   const promised = await tx.serviceEmailDelivery.findFirst({
@@ -281,11 +279,17 @@ export async function feedbackApplies(
     select: { id: true },
   });
   if (promised) return false;
+  const isSubscribed = SUBSCRIBED.includes(user.subscriptionStatus ?? '');
   if (purpose === 'checkout_question')
-    return !isSubscribed && !(await hasPaid(tx, userId, entry.createdAt));
+    return !isSubscribed && !(await hasPaidSince(tx, userId, entry.createdAt));
   if (!SECONDS.includes(purpose)) return true;
 
   // Written for someone who did not answer the first email of the pair.
+  const reply = await tx.customerReply.findFirst({
+    where: { userId },
+    orderBy: { receivedAt: 'desc' },
+    select: { receivedAt: true },
+  });
   if (reply) {
     const first = await tx.serviceEmailDelivery.findFirst({
       where: {
@@ -316,10 +320,10 @@ export async function feedbackApplies(
     select: { createdAt: true },
   });
   if (purpose === 'checkout_second')
-    return Boolean(checkout) && !isSubscribed && !(await hasPaid(tx, userId, checkout?.createdAt));
-  return (
-    !checkout && !isSubscribed && !(await hasPaid(tx, userId)) && !(await hasBuiltModel(tx, userId))
-  );
+    return (
+      checkout !== null && !isSubscribed && !(await hasPaidSince(tx, userId, checkout.createdAt))
+    );
+  return !checkout && isAccount(tx, userId, NEVER_BUILT_OR_PAID);
 }
 
 /**
@@ -361,7 +365,8 @@ export async function feedbackPiece(
   return render ? labelPiece(render.sourceKey, locale) : null;
 }
 
-function feedbackCopy(
+/** The letter as its reader gets it. `piece` names what is in their photo; null is the general text. */
+export function feedbackCopy(
   purpose: FeedbackPurpose,
   texts: FeedbackEmailTexts,
   piece: string | null,

@@ -3,6 +3,7 @@ import {
   loadAdminCustomers,
   loadBuyersWithoutAccount,
   loadCustomerReplies,
+  loadOldPreviews,
 } from '@easyrender/core/admin-analytics';
 import { requireAdmin } from './auth';
 
@@ -21,4 +22,10 @@ export async function buyersWithoutAccountData() {
 export async function customerRepliesData(people: { id: string; email: string }[]) {
   await requireAdmin();
   return loadCustomerReplies(people);
+}
+
+/** How many accounts saw a preview and never got the email that asks about it. */
+export async function oldPreviewsData() {
+  await requireAdmin();
+  return loadOldPreviews();
 }

@@ -3830,7 +3830,20 @@
     "lastPaid": "Último pagamento",
     "replied": "Respondeu em {date}",
     "replies": "Respostas",
-    "replyInMailbox": "O texto está apenas na caixa de correio."
+    "replyInMailbox": "O texto está apenas na caixa de correio.",
+    "oldPreviews": {
+      "count": "{total, plural, one {# pessoa viu a sua pré-visualização e nunca teve notícias nossas} other {# pessoas viram a sua pré-visualização e nunca tiveram notícias nossas}}",
+      "review": "Rever e enviar",
+      "title": "Enviar {total, plural, one {# email} other {# emails}}?",
+      "pace": "Saem poucos de cada vez, em cerca de {hours, plural, one {# hora} other {# horas}}. Quem não fizer nada recebe outro email cinco dias depois.",
+      "named": "Quando a foto é reconhecida, a frase sobre ela fica:",
+      "confirm": "Pôr {total, plural, one {# email} other {# emails}} na fila",
+      "queueing": "A pôr na fila…",
+      "queued": "{total, plural, one {# email na fila} other {# emails na fila}}",
+      "alreadyQueued": "Já estavam todos na fila",
+      "unavailable": "O envio de emails está desligado aqui.",
+      "failed": "Nada foi posto na fila. Tenta de novo."
+    }
   },
   "BuyerOutreach": {
     "write": "Escrever",
