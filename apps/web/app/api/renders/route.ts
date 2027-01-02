@@ -18,6 +18,7 @@ import { privacyRegion } from '@/lib/analytics/privacy-region';
 import { apiHandle, apiOptions } from '@/lib/api-http';
 import { parseApiPhoto } from '@/lib/api-upload';
 import { assertNotBot } from '@/lib/bot-check';
+import { requestOrigin } from '@/lib/request-origin';
 
 export const maxDuration = 60;
 
@@ -41,7 +42,7 @@ export const POST = (request: Request) =>
       actor,
       attribution: normalizeAttribution(
         attribution,
-        new URL(request.url).origin,
+        requestOrigin(request),
         privacyRegion(request.headers),
       ),
       bytes: photo.bytes,

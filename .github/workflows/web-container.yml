@@ -60,6 +60,7 @@ jobs:
         run: |
           docker run -d --name web --network host --memory 2g --cpus 1 \
             -e DATABASE_URL \
+            -e DEPLOY_ENV=preview \
             -e APP_URL=http://localhost:3000 \
             -e BETTER_AUTH_URL=http://localhost:3000 \
             -e BETTER_AUTH_SECRET="$(openssl rand -hex 32)" \
@@ -87,6 +88,24 @@ jobs:
           expect 200 /es
           expect 200 /sitemap.xml
           expect 200 "/_next/image?url=%2Fshowcase%2Farmchair.jpg&w=640&q=75"
+      # A browser sends the public address as Origin. Next.js sees only the one it listens on.
+      - name: It accepts writes from its own pages and refuses other sites
+        run: |
+          post() {
+            curl -s -X POST -H "origin: $1" http://localhost:3000/api/renders | jq -r .code
+          }
+          own="$(post http://localhost:3000)"; other="$(post https://example.com)"
+          echo "own ${own}, other ${other}"
+          if [ "${own}" = "unauthorized_origin" ] || [ "${other}" != "unauthorized_origin" ]; then
+            echo "::error::The origin check does not tell our own pages from another site."
+            exit 1
+          fi
+          # Signing out and the admin's sign-in must lead to an address a browser can open.
+          for path in /logout /admin; do
+            location="$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:3000${path}")"
+            echo "${path} -> ${location}"
+            [[ "${location}" == http://localhost:3000/* ]] || { echo "::error::${path} leads to ${location}"; exit 1; }
+          done
       - name: It stops cleanly
         run: |
           docker stop -t 30 web
