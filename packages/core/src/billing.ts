@@ -646,7 +646,9 @@ async function reconcileMissingPurchase(session: Stripe.Checkout.Session) {
     throw refuse();
   return db().purchase.upsert({
     where: { stripeSessionId: session.id },
-    update: {},
+    // A nonempty no-op update lets Prisma use a database-native atomic upsert: with an empty one, a
+    // delivery that arrives at the same time fails on the unique session id.
+    update: { stripeSessionId: session.id },
     create: {
       userId,
       stripeSessionId: session.id,
