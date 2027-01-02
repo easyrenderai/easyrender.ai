@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { AppError, consumeApiRateLimit, registerClient } from '@easyrender/core';
+import { visitorIp } from '@/lib/edge-headers';
 import { json, oauthError, preflight } from '@/lib/oauth-http';
 
 // Registration is open on purpose (MCP clients register themselves), so it is capped per source
@@ -12,10 +13,7 @@ const MAX_BODY_BYTES = 16 * 1024;
 // RFC 7591 dynamic client registration: MCP clients register themselves before asking a user.
 export async function POST(request: Request) {
   try {
-    const ip =
-      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-      request.headers.get('x-real-ip') ||
-      'unknown';
+    const ip = visitorIp(request.headers) ?? 'unknown';
     await consumeApiRateLimit(
       `oauth-register:${createHash('sha256').update(ip).digest('hex')}`,
       REGISTER_LIMIT_PER_MINUTE,

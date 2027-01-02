@@ -190,6 +190,21 @@ export const ROUTES = {
     changeFrequency: 'monthly',
     updated: '2026-12-28',
   },
+  // The download page of the Mac app. Its copy is ready in all six languages. It opens, with the
+  // button on a finished preview, once the first version of the app is out to download.
+  mac: {
+    paths: {
+      en: '/mac',
+      es: '/es/mac',
+      de: '/de/mac',
+      fr: '/fr/mac',
+      it: '/it/mac',
+      pt: '/pt/mac',
+    },
+    published: [],
+    priority: 0.8,
+    changeFrequency: 'monthly',
+  },
   // What runs under the product, and how it is checked. Open in English and Spanish like the
   // pricing and guides; the other four wait for reviewed copy. /evals stays out of the sitemap
   // until a run is published (see lib/evals.ts), so a page with nothing to measure is never

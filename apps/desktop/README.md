@@ -90,15 +90,18 @@ bun run release 0.1.0
 
 It builds for Macs with an Apple chip and publishes two GitHub releases:
 
-- `desktop-vX.Y.Z`: the `.dmg` people download.
+- `desktop-vX.Y.Z`: the `.dmg` of that version.
 - `desktop-latest`: the feed installed apps read (`src/updater.ts`). They check at start and every six
-  hours, download in the background and install when the app quits.
+  hours, download in the background and install when the app quits. It also holds
+  `easy-render-mac.dmg`, the newest version under a fixed name: the website's download page links to it.
 
 ## What it does
 
 - Security: `contextIsolation`, `sandbox`, no Node in the page. The app origin stays in the window.
   Every other https link (Stripe Checkout, docs, Google) opens in the system browser; file,
   javascript and plain-http URLs are dropped (`src/shared/app-url.ts`).
+- `easyrender://build?render=…&expires=…&signature=…` opens the studio on the photo of a preview from
+  the website. The signature is the website's and lasts ten minutes; the app only asks its own origin.
 - `easyrender://open/<path>` opens `/dashboard`, `/library`, `/connectors`, `/credits`, `/account`
   or `/r/<id>` in the running window.
 - The page sees `window.easyrenderDesktop` (`{ isDesktop, platform }`) so the web app can adapt, for

@@ -6,6 +6,7 @@ import { APP_LOCALE_COOKIE } from '@/lib/app-locale';
 import { loadHeaderAccount } from '@/lib/header-account';
 import { HOME_LOCALE_MAX_AGE } from '@/lib/home-locale-constants';
 import { currentTopupPricing, viewerPricing } from '@/lib/pricing';
+import { requestOrigin } from '@/lib/request-origin';
 import type { ViewerResponse } from '@/lib/viewer';
 
 export const dynamic = 'force-dynamic';
@@ -35,6 +36,7 @@ export async function GET(request: NextRequest) {
     pricing: { key, variant: pricing.variant, subject: pricing.subject },
     topup: topup?.plan ? topup : null,
   };
+  const isHttps = requestOrigin(request).startsWith('https:');
   const response = NextResponse.json(body, { headers: { 'Cache-Control': 'private, no-store' } });
   // The edge picks a marketing page's pricing key without a database. A signed-in buyer's key can
   // differ from the one their country and anonymous id give (their last paid currency, their stored
@@ -43,7 +45,7 @@ export async function GET(request: NextRequest) {
     response.cookies.set(PRICING_CONTEXT_COOKIE, key, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: request.nextUrl.protocol === 'https:',
+      secure: isHttps,
       path: '/',
       maxAge: 60 * 60 * 24 * 30,
     });
@@ -55,7 +57,7 @@ export async function GET(request: NextRequest) {
     response.cookies.set(APP_LOCALE_COOKIE, locale, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: request.nextUrl.protocol === 'https:',
+      secure: isHttps,
       path: '/',
       maxAge: HOME_LOCALE_MAX_AGE,
     });

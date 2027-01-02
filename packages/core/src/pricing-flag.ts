@@ -76,8 +76,13 @@ export const PRICING_FLAG_IDLE_CACHE_MS = 5 * 60_000;
 export const PRICING_FLAG_LIVE_CACHE_MS = 30_000;
 let cached: { until: number; flag: PricingFlag | null } | undefined;
 let pending: Promise<PricingFlag | null> | undefined;
+/**
+ * Off wherever our own server may answer for Vercel (API_ORIGIN, apps/web/lib/api-forward.ts): it has
+ * no PostHog key, so it charges the normal price, and a page may not show another one.
+ */
 export function isPricingExperimentConfigured() {
   return (
+    !process.env.API_ORIGIN &&
     process.env.PRICING_AB_ENABLED === '1' &&
     Boolean(
       process.env.NEXT_PUBLIC_POSTHOG_KEY &&

@@ -11,6 +11,7 @@ import { CompareView } from '@/components/compare/compare-view';
 import { CookiesPage } from '@/components/cookies-page';
 import { EvalsView } from '@/components/evals/evals-view';
 import { LegalPage } from '@/components/legal-page';
+import { MacView } from '@/components/mac/mac-view';
 import { McpView } from '@/components/mcp/mcp-view';
 import { StudioLens } from '@/components/studio/lens';
 import { StudioShell } from '@/components/studio/shell';
@@ -35,6 +36,8 @@ import {
   evalsGraph,
   evalsMetadata,
   legalMetadata,
+  macGraph,
+  macMetadata,
   mcpGraph,
   mcpMetadata,
   postGraph,
@@ -74,6 +77,7 @@ export async function generateMetadata({
   if (match.kind === 'mcp') return mcpMetadata(match.locale);
   if (match.kind === 'viewer') return viewerMetadata(match.locale);
   if (match.kind === 'converter') return converterMetadata(match.locale);
+  if (match.kind === 'mac') return macMetadata(match.locale);
   if (match.kind === 'evals') return evalsMetadata(match.locale);
   return {};
 }
@@ -163,6 +167,14 @@ export default async function LocalePage({ params }: PageProps<'/[lang]/[...path
       <>
         <JsonLd graph={await converterGraph(match.locale)} />
         <ConverterView locale={match.locale} />
+      </>
+    );
+  }
+  if (match.kind === 'mac') {
+    return (
+      <>
+        <JsonLd graph={await macGraph(match.locale)} />
+        <MacView locale={match.locale} />
       </>
     );
   }

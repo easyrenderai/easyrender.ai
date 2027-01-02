@@ -62,7 +62,8 @@
       "ecommerce": "Plugins para e-commerce",
       "imageTo3d": "Imagen a 3D",
       "viewer": "Visor 3D",
-      "converter": "Convertidor 3D"
+      "converter": "Convertidor 3D",
+      "mac": "App para Mac"
     },
     "copyright": "© 2026 Easy Render. Con la tecnología de Genfeed.",
     "pricesNote": "Consulta la moneda y el total antes de pagar. Los créditos no caducan."
@@ -648,7 +649,8 @@
     "rebuildStandardHint": "Si este modelo no te convence, rehazlo en Estándar gratis. Te devolvemos la diferencia en créditos, una sola vez.",
     "backToLibrary": "Volver a la biblioteca",
     "openFullPage": "Abrir en página completa",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "buildOnMac": "Crear gratis en tu Mac"
   },
   "PromptBar": {
     "steps": {
@@ -2629,7 +2631,7 @@
     },
     "privacy": {
       "title": "Política de privacidad",
-      "updated": "Última actualización: 1 de enero de 2027",
+      "updated": "Última actualización: 2 de enero de 2027",
       "metaTitle": "Política de privacidad · Easy Render",
       "metaDescription": "Política de privacidad de Easy Render: tratamiento de datos personales, proveedores, conservación y derechos.",
       "intro": "Esta política explica cómo trata easyrender.ai los datos personales cuando utilizas nuestro sitio web, aplicaciones, API y herramientas MCP para convertir una foto en un modelo 3D. MRRAMOS INMUEBLES SL, la sociedad española identificada anteriormente, es la responsable del tratamiento. La normativa aplicable de protección de datos incluye el Reglamento General de Protección de Datos de la UE (RGPD), la Ley Orgánica española 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD) y, cuando sea aplicable a usuarios del Reino Unido, el RGPD del Reino Unido (UK GDPR). Contacta con info@easyrender.ai para cuestiones de privacidad o sobre tus derechos.",
@@ -2648,7 +2650,7 @@
         },
         "providers": {
           "title": "4. Proveedores de servicios y otros destinatarios",
-          "body": "Utilizamos Vercel para el alojamiento, AWS para los datos de cuentas y aplicaciones (Amazon RDS) y para almacenar y distribuir archivos (S3 y CloudFront), Neon para una copia anterior de los datos de cuentas y aplicaciones, el software Better Auth y su panel alojado para administrar la autenticación, Stripe para pagos y suscripciones, Resend para enviar y recibir correos electrónicos, Replicate y los proveedores de modelos de IA utilizados por el proceso de renderizado para tratar imágenes y modelos, PostHog EU para medir el producto, Google Analytics 4 para analítica opcional y Sentry para supervisar errores cuando está habilitado. Google también recibe datos de autenticación si eliges iniciar sesión con Google. Los proveedores reciben los datos necesarios para su función y actúan como encargados del tratamiento cuando corresponde; los proveedores de pagos e identidad también pueden actuar como responsables independientes para sus propias finalidades legales o de seguridad. Podemos comunicar información necesaria a asesores profesionales, a autoridades cuando la ley lo exija o a un sucesor en una transmisión empresarial sujeta a las garantías aplicables. No vendemos datos personales."
+          "body": "Utilizamos Vercel para el alojamiento, AWS para los datos de cuentas y aplicaciones (Amazon RDS) y para almacenar y distribuir archivos (S3 y CloudFront), el software Better Auth y su panel alojado para administrar la autenticación, Stripe para pagos y suscripciones, Resend para enviar y recibir correos electrónicos, Replicate y los proveedores de modelos de IA utilizados por el proceso de renderizado para tratar imágenes y modelos, PostHog EU para medir el producto, Google Analytics 4 para analítica opcional y Sentry para supervisar errores cuando está habilitado. Google también recibe datos de autenticación si eliges iniciar sesión con Google. Los proveedores reciben los datos necesarios para su función y actúan como encargados del tratamiento cuando corresponde; los proveedores de pagos e identidad también pueden actuar como responsables independientes para sus propias finalidades legales o de seguridad. Podemos comunicar información necesaria a asesores profesionales, a autoridades cuando la ley lo exija o a un sucesor en una transmisión empresarial sujeta a las garantías aplicables. No vendemos datos personales."
         },
         "transfers": {
           "title": "5. Transferencias internacionales",
@@ -4281,5 +4283,23 @@
     "loading": "Cargando",
     "loadError": "No se pudo cargar esta página",
     "retry": "Inténtalo de nuevo"
+  },
+  "Mac": {
+    "metaTitle": "Crea modelos 3D en tu Mac con Claude o ChatGPT · Easy Render",
+    "metaDescription": "Descarga Easy Render para Mac. Suelta una foto de producto y tu propio plan de Claude o ChatGPT crea el modelo 3D. Gratis, sin créditos.",
+    "breadcrumb": "App para Mac",
+    "home": "Inicio",
+    "title": "Crea en 3D en tu Mac",
+    "description": "Suelta una foto de producto. Tu propio plan de Claude o ChatGPT crea el modelo. Gratis, sin créditos.",
+    "download": "Descargar para Mac",
+    "needs": "Necesitas Claude Code o Codex, con la sesión de tu plan iniciada, y un Mac con chip de Apple.",
+    "openPhoto": "Abrir mi foto en la app",
+    "openFailed": "No se ha podido abrir tu foto. Inténtalo de nuevo.",
+    "notMac": "La app necesita un Mac con chip de Apple. En este dispositivo, crea el modelo en la web.",
+    "tryWeb": "Probar gratis",
+    "photo": "Foto",
+    "model": "Hecho en un Mac",
+    "photoAlt": "Mesita de noche de madera con dos cajones",
+    "modelAlt": "Modelo 3D de la mesita de noche, creado por la app para Mac"
   }
 }

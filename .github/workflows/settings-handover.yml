@@ -1,0 +1,86 @@
+name: Settings handover
+
+# One-off, for the move to our own server (infra/server/README.md, "Prepare"). A Vercel build is the only
+# place that can read the saved settings: it locks them with a key that only the server can open and
+# uploads them to a private bucket. Nothing of them is printed, here or there. The build fails on
+# purpose, so it can never be promoted, and is deleted at the end. Delete this file after the move.
+on:
+  workflow_dispatch:
+    inputs:
+      public_key:
+        description: "What `node settings.mjs key` printed on the server"
+        required: true
+        type: string
+      rehearsal:
+        description: "Send made-up values under the names that are set"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency: settings-handover
+
+jobs:
+  send:
+    name: Send the settings
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Require main and a key
+        env:
+          PUBLIC_KEY: ${{ inputs.public_key }}
+        run: |
+          [ "${GITHUB_REF}" = "refs/heads/main" ] || { echo "::error::Run it from main."; exit 1; }
+          [[ "${PUBLIC_KEY}" =~ ^[A-Za-z0-9+/=]{700,800}$ ]] || { echo "::error::Not a public key."; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: npm install --global vercel@65.9.0
+      # Nothing of the app is sent: only the tool, the key and the link.
+      - name: Ask a build for the settings
+        id: build
+        env:
+          PUBLIC_KEY: ${{ inputs.public_key }}
+          UPLOAD_URL: ${{ secrets.SETTINGS_UPLOAD_URL }}
+          REHEARSAL: ${{ inputs.rehearsal }}
+        run: |
+          set -euo pipefail
+          [ -n "${UPLOAD_URL}" ] || { echo "::error::The secret SETTINGS_UPLOAD_URL is missing."; exit 1; }
+          root="$(mktemp -d)"
+          mkdir -p "${root}/apps/web"
+          cp infra/server/settings.mjs "${root}/apps/web/"
+          cd "${root}/apps/web"
+          printf '%s' "${PUBLIC_KEY}" > public-key
+          printf '%s' "${UPLOAD_URL}" > upload-url
+          if [ "${REHEARSAL}" != "false" ]; then touch rehearsal; fi
+          echo '{"private":true}' > package.json
+          echo '{"framework":null,"installCommand":"true","buildCommand":"node settings.mjs send; exit 1"}' > vercel.json
+          cd "${root}"
+          url="$(vercel deploy --prod --skip-domain --no-wait --yes --token "${VERCEL_TOKEN}" 2>/dev/null | tail -n 1)"
+          [[ "${url}" =~ ^https://[A-Za-z0-9.-]+\.vercel\.app/?$ ]] || { echo "::error::The build did not start."; exit 1; }
+          host="${url#https://}"
+          echo "host=${host%/}" >> "${GITHUB_OUTPUT}"
+      - name: Wait for the build and delete it
+        if: ${{ always() && steps.build.outputs.host }}
+        env:
+          HOST: ${{ steps.build.outputs.host }}
+        run: |
+          set -euo pipefail
+          api() { curl -sS --fail --max-time 30 -H "Authorization: Bearer ${VERCEL_TOKEN}" "$@"; }
+          state=""
+          for _ in $(seq 60); do
+            build="$(api "https://api.vercel.com/v13/deployments/${HOST}?teamId=${VERCEL_ORG_ID}")"
+            state="$(jq -r .readyState <<< "${build}")"
+            case "${state}" in ERROR | READY | CANCELED) break ;; esac
+            sleep 5
+          done
+          # Only a build that failed is ours to delete: a live one never has this state.
+          [ "${state}" = "ERROR" ] || { echo "::error::The build is ${state}, not failed. Look at it at Vercel."; exit 1; }
+          id="$(jq -r .id <<< "${build}")"
+          api -X DELETE "https://api.vercel.com/v13/deployments/${id}?teamId=${VERCEL_ORG_ID}" | jq -r .state

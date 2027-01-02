@@ -7,6 +7,7 @@ import {
 } from '@easyrender/core';
 import { serveMcpRequest } from '@easyrender/mcp/http';
 import { privacyRegion } from '@/lib/analytics/privacy-region';
+import { visitorIp } from '@/lib/edge-headers';
 
 // Matches /api/renders/[id]/exports (110s Lambda export timeout + S3 I/O).
 export const maxDuration = 120;
@@ -16,10 +17,7 @@ const serve = (request: Request) =>
   serveMcpRequest(request, async (incoming) => {
     const principal = await verifyApiKeyPrincipal(bearerToken(incoming.headers));
     if (!principal) {
-      const ip =
-        incoming.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-        incoming.headers.get('x-real-ip') ||
-        'unknown';
+      const ip = visitorIp(incoming.headers) ?? 'unknown';
       const subject = createHash('sha256').update(ip).digest('hex');
       // Anonymous calls are discovery only (initialize, tools/list) and must not touch the
       // database: a write per request kept it from suspending until its quota ran out (#540).

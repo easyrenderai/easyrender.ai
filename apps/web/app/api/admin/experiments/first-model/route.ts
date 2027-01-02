@@ -8,6 +8,7 @@ import {
 import { adminDecision } from '@easyrender/core/admin-analytics/helpers';
 import { adminSession } from '@/lib/admin-analytics/session';
 import { errorResponse } from '@/lib/http';
+import { requestOrigin } from '@/lib/request-origin';
 
 async function authorize(request: Request) {
   const session = await adminSession(request.headers);
@@ -21,7 +22,7 @@ async function authorize(request: Request) {
 }
 export async function POST(request: Request) {
   try {
-    if (request.headers.get('origin') !== new URL(request.url).origin)
+    if (request.headers.get('origin') !== requestOrigin(request))
       throw new AppError('Same-origin request required', 403, 'unauthorized_origin');
     await authorize(request);
     let received = 0;

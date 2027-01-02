@@ -62,7 +62,8 @@
       "ecommerce": "E-commerce plugins",
       "imageTo3d": "Image to 3D",
       "viewer": "3D viewer",
-      "converter": "3D converter"
+      "converter": "3D converter",
+      "mac": "Mac app"
     },
     "copyright": "© 2026 Easy Render. Powered by Genfeed.",
     "pricesNote": "Check the currency and total at checkout. Credits never expire."
@@ -648,7 +649,8 @@
     "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once.",
     "backToLibrary": "Back to Library",
     "openFullPage": "Open as a full page",
-    "close": "Close"
+    "close": "Close",
+    "buildOnMac": "Build free on your Mac"
   },
   "PromptBar": {
     "steps": {
@@ -2629,7 +2631,7 @@
     },
     "privacy": {
       "title": "Privacy Policy",
-      "updated": "Last updated: 1 January 2027",
+      "updated": "Last updated: 2 January 2027",
       "metaTitle": "Privacy Policy · Easy Render",
       "metaDescription": "Privacy Policy — easyrender.ai. The legal text below is provided in English.",
       "intro": "This policy explains how easyrender.ai handles personal data when you use our website, apps, API and MCP tools to turn a photo into a 3D model. MRRAMOS INMUEBLES SL, the Spanish company identified above, is the data controller. Applicable data protection laws include the EU General Data Protection Regulation (GDPR), Spanish Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights (LOPDGDD) and, where applicable to UK users, the UK GDPR. Contact info@easyrender.ai about privacy or your rights.",
@@ -2648,7 +2650,7 @@
         },
         "providers": {
           "title": "4. Service providers and other recipients",
-          "body": "We use Vercel for hosting, AWS for account and application data (Amazon RDS) and for file storage and delivery (S3 and CloudFront), Neon for an earlier copy of account and application data, Better Auth software and its hosted dashboard for authentication administration, Stripe for payments and subscriptions, Resend for sending and receiving email, Replicate and the AI model providers used by the rendering pipeline for image and model processing, PostHog EU for product measurement, Google Analytics 4 for optional analytics, and Sentry for error monitoring where enabled. Google also receives authentication data if you choose Google sign-in. Providers receive the data needed for their role and act as processors where applicable; payment and identity providers may also act as independent controllers for their own legal or security purposes. We may disclose necessary information to professional advisers, authorities when legally required, or a successor in a business transfer subject to applicable safeguards. We do not sell personal data."
+          "body": "We use Vercel for hosting, AWS for account and application data (Amazon RDS) and for file storage and delivery (S3 and CloudFront), Better Auth software and its hosted dashboard for authentication administration, Stripe for payments and subscriptions, Resend for sending and receiving email, Replicate and the AI model providers used by the rendering pipeline for image and model processing, PostHog EU for product measurement, Google Analytics 4 for optional analytics, and Sentry for error monitoring where enabled. Google also receives authentication data if you choose Google sign-in. Providers receive the data needed for their role and act as processors where applicable; payment and identity providers may also act as independent controllers for their own legal or security purposes. We may disclose necessary information to professional advisers, authorities when legally required, or a successor in a business transfer subject to applicable safeguards. We do not sell personal data."
         },
         "transfers": {
           "title": "5. International transfers",
@@ -4281,5 +4283,23 @@
     "loading": "Loading",
     "loadError": "This page didn’t load",
     "retry": "Try again"
+  },
+  "Mac": {
+    "metaTitle": "Build 3D Models on Your Mac with Claude or ChatGPT · Easy Render",
+    "metaDescription": "Download Easy Render for Mac. Drop a product photo and your own Claude or ChatGPT plan builds the 3D model. Free, no credits.",
+    "breadcrumb": "Mac app",
+    "home": "Home",
+    "title": "Build 3D on your Mac",
+    "description": "Drop a product photo. Your own Claude or ChatGPT plan builds the model. Free, no credits.",
+    "download": "Download for Mac",
+    "needs": "Needs Claude Code or Codex, signed in with your plan, and a Mac with an Apple chip.",
+    "openPhoto": "Open my photo in the app",
+    "openFailed": "Your photo could not be opened. Try again.",
+    "notMac": "The app needs a Mac with an Apple chip. On this device, build on the web.",
+    "tryWeb": "Try it free",
+    "photo": "Photo",
+    "model": "Built on a Mac",
+    "photoAlt": "Wooden bedside table with two drawers",
+    "modelAlt": "3D model of the bedside table, built by the Mac app"
   }
 }

@@ -19,8 +19,10 @@ vi.mock('@easyrender/core', () => {
   return { AppError, reportError: mocks.report };
 });
 
+import { BOT_VERDICT_HEADER } from '@/lib/api-forward';
 import { assertNotBot, isBlockedBot } from '@/lib/bot-check';
 import { BOTID_CHECK_LEVEL, BOTID_PROTECTED_ROUTES } from '@/lib/botid-routes';
+import { TURNSTILE_HEADER } from '@/lib/turnstile';
 
 const appHeaders = (key: string) => new Headers({ 'x-easyrender-app-key': key });
 
@@ -51,10 +53,40 @@ describe('BotID check', () => {
       expect(route.advancedOptions.checkLevel, route.path).toBe(BOTID_CHECK_LEVEL);
   });
 
+  it('believes the verdict Vercel sends to our own server, and counts an unchecked call as a bot', async () => {
+    vi.stubEnv('DEPLOY_ENV', 'production');
+    const verdict = (value: string) => new Headers({ [BOT_VERDICT_HEADER]: value });
+    expect(await isBlockedBot(verdict('passed'))).toBe(false);
+    expect(await isBlockedBot(verdict('blocked'))).toBe(true);
+    expect(await isBlockedBot(verdict('unchecked'))).toBe(true);
+    expect(mocks.check).not.toHaveBeenCalled();
+    // On Vercel a visitor may have sent it, so it says nothing there.
+    vi.stubEnv('DEPLOY_ENV', '');
+    mocks.check.mockResolvedValueOnce({ isBot: true, isVerifiedBot: false });
+    expect(await isBlockedBot(verdict('passed'))).toBe(true);
+  });
+
   it('lets the request through and reports when the check itself fails', async () => {
     mocks.check.mockRejectedValueOnce(new Error('OIDC token missing'));
     expect(await isBlockedBot()).toBe(false);
     expect(mocks.report).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks Turnstile on a server we run ourselves, and lets people in while it is down', async () => {
+    vi.stubEnv('DEPLOY_ENV', 'production');
+    vi.stubEnv('TURNSTILE_SECRET_KEY', 'secret');
+    const answer = vi.fn();
+    vi.stubGlobal('fetch', answer);
+    const proof = new Headers({ [TURNSTILE_HEADER]: 'proof' });
+    answer.mockResolvedValueOnce(Response.json({ success: true }));
+    expect(await isBlockedBot(proof)).toBe(false);
+    expect(await isBlockedBot(new Headers())).toBe(true);
+    expect(mocks.report).not.toHaveBeenCalled();
+    answer.mockRejectedValueOnce(new Error('unreachable'));
+    expect(await isBlockedBot(proof)).toBe(false);
+    expect(mocks.report).toHaveBeenCalledTimes(1);
+    expect(mocks.check).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
   });
 
   it('answers a blocked browser with a 403 the web client can translate', async () => {

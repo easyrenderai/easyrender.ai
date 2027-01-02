@@ -27,11 +27,14 @@ it('does not query the unmigrated mailing schema in previews or local developmen
   }
   expect(mocks.status).not.toHaveBeenCalled();
 });
-it('preserves production unsubscribe controls while sending is disabled', async () => {
-  vi.stubEnv('VERCEL_ENV', 'production');
-  const element = await MailingPreferences({ userId: 'test-user' });
-  expect(element).not.toBeNull();
-  const html = renderToStaticMarkup(element ?? createElement('div'));
-  expect(html).toContain('Stop these emails');
-  expect(html).not.toContain('role="switch"');
-});
+it.each(['VERCEL_ENV', 'DEPLOY_ENV'])(
+  'preserves production unsubscribe controls while sending is disabled (%s)',
+  async (name) => {
+    vi.stubEnv(name, 'production');
+    const element = await MailingPreferences({ userId: 'test-user' });
+    expect(element).not.toBeNull();
+    const html = renderToStaticMarkup(element ?? createElement('div'));
+    expect(html).toContain('Stop these emails');
+    expect(html).not.toContain('role="switch"');
+  },
+);

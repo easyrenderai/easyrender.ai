@@ -17,6 +17,12 @@ Analysis is billed per call. API-key and OAuth callers on `/api/renders` are not
 check itself errors, the request goes through and the error is reported. A blocked request gets
 `403` with code `BOT_DETECTED`, translated in all six languages.
 
+**On our own server (`DEPLOY_ENV` set):** BotID only works on Vercel, so the same three routes ask
+Cloudflare Turnstile (`lib/turnstile.ts`, `lib/turnstile-client.ts`). The public site key is built
+into the image (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`, repository variable `TURNSTILE_SITE_KEY`), the
+secret is a server setting. Turnstile has no list of verified bots, so an assistant acting for a
+person uses the API or MCP there.
+
 **Not done:** Vercel firewall stage 1 (issue #380): Bot Protection in log mode with verified bots
 allowed, plus per-IP rate limits on auth, uploads and `/api/renders`. Nothing was changed in Vercel.
 After 48 hours of logs with no verified bot, monitor or MCP client logged, switch to challenge.

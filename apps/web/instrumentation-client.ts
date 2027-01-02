@@ -9,6 +9,7 @@ import {
   WEBGL_UNAVAILABLE_ERRORS,
 } from './lib/sentry-noise';
 import { browserPrivacyOptions } from './lib/sentry-privacy';
+import { initTurnstile } from './lib/turnstile-client';
 
 // No session replay: shoppers upload product photos and we do not record the screen.
 Sentry.init({
@@ -21,7 +22,10 @@ Sentry.init({
   tracesSampleRate: 0.1,
 });
 
-// Attaches the BotID proof to sign-up, sign-in and the free-preview upload (see lib/botid-routes.ts).
-initBotId({ protect: BOTID_PROTECTED_ROUTES });
+// Attaches the browser proof to sign-up, sign-in and the free-preview upload (see lib/botid-routes.ts).
+// Only the image for our own server is built with a Turnstile key; BotID works on Vercel alone.
+const turnstileKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+if (turnstileKey) initTurnstile(turnstileKey);
+else initBotId({ protect: BOTID_PROTECTED_ROUTES });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

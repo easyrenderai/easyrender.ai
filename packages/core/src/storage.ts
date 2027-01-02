@@ -5,7 +5,7 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { isDeployed } from '@easyrender/harness/deploy-env';
+import { deployEnv, isDeployed } from '@easyrender/harness/deploy-env';
 import { awsCredentialsProvider } from '@vercel/oidc-aws-credentials-provider';
 
 const LOCAL_PREFIX = 'local:';
@@ -20,6 +20,10 @@ const localRoot = () =>
     /* turbopackIgnore: true */ process.env.DATA_DIR ??
       join(/* turbopackIgnore: true */ process.cwd(), '.data'),
   );
+
+// A deployed server keeps its files in the bucket: on its own disk they would be lost. The exception
+// is a test copy that was given a folder on purpose. Production never is one.
+const isBucketRequired = () => isDeployed() && !(deployEnv() === 'preview' && process.env.DATA_DIR);
 
 const withSuffix = (pathname: string) => {
   const dot = pathname.lastIndexOf('.');
@@ -71,7 +75,7 @@ export async function putFile(
     );
     return `${cdn.replace(/\/+$/, '')}/${key}`;
   }
-  if (isDeployed()) {
+  if (isBucketRequired()) {
     throw new Error('S3_BUCKET is not set: configure S3 storage for this deployment');
   }
   const target = join(localRoot(), key);
@@ -99,7 +103,7 @@ export async function createDirectUpload(
 ): Promise<DirectUpload> {
   const bucket = process.env.S3_BUCKET;
   if (!bucket) {
-    if (isDeployed())
+    if (isBucketRequired())
       throw new Error('S3_BUCKET is not set: configure S3 storage for this deployment');
     return {
       key: `${LOCAL_PREFIX}${withSuffix(pathname)}`,

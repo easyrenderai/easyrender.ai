@@ -5,6 +5,7 @@ import {
   advanceViewSet,
   asCapacityError,
   DatabaseCapacityError,
+  prepareViewModel,
   reportError,
   tickForRender,
 } from '@easyrender/core';
@@ -56,10 +57,20 @@ export async function POST(request: Request) {
     }
     return NextResponse.json({ ok: true });
   }
+  // Sent by our own site to its model worker. It only ever makes a copy that is missing.
+  const viewId = params.get('view');
+  if (viewId) {
+    try {
+      await prepareViewModel(viewId);
+    } catch (error) {
+      return failed(error, { renderId: viewId });
+    }
+    return NextResponse.json({ ok: true });
+  }
   const id = params.get('render');
   if (!id) return NextResponse.json({ ok: false }, { status: 400 });
   try {
-    await advance(id);
+    await advance(id, { isWaiting: true });
     // A store's product moves on to its next step as soon as its render does.
     await tickForRender(id);
   } catch (error) {

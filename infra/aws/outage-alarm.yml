@@ -1,7 +1,7 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
   easyrender.ai outage alarm. A Route 53 health check requests the production site every 30 seconds
-  from eight AWS regions. A CloudWatch alarm fires after about two minutes of failures and emails
+  from three AWS regions. A CloudWatch alarm fires after about two minutes of failures and emails
   an SNS topic, and emails again on recovery. Route 53 publishes health check metrics in
   us-east-1 only, so deploy this stack there.
 
@@ -62,15 +62,11 @@ Resources:
         FailureThreshold: !Ref FailureThreshold
         EnableSNI: true
         MeasureLatency: false
+        # Three is the fewest Route 53 accepts. One per continent, so one network problem is not an outage.
         Regions:
           - us-east-1
-          - us-west-1
-          - us-west-2
           - eu-west-1
           - ap-southeast-1
-          - ap-southeast-2
-          - ap-northeast-1
-          - sa-east-1
       HealthCheckTags:
         - Key: Name
           Value: !Sub "${AWS::StackName} ${Domain}${ResourcePath}"

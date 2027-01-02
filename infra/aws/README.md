@@ -10,6 +10,8 @@ deploy or by a merge: a change to a template reaches AWS only when someone deplo
 | `cdn-certificate.yml` | `easyrender-cdn-certificate` | us-east-1 | The certificate for `cdn.easyrender.ai` (CloudFront reads certificates from us-east-1 only) |
 | `exports.yml`         | `easyrender-exports`         | eu-west-1 | The Blender converter as an on-demand Lambda function, its image registry, its roles        |
 | `outage-alarm.yml`    | `easyrender-outage-alarm`    | us-east-1 | Route 53 health check on the production site, CloudWatch alarm, SNS email topic             |
+| `site.yml`            | `easyrender-site`            | us-east-1 | CloudFront in front of our own server. Not created yet: `infra/server/README.md`            |
+| `server.yml`          | `easyrender-server`          | us-west-1 | What a release and the app may do around that server. Not created yet                       |
 
 ## What is public and what is private
 
@@ -87,12 +89,14 @@ role gains two rights here: write the model to convert under `exports/*`, and st
 ## Outage alarm
 
 `outage-alarm.yml` emails when production is down. A Route 53 health check requests
-`https://easyrender.ai/api/health` every 30 seconds from eight AWS regions. That path runs one
-`SELECT 1` and answers 200, or 503 when the database does not answer; it is never cached. Static
+`https://easyrender.ai/api/health` every 30 seconds from three AWS regions. That path runs one
+`SELECT 1` and answers 200, or 503 when the database does not answer. Vercel's edge may repeat a
+healthy answer for 60 seconds, never a 503, so an outage can show up to a minute later. Static
 pages such as `/` keep answering 200 while the database is down, so they cannot be used here. The
-checkers add up to about one request every two seconds (around 43,000 a day), so the endpoint must
+checkers add up to about one request every five seconds (around 17,000 a day), so the endpoint must
 stay a trivial query on the shared pool. The alarm goes red after two minutes of failures and mails
-again on recovery. Route 53 publishes health check metrics in us-east-1 only, so the stack, the alarm
+again on recovery. Counted from the start of an outage, with the edge cache and the failed checks
+before it, expect the mail after about three to five minutes. Route 53 publishes health check metrics in us-east-1 only, so the stack, the alarm
 and the SNS topic live there. It runs beside the daily `prod-smoke.yml`, which keeps the deeper checks: this one only says
 that the site and its database answer, within a few minutes.
 
@@ -109,11 +113,10 @@ aws cloudformation deploy --region us-east-1 --stack-name easyrender-outage-alar
   --template-file infra/aws/outage-alarm.yml --parameter-overrides AlarmEmail=<address>
 ```
 
-**Moving an existing stack to `/api/health`.** A merge or a release does not change the alarm: someone
+**Changing the stack.** Production watches `/api/health` since 2027-01-02. A merge or a release does not change the alarm: someone
 has to deploy the stack. Do it only after a release that contains `/api/health` is in production
 (`curl -i https://easyrender.ai/api/health` answers 200), or the alarm fires on a 404. Name the path,
-because a stack keeps its stored parameter value and ignores a new default in the template. Until
-then the alarm still watches `/` and does not see a database outage. Rolling back to a release older
+because a stack keeps its stored parameter value and ignores a new default in the template. Rolling back to a release older
 than the endpoint also fires the alarm.
 
 ```bash

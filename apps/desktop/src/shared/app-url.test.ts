@@ -5,6 +5,7 @@ import {
   findDeepLinkInArgv,
   resolveAppUrl,
   resolveDeepLink,
+  resolvePhotoLink,
 } from './app-url';
 
 const ORIGIN = 'https://easyrender.ai';
@@ -53,6 +54,23 @@ describe('resolveDeepLink', () => {
     expect(resolveDeepLink('easyrender://open/api/auth/sign-out', ORIGIN)).toBeNull();
     expect(resolveDeepLink('easyrender://open//evil.com', ORIGIN)).toBeNull();
     expect(resolveDeepLink('https://easyrender.ai/library', ORIGIN)).toBeNull();
+  });
+});
+
+describe('resolvePhotoLink', () => {
+  const signature = 'ab'.repeat(32);
+  const link = `easyrender://build?render=cm1_x-2&expires=1798848000&signature=${signature}`;
+  test('points at the photo on the app origin', () => {
+    expect(resolvePhotoLink(link, ORIGIN)).toBe(
+      `https://easyrender.ai/api/renders/cm1_x-2/source?expires=1798848000&signature=${signature}`,
+    );
+  });
+  test('rejects anything that could reach another address', () => {
+    expect(resolvePhotoLink(link.replace('cm1_x-2', '..%2F..%2Fadmin'), ORIGIN)).toBeNull();
+    expect(resolvePhotoLink(link.replace('cm1_x-2', 'https:%2F%2Fevil.com'), ORIGIN)).toBeNull();
+    expect(resolvePhotoLink(link.replace(signature, 'x'), ORIGIN)).toBeNull();
+    expect(resolvePhotoLink(link.replace('//build', '//open'), ORIGIN)).toBeNull();
+    expect(resolvePhotoLink(link.replace('easyrender:', 'https:'), ORIGIN)).toBeNull();
   });
 });
 

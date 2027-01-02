@@ -13,8 +13,11 @@ run-name: Release ${{ inputs.tag }}${{ inputs.stage_only && ' (stage only)' || '
 #   3. stage     builds a production deployment with `--skip-domain`, so no domain points at it. The
 #                Vercel build also syncs the database schema, additive changes only (deploy.mjs)
 #   4. smoke     checks the staged deployment answers and can read the database (/api/health)
-#   5. promote   points easyrender.ai at the staged deployment (seconds, no rebuild), smokes prod
-#   6. publish   tags the commit and writes the GitHub release, which names the deployment so
+#   5. server    starts the same commit on our own server (infra/server), next to the running version.
+#                Off until the repository variable SERVER_RELEASE is `on`
+#   6. promote   points easyrender.ai at the staged deployment (seconds, no rebuild), smokes prod.
+#                After the switch to our own server this keeps Vercel ready as the way back
+#   7. publish   tags the commit and writes the GitHub release, which names the deployment so
 #                rollback.yml can restore it
 #
 # A failed step before `promote` leaves production exactly as it was. `stage_only` runs steps 1 to 4
@@ -204,6 +207,16 @@ jobs:
           aws cloudformation execute-change-set --change-set-name "${arn}"
           aws cloudformation wait stack-update-complete --stack-name "${STACK}"
 
+  image:
+    name: Server image
+    needs: validate
+    if: ${{ vars.SERVER_RELEASE == 'on' }}
+    uses: ./.github/workflows/web-container.yml
+    with:
+      production: true
+    secrets:
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
   stage:
     name: Stage production build
     needs: [validate, verify, converter, backend]
@@ -344,10 +357,51 @@ jobs:
           done
           rm -f curl.err
 
+  # After the staged build, which brings the database up to date: both versions work with it, because
+  # only additive changes pass.
+  server:
+    name: Start on our server
+    needs: [validate, image, stage, smoke-staged]
+    if: ${{ !cancelled() && !inputs.stage_only && needs.image.result == 'success' && needs.stage.result == 'success' && needs.smoke-staged.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      AWS_REGION: us-west-1
+      SERVER_INSTANCE_ID: ${{ vars.SERVER_INSTANCE_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.validate.outputs.sha }}
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.SERVER_RELEASE_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      # GitHub answers with a link that works for a few minutes, so the server needs no GitHub token.
+      - name: Give the server the image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT: ${{ needs.image.outputs.artifact_id }}
+          DIGEST: ${{ needs.image.outputs.artifact_digest }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          link="$(curl -sS -o /dev/null -w '%{redirect_url}' -H "Authorization: Bearer ${GH_TOKEN}" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT}/zip")"
+          [ -n "${link}" ] || { echo "::error::GitHub gave no link to the image."; exit 1; }
+          echo "::add-mask::${link}"
+          bash scripts/server-release.sh "${RELEASE_TAG}" "${link}" "${DIGEST}"
+
   promote:
     name: Promote to production
-    needs: [validate, stage, smoke-staged]
-    if: ${{ !cancelled() && !inputs.stage_only && needs.stage.result == 'success' && needs.smoke-staged.result == 'success' }}
+    needs: [validate, stage, smoke-staged, server]
+    # `server` is skipped while SERVER_RELEASE is off. When it is on, `image` may not fail unseen.
+    if: ${{ !cancelled() && !inputs.stage_only && needs.stage.result == 'success' && needs.smoke-staged.result == 'success' && (needs.server.result == 'success' || (needs.server.result == 'skipped' && vars.SERVER_RELEASE != 'on')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production

@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { requestOrigin } from '@/lib/request-origin';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,7 +8,7 @@ export const dynamic = 'force-dynamic';
 // The only thing a third party can do with it is end a session, which costs a sign in. The session
 // cookie is cleared even when the server side session cannot be deleted (a database error).
 export async function GET(request: NextRequest) {
-  const response = NextResponse.redirect(new URL('/', request.url));
+  const response = NextResponse.redirect(new URL('/', requestOrigin(request)));
   response.headers.set('Cache-Control', 'private, no-store');
   try {
     const result = await auth().api.signOut({ headers: request.headers, returnHeaders: true });

@@ -365,6 +365,31 @@ export async function converterGraph(locale: Locale) {
   ];
 }
 
+/** The download page of the Mac app. */
+export async function macMetadata(locale: Locale): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: 'Mac' });
+  return pageMetadata({
+    locale,
+    path: ROUTES.mac.paths[locale],
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    alternates: livePaths('mac'),
+  });
+}
+
+export async function macGraph(locale: Locale) {
+  const t = await getTranslations({ locale, namespace: 'Mac' });
+  const path = ROUTES.mac.paths[locale];
+  return [
+    organization(),
+    webPage(locale, path, t('metaTitle'), t('metaDescription')),
+    breadcrumbList([
+      { name: t('home'), path: ROUTES.home.paths[locale] },
+      { name: t('breadcrumb'), path },
+    ]),
+  ];
+}
+
 /** The models page. Same head and structured data in every language it is open in. */
 export async function modelsMetadata(locale: Locale): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'Models' });
