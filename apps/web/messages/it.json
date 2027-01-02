@@ -3830,7 +3830,20 @@
     "lastPaid": "Ultimo pagamento",
     "replied": "Ha risposto il {date}",
     "replies": "Risposte",
-    "replyInMailbox": "Il testo è solo nella casella di posta."
+    "replyInMailbox": "Il testo è solo nella casella di posta.",
+    "oldPreviews": {
+      "count": "{total, plural, one {# persona ha visto la sua anteprima e non le abbiamo mai scritto} other {# persone hanno visto la loro anteprima e non abbiamo mai scritto loro}}",
+      "review": "Controlla e invia",
+      "title": "Inviare {total} email?",
+      "pace": "Partono poche alla volta, in circa {hours, plural, one {# ora} other {# ore}}. Chi non fa nulla riceve un’altra email cinque giorni dopo.",
+      "named": "Quando la foto viene riconosciuta, la frase che ne parla diventa:",
+      "confirm": "Metti {total} email in coda",
+      "queueing": "Messa in coda…",
+      "queued": "{total} email in coda",
+      "alreadyQueued": "Erano già tutti in coda",
+      "unavailable": "L’invio di email è disattivato qui.",
+      "failed": "Non è stato messo in coda nulla. Riprova."
+    }
   },
   "BuyerOutreach": {
     "write": "Scrivi",

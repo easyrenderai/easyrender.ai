@@ -14,19 +14,28 @@ export function serviceConfig(): ServiceMailConfig | null {
     : null;
 }
 
-export async function isSuppressed(tx: Prisma.TransactionClient, email: string): Promise<boolean> {
-  return (
-    Boolean(
-      await tx.serviceEmailSuppression.findUnique({ where: { email: normalizedEmail(email) } }),
-    ) ||
-    Boolean(
-      await tx.emailSubscription.findFirst({
-        where: { email, status: 'suppressed' },
-        select: { id: true },
-      }),
-    )
+/** The addresses among these that bounced, complained or were suppressed by the provider. */
+export async function suppressedAmong(
+  tx: Prisma.TransactionClient,
+  emails: string[],
+): Promise<Set<string>> {
+  const suppressions = await tx.serviceEmailSuppression.findMany({
+    where: { email: { in: emails.map(normalizedEmail) } },
+    select: { email: true },
+  });
+  const subscriptions = await tx.emailSubscription.findMany({
+    where: { email: { in: emails }, status: 'suppressed' },
+    select: { email: true },
+  });
+  const normalized = new Set(suppressions.map((row) => row.email));
+  const exact = new Set(subscriptions.map((row) => row.email));
+  return new Set(
+    emails.filter((email) => exact.has(email) || normalized.has(normalizedEmail(email))),
   );
 }
+
+export const isSuppressed = async (tx: Prisma.TransactionClient, email: string) =>
+  (await suppressedAmong(tx, [email])).size > 0;
 
 /** Every change to what an account may be sent takes this lock first, then the delivery rows. */
 export async function lockUser(tx: Prisma.TransactionClient, id: string): Promise<void> {

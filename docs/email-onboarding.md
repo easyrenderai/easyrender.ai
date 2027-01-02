@@ -114,6 +114,16 @@ the first. While they are off nothing is planned, and anything already planned i
 comes due, so turning them back on never releases old ones. `preview_followup` depends only on
 `SERVICE_EMAIL_ENABLED`, but one accepted while they are off gets no second email.
 
+**Accounts from before the preview follow-up.** It is only planned when a preview finishes, so accounts
+whose preview finished earlier, or in the old database, never got it. `/admin/customers` shows how many
+there are, by language, and one confirmed click queues it for them
+(`packages/core/src/admin-analytics/old-previews.ts`). Merging or deploying queues nothing. It counts
+the same people the worker would write to: verified, a finished preview more than 24 h old, never a
+`preview_followup` before, every check below, and not a team account (`ADMIN_EMAILS`,
+`ANALYTICS_EXCLUDE_EMAILS`). They leave five per worker run, from the next run on, and each has 48 h
+from its own time. `preview_second` follows as usual. `SERVICE_EMAIL_ENABLED=false` stops the ones still
+queued; `FEEDBACK_EMAILS_ENABLED=false` only blocks the click and the second email.
+
 Checked again right before sending, for all seven:
 
 - The address is current, verified, allowed and not suppressed, and is not a shop's internal account.

@@ -1,9 +1,11 @@
 'use server';
 
+import { reportError } from '@easyrender/core';
 import {
   CONTACT_STATUSES,
   type OutreachRecipient,
   type OutreachResult,
+  queueOldPreviews,
   sendOutreachEmail,
   setCustomerContact,
 } from '@easyrender/core/admin-analytics';
@@ -64,4 +66,28 @@ export async function sendOutreach(
   const result = await sendOutreachEmail({ ...recipient, adminId: admin.id, subject, body });
   if (result === 'sent') revalidatePath('/admin/customers');
   return result;
+}
+
+export type OldPreviewsResult =
+  | { status: 'queued'; queued: number }
+  | { status: 'unavailable' | 'failed' };
+
+/**
+ * Admin-only: queue the preview follow-up for everyone who saw a preview and never got it. Takes
+ * nothing from the browser and answers with a count.
+ */
+export async function queueOldPreviewEmails(): Promise<OldPreviewsResult> {
+  const admin = await requireAdmin();
+  if (!admin) throw new Error('Admin session unavailable');
+  let queued: number | null;
+  try {
+    queued = await queueOldPreviews();
+  } catch {
+    // The database error can quote the rows, and they hold addresses.
+    reportError(new Error('Unable to queue the old preview emails'), { component: 'email' });
+    return { status: 'failed' };
+  }
+  if (queued === null) return { status: 'unavailable' };
+  revalidatePath('/admin/customers');
+  return { status: 'queued', queued };
 }
