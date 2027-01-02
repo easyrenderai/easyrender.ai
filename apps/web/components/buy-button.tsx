@@ -3,7 +3,7 @@
 import type { PricingVariant } from '@easyrender/harness/pricing';
 import { Loader2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   captureBrowser,
@@ -11,6 +11,7 @@ import {
   gaEvent,
   googleCheckoutContext,
 } from '@/lib/analytics/browser';
+import { cn } from '@/lib/utils';
 
 // Posts to a billing endpoint that answers with a Stripe URL, then follows it.
 export function BuyButton({
@@ -20,6 +21,9 @@ export function BuyButton({
   variant = 'default',
   disabled = false,
   pricingVariant = 'control',
+  size = 'default',
+  icon,
+  onStart,
 }: {
   label: string;
   body?: Record<string, unknown>;
@@ -27,6 +31,11 @@ export function BuyButton({
   variant?: 'default' | 'outline';
   disabled?: boolean;
   pricingVariant?: PricingVariant;
+  /** `lg` is the main action of a panel: taller, and a long label wraps instead of spilling. */
+  size?: 'default' | 'lg';
+  icon?: ReactNode;
+  /** Runs on the press, before checkout is asked for. */
+  onStart?: () => void;
 }) {
   const t = useTranslations('BuyButton');
   const locale = useLocale();
@@ -35,10 +44,12 @@ export function BuyButton({
   return (
     <div className="w-full space-y-2">
       <Button
-        className="w-full"
+        className={cn('w-full', size === 'lg' && 'h-auto min-h-11 whitespace-normal')}
+        size={size}
         variant={variant}
         disabled={busy || disabled}
         onClick={async () => {
+          onStart?.();
           setBusy(true);
           setError(null);
           try {
@@ -63,6 +74,9 @@ export function BuyButton({
                 captureBrowser('checkout_started', properties);
                 gaEvent('begin_checkout', properties);
               }
+              // The button stays busy while checkout loads. Back from it can restore this very page
+              // from the browser's cache, as it was left: give the button back then.
+              window.addEventListener('pageshow', () => setBusy(false), { once: true });
               window.location.href = data.url;
               return;
             }
@@ -73,7 +87,7 @@ export function BuyButton({
           setBusy(false);
         }}
       >
-        {busy && <Loader2 className="size-4 animate-spin" />}
+        {busy ? <Loader2 className="size-4 animate-spin" /> : icon}
         {label}
       </Button>
       {error && <p className="text-sm text-destructive">{error}</p>}

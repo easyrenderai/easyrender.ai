@@ -27,12 +27,12 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AngleSheet } from '@/components/angle-sheet';
+import { BuildCheckout } from '@/components/build-checkout';
 import { BuildQualityPicker } from '@/components/build-quality-picker';
 import { ModelFeedback } from '@/components/model-feedback';
 import { ModelView } from '@/components/model-view';
-import { PaygPicker } from '@/components/payg-picker';
 import { PurchaseConversion } from '@/components/purchase-conversion';
 import { RenderActionsMenu } from '@/components/render-actions-menu';
 import { DATE_FORMAT, RenderDetail } from '@/components/render-detail';
@@ -65,6 +65,7 @@ import {
   attribution,
   attributionHeaders,
   captureBrowser,
+  captureBuildStarted,
   observeGate,
   observeRender,
 } from '@/lib/analytics/browser';
@@ -114,13 +115,17 @@ export function RenderView({
   initialQuality?: BuildQuality;
   /** What a set of product photos costs, from the price list. The Photos tab needs it. */
   photosCredits?: number;
-  /** What the build button needs to open the credit packs in place. Without it, it links to Credits. */
+  /** What the build button needs to sell the missing credits in place. Without it, it links to Credits. */
   packs?: { variant: PricingVariant; rate: ReturnType<typeof topupPricing> } | null;
   /** The owner's return from buying those packs: the result is read from the database on the server. */
   checkout?: {
     status: 'success' | 'canceled';
     sessionId: string | null;
     confirmed: Confirmation | null;
+    /** The payment was for this model: the server starts it. */
+    isForModel: boolean;
+    /** That start is still on its way. */
+    isStartingModel: boolean;
   } | null;
 }) {
   const t = useTranslations('Render');
@@ -131,6 +136,14 @@ export function RenderView({
   const router = useRouter();
   const isMac = useIsMac();
   const [render, setRender] = useState(initial);
+  // The server can start a paid model between two polls, and a refresh then brings the news first.
+  if (
+    checkout?.isForModel &&
+    render.status === 'preview_ready' &&
+    ['rendering', 'ready', 'failed'].includes(initial.status)
+  ) {
+    setRender(initial);
+  }
   const [hasConnectionError, setHasConnectionError] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
@@ -142,7 +155,8 @@ export function RenderView({
   const [issues, setIssues] = useState<SheetIssue[]>([]);
   const [isConfirmingCorrection, setIsConfirmingCorrection] = useState(false);
   const [isSavePanelOpen, setIsSavePanelOpen] = useState(false);
-  const [isPacksOpen, setIsPacksOpen] = useState(false);
+  // Asking to build without the credits is counted once per visit to the page.
+  const hasReportedBlocked = useRef(false);
   const correction = correctionNote(
     issues.map((issue) => t(`correction.instructions.${issue}`)),
     note,
@@ -151,6 +165,10 @@ export function RenderView({
   // Signed-in people start a new render in the app, visitors on the try page.
   const newHref = newRenderHref(signedIn);
   const isCorrecting = render.status === 'drafting' && render.hasSheet;
+  // The model is paid for and the server is about to start it: the page waits for that start, and
+  // offers nothing that would sell it again or change the sheet it is built from.
+  const isAwaitingBuild = Boolean(checkout?.isStartingModel) && render.status === 'preview_ready';
+  const isPurchaseConfirmed = Boolean(checkout?.confirmed);
   // Tiles of the sheet being drawn again keep the page polling, like a render in flight.
   const isDrawingTiles = render.sheetTilesDrawing.length > 0;
   const isPaidSheet = render.status === 'drafting' && !render.hasSheet && render.credits > 0;
@@ -169,7 +187,7 @@ export function RenderView({
   // reconnect or on a later mount of the same page.
   const trial = useQuery({
     queryKey: ['trial', initial.id],
-    enabled: owner && render.status === 'preview_ready',
+    enabled: owner && render.status === 'preview_ready' && !isAwaitingBuild,
     gcTime: 0,
     staleTime: Number.POSITIVE_INFINITY,
     refetchOnReconnect: false,
@@ -185,17 +203,21 @@ export function RenderView({
 
   // use-effect-audit: ignore polls the render through the abortable poller in lib/render-polling, which has its own tests
   useEffect(() => {
-    if (!RUNNING.has(render.status) && !isDrawingTiles) return;
+    if (!RUNNING.has(render.status) && !isDrawingTiles && !isAwaitingBuild) return;
     return startRenderPolling(
       render.id,
       (updated) => {
         setRender(updated);
-        if (!RUNNING.has(updated.status) && updated.sheetTilesDrawing.length === 0)
-          router.refresh();
+        // While a paid model is starting, refresh once it has started (the balance moved) or, with
+        // the credits already in, to ask the server whether there is still a start to wait for.
+        const shouldRefresh = isAwaitingBuild
+          ? updated.status !== 'preview_ready' || isPurchaseConfirmed
+          : !RUNNING.has(updated.status) && updated.sheetTilesDrawing.length === 0;
+        if (shouldRefresh) router.refresh();
       },
       setHasConnectionError,
     );
-  }, [render.id, render.status, isDrawingTiles, router]);
+  }, [render.id, render.status, isDrawingTiles, isAwaitingBuild, isPurchaseConfirmed, router]);
 
   // A visitor without an account sees their sheet only after signing up: until then the server
   // sends a blurred, downscaled image, and this card asks for the account.
@@ -230,10 +252,7 @@ export function RenderView({
       if (response.ok) {
         setRender(data);
         router.refresh();
-        captureBrowser('render_generation_started', {
-          source: 'render_detail',
-          credits: isUsingFreeModel ? 0 : owed,
-        });
+        captureBuildStarted(render.id, isUsingFreeModel ? 0 : owed);
       } else {
         setError(
           localizedError(
@@ -457,7 +476,8 @@ export function RenderView({
 
   // A model built on the owner's computer never had an angle sheet or a preview to review.
   const isFromStudio = render.source === 'studio';
-  const isFixable = owner && signedIn && render.status === 'preview_ready' && render.hasSheet;
+  const isFixable =
+    owner && signedIn && render.status === 'preview_ready' && render.hasSheet && !isAwaitingBuild;
   const sheet = render.hasPreview ? (
     <div className="relative">
       <AngleSheet
@@ -489,9 +509,12 @@ export function RenderView({
     </div>
   );
 
-  const angles = (
-    <div className="space-y-4">
-      {sheet}
+  const isRefunded = owner && Boolean(render.refundedCorrectionCredits);
+  const isReviewable =
+    owner && render.status === 'preview_ready' && render.hasSheet && !isAwaitingBuild;
+  const isUpscalable = owner && signedIn && render.canUpscale;
+  const angleTools = (isFixable || isRefunded || isReviewable || isUpscalable) && (
+    <>
       {isFixable && (
         <SheetTileEditor
           render={render}
@@ -504,14 +527,14 @@ export function RenderView({
           }}
         />
       )}
-      {owner && Boolean(render.refundedCorrectionCredits) && (
+      {isRefunded && (
         <Alert variant="destructive">
           <AlertDescription>
             {t('correction.refunded', { credits: render.refundedCorrectionCredits ?? 0 })}
           </AlertDescription>
         </Alert>
       )}
-      {owner && render.status === 'preview_ready' && render.hasSheet && (
+      {isReviewable && (
         <details className="text-sm text-muted-foreground">
           <summary className="cursor-pointer">{t('review.title')}</summary>
           <ul className="mt-3 list-disc space-y-2 pl-5">
@@ -521,7 +544,7 @@ export function RenderView({
           </ul>
         </details>
       )}
-      {owner && signedIn && render.canUpscale && (
+      {isUpscalable && (
         <div className="space-y-2">
           <UpscaleAction
             row={latestUpscale(upscales.rows, (row) => row.kind === 'sheet')}
@@ -633,7 +656,7 @@ export function RenderView({
           </div>
         </details>
       )}
-    </div>
+    </>
   );
 
   // The free way to build, under the paid one: the page offers the app and hands it this photo.
@@ -670,41 +693,28 @@ export function RenderView({
           {t('render3d', { credits: format.number(owed) })}
         </Button>
       ) : balance < owed ? (
-        <>
-          <p className="text-sm text-muted-foreground">
-            {t('journey.creditBalance', {
-              balance: format.number(balance),
-              credits: format.number(owed),
-            })}
-          </p>
-          {packs ? (
-            <>
-              {isPacksOpen && (
-                <div id="build-packs" className="rounded-lg border p-3">
-                  <PaygPicker
-                    next={`/r/${render.id}`}
-                    inlineQuality={quality}
-                    pricingVariant={packs.variant}
-                    currency={packs.rate.currency}
-                    rate={packs.rate}
-                  />
-                </div>
-              )}
-              <Button
-                size="lg"
-                className="h-auto min-h-11 w-full whitespace-normal"
-                aria-expanded={isPacksOpen}
-                aria-controls="build-packs"
-                onClick={() => {
-                  if (!isPacksOpen) captureBuildBlocked(render.id, owed, balance);
-                  setIsPacksOpen(!isPacksOpen);
-                }}
-              >
-                <Box />
-                {t('addCreditsToBuild')}
-              </Button>
-            </>
-          ) : (
+        packs ? (
+          <BuildCheckout
+            renderId={render.id}
+            quality={quality}
+            creditsPerModel={render.qualityCredits[quality]}
+            owed={owed}
+            balance={balance}
+            packs={packs}
+            onBlocked={() => {
+              if (hasReportedBlocked.current) return;
+              hasReportedBlocked.current = true;
+              captureBuildBlocked(render.id, owed, balance);
+            }}
+          />
+        ) : (
+          <>
+            <p className="text-sm text-muted-foreground">
+              {t('journey.creditBalance', {
+                balance: format.number(balance),
+                credits: format.number(owed),
+              })}
+            </p>
             <Button size="lg" className="h-auto min-h-11 w-full whitespace-normal" asChild>
               <Link
                 href={`/credits?next=${next}`}
@@ -713,8 +723,8 @@ export function RenderView({
                 {t('buyToRender')}
               </Link>
             </Button>
-          )}
-        </>
+          </>
+        )
       ) : (
         <Button
           size="lg"
@@ -776,6 +786,13 @@ export function RenderView({
       </div>
     ) : undefined;
 
+  // The model this payment started on the server, once its history says what it cost.
+  const paidBuild =
+    checkout?.isForModel && (render.status === 'rendering' || render.status === 'ready')
+      ? edits.find((edit) => edit.kind === 'build')
+      : undefined;
+  const startedBuild = paidBuild ? { renderId: render.id, credits: paidBuild.credits } : undefined;
+
   // The header's ends. The dialog has the expand and close icons. The page has a way back to the
   // Library before the title. The owner can rename or delete from either.
   const isModal = layout === 'modal';
@@ -820,12 +837,31 @@ export function RenderView({
     </>
   );
 
+  // How the purchase went, above the render's own status: the model it paid for may already be
+  // building, when there is no action left to show it beside. While that model is still starting,
+  // the status itself says so.
+  const purchaseNotice =
+    checkout && (checkout.status === 'canceled' || (checkout.sessionId && !isAwaitingBuild)) ? (
+      <Alert>
+        {checkout.confirmed ? <CircleCheck /> : null}
+        <AlertDescription>
+          {checkout.status === 'canceled'
+            ? t('purchase.canceled')
+            : checkout.confirmed
+              ? t('purchase.confirmed', {
+                  credits: format.number(checkout.confirmed.issued_credits),
+                })
+              : t('purchase.pending')}
+        </AlertDescription>
+      </Alert>
+    ) : null;
+
   // The owner's action card is only drawn when something in it shows: a finished model with nothing
   // to rebuild has no actions left, and an empty card would be a stray box.
   const hasActions =
     isGated ||
     !owner ||
-    render.status === 'preview_ready' ||
+    (render.status === 'preview_ready' && !isAwaitingBuild) ||
     render.status === 'failed' ||
     (render.status === 'ready' && render.buildQuality !== 'low') ||
     Boolean(error);
@@ -833,28 +869,8 @@ export function RenderView({
     gate
   ) : owner ? (
     <>
-      {checkout?.sessionId && (
-        <PurchaseConversion
-          key={checkout.sessionId}
-          sessionId={checkout.sessionId}
-          initial={checkout.confirmed}
-        />
-      )}
-      {checkout && (checkout.sessionId || checkout.status === 'canceled') && (
-        <Alert>
-          {checkout.confirmed ? <CircleCheck /> : null}
-          <AlertDescription>
-            {checkout.status === 'canceled'
-              ? t('purchase.canceled')
-              : checkout.confirmed
-                ? t('purchase.confirmed', {
-                    credits: format.number(checkout.confirmed.issued_credits),
-                  })
-                : t('purchase.pending')}
-          </AlertDescription>
-        </Alert>
-      )}
       {render.status === 'preview_ready' &&
+        !isAwaitingBuild &&
         (hasTrialError ? (
           <div className="space-y-2">
             <p role="alert" className="text-sm text-muted-foreground">
@@ -880,6 +896,7 @@ export function RenderView({
         ))}
       {render.status === 'preview_ready' &&
         signedIn &&
+        !isAwaitingBuild &&
         !render.hasSheet &&
         balance >= render.sheetCredits && (
           <Button variant="outline" className="w-full" onClick={makeSheet} disabled={starting}>
@@ -924,6 +941,14 @@ export function RenderView({
 
   return (
     <>
+      {owner && checkout?.sessionId && (
+        <PurchaseConversion
+          key={checkout.sessionId}
+          sessionId={checkout.sessionId}
+          initial={checkout.confirmed}
+          startedBuild={startedBuild}
+        />
+      )}
       <RenderDetail
         isInApp={signedIn}
         isModal={isModal}
@@ -935,18 +960,22 @@ export function RenderView({
         }
         activity={
           owner && !isFromStudio ? (
-            <RenderJourneyStatus
-              status={render.status}
-              hasPreview={render.hasPreview}
-              isCorrecting={isCorrecting}
-              isPaidSheet={isPaidSheet}
-              isPhotoOnly={render.status === 'preview_ready' && !render.hasSheet}
-              isLocked={isGated}
-              action={isGated ? saveAction : undefined}
-              hasConnectionError={hasConnectionError}
-              stageStartedAt={render.stageStartedAt}
-              failureText={failureText}
-            />
+            <>
+              {purchaseNotice}
+              <RenderJourneyStatus
+                status={render.status}
+                hasPreview={render.hasPreview}
+                isCorrecting={isCorrecting}
+                isPaidSheet={isPaidSheet}
+                isStarting={isAwaitingBuild}
+                isPhotoOnly={render.status === 'preview_ready' && !render.hasSheet}
+                isLocked={isGated}
+                action={isGated ? saveAction : undefined}
+                hasConnectionError={hasConnectionError}
+                stageStartedAt={render.stageStartedAt}
+                failureText={failureText}
+              />
+            </>
           ) : undefined
         }
         title={title}
@@ -955,7 +984,8 @@ export function RenderView({
         viewer={viewer}
         isViewerFirst={render.status === 'ready'}
         input={`${base}/source`}
-        angles={angles}
+        angles={sheet}
+        angleTools={angleTools}
         hasAngles={render.status !== 'failed' && !isFromStudio}
         anglesUrl={
           render.hasPreview && !isGated ? `${base}/preview?v=${render.modelVersion}` : null

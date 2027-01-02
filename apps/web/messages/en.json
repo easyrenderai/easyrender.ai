@@ -374,7 +374,11 @@
     "noPreview": "No preview available",
     "signUpToRender": "Create an account to continue",
     "buyToRender": "Buy credits to create the 3D model",
-    "addCreditsToBuild": "Add credits to build",
+    "buildCheckout": {
+      "pack": "One payment of {price} gets you {credits} credits: enough for this model{more, plural, =0 {} one { and one more} other { and about # more}}. They never expire.",
+      "buy": "Create my 3D model for {price}",
+      "otherAmounts": "Other amounts"
+    },
     "purchase": {
       "confirmed": "{credits} credits added.",
       "pending": "Payment received. Adding your credits…",
@@ -610,6 +614,8 @@
       "preview_readyBody": "Compare the shape and details with your photo. Build the 3D model only when you are happy with them.",
       "lockedTitle": "Your nine views are ready",
       "lockedBody": "Create a free account, no card, to see your product from every angle and keep the preview.",
+      "startingTitle": "Starting your 3D model",
+      "startingBody": "It starts as soon as your payment is confirmed. You don’t need to press anything.",
       "renderingTitle": "Building your 3D model",
       "renderingBody": "We’ll update this page when the model is ready.",
       "readyTitle": "Your 3D model is ready",

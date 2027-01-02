@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { intlLocale } from '@/i18n/config';
 import { captureProOfferClick } from '@/lib/analytics/funnel';
+import { paygCheckoutBody } from '@/lib/payg-checkout';
 import { cn } from '@/lib/utils';
 
 export function PaygPicker({
@@ -127,14 +128,7 @@ export function PaygPicker({
       )}
       <BuyButton
         label={isValid ? t('buyAmount', { credits: format(credits) }) : t('buy')}
-        body={{
-          plan: 'payg',
-          next,
-          ...(inlineQuality ? { inline: true, quality: inlineQuality } : {}),
-          credits,
-          expectedAmountCents: topupAmountCents(credits, rate),
-          expectedCurrency: rate.currency,
-        }}
+        body={paygCheckoutBody({ credits, rate, next, inlineQuality })}
         pricingVariant={pricingVariant}
         variant={buttonVariant}
         disabled={!isValid}

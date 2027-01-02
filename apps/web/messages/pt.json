@@ -374,7 +374,11 @@
     "noPreview": "Sem pré-visualização",
     "signUpToRender": "Criar conta para continuar",
     "buyToRender": "Comprar créditos para criar o modelo 3D",
-    "addCreditsToBuild": "Adicionar créditos para criar",
+    "buildCheckout": {
+      "pack": "Um único pagamento de {price} por {credits} créditos: chegam para este modelo{more, plural, =0 {} one { e mais um} other { e mais cerca de #}}. Não caducam.",
+      "buy": "Criar o meu modelo 3D por {price}",
+      "otherAmounts": "Outros montantes"
+    },
     "purchase": {
       "confirmed": "{credits} créditos adicionados.",
       "pending": "Pagamento recebido. A adicionar os teus créditos…",
@@ -610,6 +614,8 @@
       "preview_readyBody": "Compara a forma e os detalhes com a foto. Cria o modelo quando estiveres satisfeito.",
       "lockedTitle": "As tuas nove vistas estão prontas",
       "lockedBody": "Cria uma conta grátis, sem cartão, para veres o teu produto de todos os ângulos e guardares a pré-visualização.",
+      "startingTitle": "A iniciar o teu modelo 3D",
+      "startingBody": "Começa assim que o pagamento for confirmado. Não precisas de fazer nada.",
       "renderingTitle": "A criar o modelo 3D",
       "renderingBody": "As vistas estão a transformar-se em geometria e texturas. A página atualiza quando estiver pronto.",
       "readyTitle": "O teu modelo 3D está pronto",

@@ -749,6 +749,17 @@ function rememberPurchaseReceipt(key: string) {
   }
 }
 
+/**
+ * A 3D build was asked for. Counted once per render: a model bought at its build button starts on
+ * the server and is reported when the buyer's page sees it, which a reload must not repeat.
+ */
+export function captureBuildStarted(renderId: string, credits: number) {
+  const key = `posthog:build:${renderId}`;
+  if (hasPurchaseReceipt(key)) return;
+  if (captureBrowser('render_generation_started', { source: 'render_detail', credits }))
+    rememberPurchaseReceipt(key);
+}
+
 /** Called only with an owner-scoped, paid confirmation, never success-page URL values. */
 export function reportPurchaseConversion(result: Confirmation) {
   if (!allowsCheckoutIdentifiers() || isMailingTokenLocation(window.location.href)) return;

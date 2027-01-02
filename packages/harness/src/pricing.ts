@@ -269,7 +269,14 @@ export function proOfferFor(credits: number, rate: ReturnType<typeof topupPricin
   return pro.priceCents <= topupAmountCents(credits, rate) ? pro : null;
 }
 
-export const rendersFor = (credits: number) => Math.floor(credits / RENDER_CREDITS);
+export const rendersFor = (credits: number, creditsPerRender: number = RENDER_CREDITS) =>
+  Math.floor(credits / creditsPerRender);
+
+/** The smallest pack that covers `missing` credits: the minimum, a preset, or the exact amount. */
+export function packFor(missing: number, variant: PricingVariant = 'control') {
+  const { payg } = pricingFor(variant);
+  return [payg.min, ...payg.presets].find((pack) => pack >= missing) ?? Math.ceil(missing);
+}
 
 // Referral program. A new account that signs up through a share link gets REFERRAL_REFERRED_CREDITS
 // once it has verified its email. The owner of the link then earns a kickback for as long as the

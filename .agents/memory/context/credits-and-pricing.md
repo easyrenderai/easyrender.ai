@@ -27,6 +27,21 @@
   `ENLARGE_COST_USD`), charged before the model runs and refunded if it fails; asking again for the
   same picture returns the earlier file at no charge. Which model runs, and why:
   [upscalers](upscalers.md).
+- On a render, an owner short of credits gets one button that opens checkout for the smallest pack
+  that covers the build (`packFor`), with its price on it; the other packs sit under "Other amounts"
+  (`apps/web/components/build-checkout.tsx`). That press pays for the model, so paying starts it, on
+  the server (`packages/core/src/paid-build.ts`). "Other amounts" and Credits sell credits only and
+  start nothing.
+  - Only that button sends `build: true`. Checkout checks that the buyer owns the render and it can be
+    built, and puts the render id, quality and most credits to spend in the Stripe session metadata.
+    The webhook reads them back from Stripe. `build=1` on the return address only tells the page to
+    wait; it starts nothing.
+  - Exactly once: the build runs only in the webhook delivery whose `pending` to `paid` update of the
+    Purchase counts 1, after the grant committed. Behind it, `startBuild` claims the render
+    (`preview_ready` to `rendering`) in the transaction that spends, under ledger key `render:{id}`.
+  - If the build is refused, or the process dies before it, the credits stay and the page shows the
+    build button about 30 s after they arrived. A redelivery never builds. A build that fails at the
+    provider refunds the model as always, not the pack.
 - A failed job refunds its credits. Guardrail failures (bad photo, bad sheet, bad GLB) fail and
   refund.
 - Stripe is live only. There is no test mode, so a test checkout is a real charge. With

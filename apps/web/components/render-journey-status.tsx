@@ -14,6 +14,7 @@ export function RenderJourneyStatus({
   hasPreview,
   isCorrecting = false,
   isPaidSheet = false,
+  isStarting = false,
   isPhotoOnly = false,
   isLocked = false,
   hasConnectionError = false,
@@ -25,6 +26,8 @@ export function RenderJourneyStatus({
   hasPreview: boolean;
   isCorrecting?: boolean;
   isPaidSheet?: boolean;
+  // The model is paid for and the server is about to start it.
+  isStarting?: boolean;
   isPhotoOnly?: boolean;
   // The views are drawn, and the visitor needs an account to see them.
   isLocked?: boolean;
@@ -37,20 +40,22 @@ export function RenderJourneyStatus({
   action?: ReactNode;
 }) {
   const t = useTranslations('Render.journey');
-  const isRunning = status === 'drafting' || status === 'rendering';
+  const isRunning = status === 'drafting' || status === 'rendering' || isStarting;
   const elapsed = useElapsed(isRunning ? stageStartedAt : null);
   const stage =
     status === 'drafting' && isCorrecting
       ? 'correcting'
       : status === 'drafting' && isPaidSheet
         ? 'paidSheet'
-        : status === 'preview_ready' && isPhotoOnly
-          ? 'photoOnly'
-          : status === 'preview_ready' && isLocked
-            ? 'locked'
-            : status;
+        : isStarting
+          ? 'starting'
+          : status === 'preview_ready' && isPhotoOnly
+            ? 'photoOnly'
+            : status === 'preview_ready' && isLocked
+              ? 'locked'
+              : status;
   const body = stage === 'failed' ? failureText : t(`${stage}Body`);
-  const current = status === 'ready' || status === 'rendering' ? 2 : 1;
+  const current = status === 'ready' || status === 'rendering' || isStarting ? 2 : 1;
   return (
     <section className="space-y-3" aria-label={t(`${stage}Title`)}>
       <ol className="flex flex-wrap gap-x-5 gap-y-1 text-sm">

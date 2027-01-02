@@ -30,6 +30,13 @@ import { AppError } from './errors';
 import { queueCheckoutQuestion } from './feedback-email';
 import { isGooglePurchaseRecorded } from './google-measurement';
 import { enqueueGooglePurchase, linkGoogleCheckout } from './google-outbox';
+import {
+  type PaidBuild,
+  paidBuildFromMetadata,
+  paidBuildMetadata,
+  resolvePaidBuild,
+  startPaidBuild,
+} from './paid-build';
 import { currencyForVisitor } from './pricing-context';
 import {
   assignedPricing,
@@ -205,6 +212,20 @@ const planCheckoutQuestion = (userId: string, locale?: string) =>
     reportError(new Error('Unable to plan the checkout question email'), { component: 'email' }),
   );
 
+/** The paid order for a model, if this request asks for one. Only a pack sold at a build button can. */
+export const checkoutBuild = (
+  userId: string,
+  input: { next?: unknown; inline?: unknown; quality?: unknown; build?: unknown },
+  request: CheckoutRequest,
+  context: { anonId?: string | null; locale?: unknown } = {},
+): Promise<PaidBuild | null> =>
+  resolvePaidBuild(input, {
+    actor: { userId, anonId: context.anonId },
+    returnPath: checkoutInlineReturn(input)?.path ?? null,
+    packCredits: request.plan === 'payg' ? request.credits : null,
+    locale: context.locale,
+  });
+
 const devCheckoutUrl = (request: CheckoutRequest) =>
   request.plan === 'payg'
     ? `${config.appUrl()}/api/dev/checkout?plan=payg&credits=${request.credits}`
@@ -220,6 +241,7 @@ export async function createCheckoutDetails(
     next?: unknown;
     inline?: unknown;
     quality?: unknown;
+    build?: unknown;
   },
   context: {
     anonId?: string | null;
@@ -240,8 +262,11 @@ export async function createCheckoutDetails(
   const request = parseCheckout(input, variant);
   const next = checkoutReturnPath(input.next);
   const inline = checkoutInlineReturn(input);
+  const build = await checkoutBuild(userId, input, request, context);
+  // On the way back `build=1` only tells the page what to wait for. It starts nothing.
+  const buildQuery = build ? '&build=1' : '';
   const returnQuery = next
-    ? `&next=${encodeURIComponent(next)}${inline ? `&inline=1${inline.quality}` : ''}`
+    ? `&next=${encodeURIComponent(next)}${inline ? `&inline=1${inline.quality}${buildQuery}` : ''}`
     : '';
   const attributionMetadata = checkoutAttributionMetadata(context.checkoutAttribution ?? {});
   let metadata: Stripe.MetadataParam = {
@@ -328,7 +353,7 @@ export async function createCheckoutDetails(
   const localeQuery = context.locale ? `&locale=${encodeURIComponent(context.locale)}` : '';
   const urls = inline
     ? {
-        success_url: `${config.appUrl()}${inline.path}?purchase=success&session_id={CHECKOUT_SESSION_ID}${inline.quality}${localeQuery}`,
+        success_url: `${config.appUrl()}${inline.path}?purchase=success&session_id={CHECKOUT_SESSION_ID}${inline.quality}${buildQuery}${localeQuery}`,
         cancel_url: `${config.appUrl()}${inline.path}?purchase=canceled${inline.quality}${localeQuery}`,
       }
     : {
@@ -368,7 +393,7 @@ export async function createCheckoutDetails(
     ...customer,
     ...(user.stripeCustomerId ? {} : { customer_creation: 'always' as const }),
     line_items: lineItems,
-    metadata: { ...metadata, ...attributionMetadata },
+    metadata: { ...metadata, ...attributionMetadata, ...paidBuildMetadata(build) },
     adaptive_pricing: { enabled: false },
     ...chargeCurrency,
     ...urls,
@@ -531,8 +556,16 @@ export function planFromSubscription(subscription: Stripe.Subscription): PlanId 
   return planTag(subscription.metadata);
 }
 
-// Verifies the signature, then grants credits once per paid checkout session or monthly-plan invoice.
-export async function handleStripeWebhook(rawBody: string, signature: string | null) {
+/** Runs work that may outlive the webhook's answer. By default it is awaited in place. */
+type Defer = (work: () => Promise<void>) => unknown;
+
+// Verifies the signature, then grants credits once per paid checkout session or monthly-plan
+// invoice. A pack bought with "Create my 3D model" also starts that model, through `defer`.
+export async function handleStripeWebhook(
+  rawBody: string,
+  signature: string | null,
+  defer: Defer = (work) => work(),
+) {
   const client = stripe();
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!client || !secret || !signature)
@@ -543,7 +576,7 @@ export async function handleStripeWebhook(rawBody: string, signature: string | n
   switch (event.type) {
     case 'checkout.session.async_payment_succeeded':
     case 'checkout.session.completed':
-      return onCheckoutCompleted(event.data.object, paidAt);
+      return onCheckoutCompleted(event.data.object, paidAt, defer);
     case 'invoice.paid':
       return onInvoicePaid(event.data.object, paidAt);
     case 'customer.subscription.created':
@@ -553,7 +586,7 @@ export async function handleStripeWebhook(rawBody: string, signature: string | n
   }
 }
 
-async function onCheckoutCompleted(session: Stripe.Checkout.Session, paidAt: Date) {
+async function onCheckoutCompleted(session: Stripe.Checkout.Session, paidAt: Date, defer: Defer) {
   const userId = session.client_reference_id;
   const customerId = id(session.customer);
   const isPaid = session.payment_status === 'paid';
@@ -594,23 +627,28 @@ async function onCheckoutCompleted(session: Stripe.Checkout.Session, paidAt: Dat
     reason: 'purchase',
     purchaseId: purchase.id,
   });
-  await markPaid(purchase.id, paidAt);
+  // The credits are committed. Of all the deliveries of this event, at once or repeated, only one
+  // moves the purchase to paid, and that one starts the model. If the process dies right here the
+  // model is not started: the buyer has the credits and the build button.
+  const isFirst = await markPaid(purchase.id, paidAt);
+  const build = isFirst ? paidBuildFromMetadata(session.metadata) : null;
   await Promise.all([
+    build ? defer(() => startPaidBuild(purchase.userId, build)) : null,
     enqueueGooglePurchase(purchase.id),
     capturePurchase(purchase.id, false, { checkout: session }),
   ]);
 }
 
-// A pending purchase becomes paid, and one that already was gets the date it lacks. Both write the
-// same date, so they may run in either order. A refunded purchase stays refunded.
-async function markPaid(purchaseId: string, paidAt: Date) {
-  await Promise.all([
-    db().purchase.updateMany({
-      where: { id: purchaseId, status: 'pending' },
-      data: { status: 'paid', paidAt },
-    }),
-    db().purchase.updateMany({ where: { id: purchaseId, paidAt: null }, data: { paidAt } }),
-  ]);
+// A pending purchase becomes paid, and one that already was gets the date it lacks. A refunded
+// purchase stays refunded. True for the one call that made it paid.
+async function markPaid(purchaseId: string, paidAt: Date): Promise<boolean> {
+  const { count } = await db().purchase.updateMany({
+    where: { id: purchaseId, status: 'pending' },
+    data: { status: 'paid', paidAt },
+  });
+  if (count === 0)
+    await db().purchase.updateMany({ where: { id: purchaseId, paidAt: null }, data: { paidAt } });
+  return count === 1;
 }
 
 // The Purchase row is written right after Stripe creates the session. If that write was lost (a

@@ -330,6 +330,12 @@ concurrent deliveries. The existing ledger key and pending→paid claim still de
 and the server event. Both synchronous and asynchronous checkout success are handled.
 There is no refund webhook in this repository, so `purchase_refunded` is not invented.
 
+A model paid for with "Create my 3D model for …" starts in that webhook, through the same
+`startBuild` as the button, so `render_start` and the later render events are the same as for a
+manual build. The browser event `render_generation_started` is sent by the page the buyer returns
+to, once per render (a sessionStorage receipt), and is missing if they never return: count builds
+with `render_start`.
+
 GA mirrors `sign_up`, `preview_ready`, `render_ready`, `begin_checkout`, and confirmed `purchase`.
 The return endpoint scopes purchases to the session owner; a `status=success` query alone cannot
 produce a conversion. Subscription returns resolve their Stripe invoice read-only, then require
@@ -361,7 +367,7 @@ still counts database facts only (signups, sheets, models, purchases).
 | `photo_upload_failed`                | Home, try and image-to-3D pages, a photo that did not start a preview (`apps/web/lib/upload-failure.ts`)                   | `source`, `photo_origin`, `reason`       | Why uploads are lost between choosing a photo and the preview                                             |
 | `gate_viewed`                        | Render page, an anonymous owner's locked preview (`observeGate` in `browser.ts`)                                           | `render_id`                              | Visitors who reached the sign-up gate; once per render per tab, sent late if consent comes after the page |
 | `gate_dialog_opened`                 | Render page, the sign-up panel opened from the gate                                                                        | `render_id`, `trigger` (`save`, `build`) | Gate views that turn into a sign-up attempt, and which button                                             |
-| `build_blocked_insufficient_credits` | Render page "Add credits to build" (or the Credits link when packs are unavailable), library tile "Buy credits"            | `render_id`, `owed`, `balance`           | Signed-in owners who want a model and are short of credits                                                |
+| `build_blocked_insufficient_credits` | Render page "Create my 3D model for …" or "Other amounts", once per view (or the Credits link); library "Buy credits"      | `render_id`, `owed`, `balance`           | Signed-in owners who want a model and are short of credits                                                |
 | `pro_offer_clicked`                  | Credit pack picker, "See Pro" on a pack that costs at least one month of Pro (`components/payg-picker.tsx`)                | `credits`                                | Buyers of a big pack who look at the subscription                                                         |
 | `plugin_downloaded`                  | Stores page, the WooCommerce or PrestaShop download (`components/ecommerce/plugin-download-link.tsx`)                      | `platform` (`woocommerce`, `prestashop`) | Shop owners who take the plugin with them                                                                 |
 | `ar_opened`                          | AR page "View in your room" and the viewer's own AR button (`ar_page`); the render page viewer's AR button (`render_page`) | `source`                                 | AR actually launched                                                                                      |

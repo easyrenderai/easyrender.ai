@@ -56,3 +56,27 @@ it('scrolls the body inside the dialog and leaves the header in place', () => {
 it('leaves out the history card for a render with no history to show', () => {
   expect(detail({ history: undefined })).not.toContain('tabs.history');
 });
+
+const inOrder = (html: string, texts: string[]) => {
+  const at = texts.map((text) => html.indexOf(text));
+  expect(at.every((index) => index >= 0)).toBe(true);
+  expect([...at].sort((a, b) => a - b)).toEqual(at);
+  for (const text of texts) expect(html.split(text)).toHaveLength(2);
+};
+const actions = createElement('div', null, 'BUILD');
+const angleTools = createElement('div', null, 'CORRECT');
+
+it('puts the next step right after the sheet while the angles are reviewed, before its tools', () => {
+  const review = { actions, angleTools, isReviewingAngles: true, isViewerFirst: false };
+  const order = ['ANGLES', 'BUILD', 'CORRECT', 'inputPhoto', 'EDITS'];
+  inOrder(detail(review), order);
+  inOrder(detail({ ...review, isModal: true }), order);
+});
+
+it('keeps the tools with the sheet for a finished model and for a visitor', () => {
+  inOrder(detail({ actions, angleTools }), ['VIEWER', 'BUILD', 'inputPhoto', 'ANGLES', 'CORRECT']);
+  inOrder(
+    detail({ actions, angleTools, isInApp: false, isReviewingAngles: true, isViewerFirst: false }),
+    ['ANGLES', 'CORRECT', 'BUILD'],
+  );
+});
