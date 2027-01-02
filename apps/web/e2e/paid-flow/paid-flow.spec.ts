@@ -156,17 +156,16 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
     next: `/r/${renderId}`,
     inline: true,
     quality: 'low',
+    build: true,
   });
-  // The dev checkout grants the credits and redirects back to this render, as Stripe would.
+  // The dev checkout grants the credits, starts the model and redirects back to this render, as the
+  // webhook and Stripe would.
   await page.waitForURL(`${app}/r/${renderId}?purchase=success`, { timeout: 60_000 });
-  await expect.poll(() => balanceOf(page), { timeout: 15_000 }).toBe(payg.min);
-  const funded = await balanceOf(page);
 
-  // 5. The build button is back, with its price. Press it.
-  const build = page.getByRole('button', { name: /^Create 3D model · [\d,.]+ credits$/ });
-  await expect(build).toBeVisible({ timeout: 30_000 });
-  await build.click();
+  // 5. That press was the only one: the model is already building, and there is nothing to press.
   await expect(page.getByText('Building 3D model').first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: /^Create (my )?3D model/ })).toHaveCount(0);
+  await page.screenshot({ path: testInfo.outputPath('1e-after-paying.png') });
 
   // 6. The model arrives and the owner can download it.
   const download = page.getByRole('link', { name: 'Download GLB' });
@@ -188,7 +187,7 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
   };
   expect(view).toMatchObject({ status: 'ready', hasModel: true });
   expect(view.credits).toBe(view.renderCredits);
-  expect(await balanceOf(page)).toBe(funded - view.renderCredits);
+  expect(await balanceOf(page)).toBe(payg.min - view.renderCredits);
   seen = await mockRequests();
   const started = seen.filter((request) => request.method === 'POST');
   // One sheet for the preview, one build, and the build got the photo plus the nine sheet views.

@@ -1,4 +1,5 @@
 import { Prisma } from '@easyrender/db';
+import { after } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Issue #540: with the database over its plan quota every write failed with SQLSTATE 53000. A
@@ -86,4 +87,16 @@ describe('webhooks while the database is over its limit', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ received: true });
   });
+});
+
+it('answers Stripe without waiting for the model a payment starts', async () => {
+  const build = vi.fn(() => new Promise<void>(() => undefined));
+  mocks.stripe.mockImplementation(
+    async (_body: string, _signature: string, defer: (work: () => Promise<void>) => unknown) => {
+      await defer(build);
+    },
+  );
+  const response = await stripe(post('/api/webhooks/stripe'));
+  expect(response.status).toBe(200);
+  expect(vi.mocked(after).mock.calls.map(([work]) => work)).toContain(build);
 });

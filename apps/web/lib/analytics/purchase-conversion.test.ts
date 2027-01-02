@@ -235,6 +235,21 @@ it('closes PostHog, GA and Ads once across polling and reloads, using the verifi
   );
 });
 
+it('counts a build once per render: pressed, or started by the payment and seen again on reload', async () => {
+  for (let reload = 0; reload < 2; reload++) {
+    const page = await browser({ accepted: true });
+    page.api.captureBuildStarted('render-1', 35);
+    page.api.captureBuildStarted('render-1', 35);
+  }
+  const started = sdk.capture.mock.calls.filter(([event]) => event === 'render_generation_started');
+  expect(started).toEqual([
+    [
+      'render_generation_started',
+      expect.objectContaining({ source: 'render_detail', credits: 35 }),
+    ],
+  ]);
+});
+
 it('server_managed suppresses GA4 but still sends the verified Ads and PostHog purchase', async () => {
   const page = await browser({ accepted: true, advertising: true });
   page.api.reportPurchaseConversion({ ...confirmation, server_managed: true });

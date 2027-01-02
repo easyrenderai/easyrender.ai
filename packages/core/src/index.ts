@@ -36,6 +36,7 @@ export type { MailingSystemCopy } from './mailing/transport';
 export * from './model-exports';
 export * from './model-feedback';
 export * from './oauth';
+export { isPaidBuildStarting, startPaidBuild } from './paid-build';
 export { flushPosthogEvents } from './posthog-outbox';
 export * from './pricing-experiment';
 export * from './product-views';

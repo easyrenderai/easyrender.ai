@@ -66,7 +66,13 @@ export function BuildCheckout({
           size="lg"
           icon={<Box />}
           label={t('buy', { price })}
-          body={paygCheckoutBody({ credits, rate, next, inlineQuality: quality })}
+          body={paygCheckoutBody({
+            credits,
+            rate,
+            next,
+            inlineQuality: quality,
+            isBuilding: true,
+          })}
           pricingVariant={variant}
           onStart={onBlocked}
         />

@@ -6,6 +6,7 @@ import {
   getRender,
   hasModelFeedback,
   isModelExportEnabled,
+  isPaidBuildStarting,
   listEdits,
   toView,
 } from '@easyrender/core';
@@ -20,6 +21,7 @@ type Query = {
   quality?: string | string[];
   purchase?: string | string[];
   session_id?: string | string[];
+  build?: string | string[];
 };
 
 // A real render's screen, for its owner or a visitor with the link. The dialog over the Library and
@@ -33,7 +35,7 @@ export async function RenderScreen({
   query?: Query;
   layout: 'page' | 'modal';
 }) {
-  const { quality, purchase, session_id: session } = query;
+  const { quality, purchase, session_id: session, build } = query;
   const actor = await resolveViewerActor();
   const render = await getRender(id, actor).catch((error) => {
     if (error instanceof AppError && error.status === 404) notFound();
@@ -52,8 +54,16 @@ export async function RenderScreen({
             /^cs_[A-Za-z0-9_-]{1,240}$/.test(session)
               ? session
               : null,
+          // The payment was for this model, so the webhook also starts it.
+          isForModel: build === '1',
         }
       : null;
+  // The webhook can be slower than the buyer. Until it has started the model the page waits for it
+  // and sells nothing. Whether to wait is read from the order, not taken from the address.
+  const isStartingModel =
+    actor.userId && checkout?.sessionId && checkout.isForModel && render.status === 'preview_ready'
+      ? await isPaidBuildStarting(actor.userId, checkout.sessionId).catch(() => false)
+      : false;
   // Fetch independent account, feedback, edit history, checkout confirmation and pricing together.
   const [balance, hasFeedback, edits, confirmed, packs] = await Promise.all([
     actor.userId ? getBalance(actor.userId) : 0,
@@ -64,7 +74,7 @@ export async function RenderScreen({
       ? confirmedPurchase(actor.userId, checkout.sessionId).catch(() => null)
       : null,
     // The packs the build button opens when the balance is short. Without them it links to Credits.
-    isOwner && actor.userId && render.status === 'preview_ready'
+    isOwner && actor.userId && render.status === 'preview_ready' && !isStartingModel
       ? Promise.all([viewerPricing(), currentTopupPricing()])
           .then(([pricing, rate]) => ({ variant: pricing.variant, rate }))
           .catch(() => null)
@@ -75,7 +85,7 @@ export async function RenderScreen({
       layout={layout}
       hasFeedback={hasFeedback}
       packs={packs}
-      checkout={checkout ? { ...checkout, confirmed } : null}
+      checkout={checkout ? { ...checkout, confirmed, isStartingModel } : null}
       initial={toView(render)}
       edits={edits}
       now={Date.now()}

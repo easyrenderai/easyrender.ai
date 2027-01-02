@@ -380,7 +380,7 @@
     },
     "purchase": {
       "confirmed": "{credits} Credits hinzugefügt.",
-      "pending": "Zahlung erhalten. Ihre Credits werden gutgeschrieben…",
+      "pending": "Zahlung erhalten. Deine Credits werden gutgeschrieben…",
       "canceled": "Zahlung abgebrochen. Es wurde nichts abgebucht."
     },
     "render3d": "3D-Modell erstellen · {credits} Credits",
@@ -613,6 +613,8 @@
       "preview_readyBody": "Vergleiche Form und Details mit deinem Foto. Erstelle das Modell, wenn du zufrieden bist.",
       "lockedTitle": "Deine neun Ansichten sind fertig",
       "lockedBody": "Erstell ein kostenloses Konto, ohne Karte. Dann siehst du dein Produkt von allen Seiten und behältst die Vorschau.",
+      "startingTitle": "Dein 3D-Modell wird gestartet",
+      "startingBody": "Zahlung erhalten. Du musst nichts weiter tun.",
       "renderingTitle": "Dein 3D-Modell wird erstellt",
       "renderingBody": "Die Ansichten werden zu Geometrie und Texturen. Diese Seite aktualisiert sich, sobald alles bereit ist.",
       "readyTitle": "Dein 3D-Modell ist fertig",

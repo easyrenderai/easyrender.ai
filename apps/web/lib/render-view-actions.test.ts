@@ -74,6 +74,7 @@ vi.mock('@/components/ui/button', async (importOriginal) => {
 });
 vi.mock('@/lib/analytics/browser', () => ({
   captureBrowser: vi.fn(),
+  captureBuildStarted: vi.fn(),
   observeRender: vi.fn(),
   attribution: () => ({}),
   attributionHeaders: () => ({}),
@@ -102,6 +103,7 @@ vi.mock('@/components/render-detail', () => ({
 
 import { RenderView } from '@/components/render-view';
 import { captureBrowser } from '@/lib/analytics/browser';
+import { paygCheckoutBody } from '@/lib/payg-checkout';
 
 const preview = {
   id: 'preview',
@@ -194,6 +196,8 @@ it('sells the model in one press, for the smallest pack, to an owner with no cre
       next: '/r/preview',
       inline: true,
       quality: 'low',
+      // This button says it makes the model, so paying starts it.
+      build: true,
       credits: PAYG.min,
       expectedAmountCents: 500,
       expectedCurrency: 'eur',
@@ -309,22 +313,71 @@ it('says "one more" when the pack makes exactly two models', () => {
   expect(html).toContain('enough for this model and one more. They never expire.');
 });
 
-it('tells the owner what happened after paying, from the confirmed purchase only', () => {
-  const confirmed = { issued_credits: 1000 } as never;
-  const html = renderToStaticMarkup(
+it('asks for credits only when the button sells credits', () => {
+  const body = paygCheckoutBody({
+    credits: 1000,
+    rate: EUR,
+    next: '/r/preview',
+    inlineQuality: 'low',
+  });
+  expect(body).not.toHaveProperty('build');
+});
+
+const afterPaying = (
+  status: 'preview_ready' | 'rendering',
+  balance: number,
+  checkoutState: { confirmed: never; isStartingModel: boolean },
+) =>
+  renderToStaticMarkup(
     createElement(
       QueryClientProvider,
       { client: new QueryClient() },
       createElement(RenderView, {
-        initial: { ...preview },
+        initial: { ...preview, status },
         edits: [],
         now: 0,
         signedIn: true,
-        balance: 1000,
+        balance,
         owner: true,
-        checkout: { status: 'success', sessionId: 'cs_test_1', confirmed },
+        packs: { variant: 'control', rate: EUR },
+        checkout: {
+          status: 'success',
+          sessionId: 'cs_test_1',
+          isForModel: true,
+          ...checkoutState,
+        },
       }),
     ),
   );
+const confirmed = { issued_credits: 1000 } as never;
+
+it('tells the owner what happened after paying, from the confirmed purchase only', () => {
+  page.locale = 'en';
+  const html = afterPaying('preview_ready', 1000, { confirmed, isStartingModel: false });
   expect(html).toContain('1,000 credits added.');
+  expect(html).toContain(`Create 3D model · ${RENDER_CREDITS} credits`);
+});
+
+it('shows the paid model building, with the purchase confirmed and nothing to press', () => {
+  page.locale = 'en';
+  const html = afterPaying('rendering', 965, { confirmed, isStartingModel: false });
+  expect(html).toContain('1,000 credits added.');
+  expect(html).toContain('Building your 3D model');
+  expect(html).not.toContain('Create 3D model');
+});
+
+it.each([
+  ['before the credits arrive', 0, null as never],
+  ['once they have', 1000, confirmed],
+])('waits for the paid model and sells nothing meanwhile, %s', (_, balance, purchase) => {
+  page.locale = 'en';
+  const html = afterPaying('preview_ready', balance, {
+    confirmed: purchase,
+    isStartingModel: true,
+  });
+  expect(html).toContain('Starting your 3D model');
+  expect(html).not.toContain('Build the 3D model only when');
+  expect(html).not.toContain('Create 3D model');
+  expect(checkout(html).label).toBeUndefined();
+  expect(html).not.toContain('Other amounts');
 });

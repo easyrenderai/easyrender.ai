@@ -330,6 +330,12 @@ concurrent deliveries. The existing ledger key and pending→paid claim still de
 and the server event. Both synchronous and asynchronous checkout success are handled.
 There is no refund webhook in this repository, so `purchase_refunded` is not invented.
 
+A model paid for with "Create my 3D model for …" starts in that webhook, through the same
+`startBuild` as the button, so `render_start` and the later render events are the same as for a
+manual build. The browser event `render_generation_started` is sent by the page the buyer returns
+to, once per render (a sessionStorage receipt), and is missing if they never return: count builds
+with `render_start`.
+
 GA mirrors `sign_up`, `preview_ready`, `render_ready`, `begin_checkout`, and confirmed `purchase`.
 The return endpoint scopes purchases to the session owner; a `status=success` query alone cannot
 produce a conversion. Subscription returns resolve their Stripe invoice read-only, then require

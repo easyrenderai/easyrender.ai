@@ -613,6 +613,8 @@
       "preview_readyBody": "Compare the shape and details with your photo. Build the 3D model only when you are happy with them.",
       "lockedTitle": "Your nine views are ready",
       "lockedBody": "Create a free account, no card, to see your product from every angle and keep the preview.",
+      "startingTitle": "Starting your 3D model",
+      "startingBody": "Payment received. You don’t need to press anything else.",
       "renderingTitle": "Building your 3D model",
       "renderingBody": "We’ll update this page when the model is ready.",
       "readyTitle": "Your 3D model is ready",
