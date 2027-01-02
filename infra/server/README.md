@@ -91,6 +91,11 @@ visitor -> Vercel (pages, bot check) -> /api/* -> the server's proxy (Caddyfile)
 It needs `API_ORIGIN`, `API_ORIGIN_SECRET` and `GLOBAL_CONFIG` in Vercel, a DNS name for the server, the
 block of `Caddyfile`, and `DEPLOY_ENV=production` in `site.env`.
 
+Two alarms say which side failed, in the name of the alarm in the mail. `easyrender-outage-alarm-down` asks
+the public site: the pages on Vercel and the database. `easyrender-backend-alarm-down` asks the server itself
+(`infra/aws/backend-alarm.yml`), with nothing kept in between. Neither sees a wrong `API_ORIGIN_SECRET`, so
+call one API address through the public site after changing it.
+
 The server gets no reporting key, so it always charges the normal price. Setting `API_ORIGIN` therefore
 turns the price experiment off on Vercel too: every page shows the normal price, also when the flag is
 active in PostHog. To run the experiment again, remove `API_ORIGIN` from Vercel and release.
@@ -112,7 +117,9 @@ either while addresses change. No step below takes the site down.
    deletes the build. Then add `DEPLOY_ENV=production`, `TURNSTILE_SECRET_KEY` and the two `AWS_` keys of
    `easyrender-app`.
 3. Add `Caddyfile`, filled in, to the proxy: `caddy validate`, then `caddy reload`, which keeps the other
-   sites running. The way back is the copy made before, and another reload.
+   sites running. Create the DNS name first: until it exists the proxy cannot get a certificate, and failed
+   tries count for every site on the server. The secret is a file of its own, not in the proxy's file. The
+   way back is the copy made before, and another reload.
 4. Set the variables above and release. The crons stay off.
 5. Ask the new front before it has visitors:
    `PRODUCTION_URL=https://easyrender.ai node scripts/prod-smoke.mjs` with easyrender.ai pointed at CloudFront in
