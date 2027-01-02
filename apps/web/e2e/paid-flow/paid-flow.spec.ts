@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { displayPricing } from '@easyrender/harness/pricing';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { LOCALES } from '../../i18n/config';
 import { APP_ORIGIN, MOCK_ORIGIN } from './endpoints';
 import { productPhoto } from './png';
@@ -113,8 +113,18 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
     );
     expect(spilling, locale).toEqual([]);
   }
+  // On a phone that button comes right after the sheet, before the tools that correct it.
+  await page.goto(`${app}/r/${renderId}?locale=en`);
+  const buy = page.getByRole('button', { name: /^Create my 3D model for / });
+  await expect(buy).toHaveCount(1);
+  const top = async (target: Locator) => ((await target.boundingBox()) as { y: number }).y;
+  const buyTop = await top(buy);
+  expect(buyTop).toBeGreaterThan(await top(page.getByText('Generated views', { exact: true })));
+  expect(buyTop).toBeLessThan(await top(page.getByRole('button', { name: 'Fix one view' })));
+  // On a laptop it is on screen on arrival, without scrolling.
   await page.setViewportSize(desktop);
   await page.goto(`${app}/r/${renderId}?locale=en`);
+  await expect(buy).toBeInViewport({ ratio: 1 });
 
   // 4. No credits yet. The other packs open under the button and the chosen one can be bought there.
   const { payg, creditPrice } = displayPricing('control', 'usd');

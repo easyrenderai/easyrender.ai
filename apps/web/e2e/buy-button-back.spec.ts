@@ -6,7 +6,11 @@ import { APP_ORIGIN } from './paid-flow/endpoints';
 test('a buyer who comes back from checkout can press the button again', async ({ page }) => {
   test.setTimeout(120_000);
   const signup = await page.context().request.post(`${APP_ORIGIN}/api/auth/sign-up/email`, {
-    headers: { origin: APP_ORIGIN },
+    headers: {
+      origin: APP_ORIGIN,
+      // Sign-ups are limited per address, and a whole run comes from one.
+      'x-forwarded-for': `127.${crypto.getRandomValues(new Uint8Array(3)).join('.')}`,
+    },
     data: {
       name: 'Back from checkout',
       email: `back-${crypto.randomUUID()}@example.invalid`,

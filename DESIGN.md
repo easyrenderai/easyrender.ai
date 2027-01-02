@@ -172,6 +172,12 @@ previous period is dashed.
   is the viewer with Download, then the tabs Materials, Size, Use it and Photos, with the feedback
   below the tools; beside it (below it on a phone) the input photo, the generated views with
   Upscale, the History and the details.
+- While the owner reviews the angles (a ready preview, no model yet) the next step leads: the build
+  card, one card whether the balance covers the model or not, is at the top of the right column, on
+  screen on arrival at 1440 by 900. Below it come the input photo, the History and the details; the
+  tools that correct the sheet are in their own card under it. Below `lg` the order is the sheet, the
+  build card, the sheet's tools, then the rest. It is the same order in the page for keyboard and
+  screen readers.
 - The expand icon opens the same layout as a page, `/r/{id}`, inline in the app shell: only a back
   arrow to the Library replaces the dialog's icons, and there is no renders list, no top bar tabs
   and no right panel. A direct load or a refresh of `/library/{id}` lands on that page. A failed

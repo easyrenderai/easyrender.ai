@@ -16,7 +16,11 @@ test.skip(!process.env.DATABASE_URL, 'Requires the scratch database');
 async function returnFromCheckout(page: Page) {
   const { request } = page.context();
   const signup = await request.post(`${app}/api/auth/sign-up/email`, {
-    headers: { origin: app },
+    headers: {
+      origin: app,
+      // Sign-ups are limited per address, and a whole run comes from one.
+      'x-forwarded-for': `127.${crypto.getRandomValues(new Uint8Array(3)).join('.')}`,
+    },
     data: {
       name: 'Paid build',
       email: `paid-build-${crypto.randomUUID()}@example.invalid`,

@@ -25,6 +25,7 @@ export function RenderDetail({
   isViewerFirst = true,
   hasAngles = true,
   isReviewingAngles = false,
+  angleTools,
   activity,
   toolbar,
   history,
@@ -46,6 +47,9 @@ export function RenderDetail({
   leading?: ReactNode;
   trailing?: ReactNode;
   isReviewingAngles?: boolean;
+  // What can be done to the angle sheet: correct it, redraw a tile, enlarge it. It sits under the
+  // sheet, and in the app the action card comes between the two while the angles are reviewed.
+  angleTools?: ReactNode;
   title: string;
   prompt: string | null;
   badges?: string[];
@@ -95,6 +99,7 @@ export function RenderDetail({
       </CardContent>
     </Card>
   );
+  const toolsBesideSheet = isInApp && isReviewingAngles;
   const anglesCard = !hasAngles ? null : (
     <Card className="gap-3 py-4">
       <CardHeader className="px-4">
@@ -114,7 +119,15 @@ export function RenderDetail({
           </CardAction>
         )}
       </CardHeader>
-      <CardContent className="px-4">{angles}</CardContent>
+      <CardContent className="space-y-4 px-4">
+        {angles}
+        {!toolsBesideSheet && angleTools}
+      </CardContent>
+    </Card>
+  );
+  const actionsCard = actions && (
+    <Card>
+      <CardContent className="space-y-3">{actions}</CardContent>
     </Card>
   );
   const metaList = (
@@ -151,6 +164,34 @@ export function RenderDetail({
   // and beside it what it is made of (photo, views, history, details). On a narrow screen the
   // columns stack, the result first.
   if (isInApp) {
+    const recordCards = (
+      <>
+        {history && (
+          <Card className="gap-3 py-4">
+            <CardHeader className="px-4">
+              <CardTitle className="text-sm">
+                {t('tabs.history')}
+                {historyCount > 0 && (
+                  <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">
+                    {historyCount}
+                  </span>
+                )}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="px-4">{history}</CardContent>
+          </Card>
+        )}
+        <Card className="gap-3 py-4">
+          <CardHeader className="px-4">
+            <CardTitle className="text-sm">{t('details')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 px-4">
+            {metaList}
+            {promptBlock}
+          </CardContent>
+        </Card>
+      </>
+    );
     return (
       <div className={cn('flex min-w-0 flex-col', isModal && 'min-h-0 flex-1')}>
         <header className="flex shrink-0 items-center gap-2 border-b px-4 py-2.5">
@@ -163,47 +204,48 @@ export function RenderDetail({
           </div>
         </header>
         <div className={cn(isModal && 'min-h-0 flex-1 overflow-y-auto')}>
-          <div className="grid gap-5 p-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
-            <div className="min-w-0 space-y-5">
-              {activity}
-              {isViewerFirst && viewer}
-              {isReviewingAngles && anglesCard}
-              {actions && (
-                <Card>
-                  <CardContent className="space-y-3">{actions}</CardContent>
+          {isReviewingAngles ? (
+            // The next step is on screen on arrival: beside the sheet, or right after it on a narrow
+            // screen. One order in the page for both: sheet, action, sheet tools, the rest. On a wide
+            // screen the first row is exactly as tall as the action, so the rest follows it closely.
+            <div className="grid gap-5 p-4 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[minmax(min-content,0)_auto_auto_1fr]">
+              <div className="min-w-0 space-y-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+                {activity}
+                {anglesCard}
+              </div>
+              {actionsCard && (
+                <div className="min-w-0 lg:col-start-2 lg:row-start-1">{actionsCard}</div>
+              )}
+              {angleTools && (
+                <Card className="min-w-0 self-start py-4 lg:col-start-1 lg:row-start-3">
+                  <CardContent className="space-y-4 px-4">{angleTools}</CardContent>
                 </Card>
               )}
-              {!isViewerFirst && !isReviewingAngles && viewer}
+              <div
+                className={cn(
+                  'min-w-0 space-y-4 lg:col-start-2',
+                  actionsCard ? 'lg:row-span-3 lg:row-start-2' : 'lg:row-span-4 lg:row-start-1',
+                )}
+              >
+                {inputCard}
+                {recordCards}
+              </div>
             </div>
-            <div className="min-w-0 space-y-4">
-              {inputCard}
-              {!isReviewingAngles && anglesCard}
-              {history && (
-                <Card className="gap-3 py-4">
-                  <CardHeader className="px-4">
-                    <CardTitle className="text-sm">
-                      {t('tabs.history')}
-                      {historyCount > 0 && (
-                        <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">
-                          {historyCount}
-                        </span>
-                      )}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="px-4">{history}</CardContent>
-                </Card>
-              )}
-              <Card className="gap-3 py-4">
-                <CardHeader className="px-4">
-                  <CardTitle className="text-sm">{t('details')}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 px-4">
-                  {metaList}
-                  {promptBlock}
-                </CardContent>
-              </Card>
+          ) : (
+            <div className="grid gap-5 p-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
+              <div className="min-w-0 space-y-5">
+                {activity}
+                {isViewerFirst && viewer}
+                {actionsCard}
+                {!isViewerFirst && viewer}
+              </div>
+              <div className="min-w-0 space-y-4">
+                {inputCard}
+                {anglesCard}
+                {recordCards}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     );

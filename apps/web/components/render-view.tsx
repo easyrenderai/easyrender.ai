@@ -505,9 +505,12 @@ export function RenderView({
     </div>
   );
 
-  const angles = (
-    <div className="space-y-4">
-      {sheet}
+  const isRefunded = owner && Boolean(render.refundedCorrectionCredits);
+  const isReviewable =
+    owner && render.status === 'preview_ready' && render.hasSheet && !isAwaitingBuild;
+  const isUpscalable = owner && signedIn && render.canUpscale;
+  const angleTools = (isFixable || isRefunded || isReviewable || isUpscalable) && (
+    <>
       {isFixable && (
         <SheetTileEditor
           render={render}
@@ -520,14 +523,14 @@ export function RenderView({
           }}
         />
       )}
-      {owner && Boolean(render.refundedCorrectionCredits) && (
+      {isRefunded && (
         <Alert variant="destructive">
           <AlertDescription>
             {t('correction.refunded', { credits: render.refundedCorrectionCredits ?? 0 })}
           </AlertDescription>
         </Alert>
       )}
-      {owner && render.status === 'preview_ready' && render.hasSheet && (
+      {isReviewable && (
         <details className="text-sm text-muted-foreground">
           <summary className="cursor-pointer">{t('review.title')}</summary>
           <ul className="mt-3 list-disc space-y-2 pl-5">
@@ -537,7 +540,7 @@ export function RenderView({
           </ul>
         </details>
       )}
-      {owner && signedIn && render.canUpscale && (
+      {isUpscalable && (
         <div className="space-y-2">
           <UpscaleAction
             row={latestUpscale(upscales.rows, (row) => row.kind === 'sheet')}
@@ -649,7 +652,7 @@ export function RenderView({
           </div>
         </details>
       )}
-    </div>
+    </>
   );
 
   const buildAction = (
@@ -963,7 +966,8 @@ export function RenderView({
         viewer={viewer}
         isViewerFirst={render.status === 'ready'}
         input={`${base}/source`}
-        angles={angles}
+        angles={sheet}
+        angleTools={angleTools}
         hasAngles={render.status !== 'failed' && !isFromStudio}
         anglesUrl={
           render.hasPreview && !isGated ? `${base}/preview?v=${render.modelVersion}` : null
