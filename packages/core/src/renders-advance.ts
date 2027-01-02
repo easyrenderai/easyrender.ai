@@ -284,14 +284,10 @@ export async function advance(
       }
       if (!build) return render;
       const finished = build;
-      await finishModel(
-        id,
-        () =>
-          finishBuild(render, finished).catch((error) =>
-            settleFailure(id, error, failAgainst, stale),
-          ),
-        { isWaiting },
-      );
+      await finishModel(id, () => finishBuild(render, finished), {
+        isWaiting,
+        onError: (error) => settleFailure(id, error, failAgainst, stale),
+      });
     }
   } catch (error) {
     await settleFailure(id, error, failAgainst, stale);

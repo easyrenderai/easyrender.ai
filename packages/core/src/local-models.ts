@@ -2,7 +2,7 @@ import { db, type ImageUpload, type Render } from '@easyrender/db';
 import { checkUploadedGlb, MAX_UPLOADED_GLB_BYTES } from '@easyrender/harness';
 import { consumeApiRateLimit } from './api-limits';
 import { AppError, notFound } from './errors';
-import { withModelSlot } from './model-work';
+import { isModelWorkElsewhere, withModelSlot } from './model-work';
 import { storeViewModel } from './render-view-model';
 import { type Actor, enforce, extension, lockRenderActor } from './renders-shared';
 import { reportError } from './report';
@@ -149,7 +149,8 @@ export async function saveLocalModel(
     const storing = putFile('models/model.glb', model, GLB_TYPE);
     const [glbKey, viewGlbKey, sourceKey] = await Promise.all([
       storing,
-      storeViewModel(model, storing),
+      // Without a copy the first visitor is shown the original while the other process makes one.
+      isModelWorkElsewhere() ? null : storeViewModel(model, storing),
       putFile(`sources/source.${extension(photo.contentType)}`, photo.bytes, photo.contentType),
     ]);
     return { glbKey, viewGlbKey, sourceKey, bytes: model.byteLength };

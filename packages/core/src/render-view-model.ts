@@ -1,6 +1,12 @@
 import { db, type Render } from '@easyrender/db';
 import { optimizeGlbForViewing } from '@easyrender/harness/glb-view';
-import { isModelWorkFull, withModelSlot } from './model-work';
+import {
+  isModelWorkElsewhere,
+  isModelWorkFull,
+  requestViewModel,
+  withModelSlot,
+} from './model-work';
+import { findRender } from './renders-shared';
 import { reportError } from './report';
 import { getFile, putFile } from './storage';
 
@@ -39,6 +45,10 @@ export async function viewModelKey(
   if (render.viewGlbKey) return render.viewGlbKey;
   const pending = converting.get(render.id);
   if (pending) return pending;
+  if (isModelWorkElsewhere()) {
+    requestViewModel(render.id);
+    return original;
+  }
   // The original shows the same model, so a viewer never stands in line behind other builds.
   if (isModelWorkFull()) return original;
   const task = withModelSlot(async () => {
@@ -59,4 +69,10 @@ export async function viewModelKey(
     .finally(() => converting.delete(render.id));
   converting.set(render.id, task);
   return task;
+}
+
+/** Makes the viewing copy of a finished model that has none yet. */
+export async function prepareViewModel(id: string): Promise<void> {
+  const render = await findRender(id);
+  if (render?.glbKey && !render.viewGlbKey) await viewModelKey(render);
 }

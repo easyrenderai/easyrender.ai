@@ -7,13 +7,18 @@
 #   NAME=easyrender-web ./run.sh back      # the previous version again, without a download
 #   NAME=easyrender-web ./run.sh status
 #   NAME=easyrender-web ./run.sh remove    # takes the app away; its volume and network stay
+#
+# The site is two containers of one image: the pages, and a model worker that prepares finished 3D
+# models, so that this heavy work never holds up a page (MODEL_WORKER_URL in .env.example).
 set -euo pipefail
 
 : "${NAME:?NAME is the container name}"
 NETWORK="${NETWORK:-easyrender}"
-# A ceiling, not a reservation. MEMORY has to hold one High model build on top of the pages.
-MEMORY="${MEMORY:-1280m}"
+# Ceilings, not reservations. SHARES is the weight when the processor is busy; the default is 1024.
+MEMORY="${MEMORY:-640m}"
 CPUS="${CPUS:-1}"
+SHARES="${SHARES:-512}"
+VOLUME="${VOLUME:-${NAME}-data}"
 # A published port is for the test copy only, on the loopback address. The live site has none.
 PUBLISH="${PUBLISH:-}"
 HEALTH_SECONDS="${HEALTH_SECONDS:-90}"
@@ -53,16 +58,16 @@ start() {
   local image="$1" next="${NAME}-next"
   : "${ENV_FILE:?ENV_FILE holds the settings of the app}"
   docker network inspect "${NETWORK}" >/dev/null 2>&1 || docker network create "${NETWORK}" >/dev/null
-  docker volume create "${NAME}-data" >/dev/null
+  docker volume create "${VOLUME}" >/dev/null
   if exists "${next}"; then docker rm -f "${next}" >/dev/null; fi
   # A published port belongs to one container at a time, so the test copy has a short gap.
   if [ -n "${PUBLISH}" ] && exists "${NAME}"; then docker stop -t 30 "${NAME}" >/dev/null; fi
 
   # --memory-swap equal to --memory: the app may not push the other projects into swap.
   # --oom-score-adj: if the whole server runs out of memory, this app is stopped first, not them.
-  # --cpu-shares: below the default 1024, so the others go first when the processor is busy.
+  # --cpu-shares: below the default, so the others go first when the processor is busy.
   docker run -d --name "${next}" --network "${NETWORK}" \
-    --memory "${MEMORY}" --memory-swap "${MEMORY}" --cpus "${CPUS}" --cpu-shares 512 \
+    --memory "${MEMORY}" --memory-swap "${MEMORY}" --cpus "${CPUS}" --cpu-shares "${SHARES}" \
     --pids-limit 256 --oom-score-adj 500 \
     --cap-drop ALL --security-opt no-new-privileges \
     --tmpfs /tmp:rw,noexec,nosuid,size=128m \
@@ -72,7 +77,7 @@ start() {
     --health-interval 60s --health-timeout 15s --health-start-period 60s --health-start-interval 3s \
     --health-retries 3 \
     --env-file "${ENV_FILE}" \
-    -v "${NAME}-data:/data" \
+    -v "${VOLUME}:/data" \
     ${PUBLISH:+-p "127.0.0.1:${PUBLISH}:3000"} \
     "${image}" >/dev/null
 
