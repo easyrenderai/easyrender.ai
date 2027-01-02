@@ -830,8 +830,9 @@ run('credits and generation billing (real database)', () => {
     });
 
     describe('credits a payment exactly once when deliveries overlap or fail halfway', () => {
+      type Payment = { userId: string; paymentId: string; credits: number; event: object };
       const credits = 2500;
-      const checkout = async (hasPurchase = true) => {
+      const checkout = async (hasPurchase = true): Promise<Payment> => {
         const userId = await newUser(0);
         const id = `cs_half_${userId}`;
         const amountCents = unitAmountCents('payg', 'control', 'usd') * credits;
@@ -853,7 +854,7 @@ run('credits and generation billing (real database)', () => {
         const event = { id: `evt_${id}`, object: 'event', type: 'checkout.session.completed' };
         return { userId, paymentId: id, credits, event: { ...event, data: { object } } };
       };
-      const invoice = async () => {
+      const invoice = async (): Promise<Payment> => {
         const userId = await newUser(0);
         const id = `in_half_${userId}`;
         const object = {
@@ -864,7 +865,6 @@ run('credits and generation billing (real database)', () => {
         const event = { id: `evt_${id}`, object: 'event', type: 'invoice.paid' };
         return { userId, paymentId: id, credits: 5500, event: { ...event, data: { object } } };
       };
-      type Payment = Awaited<ReturnType<typeof checkout>>;
       const payments = [
         ['a checkout', () => checkout()],
         ['a checkout whose Purchase row was lost', () => checkout(false)],
