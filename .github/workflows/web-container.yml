@@ -67,7 +67,7 @@ jobs:
           bun run --cwd packages/db db:push
       - name: Start it with the memory it will have in production
         run: |
-          docker run -d --name web --network host --memory 768m --memory-swap 768m --cpus 1 \
+          docker run -d --name web --network host --memory 896m --memory-swap 896m --cpus 1 \
             -e DATABASE_URL \
             -e DEPLOY_ENV=preview \
             -e APP_URL=http://localhost:3000 \

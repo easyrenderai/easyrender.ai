@@ -15,7 +15,7 @@ set -euo pipefail
 : "${NAME:?NAME is the container name}"
 NETWORK="${NETWORK:-easyrender}"
 # Ceilings, not reservations. SHARES is the weight when the processor is busy; the default is 1024.
-MEMORY="${MEMORY:-768m}"
+MEMORY="${MEMORY:-896m}"
 CPUS="${CPUS:-1}"
 SHARES="${SHARES:-512}"
 VOLUME="${VOLUME:-${NAME}-data}"

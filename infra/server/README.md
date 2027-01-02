@@ -9,7 +9,7 @@ Status: test copy only. Production still runs on Vercel and ships through `relea
 ## Rules for a shared server
 
 - `run.sh` only touches containers, volumes and networks whose name starts with `easyrender-`.
-- The site is two containers of one image: the pages (768 MB at most) and a model worker (1152 MB at
+- The site is two containers of one image: the pages (896 MB at most) and a model worker (1152 MB at
   most) that prepares finished 3D models. In one process, a High build stopped every page for up to
   seven seconds. Each also has no swap, one processor at low priority, 256 processes, 30 MB of logs
   and 500 MB of resized pictures. If the whole server runs out of memory, these two stop first.
