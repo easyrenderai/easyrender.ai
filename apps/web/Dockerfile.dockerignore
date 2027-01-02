@@ -5,6 +5,9 @@
 !packages
 !plugins
 !apps/web
+!infra/server/run.sh
+!infra/server/site.sh
+!infra/server/cron.mjs
 **/.env*
 **/node_modules
 **/.next
