@@ -125,6 +125,29 @@ jobs:
           echo "exit code ${code}"
           # 137 means it ignored the stop signal and was killed, which would cut off open requests.
           [ "${code}" != "137" ]
+      # The shared server's own scripts, both containers, a real restart of Docker as after a reboot.
+      - name: The server setup comes back by itself after a restart
+        working-directory: infra/server
+        run: |
+          (cd ../../packages/db && bunx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script) > "${RUNNER_TEMP}/schema.sql"
+          # Twice, so that there is also a previous version, which must stay off.
+          ./test-copy/up.sh easyrender-web "${RUNNER_TEMP}/schema.sql"
+          ./test-copy/up.sh easyrender-web
+          sudo systemctl restart docker
+          start="${SECONDS}"
+          until curl -sf -o /dev/null http://127.0.0.1:3010/api/health; do
+            [ "$((SECONDS - start))" -lt 90 ] || { echo "::error::The site did not come back after a restart."; docker ps -a; exit 1; }
+            sleep 1
+          done
+          echo "The site answered $((SECONDS - start)) s after Docker was back." | tee -a "$GITHUB_STEP_SUMMARY"
+          running="$(docker ps --format '{{.Names}}' | grep '^easyrender-test' | sort | xargs)"
+          echo "${running}"
+          [ "${running}" = "easyrender-test-db easyrender-test-models easyrender-test-providers easyrender-test-web" ] || {
+            echo "::error::Not the expected containers."; exit 1; }
+          # The way back still works after it.
+          NETWORK=easyrender-test PUBLISH=3010 NAME=easyrender-test-web ./run.sh back
+          curl -sf -o /dev/null http://127.0.0.1:3010/api/health
+          ./test-copy/up.sh down
       - name: Logs and size
         if: always()
         run: |

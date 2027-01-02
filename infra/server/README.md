@@ -36,3 +36,6 @@ ssh -L 3010:127.0.0.1:3010 <server>   # then open http://localhost:3010
 `run.sh start <image>` starts the new version beside the old one and swaps them when `/api/health`
 answers. If it never does, the old one keeps running. `run.sh back` returns to the previous version
 without a download.
+
+After a reboot of the server Docker starts the current version of both containers again, and never
+the previous one. CI restarts Docker on every change and checks it (`web-container.yml`).
