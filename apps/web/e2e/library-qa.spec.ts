@@ -125,13 +125,18 @@ test('desktop filters have width and receive clicks, and remain usable after col
   await expect(page.locator('figure')).toHaveCount(2);
 });
 
-test('the entire Buy credits action is painted and clickable in compare view', async ({ page }) => {
+test('an owner short of credits goes from the tile to the button that sells this model', async ({
+  page,
+}) => {
   const card = page.locator('figure').filter({ hasText: 'Armchair with sheet' });
-  const buy = card.getByRole('link', { name: 'Buy credits', exact: true });
-  await expect(buy).toBeVisible();
-  await expectActionClickable(buy);
-  await buy.click();
-  await expect(page).toHaveURL(/\/credits$/);
+  const create = card.getByRole('link', { name: 'Create 3D model', exact: true });
+  await expect(create).toBeVisible();
+  await expectActionClickable(create);
+  await create.click();
+  await expect(page).toHaveURL(/\/library\/[^/]+$/);
+  await expect(
+    page.getByRole('dialog').getByRole('button', { name: /^Create my 3D model for/ }),
+  ).toBeInViewport();
 });
 
 for (const close of ['Escape', 'Close', 'backdrop'] as const) {
@@ -181,11 +186,11 @@ test('Library actions and filters work on phones and stay dark under either OS p
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       const failed = page.locator('figure').filter({ hasText: 'Failed vase' });
       await expect(failed.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
-      const buy = page
+      const create = page
         .locator('figure')
         .filter({ hasText: 'Armchair with sheet' })
-        .getByRole('link', { name: 'Buy credits', exact: true });
-      await expectActionClickable(buy);
+        .getByRole('link', { name: 'Create 3D model', exact: true });
+      await expectActionClickable(create);
       const path = testInfo.outputPath(`library-${width}-${colorScheme}.png`);
       await page.screenshot({ path });
       await testInfo.attach(`library-${width}-${colorScheme}`, { path, contentType: 'image/png' });

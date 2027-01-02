@@ -745,6 +745,7 @@
       "rendering": "Building 3D model",
       "failed": "Generation failed. Open the project for details."
     },
+    "createModel": "Create 3D model",
     "generateOne": "Generate · {credits}",
     "errors": {
       "retryItem": "We couldn’t reuse the photo. Upload it again.",

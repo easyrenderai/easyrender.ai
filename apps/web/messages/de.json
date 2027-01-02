@@ -745,6 +745,7 @@
       "rendering": "3D-Modell in Arbeit",
       "failed": "Die Erstellung ist fehlgeschlagen. Öffne das Projekt für weitere Informationen."
     },
+    "createModel": "3D-Modell erstellen",
     "generateOne": "3D-Modell erstellen · {credits}",
     "errors": {
       "retryItem": "Das Foto konnte nicht wiederverwendet werden. Laden Sie es erneut hoch.",
