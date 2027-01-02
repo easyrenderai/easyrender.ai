@@ -19,13 +19,23 @@ MEMORY="${MEMORY:-896m}"
 CPUS="${CPUS:-1}"
 SHARES="${SHARES:-512}"
 VOLUME="${VOLUME:-${NAME}-data}"
-# A published port is for the test copy only, on the loopback address. The live site has none.
+# A published port is for the test copy only, on the loopback address.
 PUBLISH="${PUBLISH:-}"
+# The live pages take turns on two ports of an address only this server can reach (BIND). The proxy
+# knows both, so the new version answers before the old one stops and no request is lost.
+PORTS="${PORTS:-}"
+BIND="${BIND:-127.0.0.1}"
 HEALTH_SECONDS="${HEALTH_SECONDS:-90}"
 
 [[ "${NAME}" == easyrender-* ]] || { echo "NAME must start with easyrender-" >&2; exit 1; }
 
 exists() { docker container inspect "$1" >/dev/null 2>&1; }
+
+# The port a container has, also while it is stopped.
+port_of() {
+  docker container inspect "$1" \
+    --format '{{range .HostConfig.PortBindings}}{{range .}}{{.HostPort}}{{end}}{{end}}' 2>/dev/null || true
+}
 
 wait_healthy() {
   local health
@@ -60,6 +70,10 @@ start() {
   docker network inspect "${NETWORK}" >/dev/null 2>&1 || docker network create "${NETWORK}" >/dev/null
   docker volume create "${VOLUME}" >/dev/null
   if exists "${next}"; then docker rm -f "${next}" >/dev/null; fi
+  local port=""
+  for candidate in ${PORTS}; do
+    [ "${candidate}" = "$(port_of "${NAME}")" ] || { port="${candidate}"; break; }
+  done
   # A published port belongs to one container at a time, so the test copy has a short gap.
   if [ -n "${PUBLISH}" ] && exists "${NAME}"; then docker stop -t 30 "${NAME}" >/dev/null; fi
 
@@ -79,6 +93,7 @@ start() {
     --env-file "${ENV_FILE}" \
     -v "${VOLUME}:/data" \
     ${PUBLISH:+-p "127.0.0.1:${PUBLISH}:3000"} \
+    ${port:+-p "${BIND}:${port}:3000"} \
     "${image}" >/dev/null
 
   if ! wait_healthy "${next}"; then

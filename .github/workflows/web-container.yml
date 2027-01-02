@@ -147,6 +147,35 @@ jobs:
           # The way back still works after it.
           NETWORK=easyrender-test PUBLISH=3010 NAME=easyrender-test-web ./run.sh back
           curl -sf -o /dev/null http://127.0.0.1:3010/api/health
+      # The live setup behind the same proxy the server has, with a request every few milliseconds.
+      - name: A new version and the way back lose no request
+        working-directory: infra/server
+        run: |
+          docker network create proxy
+          export NETWORK=easyrender-test DRAIN_SECONDS=3 SETTINGS="${RUNNER_TEMP}/site.env"
+          BIND="$(docker network inspect proxy --format '{{(index .IPAM.Config 0).Gateway}}')"; export BIND
+          { cat test-copy/test.env; echo "CRON_SECRET=for-ci"; } > "${SETTINGS}"
+          docker run -d --name proxy --network proxy -p 127.0.0.1:8088:8088 \
+            -e EASYRENDER_ORIGIN_HOST=:8088 -e EASYRENDER_ORIGIN_SECRET=for-ci -e EASYRENDER_BIND="${BIND}" \
+            -v "${PWD}/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11.4
+          ./site.sh start easyrender-web
+          ask() { curl -s -o /dev/null -m 10 -w '%{http_code}\n' "$@" http://127.0.0.1:8088/api/health; }
+          [ "$(ask)" = 404 ] || { echo "::error::The proxy answers without the secret."; exit 1; }
+          (while :; do ask -H "x-origin-secret: for-ci"; done > "${RUNNER_TEMP}/answers") & asking=$!
+          ./site.sh start easyrender-web
+          ./site.sh back
+          kill "${asking}"
+          sort "${RUNNER_TEMP}/answers" | uniq -c | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$(sort -u "${RUNNER_TEMP}/answers")" = 200 ] || { echo "::error::Requests were lost."; docker logs --tail 20 proxy; exit 1; }
+          [ "$(wc -l < "${RUNNER_TEMP}/answers")" -gt 200 ]
+          # The jobs are off until someone turns them on, and only with the right secret.
+          [ -z "$(docker ps -q --filter name=easyrender-cron)" ]
+          ./site.sh crons on
+          docker exec easyrender-cron node -e "
+            const call = (secret) => fetch(process.env.APP_URL + '/api/cron/analytics', { headers: { authorization: 'Bearer ' + secret } }).then((r) => r.status);
+            Promise.all([call(process.env.CRON_SECRET), call('wrong')]).then(([ok, no]) => { console.log(ok, no); process.exit(ok === 200 && no === 401 ? 0 : 1); })"
+          docker logs easyrender-cron | grep -q '/api/cron/renders'
+          ./site.sh crons off
           ./test-copy/up.sh down
       - name: Logs and size
         if: always()

@@ -1,0 +1,20 @@
+# BEGIN EASYRENDER
+# The block for the server's proxy. CloudFront is the only caller: it sends a secret header, and
+# everyone else gets a 404. The two ports are the running version and the one that replaces it.
+{$EASYRENDER_ORIGIN_HOST} {
+	@cloudfront header X-Origin-Secret {$EASYRENDER_ORIGIN_SECRET}
+	handle @cloudfront {
+		reverse_proxy {$EASYRENDER_BIND}:3011 {$EASYRENDER_BIND}:3012 {
+			lb_policy first
+			lb_try_duration 10s
+			lb_try_interval 100ms
+			fail_duration 5s
+			flush_interval -1
+			header_up -X-Origin-Secret
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+# END EASYRENDER
