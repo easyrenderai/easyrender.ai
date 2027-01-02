@@ -74,6 +74,9 @@ export function BuyButton({
                 captureBrowser('checkout_started', properties);
                 gaEvent('begin_checkout', properties);
               }
+              // The button stays busy while checkout loads. Back from it can restore this very page
+              // from the browser's cache, as it was left: give the button back then.
+              window.addEventListener('pageshow', () => setBusy(false), { once: true });
               window.location.href = data.url;
               return;
             }
