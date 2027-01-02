@@ -123,6 +123,8 @@ the same people the worker would write to: verified, a finished preview more tha
 `ANALYTICS_EXCLUDE_EMAILS`). They leave five per worker run, from the next run on, and each has 48 h
 from its own time. `preview_second` follows as usual. `SERVICE_EMAIL_ENABLED=false` stops the ones still
 queued; `FEEDBACK_EMAILS_ENABLED=false` only blocks the click and the second email.
+Accounts copied from the old database signed up before the checkbox below existed and have no refusal
+stored, so they are counted: whether to write to them is the owner's decision, made with that click.
 
 Checked again right before sending, for all seven:
 
