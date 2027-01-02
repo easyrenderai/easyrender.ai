@@ -2,6 +2,7 @@ import 'server-only';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { AppError, reportError } from '@easyrender/core';
 import { checkBotId } from 'botid/server';
+import { BOT_VERDICT_HEADER } from '@/lib/api-forward';
 import { BOTID_CHECK_LEVEL } from '@/lib/botid-routes';
 import { hasBrowserProof } from '@/lib/turnstile';
 
@@ -36,7 +37,12 @@ function hasAppProof(headers: Headers | undefined): boolean {
 export async function isBlockedBot(headers?: Headers): Promise<boolean> {
   if (hasAppProof(headers)) return false;
   try {
-    if (process.env.DEPLOY_ENV) return !(await hasBrowserProof(headers));
+    if (process.env.DEPLOY_ENV) {
+      // With Vercel in front, its check ran before the request came here.
+      const verdict = headers?.get(BOT_VERDICT_HEADER);
+      if (verdict) return verdict !== 'passed';
+      return !(await hasBrowserProof(headers));
+    }
     const verdict = await checkBotId({ advancedOptions: { checkLevel: BOTID_CHECK_LEVEL } });
     return verdict.isBot && !verdict.isVerifiedBot;
   } catch (error) {

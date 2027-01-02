@@ -14,6 +14,7 @@ import { deployEnv } from '@easyrender/harness/deploy-env';
 import { type NextRequest, NextResponse } from 'next/server';
 import { isRoutableLocale, LOCALE_HEADER, PATH_HEADER } from './i18n/config';
 import { ADMIN_DENIED_PATH, adminVerificationPath } from './lib/admin-analytics/navigation';
+import { forwardTarget, isMachinePath } from './lib/api-forward';
 import {
   APP_LOCALE_COOKIE,
   browserLocale,
@@ -35,6 +36,7 @@ import {
 import { isMailingTokenLocation } from './lib/mailing-privacy';
 import { isPricedPage } from './lib/priced-pages';
 import { isPricedInternalPath, pricedPath, publicPath } from './lib/priced-route';
+import { requestOrigin } from './lib/request-origin';
 import { SITE_HOST } from './lib/seo/site';
 
 const ANON_COOKIE = 'er_anon';
@@ -82,11 +84,13 @@ function varyHome(response: NextResponse): NextResponse {
   return response;
 }
 
+const isHttps = (request: NextRequest) => requestOrigin(request).startsWith('https:');
+
 const homeCookie = (request: NextRequest) => ({
   // Not httpOnly: the language picker writes it from the browser on click.
   httpOnly: false,
   sameSite: 'lax' as const,
-  secure: request.nextUrl.protocol === 'https:',
+  secure: isHttps(request),
   path: '/',
   maxAge: HOME_LOCALE_MAX_AGE,
 });
@@ -132,6 +136,10 @@ function homeRedirect(request: NextRequest) {
 // had another way (see isEdgeCachedPage and mintsAnonymousId below).
 export async function proxy(request: NextRequest) {
   if (!isDecodablePath(request.nextUrl.pathname)) return badPathResponse(request.nextUrl.pathname);
+  // Our server runs this same function, so the cookies and headers below are set there.
+  const forward = await forwardTarget(request);
+  if (forward) return NextResponse.rewrite(forward.url, { request: { headers: forward.headers } });
+  if (isMachinePath(request.nextUrl.pathname)) return NextResponse.next();
   if (request.nextUrl.pathname === '/admin' || request.nextUrl.pathname.startsWith('/admin/')) {
     return adminResponse(request);
   }
@@ -207,7 +215,7 @@ export async function proxy(request: NextRequest) {
     response.cookies.set(REFERRAL_COOKIE, referral, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: request.nextUrl.protocol === 'https:',
+      secure: isHttps(request),
       path: '/',
       maxAge: REFERRAL_COOKIE_MAX_AGE,
     });
@@ -242,7 +250,7 @@ export async function proxy(request: NextRequest) {
 const anonCookie = (request: NextRequest) => ({
   httpOnly: true,
   sameSite: 'lax' as const,
-  secure: request.nextUrl.protocol === 'https:',
+  secure: isHttps(request),
   path: '/',
   maxAge: 60 * 60 * 24 * 365,
 });
@@ -334,9 +342,9 @@ export const config = {
   // robots.txt, the sitemaps, llms.txt and llms-full.txt are served by route handlers that need neither the
   // anonymous cookie nor a locale, so they stay out of the proxy entirely. So does /embed/, which is
   // framed by other people's sites and must set no cookie there, and /api/health, which the outage
-  // alarm asks every two seconds. /api/local-models takes files of up to
-  // 40 MB in local development, and the proxy would cut them at 10 MB.
+  // alarm asks every two seconds. The file of a local model is up to 40 MB in local development, and
+  // the proxy would cut it at 10 MB.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap.*\\.xml|llms.*\\.txt|embed/|api/health$|api/webhooks|api/mcp|api/oauth|api/local-models|monitoring|\\.well-known).*)',
+    '/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap.*\\.xml|llms.*\\.txt|embed/|api/health$|api/mcp/\\.well-known/|api/local-models/[^/]+/file$|monitoring|\\.well-known).*)',
   ],
 };

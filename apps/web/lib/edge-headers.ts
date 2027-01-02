@@ -8,11 +8,12 @@ type Env = Record<string, string | undefined>;
  * and a made-up address would reset the free preview limit. So the host decides which header is
  * read, and there is no fallback from one to the other.
  *
- * On AWS (DEPLOY_ENV is set) CloudFront writes both. `x-forwarded-for` is not used there, because
- * CloudFront adds to the list a visitor sent instead of replacing it.
+ * On our own server (DEPLOY_ENV is set) whoever stands in front writes both: CloudFront, or Vercel when
+ * it keeps the pages (lib/api-forward.ts). `x-forwarded-for` is not used there, because CloudFront
+ * adds to the list a visitor sent instead of replacing it.
  */
 const VERCEL_COUNTRY_HEADER = 'x-vercel-ip-country';
-const AWS_COUNTRY_HEADER = 'cloudfront-viewer-country';
+export const AWS_COUNTRY_HEADER = 'cloudfront-viewer-country';
 /** Set by the viewer-request function of the CloudFront distribution, over any value sent to it. */
 export const AWS_CLIENT_IP_HEADER = 'x-easyrender-client-ip';
 
