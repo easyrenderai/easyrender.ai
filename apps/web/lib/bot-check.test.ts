@@ -19,6 +19,7 @@ vi.mock('@easyrender/core', () => {
   return { AppError, reportError: mocks.report };
 });
 
+import { BOT_VERDICT_HEADER } from '@/lib/api-forward';
 import { assertNotBot, isBlockedBot } from '@/lib/bot-check';
 import { BOTID_CHECK_LEVEL, BOTID_PROTECTED_ROUTES } from '@/lib/botid-routes';
 import { TURNSTILE_HEADER } from '@/lib/turnstile';
@@ -50,6 +51,19 @@ describe('BotID check', () => {
     expect(mocks.check).toHaveBeenCalledWith({ advancedOptions: { checkLevel: 'basic' } });
     for (const route of BOTID_PROTECTED_ROUTES)
       expect(route.advancedOptions.checkLevel, route.path).toBe(BOTID_CHECK_LEVEL);
+  });
+
+  it('believes the verdict Vercel sends to our own server, and counts an unchecked call as a bot', async () => {
+    vi.stubEnv('DEPLOY_ENV', 'production');
+    const verdict = (value: string) => new Headers({ [BOT_VERDICT_HEADER]: value });
+    expect(await isBlockedBot(verdict('passed'))).toBe(false);
+    expect(await isBlockedBot(verdict('blocked'))).toBe(true);
+    expect(await isBlockedBot(verdict('unchecked'))).toBe(true);
+    expect(mocks.check).not.toHaveBeenCalled();
+    // On Vercel a visitor may have sent it, so it says nothing there.
+    vi.stubEnv('DEPLOY_ENV', '');
+    mocks.check.mockResolvedValueOnce({ isBot: true, isVerifiedBot: false });
+    expect(await isBlockedBot(verdict('passed'))).toBe(true);
   });
 
   it('lets the request through and reports when the check itself fails', async () => {

@@ -68,6 +68,28 @@ GitHub can make the server do this one thing and nothing else (`infra/aws/server
 The image carries the public settings, so changing one needs a release. After a change to `site.env`, run
 `./release.sh <running version>`.
 
+## Only the API here, pages on Vercel
+
+The other way to use this server (`apps/web/lib/api-forward.ts`). Vercel keeps every page, the address and the
+DNS, and hands `/api/*` to the server. CloudFront, Turnstile and the steps under "The switch" are not needed.
+
+```
+visitor -> Vercel (pages, bot check) -> /api/* -> the server's proxy (Caddyfile) -> easyrender-web
+```
+
+- Vercel writes the visitor's address, country and bot verdict over whatever was sent, and adds the secret
+  the proxy asks for.
+- Sign-up, sign-in and the free preview run Vercel's bot check in their own route first.
+- Seven paths stay on Vercel (`STAYS_ON_VERCEL`): three clear pages Vercel keeps, four need no server.
+- Vercel keeps the clock of every scheduled job and its calls are handed over like any other, so a job
+  cannot be scheduled twice. `./site.sh crons` stays off. Vercel stops waiting after 120 seconds; the
+  server finishes the job.
+- On and off: the item `api-on-server` in Vercel's Global Config, `true` or `false`. No deployment. Both
+  sides run the same release on the same database, so a request can land on either.
+
+It needs `API_ORIGIN`, `API_ORIGIN_SECRET` and `GLOBAL_CONFIG` in Vercel, a DNS name for the server, the
+block of `Caddyfile`, and `DEPLOY_ENV=production` in `site.env`.
+
 ## The switch
 
 Both sites use the same database, files and secrets, so a visitor stays signed in and can land on

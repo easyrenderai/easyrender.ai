@@ -15,15 +15,16 @@ import { RenderStatus } from '@easyrender/db';
 import { NextResponse } from 'next/server';
 import { resolveActor } from '@/lib/actor';
 import { privacyRegion } from '@/lib/analytics/privacy-region';
+import { forwardChecked } from '@/lib/api-forward';
 import { apiHandle, apiOptions } from '@/lib/api-http';
 import { parseApiPhoto } from '@/lib/api-upload';
-import { assertNotBot } from '@/lib/bot-check';
+import { assertNotBot, isBlockedBot } from '@/lib/bot-check';
 import { requestOrigin } from '@/lib/request-origin';
 
 export const maxDuration = 60;
 
 // Multipart upload: `image` (file), an optional `prompt` and an optional catalog `name`. Starts the free preview.
-export const POST = (request: Request) =>
+const createRender = (request: Request) =>
   apiHandle(request, async () => {
     const actor = await resolveActor(request.headers, 'write');
     // Before the upload is read or a preview drawn: each one is a real sheet generation.
@@ -55,6 +56,11 @@ export const POST = (request: Request) =>
     });
     return NextResponse.json(toView(render), { status: 201 });
   });
+
+export async function POST(request: Request) {
+  const isChecked = !request.headers.has('authorization');
+  return (isChecked && (await forwardChecked(request, isBlockedBot))) || createRender(request);
+}
 
 // The signed-in user's catalog, for the library grid.
 export const GET = (request: Request) =>
