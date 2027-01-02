@@ -1,6 +1,8 @@
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
+  // Related rows come back in the same database trip instead of one more trip per relation.
+  previewFeatures = ["relationJoins"]
 }
 
 datasource db {
