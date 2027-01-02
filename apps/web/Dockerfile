@@ -39,6 +39,13 @@ WORKDIR /app
 # the administrator. /data is where a copy without S3 keeps its files.
 RUN useradd --uid 10041 --no-create-home --shell /usr/sbin/nologin easyrender \
   && install -d -o easyrender -g easyrender /data
+# The default memory allocator keeps what image and 3D work frees, so the process grew with every
+# build until it hit its limit. jemalloc gives the memory back. MALLOC_CONF says after how long.
+RUN apt-get update && apt-get install -y --no-install-recommends libjemalloc2 \
+  && rm -rf /var/lib/apt/lists/* \
+  && ln -s /usr/lib/*-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so.2
+ENV LD_PRELOAD=/usr/local/lib/libjemalloc.so.2 \
+    MALLOC_CONF=background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0
 # Owned by that user: Next.js rewrites the cached pages under .next while it runs.
 COPY --from=build --chown=easyrender:easyrender /app/apps/web/.next/standalone ./
 COPY --from=build --chown=easyrender:easyrender /app/apps/web/.next/static ./apps/web/.next/static

@@ -67,7 +67,7 @@ jobs:
           bun run --cwd packages/db db:push
       - name: Start it with the memory it will have in production
         run: |
-          docker run -d --name web --network host --memory 1280m --memory-swap 1280m --cpus 1 \
+          docker run -d --name web --network host --memory 768m --memory-swap 768m --cpus 1 \
             -e DATABASE_URL \
             -e DEPLOY_ENV=preview \
             -e APP_URL=http://localhost:3000 \
@@ -80,6 +80,9 @@ jobs:
           done
           echo "::error::The container did not answer within 30 seconds."
           exit 1
+      # Without it the process keeps the memory of every build. A missing library is only a warning.
+      - name: It runs with the allocator that gives memory back
+        run: docker exec web grep -q libjemalloc /proc/1/maps
       - name: Production smoke
         env:
           PRODUCTION_URL: http://localhost:3000
