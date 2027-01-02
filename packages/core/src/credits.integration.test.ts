@@ -829,6 +829,131 @@ run('credits and generation billing (real database)', () => {
       ).toBe('paid');
     });
 
+    describe('credits a payment exactly once when deliveries overlap or fail halfway', () => {
+      const credits = 2500;
+      const checkout = async (hasPurchase = true) => {
+        const userId = await newUser(0);
+        const id = `cs_half_${userId}`;
+        const amountCents = unitAmountCents('payg', 'control', 'usd') * credits;
+        if (hasPurchase)
+          await db().purchase.create({
+            data: { userId, stripeSessionId: id, packId: 'payg', credits, amountCents },
+          });
+        const object = {
+          id,
+          object: 'checkout.session',
+          mode: 'payment',
+          payment_status: 'paid',
+          currency: 'usd',
+          amount_total: amountCents,
+          client_reference_id: userId,
+          customer: `cus_${userId}`,
+          metadata: { userId, plan: 'payg', credits: String(credits) },
+        };
+        const event = { id: `evt_${id}`, object: 'event', type: 'checkout.session.completed' };
+        return { userId, paymentId: id, credits, event: { ...event, data: { object } } };
+      };
+      const invoice = async () => {
+        const userId = await newUser(0);
+        const id = `in_half_${userId}`;
+        const object = {
+          id,
+          object: 'invoice',
+          parent: { subscription_details: { metadata: { userId, plan: 'pro' } } },
+        };
+        const event = { id: `evt_${id}`, object: 'event', type: 'invoice.paid' };
+        return { userId, paymentId: id, credits: 5500, event: { ...event, data: { object } } };
+      };
+      type Payment = Awaited<ReturnType<typeof checkout>>;
+      const payments = [
+        ['a checkout', () => checkout()],
+        ['a checkout whose Purchase row was lost', () => checkout(false)],
+        ['a monthly invoice', invoice],
+      ] as const;
+
+      // What the buyer and the books show: the balance, the grants behind it, and the purchase.
+      const state = async ({ userId, paymentId }: Payment) => ({
+        balance: await balance(userId),
+        grants: (await db().creditLedger.findMany({ where: { userId } })).map((row) => row.delta),
+        status: (await db().purchase.findUnique({ where: { stripeSessionId: paymentId } }))?.status,
+      });
+      const settled = (payment: Payment) => ({
+        balance: payment.credits,
+        grants: [payment.credits],
+        status: 'paid',
+      });
+
+      // The database itself refuses one write for this buyer, as it would on a lost connection or a
+      // full disk, so the real transactions decide what is kept.
+      const whileRefusing = async (
+        table: 'user' | 'Purchase',
+        condition: string,
+        work: () => Promise<void>,
+      ) => {
+        const name = `refuse_${Math.random().toString(36).slice(2)}`;
+        await db().$executeRawUnsafe(
+          `CREATE FUNCTION ${name}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'refused by the test'; END $$`,
+        );
+        try {
+          await db().$executeRawUnsafe(
+            `CREATE TRIGGER ${name} BEFORE UPDATE ON "${table}" FOR EACH ROW WHEN (${condition}) EXECUTE FUNCTION ${name}()`,
+          );
+          await work();
+        } finally {
+          await db().$executeRawUnsafe(`DROP FUNCTION ${name}() CASCADE`);
+        }
+      };
+
+      it.each(payments)('%s delivered five times at once', async (_name, pay) => {
+        const payment = await pay();
+        await Promise.all(Array.from({ length: 5 }, () => send(payment.event)));
+        expect(await state(payment)).toEqual(settled(payment));
+      });
+
+      it.each(payments)('%s whose grant fails in the middle', async (_name, pay) => {
+        const payment = await pay();
+        await whileRefusing(
+          'user',
+          `OLD.id = '${payment.userId}' AND NEW.credits <> OLD.credits`,
+          async () => {
+            await expect(send(payment.event)).rejects.toThrow();
+            // The ledger row was written first; it must not survive without the credits.
+            expect(await state(payment)).toEqual({ balance: 0, grants: [], status: 'pending' });
+          },
+        );
+        await Promise.all([send(payment.event), send(payment.event)]);
+        expect(await state(payment)).toEqual(settled(payment));
+      });
+
+      it.each(payments)('%s that fails between the grant and the paid mark', async (_name, pay) => {
+        const payment = await pay();
+        await whileRefusing(
+          'Purchase',
+          `OLD."userId" = '${payment.userId}' AND NEW."paidAt" IS NOT NULL`,
+          async () => {
+            await expect(send(payment.event)).rejects.toThrow();
+            expect(await state(payment)).toEqual({ ...settled(payment), status: 'pending' });
+          },
+        );
+        await Promise.all([send(payment.event), send(payment.event)]);
+        expect(await state(payment)).toEqual(settled(payment));
+      });
+
+      it('a checkout whose Stripe customer cannot be saved', async () => {
+        const payment = await checkout();
+        await whileRefusing(
+          'user',
+          `OLD.id = '${payment.userId}' AND NEW."stripeCustomerId" IS NOT NULL`,
+          async () => {
+            await expect(send(payment.event)).rejects.toThrow();
+            expect(await state(payment)).toEqual({ balance: 0, grants: [], status: 'pending' });
+          },
+        );
+        await send(payment.event);
+        expect(await state(payment)).toEqual(settled(payment));
+      });
+    });
+
     describe('a paid checkout whose Purchase row was never written', () => {
       const lostPurchase = async (overrides: Record<string, unknown> = {}) => {
         const userId = await newUser(0);
