@@ -35,12 +35,18 @@ RUN cd apps/web && node --run build
 FROM node:24-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 WORKDIR /app
-# Owned by the runtime user: Next.js rewrites the hourly pages under .next while it runs.
-COPY --from=build --chown=node:node /app/apps/web/.next/standalone ./
-COPY --from=build --chown=node:node /app/apps/web/.next/static ./apps/web/.next/static
-COPY --from=build --chown=node:node /app/apps/web/public ./apps/web/public
-USER node
+# A user of its own, with an id no account on the server has: `node` is 1000, which on the server is
+# the administrator. /data is where a copy without S3 keeps its files.
+RUN useradd --uid 10041 --no-create-home --shell /usr/sbin/nologin easyrender \
+  && install -d -o easyrender -g easyrender /data
+# Owned by that user: Next.js rewrites the cached pages under .next while it runs.
+COPY --from=build --chown=easyrender:easyrender /app/apps/web/.next/standalone ./
+COPY --from=build --chown=easyrender:easyrender /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=build --chown=easyrender:easyrender /app/apps/web/public ./apps/web/public
+USER easyrender
 WORKDIR /app/apps/web
+# Ties the published image to this repository.
+LABEL org.opencontainers.image.source=https://github.com/easyrenderai/easyrender.ai
 EXPOSE 3000
 # node is process 1, so a stop signal reaches Next.js and it finishes open requests and after() work.
 CMD ["node", "server.js"]

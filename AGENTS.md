@@ -30,6 +30,7 @@ packages/tsconfig  shared tsconfig
 services/model-export  Blender converter: GLB to OBJ, FBX and BLEND, one run per export on AWS Lambda.
                 Python with its own Dockerfile, NOT in the bun workspace
 infra/aws       CloudFormation for the S3 buckets and CloudFront
+infra/server    Scripts that run the web container on our own server, and its test copy
 integrations/   Make, n8n and Zapier connectors
 plugins/        Shopify, WooCommerce and PrestaShop store plugins, and the e2e plugin tests
 examples/       REST API examples (TypeScript and Python)

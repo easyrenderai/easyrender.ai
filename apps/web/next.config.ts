@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
   },
   images: {
     qualities: [75, 85],
+    // On our own server the default is half of the free disk, which other projects share. Vercel
+    // has its own image store and ignores this.
+    maximumDiskCacheSize: 500_000_000,
     localPatterns: [
       { pathname: '/**', search: '' },
       { pathname: '/showcase/armchair.jpg', search: `?v=${PUBLIC_PHOTO_VERSION}` },
