@@ -1,4 +1,5 @@
 import { mailingStatus } from '@easyrender/core';
+import { deployEnv } from '@easyrender/harness/deploy-env';
 import { getLocale } from 'next-intl/server';
 import { MailingPreferencesForm } from '@/components/mailing-preferences-form';
 import en from '@/messages/en.json';
@@ -7,7 +8,7 @@ import es from '@/messages/es.json';
 export async function MailingPreferences({ userId }: { userId: string }) {
   // Preview deployments skip schema sync; never read the new table there or in local dev.
   // Production must still offer unsubscribe when the send flag is switched off.
-  if (process.env.VERCEL_ENV !== 'production') return null;
+  if (deployEnv() !== 'production') return null;
   const [status, locale] = await Promise.all([mailingStatus(userId), getLocale()]);
   if (
     !status.isAvailable &&
