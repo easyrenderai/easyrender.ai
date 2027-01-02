@@ -137,14 +137,19 @@ export function toView(render: RenderWithTiles): RenderView {
 // when it is still running.
 // The render's history, newest first. Only the owner can read it.
 export async function listEdits(id: string, actor: Actor): Promise<RenderEditView[]> {
-  const render = await findRender(id);
+  // Read together; the rows are only returned once the render turns out to be the caller's.
+  const [render, rows] = await Promise.all([
+    findRender(id),
+    actor.userId
+      ? db().renderEdit.findMany({
+          where: { renderId: id },
+          orderBy: { createdAt: 'desc' },
+          take: 100,
+        })
+      : [],
+  ]);
   if (!render || !canAccess(render, actor)) throw notFound();
   if (!actor.userId || render.userId !== actor.userId) return [];
-  const rows = await db().renderEdit.findMany({
-    where: { renderId: id },
-    orderBy: { createdAt: 'desc' },
-    take: 100,
-  });
   return rows.map(toEditView).filter((edit): edit is RenderEditView => edit !== null);
 }
 

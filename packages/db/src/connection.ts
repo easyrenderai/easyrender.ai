@@ -10,11 +10,20 @@ export function isAwsRdsHost(rawUrl: string): boolean {
   }
 }
 
-export function buildPgPoolConfig(rawUrl: string): PoolConfig {
+// On Vercel many short-lived instances share the database, so each keeps few connections and drops
+// them soon. A server of our own (DEPLOY_ENV is set) is one process that stays. Opening a connection
+// takes about five round trips, which a visitor after a quiet moment would wait for, so it keeps
+// them, and has enough for all the reads a page makes at once.
+const ON_VERCEL = { max: 5, idleTimeoutMillis: 15_000 };
+const ON_OUR_SERVER = { max: 10, idleTimeoutMillis: 10 * 60_000, keepAlive: true };
+
+export function buildPgPoolConfig(
+  rawUrl: string,
+  env: Record<string, string | undefined> = process.env,
+): PoolConfig {
   const base: PoolConfig = {
-    max: 5,
     connectionTimeoutMillis: 10_000,
-    idleTimeoutMillis: 15_000,
+    ...(env.DEPLOY_ENV ? ON_OUR_SERVER : ON_VERCEL),
   };
 
   if (isAwsRdsHost(rawUrl)) {
