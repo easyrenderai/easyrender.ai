@@ -1,0 +1,133 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  What the Release workflow and the app may do around our own server (infra/server). Deploy in the
+  server's region. The server is shared with other projects, so nothing here is given to the server
+  itself: every container on it could use that.
+
+Parameters:
+  InstanceId:
+    Type: String
+    AllowedPattern: "i-[0-9a-f]+"
+    Description: The server.
+  Folder:
+    Type: String
+    Default: /home/ec2-user/easyrender/live
+    Description: Where infra/server/release.sh is on the server.
+  AssetsBucket:
+    Type: String
+    Description: S3Bucket output of easyrenderai-storage.
+  ExportsBucket:
+    Type: String
+    Description: ExportsBucket output of easyrenderai-storage.
+  DataRegion:
+    Type: String
+    Default: eu-west-1
+    Description: Where the converter and the signing key are.
+  GitHubSubjectPrefix:
+    Type: String
+    Default: repo:easyrenderai@354822750/easyrender.ai@1451843595
+    Description: Same value as in github-deploy-role.yml.
+
+Resources:
+  # The one thing GitHub can make the server do: start a release of the site. Each value has to match
+  # its pattern before it reaches the server, so none can carry a command.
+  ReleaseDocument:
+    Type: AWS::SSM::Document
+    Properties:
+      Name: easyrender-release
+      DocumentType: Command
+      UpdateMethod: NewVersion
+      Content:
+        schemaVersion: "2.2"
+        description: Starts a release of easyrender.ai next to the running one and swaps them.
+        parameters:
+          Tag:
+            type: String
+            allowedPattern: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+          Url:
+            type: String
+            default: ""
+            description: GitHub's short-lived link to the image. Empty for a version still on the server.
+            allowedPattern: '^(https://[A-Za-z0-9.-]+\.blob\.core\.windows\.net/[A-Za-z0-9%&=?/._~+-]+)?$'
+          Digest:
+            type: String
+            default: ""
+            allowedPattern: "^([a-f0-9]{64})?$"
+        mainSteps:
+          - action: aws:runShellScript
+            name: release
+            inputs:
+              timeoutSeconds: "900"
+              runCommand:
+                - !Sub "runuser -u ec2-user -- ${Folder}/release.sh '{{ Tag }}' '{{ Url }}' '{{ Digest }}'"
+
+  ReleaseRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: easyrender-server-release
+      Description: Lets the Release and Rollback workflows start a release on the server. Nothing else.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub "arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub "${GitHubSubjectPrefix}:environment:production"
+      Policies:
+        - PolicyName: release
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ssm:SendCommand
+                Resource:
+                  - !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:document/${ReleaseDocument}"
+                  - !Sub "arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}"
+              # AWS cannot narrow this one. It needs the id of a command, and the role cannot list them.
+              - Effect: Allow
+                Action: ssm:GetCommandInvocation
+                Resource: "*"
+
+  # The app outside Vercel has no role to borrow, so it gets a user with the same rights as the Vercel
+  # role (storage.yml, exports.yml). Its key is made by hand and goes straight to the server.
+  AppUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: easyrender-app
+      Policies:
+        - PolicyName: app
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource:
+                  - !Sub "arn:aws:s3:::${AssetsBucket}/*"
+                  - !Sub "arn:aws:s3:::${ExportsBucket}/exports/*"
+              - Effect: Allow
+                Action: s3:DeleteObject
+                Resource: !Sub "arn:aws:s3:::${AssetsBucket}/renders/uploads/*"
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub "arn:aws:s3:::${ExportsBucket}/exports/*"
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub "arn:aws:s3:::${ExportsBucket}"
+                Condition:
+                  StringLike:
+                    s3:prefix: exports/*
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !Sub "arn:aws:lambda:${DataRegion}:${AWS::AccountId}:function:easyrender-model-export"
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Sub "arn:aws:secretsmanager:${DataRegion}:${AWS::AccountId}:secret:easyrender/exports/signing-private-key-*"
+
+Outputs:
+  ReleaseRoleArn:
+    Description: Set as SERVER_RELEASE_ROLE_ARN on the production environment.
+    Value: !GetAtt ReleaseRole.Arn

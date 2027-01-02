@@ -1,8 +1,8 @@
 # The web app on our own server
 
 `apps/web` runs as one container on a server it shares with other projects (issue #41). The image is
-built and tested by `.github/workflows/web-container.yml` and published to
-`ghcr.io/easyrenderai/web:<commit>`. Nothing is ever built on the server.
+built and tested by `.github/workflows/web-container.yml`, and a release hands it to the server through
+a link that works for a few minutes. Nothing is ever built on the server, and it holds no GitHub token.
 
 Status: test copy only. Production still runs on Vercel and ships through `release.yml`.
 
@@ -39,3 +39,62 @@ without a download.
 
 After a reboot of the server Docker starts the current version of both containers again, and never
 the previous one. CI restarts Docker on every change and checks it (`web-container.yml`).
+
+## How a visitor reaches it
+
+```
+visitor -> CloudFront (infra/aws/site.yml) -> the server's proxy (Caddyfile) -> easyrender-web
+```
+
+- CloudFront keeps files, resized pictures, embedded models and a healthy `/api/health`. It never keeps
+  a page: language, currency and the price experiment are decided per visitor in `apps/web/proxy.ts`.
+- The proxy answers only requests with CloudFront's secret, so nobody can make up an address or a
+  country. It takes cookies off what CloudFront keeps.
+
+## Releases
+
+With the repository variable `SERVER_RELEASE` set to `on`, every Release also starts the same commit here
+(`release.sh`), and still promotes the Vercel deployment, which brings the database up to date and
+stays ready as the way back. Rollback starts one of the last three versions again, in about a minute.
+GitHub can make the server do this one thing and nothing else (`infra/aws/server.yml`).
+
+| Where                         | Name                                                                                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Repository variables (public) | `SERVER_RELEASE`, `TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` |
+| Environment `production`      | variables `SERVER_INSTANCE_ID`, `SERVER_RELEASE_ROLE_ARN`                                                                                                    |
+| Repository secret, optional   | `SENTRY_AUTH_TOKEN`: with it an error names a line of our code                                                                                               |
+| On the server, `site.env`     | the settings from Vercel, and the lines under "Prepare"                                                                                                      |
+
+The image carries the public settings, so changing one needs a release. After a change to `site.env`, run
+`./release.sh <running version>`.
+
+## The switch
+
+Both sites use the same database, files and secrets, so a visitor stays signed in and can land on
+either while addresses change. No step below takes the site down.
+
+**Prepare** (no visitor notices):
+
+1. Deploy `infra/aws/server.yml` in the server's region and `infra/aws/site.yml` in us-east-1. Make the
+   access key of `easyrender-app` and the origin secret on the server, never on paper.
+2. Settings: `node settings.mjs key` on the server prints a public key. A Vercel build runs
+   `settings.mjs seal <key>` and fails on purpose, so it can never be promoted. `settings.mjs open`
+   on the server turns its log into `site.env`. Then add `DEPLOY_ENV=production`,
+   `TURNSTILE_SECRET_KEY` and the two `AWS_` keys of `easyrender-app`.
+3. Add `Caddyfile`, filled in, to the proxy: `caddy validate`, then `caddy reload`, which keeps the other
+   sites running. The way back is the copy made before, and another reload.
+4. Set the variables above and release. The crons stay off.
+5. Ask the new front before it has visitors:
+   `PRODUCTION_URL=https://easyrender.ai node scripts/prod-smoke.mjs` with easyrender.ai pointed at CloudFront in
+   the hosts file of one computer. Sign in, make a preview, open the Library.
+
+**Switch** (about five minutes):
+
+6. Publish the privacy page that names the new host.
+7. Turn the crons off on Vercel (project settings), wait for a running one, then `./site.sh crons on`.
+   All jobs claim their rows, so even an overlap sends nothing twice.
+8. `node infra/server/address.mjs server <distribution domain> > change.json`, then
+   `aws route53 change-resource-record-sets`. Names are remembered for 300 seconds.
+
+**Way back:** `address.mjs vercel`, the same command, then the crons the other way round: off here first.
+Nothing has to be built or copied, because every release reaches both.

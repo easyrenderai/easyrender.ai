@@ -3,7 +3,8 @@ run-name: Rollback to ${{ inputs.target_tag || 'the previous release' }}
 
 # Puts an earlier release back on easyrender.ai in seconds. It does not rebuild: it promotes the
 # Vercel deployment that release.yml staged and recorded in the GitHub release ("Vercel deployment:"
-# line). It never touches the database. Schema changes are additive only (packages/db/scripts/
+# line). With the repository variable SERVER_RELEASE `on` it also starts that release on our own server
+# (infra/server), which keeps the last three. It never touches the database. Schema changes are additive only (packages/db/scripts/
 # deploy.mjs), so the previous code keeps working against the current schema; a bad schema change is
 # repaired with a forward fix.
 #
@@ -27,6 +28,7 @@ concurrency:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   rollback:
@@ -97,6 +99,19 @@ jobs:
           STAGED_URL: ${{ steps.target.outputs.url }}
           RELEASE_SHA: ${{ steps.target.outputs.sha }}
         run: node scripts/promote-vercel.mjs
+
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        if: ${{ vars.SERVER_RELEASE == 'on' }}
+        with:
+          role-to-assume: ${{ vars.SERVER_RELEASE_ROLE_ARN }}
+          aws-region: us-west-1
+      - name: Start the earlier release on our server
+        if: ${{ vars.SERVER_RELEASE == 'on' }}
+        env:
+          AWS_REGION: us-west-1
+          SERVER_INSTANCE_ID: ${{ vars.SERVER_INSTANCE_ID }}
+          RELEASE_TAG: ${{ steps.target.outputs.tag }}
+        run: bash scripts/server-release.sh "${RELEASE_TAG}"
 
       - name: Smoke production
         run: |

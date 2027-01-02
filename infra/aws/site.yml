@@ -1,0 +1,228 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  The public front of easyrender.ai on our own server (infra/server): a CloudFront distribution, its
+  certificate and the address of the server behind it. Deploy in us-east-1, where CloudFront reads
+  certificates. Creating it moves no visitor: infra/server/README.md has the switch.
+
+Parameters:
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Description: The Route 53 zone of easyrender.ai.
+  ServerAddress:
+    Type: String
+    AllowedPattern: '\d+\.\d+\.\d+\.\d+'
+    Description: The fixed public address of the server.
+  OriginSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: >-
+      CloudFront sends it to the server, whose proxy answers nobody else. Without it a visitor could
+      go around CloudFront and make up an address or a country.
+
+Resources:
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: easyrender.ai
+      SubjectAlternativeNames: [www.easyrender.ai]
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: easyrender.ai
+          HostedZoneId: !Ref HostedZoneId
+        - DomainName: www.easyrender.ai
+          HostedZoneId: !Ref HostedZoneId
+
+  OriginRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: origin.easyrender.ai
+      Type: A
+      TTL: "300"
+      ResourceRecords: [!Ref ServerAddress]
+
+  # Runs for every request that can reach a page or the API. The server believes the visitor's
+  # address only from this header (apps/web/lib/edge-headers.ts), so a value sent by the visitor is
+  # replaced. www goes to the one address, as on Vercel: reads of pages only, because a redirect
+  # would lose the body of a webhook (apps/web/lib/canonical-host.ts).
+  VisitorFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: easyrender-visitor
+      AutoPublish: true
+      FunctionConfig:
+        Comment: The visitor's address, and www to the one address.
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var host = request.headers.host ? request.headers.host.value : '';
+          var isRead = request.method === 'GET' || request.method === 'HEAD';
+          if (host === 'www.easyrender.ai' && isRead && request.uri.indexOf('/api/') !== 0) {
+            var query = Object.keys(request.querystring).map(function (name) {
+              var entry = request.querystring[name];
+              return (entry.multiValue || [entry]).map(function (one) {
+                return one.value ? name + '=' + one.value : name;
+              }).join('&');
+            }).join('&');
+            return {
+              statusCode: 301,
+              statusDescription: 'Moved Permanently',
+              headers: {
+                location: { value: 'https://easyrender.ai' + request.uri + (query ? '?' + query : '') },
+              },
+            };
+          }
+          request.headers['x-easyrender-client-ip'] = { value: event.viewer.ip };
+          return request;
+        }
+
+  # For answers that are the same for everybody. The key is the address and its query, never a
+  # cookie. How long is the server's decision: without a Cache-Control nothing is kept.
+  SharedCache:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: easyrender-shared
+        MinTTL: 0
+        DefaultTTL: 0
+        MaxTTL: 31536000
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingBrotli: true
+          EnableAcceptEncodingGzip: true
+          CookiesConfig: { CookieBehavior: none }
+          HeadersConfig: { HeaderBehavior: none }
+          QueryStringsConfig: { QueryStringBehavior: all }
+
+  # A resized picture comes in the format the browser asks for.
+  PictureCache:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: easyrender-pictures
+        MinTTL: 0
+        DefaultTTL: 0
+        MaxTTL: 31536000
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingBrotli: false
+          EnableAcceptEncodingGzip: false
+          CookiesConfig: { CookieBehavior: none }
+          HeadersConfig:
+            HeaderBehavior: whitelist
+            Headers: [Accept]
+          QueryStringsConfig: { QueryStringBehavior: all }
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: easyrender.ai
+        Aliases: [easyrender.ai, www.easyrender.ai]
+        HttpVersion: http2and3
+        PriceClass: PriceClass_100
+        ViewerCertificate:
+          AcmCertificateArn: !Ref Certificate
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+        Origins:
+          - Id: server
+            DomainName: !Ref OriginRecord
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+              # The longest route may work for 120 seconds before its first byte.
+              OriginReadTimeout: 120
+              OriginKeepaliveTimeout: 60
+            OriginCustomHeaders:
+              - HeaderName: X-Origin-Secret
+                HeaderValue: !Ref OriginSecret
+        # Pages are never kept here. The home, its language, the currency and the price experiment
+        # are decided per visitor in apps/web/proxy.ts, and a kept page would skip that. They come
+        # from the server's own cache of finished pages.
+        DefaultCacheBehavior:
+          TargetOriginId: server
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          Compress: false
+          # Managed CachingDisabled and AllViewerExceptHostHeader, which adds the visitor's country.
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt VisitorFunction.FunctionARN
+        # The proxy takes cookies off these paths (infra/server/Caddyfile): keep the two lists equal.
+        CacheBehaviors:
+          - PathPattern: /_next/static/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref SharedCache
+          - PathPattern: /_next/image
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: false
+            CachePolicyId: !Ref PictureCache
+          - PathPattern: /studio/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref SharedCache
+          - PathPattern: /showcase/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref SharedCache
+          - PathPattern: /motion/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref SharedCache
+          - PathPattern: /blog/*/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref SharedCache
+          - PathPattern: /compare/*/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref SharedCache
+          - PathPattern: /embed/*
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref SharedCache
+          - PathPattern: /api/health
+            TargetOriginId: server
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref SharedCache
+        # CloudFront keeps an error for ten seconds unless told otherwise: a page that is back would
+        # still look broken, and a render asked for too early would stay missing.
+        CustomErrorResponses:
+          - { ErrorCode: 400, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 403, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 404, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 405, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 414, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 500, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 501, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 502, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 503, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 504, ErrorCachingMinTTL: 0 }
+
+Outputs:
+  DistributionDomain:
+    Description: Where easyrender.ai points after the switch.
+    Value: !GetAtt Distribution.DomainName
