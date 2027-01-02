@@ -373,7 +373,11 @@
     "noPreview": "Vista previa no disponible",
     "signUpToRender": "Crear cuenta para continuar",
     "buyToRender": "Comprar créditos para crear el modelo 3D",
-    "addCreditsToBuild": "Añadir créditos para crear",
+    "buildCheckout": {
+      "pack": "Un solo pago de {price} por {credits} créditos: te dan para este modelo{more, plural, =0 {} one { y otro más} other { y unos # más}}. No caducan.",
+      "buy": "Crear mi modelo 3D por {price}",
+      "otherAmounts": "Otras cantidades"
+    },
     "purchase": {
       "confirmed": "Se añadieron {credits} créditos.",
       "pending": "Pago recibido. Añadiendo tus créditos…",

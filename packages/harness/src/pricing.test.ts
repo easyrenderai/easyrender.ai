@@ -4,7 +4,9 @@ import {
   currencyForCountry,
   displayPricing,
   isValidPaygCredits,
+  PAYG,
   PLAN_IDS,
+  packFor,
   paygPriceCents,
   pricingFor,
   RENDER_CREDITS,
@@ -44,6 +46,21 @@ describe('pricing experiment catalogue', () => {
     expect(rates[0]).toBeCloseTo(0.63438);
     expect(rates[1]).toBeCloseTo(0.61444);
     expect(rates[2]).toBeCloseTo(0.58042);
+  });
+});
+
+describe('the pack that covers a build', () => {
+  it('is the smallest one on sale that is enough', () => {
+    expect(packFor(1)).toBe(PAYG.min);
+    expect(packFor(PAYG.min)).toBe(PAYG.min);
+    expect(packFor(PAYG.min + 1)).toBe(1000);
+    expect(packFor(2500)).toBe(2500);
+    expect(packFor(10_001)).toBe(10_001);
+    for (const missing of [1, 501, 10_001]) expect(isValidPaygCredits(packFor(missing))).toBe(true);
+  });
+  it('counts models at the price of the chosen quality', () => {
+    expect(rendersFor(499, 250)).toBe(1);
+    expect(rendersFor(500, 250)).toBe(2);
   });
 });
 

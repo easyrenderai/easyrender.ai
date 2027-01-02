@@ -27,6 +27,10 @@
   `ENLARGE_COST_USD`), charged before the model runs and refunded if it fails; asking again for the
   same picture returns the earlier file at no charge. Which model runs, and why:
   [upscalers](upscalers.md).
+- On a render, an owner short of credits gets one button that opens checkout for the smallest pack
+  that covers the build (`packFor`), with its price on it; the other packs sit under "Other amounts"
+  (`apps/web/components/build-checkout.tsx`). Paying returns to the render with the build button
+  ready: it does not start the build.
 - A failed job refunds its credits. Guardrail failures (bad photo, bad sheet, bad GLB) fail and
   refund.
 - Stripe is live only. There is no test mode, so a test checkout is a real charge. With

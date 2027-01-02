@@ -26,12 +26,12 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AngleSheet } from '@/components/angle-sheet';
+import { BuildCheckout } from '@/components/build-checkout';
 import { BuildQualityPicker } from '@/components/build-quality-picker';
 import { ModelFeedback } from '@/components/model-feedback';
 import { ModelView } from '@/components/model-view';
-import { PaygPicker } from '@/components/payg-picker';
 import { PurchaseConversion } from '@/components/purchase-conversion';
 import { RenderActionsMenu } from '@/components/render-actions-menu';
 import { DATE_FORMAT, RenderDetail } from '@/components/render-detail';
@@ -111,7 +111,7 @@ export function RenderView({
   initialQuality?: BuildQuality;
   /** What a set of product photos costs, from the price list. The Photos tab needs it. */
   photosCredits?: number;
-  /** What the build button needs to open the credit packs in place. Without it, it links to Credits. */
+  /** What the build button needs to sell the missing credits in place. Without it, it links to Credits. */
   packs?: { variant: PricingVariant; rate: ReturnType<typeof topupPricing> } | null;
   /** The owner's return from buying those packs: the result is read from the database on the server. */
   checkout?: {
@@ -138,7 +138,8 @@ export function RenderView({
   const [issues, setIssues] = useState<SheetIssue[]>([]);
   const [isConfirmingCorrection, setIsConfirmingCorrection] = useState(false);
   const [isSavePanelOpen, setIsSavePanelOpen] = useState(false);
-  const [isPacksOpen, setIsPacksOpen] = useState(false);
+  // Asking to build without the credits is counted once per visit to the page.
+  const hasReportedBlocked = useRef(false);
   const correction = correctionNote(
     issues.map((issue) => t(`correction.instructions.${issue}`)),
     note,
@@ -656,41 +657,28 @@ export function RenderView({
           {t('render3d', { credits: format.number(owed) })}
         </Button>
       ) : balance < owed ? (
-        <>
-          <p className="text-sm text-muted-foreground">
-            {t('journey.creditBalance', {
-              balance: format.number(balance),
-              credits: format.number(owed),
-            })}
-          </p>
-          {packs ? (
-            <>
-              {isPacksOpen && (
-                <div id="build-packs" className="rounded-lg border p-3">
-                  <PaygPicker
-                    next={`/r/${render.id}`}
-                    inlineQuality={quality}
-                    pricingVariant={packs.variant}
-                    currency={packs.rate.currency}
-                    rate={packs.rate}
-                  />
-                </div>
-              )}
-              <Button
-                size="lg"
-                className="h-auto min-h-11 w-full whitespace-normal"
-                aria-expanded={isPacksOpen}
-                aria-controls="build-packs"
-                onClick={() => {
-                  if (!isPacksOpen) captureBuildBlocked(render.id, owed, balance);
-                  setIsPacksOpen(!isPacksOpen);
-                }}
-              >
-                <Box />
-                {t('addCreditsToBuild')}
-              </Button>
-            </>
-          ) : (
+        packs ? (
+          <BuildCheckout
+            renderId={render.id}
+            quality={quality}
+            creditsPerModel={render.qualityCredits[quality]}
+            owed={owed}
+            balance={balance}
+            packs={packs}
+            onBlocked={() => {
+              if (hasReportedBlocked.current) return;
+              hasReportedBlocked.current = true;
+              captureBuildBlocked(render.id, owed, balance);
+            }}
+          />
+        ) : (
+          <>
+            <p className="text-sm text-muted-foreground">
+              {t('journey.creditBalance', {
+                balance: format.number(balance),
+                credits: format.number(owed),
+              })}
+            </p>
             <Button size="lg" className="h-auto min-h-11 w-full whitespace-normal" asChild>
               <Link
                 href={`/credits?next=${next}`}
@@ -699,8 +687,8 @@ export function RenderView({
                 {t('buyToRender')}
               </Link>
             </Button>
-          )}
-        </>
+          </>
+        )
       ) : (
         <Button
           size="lg"

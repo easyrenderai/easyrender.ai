@@ -87,6 +87,12 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
   for (const locale of LOCALES) {
     await page.goto(`${app}/r/${renderId}?locale=${locale}`);
     const prices = page.locator('[id^="payg-price-"]');
+    // The button that sells the model fits the phone with its price, whatever the language.
+    await expect(page.locator('button[aria-controls="build-packs"]')).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, locale).toBeLessThanOrEqual(0);
     // `next dev` paints the button before it is interactive: press it until the packs open.
     await expect(async () => {
       if ((await prices.count()) === 0)
@@ -110,22 +116,50 @@ test('a visitor signs up, previews, pays, builds and downloads a 3D model', asyn
   await page.setViewportSize(desktop);
   await page.goto(`${app}/r/${renderId}?locale=en`);
 
-  // 4. No credits yet: the build button offers the packs in place, above it. No pricing page detour.
-  await page.getByRole('button', { name: 'Add credits to build' }).click();
-  // `next dev` paints the picker before it is interactive. Pick the pack until the page shows it
-  // selected, so the one purchase below is the pack this test chose and not the default.
-  const pack = displayPricing('control', 'usd').payg.presets.at(-1) as number;
+  // 4. No credits yet. The other packs open under the button and the chosen one can be bought there.
+  const { payg, creditPrice } = displayPricing('control', 'usd');
+  const otherAmounts = page.getByRole('button', { name: 'Other amounts' });
+  const pack = payg.presets.at(-1) as number;
   const packText = new Intl.NumberFormat('en-US').format(pack);
   const preset = page.getByRole('button', { name: packText, exact: true });
+  // `next dev` paints the page before it is interactive: press until the packs are open.
   await expect(async () => {
-    await preset.click();
-    await expect(preset).toHaveAttribute('aria-pressed', 'true', { timeout: 2_000 });
+    if ((await otherAmounts.getAttribute('aria-expanded')) !== 'true') await otherAmounts.click();
+    await expect(preset).toBeVisible({ timeout: 2_000 });
   }).toPass({ timeout: 30_000 });
+  await preset.click();
+  await expect(preset).toHaveAttribute('aria-pressed', 'true');
+  await expect(
+    page.getByRole('button', { name: `Buy ${packText} credits`, exact: true }),
+  ).toBeEnabled();
   await page.screenshot({ path: testInfo.outputPath('1c-packs-inline.png') });
+  await otherAmounts.click();
+  await expect(preset).toBeHidden();
+
+  // The button itself says the price and goes to checkout in one press, for the smallest pack.
+  const price = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+  }).format(payg.min * creditPrice);
+  await expect(
+    page.getByText(`One payment of ${price} gets you ${payg.min} credits`, { exact: false }),
+  ).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('1d-one-press.png') });
+  const [asked] = await Promise.all([
+    page.waitForRequest((request) => new URL(request.url()).pathname === '/api/checkout'),
+    page.getByRole('button', { name: `Create my 3D model for ${price}`, exact: true }).click(),
+  ]);
+  expect(asked.postDataJSON()).toMatchObject({
+    plan: 'payg',
+    credits: payg.min,
+    next: `/r/${renderId}`,
+    inline: true,
+    quality: 'low',
+  });
   // The dev checkout grants the credits and redirects back to this render, as Stripe would.
-  await page.getByRole('button', { name: `Buy ${packText} credits`, exact: true }).click();
   await page.waitForURL(`${app}/r/${renderId}?purchase=success`, { timeout: 60_000 });
-  await expect.poll(() => balanceOf(page), { timeout: 15_000 }).toBe(pack);
+  await expect.poll(() => balanceOf(page), { timeout: 15_000 }).toBe(payg.min);
   const funded = await balanceOf(page);
 
   // 5. The build button is back, with its price. Press it.
