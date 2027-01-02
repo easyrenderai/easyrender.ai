@@ -1,6 +1,7 @@
 import 'server-only';
 import { AppError } from '@easyrender/core';
 import { errorResponse } from '@/lib/http';
+import { requestOrigin } from '@/lib/request-origin';
 
 export async function mailingResponse(work: () => Promise<Response>): Promise<Response> {
   let response: Response;
@@ -16,7 +17,7 @@ export async function mailingResponse(work: () => Promise<Response>): Promise<Re
 }
 
 export function requireMailingOrigin(request: Request): void {
-  if (request.headers.get('origin') !== new URL(request.url).origin)
+  if (request.headers.get('origin') !== requestOrigin(request))
     throw new AppError('Same-origin request required', 403, 'unauthorized_origin');
 }
 

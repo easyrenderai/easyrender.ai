@@ -20,6 +20,7 @@ import {
 import { captureRender } from './analytics';
 import { config } from './config';
 import { queueFirstModelQuestions, queuePreviewFollowup } from './feedback-email';
+import { finishModel, isModelUnderway } from './model-work';
 import { finishMaterialFidelity } from './render-fidelity';
 import { storedQuality, withQuality } from './render-quality';
 import { storeViewModel } from './render-view-model';
@@ -69,10 +70,17 @@ function chooseSheetPrediction(
 
 // Moves a render forward if its Replicate job finished. Called by polling and by the webhook;
 // it always re-reads the prediction from Replicate, so it is safe to call with any input.
-export async function advance(id: string): Promise<Render | null> {
+// A finished build is checked and prepared in a model slot (model-work.ts). Where those are limited,
+// only a caller that `isWaiting` stays until it is done; anyone else gets the render as it is.
+export async function advance(
+  id: string,
+  { isWaiting = false }: { isWaiting?: boolean } = {},
+): Promise<Render | null> {
   const render = await db().render.findUnique({ where: { id } });
   if (!render) return null;
   if (!['drafting', 'rendering'].includes(render.status)) return render;
+  // Its model is here already, being prepared or next in line: waiting is not a timeout.
+  if (isModelUnderway(id)) return render;
 
   const age = Date.now() - render.updatedAt.getTime();
   const stale = age > STALE_MS;
@@ -150,7 +158,7 @@ export async function advance(id: string): Promise<Render | null> {
           id: prediction.id,
           reason: `sheet rejected (${quality.code}): ${quality.message}`,
         });
-        return advance(id);
+        return advance(id, { isWaiting });
       }
       if (
         !quality.ok &&
@@ -275,78 +283,94 @@ export async function advance(id: string): Promise<Render | null> {
         build = { url, costUsd: buildCostUsd(prediction.metrics?.predict_time) };
       }
       if (!build) return render;
-      const glb = await download(build.url);
-      // The angle sheet says whether a thin model is a flat product or a broken slab. The paid
-      // redraw, when there is one, is the sheet the build ran from.
-      const sheets = storedQuality(render);
-      // A sketch cannot be told from a flat product by its own sheet, so the source says which.
-      const isDrawing = await sourceIsDrawing(render.sourceKey);
-      const quality = checkGlb(glb, {
-        sheetThinness: (sheets.finalSheet ?? sheets.draftSheet)?.thinness,
-        isDrawing,
+      const finished = build;
+      await finishModel(id, () => finishBuild(render, finished), {
+        isWaiting,
+        onError: (error) => settleFailure(id, error, failAgainst, stale),
       });
-      if (!quality.ok)
-        throw new TerminalRenderError(`model rejected (${quality.code}): ${quality.message}`);
-      const finished = await finishMaterialFidelity(glb, render);
-      // The upload of the original and the making of the copy viewers load are independent, so they
-      // run together. A failure making the copy leaves it null and the first view makes it.
-      const storing = putFile('models/model.glb', finished.bytes, 'model/gltf-binary');
-      const [glbKey, viewGlbKey] = await Promise.all([
-        storing,
-        storeViewModel(finished.bytes, storing),
-      ]);
-      const completedAt = render.completedAt ?? new Date();
-      const { count } = await db().$transaction(async (tx) => {
-        const result = await tx.render.updateMany({
-          where: renderStage(render),
-          data: {
-            status: 'ready',
-            completedAt,
-            glbKey,
-            viewGlbKey,
-            quality: withQuality(render, {
-              glb: { ...quality.measures, bytes: finished.bytes.byteLength },
-              fidelity: finished.fidelity,
-            }),
-            costUsd: { increment: build.costUsd },
-          },
-        });
-        if (result.count) await queueRenderServiceEmail(id, tx);
-        return result;
-      });
-      // A rebuild keeps its first finishing time, so it is never taken for a first model.
-      if (count && !render.completedAt)
-        await queueFirstModelQuestions(id).catch(() =>
-          reportError(new Error('Unable to plan the first model emails'), {
-            renderId: id,
-            component: 'email',
-          }),
-        );
-      if (count)
-        await captureRender(
-          'render_ready',
-          render,
-          {
-            model_id: id,
-            duration_ms: Date.now() - (render.buildClaimedAt ?? render.updatedAt).getTime(),
-            in_public_gallery: render.isPublic,
-            formats: 'glb,usdz',
-          },
-          { occurredAt: completedAt },
-        );
     }
   } catch (error) {
-    const current = await db().render.findUnique({ where: { id }, select: { status: true } });
-    if (
-      (error instanceof TerminalRenderError || stale) &&
-      (current?.status === 'drafting' || current?.status === 'rendering')
-    ) {
-      await fail(id, error, failAgainst);
-    } else if (!isTransientTimeout(error) && (await claimPollFailureReport(id))) {
-      reportError(error, { renderId: id, stage: 'render_poll_retryable' });
-    }
+    await settleFailure(id, error, failAgainst, stale);
   }
   return db().render.findUnique({ where: { id } });
+}
+
+// Fails the render when its error is final or it has run out of time. Anything else clears on a
+// later poll, so it is only reported.
+async function settleFailure(id: string, error: unknown, failAgainst: Render, stale: boolean) {
+  const current = await db().render.findUnique({ where: { id }, select: { status: true } });
+  if (
+    (error instanceof TerminalRenderError || stale) &&
+    (current?.status === 'drafting' || current?.status === 'rendering')
+  ) {
+    await fail(id, error, failAgainst);
+  } else if (!isTransientTimeout(error) && (await claimPollFailureReport(id))) {
+    reportError(error, { renderId: id, stage: 'render_poll_retryable' });
+  }
+}
+
+// Downloads a finished build, checks it, prepares the files people see and marks the render ready.
+async function finishBuild(render: Render, build: { url: string; costUsd: number }) {
+  const { id } = render;
+  const glb = await download(build.url);
+  // The angle sheet says whether a thin model is a flat product or a broken slab. The paid
+  // redraw, when there is one, is the sheet the build ran from.
+  const sheets = storedQuality(render);
+  // A sketch cannot be told from a flat product by its own sheet, so the source says which.
+  const isDrawing = await sourceIsDrawing(render.sourceKey);
+  const quality = checkGlb(glb, {
+    sheetThinness: (sheets.finalSheet ?? sheets.draftSheet)?.thinness,
+    isDrawing,
+  });
+  if (!quality.ok)
+    throw new TerminalRenderError(`model rejected (${quality.code}): ${quality.message}`);
+  const finished = await finishMaterialFidelity(glb, render);
+  // The upload of the original and the making of the copy viewers load are independent, so they
+  // run together. A failure making the copy leaves it null and the first view makes it.
+  const storing = putFile('models/model.glb', finished.bytes, 'model/gltf-binary');
+  const [glbKey, viewGlbKey] = await Promise.all([
+    storing,
+    storeViewModel(finished.bytes, storing),
+  ]);
+  const completedAt = render.completedAt ?? new Date();
+  const { count } = await db().$transaction(async (tx) => {
+    const result = await tx.render.updateMany({
+      where: renderStage(render),
+      data: {
+        status: 'ready',
+        completedAt,
+        glbKey,
+        viewGlbKey,
+        quality: withQuality(render, {
+          glb: { ...quality.measures, bytes: finished.bytes.byteLength },
+          fidelity: finished.fidelity,
+        }),
+        costUsd: { increment: build.costUsd },
+      },
+    });
+    if (result.count) await queueRenderServiceEmail(id, tx);
+    return result;
+  });
+  // A rebuild keeps its first finishing time, so it is never taken for a first model.
+  if (count && !render.completedAt)
+    await queueFirstModelQuestions(id).catch(() =>
+      reportError(new Error('Unable to plan the first model emails'), {
+        renderId: id,
+        component: 'email',
+      }),
+    );
+  if (count)
+    await captureRender(
+      'render_ready',
+      render,
+      {
+        model_id: id,
+        duration_ms: Date.now() - (render.buildClaimedAt ?? render.updatedAt).getTime(),
+        in_public_gallery: render.isPublic,
+        formats: 'glb,usdz',
+      },
+      { occurredAt: completedAt },
+    );
 }
 
 // Whether the photo the render started from is a line drawing. A source that cannot be read is
@@ -414,7 +438,7 @@ export async function recoverRenders(
   let failed = 0;
   for (const row of rows) {
     try {
-      await advance(row.id);
+      await advance(row.id, { isWaiting: true });
     } catch (error) {
       failed++;
       reportError(error, { renderId: row.id, stage: 'render_recovery' });

@@ -25,6 +25,16 @@ describe('buildPgPoolConfig', () => {
     expect(config.ssl).toBeUndefined();
   });
 
+  it('keeps connections open on a server of our own, and drops them soon on Vercel', () => {
+    const url = 'postgresql://localhost:5432/easyrender';
+    expect(buildPgPoolConfig(url, {})).toMatchObject({ max: 5, idleTimeoutMillis: 15_000 });
+    expect(buildPgPoolConfig(url, { DEPLOY_ENV: 'production' })).toMatchObject({
+      max: 10,
+      idleTimeoutMillis: 600_000,
+      keepAlive: true,
+    });
+  });
+
   it('leaves local postgres URLs without sslmode untouched', () => {
     const url = 'postgresql://localhost:5432/easyrender';
     expect(isAwsRdsHost(url)).toBe(false);

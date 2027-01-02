@@ -15,8 +15,12 @@ async function ownedModel(id: string, actor: Actor) {
 
 // The page needs only this flag. Comments never enter the public render view or analytics.
 export async function hasModelFeedback(id: string, actor: Actor): Promise<boolean> {
-  await ownedModel(id, actor);
-  return (await db().modelFeedback.count({ where: { renderId: id } })) > 0;
+  // Read together; the answer is only given once the model turns out to be the caller's.
+  const [, count] = await Promise.all([
+    ownedModel(id, actor),
+    db().modelFeedback.count({ where: { renderId: id } }),
+  ]);
+  return count > 0;
 }
 
 export async function saveModelFeedback(id: string, actor: Actor, input: unknown) {

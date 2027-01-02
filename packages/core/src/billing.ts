@@ -556,12 +556,19 @@ export async function handleStripeWebhook(rawBody: string, signature: string | n
 async function onCheckoutCompleted(session: Stripe.Checkout.Session, paidAt: Date) {
   const userId = session.client_reference_id;
   const customerId = id(session.customer);
-  if (userId && customerId) {
-    await db().user.update({ where: { id: userId }, data: { stripeCustomerId: customerId } });
-  }
+  const isPaid = session.payment_status === 'paid';
+  // None of these needs the answer of another, so the buyer waits for the slowest, not the sum.
+  const [known] = await Promise.all([
+    isPaid && session.mode === 'payment'
+      ? db().purchase.findUnique({ where: { stripeSessionId: session.id } })
+      : null,
+    userId && customerId
+      ? db().user.update({ where: { id: userId }, data: { stripeCustomerId: customerId } })
+      : null,
+    isPaid ? linkGoogleCheckout(session.id, id(session.invoice)) : null,
+  ]);
   // Monthly-plan credits arrive with invoice.paid, once per billing cycle.
-  if (session.payment_status !== 'paid') return;
-  await linkGoogleCheckout(session.id, id(session.invoice));
+  if (!isPaid) return;
   if (session.mode !== 'payment') {
     const invoiceId = id(session.invoice);
     const purchase = invoiceId
@@ -572,9 +579,7 @@ async function onCheckoutCompleted(session: Stripe.Checkout.Session, paidAt: Dat
     return;
   }
 
-  const purchase =
-    (await db().purchase.findUnique({ where: { stripeSessionId: session.id } })) ??
-    (await reconcileMissingPurchase(session));
+  const purchase = known ?? (await reconcileMissingPurchase(session));
   if (
     purchase.packId.startsWith('topup_') &&
     (session.amount_total !== purchase.amountCents ||
@@ -589,13 +594,23 @@ async function onCheckoutCompleted(session: Stripe.Checkout.Session, paidAt: Dat
     reason: 'purchase',
     purchaseId: purchase.id,
   });
-  await db().purchase.updateMany({
-    where: { id: purchase.id, status: 'pending' },
-    data: { status: 'paid', paidAt },
-  });
-  await db().purchase.updateMany({ where: { id: purchase.id, paidAt: null }, data: { paidAt } });
-  await enqueueGooglePurchase(purchase.id);
-  await capturePurchase(purchase.id, false, { checkout: session });
+  await markPaid(purchase.id, paidAt);
+  await Promise.all([
+    enqueueGooglePurchase(purchase.id),
+    capturePurchase(purchase.id, false, { checkout: session }),
+  ]);
+}
+
+// A pending purchase becomes paid, and one that already was gets the date it lacks. Both write the
+// same date, so they may run in either order. A refunded purchase stays refunded.
+async function markPaid(purchaseId: string, paidAt: Date) {
+  await Promise.all([
+    db().purchase.updateMany({
+      where: { id: purchaseId, status: 'pending' },
+      data: { status: 'paid', paidAt },
+    }),
+    db().purchase.updateMany({ where: { id: purchaseId, paidAt: null }, data: { paidAt } }),
+  ]);
 }
 
 // The Purchase row is written right after Stripe creates the session. If that write was lost (a
@@ -631,7 +646,9 @@ async function reconcileMissingPurchase(session: Stripe.Checkout.Session) {
     throw refuse();
   return db().purchase.upsert({
     where: { stripeSessionId: session.id },
-    update: {},
+    // A nonempty no-op update lets Prisma use a database-native atomic upsert: with an empty one, a
+    // delivery that arrives at the same time fails on the unique session id.
+    update: { stripeSessionId: session.id },
     create: {
       userId,
       stripeSessionId: session.id,
@@ -674,13 +691,11 @@ async function onInvoicePaid(invoice: Stripe.Invoice, eventAt: Date) {
     reason: 'subscription',
     purchaseId: purchase.id,
   });
-  await db().purchase.updateMany({
-    where: { id: purchase.id, status: 'pending' },
-    data: { status: 'paid', paidAt },
-  });
-  await db().purchase.updateMany({ where: { id: purchase.id, paidAt: null }, data: { paidAt } });
-  await enqueueGooglePurchase(purchase.id);
-  await capturePurchase(purchase.id, false, { invoice });
+  await markPaid(purchase.id, paidAt);
+  await Promise.all([
+    enqueueGooglePurchase(purchase.id),
+    capturePurchase(purchase.id, false, { invoice }),
+  ]);
 }
 
 async function onSubscriptionChanged(subscription: Stripe.Subscription) {

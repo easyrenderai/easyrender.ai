@@ -12,7 +12,6 @@ export * from './credit-quote';
 export * from './credits';
 export { handleCustomerReplyWebhook } from './customer-replies';
 export { isDatabaseReachable } from './database-health';
-export { checkDatabaseUsage } from './database-usage';
 export * from './errors';
 export { feedbackCopy, optOutOfFeedback } from './feedback-email';
 export * from './first-model-experiment';

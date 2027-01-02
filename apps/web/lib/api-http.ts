@@ -7,6 +7,7 @@ import {
   isRetryable,
 } from '@easyrender/core';
 import { errorResponse } from './http';
+import { requestOrigin } from './request-origin';
 
 const CORS = {
   'access-control-allow-origin': '*',
@@ -25,7 +26,7 @@ export async function apiHandle(request: Request, action: () => Promise<Response
     const origin = request.headers.get('origin');
     if (
       origin &&
-      origin !== new URL(request.url).origin &&
+      origin !== requestOrigin(request) &&
       !['GET', 'HEAD'].includes(request.method) &&
       !bearerToken(request.headers)
     ) {

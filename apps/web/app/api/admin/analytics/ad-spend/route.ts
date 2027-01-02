@@ -3,6 +3,7 @@ import { adminDecision, importAdvertisingSpend } from '@easyrender/core/admin-an
 import { revalidateTag } from 'next/cache';
 import { adminSession } from '@/lib/admin-analytics/session';
 import { errorResponse } from '@/lib/http';
+import { requestOrigin } from '@/lib/request-origin';
 
 const MAX_BYTES = 512_000;
 
@@ -10,7 +11,7 @@ export async function POST(request: Request): Promise<Response> {
   let response: Response;
   try {
     // Browser-session administration only; bearer credentials never bypass CSRF protection.
-    if (request.headers.get('origin') !== new URL(request.url).origin)
+    if (request.headers.get('origin') !== requestOrigin(request))
       throw new AppError('Same-origin request required', 403, 'unauthorized_origin');
     const session = await adminSession(request.headers);
     const decision = adminDecision(session?.user ?? null, process.env.ADMIN_EMAILS ?? '', true);
