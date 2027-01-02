@@ -345,6 +345,6 @@ export const config = {
   // alarm asks every two seconds. The file of a local model is up to 40 MB in local development, and
   // the proxy would cut it at 10 MB.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap.*\\.xml|llms.*\\.txt|embed/|api/health$|api/local-models/[^/]+/file$|monitoring|\\.well-known).*)',
+    '/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap.*\\.xml|llms.*\\.txt|embed/|api/health$|api/mcp/\\.well-known/|api/local-models/[^/]+/file$|monitoring|\\.well-known).*)',
   ],
 };
