@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Alarm on our own server while it answers the API for Vercel (infra/server/README.md). It asks the
+  server itself, next to outage-alarm.yml, which asks the public site. The name of the alarm in the mail
+  says which one failed. Route 53 publishes its metrics in us-east-1 only, so deploy this stack there,
+  after the server runs.
+
+Parameters:
+  TopicArn:
+    Type: String
+    Description: The topic of outage-alarm.yml, so the address that is confirmed there gets this mail too.
+  ServerName:
+    Type: String
+    Default: origin.easyrender.ai
+  ServerAddress:
+    Type: String
+    Description: >-
+      The Elastic IP of the server. Route 53 asks nothing for a plain check of an address in its own
+      account, which is why this one uses HTTP. The proxy answers only this path without HTTPS.
+
+Resources:
+  HealthCheck:
+    Type: AWS::Route53::HealthCheck
+    Properties:
+      HealthCheckConfig:
+        Type: HTTP
+        IPAddress: !Ref ServerAddress
+        FullyQualifiedDomainName: !Ref ServerName
+        ResourcePath: /api/health
+        Port: 80
+        RequestInterval: 30
+        FailureThreshold: 2
+        MeasureLatency: false
+        Regions:
+          - us-east-1
+          - eu-west-1
+          - ap-southeast-1
+      HealthCheckTags:
+        - Key: Name
+          Value: !Ref AWS::StackName
+
+  Alarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${AWS::StackName}-down"
+      AlarmDescription: >-
+        The BACKEND of easyrender.ai (our own server) failed for two minutes. Sign-in, renders and payments
+        do not work; the pages are on Vercel and have their own alarm. Way back: set `api-on-server` to
+        false in Vercel's Global Config, and Vercel answers the API again within seconds
+        (infra/server/README.md).
+      Namespace: AWS/Route53
+      MetricName: HealthCheckStatus
+      Dimensions:
+        - Name: HealthCheckId
+          Value: !Ref HealthCheck
+      Statistic: Minimum
+      Period: 60
+      EvaluationPeriods: 2
+      DatapointsToAlarm: 2
+      Threshold: 1
+      ComparisonOperator: LessThanThreshold
+      # As in outage-alarm.yml: a new check has no data for its first minutes.
+      TreatMissingData: ignore
+      AlarmActions:
+        - !Ref TopicArn
+      OKActions:
+        - !Ref TopicArn

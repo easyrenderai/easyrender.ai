@@ -206,8 +206,12 @@ jobs:
           export NETWORK=easyrender-test DRAIN_SECONDS=3 SETTINGS="${RUNNER_TEMP}/site.env"
           BIND="$(docker network inspect proxy --format '{{(index .IPAM.Config 0).Gateway}}')"; export BIND
           { cat test-copy/test.env; echo "CRON_SECRET=for-ci"; } > "${SETTINGS}"
-          docker run -d --name proxy --network proxy -p 127.0.0.1:8088:8088 \
-            -e EASYRENDER_ORIGIN_HOST=:8088 -e EASYRENDER_ORIGIN_SECRET=for-ci -e EASYRENDER_BIND="${BIND}" \
+          secret=for-ci-0123456789012345678901234567
+          mkdir "${RUNNER_TEMP}/proxy"
+          printf '%s' "${secret}" > "${RUNNER_TEMP}/proxy/easyrender-origin-secret"
+          docker run -d --name proxy --network proxy -p 127.0.0.1:8088:8088 -p 127.0.0.1:8089:8089 \
+            -e EASYRENDER_ORIGIN_HOST=:8088 -e EASYRENDER_ALARM_SITE=:8089 -e EASYRENDER_BIND="${BIND}" \
+            -v "${RUNNER_TEMP}/proxy:/config" \
             -e EASYRENDER_SITE_HOST=localhost:3010 \
             -v "${PWD}/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11.4
           # As a release does it: the image as a file with its checksum, from a link.
@@ -222,7 +226,11 @@ jobs:
           ./release.sh v0.0.1 "${link}" "${digest}"
           ask() { curl -s -o /dev/null -m 10 -w '%{http_code}\n' "$@" http://127.0.0.1:8088/api/health; }
           [ "$(ask)" = 404 ] || { echo "::error::The proxy answers without the secret."; exit 1; }
-          (while :; do ask -H "x-origin-secret: for-ci"; done > "${RUNNER_TEMP}/answers") & asking=$!
+          [ "$(ask -H "x-origin-secret: wrong-0123456789012345678901234567")" = 404 ]
+          # The alarm asks without the secret, and gets this one answer.
+          alarm() { curl -s -o /dev/null -m 10 -w '%{http_code}' "http://127.0.0.1:8089$1"; }
+          [ "$(alarm /api/health) $(alarm /api/viewer)" = "200 404" ] || { echo "::error::The alarm's address is wrong."; exit 1; }
+          (while :; do ask -H "x-origin-secret: ${secret}"; done > "${RUNNER_TEMP}/answers") & asking=$!
           ./release.sh v0.0.2 "${link}" "${digest}"
           # The way back: a version that is still on the server needs no download.
           ./release.sh v0.0.1
@@ -231,8 +239,12 @@ jobs:
           sort "${RUNNER_TEMP}/answers" | uniq -c | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$(sort -u "${RUNNER_TEMP}/answers")" = 200 ] || { echo "::error::Requests were lost."; docker logs --tail 20 proxy; exit 1; }
           [ "$(wc -l < "${RUNNER_TEMP}/answers")" -gt 200 ]
+          # Without its secret the proxy lets nobody in, an empty one included.
+          mv "${RUNNER_TEMP}/proxy/easyrender-origin-secret" "${RUNNER_TEMP}/kept"
+          [ "$(ask -H 'x-origin-secret;') $(ask -H "x-origin-secret: ${secret}")" = "404 404" ] || { echo "::error::Open without a secret."; exit 1; }
+          mv "${RUNNER_TEMP}/kept" "${RUNNER_TEMP}/proxy/easyrender-origin-secret"
           # What one visitor gets never reaches the next one through a cache.
-          head_of() { curl -s -o /dev/null -D - -H "x-origin-secret: for-ci" "${@:2}" "http://127.0.0.1:8088$1" | tr -d '\r'; }
+          head_of() { curl -s -o /dev/null -D - -H "x-origin-secret: ${secret}" "${@:2}" "http://127.0.0.1:8088$1" | tr -d '\r'; }
           document=(-H "sec-fetch-dest: document")
           expect() { grep -qi "$2" <<<"$1" || { echo "::error::Expected $2 in:"; echo "$1"; exit 1; }; }
           expect "$(head_of /try "${document[@]}")" '^set-cookie: er_anon='
