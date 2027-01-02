@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   const id = params.get('render');
   if (!id) return NextResponse.json({ ok: false }, { status: 400 });
   try {
-    await advance(id);
+    await advance(id, { isWaiting: true });
     // A store's product moves on to its next step as soon as its render does.
     await tickForRender(id);
   } catch (error) {

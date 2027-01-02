@@ -31,6 +31,7 @@
         "APP_URL",
         "DEPLOY_ENV",
         "DEPLOY_HOST",
+        "MODEL_WORK_SLOTS",
         "SHEET_ENABLED",
         "FREE_PREVIEWS_PER_DAY",
         "PAID_PREVIEWS_PER_DAY",
