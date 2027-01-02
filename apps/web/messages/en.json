@@ -62,7 +62,8 @@
       "ecommerce": "E-commerce plugins",
       "imageTo3d": "Image to 3D",
       "viewer": "3D viewer",
-      "converter": "3D converter"
+      "converter": "3D converter",
+      "mac": "Mac app"
     },
     "copyright": "© 2026 Easy Render. Powered by Genfeed.",
     "pricesNote": "Check the currency and total at checkout. Credits never expire."
@@ -642,7 +643,8 @@
     "rebuildStandardHint": "If this model looks wrong, rebuild it in Standard for free. We return the difference in credits, once.",
     "backToLibrary": "Back to Library",
     "openFullPage": "Open as a full page",
-    "close": "Close"
+    "close": "Close",
+    "buildOnMac": "Build free on your Mac"
   },
   "PromptBar": {
     "steps": {
@@ -4275,5 +4277,23 @@
     "loading": "Loading",
     "loadError": "This page didn’t load",
     "retry": "Try again"
+  },
+  "Mac": {
+    "metaTitle": "Build 3D Models on Your Mac with Claude or ChatGPT · Easy Render",
+    "metaDescription": "Download Easy Render for Mac. Drop a product photo and your own Claude or ChatGPT plan builds the 3D model. Free, no credits.",
+    "breadcrumb": "Mac app",
+    "home": "Home",
+    "title": "Build 3D on your Mac",
+    "description": "Drop a product photo. Your own Claude or ChatGPT plan builds the model. Free, no credits.",
+    "download": "Download for Mac",
+    "needs": "Needs Claude Code or Codex, signed in with your plan, and a Mac with an Apple chip.",
+    "openPhoto": "Open my photo in the app",
+    "openFailed": "Your photo could not be opened. Try again.",
+    "notMac": "The app needs a Mac with an Apple chip. On this device, build on the web.",
+    "tryWeb": "Try it free",
+    "photo": "Photo",
+    "model": "Built on a Mac",
+    "photoAlt": "Wooden bedside table with two drawers",
+    "modelAlt": "3D model of the bedside table, built by the Mac app"
   }
 }

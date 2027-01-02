@@ -25,6 +25,7 @@ const COLUMNS = [
       { href: '/explore', key: 'gallery' },
       { route: 'viewer', key: 'viewer' },
       { route: 'converter', key: 'converter' },
+      { route: 'mac', key: 'mac' },
       { route: 'pricing', key: 'pricing' },
       { hash: '#faq', key: 'faq' },
     ],

@@ -1,4 +1,4 @@
-import { canView, findRender, getFile, notFound } from '@easyrender/core';
+import { canView, findRender, getFile, hasPhotoLink, notFound } from '@easyrender/core';
 import { resolveActor } from '@/lib/actor';
 import { apiHandle, apiOptions } from '@/lib/api-http';
 
@@ -10,7 +10,9 @@ export const GET = (request: Request, { params }: RouteContext<'/api/renders/[id
   apiHandle(request, async () => {
     const { id } = await params;
     const [render, actor] = await Promise.all([findRender(id), resolveActor(request.headers)]);
-    if (!render || !canView(render, actor)) throw notFound();
+    // The desktop app comes with a short-lived signature instead of the visitor's cookie.
+    const isLinked = hasPhotoLink(id, new URL(request.url).searchParams);
+    if (!render || render.deletedAt || !(isLinked || canView(render, actor))) throw notFound();
     if (render.sourceKey.startsWith('pending:')) throw notFound();
     const bytes = await getFile(render.sourceKey);
     const ext = render.sourceKey.split('.').pop();

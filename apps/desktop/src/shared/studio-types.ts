@@ -88,6 +88,9 @@ export interface BlenderInstallInfo {
   state: BlenderInstallState;
 }
 
+/** The photo of a preview opened from the website, or why it could not be. */
+export type LinkedPhoto = { file: string } | { message: string };
+
 export interface StudioFileFilter {
   name: string;
   extensions: string[];
@@ -100,6 +103,7 @@ export interface EasyrenderStudioBridge {
   /** Where a dropped file lives on disk. */
   pathForFile: (file: File) => string;
   pickFile: (title: string, filters: StudioFileFilter[]) => Promise<string | null>;
+  onLinkedPhoto: (listener: (photo: LinkedPhoto) => void) => () => void;
   startJob: (request: StudioJobRequest) => Promise<StudioJobRecord>;
   cancelJob: (jobId: string) => Promise<boolean>;
   listJobs: () => Promise<StudioJobRecord[]>;

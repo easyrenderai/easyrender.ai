@@ -62,7 +62,8 @@
       "ecommerce": "Extensions e-commerce",
       "imageTo3d": "Image en 3D",
       "viewer": "Visionneuse 3D",
-      "converter": "Convertisseur 3D"
+      "converter": "Convertisseur 3D",
+      "mac": "App Mac"
     },
     "copyright": "© 2026 Easy Render. Avec la technologie de Genfeed.",
     "pricesNote": "Vérifie la devise et le total avant de payer. Les crédits n’expirent pas."
@@ -642,7 +643,8 @@
     "rebuildStandardHint": "Si ce modèle ne convient pas, refaites-le gratuitement en Standard. Nous rendons la différence en crédits, une seule fois.",
     "backToLibrary": "Retour à la bibliothèque",
     "openFullPage": "Ouvrir en pleine page",
-    "close": "Fermer"
+    "close": "Fermer",
+    "buildOnMac": "Créer gratuitement sur ton Mac"
   },
   "PromptBar": {
     "steps": {
@@ -3898,5 +3900,23 @@
     "loading": "Chargement",
     "loadError": "Cette page n’a pas pu se charger",
     "retry": "Réessayer"
+  },
+  "Mac": {
+    "metaTitle": "Crée des modèles 3D sur ton Mac avec Claude ou ChatGPT · Easy Render",
+    "metaDescription": "Télécharge Easy Render pour Mac. Dépose une photo de produit et ton propre abonnement Claude ou ChatGPT crée le modèle 3D. Gratuit, sans crédits.",
+    "breadcrumb": "App Mac",
+    "home": "Accueil",
+    "title": "Crée en 3D sur ton Mac",
+    "description": "Dépose une photo de produit. Ton propre abonnement Claude ou ChatGPT crée le modèle. Gratuit, sans crédits.",
+    "download": "Télécharger pour Mac",
+    "needs": "Il te faut Claude Code ou Codex, connecté à ton abonnement, et un Mac avec une puce Apple.",
+    "openPhoto": "Ouvrir ma photo dans l’app",
+    "openFailed": "Ta photo n’a pas pu être ouverte. Réessaie.",
+    "notMac": "L’app demande un Mac avec une puce Apple. Sur cet appareil, crée ton modèle sur le web.",
+    "tryWeb": "Essayer gratuitement",
+    "photo": "Photo",
+    "model": "Créé sur un Mac",
+    "photoAlt": "Table de chevet en bois à deux tiroirs",
+    "modelAlt": "Modèle 3D de la table de chevet, créé par l’app Mac"
   }
 }

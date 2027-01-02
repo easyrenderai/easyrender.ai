@@ -1,6 +1,6 @@
 // Ships the desktop app for Macs with an Apple chip. Runs on the Mac that holds the Developer ID
 // certificate: `bun run release 0.1.0`, or with `--check` to build and verify without publishing.
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { copyFile, mkdtemp, readdir, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { $ } from 'bun';
@@ -67,11 +67,14 @@ if (isCheck) {
 // Never GitHub's "latest" release: that one belongs to the website.
 await $`gh release create ${tag} ${ending('.dmg', '.zip')} --target ${commit} --latest=false --title ${`Desktop ${version}`} --notes ${'Easy Render for Macs with an Apple chip.'}`;
 
-// Installed apps read this second release. The feed file goes last, and older files stay, so an
+// Installed apps read this second release, and the website links to its easy-render-mac.dmg. The feed file goes last, and older files stay, so an
 // update that is already downloading still finds its file.
 if ((await $`gh release view ${FEED}`.quiet().nothrow()).exitCode !== 0) {
-  await $`gh release create ${FEED} --target ${commit} --latest=false --title ${'Desktop update feed'} --notes ${'Installed apps read their updates here. To install, use the newest desktop-v release.'}`;
+  await $`gh release create ${FEED} --target ${commit} --latest=false --title ${'Desktop update feed'} --notes ${'Installed apps read their updates here. To install, use easy-render-mac.dmg.'}`;
 }
 await $`gh release upload ${FEED} ${ending('.zip', '.blockmap')} --clobber`;
 await $`gh release upload ${FEED} ${path.join('release', 'latest-mac.yml')} --clobber`;
+const download = path.join('release', 'easy-render-mac.dmg');
+await copyFile(dmg, download);
+await $`gh release upload ${FEED} ${download} --clobber`;
 console.log(`${tag} is out.`);

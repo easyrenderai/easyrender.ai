@@ -62,7 +62,8 @@
       "ecommerce": "Plugins para e-commerce",
       "imageTo3d": "Imagem para 3D",
       "viewer": "Visualizador 3D",
-      "converter": "Conversor 3D"
+      "converter": "Conversor 3D",
+      "mac": "App para Mac"
     },
     "copyright": "© 2026 Easy Render. Com tecnologia Genfeed.",
     "pricesNote": "Confirma a moeda e o total antes de pagar. Os créditos não caducam."
@@ -642,7 +643,8 @@
     "rebuildStandardHint": "Se este modelo não te parecer certo, refá-lo em Padrão sem custo. Devolvemos a diferença em créditos, uma só vez.",
     "backToLibrary": "Voltar à biblioteca",
     "openFullPage": "Abrir em página inteira",
-    "close": "Fechar"
+    "close": "Fechar",
+    "buildOnMac": "Criar grátis no teu Mac"
   },
   "PromptBar": {
     "steps": {
@@ -3898,5 +3900,23 @@
     "loading": "A carregar",
     "loadError": "Não foi possível carregar esta página",
     "retry": "Tentar novamente"
+  },
+  "Mac": {
+    "metaTitle": "Cria modelos 3D no teu Mac com o Claude ou o ChatGPT · Easy Render",
+    "metaDescription": "Descarrega o Easy Render para Mac. Larga a foto de um produto e o teu plano do Claude ou do ChatGPT cria o modelo 3D. Grátis, sem créditos.",
+    "breadcrumb": "App para Mac",
+    "home": "Início",
+    "title": "Cria em 3D no teu Mac",
+    "description": "Larga a foto de um produto. O teu plano do Claude ou do ChatGPT cria o modelo. Grátis, sem créditos.",
+    "download": "Descarregar para Mac",
+    "needs": "Precisas do Claude Code ou do Codex, com a sessão do teu plano iniciada, e de um Mac com chip Apple.",
+    "openPhoto": "Abrir a minha foto na app",
+    "openFailed": "Não foi possível abrir a tua foto. Tenta outra vez.",
+    "notMac": "A app precisa de um Mac com chip Apple. Neste dispositivo, cria o modelo na web.",
+    "tryWeb": "Experimentar grátis",
+    "photo": "Foto",
+    "model": "Criado num Mac",
+    "photoAlt": "Mesa de cabeceira em madeira com duas gavetas",
+    "modelAlt": "Modelo 3D da mesa de cabeceira, criado pela app para Mac"
   }
 }

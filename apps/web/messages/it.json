@@ -62,7 +62,8 @@
       "ecommerce": "Plugin per e-commerce",
       "imageTo3d": "Da immagine a 3D",
       "viewer": "Visualizzatore 3D",
-      "converter": "Convertitore 3D"
+      "converter": "Convertitore 3D",
+      "mac": "App per Mac"
     },
     "copyright": "© 2026 Easy Render. Tecnologia Genfeed.",
     "pricesNote": "Controlla valuta e totale prima di pagare. I crediti non scadono."
@@ -642,7 +643,8 @@
     "rebuildStandardHint": "Se questo modello non convince, rifallo gratis in Standard. Ti restituiamo la differenza in crediti, una sola volta.",
     "backToLibrary": "Torna alla libreria",
     "openFullPage": "Apri a pagina intera",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "buildOnMac": "Crea gratis sul tuo Mac"
   },
   "PromptBar": {
     "steps": {
@@ -3898,5 +3900,23 @@
     "loading": "Caricamento",
     "loadError": "Impossibile caricare questa pagina",
     "retry": "Riprova"
+  },
+  "Mac": {
+    "metaTitle": "Crea modelli 3D sul tuo Mac con Claude o ChatGPT · Easy Render",
+    "metaDescription": "Scarica Easy Render per Mac. Trascina la foto di un prodotto e il tuo piano Claude o ChatGPT crea il modello 3D. Gratis, senza crediti.",
+    "breadcrumb": "App per Mac",
+    "home": "Home",
+    "title": "Crea in 3D sul tuo Mac",
+    "description": "Trascina la foto di un prodotto. Il tuo piano Claude o ChatGPT crea il modello. Gratis, senza crediti.",
+    "download": "Scarica per Mac",
+    "needs": "Ti servono Claude Code o Codex, con l’accesso al tuo piano, e un Mac con chip Apple.",
+    "openPhoto": "Apri la mia foto nell’app",
+    "openFailed": "Non è stato possibile aprire la tua foto. Riprova.",
+    "notMac": "L’app richiede un Mac con chip Apple. Su questo dispositivo, crea il modello sul web.",
+    "tryWeb": "Prova gratis",
+    "photo": "Foto",
+    "model": "Creato su un Mac",
+    "photoAlt": "Comodino in legno con due cassetti",
+    "modelAlt": "Modello 3D del comodino, creato dall’app per Mac"
   }
 }

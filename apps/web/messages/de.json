@@ -62,7 +62,8 @@
       "ecommerce": "E-Commerce-Plugins",
       "imageTo3d": "Bild zu 3D-Modell",
       "viewer": "3D-Viewer",
-      "converter": "3D-Konverter"
+      "converter": "3D-Konverter",
+      "mac": "Mac-App"
     },
     "copyright": "© 2026 Easy Render. Technologie von Genfeed.",
     "pricesNote": "Prüfe Währung und Gesamtbetrag vor dem Bezahlen. Credits verfallen nicht."
@@ -642,7 +643,8 @@
     "rebuildStandardHint": "Wirkt dieses Modell falsch, erstelle es kostenlos in Standard neu. Wir erstatten die Differenz in Credits, einmalig.",
     "backToLibrary": "Zurück zur Bibliothek",
     "openFullPage": "Als ganze Seite öffnen",
-    "close": "Schließen"
+    "close": "Schließen",
+    "buildOnMac": "Kostenlos auf deinem Mac bauen"
   },
   "PromptBar": {
     "steps": {
@@ -3898,5 +3900,23 @@
     "loading": "Wird geladen",
     "loadError": "Diese Seite konnte nicht geladen werden",
     "retry": "Erneut versuchen"
+  },
+  "Mac": {
+    "metaTitle": "3D-Modelle auf deinem Mac bauen, mit Claude oder ChatGPT · Easy Render",
+    "metaDescription": "Lade Easy Render für den Mac. Zieh ein Produktfoto hinein, und dein eigenes Claude- oder ChatGPT-Abo baut das 3D-Modell. Kostenlos, ohne Credits.",
+    "breadcrumb": "Mac-App",
+    "home": "Startseite",
+    "title": "3D auf deinem Mac bauen",
+    "description": "Zieh ein Produktfoto hinein. Dein eigenes Claude- oder ChatGPT-Abo baut das Modell. Kostenlos, ohne Credits.",
+    "download": "Für Mac laden",
+    "needs": "Du brauchst Claude Code oder Codex, angemeldet mit deinem Abo, und einen Mac mit Apple-Chip.",
+    "openPhoto": "Mein Foto in der App öffnen",
+    "openFailed": "Dein Foto konnte nicht geöffnet werden. Versuch es noch einmal.",
+    "notMac": "Die App braucht einen Mac mit Apple-Chip. Auf diesem Gerät baust du im Web.",
+    "tryWeb": "Kostenlos testen",
+    "photo": "Foto",
+    "model": "Auf einem Mac gebaut",
+    "photoAlt": "Nachttisch aus Holz mit zwei Schubladen",
+    "modelAlt": "3D-Modell des Nachttischs, gebaut von der Mac-App"
   }
 }

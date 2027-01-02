@@ -62,6 +62,27 @@ export function resolveDeepLink(link: string, appOrigin: string): string | null 
   return new URL(`${path}${url.search}`, appOrigin).toString();
 }
 
+/**
+ * Maps easyrender://build?render=…&expires=…&signature=… to that render's photo on the app origin.
+ * Any page can open such a link, so nothing in it can name another server. Anything else is null.
+ */
+export function resolvePhotoLink(link: string, appOrigin: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(link);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== `${APP_PROTOCOL}:` || url.hostname !== 'build') return null;
+  const render = url.searchParams.get('render') ?? '';
+  const expires = url.searchParams.get('expires') ?? '';
+  const signature = url.searchParams.get('signature') ?? '';
+  if (!/^[\w-]{1,64}$/.test(render) || !/^\d{1,12}$/.test(expires)) return null;
+  if (!/^[a-f0-9]{64}$/.test(signature)) return null;
+  const query = new URLSearchParams({ expires, signature });
+  return new URL(`/api/renders/${render}/source?${query}`, appOrigin).toString();
+}
+
 /** The easyrender:// link in a process argv (Windows and Linux deliver deep links this way). */
 export function findDeepLinkInArgv(argv: string[]): string | undefined {
   return argv.find((arg) => arg.startsWith(`${APP_PROTOCOL}://`));
