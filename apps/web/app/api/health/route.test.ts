@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { config } from '@/proxy';
 
 // Nothing listens on port 1, so this is a real failed connection, not a mock.
@@ -14,6 +14,13 @@ describe('GET /api/health', () => {
     expect(response.headers.get('vercel-cdn-cache-control')).toBe('no-store');
     expect(response.headers.get('set-cookie')).toBeNull();
     expect(await response.text()).toBe('{"ok":false}');
+  });
+
+  it('keeps no failure on our own server either', async () => {
+    vi.stubEnv('DEPLOY_ENV', 'production');
+    const { GET } = await import('./route');
+    expect((await GET()).headers.get('cache-control')).toBe('no-store');
+    vi.unstubAllEnvs();
   });
 
   it('stays out of the proxy, which sets cookies and redirects', () => {
