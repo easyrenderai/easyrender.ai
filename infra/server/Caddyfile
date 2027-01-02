@@ -1,16 +1,29 @@
 # BEGIN EASYRENDER
-# The block for the server's proxy. CloudFront is the only caller: it sends a secret header, and
-# everyone else gets a 404. The two ports are the running version and the one that replaces it.
+# The block for the server's proxy. CloudFront (infra/aws/site.yml) is the only caller: it sends a
+# secret header, and everyone else gets a 404. The two ports are the running version and the one that
+# replaces it. Fill in the values: the other sites share this file, so it has no variables of ours.
 {$EASYRENDER_ORIGIN_HOST} {
 	@cloudfront header X-Origin-Secret {$EASYRENDER_ORIGIN_SECRET}
 	handle @cloudfront {
+		# The paths CloudFront keeps, the same list as in site.yml. What it keeps goes to everybody, so
+		# a cookie meant for one visitor may not travel with it.
+		@shared path /_next/static/* /_next/image /studio/* /showcase/* /motion/* /blog/*/* /compare/*/* /embed/* /api/health
+		header @shared {
+			-Set-Cookie
+			defer
+		}
 		reverse_proxy {$EASYRENDER_BIND}:3011 {$EASYRENDER_BIND}:3012 {
 			lb_policy first
 			lb_try_duration 10s
 			lb_try_interval 100ms
 			fail_duration 5s
 			flush_interval -1
+			# CloudFront names the server here. The app compares its own address with what a browser sends.
+			header_up Host {$EASYRENDER_SITE_HOST}
 			header_up -X-Origin-Secret
+			# Next.js says how long a cache may keep a page. Vercel takes that out before a browser sees
+			# it: a browser would otherwise show an old page for up to a year.
+			header_down Cache-Control "^s-maxage=.*$" "public, max-age=0, must-revalidate"
 		}
 	}
 	handle {

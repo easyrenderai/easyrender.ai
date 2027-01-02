@@ -36,6 +36,7 @@ if (Bun.which('node')) {
       'scripts/release-daily.test.mjs',
       'scripts/indexnow.test.mjs',
       'scripts/server-cron.test.mjs',
+      'scripts/server-setup.test.mjs',
     ],
   ]);
 } else {

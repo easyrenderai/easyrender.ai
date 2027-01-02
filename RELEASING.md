@@ -37,11 +37,14 @@ What the workflow does, in order. A failure before step 5 leaves production as i
    200 only when the database does, so a build that cannot read it is never promoted. The staged build is a production
    build, so `apps/web/proxy.ts` would 301 it to easyrender.ai; `lib/canonical-host.ts` lets the
    deployment's own host (`VERCEL_URL`) through and still redirects www and every other alias.
-5. **Promote**: uses the team-scoped Vercel API after checking the staged deployment is READY,
+5. **Server**: only with the repository variable `SERVER_RELEASE` set to `on`. Starts the same commit on
+   our own server, next to the running version (`infra/server/README.md`). If that fails, nothing is
+   promoted.
+6. **Promote**: uses the team-scoped Vercel API after checking the staged deployment is READY,
    production-targeted, and belongs to the configured project and pinned commit. It waits for
    that deployment's alias operation to succeed, then smokes production. No rebuild or user-profile
    lookup is needed.
-6. **Publish**: creates the tag and the GitHub release (generated notes plus the deployment URL).
+7. **Publish**: creates the tag and the GitHub release (generated notes plus the deployment URL).
 
 The release is not tagged unless it reached production. The crons in `vercel.json` run from the
 production deployment, so they switch with the promote.
@@ -78,7 +81,8 @@ Skip a night or stop the schedule with `gh variable set DAILY_RELEASE --body off
 ## Roll back
 
 GitHub Actions, **Rollback**, enter a reason. Empty `target_tag` means the release before the
-latest. It promotes the deployment recorded in that release, in seconds. The database is never
+latest. It promotes the deployment recorded in that release, in seconds, and with `SERVER_RELEASE` on
+it starts that version on our server too, which keeps the last three. The database is never
 rolled back: schema changes are additive, so earlier code keeps working. Fix a bad schema change
 forward.
 

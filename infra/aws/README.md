@@ -10,6 +10,8 @@ deploy or by a merge: a change to a template reaches AWS only when someone deplo
 | `cdn-certificate.yml` | `easyrender-cdn-certificate` | us-east-1 | The certificate for `cdn.easyrender.ai` (CloudFront reads certificates from us-east-1 only) |
 | `exports.yml`         | `easyrender-exports`         | eu-west-1 | The Blender converter as an on-demand Lambda function, its image registry, its roles        |
 | `outage-alarm.yml`    | `easyrender-outage-alarm`    | us-east-1 | Route 53 health check on the production site, CloudWatch alarm, SNS email topic             |
+| `site.yml`            | `easyrender-site`            | us-east-1 | CloudFront in front of our own server. Not created yet: `infra/server/README.md`            |
+| `server.yml`          | `easyrender-server`          | us-west-1 | What a release and the app may do around that server. Not created yet                       |
 
 ## What is public and what is private
 

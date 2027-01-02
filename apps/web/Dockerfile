@@ -1,7 +1,7 @@
 # apps/web as a container (issue #41). Build from the repo root:
 #   docker build -f apps/web/Dockerfile -t easyrender-web .
 # No secret is needed to build, and none may be passed as a build argument: build arguments stay
-# readable in the image. Everything private is read from the environment when the container runs.
+# readable. Everything private is read from the environment when the container runs.
 FROM oven/bun:1.4.2 AS bun
 
 FROM node:24-bookworm-slim AS build
@@ -21,6 +21,9 @@ COPY plugins ./plugins
 COPY apps/web ./apps/web
 
 # These ship to the browser, so they are public and fixed at build time.
+ARG SENTRY_ORG=
+ARG SENTRY_PROJECT=
+ARG SENTRY_RELEASE=
 ARG NEXT_PUBLIC_SENTRY_DSN=
 ARG NEXT_PUBLIC_POSTHOG_KEY=
 ARG NEXT_PUBLIC_POSTHOG_HOST=https://eu.i.posthog.com
@@ -32,7 +35,8 @@ ENV NEXT_PUBLIC_SENTRY_DSN=$NEXT_PUBLIC_SENTRY_DSN \
     NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID \
     NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY \
     NEXT_STANDALONE=1
-RUN cd apps/web && node --run build
+# The one secret a build can use, for the source maps. A mounted secret leaves no trace in the image.
+RUN --mount=type=secret,id=sentry_auth_token,env=SENTRY_AUTH_TOKEN cd apps/web && node --run build
 
 FROM node:24-bookworm-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
@@ -52,6 +56,8 @@ ENV LD_PRELOAD=/usr/local/lib/libjemalloc.so.2 \
 COPY --from=build --chown=easyrender:easyrender /app/apps/web/.next/standalone ./
 COPY --from=build --chown=easyrender:easyrender /app/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build --chown=easyrender:easyrender /app/apps/web/public ./apps/web/public
+# A release runs on the server with the scripts it was tested with (infra/server/release.sh).
+COPY infra/server/run.sh infra/server/site.sh infra/server/cron.mjs ./server/
 USER easyrender
 WORKDIR /app/apps/web
 # Ties the published image to this repository.

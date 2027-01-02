@@ -96,7 +96,7 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - name: Release promotion, production smoke and IndexNow contracts
-        run: node --test scripts/promote-vercel.test.mjs scripts/prod-smoke.test.mjs scripts/release-daily.test.mjs scripts/indexnow.test.mjs scripts/server-cron.test.mjs
+        run: node --test scripts/promote-vercel.test.mjs scripts/prod-smoke.test.mjs scripts/release-daily.test.mjs scripts/indexnow.test.mjs scripts/server-cron.test.mjs scripts/server-setup.test.mjs
       - name: Python and TypeScript API examples
         run: |
           bunx tsc -p examples/rest/tsconfig.json

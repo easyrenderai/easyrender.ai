@@ -1,11 +1,26 @@
 name: Web container
 
 # Builds apps/web as the container that runs on our own server (issue #41, infra/server), starts it
-# with an empty throwaway database and runs the production smoke against it. On main, and when run by
-# hand, the image that passed is then published as ghcr.io/<owner>/web:<commit>. It deploys nothing:
-# production still ships through release.yml.
+# with an empty throwaway database and runs the production smoke against it. Except on a pull request,
+# the image that passed is kept as a file for a day. It deploys nothing: release.yml calls it with
+# `production` and gives the file to the server.
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      production:
+        description: "Build with the public settings of the live site"
+        type: boolean
+        default: false
+    secrets:
+      SENTRY_AUTH_TOKEN:
+        description: "Uploads the source maps, so an error names a line of our code"
+        required: false
+    outputs:
+      artifact_id:
+        value: ${{ jobs.image.outputs.artifact_id }}
+      artifact_digest:
+        value: ${{ jobs.image.outputs.artifact_digest }}
   push:
     branches: [main]
     paths:
@@ -21,6 +36,7 @@ on:
       - "plugins/**"
       - "package.json"
       - "bun.lock"
+      - "infra/server/**"
       - "scripts/prod-smoke.mjs"
       - ".github/workflows/web-container.yml"
 
@@ -28,7 +44,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: web-container-${{ github.ref }}
+  # A release never waits for, or is stopped by, a build of main.
+  group: web-container-${{ inputs.production && github.run_id || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -37,6 +54,9 @@ jobs:
     # x86, like the server: native modules (sharp) are built for the machine that runs them.
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      artifact_id: ${{ steps.file.outputs.artifact-id }}
+      artifact_digest: ${{ steps.file.outputs.artifact-digest }}
     services:
       postgres:
         image: postgres:17
@@ -61,8 +81,26 @@ jobs:
           # Public. A pull request gets Cloudflare's test key, which passes every browser. An image that
           # is published never does: the real secret would refuse its proofs.
           SITE_KEY: ${{ github.event_name == 'pull_request' && '1x00000000000000000000AA' || vars.TURNSTILE_SITE_KEY }}
+          PRODUCTION: ${{ inputs.production }}
+          SENTRY_DSN: ${{ inputs.production && vars.NEXT_PUBLIC_SENTRY_DSN || '' }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+          POSTHOG_KEY: ${{ inputs.production && vars.NEXT_PUBLIC_POSTHOG_KEY || '' }}
+          GA_ID: ${{ inputs.production && vars.NEXT_PUBLIC_GA_MEASUREMENT_ID || '' }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
+          # Fixed in the image: without one of them the live site would run unprotected or unwatched.
+          if [ "${PRODUCTION}" = true ]; then
+            for name in SITE_KEY SENTRY_DSN SENTRY_ORG SENTRY_PROJECT POSTHOG_KEY GA_ID; do
+              [ -n "${!name}" ] || { echo "::error::The repository variable for ${name} is empty (infra/server/README.md)."; exit 1; }
+            done
+          fi
           docker build -f apps/web/Dockerfile -t easyrender-web \
+            --secret id=sentry_auth_token,env=SENTRY_AUTH_TOKEN \
+            --build-arg SENTRY_ORG --build-arg SENTRY_PROJECT --build-arg SENTRY_RELEASE="${GITHUB_SHA}" \
+            --build-arg NEXT_PUBLIC_SENTRY_DSN="${SENTRY_DSN}" \
+            --build-arg NEXT_PUBLIC_POSTHOG_KEY="${POSTHOG_KEY}" \
+            --build-arg NEXT_PUBLIC_GA_MEASUREMENT_ID="${GA_ID}" \
             --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="${SITE_KEY}" .
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -170,17 +208,39 @@ jobs:
           { cat test-copy/test.env; echo "CRON_SECRET=for-ci"; } > "${SETTINGS}"
           docker run -d --name proxy --network proxy -p 127.0.0.1:8088:8088 \
             -e EASYRENDER_ORIGIN_HOST=:8088 -e EASYRENDER_ORIGIN_SECRET=for-ci -e EASYRENDER_BIND="${BIND}" \
+            -e EASYRENDER_SITE_HOST=localhost:3010 \
             -v "${PWD}/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11.4
-          ./site.sh start easyrender-web
+          # As a release does it: the image as a file with its checksum, from a link.
+          docker save easyrender-web | zstd -T0 -1 -o "${RUNNER_TEMP}/image.tar.zst"
+          (cd "${RUNNER_TEMP}" && zip -q0 image.zip image.tar.zst && rm image.tar.zst)
+          link="file://${RUNNER_TEMP}/image.zip"
+          digest="$(sha256sum "${RUNNER_TEMP}/image.zip" | cut -d ' ' -f 1)"
+          export REPOSITORY=easyrender-release
+          if ./release.sh v0.0.1 "${link}" "$(printf '0%.0s' {1..64})"; then
+            echo "::error::A file with another checksum was started."; exit 1
+          fi
+          ./release.sh v0.0.1 "${link}" "${digest}"
           ask() { curl -s -o /dev/null -m 10 -w '%{http_code}\n' "$@" http://127.0.0.1:8088/api/health; }
           [ "$(ask)" = 404 ] || { echo "::error::The proxy answers without the secret."; exit 1; }
           (while :; do ask -H "x-origin-secret: for-ci"; done > "${RUNNER_TEMP}/answers") & asking=$!
-          ./site.sh start easyrender-web
+          ./release.sh v0.0.2 "${link}" "${digest}"
+          # The way back: a version that is still on the server needs no download.
+          ./release.sh v0.0.1
           ./site.sh back
           kill "${asking}"
           sort "${RUNNER_TEMP}/answers" | uniq -c | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$(sort -u "${RUNNER_TEMP}/answers")" = 200 ] || { echo "::error::Requests were lost."; docker logs --tail 20 proxy; exit 1; }
           [ "$(wc -l < "${RUNNER_TEMP}/answers")" -gt 200 ]
+          # What one visitor gets never reaches the next one through a cache.
+          head_of() { curl -s -o /dev/null -D - -H "x-origin-secret: for-ci" "${@:2}" "http://127.0.0.1:8088$1" | tr -d '\r'; }
+          document=(-H "sec-fetch-dest: document")
+          expect() { grep -qi "$2" <<<"$1" || { echo "::error::Expected $2 in:"; echo "$1"; exit 1; }; }
+          expect "$(head_of /try "${document[@]}")" '^set-cookie: er_anon='
+          photo="$(head_of /showcase/armchair.jpg "${document[@]}")"
+          expect "${photo}" '^cache-control: public, max-age=86400'
+          if grep -qi '^set-cookie' <<<"${photo}"; then echo "::error::A kept file carries a cookie."; exit 1; fi
+          expect "$(head_of /es)" '^cache-control: public, max-age=0, must-revalidate$'
+          expect "$(head_of / -H 'cloudfront-viewer-country: IT')" '^location: .*/it$'
           # The jobs are off until someone turns them on, and only with the right secret.
           [ -z "$(docker ps -q --filter name=easyrender-cron)" ]
           ./site.sh crons on
@@ -190,44 +250,21 @@ jobs:
           docker logs easyrender-cron | grep -q '/api/cron/renders'
           ./site.sh crons off
           ./test-copy/up.sh down
+          # A release leaves only its version's name. The steps below use the one of the build.
+          docker tag easyrender-release:v0.0.1 easyrender-web
       - name: Logs and size
         if: always()
         run: |
           docker logs web 2>&1 | tail -n 60 || true
           docker image inspect easyrender-web --format 'Image size: {{.Size}} bytes'
-      # Passed on as a file, so the job that builds code from a pull request never holds a token that
-      # can publish.
-      - name: Keep the image for publishing
+      - name: Keep the image
         if: github.event_name != 'pull_request'
         run: docker save easyrender-web | zstd -T0 -3 -o image.tar.zst
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: file
         if: github.event_name != 'pull_request'
         with:
           name: image
           path: image.tar.zst
           compression-level: 0
           retention-days: 1
-
-  publish:
-    name: Publish the image
-    needs: image
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      packages: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: image
-      - name: Push it
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IMAGE: ghcr.io/${{ github.repository_owner }}/web:${{ github.sha }}
-        run: |
-          set -euo pipefail
-          zstd -dc image.tar.zst | docker load
-          docker tag easyrender-web "${IMAGE}"
-          printf '%s' "${GH_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
-          docker push "${IMAGE}"
-          docker image inspect "${IMAGE}" --format '{{index .RepoDigests 0}}' >> "$GITHUB_STEP_SUMMARY"
