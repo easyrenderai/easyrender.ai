@@ -240,7 +240,8 @@ jobs:
           expect "${photo}" '^cache-control: public, max-age=86400'
           if grep -qi '^set-cookie' <<<"${photo}"; then echo "::error::A kept file carries a cookie."; exit 1; fi
           expect "$(head_of /es)" '^cache-control: public, max-age=0, must-revalidate$'
-          expect "$(head_of / -H 'cloudfront-viewer-country: IT')" '^location: .*/it$'
+          # As a browser: the app leaves a crawler, curl included, on the English home.
+          expect "$(head_of / -A 'Mozilla/5.0 (Macintosh) Chrome/140' -H 'cloudfront-viewer-country: IT')" '^location: .*/it$'
           # The jobs are off until someone turns them on, and only with the right secret.
           [ -z "$(docker ps -q --filter name=easyrender-cron)" ]
           ./site.sh crons on
