@@ -53,7 +53,6 @@ import {
   captureBrowser,
   observeRender,
 } from '@/lib/analytics/browser';
-import { captureBuildBlocked } from '@/lib/analytics/funnel';
 import type { LibraryFilter } from '@/lib/library-filter';
 import { prepare } from '@/lib/prepare-image';
 import { renderTitle } from '@/lib/render-title';
@@ -825,17 +824,14 @@ export function CatalogLibrary({
                   item.status === 'preview_ready' && !item.hasModel ? (
                     <ModelActions
                       item={item}
-                      canBuild={!building && balance >= owed(item)}
+                      href={`/library/${item.id}${query ? `?${query}` : ''}`}
+                      isBuilding={building}
+                      isShort={balance < owed(item)}
                       canSheet={balance >= sheetCredits}
                       renderCredits={owed(item)}
                       sheetCredits={sheetCredits}
                       onBuild={() => build([item])}
                       onSheet={() => makeSheet(item)}
-                      onBuyCredits={
-                        balance < owed(item)
-                          ? () => captureBuildBlocked(item.id, owed(item), balance)
-                          : undefined
-                      }
                     />
                   ) : null
                 }
@@ -1168,36 +1164,39 @@ function ModelPane({ item, viewerReady }: { item: RenderView; viewerReady: boole
 
 function ModelActions({
   item,
-  canBuild,
+  href,
+  isBuilding,
+  isShort,
   canSheet,
   renderCredits,
   sheetCredits,
   onBuild,
   onSheet,
-  onBuyCredits,
 }: {
   item: RenderView;
-  canBuild: boolean;
+  /** The render over the Library. */
+  href: string;
+  isBuilding: boolean;
+  /** The balance does not cover this model. */
+  isShort: boolean;
   canSheet: boolean;
   renderCredits: number;
   sheetCredits: number;
   onBuild: () => void;
   onSheet: () => void;
-  onBuyCredits?: () => void;
 }) {
   const t = useTranslations('Library');
-  const buy = !canBuild && !(canSheet && !item.hasSheet);
-  const build = buy ? (
-    <Button size="sm" asChild>
-      <Link href="/credits" onClick={onBuyCredits}>
-        {t('buyCredits')}
-      </Link>
-    </Button>
-  ) : (
-    <Button size="sm" variant="outline" disabled={!canBuild} onClick={onBuild}>
-      {t('generateOne', { credits: renderCredits })}
-    </Button>
-  );
+  // Short of credits, the render itself sells this model in one press, with its price on the button.
+  const build =
+    isShort && (item.hasSheet || !canSheet) ? (
+      <Button size="sm" asChild>
+        <Link href={href}>{t('createModel')}</Link>
+      </Button>
+    ) : (
+      <Button size="sm" variant="outline" disabled={isBuilding || isShort} onClick={onBuild}>
+        {t('generateOne', { credits: renderCredits })}
+      </Button>
+    );
   return (
     <>
       {!item.hasSheet && canSheet && (

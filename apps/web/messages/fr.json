@@ -745,6 +745,7 @@
       "rendering": "Modèle 3D en cours",
       "failed": "La création a échoué. Ouvre le projet pour consulter les détails."
     },
+    "createModel": "Créer le modèle 3D",
     "generateOne": "Créer le modèle 3D · {credits}",
     "errors": {
       "retryItem": "Impossible de réutiliser la photo. Importe-la de nouveau.",

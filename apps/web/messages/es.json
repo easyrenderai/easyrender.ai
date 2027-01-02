@@ -745,6 +745,7 @@
       "rendering": "Construyendo el modelo 3D",
       "failed": "No se ha completado la generación. Abre el proyecto para ver los detalles."
     },
+    "createModel": "Crear modelo 3D",
     "generateOne": "Generar · {credits}",
     "errors": {
       "retryItem": "No pudimos reutilizar la foto. Súbela de nuevo.",
