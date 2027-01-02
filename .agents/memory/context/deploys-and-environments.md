@@ -27,6 +27,9 @@
   `infra/aws/README.md`. Never put a private file on any other path of the distribution.
 - Env var changes only reach a deployment built after the change: cut a release (`RELEASING.md`).
 - `REPLICATE_API_TOKEN` (Vercel production, and the GitHub Actions secret on `easyrenderai/evals`) belongs to the shipshitdev Replicate org. A dead or empty-balance token returns 401/402 and renders and previews fail for users. Rotated 2026-11-16 after an outage: replace the Vercel value, then cut a release so a new deployment picks it up. Never store the value anywhere in the repo.
+- Functions run in Dublin (`regions` in `apps/web/vercel.json`), next to the database and the files.
+  Vercel's default is Washington, where every database question crossed the Atlantic. The file wins
+  over the project setting. `proxy.ts` runs near the visitor whatever this says.
 - Database: PostgreSQL 17 on AWS RDS in eu-west-1 since 2026-12-24 (release v0.5.11, issue #540);
   before that it was Neon. Stack, connection URL and backups: `infra/aws/README.md`. Vercel's
   `DATABASE_URL` and `DATABASE_URL_UNPOOLED` both hold the RDS URL.
