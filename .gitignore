@@ -10,3 +10,6 @@ next-env.d.ts
 !.env.example
 .DS_Store
 coverage
+
+# The settings of the site on our server
+infra/server/site.env*

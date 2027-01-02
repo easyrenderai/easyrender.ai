@@ -35,6 +35,7 @@ if (Bun.which('node')) {
       'scripts/prod-smoke.test.mjs',
       'scripts/release-daily.test.mjs',
       'scripts/indexnow.test.mjs',
+      'scripts/server-cron.test.mjs',
     ],
   ]);
 } else {
