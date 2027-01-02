@@ -21,6 +21,7 @@ vi.mock('@easyrender/core', () => {
 
 import { assertNotBot, isBlockedBot } from '@/lib/bot-check';
 import { BOTID_CHECK_LEVEL, BOTID_PROTECTED_ROUTES } from '@/lib/botid-routes';
+import { TURNSTILE_HEADER } from '@/lib/turnstile';
 
 const appHeaders = (key: string) => new Headers({ 'x-easyrender-app-key': key });
 
@@ -55,6 +56,23 @@ describe('BotID check', () => {
     mocks.check.mockRejectedValueOnce(new Error('OIDC token missing'));
     expect(await isBlockedBot()).toBe(false);
     expect(mocks.report).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks Turnstile on a server we run ourselves, and lets people in while it is down', async () => {
+    vi.stubEnv('DEPLOY_ENV', 'production');
+    vi.stubEnv('TURNSTILE_SECRET_KEY', 'secret');
+    const answer = vi.fn();
+    vi.stubGlobal('fetch', answer);
+    const proof = new Headers({ [TURNSTILE_HEADER]: 'proof' });
+    answer.mockResolvedValueOnce(Response.json({ success: true }));
+    expect(await isBlockedBot(proof)).toBe(false);
+    expect(await isBlockedBot(new Headers())).toBe(true);
+    expect(mocks.report).not.toHaveBeenCalled();
+    answer.mockRejectedValueOnce(new Error('unreachable'));
+    expect(await isBlockedBot(proof)).toBe(false);
+    expect(mocks.report).toHaveBeenCalledTimes(1);
+    expect(mocks.check).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
   });
 
   it('answers a blocked browser with a 403 the web client can translate', async () => {
