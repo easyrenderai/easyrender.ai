@@ -2,6 +2,7 @@ import { db, type ImageUpload, type Render } from '@easyrender/db';
 import { checkUploadedGlb, MAX_UPLOADED_GLB_BYTES } from '@easyrender/harness';
 import { consumeApiRateLimit } from './api-limits';
 import { AppError, notFound } from './errors';
+import { withModelSlot } from './model-work';
 import { storeViewModel } from './render-view-model';
 import { type Actor, enforce, extension, lockRenderActor } from './renders-shared';
 import { reportError } from './report';
@@ -141,16 +142,18 @@ export async function saveLocalModel(
 
   const upload = await findModelUpload(input.modelUploadId, userId);
   const photo = await getUploadedImage(photoUploadId, actor);
-  const stream = await getFileStream(upload.sourceKey).catch(() => null);
-  const model = await readExactly(stream, upload.size);
-  enforce(await checkUploadedGlb(model));
-
-  const storing = putFile('models/model.glb', model, GLB_TYPE);
-  const [glbKey, viewGlbKey, sourceKey] = await Promise.all([
-    storing,
-    storeViewModel(model, storing),
-    putFile(`sources/source.${extension(photo.contentType)}`, photo.bytes, photo.contentType),
-  ]);
+  const { glbKey, viewGlbKey, sourceKey, bytes } = await withModelSlot(async () => {
+    const stream = await getFileStream(upload.sourceKey).catch(() => null);
+    const model = await readExactly(stream, upload.size);
+    enforce(await checkUploadedGlb(model));
+    const storing = putFile('models/model.glb', model, GLB_TYPE);
+    const [glbKey, viewGlbKey, sourceKey] = await Promise.all([
+      storing,
+      storeViewModel(model, storing),
+      putFile(`sources/source.${extension(photo.contentType)}`, photo.bytes, photo.contentType),
+    ]);
+    return { glbKey, viewGlbKey, sourceKey, bytes: model.byteLength };
+  });
   const result = await db().$transaction(async (tx) => {
     await lockRenderActor(tx, { userId });
     const existing = await tx.render.findUnique({ where: saved });
@@ -175,7 +178,7 @@ export async function saveLocalModel(
         sourceKey,
         glbKey,
         viewGlbKey,
-        quality: { glb: { bytes: model.byteLength } },
+        quality: { glb: { bytes } },
       },
     });
     return { render, isNew: true };
