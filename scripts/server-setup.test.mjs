@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
-import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -87,6 +87,23 @@ test('the settings arrive as they were, also out of a log that changes the order
     .map((line) => `12:00:01 ${line}`)
     .join('\n');
   assert.equal(open(log, pair.privateKey), text);
+});
+
+test('the three commands of the handover work one after the other', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'settings-'));
+  const tool = new URL('infra/server/settings.mjs', root).pathname;
+  const command = (args, env = {}) =>
+    run(process.execPath, [tool, ...args], { cwd, env: { PATH: process.env.PATH, ...env } });
+  writeFileSync(join(cwd, '.env.example'), 'STRIPE_SECRET_KEY=\nAWS_ROLE_ARN=\n');
+  const key = (await command(['key'])).stdout.trim();
+  const env = { STRIPE_SECRET_KEY: 'made-up', AWS_ROLE_ARN: 'stays' };
+  const sealed = (await command(['seal', key], env)).stdout;
+  writeFileSync(join(cwd, 'log'), sealed);
+  const { stdout } = await command(['open', 'log']);
+  assert.equal(stdout, '1 settings: STRIPE_SECRET_KEY\n');
+  assert.ok(!sealed.includes('made-up'));
+  assert.equal(readFileSync(join(cwd, 'site.env'), 'utf8'), 'STRIPE_SECRET_KEY=made-up\n');
+  assert.equal(statSync(join(cwd, 'site.env')).mode & 0o777, 0o600);
 });
 
 test('a log with a line missing is refused', () => {

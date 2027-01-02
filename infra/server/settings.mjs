@@ -10,6 +10,7 @@ import {
   constants,
   createCipheriv,
   createDecipheriv,
+  createPublicKey,
   generateKeyPairSync,
   privateDecrypt,
   publicEncrypt,
@@ -77,7 +78,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     writeFileSync('settings.key', pair.privateKey, { mode: 0o600, flag: 'wx' });
     process.stdout.write(`${pair.publicKey.toString('base64')}\n`);
   } else if (action === 'seal' && file) {
-    const publicKey = { key: Buffer.from(file, 'base64'), format: 'der', type: 'spki' };
+    const publicKey = createPublicKey({
+      key: Buffer.from(file, 'base64'),
+      format: 'der',
+      type: 'spki',
+    });
     const names = namesIn(readFileSync('.env.example', 'utf8'));
     process.stdout.write(`${seal(settingsOf(process.env, names), publicKey)}\n`);
   } else if (action === 'open' && file) {
