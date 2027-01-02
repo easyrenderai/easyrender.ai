@@ -60,9 +60,9 @@ it('keeps the euro kill switch', async () => {
 
 it('uses the key a signed-in buyer was given, over the country', async () => {
   const response = await proxy(
-    request('/pricing', { 'x-vercel-ip-country': 'US', cookie: 'er_pc=eur.test' }),
+    request('/pricing', { 'x-vercel-ip-country': 'US', cookie: 'er_pc=eur.control' }),
   );
-  expect(rewrite(response)).toBe('https://easyrender.ai/p/eur.test/pricing');
+  expect(rewrite(response)).toBe('https://easyrender.ai/p/eur.control/pricing');
   const forged = await proxy(
     request('/pricing', { 'x-vercel-ip-country': 'US', cookie: 'er_pc=gbp.control' }),
   );

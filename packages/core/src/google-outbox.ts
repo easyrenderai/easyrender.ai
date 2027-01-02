@@ -1,6 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { db } from '@easyrender/db';
-import { isGoogleMeasurementConfigured, sendGooglePurchase } from './google-measurement';
+import {
+  isGoogleMeasurementConfigured,
+  isGooglePurchaseRecorded,
+  sendGooglePurchase,
+} from './google-measurement';
 import { reportError } from './report';
 
 /** Called on every signed webhook replay: a missed enqueue can be repaired without another grant. */
@@ -12,7 +16,7 @@ export async function enqueueGooglePurchase(purchaseId: string) {
   }
 }
 async function persistGooglePurchase(purchaseId: string) {
-  if (!isGoogleMeasurementConfigured()) return;
+  if (!isGooglePurchaseRecorded()) return;
   const purchase = await db().purchase.findUnique({ where: { id: purchaseId } });
   if (purchase?.status !== 'paid') return;
   const checkout = await db().googleCheckout.findFirst({
@@ -43,7 +47,7 @@ export async function linkGoogleCheckout(checkoutId: string, invoiceId: string |
   }
 }
 async function persistGoogleCheckoutLink(checkoutId: string, invoiceId: string | null) {
-  if (!isGoogleMeasurementConfigured()) return;
+  if (!isGooglePurchaseRecorded()) return;
   if (invoiceId)
     await db().googleCheckout.updateMany({ where: { id: checkoutId }, data: { invoiceId } });
   const purchase = await db().purchase.findUnique({

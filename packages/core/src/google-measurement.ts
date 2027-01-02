@@ -14,12 +14,15 @@ type Purchase = {
   updatedAt: Date;
   paidAt?: Date | null;
 };
+/**
+ * True when a purchase is written down for Google. Our own server records without the key that sends:
+ * the daily job on Vercel has it and sends what is recorded.
+ */
+export function isGooglePurchaseRecorded() {
+  return deployEnv() === 'production' && /^G-[A-Z0-9]+$/.test(process.env.GA_MEASUREMENT_ID ?? '');
+}
 export function isGoogleMeasurementConfigured() {
-  return (
-    deployEnv() === 'production' &&
-    /^G-[A-Z0-9]+$/.test(process.env.GA_MEASUREMENT_ID ?? '') &&
-    Boolean(process.env.GA_MEASUREMENT_API_SECRET)
-  );
+  return isGooglePurchaseRecorded() && Boolean(process.env.GA_MEASUREMENT_API_SECRET);
 }
 export function parseGoogleContext(value: unknown, isAllowed: boolean): GoogleContext | null {
   if (!isAllowed || !value || typeof value !== 'object') return null;

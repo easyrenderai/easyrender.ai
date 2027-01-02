@@ -18,6 +18,7 @@ if (url) {
 const transport = vi.hoisted(() => ({ send: vi.fn().mockResolvedValue('delivered') }));
 vi.mock('./google-measurement', () => ({
   isGoogleMeasurementConfigured: () => true,
+  isGooglePurchaseRecorded: () => true,
   sendGooglePurchase: transport.send,
 }));
 describe.skipIf(!url)('durable Google delivery with real Postgres', () => {

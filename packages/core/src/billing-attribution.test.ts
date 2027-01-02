@@ -273,8 +273,8 @@ it('recovery reads the checkout metadata after a missed enqueue rather than drop
 it('marks an eligible server Google checkout as managed before the outbox row exists', async () => {
   Object.assign(state.purchase, { status: 'paid', paidAt: new Date() });
   vi.stubEnv('VERCEL_ENV', 'production');
+  // Without the key that sends: our own server records, and Vercel sends.
   vi.stubEnv('GA_MEASUREMENT_ID', 'G-TEST');
-  vi.stubEnv('GA_MEASUREMENT_API_SECRET', 'fixture-secret');
   state.hasGoogleCheckout = true;
   expect((await confirmedPurchase('owner', 'cs_fixture'))?.server_managed).toBe(true);
   state.hasGoogleCheckout = false;

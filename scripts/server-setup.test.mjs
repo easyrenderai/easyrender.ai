@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
 import { chmodSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { promisify } from 'node:util';
 import { addressChange } from '../infra/server/address.mjs';
-import { namesIn, open, seal, settingsOf } from '../infra/server/settings.mjs';
+import { LEFT, MOVED, open, seal, settingsOf } from '../infra/server/settings.mjs';
 
 const run = promisify(execFile);
 const root = new URL('../', import.meta.url);
@@ -73,57 +74,83 @@ test('the address moves to CloudFront and back with one change each, over the sa
 
 const pair = generateKeyPairSync('rsa', { modulusLength: 2048 });
 
-test('the settings arrive as they were, also out of a log that changes the order', () => {
-  const text = settingsOf(
-    { STRIPE_SECRET_KEY: 'sk_x=="$ \'é', APP_URL: 'https://easyrender.ai', CRON_SECRET: '' },
-    ['STRIPE_SECRET_KEY', 'APP_URL', 'CRON_SECRET'],
-  );
-  assert.equal(text, 'STRIPE_SECRET_KEY=sk_x=="$ \'é\nAPP_URL=https://easyrender.ai');
-  const printed = seal(text, pair.publicKey);
-  assert.ok(!printed.includes('sk_x'));
-  const log = printed
-    .split('\n')
-    .reverse()
-    .map((line) => `12:00:01 ${line}`)
-    .join('\n');
-  assert.equal(open(log, pair.privateKey), text);
+test('the settings arrive as they were, and a changed upload is refused', () => {
+  const text = settingsOf({
+    STRIPE_SECRET_KEY: 'sk_x=="$ \'é',
+    APP_URL: 'https://easyrender.ai',
+    CRON_SECRET: '',
+  });
+  assert.equal(text, 'APP_URL=https://easyrender.ai\nSTRIPE_SECRET_KEY=sk_x=="$ \'é');
+  const sealed = seal(text, pair.publicKey);
+  assert.ok(!sealed.includes('sk_x'));
+  assert.equal(open(sealed, pair.privateKey), text);
+  const parts = sealed.split('.');
+  parts[3] = Buffer.from('other').toString('base64');
+  assert.throws(() => open(parts.join('.'), pair.privateKey));
 });
 
-test('the three commands of the handover work one after the other', async () => {
+// Runs key, send and open one after the other; a local server stands in for the bucket.
+async function handover({ isRehearsal = false, status = 200 } = {}) {
   const cwd = mkdtempSync(join(tmpdir(), 'settings-'));
   const tool = new URL('infra/server/settings.mjs', root).pathname;
   const command = (args, env = {}) =>
     run(process.execPath, [tool, ...args], { cwd, env: { PATH: process.env.PATH, ...env } });
-  writeFileSync(join(cwd, '.env.example'), 'STRIPE_SECRET_KEY=\nAWS_ROLE_ARN=\n');
-  const key = (await command(['key'])).stdout.trim();
-  const env = { STRIPE_SECRET_KEY: 'made-up', AWS_ROLE_ARN: 'stays' };
-  const sealed = (await command(['seal', key], env)).stdout;
-  writeFileSync(join(cwd, 'log'), sealed);
-  const { stdout } = await command(['open', 'log']);
+  let upload = '';
+  const bucket = createServer((request, response) => {
+    request.on('data', (chunk) => {
+      upload += chunk;
+    });
+    request.on('end', () => response.writeHead(status).end());
+  });
+  await new Promise((resolve) => bucket.listen(0, '127.0.0.1', resolve));
+  const link = `http://127.0.0.1:${bucket.address().port}/?signature=private-link`;
+  try {
+    writeFileSync(join(cwd, 'public-key'), (await command(['key'])).stdout);
+    writeFileSync(join(cwd, 'upload-url'), `${link}\n`);
+    if (isRehearsal) writeFileSync(join(cwd, 'rehearsal'), '');
+    const env = { STRIPE_SECRET_KEY: 'real-value', POSTHOG_PERSONAL_API_KEY: 'stays' };
+    const sent = await command(['send'], env).catch((error) => error);
+    writeFileSync(join(cwd, 'upload'), upload);
+    return { cwd, command, sent, upload };
+  } finally {
+    bucket.close();
+  }
+}
+
+test('the handover brings the settings to the server and prints none of them', async () => {
+  const { cwd, command, sent, upload } = await handover();
+  assert.equal(sent.stdout, 'Uploaded.\n');
+  assert.ok(!upload.includes('real-value'));
+  const { stdout } = await command(['open', 'upload']);
   assert.equal(stdout, '1 settings: STRIPE_SECRET_KEY\n');
-  assert.ok(!sealed.includes('made-up'));
-  assert.equal(readFileSync(join(cwd, 'site.env'), 'utf8'), 'STRIPE_SECRET_KEY=made-up\n');
+  assert.equal(readFileSync(join(cwd, 'site.env'), 'utf8'), 'STRIPE_SECRET_KEY=real-value\n');
   assert.equal(statSync(join(cwd, 'site.env')).mode & 0o777, 0o600);
 });
 
-test('a log with a line missing is refused', () => {
-  const lines = seal('A=1', pair.publicKey).split('\n');
-  assert.ok(lines.length > 1);
-  assert.throws(() => open(lines.slice(1).join('\n'), pair.privateKey), /lines are there/);
+test('a rehearsal carries the names with made-up values', async () => {
+  const { cwd, command } = await handover({ isRehearsal: true });
+  await command(['open', 'upload']);
+  assert.equal(
+    readFileSync(join(cwd, 'site.env'), 'utf8'),
+    'STRIPE_SECRET_KEY=made-up-stripe_secret_key\n',
+  );
 });
 
-test('only settings the app knows are moved, and none that belongs to Vercel', () => {
-  const names = namesIn(read('.env.example'));
-  assert.ok(names.includes('DATABASE_URL') && names.includes('BETTER_AUTH_SECRET'));
-  const env = Object.fromEntries([...names, 'VERCEL_TOKEN', 'PATH'].map((name) => [name, 'x']));
-  const moved = settingsOf(env, [...names, 'VERCEL_TOKEN'])
-    .split('\n')
-    .map((line) => line.split('=')[0]);
-  for (const name of ['DATABASE_URL', 'EMAIL_TOKEN_SECRET', 'CRON_SECRET'])
-    assert.ok(moved.includes(name), name);
-  for (const name of ['AWS_ROLE_ARN', 'DEPLOY_ENV', 'VERCEL_TOKEN', 'PATH'])
-    assert.ok(!moved.includes(name), name);
-  assert.throws(() => settingsOf({ KEY: 'a\nb' }, ['KEY']), /KEY has more than one line/);
+test('a refused upload fails without naming the link', async () => {
+  const { sent } = await handover({ status: 403 });
+  assert.equal(sent.code, 1);
+  assert.equal(sent.stdout, 'The upload failed (403).\n');
+  assert.ok(!sent.stderr.includes('private-link'));
+});
+
+test('every setting is either moved to our server or left where it is', () => {
+  const names = [...read('.env.example').matchAll(/^(?:# )?([A-Z][A-Z0-9_]+)=/gm)].map((m) => m[1]);
+  assert.deepEqual([...MOVED, ...LEFT].sort(), [...new Set(names)].sort());
+  const moved = settingsOf(Object.fromEntries([...names, 'VERCEL_TOKEN'].map((n) => [n, 'x'])));
+  for (const name of ['POSTHOG_PERSONAL_API_KEY', 'GA_MEASUREMENT_API_SECRET', 'SENTRY_AUTH_TOKEN'])
+    assert.ok(!moved.includes(`${name}=`), name);
+  assert.ok(!moved.includes('VERCEL_TOKEN'));
+  assert.throws(() => settingsOf({ APP_URL: 'a\nb' }), /APP_URL has more than one line/);
 });
 
 // Stands in for the AWS command line and answers with the given states, one a question.

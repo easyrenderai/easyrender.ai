@@ -45,10 +45,13 @@ export async function visitorPricingContext(input: {
   anonId: string | null | undefined;
   remembered?: string | null;
 }): Promise<PricingContextKey> {
-  if (isPricingContextKey(input.remembered)) return input.remembered;
+  const isExperiment = isPricingExperimentConfigured();
+  const remembered = parsePricingContextKey(input.remembered ?? '');
+  // An arm remembered from an experiment that is over is not what the checkout charges.
+  if (remembered)
+    return pricingContextKey(isExperiment ? remembered : { ...remembered, variant: 'control' });
   const currency = currencyForVisitor(input.country);
-  if (!isPricingExperimentConfigured() || !input.anonId)
-    return pricingContextKey({ currency, variant: 'control' });
+  if (!isExperiment || !input.anonId) return pricingContextKey({ currency, variant: 'control' });
   const flag = await pricingFlag();
   const variant = flag?.active ? evaluatePricingFlag(flag, input.anonId) : 'control';
   return pricingContextKey({ currency, variant });

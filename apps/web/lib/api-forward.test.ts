@@ -51,6 +51,7 @@ it('runs in front of every path it forwards', () => {
 it('answers on Vercel what clears or watches the pages there', async () => {
   for (const path of [
     '/api/cron/publish',
+    '/api/cron/analytics',
     '/api/admin/analytics/ad-spend',
     '/api/admin/shopify/refunds',
     '/api/openapi.json',
