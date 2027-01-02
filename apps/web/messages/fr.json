@@ -3836,7 +3836,20 @@
     "lastPaid": "Dernier paiement",
     "replied": "A répondu le {date}",
     "replies": "Réponses",
-    "replyInMailbox": "Le texte est seulement dans la boîte mail."
+    "replyInMailbox": "Le texte est seulement dans la boîte mail.",
+    "oldPreviews": {
+      "count": "{total, plural, one {# personne a vu son aperçu et n’a jamais eu de nos nouvelles} other {# personnes ont vu leur aperçu et n’ont jamais eu de nos nouvelles}}",
+      "review": "Relire et envoyer",
+      "title": "Envoyer {total, plural, one {# e-mail} other {# e-mails}} ?",
+      "pace": "Ils partent petit à petit, en {hours, plural, one {# heure} other {# heures}} environ. Sans réaction de leur part, un autre e-mail part cinq jours plus tard.",
+      "named": "Quand la photo est reconnue, la phrase qui en parle devient :",
+      "confirm": "Mettre {total, plural, one {# e-mail} other {# e-mails}} en file",
+      "queueing": "Mise en file…",
+      "queued": "{total, plural, one {# e-mail en file} other {# e-mails en file}}",
+      "alreadyQueued": "Tout le monde était déjà en file",
+      "unavailable": "L’envoi d’e-mails est désactivé ici.",
+      "failed": "Rien n’a été mis en file. Réessaie."
+    }
   },
   "BuyerOutreach": {
     "write": "Écrire",

@@ -6,6 +6,7 @@ export * from './database';
 export * from './dropoff';
 export * from './emails';
 export * from './helpers';
+export * from './old-previews';
 export * from './outreach-send';
 export * from './overview';
 export * from './render-assets';

@@ -14,7 +14,7 @@ export { handleCustomerReplyWebhook } from './customer-replies';
 export { isDatabaseReachable } from './database-health';
 export { checkDatabaseUsage } from './database-usage';
 export * from './errors';
-export { optOutOfFeedback } from './feedback-email';
+export { feedbackCopy, optOutOfFeedback } from './feedback-email';
 export * from './first-model-experiment';
 export * from './google-measurement';
 export * from './google-outbox';

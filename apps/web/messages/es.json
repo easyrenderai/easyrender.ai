@@ -4213,7 +4213,20 @@
     "lastPaid": "Último pago",
     "replied": "Respondió el {date}",
     "replies": "Respuestas",
-    "replyInMailbox": "El texto solo está en el buzón."
+    "replyInMailbox": "El texto solo está en el buzón.",
+    "oldPreviews": {
+      "count": "{total, plural, one {# persona vio sus vistas y nunca le escribimos} other {# personas vieron sus vistas y nunca les escribimos}}",
+      "review": "Revisar y enviar",
+      "title": "¿Enviar {total, plural, one {# correo} other {# correos}}?",
+      "pace": "Salen de pocos en pocos, en {hours, plural, one {# hora} other {# horas}} más o menos. Quien no haga nada recibe otro correo cinco días después.",
+      "named": "Cuando se reconoce lo que sale en la foto, la frase que habla de ella dice:",
+      "confirm": "Poner {total, plural, one {# correo} other {# correos}} en cola",
+      "queueing": "Poniendo en cola…",
+      "queued": "{total, plural, one {# correo en cola} other {# correos en cola}}",
+      "alreadyQueued": "Ya estaban todos en cola",
+      "unavailable": "El envío de correos está desactivado aquí.",
+      "failed": "No se ha puesto nada en cola. Inténtalo de nuevo."
+    }
   },
   "BuyerOutreach": {
     "write": "Escribir",

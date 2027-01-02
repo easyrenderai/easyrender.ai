@@ -4,6 +4,8 @@ const mocks = vi.hoisted(() => ({
   admin: vi.fn(),
   save: vi.fn(),
   send: vi.fn(),
+  queue: vi.fn(),
+  report: vi.fn(),
   revalidate: vi.fn(),
 }));
 vi.mock('server-only', () => ({}));
@@ -13,9 +15,14 @@ vi.mock('@easyrender/core/admin-analytics', async (original) => ({
   ...(await original<typeof import('@easyrender/core/admin-analytics')>()),
   setCustomerContact: mocks.save,
   sendOutreachEmail: mocks.send,
+  queueOldPreviews: mocks.queue,
+}));
+vi.mock('@easyrender/core', async (original) => ({
+  ...(await original<typeof import('@easyrender/core')>()),
+  reportError: mocks.report,
 }));
 
-import { saveCustomerContact, sendOutreach } from './customer-actions';
+import { queueOldPreviewEmails, saveCustomerContact, sendOutreach } from './customer-actions';
 
 const form = (values: Record<string, string>) => {
   const data = new FormData();
@@ -79,5 +86,28 @@ describe('sending a personal email', () => {
     mocks.admin.mockRejectedValue(new Error('NEXT_HTTP_ERROR_FALLBACK;404'));
     await expect(sendOutreach({ userId: 'u1' }, 'hi', 'text')).rejects.toThrow('404');
     expect(mocks.send).not.toHaveBeenCalled();
+  });
+});
+
+describe('queueing the emails about old previews', () => {
+  it('answers with a count and refreshes the page', async () => {
+    mocks.queue.mockResolvedValue(7);
+    expect(await queueOldPreviewEmails()).toEqual({ status: 'queued', queued: 7 });
+    expect(mocks.revalidate).toHaveBeenCalledWith('/admin/customers');
+  });
+  it('says when email cannot be sent', async () => {
+    mocks.queue.mockResolvedValue(null);
+    expect(await queueOldPreviewEmails()).toEqual({ status: 'unavailable' });
+  });
+  it('keeps addresses out of the answer and the report when the database fails', async () => {
+    mocks.queue.mockRejectedValue(new Error('duplicate key (someone@example.test)'));
+    expect(await queueOldPreviewEmails()).toEqual({ status: 'failed' });
+    expect(mocks.report).toHaveBeenCalledOnce();
+    expect(String(mocks.report.mock.calls[0][0])).not.toContain('someone@example.test');
+  });
+  it('queues nothing when the guard refuses', async () => {
+    mocks.admin.mockRejectedValue(new Error('NEXT_HTTP_ERROR_FALLBACK;404'));
+    await expect(queueOldPreviewEmails()).rejects.toThrow('404');
+    expect(mocks.queue).not.toHaveBeenCalled();
   });
 });
