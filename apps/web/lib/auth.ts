@@ -257,9 +257,14 @@ function createAuth() {
       },
     },
     // Sign-in limits are counted per address, so it has to be one a visitor cannot make up.
-    advanced: process.env.DEPLOY_ENV
-      ? { ipAddress: { ipAddressHeaders: [AWS_CLIENT_IP_HEADER] } }
-      : {},
+    advanced: {
+      // A session and its user in one database trip. Every signed-in page waits for it. Nothing is
+      // cached: each request still reads both, so a sign-out or a deleted account counts at once.
+      database: { joins: true },
+      ...(process.env.DEPLOY_ENV
+        ? { ipAddress: { ipAddressHeaders: [AWS_CLIENT_IP_HEADER] } }
+        : {}),
+    },
     rateLimit: {
       enabled: true,
       customRules: {
