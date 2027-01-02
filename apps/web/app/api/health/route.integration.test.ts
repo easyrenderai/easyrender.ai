@@ -15,6 +15,7 @@ describe.skipIf(!url)('GET /api/health (real database)', () => {
     const response = await GET();
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(response.headers.get('vercel-cdn-cache-control')).toBe('max-age=60');
     expect(response.headers.get('set-cookie')).toBeNull();
     expect(await response.json()).toEqual({ ok: true });
   });
