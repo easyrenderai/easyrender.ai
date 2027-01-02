@@ -44,7 +44,12 @@ describe.skipIf(!databaseUrl)('who a session cookie belongs to (real database)',
     const response = await auth().handler(
       new Request(`${ORIGIN}/api/auth/sign-up/email`, {
         method: 'POST',
-        headers: { origin: ORIGIN, 'content-type': 'application/json' },
+        // An address of its own, or the sign-up limit refuses the later accounts.
+        headers: {
+          origin: ORIGIN,
+          'content-type': 'application/json',
+          'x-forwarded-for': `203.0.113.${emails.length}`,
+        },
         body: JSON.stringify({ name: 'Ada', email, password: 'a-long-test-password' }),
       }),
     );
@@ -71,9 +76,10 @@ describe.skipIf(!databaseUrl)('who a session cookie belongs to (real database)',
   it('is nobody right after signing out', async () => {
     const { auth } = await import('@/lib/auth');
     const { headers, read } = await signUp();
-    await auth().handler(
-      new Request(`${ORIGIN}/api/auth/sign-out`, { method: 'POST', headers, body: '{}' }),
+    const response = await auth().handler(
+      new Request(`${ORIGIN}/api/auth/sign-out`, { method: 'POST', headers }),
     );
+    expect(response.status).toBe(200);
     expect(await read()).toBeNull();
   });
 
